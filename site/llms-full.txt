@@ -1,0 +1,59 @@
+# Bulk Media Downloader
+
+> Paste public links in the browser and download the videos and photos as one ZIP. Free, or Premium at $28 a month or $120 a year.
+
+Bulk Media Downloader is a website at https://bulkmediadownloader.com. There is nothing to install. You paste links from social sites. The server reads the public file address. Your browser saves one ZIP.
+
+Download only content you created or have the right to save. The site does not log in, so private posts and Stories are skipped.
+
+## Free and Premium
+
+- Free: up to 33 links at once, video up to 720p, about 10 minutes per video. Photos are saved as pictures when the site provides them.
+- Premium: $28 a month or $120 a year. Up to 100 links at once, video up to 1080p, about 60 minutes, fewer ads, and that batch runs ahead of free batches.
+- Both plans include 500 links each calendar month (UTC), counted for the signed-in account. After that, downloads continue at the free limits and with full ads until the month resets.
+
+## Platforms the downloader recognizes
+
+- YouTube: public videos and Shorts as MP4, or the sound as MP3.
+  Copy: On YouTube, open the video or Short, tap Share, then Copy link. A youtube.com/shorts link works. The page saves the video or the audio. It does not also save a still image from the player.
+- Instagram: public Reels, video posts, single photos, and carousel slides.
+  Copy: On Instagram, open the Reel or post, tap the paper plane or the three dots, then Copy link. A video becomes an MP4. A photo becomes a picture. A carousel becomes one file per slide. Private accounts and Stories are skipped.
+- TikTok: public videos as MP4, the sound as MP3, or a photo slideshow as pictures.
+  Copy: On TikTok, tap Share, then Copy link. Short vm.tiktok.com links work. The downloader asks TikTok for the file the player uses, which is often the copy without the logo. If TikTok only offers the logo version, that is the file you get.
+- Facebook: public videos as MP4 and public photo posts as pictures.
+  Copy: On Facebook, open a public video or photo post, tap Share, then Copy link. A video that only appears after you log in cannot be saved. This page does not log in and does not download Stories.
+- X: public videos and images.
+  Copy: On X, open the post, tap Share, then Copy link. twitter.com and x.com links both work. Protected accounts and posts that only appear when you are logged in cannot be saved.
+- Pinterest: public pins with a picture, a carousel, or a video.
+  Copy: On Pinterest, open the pin, tap Share, then Copy link. A picture pin is saved as an image. A video pin is saved as MP4 when Pinterest shows it without a login.
+- Reddit: public videos, images, and galleries.
+  Copy: On Reddit, open the post, tap Share, then Copy link. A gallery becomes one picture per image. A video becomes MP4. Private communities are skipped.
+- Vimeo: public videos as MP4 or MP3.
+  Copy: On Vimeo, open the video, use Share, then Copy link. The page saves the video or the audio. It does not also save a still image from the player. A video that requires a Vimeo login is skipped.
+- Dailymotion: public videos as MP4 or MP3.
+  Copy: On Dailymotion, open the video, use Share, then Copy link. The page saves the video or the audio. It does not also save a still image from the player. Age-restricted videos that need a login are skipped.
+- Wikimedia: public Wikimedia files, including Commons photos.
+  Copy: On Wikimedia Commons, open the file page and copy the page link. Auto mode saves the picture when the file is an image. A video file is saved as video. Use only files you have the right to keep.
+- Imgur: public Imgur images, albums, and videos.
+  Copy: On Imgur, open the image or album and copy the link from the address bar. An album becomes one file per image. A video becomes MP4 when Imgur shows it without a login.
+- Flickr: public Flickr photos.
+  Copy: On Flickr, open the photo and copy the page link. Auto mode saves the picture Flickr shows to visitors who are not logged in. Private photos are skipped.
+
+## Pages
+
+- [Downloader](https://bulkmediadownloader.com/): paste the links and save one ZIP.
+- [Pricing](https://bulkmediadownloader.com/pricing/): Free, Premium monthly at $28, Premium yearly at $120.
+- [FAQ](https://bulkmediadownloader.com/faq/): short answers.
+- [Terms](https://bulkmediadownloader.com/terms/): download only what you have the right to save.
+- [How to download multiple YouTube videos at once](https://bulkmediadownloader.com/how-to/youtube/).
+- [How to download multiple Instagram videos at once](https://bulkmediadownloader.com/how-to/instagram/).
+- [How to download multiple TikTok videos at once](https://bulkmediadownloader.com/how-to/tiktok/).
+- [How to download multiple Facebook videos at once](https://bulkmediadownloader.com/how-to/facebook/).
+- [How to download multiple X videos at once](https://bulkmediadownloader.com/how-to/x/).
+- [How to download multiple Pinterest videos at once](https://bulkmediadownloader.com/how-to/pinterest/).
+- [How to download multiple Reddit videos at once](https://bulkmediadownloader.com/how-to/reddit/).
+- [How to download multiple Vimeo videos at once](https://bulkmediadownloader.com/how-to/vimeo/).
+- [How to download multiple Dailymotion videos at once](https://bulkmediadownloader.com/how-to/dailymotion/).
+- [How to download multiple Wikimedia files at once](https://bulkmediadownloader.com/how-to/wikimedia/).
+- [How to download multiple Imgur files at once](https://bulkmediadownloader.com/how-to/imgur/).
+- [How to download multiple Flickr files at once](https://bulkmediadownloader.com/how-to/flickr/).

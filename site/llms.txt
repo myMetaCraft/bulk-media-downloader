@@ -1,0 +1,47 @@
+# Bulk Media Downloader
+
+> Paste public links in the browser and download the videos and photos as one ZIP. Free, or Premium at $28 a month or $120 a year.
+
+Bulk Media Downloader is a website at https://bulkmediadownloader.com. There is nothing to install. You paste links from social sites. The server reads the public file address. Your browser saves one ZIP.
+
+Download only content you created or have the right to save. The site does not log in, so private posts and Stories are skipped.
+
+## Free and Premium
+
+- Free: up to 33 links at once, video up to 720p, about 10 minutes per video. Photos are saved as pictures when the site provides them.
+- Premium: $28 a month or $120 a year. Up to 100 links at once, video up to 1080p, about 60 minutes, fewer ads, and that batch runs ahead of free batches.
+- Both plans include 500 links each calendar month (UTC), counted for the signed-in account. After that, downloads continue at the free limits and with full ads until the month resets.
+
+## Platforms the downloader recognizes
+
+- YouTube: public videos and Shorts as MP4, or the sound as MP3.
+- Instagram: public Reels, video posts, single photos, and carousel slides.
+- TikTok: public videos as MP4, the sound as MP3, or a photo slideshow as pictures.
+- Facebook: public videos as MP4 and public photo posts as pictures.
+- X: public videos and images.
+- Pinterest: public pins with a picture, a carousel, or a video.
+- Reddit: public videos, images, and galleries.
+- Vimeo: public videos as MP4 or MP3.
+- Dailymotion: public videos as MP4 or MP3.
+- Wikimedia: public Wikimedia files, including Commons photos.
+- Imgur: public Imgur images, albums, and videos.
+- Flickr: public Flickr photos.
+
+## Pages
+
+- [Downloader](https://bulkmediadownloader.com/): paste the links and save one ZIP.
+- [Pricing](https://bulkmediadownloader.com/pricing/): Free, Premium monthly at $28, Premium yearly at $120.
+- [FAQ](https://bulkmediadownloader.com/faq/): short answers.
+- [Terms](https://bulkmediadownloader.com/terms/): download only what you have the right to save.
+- [How to download multiple YouTube videos at once](https://bulkmediadownloader.com/how-to/youtube/).
+- [How to download multiple Instagram videos at once](https://bulkmediadownloader.com/how-to/instagram/).
+- [How to download multiple TikTok videos at once](https://bulkmediadownloader.com/how-to/tiktok/).
+- [How to download multiple Facebook videos at once](https://bulkmediadownloader.com/how-to/facebook/).
+- [How to download multiple X videos at once](https://bulkmediadownloader.com/how-to/x/).
+- [How to download multiple Pinterest videos at once](https://bulkmediadownloader.com/how-to/pinterest/).
+- [How to download multiple Reddit videos at once](https://bulkmediadownloader.com/how-to/reddit/).
+- [How to download multiple Vimeo videos at once](https://bulkmediadownloader.com/how-to/vimeo/).
+- [How to download multiple Dailymotion videos at once](https://bulkmediadownloader.com/how-to/dailymotion/).
+- [How to download multiple Wikimedia files at once](https://bulkmediadownloader.com/how-to/wikimedia/).
+- [How to download multiple Imgur files at once](https://bulkmediadownloader.com/how-to/imgur/).
+- [How to download multiple Flickr files at once](https://bulkmediadownloader.com/how-to/flickr/).

@@ -30,6 +30,7 @@ import extract  # noqa: E402
 import extractcache  # noqa: E402
 import photos  # noqa: E402
 import fastspring  # noqa: E402
+import tiers  # noqa: E402
 import auth  # noqa: E402
 import mailer  # noqa: E402
 import stripepay  # noqa: E402
@@ -133,6 +134,51 @@ class ApiTest(unittest.TestCase):
             script = handle.read()
         self.assertIn('https://accountut.com/1/f5c8e8b11980c347a9c91dcd1104da3d', script)
         self.assertIn('https://bellnewyork.org/22/f4491afeec6ac93aa2b253fecfc5afa0', script)
+
+    def test_robots_llms_sitemap_and_prices(self):
+        site = os.path.join(os.path.dirname(__file__), '..', 'site')
+        robots = open(os.path.join(site, 'robots.txt'), encoding='utf-8').read()
+        for bot in ('GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'ClaudeBot',
+                    'Claude-Web', 'anthropic-ai', 'Google-Extended', 'Applebot-Extended', 'Bingbot', 'CCBot'):
+            self.assertIn(f'User-agent: {bot}', robots)
+            self.assertIn('Allow: /', robots)
+        self.assertIn('Sitemap: https://bulkmediadownloader.com/sitemap.xml', robots)
+        llms = open(os.path.join(site, 'llms.txt'), encoding='utf-8').read()
+        self.assertIn('# Bulk Media Downloader', llms)
+        self.assertIn('$28', llms)
+        self.assertIn('$120', llms)
+        self.assertIn('500 links', llms)
+        for name in ('YouTube', 'Instagram', 'TikTok', 'Facebook', 'Pinterest', 'Reddit', 'Vimeo', 'Dailymotion', 'Wikimedia', 'Imgur', 'Flickr'):
+            self.assertIn(name, llms)
+        self.assertTrue(os.path.isfile(os.path.join(site, 'llms-full.txt')))
+        sitemap = open(os.path.join(site, 'sitemap.xml'), encoding='utf-8').read()
+        for path in ('/faq/', '/how-to/tiktok/', '/how-to/instagram/', '/how-to/youtube/', '/pricing/'):
+            self.assertIn('https://bulkmediadownloader.com' + path, sitemap)
+        home = open(os.path.join(site, 'index.html'), encoding='utf-8').read()
+        raw = home.split('<script type="application/ld+json">', 1)[1].split('</script>', 1)[0]
+        graph = json.loads(raw)[0]['@graph']
+        types = {node.get('@type') for node in graph}
+        self.assertIn('Organization', types)
+        self.assertIn('WebSite', types)
+        self.assertIn('WebApplication', types)
+        self.assertNotIn('SoftwareApplication', types)
+        offers = next(node['offers'] for node in graph if node.get('@type') == 'WebApplication')
+        prices = {offer['name']: offer['price'] for offer in offers}
+        self.assertEqual(prices['Free'], '0')
+        self.assertEqual(prices['Premium monthly'], tiers.PREMIUM['price_monthly'] + '.00')
+        self.assertEqual(prices['Premium yearly'], tiers.PREMIUM['price_yearly'] + '.00')
+        faq = open(os.path.join(site, 'faq', 'index.html'), encoding='utf-8').read()
+        faq_graph = json.loads(faq.split('<script type="application/ld+json">', 1)[1].split('</script>', 1)[0])[0]['@graph']
+        self.assertIn('FAQPage', {node.get('@type') for node in faq_graph})
+        self.assertNotIn('/ads.js', faq)
+        howto = open(os.path.join(site, 'how-to', 'tiktok', 'index.html'), encoding='utf-8').read()
+        howto_graph = json.loads(howto.split('<script type="application/ld+json">', 1)[1].split('</script>', 1)[0])[0]['@graph']
+        self.assertIn('HowTo', {node.get('@type') for node in howto_graph})
+        self.assertIn('rel="canonical" href="https://bulkmediadownloader.com/how-to/tiktok/"', howto)
+        self.assertIn('property="og:title"', howto)
+        self.assertIn('name="twitter:description"', howto)
+        self.assertIn('href="/"', howto)
+        self.assertNotIn('/ads.js', howto)
 
     def test_quality_is_capped_at_720(self):
         self.assertEqual(web.resolve_request({'quality': 'best'}), ('720', False))
