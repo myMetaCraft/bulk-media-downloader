@@ -376,10 +376,16 @@ def _options(quality, folder, item, done_files, log, overrides=None):
         opts['merge_output_format'] = 'mp4'
         opts['postprocessors'] = [{'key': 'FFmpegVideoRemuxer', 'preferedformat': 'mp4'}]
         height = {'1080': 1080, '720': 720, '480': 480, '360': 360}.get(quality)
-        if platform == 'youtube' and (height or 0) <= 360:
-            # Free downloads: one progressive file (itag 18 is 360p mp4 with audio).
-            opts['format'] = '18/22/b[height<=?360][ext=mp4][acodec!=none][vcodec!=none][protocol!*=m3u8]/b[height<=?360]'
-            opts['format_sort'] = ['res:360', 'proto:https', 'ext:mp4']
+        if platform == 'youtube' and height:
+            # Stay at or under the requested height. Prefer a smaller h264 or vp9 file.
+            opts['format'] = (
+                f'bv*[height<={height}][vcodec^=avc1]+ba/'
+                f'bv*[height<={height}][vcodec^=vp09]+ba/'
+                f'bv*[height<={height}][vcodec^=vp9]+ba/'
+                f'bv*[height<={height}]+ba/'
+                f'b[height<={height}]'
+            )
+            opts['format_sort'] = [f'res:{height}', 'vcodec:h264:vp9', '+size', 'ext:mp4:m4a']
         elif platform == 'facebook':
             opts['format'] = 'hd/sd/b[ext=mp4][protocol^=http][protocol!*=m3u8]/b'
             opts['format_sort'] = ['proto:https', 'ext:mp4']

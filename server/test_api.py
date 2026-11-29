@@ -302,21 +302,40 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(extract.classify(False, False, False, True), 'link')
         self.assertEqual(extract.classify(True, False, False, True), 'direct')
 
-    def test_free_youtube_is_a_progressive_360_and_other_sites_prefer_one_file(self):
+    def test_free_youtube_stays_at_720p_and_other_sites_do_not(self):
         item = {'url': 'https://www.youtube.com/watch?v=jNQXAC9IVRw', 'platform': 'youtube',
                 'title': '', 'error': '', 'percent': 0, 'files': []}
-        opts = engine._options('360', '/tmp', item, [], engine._Log(item))
+        opts = engine._options('720', '/tmp', item, [], engine._Log(item))
         self.assertEqual(opts['extractor_args']['youtube']['player_client'],
                          ['web_embedded', 'mweb', 'tv', 'ios'])
-        self.assertTrue(opts['format'].startswith('18/'))
+        self.assertIn('height<=720', opts['format'])
+        self.assertIn('vcodec^=avc1', opts['format'])
+        self.assertIn('vcodec^=vp9', opts['format'])
+        self.assertIn('+size', opts['format_sort'])
+        self.assertNotIn('height<=1080', opts['format'])
         hd = engine._options('1080', '/tmp', item, [], engine._Log(item))
+        self.assertIn('height<=1080', hd['format'])
         self.assertIn('bv*', hd['format'])
-        self.assertEqual(web.quality_for({'quality': '720', 'tier': 'free'}, item), '360')
+        audio = engine._options('audio', '/tmp', item, [], engine._Log(item))
+        self.assertEqual(audio['format'], 'ba/b')
+        self.assertEqual(web.quality_for({'quality': '1080', 'tier': 'free'}, item), '720')
+        self.assertEqual(web.quality_for({'quality': '480', 'tier': 'free'}, item), '480')
+        self.assertEqual(web.quality_for({'quality': 'audio', 'tier': 'free'}, item), 'audio')
         self.assertEqual(web.quality_for({'quality': '1080', 'tier': 'premium'}, item), '1080')
+        limits = {'max_duration': 600}
+        long_video = {'duration': 601, 'bytes': 1000}
+        self.assertIn('longer than', web.youtube_free_refusal({'quality': '720', 'tier': 'free'}, item, long_video, limits))
+        huge = {'duration': 30, 'bytes': 301 * 1024 * 1024}
+        self.assertIn('larger than', web.youtube_free_refusal({'quality': '720', 'tier': 'free'}, item, huge, limits))
+        self.assertIsNone(web.youtube_free_refusal({'quality': '720', 'tier': 'premium'}, item, huge, limits))
+        self.assertIsNone(web.youtube_free_refusal({'quality': 'audio', 'tier': 'free'}, item, huge, limits))
+        self.assertIsNone(web.youtube_free_refusal({'quality': '720', 'tier': 'free'}, item, {'duration': 30, 'bytes': 1000}, limits))
+        other = dict(item, platform='tiktok', url='https://www.tiktok.com/@name/video/1')
+        self.assertEqual(web.quality_for({'quality': '1080', 'tier': 'free'}, other), '1080')
+        self.assertIsNone(web.youtube_free_refusal({'quality': '720', 'tier': 'free'}, other, huge, limits))
         facebook = dict(item, platform='facebook', url='https://www.facebook.com/watch/?v=1')
         self.assertTrue(engine._options('720', '/tmp', facebook, [], engine._Log(facebook))['format'].startswith('hd/sd'))
-        tiktok = dict(item, platform='tiktok', url='https://www.tiktok.com/@name/video/1')
-        self.assertIn('watermark', engine._options('720', '/tmp', tiktok, [], engine._Log(tiktok))['format'])
+        self.assertIn('watermark', engine._options('720', '/tmp', other, [], engine._Log(other))['format'])
 
     def test_a_cross_ip_file_is_a_redirect_and_cookies_wait_for_a_gated_reel(self):
         jid = web.new_job('https://www.facebook.com/watch/?v=1', '720', '203.0.113.81')
