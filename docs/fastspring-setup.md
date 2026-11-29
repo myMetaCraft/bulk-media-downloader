@@ -8,10 +8,10 @@ Prices:
 
 | Plan | Price | Suggested product path |
 |---|---|---|
-| Premium monthly | $8.00 USD every month | `premium-monthly` |
-| Premium yearly | $53.00 USD every year | `premium-yearly` |
+| Premium monthly | $28.00 USD every month | `premium-monthly` |
+| Premium yearly | $120.00 USD every year | `premium-yearly` |
 
-Twelve months at $8 would be $96. The yearly plan is $43 less. Both plans include 1,000 links each calendar month.
+Twelve months at $28 would be $336. The yearly plan is $120, which is $10 a month and a 64% saving. Monthly includes 500 links each calendar month. Yearly includes 350. After the limit you can download further, but with 100% ads.
 
 ## What FastSpring asks for before they approve a seller
 
@@ -36,8 +36,8 @@ In the FastSpring app:
 
 1. Open **Products** and create a subscription. Name it **Premium monthly**.
 2. Set the path to `premium-monthly` (or another path you will copy exactly into the env and into `site/config.js`).
-3. Price **$8.00 USD**. Billing interval **month**, length **1**. It renews until the customer cancels.
-4. Create a second subscription, **Premium yearly**. Path `premium-yearly`. Price **$53.00 USD**. Interval **year**, length **1**.
+3. Price **$28.00 USD**. Billing interval **month**, length **1**. It renews until the customer cancels.
+4. Create a second subscription, **Premium yearly**. Path `premium-yearly`. Price **$120.00 USD**. Interval **year**, length **1**.
 5. Do not add a third checkout button. Both products unlock the same Premium limits.
 
 ## Storefront

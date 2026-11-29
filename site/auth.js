@@ -70,8 +70,9 @@
     status.hidden = true;
     card.hidden = false;
     document.getElementById("account-email").textContent = body.email || "";
-    var plan = body.premium ? (body.plan === "yearly" ? "Premium yearly" : body.plan === "monthly" ? "Premium monthly" : "Premium") : "Free";
-    document.getElementById("account-plan").textContent = "Plan: " + plan;
+    var planName = body.premium ? (body.plan === "yearly" ? "Premium yearly" : body.plan === "monthly" ? "Premium monthly" : "Premium") : "Free";
+    var price = body.plan === "yearly" ? "$120/year" : body.plan === "monthly" ? "$28/month" : "";
+    document.getElementById("account-plan").textContent = "Plan: " + planName + (price ? " (" + price + ")" : "");
     var renew = document.getElementById("account-renew");
     if (body.premium && body.renews_at) renew.textContent = "Renews: " + body.renews_at.slice(0, 10);
     else if (!body.premium) renew.textContent = "No active subscription.";
@@ -80,12 +81,12 @@
     var notice = document.getElementById("account-notice");
     if (usage && body.premium) {
       var used = Number(body.links_this_month || 0);
-      var limit = Number(body.monthly_link_limit || 0);
-      usage.textContent = used.toLocaleString("en-US") + " / " + limit.toLocaleString("en-US") + " links this month";
+      var remaining = body.links_remaining != null ? Number(body.links_remaining) : Math.max(0, Number(body.monthly_link_limit || 0) - used);
+      usage.textContent = used.toLocaleString("en-US") + " used, " + remaining.toLocaleString("en-US") + " remaining";
     }
     if (notice && body.fair_use_reached) {
       notice.hidden = false;
-      notice.textContent = "You have used this month's " + Number(body.monthly_link_limit || 0).toLocaleString("en-US") + " Premium links. Downloads continue with free limits and the usual ads until the month resets (UTC).";
+      notice.textContent = "After this limit you can download further, but with 100% ads.";
     }
     var manage = document.getElementById("manage-sub");
     if (manage) {

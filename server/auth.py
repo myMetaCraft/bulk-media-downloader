@@ -211,11 +211,34 @@ def use_secure(headers):
     return os.environ.get('COOKIE_SECURE', '').strip() == '1'
 
 
-def monthly_link_limit():
+def _env_limit(name):
+    raw = os.environ.get(name, '').strip()
+    if not raw:
+        return None
     try:
-        return max(0, int(os.environ.get('PREMIUM_MONTHLY_LINK_LIMIT', '1000') or 1000))
+        return max(0, int(raw))
     except ValueError:
-        return 1000
+        return None
+
+
+def link_limit_for(plan):
+    """Links allowed this UTC month. Yearly and monthly caps differ. The old single cap still applies when the new vars are unset."""
+    if (plan or '').strip().lower() == 'yearly':
+        specific = _env_limit('PREMIUM_LINK_LIMIT_YEARLY')
+        default = 350
+    else:
+        specific = _env_limit('PREMIUM_LINK_LIMIT_MONTHLY')
+        default = 500
+    if specific is not None:
+        return specific
+    legacy = _env_limit('PREMIUM_MONTHLY_LINK_LIMIT')
+    if legacy is not None:
+        return legacy
+    return default
+
+
+def monthly_link_limit(plan='monthly'):
+    return link_limit_for(plan)
 
 
 def month_key(now=None):
@@ -270,11 +293,20 @@ def add_month_links(email, count, month=None):
 
 
 def fair_use(email, month=None):
-    limit = monthly_link_limit()
+    row = fastspring.premium_for_email(email) if email else None
+    plan = (row or {}).get('plan') or ''
+    limit = link_limit_for(plan)
     used = links_this_month(email, month) if email else 0
-    subscribed = bool(fastspring.premium_for_email(email)) if email else False
+    subscribed = bool(row)
     reached = subscribed and used >= limit
-    return {'used': used, 'limit': limit, 'reached': reached, 'subscribed': subscribed}
+    return {
+        'used': used,
+        'limit': limit,
+        'remaining': max(0, limit - used),
+        'reached': reached,
+        'subscribed': subscribed,
+        'plan': plan,
+    }
 
 
 def effective_tier(email):
@@ -295,6 +327,7 @@ def account_for(email):
         'premium': bool(row),
         'fair_use_reached': use['reached'],
         'links_this_month': use['used'],
+        'links_remaining': use['remaining'],
         'monthly_link_limit': use['limit'],
     }
     if row:

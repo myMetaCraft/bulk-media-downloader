@@ -661,12 +661,12 @@ def render(slug, p):
             {'@type': 'ListItem', 'position': 2, 'name': p['crumb'], 'item': url}]})
     if slug == '/pricing/':
         graph.append({'@type': 'Product', 'name': 'Bulk Media Downloader Premium',
-                      'description': 'Premium is for faster bulk downloads, higher quality, and more links per batch, with 50% fewer ads. $8 a month, or $53 a year.',
+                      'description': 'Premium is for faster bulk downloads, higher quality, and more links per batch, with 50% fewer ads. $28 a month, or $120 a year.',
                       'offers': [
-                          {'@type': 'Offer', 'name': 'Premium monthly', 'price': '8.00', 'priceCurrency': 'USD',
-                           'description': 'Premium billed every month at $8.'},
-                          {'@type': 'Offer', 'name': 'Premium yearly', 'price': '53.00', 'priceCurrency': 'USD',
-                           'description': 'Premium billed once a year at $53. Paying monthly would be $96.'},
+                          {'@type': 'Offer', 'name': 'Premium monthly', 'price': '28.00', 'priceCurrency': 'USD',
+                           'description': 'Premium billed every month at $28. 500 links each calendar month.'},
+                          {'@type': 'Offer', 'name': 'Premium yearly', 'price': '120.00', 'priceCurrency': 'USD',
+                           'description': 'Premium billed once a year at $120, which is $10 a month. Paying monthly would be $336, a 64% saving. 350 links each calendar month.'},
                       ]})
     ld = [{'@context': 'https://schema.org', '@graph': graph}]
     nav = ''.join(f'<a href="{s}" data-i18n="{k}">{esc(t)}</a>' for s, k, t in NAV)
@@ -1270,11 +1270,11 @@ landing('/dailymotion-downloader/', 'Dailymotion downloader',
          ('Paste up to 33 links', 'One per line.'),
          ('Download', 'Pick MP4 or MP3 and save one ZIP.')])
 
-page('/pricing/', 'Pricing: Free, or Premium at $8 a month or $53 a year',
-     'Free bulk video downloader, or Premium for $8 a month or $53 a year. Free is 33 links, 720p and 10 minutes. Premium is 100 links, 1080p, longer videos, 50% fewer ads, and 1,000 links a month.',
+page('/pricing/', 'Pricing: Free, or Premium at $28 a month or $120 a year',
+     'Free bulk video downloader, or Premium for $28 a month or $120 a year. Free is 33 links, 720p and 10 minutes. Premium is 100 links, 1080p, longer videos, and 50% fewer ads. Monthly includes 500 links a month. Yearly includes 350.',
      'Pricing', f"""
 <h1>Pricing</h1>
-<p class="lead">The downloader is free. Premium is for faster bulk downloads, higher quality, and more links per batch. It is $8 a month or $53 a year, with 50% fewer ads, up to 1,000 links each calendar month. Stripe processes the card.</p>
+<p class="lead">The downloader is free. Premium is for faster bulk downloads, higher quality, and more links per batch. It is $28 a month or $120 a year, with 50% fewer ads. Monthly includes 500 links each calendar month. Yearly includes 350. After the limit you can download further, but with 100% ads. Stripe processes the card.</p>
 <div class="plans">
   <div class="plan">
     <h2>Free</h2>
@@ -1290,8 +1290,9 @@ page('/pricing/', 'Pricing: Free, or Premium at $8 a month or $53 a year',
   </div>
   <div class="plan">
     <h2>Premium monthly</h2>
-    <p class="price">$8<span class="small"> / month</span></p>
+    <p class="price">$28<span class="small"> / month</span></p>
     <ul>
+      <li>500 links each calendar month</li>
       <li>100 links at once</li>
       <li>Video up to 1080p</li>
       <li>Videos up to 60 minutes</li>
@@ -1301,12 +1302,12 @@ page('/pricing/', 'Pricing: Free, or Premium at $8 a month or $53 a year',
     <p><button type="button" id="buy-monthly" disabled>Coming soon</button></p>
   </div>
   <div class="plan featured">
-    <h2>Premium yearly <span class="save">Save $43</span></h2>
-    <p class="price">$53<span class="small"> / year</span></p>
-    <p class="small">$4.42 a month, billed once a year. Paying $8 each month would be $96.</p>
+    <h2>Premium yearly <span class="save">Save 64%</span></h2>
+    <p class="price">$120<span class="small"> / year</span></p>
+    <p class="small">$10 a month, billed once a year. Paying $28 each month would be $336.</p>
     <ul>
-      <li>Same Premium limits as the monthly plan</li>
-      <li>100 links, 1080p, 60 minutes</li>
+      <li>350 links each calendar month</li>
+      <li>100 links at once, 1080p, 60 minutes</li>
       <li>50% fewer ads</li>
       <li>Your jobs run before free jobs</li>
     </ul>
@@ -1319,9 +1320,9 @@ page('/pricing/', 'Pricing: Free, or Premium at $8 a month or $53 a year',
 <p id="license-note" class="small" role="status"></p>
 </div>
 """, crumb='Pricing', faq=[
-    ('Is Premium for sale?', 'The price is $8 a month or $53 a year. The buttons say Coming soon until Stripe is configured on the server. The free downloader works without paying.'),
-    ('What does Premium change?', 'Faster bulk downloads, higher quality, and more links per batch: 100 links at once, video up to 1080p, videos up to 60 minutes, 50% fewer ads, and your batch runs ahead of free batches. Both plans include 1,000 links each calendar month (UTC). After that, downloads continue at the free limits, including the usual ads, until the month resets. Monthly and yearly are the same Premium.'),
-    ('Why is the yearly plan $53?', 'Twelve months at $8 would be $96. The yearly plan is $53, which is $43 less, about $4.42 a month.'),
+    ('Is Premium for sale?', 'The price is $28 a month or $120 a year. The buttons say Coming soon until Stripe is configured on the server. The free downloader works without paying.'),
+    ('What does Premium change?', 'Faster bulk downloads, higher quality, and more links per batch: 100 links at once, video up to 1080p, videos up to 60 minutes, 50% fewer ads, and your batch runs ahead of free batches. The monthly plan includes 500 links each calendar month (UTC). The yearly plan includes 350. YouTube, Instagram, TikTok, and the other supported sites stay available. After the limit you can download further, but with 100% ads.'),
+    ('Why is the yearly plan $120?', 'Twelve months at $28 would be $336. The yearly plan is $120, which is $10 a month and a 64% saving ($216 less).'),
     ('Who charges my card?', 'Stripe processes the card, tax, and the receipt. If the operator switches the server to FastSpring, FastSpring is the seller for that checkout instead. This site never sees the card number.'),
     ('How do I stay signed in?', 'After payment this browser is signed in automatically. On another device, open Sign in and enter the same email. The link in that email works once and expires in 15 minutes.'),
 ])
@@ -1401,18 +1402,18 @@ page('/terms/', 'Terms of use | Bulk Media Downloader', 'Terms of use: download 
 <p>{NAME} (the website and the Windows app) is free and provided as it is, without any warranty. We are not liable for any damage from using it, as far as the law allows.</p>
 <p>You may download only content you created, or content that is freely licensed so that you have the right to save it. You must follow the terms of the sites you download from. You are responsible for what you download and what you do with it. Do not use {NAME} to infringe anyone's copyright or other rights.</p>
 <p>The website is a convenience for small batches of public links: up to 33 at once, video up to 720p, and a limit on length and size. Auto also saves photos from posts and carousels when the site provides them. A link that fails does not cancel the others. Files are deleted from the server about one hour after the ZIP is ready. We can refuse or slow a visitor who sends too many links.</p>
-<p>Premium is an optional paid subscription for faster bulk downloads, higher quality, and more links per batch. It is $8 a month or $53 a year. Stripe processes the card. If the operator switches the server to FastSpring, FastSpring sells that checkout instead. While you are signed in, and within 1,000 links in the current calendar month (UTC), the website allows 100 links at once, up to 1080p, and about 60 minutes, shows about 50% fewer ads, and runs that batch ahead of free batches. After 1,000 links in that month, downloads continue at the free limits, including the usual ads, until the month resets. The subscription continues until you cancel it. Access ends when the payment provider tells us the subscription is canceled, unpaid, or refunded. The <a href="/refund/">refund policy</a> explains how to ask for a refund.</p>
+<p>Premium is an optional paid subscription for faster bulk downloads, higher quality, and more links per batch. It is $28 a month or $120 a year. Stripe processes the card. If the operator switches the server to FastSpring, FastSpring sells that checkout instead. While you are signed in, and within this calendar month's link allowance (500 on the monthly plan, 350 on the yearly plan, counted in UTC), the website allows 100 links at once, up to 1080p, and about 60 minutes, shows about 50% fewer ads, and runs that batch ahead of free batches. YouTube, Instagram, TikTok, and the other supported sites stay available. After the limit you can download further, but with 100% ads, until the month resets. The subscription continues until you cancel it. Access ends when the payment provider tells us the subscription is canceled, unpaid, or refunded. The <a href="/refund/">refund policy</a> explains how to ask for a refund.</p>
 <p>{NAME} is not affiliated with, endorsed by or sponsored by Instagram, Meta, TikTok, ByteDance, YouTube, Google, X, Pinterest or Reddit. Their names are trademarks of their owners and are used only to say which links the site can read.</p>
 <p>The software includes open-source components (yt-dlp, gallery-dl, FFmpeg, Deno, Python and others) under their own licenses; see NOTICE.txt.</p>
 </div>""", crumb='Terms')
 
 page('/refund/', 'Refund policy | Bulk Media Downloader',
-     'Refunds for Bulk Media Downloader Premium: $8 a month or $53 a year. Stripe processes the card. Ask within 14 days of a charge.',
+     'Refunds for Bulk Media Downloader Premium: $28 a month or $120 a year. Stripe processes the card. Ask within 14 days of a charge.',
      'Refund policy', f"""<h1>Refund policy</h1><div class="prose">
 <p>Updated {TODAY}.</p>
 <p>The free downloader costs nothing. This policy covers Premium only.</p>
 <h2>The price</h2>
-<p>Premium is for faster bulk downloads, higher quality, and more links per batch. It is $8 a month, or $53 a year. Twelve monthly payments would be $96, so the yearly plan is $43 less. Both plans include 1,000 links each calendar month (UTC). After that, downloads continue at the free limits until the month resets. Stripe processes the card, the tax, and the receipt. If the operator switches the server to FastSpring, FastSpring is the seller for that checkout instead. We never see or store the card number.</p>
+<p>Premium is for faster bulk downloads, higher quality, and more links per batch. It is $28 a month, or $120 a year. Twelve monthly payments would be $336, so the yearly plan is $10 a month and $216 less, a 64% saving. The monthly plan includes 500 links each calendar month (UTC). The yearly plan includes 350. After the limit you can download further, but with 100% ads, until the month resets. Stripe processes the card, the tax, and the receipt. If the operator switches the server to FastSpring, FastSpring is the seller for that checkout instead. We never see or store the card number.</p>
 <h2>Cancel</h2>
 <p>Sign in, open Account, and choose Manage subscription. That opens the Stripe customer portal. If FastSpring is the processor, use the link in the FastSpring receipt. Canceling stops the next charge. Premium keeps working until the processor tells our server the subscription is canceled or unpaid. After that this email no longer has Premium.</p>
 <h2>Refunds</h2>

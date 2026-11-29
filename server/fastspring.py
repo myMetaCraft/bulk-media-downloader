@@ -242,7 +242,8 @@ def handle_payload(payload):
                     order_id = _order_id(data, event_type)
                     reference = _order_reference(data, event_type, order_id)
                     if event_type in ACTIVATE:
-                        _activate(conn, _email(data), subscription_id, order_id, reference)
+                        _activate(conn, _email(data), subscription_id, order_id, reference,
+                                  plan=_plan_name(_products(data)))
                     elif event_type in REVOKE:
                         _revoke(conn, subscription_id, order_id, reference)
                 if event_id:
@@ -325,15 +326,30 @@ def revoke_customer(customer_id):
             conn.close()
 
 
-def reactivate_subscription(subscription_id):
+def _plan_name(products):
+    yearly = os.environ.get('FASTSPRING_PRODUCT_YEARLY', '').strip()
+    monthly = os.environ.get('FASTSPRING_PRODUCT_MONTHLY', '').strip()
+    if yearly and yearly in products:
+        return 'yearly'
+    if monthly and monthly in products:
+        return 'monthly'
+    return ''
+
+
+def reactivate_subscription(subscription_id, plan='', renews_at=''):
     if not subscription_id:
         return
     with _LOCK:
         conn = _connect()
         try:
             conn.execute(
-                "UPDATE licenses SET status = 'active', updated_at = ? WHERE subscription_id = ?",
-                (_now(), subscription_id))
+                """UPDATE licenses
+                   SET status = 'active',
+                       plan = CASE WHEN ? != '' THEN ? ELSE plan END,
+                       renews_at = CASE WHEN ? != '' THEN ? ELSE renews_at END,
+                       updated_at = ?
+                   WHERE subscription_id = ?""",
+                (plan, plan, renews_at, renews_at, _now(), subscription_id))
             conn.commit()
         finally:
             conn.close()

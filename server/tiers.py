@@ -23,9 +23,9 @@ PREMIUM = {
     'ads': True,
     'fewer_ads': True,
     'priority': True,
-    'price': '8',
-    'price_monthly': '8',
-    'price_yearly': '53',
+    'price': '28',
+    'price_monthly': '28',
+    'price_yearly': '120',
 }
 
 

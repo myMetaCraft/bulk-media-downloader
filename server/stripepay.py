@@ -14,8 +14,8 @@ from datetime import datetime, timezone
 
 import fastspring
 
-DEFAULT_PRICE_MONTHLY = 'price_1Uh8sXD4yx4F1IOBnxvOXzfa'
-DEFAULT_PRICE_YEARLY = 'price_1Uh9npD4yx4F1IOB6VTcKSk0'
+DEFAULT_PRICE_MONTHLY = 'price_1UhA2dD4yx4F1IOBP3bGgaXs'
+DEFAULT_PRICE_YEARLY = 'price_1UhA2eD4yx4F1IOBIK4UO1hX'
 LOOKUP_MONTHLY = 'bmd_premium_monthly'
 LOOKUP_YEARLY = 'bmd_premium_yearly'
 SUCCESS_URL = 'https://bulkmediadownloader.com/thanks/?session_id={CHECKOUT_SESSION_ID}'
@@ -173,9 +173,28 @@ def _iso(stamp):
         return ''
 
 
+def _plan_from_price(price):
+    """Monthly or yearly from the Stripe price id, then from its billing interval."""
+    if not isinstance(price, dict):
+        return ''
+    price_id = price.get('id') if isinstance(price.get('id'), str) else ''
+    if price_id and price_id == price_for('yearly'):
+        return 'yearly'
+    if price_id and price_id == price_for('monthly'):
+        return 'monthly'
+    recurring = price.get('recurring') if isinstance(price.get('recurring'), dict) else {}
+    interval = recurring.get('interval') if isinstance(recurring.get('interval'), str) else ''
+    if interval == 'year':
+        return 'yearly'
+    if interval == 'month':
+        return 'monthly'
+    return ''
+
+
 def _plan_and_renewal(obj):
     meta = obj.get('metadata') if isinstance(obj.get('metadata'), dict) else {}
-    plan = meta.get('plan') if isinstance(meta.get('plan'), str) else ''
+    meta_plan = meta.get('plan') if meta.get('plan') in ('monthly', 'yearly') else ''
+    plan = ''
     renews = _iso(obj.get('current_period_end'))
     lines = obj.get('lines') if isinstance(obj.get('lines'), dict) else {}
     data = lines.get('data') if isinstance(lines.get('data'), list) else []
@@ -184,15 +203,12 @@ def _plan_and_renewal(obj):
     sources = data or item_data
     if sources and isinstance(sources[0], dict):
         price = sources[0].get('price') if isinstance(sources[0].get('price'), dict) else {}
-        price_id = price.get('id') if isinstance(price.get('id'), str) else ''
-        if not plan:
-            if price_id == price_for('yearly'):
-                plan = 'yearly'
-            elif price_id == price_for('monthly'):
-                plan = 'monthly'
+        plan = _plan_from_price(price)
         period = sources[0].get('period') if isinstance(sources[0].get('period'), dict) else {}
         if not renews:
             renews = _iso(period.get('end'))
+    if not plan:
+        plan = meta_plan
     return plan, renews
 
 
@@ -238,7 +254,8 @@ def handle_event(event):
         if obj.get('status') in REVOKE_STATUS:
             fastspring.revoke_subscription(subscription)
         elif obj.get('status') in ('active', 'trialing'):
-            fastspring.reactivate_subscription(subscription)
+            plan, renews = _plan_and_renewal(obj)
+            fastspring.reactivate_subscription(subscription, plan=plan, renews_at=renews)
     elif event_type == 'charge.refunded':
         fastspring.revoke_customer(_id(obj.get('customer')))
     if event_id:

@@ -409,12 +409,12 @@ class StripeTest(unittest.TestCase):
     def test_checkout_form_uses_the_live_prices_and_success_url(self):
         pairs = dict(stripepay.checkout_pairs('monthly'))
         self.assertEqual(pairs['mode'], 'subscription')
-        self.assertEqual(pairs['line_items[0][price]'], 'price_1Uh8sXD4yx4F1IOBnxvOXzfa')
+        self.assertEqual(pairs['line_items[0][price]'], 'price_1UhA2dD4yx4F1IOBP3bGgaXs')
         self.assertEqual(pairs['allow_promotion_codes'], 'true')
         self.assertIn('{CHECKOUT_SESSION_ID}', pairs['success_url'])
         self.assertIn('pricing', pairs['cancel_url'])
         yearly = dict(stripepay.checkout_pairs('yearly'))
-        self.assertEqual(yearly['line_items[0][price]'], 'price_1Uh9npD4yx4F1IOB6VTcKSk0')
+        self.assertEqual(yearly['line_items[0][price]'], 'price_1UhA2eD4yx4F1IOBIK4UO1hX')
         os.environ['STRIPE_SECRET_KEY'] = 'sk_test_placeholder'
         try:
             class Resp:
@@ -501,6 +501,41 @@ class StripeTest(unittest.TestCase):
         self.assertEqual(code, 200)
         self.assertEqual(web.LICENSES.lookup(found['key']), 'free')
 
+    def test_price_interval_is_stored_as_the_plan(self):
+        code, _ = self._post({
+            'id': 'evt_plan_month',
+            'type': 'invoice.paid',
+            'data': {'object': {
+                'customer': 'cus_plan',
+                'subscription': 'sub_plan',
+                'customer_email': 'plan@example.com',
+                'lines': {'data': [{'price': {
+                    'id': 'price_1UhA2dD4yx4F1IOBP3bGgaXs',
+                    'recurring': {'interval': 'month'},
+                }, 'period': {'end': 1800000000}}]},
+            }},
+        })
+        self.assertEqual(code, 200)
+        self.assertEqual(fastspring.premium_for_email('plan@example.com')['plan'], 'monthly')
+        self.assertEqual(auth.link_limit_for('monthly'), 500)
+        code, _ = self._post({
+            'id': 'evt_plan_year',
+            'type': 'customer.subscription.updated',
+            'data': {'object': {
+                'id': 'sub_plan',
+                'status': 'active',
+                'customer': 'cus_plan',
+                'items': {'data': [{'price': {
+                    'id': 'price_1UhA2eD4yx4F1IOBIK4UO1hX',
+                    'recurring': {'interval': 'year'},
+                }}]},
+            }},
+        })
+        self.assertEqual(code, 200)
+        self.assertEqual(fastspring.premium_for_email('plan@example.com')['plan'], 'yearly')
+        self.assertEqual(auth.link_limit_for('yearly'), 350)
+        self.assertEqual(stripepay._plan_from_price({'id': 'price_other', 'recurring': {'interval': 'year'}}), 'yearly')
+
 
 class MagicLinkTest(unittest.TestCase):
     def test_no_enumeration_expiry_single_use_and_rate_limit(self):
@@ -546,65 +581,103 @@ class MagicLinkTest(unittest.TestCase):
         self.assertEqual(account['plan'], 'yearly')
         self.assertTrue(auth.use_secure({'X-Forwarded-Proto': 'https'}))
 
-    def test_fair_use_returns_free_limits_and_full_ads(self):
+    def test_each_plan_has_its_own_cap_and_over_cap_keeps_downloads(self):
         import urllib.error
         import urllib.request
-        previous = os.environ.get('PREMIUM_MONTHLY_LINK_LIMIT')
-        os.environ['PREMIUM_MONTHLY_LINK_LIMIT'] = '4'
+        saved = {name: os.environ.get(name) for name in (
+            'PREMIUM_LINK_LIMIT_MONTHLY', 'PREMIUM_LINK_LIMIT_YEARLY', 'PREMIUM_MONTHLY_LINK_LIMIT')}
+        os.environ.pop('PREMIUM_MONTHLY_LINK_LIMIT', None)
+        os.environ.pop('PREMIUM_LINK_LIMIT_MONTHLY', None)
+        os.environ.pop('PREMIUM_LINK_LIMIT_YEARLY', None)
+        self.assertEqual(auth.link_limit_for('monthly'), 500)
+        self.assertEqual(auth.link_limit_for('yearly'), 350)
+        os.environ['PREMIUM_MONTHLY_LINK_LIMIT'] = '9'
+        self.assertEqual(auth.link_limit_for('monthly'), 9)
+        self.assertEqual(auth.link_limit_for('yearly'), 9)
+        os.environ['PREMIUM_LINK_LIMIT_MONTHLY'] = '3'
+        os.environ['PREMIUM_LINK_LIMIT_YEARLY'] = '2'
         httpd = ThreadingHTTPServer(('127.0.0.1', 0), web.H)
         threading.Thread(target=httpd.serve_forever, daemon=True).start()
         try:
-            fastspring.issue_license('cap@example.com', 'sub_cap', plan='monthly', customer_id='cus_cap')
-            token = auth.start_session('cap@example.com')
-            cookie = f'{auth.COOKIE}={token}'
+            fastspring.issue_license('month@example.com', 'sub_month', plan='monthly', customer_id='cus_month')
+            fastspring.issue_license('year@example.com', 'sub_year', plan='yearly', customer_id='cus_year')
+            month_cookie = f'{auth.COOKIE}={auth.start_session("month@example.com")}'
+            year_cookie = f'{auth.COOKIE}={auth.start_session("year@example.com")}'
 
-            def call(method, path, body=None):
+            def call(cookie, method, path, body=None, who='203.0.113.91'):
                 data = json.dumps(body).encode() if body is not None else None
                 req = urllib.request.Request(
                     f'http://127.0.0.1:{httpd.server_address[1]}{path}', data=data, method=method,
-                    headers={'Cookie': cookie, 'Content-Type': 'application/json', 'X-Forwarded-For': '203.0.113.90'})
+                    headers={'Cookie': cookie, 'Content-Type': 'application/json', 'X-Forwarded-For': who})
                 try:
                     with urllib.request.urlopen(req) as r:
                         return r.status, json.loads(r.read().decode())
                 except urllib.error.HTTPError as e:
                     return e.code, json.loads(e.read().decode())
 
-            code, cfg = call('GET', '/api/config')
+            code, cfg = call(month_cookie, 'GET', '/api/config')
             self.assertEqual(code, 200)
             self.assertEqual(cfg['tier'], 'premium')
-            self.assertEqual(cfg['plans']['premium']['price_yearly'], '53')
-            code, created = call('POST', '/api/jobs', {'text': 'https://good.example/still-premium'})
+            self.assertEqual(cfg['plans']['premium']['price_monthly'], '28')
+            self.assertEqual(cfg['plans']['premium']['price_yearly'], '120')
+            code, created = call(month_cookie, 'POST', '/api/jobs', {'text': 'https://www.youtube.com/watch?v=stillpremium'})
             self.assertEqual(code, 200, created)
             self.assertEqual(web.JOBS[created['id']]['tier'], 'premium')
             self.assertEqual(web.JOBS[created['id']]['limits']['max_quality'], 1080)
-            self.assertEqual(auth.links_this_month('cap@example.com'), 1)
-            auth.add_month_links('cap@example.com', 3)
-            code, cfg = call('GET', '/api/config')
+            self.assertEqual(web.JOBS[created['id']]['items'][0]['platform'], 'youtube')
+            _, account = call(month_cookie, 'GET', '/api/account')
+            self.assertEqual(account['plan'], 'monthly')
+            self.assertEqual(account['links_this_month'], 1)
+            self.assertEqual(account['links_remaining'], 2)
+            self.assertEqual(account['monthly_link_limit'], 3)
+            self.assertFalse(account['fair_use_reached'])
+            auth.add_month_links('month@example.com', 2)
+            _, cfg = call(month_cookie, 'GET', '/api/config')
             self.assertEqual(cfg['tier'], 'free')
             self.assertEqual(cfg['max_quality'], '720')
             self.assertFalse(cfg['priority'])
-            account_code, account = call('GET', '/api/account')
-            self.assertEqual(account_code, 200)
+            _, account = call(month_cookie, 'GET', '/api/account')
             self.assertTrue(account['premium'])
             self.assertTrue(account['fair_use_reached'])
-            self.assertEqual(account['links_this_month'], 4)
-            self.assertEqual(account['monthly_link_limit'], 4)
-            too_many = '\n'.join(f'https://good.example/over-{i}' for i in range(4))
-            code, rejected = call('POST', '/api/jobs', {'text': too_many})
-            self.assertEqual(code, 400)
-            self.assertEqual(auth.links_this_month('cap@example.com'), 4)
-            code, created = call('POST', '/api/jobs', {'text': 'https://good.example/now-free'})
+            self.assertEqual(account['links_this_month'], 3)
+            self.assertEqual(account['links_remaining'], 0)
+            sites = '\n'.join([
+                'https://www.youtube.com/watch?v=overcap',
+                'https://www.instagram.com/p/overcap/',
+                'https://www.tiktok.com/@name/video/123',
+            ])
+            code, created = call(month_cookie, 'POST', '/api/jobs', {'text': sites}, who='203.0.113.92')
             self.assertEqual(code, 200, created)
             self.assertEqual(web.JOBS[created['id']]['tier'], 'free')
-            self.assertEqual(web.JOBS[created['id']]['limits']['max_quality'], 720)
-            self.assertEqual(auth.links_this_month('cap@example.com'), 5)
-            self.assertEqual(auth.links_this_month('cap@example.com', '2020-01'), 0)
+            self.assertEqual([it['platform'] for it in web.JOBS[created['id']]['items']], ['youtube', 'instagram', 'tiktok'])
+            self.assertEqual(auth.links_this_month('month@example.com'), 6)
+            too_many = '\n'.join(f'https://www.youtube.com/watch?v=nope{i}' for i in range(4))
+            code, _ = call(month_cookie, 'POST', '/api/jobs', {'text': too_many}, who='203.0.113.93')
+            self.assertEqual(code, 400)
+            self.assertEqual(auth.links_this_month('month@example.com'), 6)
+
+            code, created = call(year_cookie, 'POST', '/api/jobs', {'text': 'https://www.instagram.com/reel/yearly/'}, who='203.0.113.94')
+            self.assertEqual(code, 200, created)
+            self.assertEqual(web.JOBS[created['id']]['tier'], 'premium')
+            _, account = call(year_cookie, 'GET', '/api/account')
+            self.assertEqual(account['plan'], 'yearly')
+            self.assertEqual(account['monthly_link_limit'], 2)
+            self.assertEqual(account['links_remaining'], 1)
+            auth.add_month_links('year@example.com', 1)
+            _, cfg = call(year_cookie, 'GET', '/api/config', who='203.0.113.95')
+            self.assertEqual(cfg['tier'], 'free')
+            _, account = call(year_cookie, 'GET', '/api/account')
+            self.assertTrue(account['fair_use_reached'])
+            self.assertEqual(account['links_remaining'], 0)
+            self.assertEqual(account['links_this_month'], 2)
+            self.assertEqual(auth.links_this_month('year@example.com', '2020-01'), 0)
         finally:
             httpd.shutdown()
-            if previous is None:
-                os.environ.pop('PREMIUM_MONTHLY_LINK_LIMIT', None)
-            else:
-                os.environ['PREMIUM_MONTHLY_LINK_LIMIT'] = previous
+            for name, value in saved.items():
+                if value is None:
+                    os.environ.pop(name, None)
+                else:
+                    os.environ[name] = value
 
 
 if __name__ == '__main__':

@@ -1,14 +1,14 @@
 # Stripe setup
 
-Premium is for faster bulk downloads, higher quality, and more links per batch. It is $8 a month or $53 a year, up to 1,000 links each calendar month (UTC). Stripe processes the card. FastSpring stays in the code for later: set `PAYMENT_PROVIDER=fastspring` only after that application is approved. The default is `stripe`.
+Premium is for faster bulk downloads, higher quality, and more links per batch. It is $28 a month or $120 a year. The monthly plan includes 500 links each calendar month (UTC). The yearly plan includes 350. After the limit you can download further, but with 100% ads. Stripe processes the card. FastSpring stays in the code for later: set `PAYMENT_PROVIDER=fastspring` only after that application is approved. The default is `stripe`.
 
 The live product and prices already exist:
 
 | | |
 |---|---|
 | Product | `prod_Via2mY7R49zUvf` (Bulk Media Downloader Premium) |
-| Monthly | `price_1Uh8sXD4yx4F1IOBnxvOXzfa`, lookup key `bmd_premium_monthly`, $8, tax inclusive |
-| Yearly | `price_1Uh9npD4yx4F1IOB6VTcKSk0`, lookup key `bmd_premium_yearly`, $53, tax inclusive. The previous $28 price `price_1Uh8saD4yx4F1IOB8NNk98Q2` is archived |
+| Monthly | `price_1UhA2dD4yx4F1IOBP3bGgaXs`, lookup key `bmd_premium_monthly`, $28, tax inclusive. The previous $8 price is archived |
+| Yearly | `price_1UhA2eD4yx4F1IOBIK4UO1hX`, lookup key `bmd_premium_yearly`, $120, tax inclusive. The previous $53 and $28 prices are archived |
 
 Do not put the secret key in git, in `site/config.js`, or in this file.
 
@@ -23,7 +23,9 @@ STRIPE_WEBHOOK_SECRET=whsec_...
 LICENSE_DB_PATH=/data/licenses.sqlite
 ```
 
-Leave `STRIPE_PRICE_MONTHLY` and `STRIPE_PRICE_YEARLY` unset unless you replace the prices. The server looks up `bmd_premium_monthly` and `bmd_premium_yearly` first, and uses the price IDs above if the lookup fails. Set `PREMIUM_MONTHLY_LINK_LIMIT` only to change the 1,000 link fair-use cap.
+Leave `STRIPE_PRICE_MONTHLY` and `STRIPE_PRICE_YEARLY` unset unless you replace the prices. The server looks up `bmd_premium_monthly` and `bmd_premium_yearly` first, and uses the price IDs above if the lookup fails. The plan stored on the account comes from that Stripe price, or from the price interval when the id is not one of these two.
+
+`PREMIUM_LINK_LIMIT_MONTHLY` defaults to 500 and `PREMIUM_LINK_LIMIT_YEARLY` defaults to 350. Set either one to change that plan's cap. If a new variable is unset, `PREMIUM_MONTHLY_LINK_LIMIT` still applies to that plan.
 
 Mount a Railway volume at `/data` before the first real payment. Without it, a new deploy can delete the SQLite file, including subscriptions and sign-in sessions.
 
@@ -56,7 +58,7 @@ In Stripe, Settings, Billing, Customer portal, turn the portal on and allow cust
 3. Stripe sends them to `https://bulkmediadownloader.com/thanks/?session_id=...`.
 4. That page signs this browser in. The server ties Premium to the email when `checkout.session.completed` or `invoice.paid` arrives. No code is shown.
 5. On another device, Sign in emails a one-time link to that address.
-6. Account shows the plan, the renewal date, and links used this month (for example 312 / 1,000). After 1,000 links in the UTC month, downloads continue at the free limits, including the usual ads, until the month resets. Manage subscription opens the Stripe customer portal.
+6. Account shows the plan, the renewal date, and links used and remaining this month (for example 480 used, 20 remaining on the monthly plan). After the limit you can download further, but with 100% ads, until the UTC month resets. Manage subscription opens the Stripe customer portal.
 7. Cancel, an unpaid subscription, or a refund removes Premium from that email.
 
 ## Sign-in email
