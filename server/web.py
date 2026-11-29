@@ -40,6 +40,8 @@ MAX_LINKS = _int_env('MAX_LINKS', 33)
 KEEP = _int_env('KEEP_SECONDS', 3600)
 LINKS_PER_HOUR = _int_env('LINKS_PER_HOUR', 120)
 MAX_DURATION = _int_env('MAX_DURATION_SECONDS', 600)
+YOUTUBE_FREE_MAX_HEIGHT = _int_env('YOUTUBE_FREE_MAX_HEIGHT', 720)
+YOUTUBE_FREE_MAX_MB = _int_env('YOUTUBE_FREE_MAX_MB', 300)
 MAX_FILE_BYTES = _int_env('MAX_FILE_BYTES', 300_000_000)
 MAX_JOB_BYTES = _int_env('MAX_JOB_BYTES', 1_000_000_000)
 MAX_QUALITY = _int_env('MAX_QUALITY', 720)
@@ -453,11 +455,41 @@ def _boot_proxies():
 
 
 def quality_for(job, it):
-    """Free YouTube stays a 360p progressive file. HD is the merge job."""
-    quality = job['quality']
-    if it.get('platform') == 'youtube' and job.get('tier') != 'premium' and quality != 'audio':
-        return '360'
-    return quality
+    """Free YouTube stays at or under YOUTUBE_FREE_MAX_HEIGHT. Audio and other sites are unchanged."""
+    quality = str(job.get('quality') or '')
+    if it.get('platform') != 'youtube' or quality == 'audio' or job.get('tier') == 'premium':
+        return quality
+    cap = YOUTUBE_FREE_MAX_HEIGHT if YOUTUBE_FREE_MAX_HEIGHT in HEIGHTS else 720
+    try:
+        asked = int(quality)
+    except (TypeError, ValueError):
+        asked = cap
+    return str(min(asked, cap))
+
+
+def youtube_free_refusal(job, it, chosen, limits):
+    """A sentence when a free YouTube video is too long or too large to pull through the proxy. None otherwise."""
+    if it.get('platform') != 'youtube' or job.get('tier') == 'premium':
+        return None
+    limits = limits or {}
+    try:
+        duration = int((chosen or {}).get('duration') or 0)
+    except (TypeError, ValueError):
+        duration = 0
+    limit = int(limits.get('max_duration') or 0)
+    if limit and duration > limit:
+        mins = max(1, limit // 60)
+        return f'This YouTube video is longer than {mins} minutes. Free downloads stop at that length.'
+    if str(job.get('quality') or '') == 'audio':
+        return None
+    try:
+        size = int((chosen or {}).get('bytes') or 0)
+    except (TypeError, ValueError):
+        size = 0
+    max_bytes = max(0, int(YOUTUBE_FREE_MAX_MB)) * 1024 * 1024
+    if max_bytes and size > max_bytes:
+        return f'This YouTube video is larger than {YOUTUBE_FREE_MAX_MB} MB. Free downloads stop at that size.'
+    return None
 
 
 def _asset_url(job, it, index, asset):
@@ -509,6 +541,9 @@ def _run_item(job, it, kind):
             # A proxy-extracted URL can be tied to that proxy's address, so it is not reused for a direct visitor.
             if not proxy:
                 CACHE.put(key, chosen, extractcache.ttl_for(chosen, EXTRACT_CACHE_SECONDS))
+        refusal = youtube_free_refusal(job, it, chosen, limits)
+        if refusal:
+            raise RuntimeError(refusal)
         if chosen.get('title'):
             it['title'] = chosen['title']
         it['delivery'] = chosen['delivery']
@@ -763,6 +798,7 @@ def config_public(limits=None):
         'max_quality': str(cap),
         'qualities': [str(h) for h in HEIGHTS if h <= cap],
         'max_duration_seconds': limits['max_duration'],
+        'youtube_free_max_height': YOUTUBE_FREE_MAX_HEIGHT if YOUTUBE_FREE_MAX_HEIGHT in HEIGHTS else 720,
         'max_file_bytes': MAX_FILE_BYTES,
         'max_job_bytes': MAX_JOB_BYTES,
         'keep_seconds': KEEP,

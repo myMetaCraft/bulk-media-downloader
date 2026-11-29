@@ -114,7 +114,8 @@ STRINGS = {
         'links_label': 'Videos and photos from YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion and more',
         'links_ph': 'https://www.youtube.com/watch?v=...\nhttps://www.instagram.com/p/...\nhttps://www.pinterest.com/pin/...',
         'fmt_label': 'Format', 'q_label': 'Quality', 'fmt_auto': 'Auto (video or photos)', 'fmt_mp4': 'Video (MP4)', 'fmt_mp3': 'Audio (MP3)',
-        'q720': 'Up to 720p', 'q480': 'Up to 480p', 'q360': 'Up to 360p',
+        'q1080': 'Up to 1080p', 'q720': 'Up to 720p', 'q480': 'Up to 480p', 'q360': 'Up to 360p',
+        'yt_hd_note': 'YouTube above {n}p is for Premium.',
         'hint': 'Start with one link. Add link makes another row, up to 33. Pasting several links into one field splits them into rows. Auto saves the video, the photos, or both.',
         'path_direct': 'your browser', 'path_link': 'direct link', 'path_tunnel': 'streamed', 'path_server': 'server', 'path_mixed': 'browser + server',
         'building': 'Building the ZIP in your browser…', 'zip_fail': 'The ZIP could not be built in the browser. Try again.',
@@ -188,6 +189,7 @@ TOOL = """<div class="tool" id="tool">
     <select id="quality" data-i18n-label="q_label" aria-label="Quality"><option value="720" data-i18n="q720">Up to 720p</option><option value="480" data-i18n="q480">Up to 480p</option><option value="360" data-i18n="q360">Up to 360p</option></select>
     <button class="go" id="go" type="button" disabled data-i18n="download">Download</button>
   </div>
+  <p class="hint" id="yt-cap">YouTube above 720p is for Premium.</p>
   <div id="turnstile" hidden></div>
   <div class="err" id="err" role="alert"></div>
   <div class="hint" data-i18n="hint">Up to 33 links at once. Auto saves the video, the photos, or both. When a site allows it, the file downloads in your browser; otherwise the server streams or prepares it.</div>
@@ -562,6 +564,10 @@ TOOL_JS = r"""<script>
       sel.value = values.indexOf(cur) >= 0 ? cur : values[0];
     }
     if (cfg.turnstile_site_key) turnstileKey = cfg.turnstile_site_key;
+    if ($('yt-cap')) {
+      var cap = cfg.youtube_free_max_height || 720;
+      $('yt-cap').textContent = (t('yt_hd_note') || 'YouTube above {n}p is for Premium.').replace('{n}', cap);
+    }
     if (window.bmdApplyAdTier) window.bmdApplyAdTier(cfg.tier);
     if (cfg.max_duration_seconds) window.BMD_MAX_DURATION = cfg.max_duration_seconds;
     syncAdd();

@@ -161,6 +161,42 @@ def _header_map(entry):
     return headers
 
 
+def _media_bytes(entry, duration=0):
+    """Best size estimate for one format, in bytes. 0 when nothing is known."""
+    if not isinstance(entry, dict):
+        return 0
+    for key in ('filesize', 'filesize_approx'):
+        try:
+            size = int(entry.get(key) or 0)
+        except (TypeError, ValueError):
+            size = 0
+        if size > 0:
+            return size
+    try:
+        rate = float(entry.get('tbr') or 0)
+        length = float(entry.get('duration') or duration or 0)
+    except (TypeError, ValueError):
+        return 0
+    if rate > 0 and length > 0:
+        return int(rate * 1000 / 8 * length)
+    return 0
+
+
+def _choice_meta(info, entries):
+    try:
+        duration = int((info or {}).get('duration') or 0)
+    except (TypeError, ValueError):
+        duration = 0
+    total = 0
+    known = False
+    for entry in entries or []:
+        size = _media_bytes(entry, duration)
+        if size:
+            total += size
+            known = True
+    return {'duration': duration, 'bytes': total if known else 0}
+
+
 def _media_record(ydl, entry):
     """One progressive file plus the headers and session cookies yt-dlp would send."""
     media = _progressive(entry)
@@ -210,13 +246,13 @@ def video_choice(url, quality, proxy=None, match_filter=None, cookies=None):
                         found.append(record)
                     break
             if found:
-                return title, found, False
+                return title, found, False, _choice_meta(info, info.get('formats') or [])
         requested = [entry for entry in (info.get('requested_formats') or []) if entry]
         if len(requested) > 1 or quality == 'audio':
-            return title, [], True
+            return title, [], True, _choice_meta(info, requested or [info])
         if (info.get('vcodec') in ('png', 'webp', 'gif', 'mjpeg', 'none', None)
                 and (info.get('duration') or 0) < 1 and info.get('acodec') in (None, 'none', '')):
-            return title, [], False
+            return title, [], False, _choice_meta(info, [])
         record = _media_record(ydl, info)
         if not record and item['platform'] == 'instagram':
             for entry in info.get('formats') or []:
@@ -226,8 +262,8 @@ def video_choice(url, quality, proxy=None, match_filter=None, cookies=None):
                 if record:
                     break
         if not record:
-            return title, [], False
-        return title, [record], False
+            return title, [], False, _choice_meta(info, [])
+        return title, [record], False, _choice_meta(info, [info])
 
 
 def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
@@ -250,23 +286,32 @@ def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
         except Exception as error:
             print('images:', type(error).__name__, flush=True)
     medias = []
+    meta = {}
+
+    def _take(result):
+        if len(result) >= 4:
+            return result[0], result[1], result[2], result[3] or {}
+        return result[0], result[1], result[2], {}
+
     try:
-        title, medias, needs_server = video_choice(url, quality, proxy, match_filter, cookies=None)
+        title, medias, needs_server, meta = _take(video_choice(url, quality, proxy, match_filter, cookies=None))
     except Exception as error:
         video_error = error
         needs_server = False
         if cookies and _gated(error):
             try:
-                title, medias, needs_server = video_choice(url, quality, proxy, match_filter, cookies=cookies)
+                title, medias, needs_server, meta = _take(video_choice(url, quality, proxy, match_filter, cookies=cookies))
                 video_error = None
             except Exception as again:
                 video_error = again
                 medias = []
                 needs_server = False
     if needs_server and quality == 'audio':
-        return {'title': title, 'delivery': 'server', 'assets': [], 'reason': 'mp3'}
+        return {'title': title, 'delivery': 'server', 'assets': [], 'reason': 'mp3',
+                'duration': meta.get('duration') or 0, 'bytes': meta.get('bytes') or 0}
     if needs_server and not assets:
-        return {'title': title, 'delivery': 'server', 'assets': [], 'reason': 'merge'}
+        return {'title': title, 'delivery': 'server', 'assets': [], 'reason': 'merge',
+                'duration': meta.get('duration') or 0, 'bytes': meta.get('bytes') or 0}
     start = len(assets) + 1
     for offset, media in enumerate(medias):
         if isinstance(media, dict):
@@ -287,7 +332,8 @@ def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
         # Pictures can still go direct or through the tunnel. The video is merged on the server.
         for asset in assets:
             asset['delivery'] = _delivery_for(asset['upstream'])
-        return {'title': title, 'delivery': 'mixed', 'assets': assets, 'reason': 'merge', 'server_video': True}
+        return {'title': title, 'delivery': 'mixed', 'assets': assets, 'reason': 'merge', 'server_video': True,
+                'duration': meta.get('duration') or 0, 'bytes': meta.get('bytes') or 0}
     if not assets:
         if video_error:
             raise video_error
@@ -307,7 +353,8 @@ def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
         delivery = 'server'
     else:
         delivery = 'mixed'
-    return {'title': title, 'delivery': delivery, 'assets': assets, 'reason': ''}
+    return {'title': title, 'delivery': delivery, 'assets': assets, 'reason': '',
+            'duration': meta.get('duration') or 0, 'bytes': meta.get('bytes') or 0}
 
 
 def _delivery_for(url):
