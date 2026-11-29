@@ -299,6 +299,90 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(extract.classify(False, False, False), 'tunnel')
         self.assertEqual(extract.classify(True, True, False), 'server')
         self.assertEqual(extract.classify(True, False, True), 'tunnel')
+        self.assertEqual(extract.classify(False, False, False, True), 'link')
+        self.assertEqual(extract.classify(True, False, False, True), 'direct')
+
+    def test_free_youtube_is_a_progressive_360_and_other_sites_prefer_one_file(self):
+        item = {'url': 'https://www.youtube.com/watch?v=jNQXAC9IVRw', 'platform': 'youtube',
+                'title': '', 'error': '', 'percent': 0, 'files': []}
+        opts = engine._options('360', '/tmp', item, [], engine._Log(item))
+        self.assertEqual(opts['extractor_args']['youtube']['player_client'],
+                         ['web_embedded', 'mweb', 'tv', 'ios'])
+        self.assertTrue(opts['format'].startswith('18/'))
+        hd = engine._options('1080', '/tmp', item, [], engine._Log(item))
+        self.assertIn('bv*', hd['format'])
+        self.assertEqual(web.quality_for({'quality': '720', 'tier': 'free'}, item), '360')
+        self.assertEqual(web.quality_for({'quality': '1080', 'tier': 'premium'}, item), '1080')
+        facebook = dict(item, platform='facebook', url='https://www.facebook.com/watch/?v=1')
+        self.assertTrue(engine._options('720', '/tmp', facebook, [], engine._Log(facebook))['format'].startswith('hd/sd'))
+        tiktok = dict(item, platform='tiktok', url='https://www.tiktok.com/@name/video/1')
+        self.assertIn('watermark', engine._options('720', '/tmp', tiktok, [], engine._Log(tiktok))['format'])
+
+    def test_a_cross_ip_file_is_a_redirect_and_cookies_wait_for_a_gated_reel(self):
+        jid = web.new_job('https://www.facebook.com/watch/?v=1', '720', '203.0.113.81')
+        job = web.JOBS[jid]
+        it = job['items'][0]
+        it['state'] = 'done'
+        it['assets'] = [{
+            'name': 'hd.mp4', 'upstream': 'https://video.xx.fbcdn.net/v/hd.mp4',
+            'delivery': 'link', 'size': 10,
+        }]
+        it['delivery'] = 'link'
+        web._publish_assets(job, it)
+        self.assertTrue(it['links'][0]['url'].startswith('/go/'))
+        web._finish_if_done(job)
+        self.assertFalse(job['client_zip'])
+        self.assertIsNone(job.get('zip_error'))
+
+        calls = []
+        real_choice = extract.video_choice
+        real_access = extract.access
+
+        def gated(url, quality, proxy=None, match_filter=None, cookies=None):
+            calls.append(cookies)
+            if not cookies:
+                raise RuntimeError('Instagram sent an empty media response')
+            return 'reel', ['https://scontent.cdninstagram.com/v/reel.mp4'], False
+
+        extract.video_choice = gated
+        extract.access = lambda url, timeout=20: (True, True)
+        try:
+            with tempfile.NamedTemporaryFile() as cookies:
+                first = ORIG_PLAN('https://www.instagram.com/reel/AbCdEfGhIjK/', '720', False, None, cookies.name, None)
+                self.assertEqual(calls, [None, cookies.name])
+                self.assertEqual(first['assets'][0]['upstream'], 'https://scontent.cdninstagram.com/v/reel.mp4')
+                self.assertEqual(first['assets'][0]['delivery'], 'direct')
+            calls.clear()
+
+            def opened(url, quality, proxy=None, match_filter=None, cookies=None):
+                calls.append(cookies)
+                return 'reel', ['https://scontent.cdninstagram.com/v/reel.mp4'], False
+
+            extract.video_choice = opened
+            extract.access = lambda url, timeout=20: (False, True)
+            second = ORIG_PLAN('https://www.instagram.com/reel/public/', '720', False, None, '/tmp/does-not-exist-cookies', None)
+            self.assertEqual(calls, [None])
+            self.assertEqual(second['assets'][0]['delivery'], 'link')
+        finally:
+            extract.video_choice = real_choice
+            extract.access = real_access
+
+    def test_turnstile_is_required_only_after_the_hour_limit(self):
+        who = '203.0.113.82'
+        self.assertFalse(web.over_hour_limit(who, 1))
+        web.new_job('https://good.example/a\nhttps://good.example/b', '360', who)
+        web.new_job('https://good.example/c\nhttps://good.example/d', '360', who)
+        web.new_job('https://good.example/e', '360', who)
+        self.assertTrue(web.over_hour_limit(who, 1))
+        web.TURNSTILE_SECRET = ''
+        with self.assertRaises(PermissionError):
+            web.new_job('https://good.example/f', '360', who)
+        web.TURNSTILE_SECRET = 'test-secret'
+        try:
+            self.assertIsNotNone(web.verify_turnstile('', who))
+            web.new_job('https://good.example/f', '360', who, over_limit_ok=True)
+        finally:
+            web.TURNSTILE_SECRET = ''
 
     def _file_download(self, item, quality, folder, overrides=None):
         path = os.path.join(folder, 'clip.mp4')

@@ -64,7 +64,7 @@ Set these on the Railway service. Nothing below has to be set for a normal free-
 | `PROXY_URL_CHEAP` | unset | optional HTTP proxy. Tried after a direct lookup is blocked. Media uses it only if a direct download of that result fails |
 | `PROXY_URL_RESIDENTIAL` | unset | optional second proxy, only after the cheap one fails, and only for platforms in `PROXY_PLATFORMS` |
 | `PROXY_PLATFORMS` | `instagram,youtube` | which platforms may fall through to the residential proxy |
-| `EXTRACT_CACHE_SECONDS` | `600` | remember a successful lookup. Shorter when the media URL has an `expire` timestamp |
+| `EXTRACT_CACHE_SECONDS` | `600` | remember a successful lookup, and never longer than the media URL's `expire` timestamp |
 | `LICENSES` | unset | extra premium tokens, or `token:premium`. Keys issued by FastSpring are stored separately |
 | `FASTSPRING_STORE` | unset | popup storefront path. Also put it in `site/config.js`. The server repeats it on `/api/config` and does not treat it as a secret |
 | `FASTSPRING_PRODUCT_MONTHLY` | unset | product path for Premium at $28 a month. Empty with the yearly path also empty accepts any product |
@@ -89,9 +89,10 @@ Stripe setup is in `docs/stripe-setup.md`. FastSpring, kept for later, is in `do
 | `PREMIUM_MAX_LINKS` | `100` | Premium batch size |
 | `PREMIUM_MAX_QUALITY` | `1080` | Premium height cap |
 | `PREMIUM_MAX_DURATION` | `3600` | Premium length cap, in seconds |
-| `COOKIES_FILE` | unset | path to a Netscape cookies file inside the container, if you have one |
-| `TURNSTILE_SECRET` | unset | when set, `POST /api/jobs` requires a Cloudflare Turnstile token |
-| `TURNSTILE_SITE_KEY` | unset | returned by `/api/config` so the page can show the widget. Public, not a secret |
+| `COOKIES_FILE` | unset | Netscape cookies file. Used only after an anonymous Instagram lookup is refused |
+| `BGUTIL_SERVER_HOME` | `/opt/bgutil-ytdlp-pot-provider/server` | free local PO-token helper for YouTube. Used when that directory exists. No account |
+| `TURNSTILE_SECRET` | unset | when set, a Turnstile token is required only after the per-address hour limit. Off when unset |
+| `TURNSTILE_SITE_KEY` | unset | public site key returned by `/api/config`. The widget stays hidden until the hour limit asks for it |
 | `TURNSTILE_HOSTNAMES` | `bulkmediadownloader.com,www.bulkmediadownloader.com` | hostnames accepted from siteverify |
 | `YTDLP_UPDATE` | `1` | `0` skips the PyPI check. The image already installs a current yt-dlp, and the process checks again on startup and every `YTDLP_UPDATE_HOURS` (default 12, `0` disables the repeat) |
 | `BUCKET`, `ENDPOINT`, `ACCESS_KEY_ID`, `SECRET_ACCESS_KEY` | unset | optional S3-compatible bucket (Railway storage). Without it the server sends the ZIP itself |

@@ -19,7 +19,7 @@ def ttl_for(plan, default_seconds, now=None):
     expiries = []
     for asset in plan.get('assets') or []:
         query = parse_qs(urlparse(asset.get('upstream') or '').query)
-        for name in ('expire', 'expires', 'expiry'):
+        for name in ('expire', 'expires', 'expiry', 'e'):
             raw = (query.get(name) or [None])[0]
             if not raw:
                 continue

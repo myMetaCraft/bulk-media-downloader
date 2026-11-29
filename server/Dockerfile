@@ -10,6 +10,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg curl unz
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
+# Free local PO-token helper (bgutil). The plugin is the pip package above.
+# Deno is already in this image. If the helper's install step fails, YouTube still runs.
+RUN curl -fsSL -o /tmp/bgutil.tar.gz https://github.com/Brainicism/bgutil-ytdlp-pot-provider/archive/refs/tags/2.0.2.tar.gz \
+ && mkdir -p /opt/bgutil-ytdlp-pot-provider \
+ && tar -xzf /tmp/bgutil.tar.gz -C /opt/bgutil-ytdlp-pot-provider --strip-components=1 \
+ && rm /tmp/bgutil.tar.gz \
+ && (cd /opt/bgutil-ytdlp-pot-provider/server && deno install --allow-scripts=npm:canvas --frozen \
+     || echo 'PO token helper was not installed; YouTube extraction continues without it')
 COPY engine.py photos.py extract.py extractcache.py proxycount.py tiers.py fastspring.py stripepay.py auth.py mailer.py web.py updater.py ./
 ENV PYTHONUNBUFFERED=1
 CMD ["python", "web.py"]

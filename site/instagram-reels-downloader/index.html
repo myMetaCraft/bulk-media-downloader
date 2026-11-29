@@ -221,7 +221,7 @@ html.ads-fewer [data-ad="banner-rect"],html.ads-fewer [data-ad="banner-native"]{
 
 <script>
 (function () {
-  var STR = {"nav_home":"Home","nav_yt":"YouTube","nav_ig":"Instagram","nav_tt":"TikTok","nav_fb":"Facebook","nav_reels":"Instagram Reels","nav_photos":"Instagram photos","nav_tiktok":"TikTok","nav_shorts":"YouTube Shorts","nav_videos":"YouTube videos","nav_privacy":"Privacy","nav_terms":"Terms","end_h_tool":"Paste the links. Get the files.","end_h_plain":"Paste the links. Get the files.","end_btn":"Open the downloader","footer_note":"Download only what you created or have permission to use. Bulk Media Downloader is not affiliated with Instagram, Meta, TikTok, YouTube, X, Facebook, Pinterest or Reddit; their names are used only to say which links the site reads.","ad_label":"Advertisement","ad_title":"Advertisement","continue_zip":"Continue to ZIP","links_label":"Videos and photos from YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion and more","links_ph":"https://www.youtube.com/watch?v=...\nhttps://www.instagram.com/p/...\nhttps://www.pinterest.com/pin/...","fmt_label":"Format","q_label":"Quality","fmt_auto":"Auto (video or photos)","fmt_mp4":"Video (MP4)","fmt_mp3":"Audio (MP3)","q720":"Up to 720p","q480":"Up to 480p","q360":"Up to 360p","hint":"Start with one link. Add link makes another row, up to 33. Pasting several links into one field splits them into rows. Auto saves the video, the photos, or both.","path_direct":"your browser","path_tunnel":"streamed","path_server":"server","path_mixed":"browser + server","building":"Building the ZIP in your browser…","zip_fail":"The ZIP could not be built in the browser. Try again.","kinds_empty":"links. Add one below.","download":"Download","add_link":"+ Add link","paste_link":"Paste","remove_link":"Remove","link_label":"Link {n}","paste_label":"Paste into link {n}","remove_label":"Remove link {n}","one_link":"link","few_links":"links","many_links":"links","over_max":"Up to {n} at once here.","name_instagram":"Instagram","name_tiktok":"TikTok","name_youtube":"YouTube","name_x":"X","name_facebook":"Facebook","name_vimeo":"Vimeo","name_other":"Link","state_queued":"queued","state_extracting":"checking","state_downloading":"downloading","state_done":"done","state_error":"error","of":"of","done_word":"done","keep_open":"Keep this page open.","packing":"Preparing the ZIP…","downloaded_hour":"downloaded. Available for one hour.","nothing":"Nothing could be downloaded from these links.","zip_btn":"Download all (ZIP)","server_down":"The server did not answer. Please try again.","turnstile_wait":"Confirm the check above, then press Download.","name_pinterest":"Pinterest","name_reddit":"Reddit","name_dailymotion":"Dailymotion","name_imgur":"Imgur","name_flickr":"Flickr","name_wikimedia":"Wikimedia"};
+  var STR = {"nav_home":"Home","nav_yt":"YouTube","nav_ig":"Instagram","nav_tt":"TikTok","nav_fb":"Facebook","nav_reels":"Instagram Reels","nav_photos":"Instagram photos","nav_tiktok":"TikTok","nav_shorts":"YouTube Shorts","nav_videos":"YouTube videos","nav_privacy":"Privacy","nav_terms":"Terms","end_h_tool":"Paste the links. Get the files.","end_h_plain":"Paste the links. Get the files.","end_btn":"Open the downloader","footer_note":"Download only what you created or have permission to use. Bulk Media Downloader is not affiliated with Instagram, Meta, TikTok, YouTube, X, Facebook, Pinterest or Reddit; their names are used only to say which links the site reads.","ad_label":"Advertisement","ad_title":"Advertisement","continue_zip":"Continue to ZIP","links_label":"Videos and photos from YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion and more","links_ph":"https://www.youtube.com/watch?v=...\nhttps://www.instagram.com/p/...\nhttps://www.pinterest.com/pin/...","fmt_label":"Format","q_label":"Quality","fmt_auto":"Auto (video or photos)","fmt_mp4":"Video (MP4)","fmt_mp3":"Audio (MP3)","q720":"Up to 720p","q480":"Up to 480p","q360":"Up to 360p","hint":"Start with one link. Add link makes another row, up to 33. Pasting several links into one field splits them into rows. Auto saves the video, the photos, or both.","path_direct":"your browser","path_link":"direct link","path_tunnel":"streamed","path_server":"server","path_mixed":"browser + server","building":"Building the ZIP in your browser…","zip_fail":"The ZIP could not be built in the browser. Try again.","kinds_empty":"links. Add one below.","download":"Download","add_link":"+ Add link","paste_link":"Paste","remove_link":"Remove","link_label":"Link {n}","paste_label":"Paste into link {n}","remove_label":"Remove link {n}","one_link":"link","few_links":"links","many_links":"links","over_max":"Up to {n} at once here.","name_instagram":"Instagram","name_tiktok":"TikTok","name_youtube":"YouTube","name_x":"X","name_facebook":"Facebook","name_vimeo":"Vimeo","name_other":"Link","state_queued":"queued","state_extracting":"checking","state_downloading":"downloading","state_done":"done","state_error":"error","of":"of","done_word":"done","keep_open":"Keep this page open.","packing":"Preparing the ZIP…","downloaded_hour":"downloaded. Available for one hour.","nothing":"Nothing could be downloaded from these links.","zip_btn":"Download all (ZIP)","server_down":"The server did not answer. Please try again.","turnstile_wait":"Confirm the check above, then press Download.","name_pinterest":"Pinterest","name_reddit":"Reddit","name_dailymotion":"Dailymotion","name_imgur":"Imgur","name_flickr":"Flickr","name_wikimedia":"Wikimedia"};
   window.bmdT = function (k) { return STR[k] || ''; };
   function apply() {
     document.documentElement.lang = 'en';
@@ -258,7 +258,11 @@ html.ads-fewer [data-ad="banner-rect"],html.ads-fewer [data-ad="banner-native"]{
   function once(url, path, opt) {
     return fetch(url + path, opt).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) {
-        if (!r.ok) throw new Error(j.error || t('server_down'));
+        if (!r.ok) {
+          var err = new Error(j.error || t('server_down'));
+          err.turnstile = !!j.turnstile_required;
+          throw err;
+        }
         return j;
       });
     });
@@ -461,6 +465,7 @@ html.ads-fewer [data-ad="banner-rect"],html.ads-fewer [data-ad="banner-native"]{
         return;
       }
       item.links.forEach(function (link, index) {
+        if ((link.delivery || item.delivery) === 'link') return;
         chain = chain.then(function () {
           return fetchBytes(link).catch(function () {
             if ((link.delivery || item.delivery) !== 'direct') throw new Error(t('zip_fail'));
@@ -489,6 +494,7 @@ html.ads-fewer [data-ad="banner-rect"],html.ads-fewer [data-ad="banner-native"]{
   function renderJob() {
     var box = $('res'); box.hidden = false; box.replaceChildren();
     var ok = job.items.filter(function (i) { return normState(i.state) === 'done' && i.links && i.links.length; }).length;
+    var fileCount = job.items.reduce(function (sum, i) { return sum + ((i.links && i.links.length) || 0); }, 0);
     if (job.done && (job.client_zip || job.zip)) {
       var z = el('div', 'zip'), b = el('button', '', t('zip_btn'));
       b.type = 'button';
@@ -496,9 +502,9 @@ html.ads-fewer [data-ad="banner-rect"],html.ads-fewer [data-ad="banner-native"]{
       z.append(b);
       z.append(el('span', '', ok + ' ' + t('of') + ' ' + job.items.length + ' ' + t('downloaded_hour')));
       box.append(z);
-    } else if (job.done) {
+    } else if (job.done && !fileCount) {
       box.append(el('div', 'e', job.zip_error || t('nothing')));
-    } else {
+    } else if (!job.done) {
       var msg = (job.phase === 'packing' ? t('packing') : t('keep_open'));
       box.append(el('div', 'small', ok + ' ' + t('of') + ' ' + job.items.length + ' ' + t('done_word') + '. ' + msg));
     }
@@ -509,6 +515,20 @@ html.ads-fewer [data-ad="banner-rect"],html.ads-fewer [data-ad="banner-native"]{
       what.append(el('div', 't', i.title || i.url));
       if (st === 'downloading' || st === 'extracting') { var bar = el('div', 'bar'), fill = el('i'); fill.style.width = Math.max(4, i.percent || 8) + '%'; bar.append(fill); what.append(bar); }
       if (i.error) what.append(el('div', 'e', i.error));
+      if (i.links && i.links.length) {
+        var files = el('div', 'files');
+        i.links.forEach(function (link) {
+          var a = document.createElement('a');
+          a.href = full(link.url);
+          a.textContent = link.name || 'Download';
+          if ((link.delivery || i.delivery) === 'link') {
+            a.setAttribute('download', link.name || 'download');
+            a.rel = 'noopener';
+          }
+          files.appendChild(a);
+        });
+        what.append(files);
+      }
       row.append(what);
       var label = st === 'downloading' && i.percent ? (i.percent + '%') : (t('state_' + st) || st);
       if (st === 'done' && i.delivery) label += ' · ' + pathText(i.delivery);
@@ -520,9 +540,26 @@ html.ads-fewer [data-ad="banner-rect"],html.ads-fewer [data-ad="banner-native"]{
     call('/api/jobs/' + job.id).then(function (j) { job = j; renderJob(); count(); if (!j.done) timer = setTimeout(poll, 1500); })
       .catch(function (e) { $('err').textContent = e.message; timer = setTimeout(poll, 4000); });
   }
+  var turnstileShown = false;
   function token() {
-    if (!turnstileKey || !window.turnstile) return '';
+    if (!turnstileShown || !turnstileKey || !window.turnstile) return '';
     try { return turnstile.getResponse() || ''; } catch (e) { return ''; }
+  }
+  function showTurnstile() {
+    if (!turnstileKey) return;
+    turnstileShown = true;
+    var box = $('turnstile');
+    if (!box || box.childNodes.length) { if (box) box.hidden = false; return; }
+    var s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+    s.async = true; s.defer = true;
+    document.head.appendChild(s);
+    var w = document.createElement('div');
+    w.className = 'cf-turnstile';
+    w.setAttribute('data-sitekey', turnstileKey);
+    w.setAttribute('data-action', 'download');
+    box.hidden = false;
+    box.appendChild(w);
   }
   $('format').addEventListener('change', syncFormat);
   $('add-link').onclick = function () {
@@ -533,7 +570,7 @@ html.ads-fewer [data-ad="banner-rect"],html.ads-fewer [data-ad="banner-native"]{
   };
   $('go').onclick = function () {
     $('err').textContent = ''; clearTimeout(timer);
-    if (turnstileKey && !token()) { $('err').textContent = t('turnstile_wait'); return; }
+    if (turnstileShown && !token()) { $('err').textContent = t('turnstile_wait'); return; }
     if (window.bmdMaybePopunder) window.bmdMaybePopunder();
     $('go').disabled = true;
     var body = {text: fieldText(), format: $('format').value, quality: $('quality').value, turnstile: token()};
@@ -543,7 +580,10 @@ html.ads-fewer [data-ad="banner-rect"],html.ads-fewer [data-ad="banner-native"]{
         if (window.turnstile && turnstileKey) { try { turnstile.reset(); } catch (e) {} }
         renderJob(); poll();
       })
-      .catch(function (e) { $('err').textContent = e.message; job = null; count(); });
+      .catch(function (e) {
+        if (e.turnstile) showTurnstile();
+        $('err').textContent = e.message; job = null; count();
+      });
   };
   call('/api/config').then(function (cfg) {
     if (cfg.max_links) MAX = cfg.max_links;
@@ -558,19 +598,7 @@ html.ads-fewer [data-ad="banner-rect"],html.ads-fewer [data-ad="banner-native"]{
       var values = [].map.call(sel.options, function (o) { return o.value; });
       sel.value = values.indexOf(cur) >= 0 ? cur : values[0];
     }
-    if (cfg.turnstile_site_key) {
-      turnstileKey = cfg.turnstile_site_key;
-      var s = document.createElement('script');
-      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
-      s.async = true; s.defer = true;
-      document.head.appendChild(s);
-      var w = document.createElement('div');
-      w.className = 'cf-turnstile';
-      w.setAttribute('data-sitekey', turnstileKey);
-      w.setAttribute('data-action', 'download');
-      $('turnstile').hidden = false;
-      $('turnstile').appendChild(w);
-    }
+    if (cfg.turnstile_site_key) turnstileKey = cfg.turnstile_site_key;
     if (window.bmdApplyAdTier) window.bmdApplyAdTier(cfg.tier);
     if (cfg.max_duration_seconds) window.BMD_MAX_DURATION = cfg.max_duration_seconds;
     syncAdd();
