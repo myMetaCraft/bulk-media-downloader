@@ -619,13 +619,21 @@ def render(slug, p):
         graph.append({'@type': 'WebApplication', '@id': DOMAIN + '/#webapp', 'name': NAME, 'url': DOMAIN + '/',
                       'applicationCategory': 'MultimediaApplication', 'operatingSystem': 'Any',
                       'browserRequirements': 'Requires JavaScript. Works in a phone or computer browser.',
-                      'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
-                      'description': 'Paste up to 33 public links and download the videos and photos as one ZIP.'})
-        steps = p.get('howto') or [
-            ('Copy the links', 'On the site the video is on, use Share and Copy link.'),
-            ('Add each link', 'Press Add link for each address, or paste several links into one field and they split into rows.'),
-            ('Download one ZIP', 'Choose Auto, MP4, or MP3. Your browser saves the ZIP.'),
-        ]
+                      'offers': [
+                          {'@type': 'Offer', 'name': 'Free', 'price': '0', 'priceCurrency': 'USD',
+                           'description': 'Up to 33 links at once, video up to 720p, about 10 minutes.'},
+                          {'@type': 'Offer', 'name': 'Premium monthly', 'price': '28.00', 'priceCurrency': 'USD',
+                           'description': '$28 a month. 500 links each calendar month, up to 100 at once, up to 1080p.'},
+                          {'@type': 'Offer', 'name': 'Premium yearly', 'price': '120.00', 'priceCurrency': 'USD',
+                           'description': '$120 a year. Same 500 links each calendar month as the monthly plan.'},
+                      ],
+                      'description': 'Paste public links and download the videos and photos as one ZIP.'})
+    steps = p.get('howto') or ([
+        ('Copy the links', 'On the site the video is on, use Share and Copy link.'),
+        ('Add each link', 'Press Add link for each address, or paste several links into one field and they split into rows.'),
+        ('Download one ZIP', 'Choose Auto, MP4, or MP3. Your browser saves the ZIP.'),
+    ] if p.get('tool') else None)
+    if steps:
         graph.append({'@type': 'HowTo', 'name': re.sub('<[^>]+>', '', p['h1'] or p['title']),
                       'totalTime': 'PT2M', 'tool': {'@type': 'HowToTool', 'name': NAME},
                       'step': [{'@type': 'HowToStep', 'position': i, 'name': name, 'text': text}
@@ -777,8 +785,9 @@ page('/', 'Bulk Video Downloader: Download Multiple Videos at Once',
 {plat('Reddit', 'Videos, images and galleries.', ['Video', 'Photo'], '/reddit-downloader/')}
 {plat('Vimeo', 'Public videos.', ['Video'], '/vimeo-downloader/')}
 {plat('Dailymotion', 'Public videos.', ['Video'], '/dailymotion-downloader/')}
-{plat('Other sites', 'Imgur, Flickr, Tumblr and other links yt-dlp or gallery-dl can read.', ['Video', 'Photo'])}
+{plat('Other sites', 'Wikimedia, Imgur, Flickr, and other public links the downloader can read.', ['Video', 'Photo'])}
 </div>
+__HOWTO_LINKS__
 {RELATED}
 """, tool=True, howto=[
     ('Copy the links', 'Use Share and Copy link on YouTube, Instagram, TikTok, Facebook, X, Pinterest, or Reddit.'),
@@ -1356,7 +1365,161 @@ page('/refund/', 'Refund policy | Bulk Media Downloader',
 </div>""", crumb='Refunds')
 
 
+HOWTOS = [
+    ('youtube', 'YouTube', '/youtube-downloader/',
+     'public videos and Shorts as MP4, or the sound as MP3',
+     'On YouTube, open the video or Short, tap Share, then Copy link. A youtube.com/shorts link works.',
+     'The page saves the video or the audio. It does not also save a still image from the player.'),
+    ('instagram', 'Instagram', '/instagram-downloader/',
+     'public Reels, video posts, single photos, and carousel slides',
+     'On Instagram, open the Reel or post, tap the paper plane or the three dots, then Copy link.',
+     'A video becomes an MP4. A photo becomes a picture. A carousel becomes one file per slide. Private accounts and Stories are skipped.'),
+    ('tiktok', 'TikTok', '/tiktok-downloader/',
+     'public videos as MP4, the sound as MP3, or a photo slideshow as pictures',
+     'On TikTok, tap Share, then Copy link. Short vm.tiktok.com links work.',
+     'The downloader asks TikTok for the file the player uses, which is often the copy without the logo. If TikTok only offers the logo version, that is the file you get.'),
+    ('facebook', 'Facebook', '/facebook-downloader/',
+     'public videos as MP4 and public photo posts as pictures',
+     'On Facebook, open a public video or photo post, tap Share, then Copy link.',
+     'A video that only appears after you log in cannot be saved. This page does not log in and does not download Stories.'),
+    ('x', 'X', '/twitter-downloader/',
+     'public videos and images',
+     'On X, open the post, tap Share, then Copy link. twitter.com and x.com links both work.',
+     'Protected accounts and posts that only appear when you are logged in cannot be saved.'),
+    ('pinterest', 'Pinterest', '/pinterest-downloader/',
+     'public pins with a picture, a carousel, or a video',
+     'On Pinterest, open the pin, tap Share, then Copy link.',
+     'A picture pin is saved as an image. A video pin is saved as MP4 when Pinterest shows it without a login.'),
+    ('reddit', 'Reddit', '/reddit-downloader/',
+     'public videos, images, and galleries',
+     'On Reddit, open the post, tap Share, then Copy link.',
+     'A gallery becomes one picture per image. A video becomes MP4. Private communities are skipped.'),
+    ('vimeo', 'Vimeo', '/vimeo-downloader/',
+     'public videos as MP4 or MP3',
+     'On Vimeo, open the video, use Share, then Copy link.',
+     'The page saves the video or the audio. It does not also save a still image from the player. A video that requires a Vimeo login is skipped.'),
+    ('dailymotion', 'Dailymotion', '/dailymotion-downloader/',
+     'public videos as MP4 or MP3',
+     'On Dailymotion, open the video, use Share, then Copy link.',
+     'The page saves the video or the audio. It does not also save a still image from the player. Age-restricted videos that need a login are skipped.'),
+    ('wikimedia', 'Wikimedia', '/',
+     'public Wikimedia files, including Commons photos',
+     'On Wikimedia Commons, open the file page and copy the page link.',
+     'Auto mode saves the picture when the file is an image. A video file is saved as video. Use only files you have the right to keep.'),
+    ('imgur', 'Imgur', '/',
+     'public Imgur images, albums, and videos',
+     'On Imgur, open the image or album and copy the link from the address bar.',
+     'An album becomes one file per image. A video becomes MP4 when Imgur shows it without a login.'),
+    ('flickr', 'Flickr', '/',
+     'public Flickr photos',
+     'On Flickr, open the photo and copy the page link.',
+     'Auto mode saves the picture Flickr shows to visitors who are not logged in. Private photos are skipped.'),
+]
+
+HOWTO_LINKS = '<h2>How to download a list</h2><p>The steps are the same tool on this page. Each guide is short and names what that site can save.</p><ul class="related">' + ''.join(
+    f'<li><a href="/how-to/{slug}/">How to download multiple {name} {"files" if slug in ("wikimedia", "imgur", "flickr") else "videos"} at once</a></li>'
+    for slug, name, *_ in HOWTOS) + '</ul><p><a href="/faq/">Read the FAQ</a>.</p>'
+
+
+def _howto_pages():
+    for slug, name, downloader, saves, copy, extra in HOWTOS:
+        noun = 'files' if slug in ('wikimedia', 'imgur', 'flickr') else 'videos'
+        title = f'How to download multiple {name} {noun} at once'
+        desc = f'How to download multiple {name} {noun} at once. Paste the links on Bulk Media Downloader and save one ZIP. {saves[0].upper() + saves[1:]}.'
+        steps = [
+            (f'Copy each {name} link', copy),
+            ('Open the downloader', 'Go to the Bulk Media Downloader home page. Press Add link for each address, or paste several links into one field and they split into rows.'),
+            ('Download one ZIP', 'Leave Auto selected, or pick MP4 or MP3. Press Download. Your browser saves one ZIP of the files that worked.'),
+        ]
+        body = f"""<h1>{title}</h1>
+<p class="lead">{esc(saves[0].upper() + saves[1:])}. Use the <a href="/">downloader</a> on this website. Nothing to install.</p>
+<ol class="steps">
+  <li><h3>{esc(steps[0][0])}</h3>{esc(steps[0][1])}</li>
+  <li><h3>{esc(steps[1][0])}</h3>{steps[1][1]} <a href="/">Open the downloader</a>.</li>
+  <li><h3>{esc(steps[2][0])}</h3>{esc(steps[2][1])}</li>
+</ol>
+<div class="prose">
+<p>{esc(extra)}</p>
+<p>On the free page a batch is up to 33 links, video is up to 720p, and a video longer than about 10 minutes is refused. Premium is $28 a month or $120 a year: up to 100 links at once, up to 1080p, and about 60 minutes, within 500 links each calendar month (UTC). After that monthly limit, downloads continue at the free limits and with full ads until the month resets.</p>
+<p>Download only content you created or have the right to save. The site does not log in, so private posts are skipped.</p>
+<p>More on this site: <a href="{downloader}">{name} downloader</a>, <a href="/">bulk downloader</a>, <a href="/faq/">FAQ</a>, <a href="/pricing/">pricing</a>.</p>
+</div>"""
+        page(f'/how-to/{slug}/', title, desc, title, body, crumb=name, howto=steps,
+             canonical=f'{DOMAIN}/how-to/{slug}/')
+
+
+def _faq_page():
+    faq = [
+        ('What does Bulk Media Downloader do?', 'It is a website that downloads a list of public links as one ZIP in your browser. Paste the links, press Download, and save the files that worked.'),
+        ('Which sites can I use?', 'YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion, Wikimedia, Imgur, and Flickr. Other public links are accepted when the downloader can read them.'),
+        ('Is it free?', 'Yes. The free page allows 33 links at once, video up to 720p, and about 10 minutes per video. Photos are saved as pictures when the site provides them.'),
+        ('What does Premium cost?', 'Premium is $28 a month or $120 a year. Twelve months at $28 would be $336, so the yearly plan is $120.'),
+        ('How many links does Premium include?', 'Both the monthly plan and the yearly plan include 500 links each calendar month, counted in UTC for the signed-in account.'),
+        ('What happens after 500 links?', 'Downloads continue. Until the month resets, the batch uses the free limits and the page shows the full set of ads.'),
+        ('Do I need to install anything?', 'No. Open the downloader in a phone or computer browser.'),
+        ('Can I download private posts?', 'No. The site does not log in. Stories and posts that only appear after a login are skipped.'),
+        ('What am I allowed to download?', 'Only content you created or have the right to save. You are responsible for what you download.'),
+        ('Where is the ZIP saved?', 'Your browser saves it, usually in Downloads. On an iPhone it opens through Files.'),
+    ]
+    links = ''.join(
+        f'<li><a href="/how-to/{slug}/">How to download multiple {name} {"files" if slug in ("wikimedia", "imgur", "flickr") else "videos"} at once</a></li>'
+        for slug, name, *_ in HOWTOS)
+    body = f"""<h1>Frequently asked questions</h1>
+<p class="lead">Short answers about the bulk downloader. The tool is on the <a href="/">home page</a>.</p>
+<div class="prose">
+<h2>Guides</h2>
+<ul>{links}</ul>
+<p>Prices and the monthly link count are also on the <a href="/pricing/">pricing page</a>.</p>
+</div>"""
+    page('/faq/', 'FAQ | Bulk Media Downloader',
+         'Answers about Bulk Media Downloader: supported sites, the free limits, Premium at $28 a month or $120 a year, and the 500 link monthly cap.',
+         'Frequently asked questions', body, faq=faq, crumb='FAQ')
+
+
+def _llms_text(full=False):
+    lines = [
+        '# Bulk Media Downloader',
+        '',
+        '> Paste public links in the browser and download the videos and photos as one ZIP. Free, or Premium at $28 a month or $120 a year.',
+        '',
+        'Bulk Media Downloader is a website at https://bulkmediadownloader.com. There is nothing to install. You paste links from social sites. The server reads the public file address. Your browser saves one ZIP.',
+        '',
+        'Download only content you created or have the right to save. The site does not log in, so private posts and Stories are skipped.',
+        '',
+        '## Free and Premium',
+        '',
+        '- Free: up to 33 links at once, video up to 720p, about 10 minutes per video. Photos are saved as pictures when the site provides them.',
+        '- Premium: $28 a month or $120 a year. Up to 100 links at once, video up to 1080p, about 60 minutes, fewer ads, and that batch runs ahead of free batches.',
+        '- Both plans include 500 links each calendar month (UTC), counted for the signed-in account. After that, downloads continue at the free limits and with full ads until the month resets.',
+        '',
+        '## Platforms the downloader recognizes',
+        '',
+    ]
+    for slug, name, downloader, saves, copy, extra in HOWTOS:
+        lines.append(f'- {name}: {saves}.')
+        if full:
+            lines.append(f'  Copy: {copy} {extra}')
+    lines += [
+        '',
+        '## Pages',
+        '',
+        '- [Downloader](https://bulkmediadownloader.com/): paste the links and save one ZIP.',
+        '- [Pricing](https://bulkmediadownloader.com/pricing/): Free, Premium monthly at $28, Premium yearly at $120.',
+        '- [FAQ](https://bulkmediadownloader.com/faq/): short answers.',
+        '- [Terms](https://bulkmediadownloader.com/terms/): download only what you have the right to save.',
+    ]
+    for slug, name, *_ in HOWTOS:
+        noun = 'files' if slug in ('wikimedia', 'imgur', 'flickr') else 'videos'
+        lines.append(f'- [How to download multiple {name} {noun} at once](https://bulkmediadownloader.com/how-to/{slug}/).')
+    lines.append('')
+    return '\n'.join(lines)
+
+
 def write():
+    _faq_page()
+    _howto_pages()
+    if '/' in PAGES:
+        PAGES['/']['body'] = PAGES['/']['body'].replace('__HOWTO_LINKS__', HOWTO_LINKS)
     for slug, p in PAGES.items():
         folder = os.path.join(SITE, slug.strip('/'))
         os.makedirs(folder, exist_ok=True)
@@ -1365,8 +1528,20 @@ def write():
     urls = ''.join(f'<url><loc>{DOMAIN}{s}</loc><lastmod>{TODAY}</lastmod></url>' for s in PAGES)
     with open(os.path.join(SITE, 'sitemap.xml'), 'w') as f:
         f.write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
+    bots = (
+        'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'ClaudeBot', 'Claude-Web',
+        'anthropic-ai', 'Google-Extended', 'Applebot-Extended', 'Bingbot', 'CCBot',
+    )
+    robots = ['User-agent: *', 'Allow: /', '']
+    for bot in bots:
+        robots.extend([f'User-agent: {bot}', 'Allow: /', ''])
+    robots.append(f'Sitemap: {DOMAIN}/sitemap.xml')
     with open(os.path.join(SITE, 'robots.txt'), 'w') as f:
-        f.write(f'User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n')
+        f.write('\n'.join(robots) + '\n')
+    with open(os.path.join(SITE, 'llms.txt'), 'w', encoding='utf-8') as f:
+        f.write(_llms_text(False))
+    with open(os.path.join(SITE, 'llms-full.txt'), 'w', encoding='utf-8') as f:
+        f.write(_llms_text(True))
     with open(os.path.join(SITE, 'CNAME'), 'w') as f:
         f.write('bulkmediadownloader.com\n')
     with open(os.path.join(SITE, '404.html'), 'w', encoding='utf-8') as f:
