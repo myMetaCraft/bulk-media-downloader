@@ -494,7 +494,7 @@ html.no-ads .ad-slot,html.no-ads .social-bar,html.no-ads .ad-interstitial{displa
       b.onclick = function () {
         pendingZip = 'client';
         var ads = window.BMD_ADS || {}, slot = (ads.slots || {}).interstitial || {};
-        if (slot.html && window.bmdAdCapOk && !window.bmdAdCapOk()) { buildClientZip(); return; }
+        if (slot.enabled === false || (slot.html && window.bmdAdCapOk && !window.bmdAdCapOk())) { buildClientZip(); return; }
         var box = document.querySelector('[data-ad="interstitial"]');
         if (slot.html && box && window.bmdMountAd) window.bmdMountAd(box, slot.html);
         if (slot.html && window.bmdAdMark) window.bmdAdMark();
@@ -574,7 +574,7 @@ html.no-ads .ad-slot,html.no-ads .social-bar,html.no-ads .ad-interstitial{displa
       $('turnstile').hidden = false;
       $('turnstile').appendChild(w);
     }
-    if (cfg.ads === false) document.documentElement.classList.add('no-ads');
+    if (window.bmdApplyAdTier) window.bmdApplyAdTier(cfg.tier);
     if (cfg.max_duration_seconds) window.BMD_MAX_DURATION = cfg.max_duration_seconds;
     count();
   }).catch(function () {});

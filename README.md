@@ -85,7 +85,7 @@ The FastSpring dashboard steps are in `docs/fastspring-setup.md`. Premium is $8 
 
 Advertisement slots in `site/` (`banner-top`, `banner-mid`, `banner-bottom`, and `interstitial` before the ZIP) are empty boxes with an HTML comment. Paste an Adsterra or PropellerAds tag there later. Google AdSense usually disallows YouTube downloaders, so it is not wired up. No ad is shown per link.
 
-Advertisement placeholders live in one file, `site/ads.js`. Slots: `banner-top`, `banner-mid`, `banner-bottom`, `banner-native`, `social-bar`, `interstitial`, `popunder`, and `onclick` (runs from the real Download button, it is not a second Download button). `frequencyCapHours` limits the interstitial, popunder and onclick. Leave `html` empty until you have a snippet. Premium responses set `ads: false` and the page hides the slots.
+Advertisement placeholders live in one file, `site/ads.js`. Slots: `banner-top`, `banner-mid`, `banner-bottom`, `banner-native`, `social-bar`, `interstitial`, `popunder`, and `onclick` (runs from the real Download button, it is not a second Download button). `frequencyCapHours` limits the interstitial, popunder and onclick. Leave `html` empty until you have a snippet. A premium key keeps the top and bottom banners, drops the middle and native banners, skips the interstitial, popunder and onclick, and shows the social bar at most once every 24 hours. That is about 50% fewer ads. Free is unchanged.
 
 `GET /healthz` includes `proxy_bytes` with `in`, `out` and `requests` for each proxy that was started. Those numbers are metadata lookups only.
 

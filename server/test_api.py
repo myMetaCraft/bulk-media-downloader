@@ -112,7 +112,8 @@ class ApiTest(unittest.TestCase):
         jid = web.new_job(text, '1080', '203.0.113.21', tier='premium')
         self.assertEqual(web.JOBS[jid]['tier'], 'premium')
         self.assertEqual(web.JOBS[jid]['limits']['max_quality'], 1080)
-        self.assertFalse(web.JOBS[jid]['limits']['ads'])
+        self.assertTrue(web.JOBS[jid]['limits']['ads'])
+        self.assertTrue(web.JOBS[jid]['limits']['fewer_ads'])
 
     def test_unknown_license_is_free(self):
         self.assertEqual(web.LICENSES.lookup(''), 'free')

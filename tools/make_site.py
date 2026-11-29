@@ -364,7 +364,7 @@ TOOL_JS = r"""<script>
       b.onclick = function () {
         pendingZip = 'client';
         var ads = window.BMD_ADS || {}, slot = (ads.slots || {}).interstitial || {};
-        if (slot.html && window.bmdAdCapOk && !window.bmdAdCapOk()) { buildClientZip(); return; }
+        if (slot.enabled === false || (slot.html && window.bmdAdCapOk && !window.bmdAdCapOk())) { buildClientZip(); return; }
         var box = document.querySelector('[data-ad="interstitial"]');
         if (slot.html && box && window.bmdMountAd) window.bmdMountAd(box, slot.html);
         if (slot.html && window.bmdAdMark) window.bmdAdMark();
@@ -444,7 +444,7 @@ TOOL_JS = r"""<script>
       $('turnstile').hidden = false;
       $('turnstile').appendChild(w);
     }
-    if (cfg.ads === false) document.documentElement.classList.add('no-ads');
+    if (window.bmdApplyAdTier) window.bmdApplyAdTier(cfg.tier);
     if (cfg.max_duration_seconds) window.BMD_MAX_DURATION = cfg.max_duration_seconds;
     count();
   }).catch(function () {});
@@ -558,7 +558,7 @@ def render(slug, p):
             {'@type': 'ListItem', 'position': 2, 'name': p['crumb'], 'item': url}]})
     if slug == '/pricing/':
         graph.append({'@type': 'Product', 'name': 'Bulk Media Downloader Premium',
-                      'description': 'Premium raises the free limits. $8 a month, or $28 a year.',
+                      'description': 'Premium raises the free limits and shows 50% fewer ads. $8 a month, or $28 a year.',
                       'offers': [
                           {'@type': 'Offer', 'name': 'Premium monthly', 'price': '8.00', 'priceCurrency': 'USD',
                            'description': 'Premium billed every month at $8.'},
@@ -1167,10 +1167,10 @@ landing('/dailymotion-downloader/', 'Dailymotion downloader',
          ('Download', 'Pick MP4 or MP3 and save one ZIP.')])
 
 page('/pricing/', 'Pricing: Free, or Premium at $8 a month or $28 a year',
-     'Free bulk video downloader, or Premium for $8 a month or $28 a year. Free is 33 links, 720p and 10 minutes. Premium is 100 links, 1080p, longer videos and no ads.',
+     'Free bulk video downloader, or Premium for $8 a month or $28 a year. Free is 33 links, 720p and 10 minutes. Premium is 100 links, 1080p, longer videos and 50% fewer ads.',
      'Pricing', f"""
 <h1>Pricing</h1>
-<p class="lead">The downloader is free. Premium is $8 a month, or $28 a year. It raises the limits and hides the ad slots. FastSpring is the seller and handles the payment.</p>
+<p class="lead">The downloader is free. Premium is $8 a month, or $28 a year. It raises the limits and shows 50% fewer ads. FastSpring is the seller and handles the payment.</p>
 <div class="plans">
   <div class="plan">
     <h2>Free</h2>
@@ -1191,7 +1191,7 @@ page('/pricing/', 'Pricing: Free, or Premium at $8 a month or $28 a year',
       <li>100 links at once</li>
       <li>Video up to 1080p</li>
       <li>Videos up to 60 minutes</li>
-      <li>No ad slots</li>
+      <li>50% fewer ads</li>
       <li>Your jobs run before free jobs</li>
     </ul>
     <p><button type="button" id="buy-monthly" disabled>Coming soon</button></p>
@@ -1203,7 +1203,7 @@ page('/pricing/', 'Pricing: Free, or Premium at $8 a month or $28 a year',
     <ul>
       <li>Same Premium limits as the monthly plan</li>
       <li>100 links, 1080p, 60 minutes</li>
-      <li>No ad slots</li>
+      <li>50% fewer ads</li>
       <li>Your jobs run before free jobs</li>
     </ul>
     <p><button type="button" id="buy-yearly" disabled>Coming soon</button></p>
@@ -1233,7 +1233,7 @@ page('/pricing/', 'Pricing: Free, or Premium at $8 a month or $28 a year',
 </script>
 """, crumb='Pricing', faq=[
     ('Is Premium for sale?', 'The price is $8 a month or $28 a year. The buttons say Coming soon until the FastSpring store is connected in the site config. The free downloader works without paying.'),
-    ('What does Premium change?', '100 links at once, video up to 1080p, videos up to 60 minutes, no ad slots, and your batch is queued ahead of free batches. Monthly and yearly are the same Premium.'),
+    ('What does Premium change?', '100 links at once, video up to 1080p, videos up to 60 minutes, 50% fewer ads, and your batch is queued ahead of free batches. The top and bottom banners stay. The middle banners, the message before the ZIP, and the extra click ads do not. The social bar shows at most once a day. Monthly and yearly are the same Premium.'),
     ('Why is the yearly plan $28?', 'Twelve months at $8 would be $96. The yearly plan is $28, which is $68 less, about $2.33 a month.'),
     ('Who charges my card?', 'FastSpring is the seller of record. They charge the card, add any tax, and email the receipt. This site never sees the card number.'),
     ('How do I get the license key?', 'After payment, open the thank-you page from the receipt return link, or wait on the page the checkout sends you to. It looks up the order and shows the key. Paste the key on this page. It stays in this browser and is sent with the next download.'),
@@ -1280,7 +1280,7 @@ page('/terms/', 'Terms of use | Bulk Media Downloader', 'Terms of use: download 
 <p>{NAME} (the website and the Windows app) is free and provided as it is, without any warranty. We are not liable for any damage from using it, as far as the law allows.</p>
 <p>You may download only content you created, or content that is freely licensed so that you have the right to save it. You must follow the terms of the sites you download from. You are responsible for what you download and what you do with it. Do not use {NAME} to infringe anyone's copyright or other rights.</p>
 <p>The website is a convenience for small batches of public links: up to 33 at once, video up to 720p, and a limit on length and size. Auto also saves photos from posts and carousels when the site provides them. A link that fails does not cancel the others. Files are deleted from the server about one hour after the ZIP is ready. We can refuse or slow a visitor who sends too many links.</p>
-<p>Premium is an optional paid subscription: $8 a month, or $28 a year. FastSpring sells it and charges the card. A valid license key raises the website limits to 100 links, 1080p, and about 60 minutes, hides the ad slots, and runs that batch ahead of free batches. The subscription continues until you cancel it. Access ends when FastSpring tells us the subscription is canceled, deactivated, or refunded. The <a href="/refund/">refund policy</a> explains how to ask for a refund.</p>
+<p>Premium is an optional paid subscription: $8 a month, or $28 a year. FastSpring sells it and charges the card. A valid license key raises the website limits to 100 links, 1080p, and about 60 minutes, shows about 50% fewer ads, and runs that batch ahead of free batches. The subscription continues until you cancel it. Access ends when FastSpring tells us the subscription is canceled, deactivated, or refunded. The <a href="/refund/">refund policy</a> explains how to ask for a refund.</p>
 <p>{NAME} is not affiliated with, endorsed by or sponsored by Instagram, Meta, TikTok, ByteDance, YouTube, Google, X, Pinterest or Reddit. Their names are trademarks of their owners and are used only to say which links the site can read.</p>
 <p>The software includes open-source components (yt-dlp, gallery-dl, FFmpeg, Deno, Python and others) under their own licenses; see NOTICE.txt.</p>
 </div>""", crumb='Terms')

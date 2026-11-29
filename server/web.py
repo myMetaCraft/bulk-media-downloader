@@ -574,7 +574,7 @@ def config_public(limits=None):
             'free': {'price': '0', 'max_links': MAX_LINKS, 'max_quality': _cap(), 'max_duration': MAX_DURATION, 'ads': True},
             'premium': {'price_monthly': tiers.PREMIUM['price_monthly'], 'price_yearly': tiers.PREMIUM['price_yearly'],
                         'max_links': tiers.PREMIUM['max_links'], 'max_quality': tiers.PREMIUM['max_quality'],
-                        'max_duration': tiers.PREMIUM['max_duration'], 'ads': False},
+                        'max_duration': tiers.PREMIUM['max_duration'], 'ads': True, 'fewer_ads': True},
         },
         'fastspring': {
             'store': os.environ.get('FASTSPRING_STORE', '').strip() or None,
