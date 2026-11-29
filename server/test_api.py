@@ -157,6 +157,22 @@ class ApiTest(unittest.TestCase):
         self.assertIn('Google Analytics 4', privacy)
         self.assertIn('Cookie settings', privacy)
         self.assertIn('withdraw', privacy.lower())
+        with open(os.path.join(site, 'index.html'), encoding='utf-8') as handle:
+            home = handle.read()
+        for name in ('link_submitted', 'download_success', 'download_error', 'limit_hit', 'bmdTrack'):
+            self.assertIn(name, home)
+        self.assertIn("indexOf('http')", home)
+        self.assertIn("indexOf('@')", home)
+        self.assertNotIn('gtag(\'event\', name, params)', home)
+        with open(os.path.join(site, 'checkout.js'), encoding='utf-8') as handle:
+            checkout = handle.read()
+        self.assertIn('premium_view', checkout)
+        start = checkout.find('bmdTrack("purchase"')
+        purchase = checkout[start:start + 250]
+        self.assertIn('transaction_id', purchase)
+        self.assertIn('currency: "USD"', purchase)
+        self.assertNotIn('email', purchase)
+        self.assertNotIn('http', purchase)
 
     def test_paste_click_shows_interstitial_after_the_clipboard_read(self):
         site = os.path.join(os.path.dirname(__file__), '..', 'site')

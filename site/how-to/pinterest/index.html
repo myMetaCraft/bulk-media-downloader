@@ -219,6 +219,19 @@ html.no-ads .ad-slot,html.no-ads .social-bar,html.no-ads .ad-interstitial{displa
   var settings = document.getElementById('cookie-settings');
   if (settings) settings.addEventListener('click', openBar);
 })();
+window.bmdTrack = function (name, params) {
+  if (typeof gtag !== 'function') return;
+  var allowed = {platform: 1, quality: 1, error_type: 1, limit_type: 1, value: 1, currency: 1, transaction_id: 1};
+  var clean = {};
+  params = params || {};
+  Object.keys(allowed).forEach(function (key) {
+    if (params[key] == null || params[key] === '') return;
+    var value = params[key];
+    if (typeof value === 'string' && (value.indexOf('http') >= 0 || value.indexOf('@') >= 0 || value.indexOf('://') >= 0)) return;
+    clean[key] = value;
+  });
+  gtag('event', name, clean);
+};
 </script>
 <script src="/config.js"></script>
 

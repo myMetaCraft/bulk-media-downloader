@@ -53,6 +53,7 @@
   }
 
   function fastspringCheckout(product) {
+    rememberPlan(product === yearly ? "yearly" : "monthly");
     try {
       if (window.fastspring && window.fastspring.builder) {
         window.fastspring.builder.push({
@@ -66,7 +67,12 @@
     location.href = hosted(product);
   }
 
+  function rememberPlan(plan) {
+    try { sessionStorage.setItem("bmd-checkout-plan", plan === "yearly" ? "yearly" : "monthly"); } catch (e) {}
+  }
+
   function stripeCheckout(plan) {
+    rememberPlan(plan);
     var button = document.getElementById(plan === "yearly" ? "buy-yearly" : "buy-monthly");
     if (button) button.disabled = true;
     fetchApi("/api/checkout", {
@@ -122,6 +128,10 @@
     };
   }
 
+  if ((document.getElementById("buy-monthly") || document.getElementById("buy-yearly")) && window.bmdTrack) {
+    window.bmdTrack("premium_view");
+  }
+
   fetchApi("/api/config").then(function (r) { return r.json(); }).then(function (cfg) {
     var payment = (cfg && cfg.payment) || {};
     if (payment.provider === "stripe" && payment.configured) wireStripe();
@@ -134,7 +144,27 @@
   var session = params.get("session_id") || "";
   var order = params.get("order") || params.get("orderId") || params.get("id") || params.get("reference") || "";
 
+  function purchaseOnce(body) {
+    if (!window.bmdTrack) return;
+    var id = session || order;
+    if (!id || id.indexOf("@") >= 0 || id.indexOf("http") >= 0) return;
+    var plan = "";
+    try { plan = sessionStorage.getItem("bmd-checkout-plan") || ""; } catch (e) {}
+    if (!plan && body && body.plan) plan = String(body.plan);
+    var key = "bmd-purchase-" + id;
+    try {
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, "1");
+    } catch (e) {}
+    window.bmdTrack("purchase", {
+      transaction_id: id,
+      value: plan === "yearly" ? 120 : 28,
+      currency: "USD"
+    });
+  }
+
   function signedIn(body) {
+    purchaseOnce(body);
     status.textContent = body.premium
       ? "You're signed in on this browser. Premium is active for " + (body.email || "your email") + "."
       : "You're signed in on this browser.";

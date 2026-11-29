@@ -290,6 +290,19 @@ html.ads-fewer [data-ad="banner-rect"],html.ads-fewer [data-ad="banner-native"]{
   var settings = document.getElementById('cookie-settings');
   if (settings) settings.addEventListener('click', openBar);
 })();
+window.bmdTrack = function (name, params) {
+  if (typeof gtag !== 'function') return;
+  var allowed = {platform: 1, quality: 1, error_type: 1, limit_type: 1, value: 1, currency: 1, transaction_id: 1};
+  var clean = {};
+  params = params || {};
+  Object.keys(allowed).forEach(function (key) {
+    if (params[key] == null || params[key] === '') return;
+    var value = params[key];
+    if (typeof value === 'string' && (value.indexOf('http') >= 0 || value.indexOf('@') >= 0 || value.indexOf('://') >= 0)) return;
+    clean[key] = value;
+  });
+  gtag('event', name, clean);
+};
 </script>
 <script src="/config.js"></script>
 <script src="/ads.js"></script>
@@ -612,8 +625,44 @@ html.ads-fewer [data-ad="banner-rect"],html.ads-fewer [data-ad="banner-native"]{
       box.append(row);
     });
   }
+  var jobQuality = '720';
+  var reported = {};
+  function limitKind(message) {
+    var m = String(message || '').toLowerCase();
+    if (/longer than|too long|duration/.test(m)) return 'duration';
+    if (/larger than|size limit|too (big|large)|\bmb\b/.test(m)) return 'size';
+    if (/taller|height|above \d+p|\b720p\b|\b1080p\b/.test(m) && /free|premium|plan|cap|stop/.test(m)) return 'height';
+    return '';
+  }
+  function errorType(message) {
+    var m = String(message || '').toLowerCase();
+    if (/private|login|logged|sign in/.test(m)) return 'private';
+    if (/rate|limiting|too many/.test(m)) return 'rate';
+    if (/not supported|unsupported/.test(m)) return 'unsupported';
+    if (/unavailable|not available|restricted|blocked/.test(m)) return 'unavailable';
+    if (/connection|network|timed out/.test(m)) return 'network';
+    return 'other';
+  }
+  function trackItems(j) {
+    if (!j || !j.items || !window.bmdTrack) return;
+    j.items.forEach(function (item) {
+      var st = normState(item.state);
+      if (st !== 'done' && st !== 'error') return;
+      var key = String(item.n) + ':' + st;
+      if (reported[key]) return;
+      reported[key] = 1;
+      var platform = item.platform || platformOf(item.url || '');
+      if (st === 'done') {
+        window.bmdTrack('download_success', {platform: platform, quality: jobQuality});
+        return;
+      }
+      var kind = limitKind(item.error);
+      if (kind) window.bmdTrack('limit_hit', {platform: platform, limit_type: kind});
+      else window.bmdTrack('download_error', {platform: platform, error_type: errorType(item.error)});
+    });
+  }
   function poll() {
-    call('/api/jobs/' + job.id).then(function (j) { job = j; renderJob(); count(); if (!j.done) timer = setTimeout(poll, 1500); })
+    call('/api/jobs/' + job.id).then(function (j) { job = j; trackItems(j); renderJob(); count(); if (!j.done) timer = setTimeout(poll, 1500); })
       .catch(function (e) { $('err').textContent = e.message; timer = setTimeout(poll, 4000); });
   }
   var turnstileShown = false;
@@ -649,10 +698,14 @@ html.ads-fewer [data-ad="banner-rect"],html.ads-fewer [data-ad="banner-native"]{
     if (turnstileShown && !token()) { $('err').textContent = t('turnstile_wait'); return; }
     if (window.bmdMaybePopunder) window.bmdMaybePopunder();
     $('go').disabled = true;
+    jobQuality = $('format').value === 'mp3' ? 'audio' : String($('quality').value || '720');
+    var submitted = links().slice(0, MAX);
     var body = {text: fieldText(), format: $('format').value, quality: $('quality').value, turnstile: token()};
     call('/api/jobs', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)})
       .then(function (j) {
-        job = {id: j.id, done: false, phase: 'running', items: links().slice(0, MAX).map(function (u, n) { return {n: n, url: u, platform: platformOf(u), state: 'queued', percent: 0, title: '', error: '', links: []}; })};
+        reported = {};
+        if (window.bmdTrack) submitted.forEach(function (u) { window.bmdTrack('link_submitted', {platform: platformOf(u)}); });
+        job = {id: j.id, done: false, phase: 'running', items: submitted.map(function (u, n) { return {n: n, url: u, platform: platformOf(u), state: 'queued', percent: 0, title: '', error: '', links: []}; })};
         if (window.turnstile && turnstileKey) { try { turnstile.reset(); } catch (e) {} }
         renderJob(); poll();
       })
