@@ -91,11 +91,10 @@ footer a{color:var(--muted)}
 .save{display:inline-block;background:#e7f6ee;color:#0d6b3d;font-size:13px;font-weight:700;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
 html.no-ads .ad-slot,html.no-ads .social-bar,html.no-ads .ad-interstitial{display:none !important}
 .ad-interstitial{position:fixed;inset:0;background:rgba(14,27,46,.55);display:grid;place-items:center;z-index:50;padding:18px}
-.ad-interstitial[hidden]{display:none}
-.ad-card{background:#fff;border-radius:16px;padding:18px;max-width:420px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.2)}
-.ad-card h3{margin:0 0 8px}
-.ad-card button{width:100%;margin-top:12px;border:0;border-radius:12px;padding:14px;background:var(--cobalt);color:#fff;font:650 16px/1 system-ui,sans-serif;cursor:pointer}
-.ad-card button:hover{background:var(--cobalt-dark)}
+.ad-interstitial[hidden]{display:none !important}
+.ad-card{position:relative;background:#fff;border-radius:16px;padding:56px 18px 18px;max-width:360px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.2)}
+.ad-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:22px;background:#0e1b2e;color:#fff;font:700 28px/44px system-ui,sans-serif;cursor:pointer}
+.ad-slot[hidden]{display:none !important}
 """
 
 API = 'https://api.bulkmediadownloader.com'
@@ -175,6 +174,7 @@ TOOL_CSS = """
 .zip button{background:var(--ink);color:#fff;border:0;font-weight:650;padding:11px 18px;border-radius:10px;cursor:pointer;font-size:16px}
 .zip button:hover{background:#000}
 @media(max-width:600px){.tool button.go,.tool select{width:100%}.res .it{grid-template-columns:minmax(0,1fr) auto}}
+html.ads-fewer [data-ad="banner-rect"],html.ads-fewer [data-ad="banner-native"]{display:none !important}
 @media(prefers-reduced-motion:reduce){.res .bar i{transition:none}}
 """
 
@@ -193,18 +193,15 @@ TOOL = """<div class="tool" id="tool">
   <div class="hint" data-i18n="hint">Up to 33 links at once. Auto saves the video, the photos, or both. When a site allows it, the file downloads in your browser; otherwise the server streams or prepares it.</div>
   <div class="res" id="res" hidden></div>
 </div>
+<div class="ads-below">
+  <div class="ad-slot" data-ad="banner-leader" hidden></div>
+  <div class="ad-slot" data-ad="banner-rect" hidden></div>
+  <div class="ad-slot" data-ad="banner-native" hidden></div>
+</div>
 <div id="gate" class="ad-interstitial" hidden>
-  <div class="ad-card" role="dialog" aria-modal="true" aria-labelledby="gate-title">
-    <h3 id="gate-title" data-i18n="ad_title">Advertisement</h3>
-    <div class="ad-slot" data-ad="interstitial">
-<!-- AD:interstitial
-     Paste an Adsterra or PropellerAds tag inside this element, in place of the placeholder.
-     Google AdSense usually disallows sites that download YouTube videos, so do not use it here.
-     This slot is the only one shown before the ZIP. There is no ad per link.
--->
-      <div class="ad-placeholder" data-i18n="ad_label">Advertisement</div>
-    </div>
-    <button type="button" id="gate-go" data-i18n="continue_zip">Continue to ZIP</button>
+  <div class="ad-card" role="dialog" aria-modal="true" aria-label="Advertisement">
+    <button type="button" class="ad-x" id="gate-x" aria-label="Close">&times;</button>
+    <div id="gate-slot"></div>
   </div>
 </div>"""
 
@@ -349,12 +346,6 @@ TOOL_JS = r"""<script>
   function maybeSplit(input) {
     fillFrom(input, urlsIn(input.value));
   }
-  function clickAd(kind) {
-    if (window.bmdClickAdAllowed && !window.bmdClickAdAllowed(kind)) return;
-    if (!window.bmdFireAd) return;
-    window.bmdFireAd('onclick', true);
-    window.bmdFireAd('popunder', true);
-  }
   function syncFormat() { $('quality').disabled = $('format').value === 'mp3'; }
   function count() {
     var ls = links(), c = {};
@@ -455,15 +446,7 @@ TOOL_JS = r"""<script>
     if (job.done && (job.client_zip || job.zip)) {
       var z = el('div', 'zip'), b = el('button', '', t('zip_btn'));
       b.type = 'button';
-      b.onclick = function () {
-        pendingZip = 'client';
-        var ads = window.BMD_ADS || {}, slot = (ads.slots || {}).interstitial || {};
-        if (slot.enabled === false || (slot.html && window.bmdAdCapOk && !window.bmdAdCapOk())) { buildClientZip(); return; }
-        var box = document.querySelector('[data-ad="interstitial"]');
-        if (slot.html && box && window.bmdMountAd) window.bmdMountAd(box, slot.html);
-        if (slot.html && window.bmdAdMark) window.bmdAdMark();
-        $('gate').hidden = false; $('gate-go').focus();
-      };
+      b.onclick = function () { buildClientZip(); };
       z.append(b);
       z.append(el('span', '', ok + ' ' + t('of') + ' ' + job.items.length + ' ' + t('downloaded_hour')));
       box.append(z);
@@ -498,15 +481,14 @@ TOOL_JS = r"""<script>
   $('format').addEventListener('change', syncFormat);
   $('add-link').onclick = function () {
     if (rowCount() >= MAX) return;
-    clickAd('add-link');
+    if (window.bmdShowInterstitial) window.bmdShowInterstitial();
     addRow('', true);
     count();
   };
-  $('gate-go').onclick = function () { $('gate').hidden = true; if (pendingZip === 'client') buildClientZip(); else if (pendingZip) location.href = pendingZip; };
   $('go').onclick = function () {
     $('err').textContent = ''; clearTimeout(timer);
     if (turnstileKey && !token()) { $('err').textContent = t('turnstile_wait'); return; }
-    clickAd('download');
+    if (window.bmdMaybePopunder) window.bmdMaybePopunder();
     $('go').disabled = true;
     var body = {text: fieldText(), format: $('format').value, quality: $('quality').value, turnstile: token()};
     call('/api/jobs', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)})
@@ -669,10 +651,10 @@ def render(slug, p):
     nav = ''.join(f'<a href="{s}" data-i18n="{k}">{esc(t)}</a>' for s, k, t in NAV)
     crumbs = f'<div class="crumbs"><a href="/">{NAME}</a> / {esc(p["crumb"])}</div>' if p['crumb'] else ''
     faq_en = faq_html(p['faq']) if p['faq'] else ''
-    # Ad slots stay below the article so the tool is the first thing on the page.
+    # The tool stays at the top. Banner units are inside the downloader markup, under the form.
     top = ''
-    mid = (ad_slot('banner-top') + ad_slot('banner-native') + ad_slot('banner-mid')) if p.get('tool') else ''
-    bottom = ad_slot('banner-bottom') if p.get('tool') else ''
+    mid = ''
+    bottom = ''
     end_key = 'end_h_plain'
     end_fallback = 'Paste the links. Get the files.'
     return f"""<!doctype html>
@@ -714,7 +696,6 @@ def render(slug, p):
 {mid}
 {faq_en}
 {bottom}
-<div class="ad-slot social-bar" data-ad="social-bar"><div class="ad-placeholder" data-i18n="ad_label">Social bar</div></div>
 <section class="end"><h2 data-i18n="{end_key}">{end_fallback}</h2><a class="btn" data-i18n="end_btn" href="/">Open the downloader</a></section>
 </main>
 <footer>
@@ -723,51 +704,9 @@ def render(slug, p):
 </footer>
 </div>
 <script src="/config.js"></script>
-<script src="/ads.js"></script>
+{('<script src="/ads.js"></script>' if p.get('tool') else '')}
 <script src="/auth.js"></script>
 {('<script src="/checkout.js"></script>' if slug in ('/pricing/', '/thanks/') else '')}
-<script>
-(function () {{
-  function spec(name) {{
-    var ads = window.BMD_ADS || {{}};
-    return (ads.slots || {{}})[name] || {{enabled: true, html: ''}};
-  }}
-  function mount(el, html) {{
-    el.innerHTML = html;
-    el.querySelectorAll('script').forEach(function (old) {{
-      var s = document.createElement('script');
-      Array.prototype.forEach.call(old.attributes, function (a) {{ s.setAttribute(a.name, a.value); }});
-      s.text = old.text;
-      old.replaceWith(s);
-    }});
-  }}
-  window.bmdFireAd = function (name, skipCap) {{
-    var slot = spec(name);
-    if (!slot.enabled || !slot.html) return;
-    if (!skipCap && !window.bmdAdCapOk()) return;
-    if (!skipCap) window.bmdAdMark();
-    var box = document.createElement('div');
-    box.hidden = true;
-    document.body.appendChild(box);
-    mount(box, slot.html);
-  }};
-  window.bmdAdCapOk = function () {{
-    var hours = window.bmdCapHours ? window.bmdCapHours() : Number((window.BMD_ADS || {{}}).frequencyCapHours || 0);
-    if (!hours) return true;
-    try {{
-      var last = Number(localStorage.getItem('bmd-ad-cap') || 0);
-      return !last || (Date.now() - last) > hours * 3600000;
-    }} catch (e) {{ return true; }}
-  }};
-  window.bmdAdMark = function () {{ try {{ localStorage.setItem('bmd-ad-cap', String(Date.now())); }} catch (e) {{}} }};
-  window.bmdMountAd = mount;
-  document.querySelectorAll('[data-ad]').forEach(function (el) {{
-    var slot = spec(el.getAttribute('data-ad'));
-    if (slot.enabled && slot.html) mount(el, slot.html);
-    if (slot.enabled === false) el.hidden = true;
-  }});
-}})();
-</script>
 {i18n_script()}
 {TOOL_JS if p.get('tool') else ''}
 </body>

@@ -106,6 +106,34 @@ class ApiTest(unittest.TestCase):
                         hits.append(f'{os.path.relpath(path, site)}: {phrase}')
         self.assertEqual(hits, [])
 
+    def test_ads_stay_off_pricing_account_and_legal_pages(self):
+        site = os.path.join(os.path.dirname(__file__), '..', 'site')
+        quiet = (
+            'pricing/index.html', 'login/index.html', 'account/index.html',
+            'privacy/index.html', 'terms/index.html', 'refund/index.html',
+            'thanks/index.html', '404.html',
+        )
+        for rel in quiet:
+            with open(os.path.join(site, rel), encoding='utf-8') as handle:
+                text = handle.read()
+            self.assertNotIn('accountut.com', text, rel)
+            self.assertNotIn('bellnewyork.org', text, rel)
+            self.assertNotIn('data-ad="', text, rel)
+            self.assertNotIn('/ads.js', text, rel)
+        with open(os.path.join(site, 'index.html'), encoding='utf-8') as handle:
+            home = handle.read()
+        self.assertIn('data-ad="banner-leader"', home)
+        self.assertIn('data-ad="banner-rect"', home)
+        self.assertIn('data-ad="banner-native"', home)
+        self.assertNotIn('accountut.com', home)
+        self.assertIn('bmdMaybePopunder', home)
+        self.assertIn('bmdShowInterstitial', home)
+        self.assertNotIn('location.href = pendingZip', home)
+        with open(os.path.join(site, 'ads.js'), encoding='utf-8') as handle:
+            script = handle.read()
+        self.assertIn('https://accountut.com/1/f5c8e8b11980c347a9c91dcd1104da3d', script)
+        self.assertIn('https://bellnewyork.org/22/f4491afeec6ac93aa2b253fecfc5afa0', script)
+
     def test_quality_is_capped_at_720(self):
         self.assertEqual(web.resolve_request({'quality': 'best'}), ('720', False))
         self.assertEqual(web.resolve_request({'quality': '1080'}), ('720', False))
