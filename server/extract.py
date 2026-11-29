@@ -147,8 +147,38 @@ def _progressive(entry):
     return media
 
 
+def _header_map(entry):
+    raw = entry.get('http_headers') or {}
+    headers = {}
+    try:
+        items = raw.items()
+    except Exception:
+        items = []
+    for key, value in items:
+        if value is None or str(key).lower() == 'cookie':
+            continue
+        headers[str(key)] = str(value)
+    return headers
+
+
+def _media_record(ydl, entry):
+    """One progressive file plus the headers and session cookies yt-dlp would send."""
+    media = _progressive(entry)
+    if not media:
+        return None
+    headers = _header_map(entry)
+    cookie = ''
+    try:
+        cookie = ydl.cookiejar.get_cookie_header(media) or ''
+    except Exception:
+        cookie = ''
+    if cookie:
+        headers['Cookie'] = cookie
+    return {'url': media, 'headers': headers, 'format_id': str(entry.get('format_id') or '')}
+
+
 def video_choice(url, quality, proxy=None, match_filter=None, cookies=None):
-    """-> (title, [single file URLs], needs_server_merge). Raises the yt-dlp error."""
+    """-> (title, [file records], needs_server_merge). Raises the yt-dlp error."""
     import engine
     from yt_dlp import YoutubeDL
     item = {'url': url, 'platform': engine.platform(url), 'title': '', 'error': '', 'percent': 0, 'files': []}
@@ -166,35 +196,38 @@ def video_choice(url, quality, proxy=None, match_filter=None, cookies=None):
     opts['simulate'] = True
     with YoutubeDL(opts) as ydl:
         info = ydl.extract_info(url, download=False) or {}
-    title = str(info.get('title') or item.get('title') or '')[:140]
-    if item['platform'] == 'facebook':
-        found = []
-        for name in ('sd', 'hd'):
-            for entry in info.get('formats') or []:
-                if entry.get('format_id') == name:
-                    media = _progressive(entry)
-                    if media and media not in found:
-                        found.append(media)
+        title = str(info.get('title') or item.get('title') or '')[:140]
+        if item['platform'] == 'facebook':
+            found = []
+            seen = set()
+            for name in ('sd', 'hd'):
+                for entry in info.get('formats') or []:
+                    if entry.get('format_id') != name:
+                        continue
+                    record = _media_record(ydl, entry)
+                    if record and record['url'] not in seen:
+                        seen.add(record['url'])
+                        found.append(record)
                     break
-        if found:
-            return title, found, False
-    requested = [entry for entry in (info.get('requested_formats') or []) if entry]
-    if len(requested) > 1 or quality == 'audio':
-        return title, [], True
-    if (info.get('vcodec') in ('png', 'webp', 'gif', 'mjpeg', 'none', None)
-            and (info.get('duration') or 0) < 1 and info.get('acodec') in (None, 'none', '')):
-        return title, [], False
-    media = _progressive(info)
-    if not media and item['platform'] == 'instagram':
-        for entry in info.get('formats') or []:
-            if str(entry.get('ext') or '') != 'mp4':
-                continue
-            candidate = _progressive(entry)
-            if candidate:
-                media = candidate
-    if not media:
-        return title, [], False
-    return title, [media], False
+            if found:
+                return title, found, False
+        requested = [entry for entry in (info.get('requested_formats') or []) if entry]
+        if len(requested) > 1 or quality == 'audio':
+            return title, [], True
+        if (info.get('vcodec') in ('png', 'webp', 'gif', 'mjpeg', 'none', None)
+                and (info.get('duration') or 0) < 1 and info.get('acodec') in (None, 'none', '')):
+            return title, [], False
+        record = _media_record(ydl, info)
+        if not record and item['platform'] == 'instagram':
+            for entry in info.get('formats') or []:
+                if str(entry.get('ext') or '') != 'mp4':
+                    continue
+                record = _media_record(ydl, entry)
+                if record:
+                    break
+        if not record:
+            return title, [], False
+        return title, [record], False
 
 
 def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
@@ -236,8 +269,20 @@ def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
         return {'title': title, 'delivery': 'server', 'assets': [], 'reason': 'merge'}
     start = len(assets) + 1
     for offset, media in enumerate(medias):
-        if media:
-            assets.append({'name': _name_from_url(media, start + offset, 'mp4'), 'upstream': media, 'size': 0})
+        if isinstance(media, dict):
+            address = media.get('url') or ''
+            headers = media.get('headers') or {}
+            format_id = media.get('format_id') or ''
+        else:
+            address, headers, format_id = media, {}, ''
+        if address:
+            assets.append({
+                'name': _name_from_url(address, start + offset, 'mp4'),
+                'upstream': address,
+                'headers': dict(headers),
+                'format_id': format_id,
+                'size': 0,
+            })
     if needs_server and assets:
         # Pictures can still go direct or through the tunnel. The video is merged on the server.
         for asset in assets:

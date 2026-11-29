@@ -622,7 +622,7 @@ class ApiTest(unittest.TestCase):
         class Resp:
             pass
 
-        def opener(url, proxy=None, timeout=60):
+        def opener(url, proxy=None, timeout=60, headers=None):
             calls.append(proxy)
             if proxy is None:
                 raise RuntimeError('HTTP Error 403: Forbidden')
@@ -640,10 +640,82 @@ class ApiTest(unittest.TestCase):
         self.assertTrue(job['proxy']['media'])
 
         calls.clear()
-        web._open_media = lambda url, proxy=None, timeout=60: calls.append(proxy) or Resp()
+        web._open_media = lambda url, proxy=None, timeout=60, headers=None: calls.append(proxy) or Resp()
         it['proxy_media'] = None
         web._fetch_upstream(job, it, 'https://cdn.instagram.com/a.mp4')
         self.assertEqual(calls, [None])
+
+    def test_tiktok_tunnel_uses_extraction_headers_after_a_403(self):
+        class Resp:
+            headers = {'Content-Type': 'video/mp4', 'Content-Length': '4'}
+
+            def read(self, n=-1):
+                return b'clip'
+
+            def close(self):
+                pass
+
+        calls = []
+        headers = {
+            'User-Agent': 'TikTok 1',
+            'Referer': 'https://www.tiktok.com/@scout2015/video/6718335390845095173',
+            'Cookie': 'tt_chain_token=session-token',
+        }
+
+        def plain(url, proxy=None, timeout=60, headers=None):
+            calls.append(('plain', dict(headers or {})))
+            raise RuntimeError('HTTP Error 403: Forbidden')
+
+        def impersonated(url, headers=None, timeout=60):
+            calls.append(('impersonate', dict(headers or {})))
+            sent = headers or {}
+            if 'tt_chain_token=' not in sent.get('Cookie', '') or 'tiktok.com' not in sent.get('Referer', ''):
+                raise RuntimeError('HTTP Error 403: Forbidden')
+            if sent.get('User-Agent') != 'TikTok 1':
+                raise RuntimeError('HTTP Error 403: Forbidden')
+            return Resp()
+
+        web._open_media = plain
+        web._open_impersonated = impersonated
+        jid = web.new_job('https://www.tiktok.com/@scout2015/video/6718335390845095173', '720', '203.0.113.83')
+        job = web.JOBS[jid]
+        it = job['items'][0]
+        asset = {
+            'name': 'clip.mp4',
+            'upstream': 'https://v16-webapp-prime.us.tiktok.com/video/play',
+            'headers': headers,
+            'format_id': 'bytevc1_720p',
+            'delivery': 'tunnel',
+        }
+        got = web.open_for_tunnel(job, it, asset)
+        self.assertIsInstance(got, Resp)
+        self.assertEqual([name for name, _ in calls], ['plain', 'impersonate'])
+        self.assertIn('tt_chain_token=session-token', calls[0][1]['Cookie'])
+        self.assertEqual(calls[1][1]['Referer'], headers['Referer'])
+
+        calls.clear()
+
+        def impersonate_fails(url, headers=None, timeout=60):
+            calls.append(('impersonate', dict(headers or {})))
+            raise RuntimeError('HTTP Error 403: Forbidden')
+
+        web._open_impersonated = impersonate_fails
+        saved = {}
+
+        def download(item, quality, folder, overrides=None):
+            saved['format'] = (overrides or {}).get('format')
+            saved['url'] = item['url']
+            path = os.path.join(folder, 'clip.mp4')
+            with open(path, 'wb') as handle:
+                handle.write(b'video-bytes')
+            item['files'] = [path]
+
+        engine._download = download
+        path = web.open_for_tunnel(job, it, asset)
+        self.assertTrue(os.path.isfile(path))
+        self.assertEqual(saved['format'], 'bytevc1_720p')
+        self.assertEqual(saved['url'], it['url'])
+        self.assertEqual([name for name, _ in calls], ['plain', 'impersonate'])
 
     def test_a_failed_direct_fetch_becomes_a_tunnel(self):
         jid = web.new_job('https://cdn.example/a.jpg', '720', '203.0.113.11', photos=True)
