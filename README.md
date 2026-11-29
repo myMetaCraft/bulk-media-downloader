@@ -84,7 +84,7 @@ Advertisement placeholders live in one file, `site/ads.js`. Slots: `banner-top`,
 
 ### Hetzner VPS
 
-Railway keeps working. This is an extra way to run the same server on a small machine (CX22 or CAX11) when you want to leave Railway. Nothing here creates an account or buys a server.
+Not in use. The live API stays on Railway. Do not point the website at a Hetzner server until the owner asks for that move. The files below are only the later option. Nothing here creates an account or buys a server.
 
 1. Create the Hetzner account and the VPS yourself. Choose Ubuntu. CX22 is x86. CAX11 is ARM. The image picks the matching Deno build.
 2. In the Hetzner create screen, paste `deploy/cloud-init.yaml` as user data, or skip that and SSH in after boot.
