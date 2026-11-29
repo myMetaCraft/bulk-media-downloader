@@ -1,7 +1,6 @@
 const fs = require("fs");
 const vm = require("vm");
 const store = {};
-const hidden = {};
 const context = {
   window: {},
   localStorage: {
@@ -10,42 +9,60 @@ const context = {
   },
   document: {
     documentElement: { classList: { toggle() {} } },
-    querySelectorAll(sel) {
-      const name = /data-ad="([^"]+)"/.exec(sel);
-      const id = name ? name[1] : sel;
-      return [{
-        set hidden(v) { hidden[id] = v; },
-        get hidden() { return !!hidden[id]; }
-      }];
-    }
+    getElementById() { return null; },
+    querySelector() { return null; },
+    addEventListener() {}
   },
-  fetch() { return Promise.resolve({ json: () => Promise.resolve({}) }); },
+  fetch() { return Promise.resolve({ json: () => Promise.resolve(null) }); },
   Number, String, Date, Math
 };
 context.window = context;
 vm.runInNewContext(fs.readFileSync(__dirname + "/../site/ads.js", "utf8"), context);
 
-const ads = context.window.BMD_ADS;
-if (ads.premiumAdRatio !== 0.5) throw new Error("ratio");
-if (ads.popunderOnAddLink !== true) throw new Error("popunder flag");
-if (ads.addLinkCapSeconds !== 0) throw new Error("cap seconds");
+const w = context.window;
+if (w.bmdPopunderLoaded) throw new Error("popunder loaded on startup");
+if (w.bmdAdAudience !== "free") throw new Error("default audience");
 
-context.window.bmdApplyAdTier("free");
-["banner-top", "banner-mid", "banner-bottom", "banner-native", "social-bar"].forEach(function (name) {
-  if (hidden[name]) throw new Error("free hid " + name);
-});
-if (context.window.bmdCapHours() !== 12) throw new Error("free cap " + context.window.bmdCapHours());
-if (!context.window.bmdClickAdAllowed("add-link")) throw new Error("free add 1");
-if (!context.window.bmdClickAdAllowed("add-link")) throw new Error("free add 2");
-if (!context.window.bmdClickAdAllowed("download")) throw new Error("free download");
+function reset() {
+  Object.keys(store).forEach(function (k) { delete store[k]; });
+}
 
-context.window.bmdViewCounted = false;
-context.window.bmdApplyAdTier("premium");
-if (context.window.bmdCapHours() !== 24) throw new Error("premium cap " + context.window.bmdCapHours());
-const shown = ["banner-top", "banner-mid", "banner-bottom", "banner-native", "social-bar"].filter(function (name) { return !hidden[name]; });
-if (shown.length < 2 || shown.length > 3) throw new Error("premium banners " + shown.join(","));
-if (context.window.bmdClickAdAllowed("add-link")) throw new Error("premium add 1 should wait");
-if (!context.window.bmdClickAdAllowed("add-link")) throw new Error("premium add 2 should show");
-if (context.window.bmdClickAdAllowed("download")) throw new Error("premium download 1 should wait");
-if (!context.window.bmdClickAdAllowed("download")) throw new Error("premium download 2 should show");
+w.bmdSetAdAudience(null);
+if (w.bmdAdAudience !== "free") throw new Error("failed lookup is free");
+w.bmdSetAdAudience({ signed_in: false });
+if (w.bmdPageBannerNames().join() !== "banner-leader,banner-rect,banner-native") throw new Error("free banners");
+if (w.bmdPopunderHours() !== 24) throw new Error("free popunder hours");
+if (!w.bmdInterstitialAllowed() || !w.bmdInterstitialAllowed()) throw new Error("free interstitial every add");
+
+const now = Date.now();
+if (!w.bmdPopunderAllowed(now)) throw new Error("free popunder first");
+w.bmdMarkPopunder(now);
+if (w.bmdPopunderAllowed(now + 23 * 3600000)) throw new Error("free popunder inside 24h");
+if (!w.bmdPopunderAllowed(now + 24 * 3600000)) throw new Error("free popunder after 24h");
+
+reset();
+w.bmdSetAdAudience({ signed_in: true, premium: true, fair_use_reached: true });
+if (w.bmdAdAudience !== "free") throw new Error("over cap is full ads");
+if (w.bmdPopunderHours() !== 24) throw new Error("over cap popunder hours");
+if (w.bmdPageBannerNames().indexOf("banner-native") < 0) throw new Error("over cap keeps native");
+
+reset();
+w.bmdSetAdAudience({ signed_in: true, premium: true, fair_use_reached: false });
+if (w.bmdAdAudience !== "reduced") throw new Error("under cap is reduced");
+if (w.bmdPageBannerNames().join() !== "banner-leader") throw new Error("under cap one banner");
+if (w.bmdPopunderHours() !== 48) throw new Error("under cap popunder hours");
+if (w.bmdInterstitialAllowed()) throw new Error("under cap first add has no overlay");
+if (!w.bmdInterstitialAllowed()) throw new Error("under cap second add has overlay");
+if (w.bmdInterstitialAllowed()) throw new Error("under cap third add has no overlay");
+const t = Date.now();
+w.bmdMarkPopunder(t);
+if (w.bmdPopunderAllowed(t + 47 * 3600000)) throw new Error("under cap popunder inside 48h");
+if (!w.bmdPopunderAllowed(t + 48 * 3600000)) throw new Error("under cap popunder after 48h");
+
+const src = fs.readFileSync(__dirname + "/../site/ads.js", "utf8");
+if (src.indexOf("bmdMaybePopunder()") >= 0 && src.indexOf("function () {\n  if (!window.bmdPopunderAllowed") < 0) {
+  /* popunder is a function, not called from the loader */
+}
+if (/bmdMaybePopunder\(\)/.test(src.split("window.bmdMaybePopunder =")[0])) throw new Error("popunder called during load");
+if (/bmdShowInterstitial\(\)/.test(src.split("window.bmdShowInterstitial =")[0])) throw new Error("interstitial called during load");
 console.log("ads ratio ok");

@@ -1,100 +1,176 @@
-/* Ad slots for the static site. Leave html empty until you have a network snippet.
-   Paste an Adsterra or PropellerAds tag into html. Do not use Google AdSense here;
-   it usually disallows YouTube downloaders. Do not add a second button that says Download.
-   The real Download button and the real ZIP button stay the only actions.
-   Free and Premium see the same slots. premiumAdRatio 0.5 means about half as often:
-   click ads (Add link, Download popunder) on every second trigger, time caps doubled
-   (12h becomes 24h), and each banner on about half of page views.
-   popunderOnAddLink turns the Add link click ad on or off.
-   addLinkCapSeconds 0 means every eligible click. A larger number waits that long
-   between Add link ads. */
+/* Adsterra on the downloader pages only.
+   Free visitors, and Premium visitors who are over the monthly link cap, see every unit.
+   Premium visitors under the cap see one leaderboard, a popunder at most every 48 hours,
+   and the add-link overlay on every second new field.
+   The popunder script is not requested until Download is clicked.
+   The add-link overlay is not shown until Add link is clicked.
+   If the account request fails, the visitor is treated as free. */
 window.BMD_ADS = {
-  frequencyCapHours: 12,
   premiumAdRatio: 0.5,
-  popunderOnAddLink: true,
-  addLinkCapSeconds: 0,
-  bannerSlots: ["banner-top", "banner-mid", "banner-bottom", "banner-native", "social-bar"],
+  popunderHoursFree: 24,
+  popunderHoursPremium: 48,
+  popunderSrc: "https://accountut.com/1/f5c8e8b11980c347a9c91dcd1104da3d",
+  nativeSrc: "https://bellnewyork.org/21/006e9b72e5c8a4a88b8392b06ab89f00",
+  nativeId: "container-006e9b72e5c8a4a88b8392b06ab89f00",
+  banners: {
+    leaderDesktop: { key: "f4491afeec6ac93aa2b253fecfc5afa0", w: 728, h: 90, src: "https://bellnewyork.org/22/f4491afeec6ac93aa2b253fecfc5afa0" },
+    leaderMobile: { key: "4bfcabe2c9060d9c0291d954c5f66afb", w: 320, h: 50, src: "https://bellnewyork.org/22/4bfcabe2c9060d9c0291d954c5f66afb" },
+    rect: { key: "45a65db613211852d937882bdc335cce", w: 300, h: 250, src: "https://bellnewyork.org/22/45a65db613211852d937882bdc335cce" }
+  },
   slots: {
-    "banner-top": { enabled: true, html: "" },
-    "banner-mid": { enabled: true, html: "" },
-    "banner-bottom": { enabled: true, html: "" },
+    "banner-leader": { enabled: true, html: "" },
+    "banner-rect": { enabled: true, html: "" },
     "banner-native": { enabled: true, html: "" },
-    "social-bar": { enabled: true, html: "" },
     "interstitial": { enabled: true, html: "" },
-    "popunder": { enabled: true, html: "" },
-    "onclick": { enabled: true, html: "" }
+    "popunder": { enabled: true, html: "" }
   }
 };
 
 window.bmdAdTier = "free";
+window.bmdAdAudience = "free";
+window.bmdPopunderLoaded = false;
 
-function bmdPremiumRatio() {
-  if (window.bmdAdTier !== "premium") return 1;
-  var ratio = Number((window.BMD_ADS || {}).premiumAdRatio);
-  if (!(ratio > 0)) return 0;
-  if (ratio >= 1) return 1;
-  return ratio;
-}
-
-function bmdEveryNth() {
-  var ratio = bmdPremiumRatio();
-  if (ratio >= 1) return 1;
-  if (ratio <= 0) return 0;
-  return Math.max(2, Math.round(1 / ratio));
-}
-
-window.bmdCapHours = function () {
-  var hours = Number((window.BMD_ADS || {}).frequencyCapHours || 0);
-  var ratio = bmdPremiumRatio();
-  if (ratio > 0 && ratio < 1) return hours / ratio;
-  return hours;
+window.bmdSetAdAudience = function (account) {
+  var reduced = !!(account && account.signed_in && account.premium && !account.fair_use_reached);
+  window.bmdAdAudience = reduced ? "reduced" : "free";
+  window.bmdAdTier = reduced ? "premium" : "free";
+  if (document && document.documentElement && document.documentElement.classList) {
+    document.documentElement.classList.toggle("ads-fewer", reduced);
+  }
+  return window.bmdAdAudience;
 };
 
-window.bmdClickAdAllowed = function (kind) {
-  var ads = window.BMD_ADS || {};
-  if (kind === "add-link" && ads.popunderOnAddLink === false) return false;
-  var seconds = kind === "add-link" ? Number(ads.addLinkCapSeconds || 0) : 0;
-  if (seconds > 0) {
-    var last = 0;
-    try { last = Number(localStorage.getItem("bmd-add-link-cap") || 0); } catch (e) {}
-    if (last && (Date.now() - last) < seconds * 1000) return false;
-  }
-  var step = bmdEveryNth();
-  if (step === 0) return false;
-  var allow = true;
-  if (step > 1) {
-    var key = "bmd-ad-click-" + kind;
-    var count = 0;
-    try { count = Number(localStorage.getItem(key) || 0); } catch (e) {}
-    count += 1;
-    try { localStorage.setItem(key, String(count)); } catch (e) {}
-    allow = count % step === 0;
-  }
-  if (allow && seconds > 0) {
-    try { localStorage.setItem("bmd-add-link-cap", String(Date.now())); } catch (e) {}
-  }
-  return allow;
+window.bmdPageBannerNames = function () {
+  if (window.bmdAdAudience === "reduced") return ["banner-leader"];
+  return ["banner-leader", "banner-rect", "banner-native"];
 };
 
-window.bmdApplyAdTier = function (tier) {
-  window.bmdAdTier = tier === "premium" ? "premium" : "free";
-  document.documentElement.classList.toggle("ads-fewer", window.bmdAdTier === "premium");
-  var ads = window.BMD_ADS || {};
-  var names = ads.bannerSlots || [];
-  var step = bmdEveryNth();
-  var view = 1;
-  try { view = Number(localStorage.getItem("bmd-ad-views") || 0); } catch (e) {}
-  if (!window.bmdViewCounted) {
-    window.bmdViewCounted = true;
-    view += 1;
-    try { localStorage.setItem("bmd-ad-views", String(view)); } catch (e) {}
-  }
-  names.forEach(function (name, index) {
-    var show = step === 0 ? false : (step === 1 || ((view + index) % step === 0));
-    if (ads.slots && ads.slots[name]) ads.slots[name].enabled = show;
-    document.querySelectorAll('[data-ad="' + name + '"]').forEach(function (el) { el.hidden = !show; });
+window.bmdPopunderHours = function () {
+  return window.bmdAdAudience === "reduced" ? 48 : 24;
+};
+
+window.bmdPopunderAllowed = function (now) {
+  now = now || Date.now();
+  var last = 0;
+  try { last = Number(localStorage.getItem("bmd-popunder-at") || 0); } catch (e) {}
+  return !last || (now - last) >= window.bmdPopunderHours() * 3600000;
+};
+
+window.bmdMarkPopunder = function (now) {
+  try { localStorage.setItem("bmd-popunder-at", String(now || Date.now())); } catch (e) {}
+};
+
+window.bmdInterstitialAllowed = function () {
+  if (window.bmdAdAudience !== "reduced") return true;
+  var n = 0;
+  try { n = Number(localStorage.getItem("bmd-add-field-ads") || 0); } catch (e) {}
+  n += 1;
+  try { localStorage.setItem("bmd-add-field-ads", String(n)); } catch (e) {}
+  return n % 2 === 0;
+};
+
+function bmdLeaderSpec() {
+  var ads = window.BMD_ADS.banners;
+  var mobile = false;
+  try { mobile = window.matchMedia && window.matchMedia("(max-width: 700px)").matches; } catch (e) {}
+  return mobile ? ads.leaderMobile : ads.leaderDesktop;
+}
+
+function bmdBannerDocument(spec) {
+  var options = JSON.stringify({ key: spec.key, format: "iframe", height: spec.h, width: spec.w, params: {} });
+  return "<!doctype html><html><head><meta charset=\"utf-8\"></head><body style=\"margin:0\">"
+    + "<script>var atOptions=" + options + ";<\/script>"
+    + "<script data-cfasync=\"false\" src=\"" + spec.src + "\"><\/script></body></html>";
+}
+
+window.bmdBannerFrame = function (spec) {
+  var frame = document.createElement("iframe");
+  frame.width = String(spec.w);
+  frame.height = String(spec.h);
+  frame.title = "Advertisement";
+  frame.setAttribute("scrolling", "no");
+  frame.style.border = "0";
+  frame.style.maxWidth = "100%";
+  frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox");
+  frame.srcdoc = bmdBannerDocument(spec);
+  return frame;
+};
+
+function bmdFill(el, node) {
+  if (!el) return;
+  el.hidden = false;
+  el.textContent = "";
+  el.appendChild(node);
+}
+
+window.bmdMountPageBanners = function () {
+  if (!document || !document.querySelector) return;
+  var names = window.bmdPageBannerNames();
+  ["banner-leader", "banner-rect", "banner-native"].forEach(function (name) {
+    var el = document.querySelector('[data-ad="' + name + '"]');
+    if (!el) return;
+    if (names.indexOf(name) < 0) { el.hidden = true; el.textContent = ""; return; }
+    if (name === "banner-leader") bmdFill(el, window.bmdBannerFrame(bmdLeaderSpec()));
+    else if (name === "banner-rect") bmdFill(el, window.bmdBannerFrame(window.BMD_ADS.banners.rect));
+    else {
+      el.hidden = false;
+      el.textContent = "";
+      var script = document.createElement("script");
+      script.async = true;
+      script.setAttribute("fetchpriority", "high");
+      script.setAttribute("data-cfasync", "false");
+      script.src = window.BMD_ADS.nativeSrc;
+      var box = document.createElement("div");
+      box.id = window.BMD_ADS.nativeId;
+      el.appendChild(script);
+      el.appendChild(box);
+    }
   });
 };
+
+window.bmdMaybePopunder = function (now) {
+  if (!window.bmdPopunderAllowed(now)) return false;
+  window.bmdMarkPopunder(now);
+  if (window.bmdPopunderLoaded) return true;
+  window.bmdPopunderLoaded = true;
+  if (!document || !document.createElement || !document.body) return true;
+  var script = document.createElement("script");
+  script.setAttribute("data-cfasync", "false");
+  script.src = window.BMD_ADS.popunderSrc;
+  document.body.appendChild(script);
+  return true;
+};
+
+window.bmdCloseInterstitial = function () {
+  var gate = document.getElementById ? document.getElementById("gate") : null;
+  if (gate) gate.hidden = true;
+  var slot = document.getElementById ? document.getElementById("gate-slot") : null;
+  if (slot) slot.textContent = "";
+};
+
+window.bmdShowInterstitial = function () {
+  if (!window.bmdInterstitialAllowed()) return false;
+  var gate = document.getElementById ? document.getElementById("gate") : null;
+  var slot = document.getElementById ? document.getElementById("gate-slot") : null;
+  if (!gate || !slot || !document.createElement) return false;
+  slot.textContent = "";
+  slot.appendChild(window.bmdBannerFrame(window.BMD_ADS.banners.rect));
+  gate.hidden = false;
+  var close = document.getElementById("gate-x");
+  if (close && close.focus) close.focus();
+  return true;
+};
+
+(function () {
+  if (!document || !document.getElementById) return;
+  var gate = document.getElementById("gate");
+  var close = document.getElementById("gate-x");
+  if (close) close.addEventListener("click", function () { window.bmdCloseInterstitial(); });
+  if (gate && gate.addEventListener) gate.addEventListener("click", function (e) { if (e.target === gate) window.bmdCloseInterstitial(); });
+  if (document.addEventListener) document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") window.bmdCloseInterstitial();
+  });
+})();
 
 (function () {
   var PRIMARY = "https://api.bulkmediadownloader.com";
@@ -104,14 +180,29 @@ window.bmdApplyAdTier = function (tier) {
     override = new URLSearchParams(location.search).get("api") || "";
   }
   var api = String(override || window.BMD_API || PRIMARY).replace(/\/$/, "");
-  function apply(cfg) { if (cfg && cfg.tier) window.bmdApplyAdTier(cfg.tier); }
-  fetch(api + "/api/config", { credentials: "include" })
-    .then(function (r) { return r.json(); })
-    .then(apply)
+  var settled = false;
+  function finish(account) {
+    if (settled) return;
+    settled = true;
+    window.bmdSetAdAudience(account);
+    if (document.querySelector && document.querySelector("[data-ad='banner-leader']")) window.bmdMountPageBanners();
+  }
+  function read(r) { return r.json().catch(function () { return null; }); }
+  if (typeof fetch !== "function") { finish(null); return; }
+  var timer = typeof setTimeout === "function" ? setTimeout(function () { finish(null); }, 2500) : 0;
+  function stopWait() { if (typeof clearTimeout === "function") clearTimeout(timer); }
+  fetch(api + "/api/account", { credentials: "include" })
+    .then(read)
+    .then(function (account) { stopWait(); finish(account); })
     .catch(function (e) {
       if (!override && api !== FALLBACK && e instanceof TypeError) {
-        fetch(FALLBACK + "/api/config", { credentials: "include" })
-          .then(function (r) { return r.json(); }).then(apply).catch(function () {});
+        fetch(FALLBACK + "/api/account", { credentials: "include" })
+          .then(read)
+          .then(function (account) { stopWait(); finish(account); })
+          .catch(function () { stopWait(); finish(null); });
+        return;
       }
+      stopWait();
+      finish(null);
     });
 })();
