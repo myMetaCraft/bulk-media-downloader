@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem('bmd-lang')==='sk')document.documentElement.classList.add('lang-sk')}catch(e){}</script>
 <title>Privacy | Bulk Media Downloader</title>
-<meta name="description" content="Bulk Media Downloader collects no personal data: no account, no tracking, no analytics.">
+<meta name="description" content="What Bulk Media Downloader stores: links for the download, an in-memory rate limit, and files for about an hour.">
 <link rel="canonical" href="https://bulkmediadownloader.com/privacy/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bulk Media Downloader">
 <meta property="og:title" content="Privacy | Bulk Media Downloader">
-<meta property="og:description" content="Bulk Media Downloader collects no personal data: no account, no tracking, no analytics.">
+<meta property="og:description" content="What Bulk Media Downloader stores: links for the download, an in-memory rate limit, and files for about an hour.">
 <meta property="og:url" content="https://bulkmediadownloader.com/privacy/">
 <meta property="og:image" content="https://bulkmediadownloader.com/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -79,33 +80,121 @@ details p{margin:10px 0 2px;color:var(--muted)}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color:var(--muted)}
 footer nav{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px}
 footer a{color:var(--muted)}
+.langs{display:flex;gap:4px;margin-left:12px;flex:none}
+.langs button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 9px;font:650 12px/1 system-ui,sans-serif;cursor:pointer;color:var(--muted)}
+.langs button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.lang-sk{display:none}
+html.lang-sk{display:block}
+html.lang-sk .lang-en{display:none}
+html.lang-sk .lang-sk{display:block}
+.ad-slot{margin:18px 0;min-height:90px;display:flex;align-items:center;justify-content:center;background:#f3f5f8;border:1px dashed #c5ceda;border-radius:12px;color:#7b8798;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.ad-slot .ad-placeholder{padding:28px 12px}
+.ad-interstitial{position:fixed;inset:0;background:rgba(14,27,46,.55);display:grid;place-items:center;z-index:50;padding:18px}
+.ad-interstitial[hidden]{display:none}
+.ad-card{background:#fff;border-radius:16px;padding:18px;max-width:420px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.2)}
+.ad-card h3{margin:0 0 8px}
+.ad-card button{width:100%;margin-top:12px;border:0;border-radius:12px;padding:14px;background:var(--cobalt);color:#fff;font:650 16px/1 system-ui,sans-serif;cursor:pointer}
+.ad-card button:hover{background:var(--cobalt-dark)}
 </style>
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Bulk Media Downloader","operatingSystem":"Windows 10, Windows 11","applicationCategory":"MultimediaApplication","softwareVersion":"0.1.2","url":"https://bulkmediadownloader.com/","downloadUrl":"https://github.com/myMetaCraft/bulk-media-downloader/releases/latest/download/BulkMediaDownloader-Setup.exe","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Download videos and photos from many Instagram, TikTok and YouTube links at once."},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bulk Media Downloader","item":"https://bulkmediadownloader.com/"},{"@type":"ListItem","position":2,"name":"Privacy","item":"https://bulkmediadownloader.com/privacy/"}]}]</script>
 </head>
 <body class="sub">
 <div class="wrap">
-<header class="top"><a class="brand" href="/"><img src="/icon-512.png" alt="" width="32" height="32">Bulk Media Downloader</a><nav aria-label="Downloaders"><a href="/instagram-reels-downloader/">Instagram Reels</a><a href="/instagram-photo-downloader/">Instagram photos</a><a href="/tiktok-downloader/">TikTok</a><a href="/youtube-shorts-downloader/">YouTube Shorts</a><a href="/youtube-video-downloader/">YouTube videos</a></nav></header>
+<header class="top"><a class="brand" href="/"><img src="/icon-512.png" alt="" width="32" height="32">Bulk Media Downloader</a><nav aria-label="Downloaders"><a href="/instagram-reels-downloader/" data-i18n="nav_reels">Instagram Reels</a><a href="/instagram-photo-downloader/" data-i18n="nav_photos">Instagram photos</a><a href="/tiktok-downloader/" data-i18n="nav_tiktok">TikTok</a><a href="/youtube-shorts-downloader/" data-i18n="nav_shorts">YouTube Shorts</a><a href="/youtube-video-downloader/" data-i18n="nav_videos">YouTube videos</a></nav><div class="langs" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="sk">SK</button></div></header>
 <div class="crumbs"><a href="/">Bulk Media Downloader</a> / Privacy</div>
 <main>
-<h1>Privacy</h1><div class="prose">
-<p>Updated 2026-11-24.</p>
-<h2>The app</h2>
-<p>Bulk Media Downloader runs on your computer. The links you paste and the files you download stay on your computer: the app downloads straight from the sites you link to, using your own internet connection. We do not run servers that receive your links or files.</p>
-<p>The app connects to the internet only to download the links you give it, to check for a newer version of its download engine (from PyPI, the Python package index), and to check whether a newer version of the app is out (from GitHub). These requests carry no information about you or your downloads.</p>
+
+<div class="lang-en"><h1>Privacy</h1><div class="prose">
+<p>Updated 2026-11-29.</p>
+<h2>The Windows app</h2>
+<p>The app runs on your computer. The links you paste and the files you download stay on your computer: it downloads straight from the sites you link to, using your own internet connection. It does not send those links to us.</p>
+<p>The app connects to the internet only to download the links you give it, to check for a newer version of its download engine (from PyPI), and to check whether a newer version of the app is out (from GitHub). These requests carry no information about you or your downloads.</p>
 <p>Settings and a small log file are kept in your user folder (%LOCALAPPDATA%\Bulk Media Downloader). Uninstalling the app removes the program; you can delete that folder too.</p>
 <h2>Downloading on this website</h2>
-<p>When you press Download, the links you pasted are sent to our download server (hosted by Railway), which fetches the posts and prepares the files. The files and the ZIP are kept in Railway's storage for one hour and then deleted. Your IP address is used only in memory, to limit how many links one visitor can download per hour; it is not stored. We keep no record of what you downloaded.</p>
+<p>When you press Download, the links you pasted are sent to our download server (hosted by Railway). The server fetches the public posts and prepares one ZIP. The files and the ZIP are deleted about one hour after the ZIP is ready. Your IP address is kept only in memory, to limit how many links one visitor can send per hour. It is not written to a database. We do not keep an account of what you downloaded, and the job disappears when the server restarts or the hour is up.</p>
+<p>If a human-check is turned on (Cloudflare Turnstile), the page loads Cloudflare's script and the server asks Cloudflare whether the check succeeded. That is off unless the operator sets it up. Turnstile uses its own cookies according to Cloudflare's policy.</p>
 <h2>This website</h2>
-<p>This website uses no cookies, no analytics and no ads. It is hosted on GitHub Pages; GitHub and Railway may log technical data such as IP addresses to run and protect their services. The Windows app download is served by GitHub.</p>
-</div>
+<p>The pages are hosted on GitHub Pages. They set no analytics cookies. The language choice (English or Slovak) is saved in your browser's local storage on this site. Marked advertisement slots are empty placeholders: no ad network is loaded today. If an ad script is added later (for example Adsterra or PropellerAds), that network can set its own cookies; the slots are labelled Advertisement. GitHub and Railway may log technical data such as IP addresses to run and protect their services. The Windows app download is served by GitHub.</p>
+</div></div>
+<div class="lang-sk"><h1>Súkromie</h1><div class="prose">
+<p>Aktualizované 2026-11-29.</p>
+<h2>Aplikácia pre Windows</h2>
+<p>Aplikácia beží na vašom počítači. Odkazy aj súbory ostávajú u vás: sťahuje priamo zo stránok, na ktoré odkazujete, cez vaše internetové pripojenie. Tieto odkazy nám neposiela.</p>
+<p>Do internetu sa pripája len aby stiahla odkazy, ktoré jej dáte, aby skontrolovala novšiu verziu sťahovacieho nástroja (PyPI) a či nevyšla novšia verzia aplikácie (GitHub). Tieto požiadavky nenesú údaje o vás ani o vašich súboroch.</p>
+<p>Nastavenia a malý denník sú v priečinku používateľa (%LOCALAPPDATA%\Bulk Media Downloader). Odinštalovanie zmaže program; ten priečinok môžete zmazať tiež.</p>
+<h2>Sťahovanie na tomto webe</h2>
+<p>Keď stlačíte Stiahnuť, vložené odkazy idú na náš server (Railway). Server stiahne verejné príspevky a pripraví jeden ZIP. Súbory aj ZIP zmažeme približne hodinu po tom, čo je ZIP hotový. IP adresa ostáva len v pamäti, aby sme obmedzili, koľko odkazov môže jeden návštevník poslať za hodinu. Nezapisujeme ju do databázy. Nevedieme účet toho, čo ste stiahli, a úloha zmizne pri reštarte servera alebo po uplynutí hodiny.</p>
+<p>Ak je zapnutá kontrola človeka (Cloudflare Turnstile), stránka načíta skript Cloudflare a server sa Cloudflare opýta, či kontrola prešla. Štandardne je to vypnuté. Turnstile používa vlastné cookies podľa pravidiel Cloudflare.</p>
+<h2>Tento web</h2>
+<p>Stránky sú na GitHub Pages. Nenastavujú analytické cookies. Voľba jazyka (slovenčina alebo angličtina) sa ukladá do local storage vo vašom prehliadači. Označené reklamné plochy sú prázdne: dnes sa nenačítava žiadna reklamná sieť. Ak sa neskôr doplní reklamný skript (napríklad Adsterra alebo PropellerAds), tá sieť si môže nastaviť vlastné cookies; plochy sú označené ako Reklama. GitHub a Railway môžu kvôli prevádzke zaznamenávať technické údaje, napríklad IP adresy. Inštalátor aplikácie pre Windows sťahujete z GitHubu.</p>
+</div></div>
 
-<section class="end"><h2>Paste the links. Get the files.</h2><a class="btn" href="https://github.com/myMetaCraft/bulk-media-downloader/releases/latest/download/BulkMediaDownloader-Setup.exe">Get the free Windows app</a></section>
+
+
+
+<section class="end"><h2 data-i18n="end_h_plain">Paste the links. Get the files.</h2><a class="btn" data-i18n="end_btn" href="https://github.com/myMetaCraft/bulk-media-downloader/releases/latest/download/BulkMediaDownloader-Setup.exe">Get the free Windows app</a></section>
 </main>
 <footer>
-<nav><a href="/">Home</a><a href="/instagram-reels-downloader/">Instagram Reels</a><a href="/instagram-photo-downloader/">Instagram photos</a><a href="/tiktok-downloader/">TikTok</a><a href="/youtube-shorts-downloader/">YouTube Shorts</a><a href="/youtube-video-downloader/">YouTube videos</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
-<p>Download only what you created or have permission to use. Bulk Media Downloader is not affiliated with Instagram, Meta, TikTok, YouTube or Google; their names are used only to say which links the app reads.</p>
+<nav><a href="/" data-i18n="nav_home">Home</a><a href="/instagram-reels-downloader/" data-i18n="nav_reels">Instagram Reels</a><a href="/instagram-photo-downloader/" data-i18n="nav_photos">Instagram photos</a><a href="/tiktok-downloader/" data-i18n="nav_tiktok">TikTok</a><a href="/youtube-shorts-downloader/" data-i18n="nav_shorts">YouTube Shorts</a><a href="/youtube-video-downloader/" data-i18n="nav_videos">YouTube videos</a><a href="/privacy/" data-i18n="nav_privacy">Privacy</a><a href="/terms/" data-i18n="nav_terms">Terms</a></nav>
+<p data-i18n="footer_note">Download only what you created or have permission to use. Bulk Media Downloader is not affiliated with Instagram, Meta, TikTok, YouTube, X or Facebook; their names are used only to say which links the site reads.</p>
 </footer>
 </div>
+<script src="/config.js"></script>
+<script>
+(function () {
+  var STR = {"en":{"nav_home":"Home","nav_reels":"Instagram Reels","nav_photos":"Instagram photos","nav_tiktok":"TikTok","nav_shorts":"YouTube Shorts","nav_videos":"YouTube videos","nav_privacy":"Privacy","nav_terms":"Terms","lang_label":"Language","end_h_tool":"Need 100 links at once, or 4K?","end_h_plain":"Paste the links. Get the files.","end_btn":"Get the free Windows app","footer_note":"Download only what you created or have permission to use. Bulk Media Downloader is not affiliated with Instagram, Meta, TikTok, YouTube, X or Facebook; their names are used only to say which links the site reads.","ad_label":"Advertisement","ad_title":"Advertisement","continue_zip":"Continue to ZIP","links_label":"Links from YouTube, Instagram, TikTok, X, Facebook and more","links_ph":"https://www.youtube.com/watch?v=...\nhttps://www.instagram.com/reel/...\nhttps://www.tiktok.com/@name/video/...","fmt_label":"Format","q_label":"Quality","fmt_mp4":"Video (MP4)","fmt_mp3":"Audio (MP3)","q720":"Up to 720p","q480":"Up to 480p","q360":"Up to 360p","hint":"Up to 30 links at once. Public posts you have the right to save. Files are deleted after one hour.","kinds_empty":"links. Paste them below.","download":"Download","one_link":"link","few_links":"links","many_links":"links","over_max":"Up to {n} at once here.","name_instagram":"Instagram","name_tiktok":"TikTok","name_youtube":"YouTube","name_x":"X","name_facebook":"Facebook","name_vimeo":"Vimeo","name_other":"Link","state_queued":"queued","state_downloading":"downloading","state_done":"done","state_error":"error","of":"of","done_word":"done","keep_open":"Keep this page open.","packing":"Preparing the ZIP…","downloaded_hour":"downloaded. Available for one hour.","nothing":"Nothing could be downloaded from these links.","zip_btn":"Download all (ZIP)","server_down":"The server did not answer. Please try again.","turnstile_wait":"Confirm the check above, then press Download."},"sk":{"nav_home":"Domov","nav_reels":"Instagram Reels","nav_photos":"Instagram fotky","nav_tiktok":"TikTok","nav_shorts":"YouTube Shorts","nav_videos":"YouTube videá","nav_privacy":"Súkromie","nav_terms":"Podmienky","lang_label":"Jazyk","end_h_tool":"Potrebujete 100 odkazov naraz, alebo 4K?","end_h_plain":"Vložte odkazy. Stiahnite súbory.","end_btn":"Bezplatná aplikácia pre Windows","footer_note":"Sťahujte len to, čo ste vytvorili alebo na čo máte práva. Bulk Media Downloader nie je spojený s Instagramom, Meta, TikTokom, YouTube, X ani Facebookom; ich názvy slúžia len na to, aby bolo jasné, ktoré odkazy stránka číta.","ad_label":"Reklama","ad_title":"Reklama","continue_zip":"Pokračovať k ZIP","links_label":"Odkazy z YouTube, Instagramu, TikToku, X, Facebooku a ďalších","links_ph":"https://www.youtube.com/watch?v=...\nhttps://www.instagram.com/reel/...\nhttps://www.tiktok.com/@name/video/...","fmt_label":"Formát","q_label":"Kvalita","fmt_mp4":"Video (MP4)","fmt_mp3":"Zvuk (MP3)","q720":"Najviac 720p","q480":"Najviac 480p","q360":"Najviac 360p","hint":"Najviac 30 odkazov naraz. Len verejný obsah, na ktorý máte právo. Súbory mažeme po hodine.","kinds_empty":"odkazov. Vložte ich nižšie.","download":"Stiahnuť","one_link":"odkaz","few_links":"odkazy","many_links":"odkazov","over_max":"Najviac {n} naraz.","name_instagram":"Instagram","name_tiktok":"TikTok","name_youtube":"YouTube","name_x":"X","name_facebook":"Facebook","name_vimeo":"Vimeo","name_other":"Odkaz","state_queued":"vo fronte","state_downloading":"sťahuje sa","state_done":"hotovo","state_error":"chyba","of":"z","done_word":"hotovo","keep_open":"Nechajte túto stránku otvorenú.","packing":"Pripravujem ZIP…","downloaded_hour":"stiahnutých. K dispozícii jednu hodinu.","nothing":"Z týchto odkazov sa nepodarilo nič stiahnuť.","zip_btn":"Stiahnuť všetko (ZIP)","server_down":"Server neodpovedal. Skúste to znova.","turnstile_wait":"Najprv potvrďte kontrolu vyššie a potom stlačte Stiahnuť."}};
+  function lang() {
+    try {
+      if (document.documentElement.classList.contains('lang-sk')) return 'sk';
+      return localStorage.getItem('bmd-lang') === 'sk' ? 'sk' : 'en';
+    } catch (e) { return 'en'; }
+  }
+  window.bmdLang = lang;
+  window.bmdT = function (k) {
+    var l = lang();
+    return (STR[l] && STR[l][k]) || (STR.en && STR.en[k]) || '';
+  };
+  function apply() {
+    var sk = lang() === 'sk';
+    document.documentElement.lang = sk ? 'sk' : 'en';
+    document.documentElement.classList.toggle('lang-sk', sk);
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var v = window.bmdT(el.getAttribute('data-i18n'));
+      if (v) el.textContent = v;
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+      var v = window.bmdT(el.getAttribute('data-i18n-html'));
+      if (v) el.innerHTML = v;
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+      var v = window.bmdT(el.getAttribute('data-i18n-placeholder'));
+      if (v) el.setAttribute('placeholder', v);
+    });
+    document.querySelectorAll('[data-i18n-label]').forEach(function (el) {
+      var v = window.bmdT(el.getAttribute('data-i18n-label'));
+      if (v) el.setAttribute('aria-label', v);
+    });
+    document.querySelectorAll('.langs button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === (sk ? 'sk' : 'en') ? 'true' : 'false');
+    });
+    var group = document.querySelector('.langs');
+    if (group) group.setAttribute('aria-label', window.bmdT('lang_label') || 'Language');
+    document.dispatchEvent(new Event('bmd-lang'));
+  }
+  window.bmdSetLang = function (l) {
+    try { localStorage.setItem('bmd-lang', l === 'sk' ? 'sk' : 'en'); } catch (e) {}
+    document.documentElement.classList.toggle('lang-sk', l === 'sk');
+    apply();
+  };
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.langs [data-lang]');
+    if (!b) return;
+    window.bmdSetLang(b.getAttribute('data-lang'));
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
+  else apply();
+})();
+</script>
 
 </body>
 </html>

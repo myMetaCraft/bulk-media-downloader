@@ -1,0 +1,149 @@
+"""Offline checks for the web API: limits, a mixed batch, and the ZIP failure report.
+
+Run from anywhere:
+    python server/test_api.py
+No network and no yt-dlp download. The real download check is separate.
+"""
+import io, json, os, shutil, tempfile, threading, unittest, zipfile
+from http.server import ThreadingHTTPServer
+
+ROOT = tempfile.mkdtemp(prefix='bmd-test-')
+os.environ['WORK_DIR'] = ROOT
+os.environ['YTDLP_UPDATE'] = '0'
+os.environ['MAX_LINKS'] = '3'
+os.environ['LINKS_PER_HOUR'] = '5'
+os.environ['MAX_JOB_BYTES'] = '100000'
+os.environ['MAX_QUALITY'] = '720'
+os.environ['KEEP_SECONDS'] = '3600'
+os.environ.pop('TURNSTILE_SECRET', None)
+os.environ.pop('PROXY_URL', None)
+os.environ.pop('BUCKET', None)
+
+import engine  # noqa: E402
+import web  # noqa: E402
+
+
+def fake_download(item, quality, folder, overrides=None):
+    if 'bad.example' in item['url']:
+        raise RuntimeError('Unsupported URL: ' + item['url'])
+    if 'huge.example' in item['url']:
+        path = os.path.join(folder, 'huge.mp4')
+        with open(path, 'wb') as f:
+            f.write(b'x' * 200_000)
+        item['files'] = [path]
+        item['title'] = 'huge'
+        return
+    path = os.path.join(folder, 'clip.mp4')
+    with open(path, 'wb') as f:
+        f.write(b'video-bytes')
+    item['files'] = [path]
+    item['title'] = 'clip'
+    item['percent'] = 40
+
+
+class ApiTest(unittest.TestCase):
+    def setUp(self):
+        engine._download = fake_download
+        web.SEEN.clear()
+        web.JOBS.clear()
+        web.QUEUE['instagram'].clear()
+        web.QUEUE['other'].clear()
+
+    def test_quality_is_capped_at_720(self):
+        self.assertEqual(web.resolve_quality({'quality': 'best'}), '720')
+        self.assertEqual(web.resolve_quality({'quality': '1080'}), '720')
+        self.assertEqual(web.resolve_quality({'quality': '480'}), '480')
+        self.assertEqual(web.resolve_quality({'format': 'mp3', 'quality': '720'}), 'audio')
+        self.assertEqual(web.resolve_quality({'quality': 'audio'}), 'audio')
+
+    def test_batch_keeps_going_and_zip_lists_failures(self):
+        text = 'https://good.example/a\nhttps://bad.example/nope\nhttps://good.example/b'
+        jid = web.new_job(text, '720', '203.0.113.5')
+        job = web.JOBS[jid]
+        for it in job['items']:
+            web._run_item(job, it, 'other')
+        web._finish_if_done(job)
+        states = [it['state'] for it in job['items']]
+        self.assertEqual(states, ['done', 'error', 'done'])
+        self.assertTrue(job['items'][1]['error'])
+        self.assertTrue(job['done'] is True)
+        self.assertTrue(job['zip'])
+        with zipfile.ZipFile(job['_zip_path']) as z:
+            names = z.namelist()
+            self.assertIn('failures.txt', names)
+            report = z.read('failures.txt').decode()
+            self.assertIn('https://bad.example/nope', report)
+            self.assertEqual(sum(1 for n in names if n.endswith('.mp4')), 2)
+
+    def test_too_many_links_and_rate_limit(self):
+        four = '\n'.join(f'https://good.example/{i}' for i in range(4))
+        with self.assertRaises(ValueError):
+            web.new_job(four, '720', '203.0.113.9')
+        web.new_job('https://good.example/one\nhttps://good.example/two', '360', '203.0.113.8')
+        web.new_job('https://good.example/three\nhttps://good.example/four', '360', '203.0.113.8')
+        with self.assertRaises(PermissionError):
+            web.new_job('https://good.example/five\nhttps://good.example/six', '360', '203.0.113.8')
+
+    def test_size_limit_does_not_fail_the_whole_batch(self):
+        jid = web.new_job('https://huge.example/a\nhttps://good.example/b', '720', '203.0.113.7')
+        job = web.JOBS[jid]
+        for it in job['items']:
+            web._run_item(job, it, 'other')
+        self.assertEqual(job['items'][0]['state'], 'error')
+        self.assertIn('size', job['items'][0]['error'])
+        self.assertEqual(job['items'][1]['state'], 'done')
+
+    def test_cors_allows_the_public_site_and_local_dev(self):
+        self.assertTrue(web._origin_allowed('https://bulkmediadownloader.com'))
+        self.assertTrue(web._origin_allowed('https://www.bulkmediadownloader.com'))
+        self.assertTrue(web._origin_allowed('http://localhost:8765'))
+        self.assertFalse(web._origin_allowed('https://evil.example'))
+
+    def test_health_and_job_over_http(self):
+        engine._download = fake_download
+        httpd = ThreadingHTTPServer(('127.0.0.1', 0), web.H)
+        port = httpd.server_address[1]
+        threading.Thread(target=httpd.serve_forever, daemon=True).start()
+        try:
+            import urllib.request
+            with urllib.request.urlopen(f'http://127.0.0.1:{port}/healthz') as r:
+                body = json.loads(r.read().decode())
+            self.assertTrue(body['ok'])
+            self.assertIn('yt_dlp', body)
+            self.assertIn('deno', body)
+            self.assertNotIn('hours_left', body)
+            req = urllib.request.Request(
+                f'http://127.0.0.1:{port}/api/jobs',
+                data=json.dumps({'text': 'https://good.example/z', 'format': 'mp4', 'quality': '1080'}).encode(),
+                headers={'Content-Type': 'application/json', 'Origin': 'https://bulkmediadownloader.com'})
+            with urllib.request.urlopen(req) as r:
+                self.assertEqual(r.headers['Access-Control-Allow-Origin'], 'https://bulkmediadownloader.com')
+                jid = json.loads(r.read().decode())['id']
+            job = web.JOBS[jid]
+            web._run_item(job, job['items'][0], 'other')
+            web._finish_if_done(job)
+            with urllib.request.urlopen(f'http://127.0.0.1:{port}/api/jobs/{jid}') as r:
+                status = json.loads(r.read().decode())
+            self.assertEqual(status['items'][0]['state'], 'done')
+            self.assertTrue(status['done'])
+            self.assertEqual(status['phase'], 'done')
+            with urllib.request.urlopen(f'http://127.0.0.1:{port}/files/{jid}/zip') as r:
+                blob = r.read()
+            self.assertTrue(blob.startswith(b'PK'))
+        finally:
+            httpd.shutdown()
+
+    def test_turnstile_rejects_when_secret_is_set(self):
+        web.TURNSTILE_SECRET = 'test-secret'
+        try:
+            self.assertIsNotNone(web.verify_turnstile('', '127.0.0.1'))
+            self.assertIsNotNone(web.verify_turnstile(None, '127.0.0.1'))
+        finally:
+            web.TURNSTILE_SECRET = ''
+
+
+if __name__ == '__main__':
+    try:
+        unittest.main()
+    finally:
+        shutil.rmtree(ROOT, ignore_errors=True)
