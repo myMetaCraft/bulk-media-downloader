@@ -98,9 +98,9 @@ html.no-ads .ad-slot,html.no-ads .social-bar,html.no-ads .ad-interstitial{displa
 .ad-card button:hover{background:var(--cobalt-dark)}
 """
 
-API = 'https://bulk-media-downloader-production.up.railway.app'
-# The live API stays on Railway. Do not point the site at a Hetzner host until that server exists.
-API_FALLBACK = API
+API = 'https://api.bulkmediadownloader.com'
+# Railway stays as the fallback if the API hostname cannot be reached.
+API_FALLBACK = 'https://bulk-media-downloader-production.up.railway.app'
 
 STRINGS = {
     'en': {
@@ -212,9 +212,9 @@ TOOL_JS = r"""<script>
 (function () {
   var DEFAULT_API = '__API__', FALLBACK = '__API2__';
   var params = new URLSearchParams(location.search);
-  var explicit = params.get('api') || window.BMD_API || '';
-  var base = String(explicit || DEFAULT_API).replace(/\/$/, '');
-  var canFallback = !explicit;
+  var override = params.get('api') || '';
+  var base = String(override || window.BMD_API || DEFAULT_API).replace(/\/$/, '');
+  var canFallback = !override;
   var MAX = 33, turnstileKey = null, pendingZip = null;
   var $ = function (id) { return document.getElementById(id); };
   var job = null, timer = null;

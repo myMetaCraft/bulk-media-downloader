@@ -31,6 +31,7 @@ import extractcache  # noqa: E402
 import photos  # noqa: E402
 import fastspring  # noqa: E402
 import auth  # noqa: E402
+import mailer  # noqa: E402
 import stripepay  # noqa: E402
 import proxycount  # noqa: E402
 import web  # noqa: E402
@@ -675,6 +676,18 @@ class StripeTest(unittest.TestCase):
             os.environ.pop('STRIPE_SECRET_KEY', None)
         encoded = stripepay._form(stripepay.checkout_pairs('monthly')).decode()
         self.assertIn('{CHECKOUT_SESSION_ID}', encoded)
+        previous = os.environ.get('SITE_URL')
+        os.environ['SITE_URL'] = 'https://example.test'
+        try:
+            again = dict(stripepay.checkout_pairs('yearly'))
+            self.assertEqual(again['success_url'], 'https://example.test/thanks/?session_id={CHECKOUT_SESSION_ID}')
+            self.assertEqual(again['cancel_url'], 'https://example.test/pricing/')
+            self.assertEqual(stripepay.portal_return(), 'https://example.test/pricing/')
+        finally:
+            if previous is None:
+                os.environ.pop('SITE_URL', None)
+            else:
+                os.environ['SITE_URL'] = previous
 
     def test_lifecycle_issues_and_revokes_a_key(self):
         code, body = self._post({
@@ -817,12 +830,70 @@ class MagicLinkTest(unittest.TestCase):
         self.assertIn('HttpOnly', header)
         self.assertIn('Secure', header)
         self.assertIn('SameSite=Lax', header)
+        self.assertNotIn('Domain=', header)
         self.assertIn('Max-Age=15552000', header)
         self.assertEqual(auth.session_email(f'{auth.COOKIE}={session}'), 'buyer@example.com')
         account = auth.account_for('buyer@example.com')
         self.assertTrue(account['premium'])
         self.assertEqual(account['plan'], 'yearly')
         self.assertTrue(auth.use_secure({'X-Forwarded-Proto': 'https'}))
+
+    def test_cors_sends_credentials_for_the_site(self):
+        import urllib.request
+        httpd = ThreadingHTTPServer(('127.0.0.1', 0), web.H)
+        threading.Thread(target=httpd.serve_forever, daemon=True).start()
+        try:
+            for origin in ('https://bulkmediadownloader.com', 'https://www.bulkmediadownloader.com'):
+                req = urllib.request.Request(
+                    f'http://127.0.0.1:{httpd.server_address[1]}/api/config',
+                    headers={'Origin': origin})
+                with urllib.request.urlopen(req) as response:
+                    self.assertEqual(response.headers['Access-Control-Allow-Origin'], origin)
+                    self.assertEqual(response.headers['Access-Control-Allow-Credentials'], 'true')
+        finally:
+            httpd.shutdown()
+
+    def test_resend_sends_and_a_missing_provider_is_logged(self):
+        import io
+        import contextlib
+        saved = {name: os.environ.get(name) for name in (
+            'RESEND_API_KEY', 'CLOUDFLARE_ACCOUNT_ID', 'CLOUDFLARE_EMAIL_API_TOKEN', 'RAILWAY_ENVIRONMENT')}
+        os.environ.pop('CLOUDFLARE_ACCOUNT_ID', None)
+        os.environ.pop('CLOUDFLARE_EMAIL_API_TOKEN', None)
+        os.environ['RESEND_API_KEY'] = 're_test'
+        seen = {}
+
+        class Resp:
+            def read(self):
+                return b'{}'
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                return False
+
+        def opener(req, timeout=20):
+            seen['url'] = req.full_url
+            seen['auth'] = req.get_header('Authorization')
+            return Resp()
+
+        try:
+            self.assertEqual(mailer.configured(), 'resend')
+            self.assertEqual(mailer.send('buyer@example.com', 'https://bulkmediadownloader.com/login/?token=abc', opener), 'sent')
+            self.assertEqual(seen['url'], 'https://api.resend.com/emails')
+            self.assertIn('re_test', seen['auth'])
+            os.environ.pop('RESEND_API_KEY', None)
+            os.environ['RAILWAY_ENVIRONMENT'] = 'production'
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                self.assertEqual(mailer.send('buyer@example.com', 'https://example.test/login/?token=abc'), 'unconfigured')
+            self.assertIn('RESEND_API_KEY', log.getvalue())
+            self.assertIn('not configured', log.getvalue().lower())
+        finally:
+            for name, value in saved.items():
+                if value is None:
+                    os.environ.pop(name, None)
+                else:
+                    os.environ[name] = value
 
     def test_each_plan_has_its_own_cap_and_over_cap_keeps_downloads(self):
         import urllib.error

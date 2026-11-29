@@ -18,9 +18,20 @@ DEFAULT_PRICE_MONTHLY = 'price_1UhA2dD4yx4F1IOBP3bGgaXs'
 DEFAULT_PRICE_YEARLY = 'price_1UhA2eD4yx4F1IOBIK4UO1hX'
 LOOKUP_MONTHLY = 'bmd_premium_monthly'
 LOOKUP_YEARLY = 'bmd_premium_yearly'
-SUCCESS_URL = 'https://bulkmediadownloader.com/thanks/?session_id={CHECKOUT_SESSION_ID}'
-CANCEL_URL = 'https://bulkmediadownloader.com/pricing/'
-PORTAL_RETURN = 'https://bulkmediadownloader.com/pricing/'
+def site_url():
+    return os.environ.get('SITE_URL', 'https://bulkmediadownloader.com').rstrip('/')
+
+
+def success_url():
+    return site_url() + '/thanks/?session_id={CHECKOUT_SESSION_ID}'
+
+
+def cancel_url():
+    return site_url() + '/pricing/'
+
+
+def portal_return():
+    return site_url() + '/pricing/'
 REVOKE_STATUS = {'canceled', 'unpaid', 'incomplete_expired'}
 
 
@@ -74,8 +85,8 @@ def resolve_price(plan, opener=None):
 def checkout_pairs(plan, opener=None):
     return [
         ('mode', 'subscription'),
-        ('success_url', SUCCESS_URL),
-        ('cancel_url', CANCEL_URL),
+        ('success_url', success_url()),
+        ('cancel_url', cancel_url()),
         ('allow_promotion_codes', 'true'),
         ('line_items[0][price]', resolve_price(plan, opener)),
         ('line_items[0][quantity]', '1'),
@@ -122,7 +133,7 @@ def create_checkout(plan, opener=None):
 def create_portal(customer_id, opener=None):
     body = _post('/v1/billing_portal/sessions', [
         ('customer', customer_id),
-        ('return_url', PORTAL_RETURN),
+        ('return_url', portal_return()),
     ], opener)
     if not body.get('url'):
         raise RuntimeError('Stripe did not return a portal URL.')
