@@ -22,12 +22,15 @@ os.environ['LICENSE_DB_PATH'] = os.path.join(ROOT, 'licenses.sqlite')
 os.environ['FASTSPRING_WEBHOOK_SECRET'] = 'test-webhook-secret'
 os.environ['FASTSPRING_PRODUCT_MONTHLY'] = 'premium-monthly'
 os.environ['FASTSPRING_PRODUCT_YEARLY'] = 'premium-yearly'
+os.environ['STRIPE_WEBHOOK_SECRET'] = 'whsec_test'
+os.environ['PAYMENT_PROVIDER'] = 'stripe'
 
 import engine  # noqa: E402
 import extract  # noqa: E402
 import extractcache  # noqa: E402
 import photos  # noqa: E402
 import fastspring  # noqa: E402
+import stripepay  # noqa: E402
 import proxycount  # noqa: E402
 import web  # noqa: E402
 
@@ -358,6 +361,128 @@ class FastSpringTest(unittest.TestCase):
         }]})
         self.assertEqual(code, 200)
         self.assertEqual(fastspring.lookup_order('sub-1')['status'], 'revoked')
+        self.assertEqual(web.LICENSES.lookup(found['key']), 'free')
+
+
+class StripeTest(unittest.TestCase):
+    def setUp(self):
+        httpd = ThreadingHTTPServer(('127.0.0.1', 0), web.H)
+        self.port = httpd.server_address[1]
+        self.httpd = httpd
+        threading.Thread(target=httpd.serve_forever, daemon=True).start()
+
+    def tearDown(self):
+        self.httpd.shutdown()
+
+    def _sign(self, raw, secret='whsec_test', stamp=None):
+        stamp = int(time.time()) if stamp is None else stamp
+        signed = f'{stamp}.'.encode() + raw
+        digest = hmac.new(secret.encode(), signed, hashlib.sha256).hexdigest()
+        return stamp, f't={stamp},v1={digest}'
+
+    def _post(self, event, header=None, secret='whsec_test'):
+        import urllib.error
+        import urllib.request
+        raw = json.dumps(event).encode()
+        if header is None:
+            _, header = self._sign(raw, secret)
+        req = urllib.request.Request(
+            f'http://127.0.0.1:{self.port}/webhooks/stripe', data=raw,
+            headers={'Content-Type': 'application/json', 'Stripe-Signature': header or ''})
+        try:
+            with urllib.request.urlopen(req) as r:
+                return r.status, json.loads(r.read().decode())
+        except urllib.error.HTTPError as e:
+            return e.code, json.loads(e.read().decode())
+
+    def test_signature_rejects_a_bad_or_stale_header(self):
+        raw = b'{"id":"evt_x"}'
+        stamp, header = self._sign(raw)
+        self.assertTrue(stripepay.signature_ok(raw, header, 'whsec_test', now=stamp))
+        self.assertFalse(stripepay.signature_ok(raw + b' ', header, 'whsec_test', now=stamp))
+        self.assertFalse(stripepay.signature_ok(raw, header, 'whsec_test', now=stamp + 1000))
+        code, body = self._post({'id': 'evt_bad', 'type': 'invoice.paid', 'data': {'object': {}}}, header='t=1,v1=nope')
+        self.assertEqual(code, 401)
+        self.assertIn('signature', body['error'].lower())
+
+    def test_checkout_form_uses_the_live_prices_and_success_url(self):
+        pairs = dict(stripepay.checkout_pairs('monthly'))
+        self.assertEqual(pairs['mode'], 'subscription')
+        self.assertEqual(pairs['line_items[0][price]'], 'price_1Uh8sXD4yx4F1IOBnxvOXzfa')
+        self.assertEqual(pairs['allow_promotion_codes'], 'true')
+        self.assertIn('{CHECKOUT_SESSION_ID}', pairs['success_url'])
+        self.assertIn('pricing', pairs['cancel_url'])
+        yearly = dict(stripepay.checkout_pairs('yearly'))
+        self.assertEqual(yearly['line_items[0][price]'], 'price_1Uh8saD4yx4F1IOB8NNk98Q2')
+        encoded = stripepay._form(stripepay.checkout_pairs('monthly')).decode()
+        self.assertIn('{CHECKOUT_SESSION_ID}', encoded)
+
+    def test_lifecycle_issues_and_revokes_a_key(self):
+        code, body = self._post({
+            'id': 'evt_checkout_1',
+            'type': 'checkout.session.completed',
+            'data': {'object': {
+                'id': 'cs_test_1',
+                'mode': 'subscription',
+                'payment_status': 'paid',
+                'customer': 'cus_1',
+                'subscription': 'sub_stripe_1',
+                'customer_details': {'email': 'Buyer@Example.com'},
+            }},
+        })
+        self.assertEqual(code, 200)
+        self.assertTrue(body['ok'])
+        found = fastspring.lookup_session('cs_test_1')
+        self.assertEqual(found['status'], 'active')
+        self.assertEqual(found['email'], 'buyer@example.com')
+        self.assertEqual(found['customer_id'], 'cus_1')
+        self.assertEqual(web.LICENSES.lookup(found['key']), 'premium')
+        code, _ = self._post({
+            'id': 'evt_checkout_1',
+            'type': 'checkout.session.completed',
+            'data': {'object': {
+                'id': 'cs_test_1', 'mode': 'subscription', 'payment_status': 'paid',
+                'customer': 'cus_1', 'subscription': 'sub_stripe_1',
+                'customer_details': {'email': 'buyer@example.com'},
+            }},
+        })
+        self.assertEqual(code, 200)
+        self.assertEqual(fastspring.lookup_session('cs_test_1')['key'], found['key'])
+        code, _ = self._post({
+            'id': 'evt_invoice_1',
+            'type': 'invoice.paid',
+            'data': {'object': {
+                'customer': 'cus_1',
+                'subscription': 'sub_stripe_1',
+                'customer_email': 'buyer@example.com',
+            }},
+        })
+        self.assertEqual(code, 200)
+        self.assertEqual(web.LICENSES.lookup(found['key']), 'premium')
+        code, _ = self._post({
+            'id': 'evt_unpaid_1',
+            'type': 'customer.subscription.updated',
+            'data': {'object': {'id': 'sub_stripe_1', 'status': 'unpaid', 'customer': 'cus_1'}},
+        })
+        self.assertEqual(code, 200)
+        self.assertEqual(fastspring.lookup_session('cs_test_1')['status'], 'revoked')
+        self.assertEqual(web.LICENSES.lookup(found['key']), 'free')
+        fastspring.issue_license('buyer@example.com', 'sub_stripe_1', session_id='cs_test_1', customer_id='cus_1')
+        self.assertEqual(web.LICENSES.lookup(found['key']), 'premium')
+        code, _ = self._post({
+            'id': 'evt_refund_1',
+            'type': 'charge.refunded',
+            'data': {'object': {'id': 'ch_1', 'customer': 'cus_1', 'refunded': True}},
+        })
+        self.assertEqual(code, 200)
+        self.assertEqual(fastspring.lookup_key(found['key'])['status'], 'revoked')
+        fastspring.issue_license('buyer@example.com', 'sub_stripe_1', session_id='cs_test_1', customer_id='cus_1')
+        code, _ = self._post({
+            'id': 'evt_deleted_1',
+            'type': 'customer.subscription.deleted',
+            'data': {'object': {'id': 'sub_stripe_1', 'status': 'canceled', 'customer': 'cus_1'}},
+        })
+        self.assertEqual(code, 200)
         self.assertEqual(web.LICENSES.lookup(found['key']), 'free')
 
 

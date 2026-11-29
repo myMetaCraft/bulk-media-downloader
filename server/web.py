@@ -22,6 +22,7 @@ import extractcache
 import photos
 import proxycount
 import fastspring
+import stripepay
 import tiers
 import updater
 
@@ -581,6 +582,7 @@ def config_public(limits=None):
             'monthly': os.environ.get('FASTSPRING_PRODUCT_MONTHLY', '').strip() or None,
             'yearly': os.environ.get('FASTSPRING_PRODUCT_YEARLY', '').strip() or None,
         },
+        'payment': {'provider': stripepay.provider(), 'configured': stripepay.configured()},
     }
 
 
@@ -675,8 +677,10 @@ class H(BaseHTTPRequestHandler):
         if path == '/api/config':
             return self.send_json(200, config_public(self._limits()))
         if path == '/api/license':
-            order = (urllib.parse.parse_qs(urlparse(self.path).query).get('order') or [''])[0]
-            found = fastspring.lookup_order(order)
+            query = urllib.parse.parse_qs(urlparse(self.path).query)
+            session = (query.get('session_id') or query.get('session') or [''])[0]
+            order = (query.get('order') or [''])[0]
+            found = fastspring.lookup_session(session) if session else fastspring.lookup_order(order)
             if not found or found['status'] != 'active':
                 return self.send_json(404, {'ok': False, 'status': (found or {}).get('status') or 'pending'})
             return self.send_json(200, {'ok': True, 'status': 'active', 'key': found['key'], 'email': found['email']})
@@ -778,6 +782,50 @@ class H(BaseHTTPRequestHandler):
 
     def do_POST(self):
         path = urlparse(self.path).path
+        if path == '/api/checkout':
+            if stripepay.provider() != 'stripe':
+                return self.send_json(409, {'error': 'Checkout is not using Stripe.'})
+            if not stripepay.secret_key():
+                return self.send_json(503, {'error': 'Stripe is not configured.'})
+            try:
+                body = json.loads(self.rfile.read(min(int(self.headers.get('Content-Length') or 0), 20_000)) or b'{}')
+                plan = body.get('plan') if isinstance(body, dict) else ''
+                session = stripepay.create_checkout(plan)
+            except ValueError as error:
+                return self.send_json(400, {'error': str(error)})
+            except Exception:
+                return self.send_json(502, {'error': 'Stripe could not start checkout.'})
+            return self.send_json(200, session)
+        if path == '/api/portal':
+            if not stripepay.secret_key():
+                return self.send_json(503, {'error': 'Stripe is not configured.'})
+            try:
+                body = json.loads(self.rfile.read(min(int(self.headers.get('Content-Length') or 0), 20_000)) or b'{}')
+            except Exception:
+                body = {}
+            token = (body.get('key') if isinstance(body, dict) else '') or tiers.token_from_headers(self.headers)
+            row = fastspring.lookup_key(token)
+            if not row or row.get('status') != 'active' or not row.get('customer_id'):
+                return self.send_json(404, {'error': 'No Stripe subscription is linked to this key.'})
+            try:
+                url = stripepay.create_portal(row['customer_id'])
+            except Exception:
+                return self.send_json(502, {'error': 'Stripe could not open the subscription page.'})
+            return self.send_json(200, {'url': url})
+        if path == '/webhooks/stripe':
+            length = min(int(self.headers.get('Content-Length') or 0), 1_000_000)
+            raw = self.rfile.read(length) if length else b''
+            secret = os.environ.get('STRIPE_WEBHOOK_SECRET', '').strip()
+            if not secret:
+                return self.send_json(503, {'error': 'Webhook secret is not configured.'})
+            if not stripepay.signature_ok(raw, self.headers.get('Stripe-Signature') or '', secret):
+                return self.send_json(401, {'error': 'Invalid signature.'})
+            try:
+                event = json.loads(raw.decode('utf-8') or '{}')
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                return self.send_json(400, {'error': 'Invalid JSON.'})
+            stripepay.handle_event(event)
+            return self.send_json(200, {'ok': True})
         if path == '/webhooks/fastspring':
             length = min(int(self.headers.get('Content-Length') or 0), 1_000_000)
             raw = self.rfile.read(length) if length else b''

@@ -49,6 +49,13 @@ def _connect():
     )""")
     conn.execute('CREATE INDEX IF NOT EXISTS idx_licenses_sub ON licenses(subscription_id)')
     conn.execute('CREATE INDEX IF NOT EXISTS idx_licenses_order ON licenses(order_id)')
+    cols = {row[1] for row in conn.execute('PRAGMA table_info(licenses)')}
+    if 'session_id' not in cols:
+        conn.execute("ALTER TABLE licenses ADD COLUMN session_id TEXT NOT NULL DEFAULT ''")
+    if 'customer_id' not in cols:
+        conn.execute("ALTER TABLE licenses ADD COLUMN customer_id TEXT NOT NULL DEFAULT ''")
+    conn.execute('CREATE INDEX IF NOT EXISTS idx_licenses_session ON licenses(session_id)')
+    conn.execute('CREATE INDEX IF NOT EXISTS idx_licenses_customer ON licenses(customer_id)')
     return conn
 
 
@@ -171,7 +178,7 @@ def _find(conn, subscription_id, order_id, reference):
     return conn.execute('SELECT * FROM licenses WHERE ' + ' OR '.join(clauses) + ' LIMIT 1', args).fetchone()
 
 
-def _activate(conn, email, subscription_id, order_id, reference):
+def _activate(conn, email, subscription_id, order_id, reference, session_id='', customer_id=''):
     row = _find(conn, subscription_id, order_id, reference)
     now = _now()
     if row:
@@ -182,17 +189,19 @@ def _activate(conn, email, subscription_id, order_id, reference):
                    subscription_id = CASE WHEN ? != '' THEN ? ELSE subscription_id END,
                    order_id = CASE WHEN ? != '' THEN ? ELSE order_id END,
                    order_reference = CASE WHEN ? != '' THEN ? ELSE order_reference END,
+                   session_id = CASE WHEN ? != '' THEN ? ELSE session_id END,
+                   customer_id = CASE WHEN ? != '' THEN ? ELSE customer_id END,
                    updated_at = ?
                WHERE key = ?""",
             (email, email, subscription_id, subscription_id, order_id, order_id,
-             reference, reference, now, row['key']))
+             reference, reference, session_id, session_id, customer_id, customer_id, now, row['key']))
         return row['key']
     key = 'bmd_' + secrets.token_urlsafe(24)
     conn.execute(
         """INSERT INTO licenses
-           (key, email, subscription_id, order_id, order_reference, status, created_at, updated_at)
-           VALUES (?, ?, ?, ?, ?, 'active', ?, ?)""",
-        (key, email, subscription_id, order_id, reference, now, now))
+           (key, email, subscription_id, order_id, order_reference, session_id, customer_id, status, created_at, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, 'active', ?, ?)""",
+        (key, email, subscription_id, order_id, reference, session_id, customer_id, now, now))
     return key
 
 
@@ -234,6 +243,119 @@ def handle_payload(payload):
                         'INSERT OR IGNORE INTO webhook_events (id, type, received_at) VALUES (?, ?, ?)',
                         (event_id, event_type, _now()))
             conn.commit()
+        finally:
+            conn.close()
+
+
+def issue_license(email, subscription_id, order_id='', reference='', session_id='', customer_id=''):
+    """Create or refresh the Premium key for this subscription. Returns the key."""
+    email = (email or '').strip().lower()
+    with _LOCK:
+        conn = _connect()
+        try:
+            key = _activate(conn, email, subscription_id or '', order_id or '', reference or '',
+                            session_id or '', customer_id or '')
+            conn.commit()
+            return key
+        finally:
+            conn.close()
+
+
+def revoke_subscription(subscription_id):
+    if not subscription_id:
+        return
+    with _LOCK:
+        conn = _connect()
+        try:
+            conn.execute(
+                "UPDATE licenses SET status = 'revoked', updated_at = ? WHERE subscription_id = ? AND status = 'active'",
+                (_now(), subscription_id))
+            conn.commit()
+        finally:
+            conn.close()
+
+
+def revoke_customer(customer_id):
+    if not customer_id:
+        return
+    with _LOCK:
+        conn = _connect()
+        try:
+            conn.execute(
+                "UPDATE licenses SET status = 'revoked', updated_at = ? WHERE customer_id = ? AND status = 'active'",
+                (_now(), customer_id))
+            conn.commit()
+        finally:
+            conn.close()
+
+
+def reactivate_subscription(subscription_id):
+    if not subscription_id:
+        return
+    with _LOCK:
+        conn = _connect()
+        try:
+            conn.execute(
+                "UPDATE licenses SET status = 'active', updated_at = ? WHERE subscription_id = ?",
+                (_now(), subscription_id))
+            conn.commit()
+        finally:
+            conn.close()
+
+
+def event_seen(event_id):
+    if not event_id:
+        return False
+    with _LOCK:
+        conn = _connect()
+        try:
+            return conn.execute('SELECT 1 FROM webhook_events WHERE id = ?', (event_id,)).fetchone() is not None
+        finally:
+            conn.close()
+
+
+def mark_event(event_id, event_type):
+    if not event_id:
+        return
+    with _LOCK:
+        conn = _connect()
+        try:
+            conn.execute(
+                'INSERT OR IGNORE INTO webhook_events (id, type, received_at) VALUES (?, ?, ?)',
+                (event_id, event_type or '', _now()))
+            conn.commit()
+        finally:
+            conn.close()
+
+
+def lookup_session(session_id):
+    session_id = (session_id or '').strip()
+    if not session_id:
+        return None
+    with _LOCK:
+        conn = _connect()
+        try:
+            row = conn.execute(
+                """SELECT key, email, status, customer_id, subscription_id FROM licenses
+                   WHERE session_id = ? ORDER BY updated_at DESC LIMIT 1""",
+                (session_id,)).fetchone()
+            return dict(row) if row else None
+        finally:
+            conn.close()
+
+
+def lookup_key(token):
+    token = (token or '').strip()
+    if not token:
+        return None
+    with _LOCK:
+        conn = _connect()
+        try:
+            row = conn.execute(
+                """SELECT key, email, status, customer_id, subscription_id FROM licenses
+                   WHERE key = ?""",
+                (token,)).fetchone()
+            return dict(row) if row else None
         finally:
             conn.close()
 

@@ -70,9 +70,14 @@ Set these on the Railway service. Nothing below has to be set for a normal free-
 | `FASTSPRING_PRODUCT_MONTHLY` | unset | product path for Premium at $8 a month. Empty with the yearly path also empty accepts any product |
 | `FASTSPRING_PRODUCT_YEARLY` | unset | product path for Premium at $28 a year |
 | `FASTSPRING_WEBHOOK_SECRET` | unset | HMAC SHA256 secret from the FastSpring webhook. Unsigned webhooks are rejected |
+| `PAYMENT_PROVIDER` | `stripe` | `stripe` or `fastspring`. Stripe is the live checkout. FastSpring stays in the code for when that application is approved |
+| `STRIPE_SECRET_KEY` | unset | Stripe secret key. Required before Checkout or the customer portal will start. Never commit it |
+| `STRIPE_WEBHOOK_SECRET` | unset | Signing secret from the Stripe webhook endpoint (`whsec_...`) |
+| `STRIPE_PRICE_MONTHLY` | `price_1Uh8sXD4yx4F1IOBnxvOXzfa` | $8/month price, lookup key `bmd_premium_monthly` |
+| `STRIPE_PRICE_YEARLY` | `price_1Uh8saD4yx4F1IOB8NNk98Q2` | $28/year price, lookup key `bmd_premium_yearly` |
 | `LICENSE_DB_PATH` | `data/licenses.sqlite` | SQLite file for license keys. On Railway, point this at a volume so a redeploy does not wipe keys |
 
-The FastSpring dashboard steps are in `docs/fastspring-setup.md`. Premium is $8 a month or $28 a year.
+Stripe setup is in `docs/stripe-setup.md`. FastSpring, kept for later, is in `docs/fastspring-setup.md`. Premium is $8 a month or $28 a year: faster bulk downloads, higher quality, and more links per batch.
 | `PREMIUM_MAX_LINKS` | `100` | Premium batch size |
 | `PREMIUM_MAX_QUALITY` | `1080` | Premium height cap |
 | `PREMIUM_MAX_DURATION` | `3600` | Premium length cap, in seconds |

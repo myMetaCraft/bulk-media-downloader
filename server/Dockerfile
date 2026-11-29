@@ -10,6 +10,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg curl unz
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-COPY engine.py photos.py extract.py extractcache.py proxycount.py tiers.py fastspring.py web.py updater.py ./
+COPY engine.py photos.py extract.py extractcache.py proxycount.py tiers.py fastspring.py stripepay.py web.py updater.py ./
 ENV PYTHONUNBUFFERED=1
 CMD ["python", "web.py"]

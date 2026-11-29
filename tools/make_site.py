@@ -661,7 +661,7 @@ def render(slug, p):
             {'@type': 'ListItem', 'position': 2, 'name': p['crumb'], 'item': url}]})
     if slug == '/pricing/':
         graph.append({'@type': 'Product', 'name': 'Bulk Media Downloader Premium',
-                      'description': 'Premium raises the free limits and shows 50% fewer ads. $8 a month, or $28 a year.',
+                      'description': 'Premium is for faster bulk downloads, higher quality, and more links per batch, with 50% fewer ads. $8 a month, or $28 a year.',
                       'offers': [
                           {'@type': 'Offer', 'name': 'Premium monthly', 'price': '8.00', 'priceCurrency': 'USD',
                            'description': 'Premium billed every month at $8.'},
@@ -1273,7 +1273,7 @@ page('/pricing/', 'Pricing: Free, or Premium at $8 a month or $28 a year',
      'Free bulk video downloader, or Premium for $8 a month or $28 a year. Free is 33 links, 720p and 10 minutes. Premium is 100 links, 1080p, longer videos and 50% fewer ads.',
      'Pricing', f"""
 <h1>Pricing</h1>
-<p class="lead">The downloader is free. Premium is $8 a month, or $28 a year. It raises the limits and shows 50% fewer ads. FastSpring is the seller and handles the payment.</p>
+<p class="lead">The downloader is free. Premium is for faster bulk downloads, higher quality, and more links per batch. It is $8 a month or $28 a year, with 50% fewer ads. Stripe processes the card.</p>
 <div class="plans">
   <div class="plan">
     <h2>Free</h2>
@@ -1314,7 +1314,8 @@ page('/pricing/', 'Pricing: Free, or Premium at $8 a month or $28 a year',
 </div>
 <div class="prose">
 <h2>Already have a license key?</h2>
-<p>After FastSpring completes the order, the <a href="/thanks/">thank-you page</a> shows the key. Paste it here to keep Premium in this browser. The next download sends it to the server. The buttons above say Coming soon until the store path is set in the site config. See the <a href="/refund/">refund policy</a>.</p>
+<p>After Stripe completes the order, the <a href="/thanks/">thank-you page</a> shows the key. Paste it here to keep Premium in this browser. The next download sends it to the server. The buttons above say Coming soon until the server has a Stripe key configured. See the <a href="/refund/">refund policy</a>.</p>
+<p><button type="button" id="manage-sub" hidden>Manage subscription</button></p>
 <p><label for="license">License key</label><br><input id="license" type="text" autocomplete="off" style="width:min(100%,420px);padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit" placeholder="Paste a key if you have one"></p>
 <p><button type="button" id="save-license">Save key on this device</button></p>
 <p id="license-note" class="small"></p>
@@ -1335,27 +1336,28 @@ page('/pricing/', 'Pricing: Free, or Premium at $8 a month or $28 a year',
 }})();
 </script>
 """, crumb='Pricing', faq=[
-    ('Is Premium for sale?', 'The price is $8 a month or $28 a year. The buttons say Coming soon until the FastSpring store is connected in the site config. The free downloader works without paying.'),
-    ('What does Premium change?', '100 links at once, video up to 1080p, videos up to 60 minutes, 50% fewer ads, and your batch is queued ahead of free batches. Premium sees the same ad placements as Free, about half as often. Monthly and yearly are the same Premium.'),
+    ('Is Premium for sale?', 'The price is $8 a month or $28 a year. The buttons say Coming soon until Stripe is configured on the server. The free downloader works without paying.'),
+    ('What does Premium change?', 'Faster bulk downloads, higher quality, and more links per batch: 100 links at once, video up to 1080p, videos up to 60 minutes, 50% fewer ads, and your batch runs ahead of free batches. Premium sees the same ad placements as Free, about half as often. Monthly and yearly are the same Premium.'),
     ('Why is the yearly plan $28?', 'Twelve months at $8 would be $96. The yearly plan is $28, which is $68 less, about $2.33 a month.'),
-    ('Who charges my card?', 'FastSpring is the seller of record. They charge the card, add any tax, and email the receipt. This site never sees the card number.'),
+    ('Who charges my card?', 'Stripe processes the card, tax, and the receipt. If the operator switches the server to FastSpring, FastSpring is the seller for that checkout instead. This site never sees the card number.'),
     ('How do I get the license key?', 'After payment, open the thank-you page from the receipt return link, or wait on the page the checkout sends you to. It looks up the order and shows the key. Paste the key on this page. It stays in this browser and is sent with the next download.'),
 ])
 
 page('/thanks/', 'Your Premium key | Bulk Media Downloader',
-     'After FastSpring completes a Premium order, this page shows the license key for $8 a month or $28 a year.',
+     'After checkout, this page shows the Premium license key for faster bulk downloads, higher quality, and more links per batch.',
      'Your Premium key', """
 <h1>Your Premium key</h1>
 <p class="lead" id="thanks-status">Looking up your order…</p>
 <p><input id="thanks-key" type="text" readonly hidden style="width:min(100%,520px);padding:10px;border:1px solid var(--line);border-radius:10px;font:14px/1.4 ui-monospace,monospace"></p>
 <p><button type="button" id="thanks-save" hidden>Save key on this device</button></p>
+<p><button type="button" id="manage-sub" hidden>Manage subscription</button></p>
 <div class="prose">
 <h2>Paste a key you already have</h2>
 <p>The key is also stored if you paste it on the <a href="/pricing/">pricing page</a>. Premium is $8 a month or $28 a year. Refunds are described in the <a href="/refund/">refund policy</a>.</p>
 </div>
 """, crumb='Thank you', faq=[
-    ('Where does the key come from?', 'The download server creates it when FastSpring reports that the subscription started or the order completed. This page looks the order up. It does not trust the price shown in the browser.'),
-    ('What if the key is not here yet?', 'Wait a minute and reload. FastSpring notifies the server a few seconds after payment.'),
+    ('Where does the key come from?', 'The download server creates it when Stripe, or FastSpring if that provider is switched on, reports that the subscription started. This page looks the checkout up. It does not trust the price shown in the browser.'),
+    ('What if the key is not here yet?', 'Wait a minute and reload. The payment provider notifies the server a few seconds after payment.'),
 ])
 
 # ------------------------------------------------------------------ legal
@@ -1373,8 +1375,8 @@ page('/privacy/', 'Privacy | Bulk Media Downloader', 'What Bulk Media Downloader
 <p>If a human-check is turned on (Cloudflare Turnstile), the page loads Cloudflare's script and the server asks Cloudflare whether the check succeeded. That is off unless the operator sets it up. Turnstile uses its own cookies according to Cloudflare's policy.</p>
 <h2>This website</h2>
 <p>The pages are hosted on GitHub Pages. They set no analytics cookies. Marked advertisement slots are empty placeholders: no ad network is loaded today. If an ad script is added later (for example Adsterra or PropellerAds), that network can set its own cookies; the slots are labelled Advertisement. GitHub and Railway may log technical data such as IP addresses to run and protect their services. The Windows app download is served by GitHub.</p>
-<h2>Premium and FastSpring</h2>
-<p>If you buy Premium, FastSpring is the seller of record. They process the card payment, tax, and the receipt. We do not receive or store your card number. When FastSpring tells our server that a subscription started, renewed, or an order completed, we store the email address on that order, the subscription id, the order id, and a license key, in a database on the download server. The key stays until the subscription is canceled, deactivated, or refunded. You can paste the key into this browser, where it is kept in local storage and sent to our server with a download so the higher limits apply. See the <a href="/refund/">refund policy</a>.</p>
+<h2>Premium payments</h2>
+<p>Premium is for faster bulk downloads, higher quality, and more links per batch. Stripe processes the card, tax, and the receipt. If the operator switches the server to FastSpring, FastSpring is the seller of record for that checkout instead. We do not receive or store your card number. When the payment provider tells our server that a subscription started or renewed, we store the email address, the subscription id, and a license key in a database on the download server. The key stays until the subscription is canceled, unpaid, or refunded. You can paste the key into this browser, where it is kept in local storage and sent with a download so the higher limits apply. See the <a href="/refund/">refund policy</a>.</p>
 </div>""", crumb='Privacy')
 
 page('/terms/', 'Terms of use | Bulk Media Downloader', 'Terms of use: download only content you have the rights to. Bulk Media Downloader is provided as it is.',
@@ -1383,25 +1385,25 @@ page('/terms/', 'Terms of use | Bulk Media Downloader', 'Terms of use: download 
 <p>{NAME} (the website and the Windows app) is free and provided as it is, without any warranty. We are not liable for any damage from using it, as far as the law allows.</p>
 <p>You may download only content you created, or content that is freely licensed so that you have the right to save it. You must follow the terms of the sites you download from. You are responsible for what you download and what you do with it. Do not use {NAME} to infringe anyone's copyright or other rights.</p>
 <p>The website is a convenience for small batches of public links: up to 33 at once, video up to 720p, and a limit on length and size. Auto also saves photos from posts and carousels when the site provides them. A link that fails does not cancel the others. Files are deleted from the server about one hour after the ZIP is ready. We can refuse or slow a visitor who sends too many links.</p>
-<p>Premium is an optional paid subscription: $8 a month, or $28 a year. FastSpring sells it and charges the card. A valid license key raises the website limits to 100 links, 1080p, and about 60 minutes, shows about 50% fewer ads, and runs that batch ahead of free batches. The subscription continues until you cancel it. Access ends when FastSpring tells us the subscription is canceled, deactivated, or refunded. The <a href="/refund/">refund policy</a> explains how to ask for a refund.</p>
+<p>Premium is an optional paid subscription for faster bulk downloads, higher quality, and more links per batch. It is $8 a month or $28 a year. Stripe processes the card. If the operator switches the server to FastSpring, FastSpring sells that checkout instead. A valid license key raises the website limits to 100 links, up to 1080p, and about 60 minutes, shows about 50% fewer ads, and runs that batch ahead of free batches. The subscription continues until you cancel it. Access ends when the payment provider tells us the subscription is canceled, unpaid, or refunded. The <a href="/refund/">refund policy</a> explains how to ask for a refund.</p>
 <p>{NAME} is not affiliated with, endorsed by or sponsored by Instagram, Meta, TikTok, ByteDance, YouTube, Google, X, Pinterest or Reddit. Their names are trademarks of their owners and are used only to say which links the site can read.</p>
 <p>The software includes open-source components (yt-dlp, gallery-dl, FFmpeg, Deno, Python and others) under their own licenses; see NOTICE.txt.</p>
 </div>""", crumb='Terms')
 
 page('/refund/', 'Refund policy | Bulk Media Downloader',
-     'Refunds for Bulk Media Downloader Premium: $8 a month or $28 a year, sold by FastSpring. Ask within 14 days of a charge.',
+     'Refunds for Bulk Media Downloader Premium: $8 a month or $28 a year. Stripe processes the card. Ask within 14 days of a charge.',
      'Refund policy', f"""<h1>Refund policy</h1><div class="prose">
 <p>Updated {TODAY}.</p>
 <p>The free downloader costs nothing. This policy covers Premium only.</p>
 <h2>The price</h2>
-<p>Premium is $8 a month, or $28 a year. Twelve monthly payments would be $96, so the yearly plan is $68 less. FastSpring is the seller of record. The charge, the tax, and the receipt come from FastSpring, not from us. We never see or store the card number.</p>
+<p>Premium is for faster bulk downloads, higher quality, and more links per batch. It is $8 a month, or $28 a year. Twelve monthly payments would be $96, so the yearly plan is $68 less. Stripe processes the card, the tax, and the receipt. If the operator switches the server to FastSpring, FastSpring is the seller for that checkout instead. We never see or store the card number.</p>
 <h2>Cancel</h2>
-<p>You can cancel from the link in the FastSpring receipt, or from FastSpring's order lookup. Canceling stops the next charge. Premium keeps working until FastSpring tells our server the subscription is canceled or deactivated. After that the license key no longer unlocks Premium.</p>
+<p>You can cancel from the Stripe customer portal, or from the link in the receipt. If FastSpring is the processor, use the link in the FastSpring receipt. Canceling stops the next charge. Premium keeps working until the processor tells our server the subscription is canceled or unpaid. After that the license key no longer unlocks Premium.</p>
 <h2>Refunds</h2>
-<p>You may ask for a refund within 14 days of a charge. Use the receipt FastSpring emailed you, or FastSpring's order lookup, and request the refund there. FastSpring decides and pays the refund, because they took the payment. When they notify us that the order was returned or the subscription ended, we revoke the license key.</p>
-<p>A refund request after 14 days is up to FastSpring. We do not keep a separate payment account that can refund a card.</p>
+<p>You may ask for a refund within 14 days of a charge. Use the receipt from Stripe, or the customer portal. If FastSpring took the payment, use FastSpring's order lookup. The processor that took the payment decides and pays the refund. When they notify us that the charge was refunded or the subscription ended, we revoke the license key.</p>
+<p>A refund request after 14 days is up to that processor. We do not keep a separate payment account that can refund a card.</p>
 <h2>Contact</h2>
-<p>Questions about a charge go to the address on the FastSpring receipt. Questions about the downloader can be sent through the GitHub repository for {NAME}.</p>
+<p>Questions about a charge go to the address on the receipt. Questions about the downloader can be sent through the GitHub repository for {NAME}.</p>
 <p>Related pages: <a href="/terms/">terms of use</a>, <a href="/privacy/">privacy</a>, <a href="/pricing/">pricing</a>.</p>
 </div>""", crumb='Refunds')
 
