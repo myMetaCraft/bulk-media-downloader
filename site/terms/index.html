@@ -102,7 +102,9 @@ footer a{color:var(--muted)}
 .plan h2{margin:0 0 8px;font-size:28px}
 .plan.featured{border-color:var(--cobalt);box-shadow:0 0 0 1px var(--cobalt)}
 .plan .price{font:750 36px/1 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;margin:8px 0}
-.plan button[disabled]{background:#9aa7bd;color:#fff;border:0;border-radius:12px;padding:12px 18px;font:650 16px/1 system-ui,sans-serif}
+.plan button[disabled]{background:#9aa7bd;color:#fff;border:0;border-radius:12px;padding:12px 18px;font:650 16px/1 system-ui,sans-serif;width:100%}
+.plan .btn, .plan button.btn{display:block;width:100%;text-align:center;border:0;cursor:pointer}
+.save{display:inline-block;background:#e7f6ee;color:#0d6b3d;font-size:13px;font-weight:700;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
 html.no-ads .ad-slot,html.no-ads .social-bar,html.no-ads .ad-interstitial{display:none !important}
 .ad-interstitial{position:fixed;inset:0;background:rgba(14,27,46,.55);display:grid;place-items:center;z-index:50;padding:18px}
 .ad-interstitial[hidden]{display:none}
@@ -124,6 +126,7 @@ html.no-ads .ad-slot,html.no-ads .social-bar,html.no-ads .ad-interstitial{displa
 <p>Bulk Media Downloader (the website and the Windows app) is free and provided as it is, without any warranty. We are not liable for any damage from using it, as far as the law allows.</p>
 <p>You may download only content you created, or content that is freely licensed so that you have the right to save it. You must follow the terms of the sites you download from. You are responsible for what you download and what you do with it. Do not use Bulk Media Downloader to infringe anyone's copyright or other rights.</p>
 <p>The website is a convenience for small batches of public links: up to 33 at once, video up to 720p, and a limit on length and size. Auto also saves photos from posts and carousels when the site provides them. A link that fails does not cancel the others. Files are deleted from the server about one hour after the ZIP is ready. We can refuse or slow a visitor who sends too many links.</p>
+<p>Premium is an optional paid subscription: $8 a month, or $28 a year. FastSpring sells it and charges the card. A valid license key raises the website limits to 100 links, 1080p, and about 60 minutes, hides the ad slots, and runs that batch ahead of free batches. The subscription continues until you cancel it. Access ends when FastSpring tells us the subscription is canceled, deactivated, or refunded. The <a href="/refund/">refund policy</a> explains how to ask for a refund.</p>
 <p>Bulk Media Downloader is not affiliated with, endorsed by or sponsored by Instagram, Meta, TikTok, ByteDance, YouTube, Google, X, Pinterest or Reddit. Their names are trademarks of their owners and are used only to say which links the site can read.</p>
 <p>The software includes open-source components (yt-dlp, gallery-dl, FFmpeg, Deno, Python and others) under their own licenses; see NOTICE.txt.</p>
 </div>
@@ -134,12 +137,13 @@ html.no-ads .ad-slot,html.no-ads .social-bar,html.no-ads .ad-interstitial{displa
 <section class="end"><h2 data-i18n="end_h_plain">Paste the links. Get the files.</h2><a class="btn" data-i18n="end_btn" href="https://github.com/myMetaCraft/bulk-media-downloader/releases/latest/download/BulkMediaDownloader-Setup.exe">Get the free Windows app</a></section>
 </main>
 <footer>
-<nav><a href="/" data-i18n="nav_home">Home</a><a href="/youtube-downloader/" data-i18n="nav_yt">YouTube</a><a href="/instagram-downloader/" data-i18n="nav_ig">Instagram</a><a href="/tiktok-downloader/" data-i18n="nav_tt">TikTok</a><a href="/facebook-downloader/" data-i18n="nav_fb">Facebook</a><a href="/pricing/">Pricing</a><a href="/instagram-downloader/">Instagram</a><a href="/tiktok-downloader/">TikTok</a><a href="/youtube-downloader/">YouTube</a><a href="/twitter-downloader/">X</a><a href="/pinterest-downloader/">Pinterest</a><a href="/privacy/" data-i18n="nav_privacy">Privacy</a><a href="/terms/" data-i18n="nav_terms">Terms</a></nav>
+<nav><a href="/" data-i18n="nav_home">Home</a><a href="/youtube-downloader/" data-i18n="nav_yt">YouTube</a><a href="/instagram-downloader/" data-i18n="nav_ig">Instagram</a><a href="/tiktok-downloader/" data-i18n="nav_tt">TikTok</a><a href="/facebook-downloader/" data-i18n="nav_fb">Facebook</a><a href="/pricing/">Pricing</a><a href="/instagram-downloader/">Instagram</a><a href="/tiktok-downloader/">TikTok</a><a href="/youtube-downloader/">YouTube</a><a href="/twitter-downloader/">X</a><a href="/pinterest-downloader/">Pinterest</a><a href="/privacy/" data-i18n="nav_privacy">Privacy</a><a href="/terms/" data-i18n="nav_terms">Terms</a><a href="/refund/">Refunds</a></nav>
 <p data-i18n="footer_note">Download only what you created or have permission to use. Bulk Media Downloader is not affiliated with Instagram, Meta, TikTok, YouTube, X or Facebook; their names are used only to say which links the site reads.</p>
 </footer>
 </div>
 <script src="/config.js"></script>
 <script src="/ads.js"></script>
+
 <script>
 (function () {
   function spec(name) {

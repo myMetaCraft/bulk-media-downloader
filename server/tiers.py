@@ -1,8 +1,7 @@
-"""Free and Premium limits, and the license check a payment provider will plug into.
+"""Free and Premium limits, and the license check.
 
-No provider is wired up. lookup() reads LICENSES from the environment (a comma-separated
-list of premium tokens). Replace lookup() with Lemon Squeezy, Paddle, or Stripe later.
-A missing or unknown token is Free.
+lookup() accepts tokens from the LICENSES environment variable and keys issued by the
+FastSpring webhook (server/fastspring.py). A missing or unknown token is Free.
 """
 import os
 
@@ -22,7 +21,9 @@ PREMIUM = {
     'max_duration': 3600,
     'ads': False,
     'priority': True,
-    'price': '4.99',
+    'price': '8',
+    'price_monthly': '8',
+    'price_yearly': '28',
 }
 
 
@@ -44,6 +45,8 @@ def limits_for(tier, free_links, free_quality, free_duration):
             'ads': False,
             'priority': True,
             'price': PREMIUM['price'],
+            'price_monthly': PREMIUM['price_monthly'],
+            'price_yearly': PREMIUM['price_yearly'],
         }
     return {
         'name': 'free',
@@ -73,7 +76,13 @@ class LicenseStore:
                 self._premium.add(token)
 
     def lookup(self, token):
-        if token and token.strip() in self._premium:
+        if not token or not str(token).strip():
+            return 'free'
+        token = str(token).strip()
+        if token in self._premium:
+            return 'premium'
+        import fastspring
+        if fastspring.is_active(token):
             return 'premium'
         return 'free'
 

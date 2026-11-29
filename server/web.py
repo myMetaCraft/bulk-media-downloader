@@ -21,6 +21,7 @@ import extract
 import extractcache
 import photos
 import proxycount
+import fastspring
 import tiers
 import updater
 
@@ -571,8 +572,14 @@ def config_public(limits=None):
         'turnstile_required': bool(TURNSTILE_SECRET),
         'plans': {
             'free': {'price': '0', 'max_links': MAX_LINKS, 'max_quality': _cap(), 'max_duration': MAX_DURATION, 'ads': True},
-            'premium': {'price': '4.99', 'max_links': tiers.PREMIUM['max_links'], 'max_quality': tiers.PREMIUM['max_quality'],
+            'premium': {'price_monthly': tiers.PREMIUM['price_monthly'], 'price_yearly': tiers.PREMIUM['price_yearly'],
+                        'max_links': tiers.PREMIUM['max_links'], 'max_quality': tiers.PREMIUM['max_quality'],
                         'max_duration': tiers.PREMIUM['max_duration'], 'ads': False},
+        },
+        'fastspring': {
+            'store': os.environ.get('FASTSPRING_STORE', '').strip() or None,
+            'monthly': os.environ.get('FASTSPRING_PRODUCT_MONTHLY', '').strip() or None,
+            'yearly': os.environ.get('FASTSPRING_PRODUCT_YEARLY', '').strip() or None,
         },
     }
 
@@ -667,6 +674,12 @@ class H(BaseHTTPRequestHandler):
                                         'proxy_bytes': {name: counter.snapshot() for name, counter in COUNTERS.items()}})
         if path == '/api/config':
             return self.send_json(200, config_public(self._limits()))
+        if path == '/api/license':
+            order = (urllib.parse.parse_qs(urlparse(self.path).query).get('order') or [''])[0]
+            found = fastspring.lookup_order(order)
+            if not found or found['status'] != 'active':
+                return self.send_json(404, {'ok': False, 'status': (found or {}).get('status') or 'pending'})
+            return self.send_json(200, {'ok': True, 'status': 'active', 'key': found['key'], 'email': found['email']})
         m = re.fullmatch(r'/api/jobs/([0-9a-f]{16})', path)
         if m:
             job = JOBS.get(m.group(1))
@@ -765,6 +778,20 @@ class H(BaseHTTPRequestHandler):
 
     def do_POST(self):
         path = urlparse(self.path).path
+        if path == '/webhooks/fastspring':
+            length = min(int(self.headers.get('Content-Length') or 0), 1_000_000)
+            raw = self.rfile.read(length) if length else b''
+            secret = os.environ.get('FASTSPRING_WEBHOOK_SECRET', '').strip()
+            if not secret:
+                return self.send_json(503, {'error': 'Webhook secret is not configured.'})
+            if not fastspring.signature_ok(raw, self.headers.get('X-FS-Signature') or '', secret):
+                return self.send_json(401, {'error': 'Invalid signature.'})
+            try:
+                payload = json.loads(raw.decode('utf-8') or '{}')
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                return self.send_json(400, {'error': 'Invalid JSON.'})
+            fastspring.handle_payload(payload)
+            return self.send_json(200, {'ok': True})
         fallback = re.fullmatch(r'/api/jobs/([0-9a-f]{16})/fallback', path)
         if fallback:
             job = JOBS.get(fallback.group(1))

@@ -4,7 +4,7 @@ Run from anywhere:
     python server/test_api.py
 No network and no yt-dlp download. The real download check is separate.
 """
-import io, json, os, shutil, tempfile, threading, time, unittest, zipfile
+import base64, hashlib, hmac, io, json, os, shutil, tempfile, threading, time, unittest, zipfile
 from http.server import ThreadingHTTPServer
 
 ROOT = tempfile.mkdtemp(prefix='bmd-test-')
@@ -18,11 +18,16 @@ os.environ['KEEP_SECONDS'] = '3600'
 os.environ.pop('TURNSTILE_SECRET', None)
 os.environ.pop('PROXY_URL', None)
 os.environ.pop('BUCKET', None)
+os.environ['LICENSE_DB_PATH'] = os.path.join(ROOT, 'licenses.sqlite')
+os.environ['FASTSPRING_WEBHOOK_SECRET'] = 'test-webhook-secret'
+os.environ['FASTSPRING_PRODUCT_MONTHLY'] = 'premium-monthly'
+os.environ['FASTSPRING_PRODUCT_YEARLY'] = 'premium-yearly'
 
 import engine  # noqa: E402
 import extract  # noqa: E402
 import extractcache  # noqa: E402
 import photos  # noqa: E402
+import fastspring  # noqa: E402
 import proxycount  # noqa: E402
 import web  # noqa: E402
 
@@ -262,6 +267,97 @@ class ApiTest(unittest.TestCase):
             self.assertIsNotNone(web.verify_turnstile(None, '127.0.0.1'))
         finally:
             web.TURNSTILE_SECRET = ''
+
+
+class FastSpringTest(unittest.TestCase):
+    def setUp(self):
+        httpd = ThreadingHTTPServer(('127.0.0.1', 0), web.H)
+        self.port = httpd.server_address[1]
+        self.httpd = httpd
+        threading.Thread(target=httpd.serve_forever, daemon=True).start()
+
+    def tearDown(self):
+        self.httpd.shutdown()
+
+    def _post(self, body, secret='test-webhook-secret', header=None):
+        import urllib.error
+        import urllib.request
+        raw = json.dumps(body).encode()
+        if header is None and secret is not None:
+            header = base64.b64encode(hmac.new(secret.encode(), raw, hashlib.sha256).digest()).decode()
+        req = urllib.request.Request(
+            f'http://127.0.0.1:{self.port}/webhooks/fastspring', data=raw,
+            headers={'Content-Type': 'application/json', 'X-FS-Signature': header or ''})
+        try:
+            with urllib.request.urlopen(req) as r:
+                return r.status, json.loads(r.read().decode())
+        except urllib.error.HTTPError as e:
+            return e.code, json.loads(e.read().decode())
+
+    def test_signature_rejects_a_tampered_body(self):
+        raw = b'{"events":[]}'
+        good = base64.b64encode(hmac.new(b'test-webhook-secret', raw, hashlib.sha256).digest()).decode()
+        self.assertTrue(fastspring.signature_ok(raw, good, 'test-webhook-secret'))
+        self.assertFalse(fastspring.signature_ok(raw + b' ', good, 'test-webhook-secret'))
+        self.assertFalse(fastspring.signature_ok(raw, good, 'other-secret'))
+        code, body = self._post({'events': []}, header='not-a-signature')
+        self.assertEqual(code, 401)
+        self.assertIn('signature', body['error'].lower())
+
+    def test_activation_and_cancel(self):
+        code, body = self._post({'events': [{
+            'id': 'evt-activate-1',
+            'type': 'subscription.activated',
+            'data': {
+                'id': 'sub-1',
+                'subscription': 'sub-1',
+                'product': 'premium-monthly',
+                'initialOrderId': 'order-1',
+                'account': {'contact': {'email': 'Buyer@Example.com'}},
+            },
+        }]})
+        self.assertEqual(code, 200)
+        self.assertTrue(body['ok'])
+        found = fastspring.lookup_order('order-1')
+        self.assertEqual(found['status'], 'active')
+        self.assertEqual(found['email'], 'buyer@example.com')
+        self.assertEqual(web.LICENSES.lookup(found['key']), 'premium')
+        code, _ = self._post({'events': [{
+            'id': 'evt-activate-1',
+            'type': 'subscription.activated',
+            'data': {'id': 'sub-1', 'subscription': 'sub-1', 'product': 'premium-monthly',
+                     'initialOrderId': 'order-1', 'account': {'contact': {'email': 'buyer@example.com'}}},
+        }]})
+        self.assertEqual(code, 200)
+        self.assertEqual(fastspring.lookup_order('order-1')['key'], found['key'])
+        code, _ = self._post({'events': [{
+            'id': 'evt-order-1',
+            'type': 'order.completed',
+            'data': {
+                'id': 'order-year',
+                'reference': 'ref-year',
+                'account': {'contact': {'email': 'year@example.com'}},
+                'items': [{'product': 'premium-yearly', 'subscription': 'sub-year'}],
+            },
+        }]})
+        self.assertEqual(code, 200)
+        self.assertEqual(web.LICENSES.lookup(fastspring.lookup_order('ref-year')['key']), 'premium')
+        code, _ = self._post({'events': [{
+            'id': 'evt-other-product',
+            'type': 'subscription.activated',
+            'data': {'id': 'sub-other', 'subscription': 'sub-other', 'product': 'some-other-product',
+                     'initialOrderId': 'order-other', 'account': {'contact': {'email': 'x@example.com'}}},
+        }]})
+        self.assertEqual(code, 200)
+        self.assertIsNone(fastspring.lookup_order('order-other'))
+        code, _ = self._post({'events': [{
+            'id': 'evt-cancel-1',
+            'type': 'subscription.deactivated',
+            'data': {'id': 'sub-1', 'subscription': 'sub-1', 'product': 'premium-monthly'},
+        }]})
+        self.assertEqual(code, 200)
+        self.assertEqual(fastspring.lookup_order('sub-1')['status'], 'revoked')
+        self.assertEqual(web.LICENSES.lookup(found['key']), 'free')
 
 
 if __name__ == '__main__':

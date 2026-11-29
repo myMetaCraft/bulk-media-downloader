@@ -87,7 +87,9 @@ footer a{color:var(--muted)}
 .plan h2{margin:0 0 8px;font-size:28px}
 .plan.featured{border-color:var(--cobalt);box-shadow:0 0 0 1px var(--cobalt)}
 .plan .price{font:750 36px/1 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;margin:8px 0}
-.plan button[disabled]{background:#9aa7bd;color:#fff;border:0;border-radius:12px;padding:12px 18px;font:650 16px/1 system-ui,sans-serif}
+.plan button[disabled]{background:#9aa7bd;color:#fff;border:0;border-radius:12px;padding:12px 18px;font:650 16px/1 system-ui,sans-serif;width:100%}
+.plan .btn, .plan button.btn{display:block;width:100%;text-align:center;border:0;cursor:pointer}
+.save{display:inline-block;background:#e7f6ee;color:#0d6b3d;font-size:13px;font-weight:700;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
 html.no-ads .ad-slot,html.no-ads .social-bar,html.no-ads .ad-interstitial{display:none !important}
 .ad-interstitial{position:fixed;inset:0;background:rgba(14,27,46,.55);display:grid;place-items:center;z-index:50;padding:18px}
 .ad-interstitial[hidden]{display:none}
@@ -554,6 +556,15 @@ def render(slug, p):
         graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': NAME, 'item': DOMAIN + '/'},
             {'@type': 'ListItem', 'position': 2, 'name': p['crumb'], 'item': url}]})
+    if slug == '/pricing/':
+        graph.append({'@type': 'Product', 'name': 'Bulk Media Downloader Premium',
+                      'description': 'Premium raises the free limits. $8 a month, or $28 a year.',
+                      'offers': [
+                          {'@type': 'Offer', 'name': 'Premium monthly', 'price': '8.00', 'priceCurrency': 'USD',
+                           'description': 'Premium billed every month at $8.'},
+                          {'@type': 'Offer', 'name': 'Premium yearly', 'price': '28.00', 'priceCurrency': 'USD',
+                           'description': 'Premium billed once a year at $28. Paying monthly would be $96.'},
+                      ]})
     ld = [{'@context': 'https://schema.org', '@graph': graph}]
     nav = ''.join(f'<a href="{s}" data-i18n="{k}">{esc(t)}</a>' for s, k, t in NAV)
     crumbs = f'<div class="crumbs"><a href="/">{NAME}</a> / {esc(p["crumb"])}</div>' if p['crumb'] else ''
@@ -607,12 +618,13 @@ def render(slug, p):
 <section class="end"><h2 data-i18n="{end_key}">{end_fallback}</h2><a class="btn" data-i18n="end_btn" href="{DOWNLOAD}">Get the free Windows app</a></section>
 </main>
 <footer>
-<nav><a href="/" data-i18n="nav_home">Home</a>{nav}<a href="/pricing/">Pricing</a><a href="/instagram-downloader/">Instagram</a><a href="/tiktok-downloader/">TikTok</a><a href="/youtube-downloader/">YouTube</a><a href="/twitter-downloader/">X</a><a href="/pinterest-downloader/">Pinterest</a><a href="/privacy/" data-i18n="nav_privacy">Privacy</a><a href="/terms/" data-i18n="nav_terms">Terms</a></nav>
+<nav><a href="/" data-i18n="nav_home">Home</a>{nav}<a href="/pricing/">Pricing</a><a href="/instagram-downloader/">Instagram</a><a href="/tiktok-downloader/">TikTok</a><a href="/youtube-downloader/">YouTube</a><a href="/twitter-downloader/">X</a><a href="/pinterest-downloader/">Pinterest</a><a href="/privacy/" data-i18n="nav_privacy">Privacy</a><a href="/terms/" data-i18n="nav_terms">Terms</a><a href="/refund/">Refunds</a></nav>
 <p data-i18n="footer_note">Download only what you created or have permission to use. {NAME} is not affiliated with Instagram, Meta, TikTok, YouTube, X or Facebook; their names are used only to say which links the site reads.</p>
 </footer>
 </div>
 <script src="/config.js"></script>
 <script src="/ads.js"></script>
+{('<script src="/checkout.js"></script>' if slug in ('/pricing/', '/thanks/') else '')}
 <script>
 (function () {{
   function spec(name) {{
@@ -1154,11 +1166,11 @@ landing('/dailymotion-downloader/', 'Dailymotion downloader',
          ('Paste up to 33 links', 'One per line.'),
          ('Download', 'Pick MP4 or MP3 and save one ZIP.')])
 
-page('/pricing/', 'Pricing: Free or Premium Bulk Video Downloader',
-     'Free bulk video downloader, or Premium for $4.99 a month. Free is 33 links, 720p and 10 minutes. Premium is 100 links, 1080p, longer videos and no ads. Not on sale yet.',
+page('/pricing/', 'Pricing: Free, or Premium at $8 a month or $28 a year',
+     'Free bulk video downloader, or Premium for $8 a month or $28 a year. Free is 33 links, 720p and 10 minutes. Premium is 100 links, 1080p, longer videos and no ads.',
      'Pricing', f"""
 <h1>Pricing</h1>
-<p class="lead">The downloader is free. Premium is $4.99 a month. It raises the limits and hides the ad slots. Payment is not open yet.</p>
+<p class="lead">The downloader is free. Premium is $8 a month, or $28 a year. It raises the limits and hides the ad slots. FastSpring is the seller and handles the payment.</p>
 <div class="plans">
   <div class="plan">
     <h2>Free</h2>
@@ -1172,9 +1184,9 @@ page('/pricing/', 'Pricing: Free or Premium Bulk Video Downloader',
     </ul>
     <p><a class="btn" href="/">Use the free downloader</a></p>
   </div>
-  <div class="plan featured">
-    <h2>Premium</h2>
-    <p class="price">$4.99<span class="small"> / month</span></p>
+  <div class="plan">
+    <h2>Premium monthly</h2>
+    <p class="price">$8<span class="small"> / month</span></p>
     <ul>
       <li>100 links at once</li>
       <li>Video up to 1080p</li>
@@ -1182,12 +1194,24 @@ page('/pricing/', 'Pricing: Free or Premium Bulk Video Downloader',
       <li>No ad slots</li>
       <li>Your jobs run before free jobs</li>
     </ul>
-    <p><button type="button" disabled>Coming soon</button></p>
+    <p><button type="button" id="buy-monthly" disabled>Coming soon</button></p>
+  </div>
+  <div class="plan featured">
+    <h2>Premium yearly <span class="save">Save $68</span></h2>
+    <p class="price">$28<span class="small"> / year</span></p>
+    <p class="small">$2.33 a month, billed once a year. Paying $8 each month would be $96.</p>
+    <ul>
+      <li>Same Premium limits as the monthly plan</li>
+      <li>100 links, 1080p, 60 minutes</li>
+      <li>No ad slots</li>
+      <li>Your jobs run before free jobs</li>
+    </ul>
+    <p><button type="button" id="buy-yearly" disabled>Coming soon</button></p>
   </div>
 </div>
 <div class="prose">
 <h2>Already have a license key?</h2>
-<p>Payment is not connected yet. When it is, a key from Lemon Squeezy, Paddle or Stripe will unlock Premium in the browser. You can store a test key on this device now. It is sent only to our download server as a bearer token.</p>
+<p>After FastSpring completes the order, the <a href="/thanks/">thank-you page</a> shows the key. Paste it here to keep Premium in this browser. The next download sends it to the server. The buttons above say Coming soon until the store path is set in the site config. See the <a href="/refund/">refund policy</a>.</p>
 <p><label for="license">License key</label><br><input id="license" type="text" autocomplete="off" style="width:min(100%,420px);padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit" placeholder="Paste a key if you have one"></p>
 <p><button type="button" id="save-license">Save key on this device</button></p>
 <p id="license-note" class="small"></p>
@@ -1208,10 +1232,30 @@ page('/pricing/', 'Pricing: Free or Premium Bulk Video Downloader',
 }})();
 </script>
 """, crumb='Pricing', faq=[
-    ('Is Premium for sale?', 'Not yet. The button says Coming soon. The free downloader works without paying.'),
-    ('What does Premium change?', '100 links at once, video up to 1080p, videos up to 60 minutes, no ad slots, and your batch is queued ahead of free batches.'),
-    ('Which payment service will you use?', 'Not chosen. The server already checks a license token so Lemon Squeezy, Paddle or Stripe can be connected later.'),
+    ('Is Premium for sale?', 'The price is $8 a month or $28 a year. The buttons say Coming soon until the FastSpring store is connected in the site config. The free downloader works without paying.'),
+    ('What does Premium change?', '100 links at once, video up to 1080p, videos up to 60 minutes, no ad slots, and your batch is queued ahead of free batches. Monthly and yearly are the same Premium.'),
+    ('Why is the yearly plan $28?', 'Twelve months at $8 would be $96. The yearly plan is $28, which is $68 less, about $2.33 a month.'),
+    ('Who charges my card?', 'FastSpring is the seller of record. They charge the card, add any tax, and email the receipt. This site never sees the card number.'),
+    ('How do I get the license key?', 'After payment, open the thank-you page from the receipt return link, or wait on the page the checkout sends you to. It looks up the order and shows the key. Paste the key on this page. It stays in this browser and is sent with the next download.'),
 ])
+
+page('/thanks/', 'Your Premium key | Bulk Media Downloader',
+     'After FastSpring completes a Premium order, this page shows the license key for $8 a month or $28 a year.',
+     'Your Premium key', """
+<h1>Your Premium key</h1>
+<p class="lead" id="thanks-status">Looking up your order…</p>
+<p><input id="thanks-key" type="text" readonly hidden style="width:min(100%,520px);padding:10px;border:1px solid var(--line);border-radius:10px;font:14px/1.4 ui-monospace,monospace"></p>
+<p><button type="button" id="thanks-save" hidden>Save key on this device</button></p>
+<div class="prose">
+<h2>Paste a key you already have</h2>
+<p>The key is also stored if you paste it on the <a href="/pricing/">pricing page</a>. Premium is $8 a month or $28 a year. Refunds are described in the <a href="/refund/">refund policy</a>.</p>
+</div>
+""", crumb='Thank you', faq=[
+    ('Where does the key come from?', 'The download server creates it when FastSpring reports that the subscription started or the order completed. This page looks the order up. It does not trust the price shown in the browser.'),
+    ('What if the key is not here yet?', 'Wait a minute and reload. FastSpring notifies the server a few seconds after payment.'),
+])
+
+# ------------------------------------------------------------------ legal
 
 # ------------------------------------------------------------------ legal
 page('/privacy/', 'Privacy | Bulk Media Downloader', 'What Bulk Media Downloader stores: links for the download, an in-memory rate limit, and files for about an hour.',
@@ -1226,6 +1270,8 @@ page('/privacy/', 'Privacy | Bulk Media Downloader', 'What Bulk Media Downloader
 <p>If a human-check is turned on (Cloudflare Turnstile), the page loads Cloudflare's script and the server asks Cloudflare whether the check succeeded. That is off unless the operator sets it up. Turnstile uses its own cookies according to Cloudflare's policy.</p>
 <h2>This website</h2>
 <p>The pages are hosted on GitHub Pages. They set no analytics cookies. Marked advertisement slots are empty placeholders: no ad network is loaded today. If an ad script is added later (for example Adsterra or PropellerAds), that network can set its own cookies; the slots are labelled Advertisement. GitHub and Railway may log technical data such as IP addresses to run and protect their services. The Windows app download is served by GitHub.</p>
+<h2>Premium and FastSpring</h2>
+<p>If you buy Premium, FastSpring is the seller of record. They process the card payment, tax, and the receipt. We do not receive or store your card number. When FastSpring tells our server that a subscription started, renewed, or an order completed, we store the email address on that order, the subscription id, the order id, and a license key, in a database on the download server. The key stays until the subscription is canceled, deactivated, or refunded. You can paste the key into this browser, where it is kept in local storage and sent to our server with a download so the higher limits apply. See the <a href="/refund/">refund policy</a>.</p>
 </div>""", crumb='Privacy')
 
 page('/terms/', 'Terms of use | Bulk Media Downloader', 'Terms of use: download only content you have the rights to. Bulk Media Downloader is provided as it is.',
@@ -1234,9 +1280,27 @@ page('/terms/', 'Terms of use | Bulk Media Downloader', 'Terms of use: download 
 <p>{NAME} (the website and the Windows app) is free and provided as it is, without any warranty. We are not liable for any damage from using it, as far as the law allows.</p>
 <p>You may download only content you created, or content that is freely licensed so that you have the right to save it. You must follow the terms of the sites you download from. You are responsible for what you download and what you do with it. Do not use {NAME} to infringe anyone's copyright or other rights.</p>
 <p>The website is a convenience for small batches of public links: up to 33 at once, video up to 720p, and a limit on length and size. Auto also saves photos from posts and carousels when the site provides them. A link that fails does not cancel the others. Files are deleted from the server about one hour after the ZIP is ready. We can refuse or slow a visitor who sends too many links.</p>
+<p>Premium is an optional paid subscription: $8 a month, or $28 a year. FastSpring sells it and charges the card. A valid license key raises the website limits to 100 links, 1080p, and about 60 minutes, hides the ad slots, and runs that batch ahead of free batches. The subscription continues until you cancel it. Access ends when FastSpring tells us the subscription is canceled, deactivated, or refunded. The <a href="/refund/">refund policy</a> explains how to ask for a refund.</p>
 <p>{NAME} is not affiliated with, endorsed by or sponsored by Instagram, Meta, TikTok, ByteDance, YouTube, Google, X, Pinterest or Reddit. Their names are trademarks of their owners and are used only to say which links the site can read.</p>
 <p>The software includes open-source components (yt-dlp, gallery-dl, FFmpeg, Deno, Python and others) under their own licenses; see NOTICE.txt.</p>
 </div>""", crumb='Terms')
+
+page('/refund/', 'Refund policy | Bulk Media Downloader',
+     'Refunds for Bulk Media Downloader Premium: $8 a month or $28 a year, sold by FastSpring. Ask within 14 days of a charge.',
+     'Refund policy', f"""<h1>Refund policy</h1><div class="prose">
+<p>Updated {TODAY}.</p>
+<p>The free downloader costs nothing. This policy covers Premium only.</p>
+<h2>The price</h2>
+<p>Premium is $8 a month, or $28 a year. Twelve monthly payments would be $96, so the yearly plan is $68 less. FastSpring is the seller of record. The charge, the tax, and the receipt come from FastSpring, not from us. We never see or store the card number.</p>
+<h2>Cancel</h2>
+<p>You can cancel from the link in the FastSpring receipt, or from FastSpring's order lookup. Canceling stops the next charge. Premium keeps working until FastSpring tells our server the subscription is canceled or deactivated. After that the license key no longer unlocks Premium.</p>
+<h2>Refunds</h2>
+<p>You may ask for a refund within 14 days of a charge. Use the receipt FastSpring emailed you, or FastSpring's order lookup, and request the refund there. FastSpring decides and pays the refund, because they took the payment. When they notify us that the order was returned or the subscription ended, we revoke the license key.</p>
+<p>A refund request after 14 days is up to FastSpring. We do not keep a separate payment account that can refund a card.</p>
+<h2>Contact</h2>
+<p>Questions about a charge go to the address on the FastSpring receipt. Questions about the downloader can be sent through the GitHub repository for {NAME}.</p>
+<p>Related pages: <a href="/terms/">terms of use</a>, <a href="/privacy/">privacy</a>, <a href="/pricing/">pricing</a>.</p>
+</div>""", crumb='Refunds')
 
 
 def write():

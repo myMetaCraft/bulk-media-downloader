@@ -102,7 +102,9 @@ footer a{color:var(--muted)}
 .plan h2{margin:0 0 8px;font-size:28px}
 .plan.featured{border-color:var(--cobalt);box-shadow:0 0 0 1px var(--cobalt)}
 .plan .price{font:750 36px/1 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;margin:8px 0}
-.plan button[disabled]{background:#9aa7bd;color:#fff;border:0;border-radius:12px;padding:12px 18px;font:650 16px/1 system-ui,sans-serif}
+.plan button[disabled]{background:#9aa7bd;color:#fff;border:0;border-radius:12px;padding:12px 18px;font:650 16px/1 system-ui,sans-serif;width:100%}
+.plan .btn, .plan button.btn{display:block;width:100%;text-align:center;border:0;cursor:pointer}
+.save{display:inline-block;background:#e7f6ee;color:#0d6b3d;font-size:13px;font-weight:700;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
 html.no-ads .ad-slot,html.no-ads .social-bar,html.no-ads .ad-interstitial{display:none !important}
 .ad-interstitial{position:fixed;inset:0;background:rgba(14,27,46,.55);display:grid;place-items:center;z-index:50;padding:18px}
 .ad-interstitial[hidden]{display:none}
@@ -266,12 +268,13 @@ html.no-ads .ad-slot,html.no-ads .social-bar,html.no-ads .ad-interstitial{displa
 <section class="end"><h2 data-i18n="end_h_tool">An optional Windows app handles larger batches.</h2><a class="btn" data-i18n="end_btn" href="https://github.com/myMetaCraft/bulk-media-downloader/releases/latest/download/BulkMediaDownloader-Setup.exe">Get the free Windows app</a></section>
 </main>
 <footer>
-<nav><a href="/" data-i18n="nav_home">Home</a><a href="/youtube-downloader/" data-i18n="nav_yt">YouTube</a><a href="/instagram-downloader/" data-i18n="nav_ig">Instagram</a><a href="/tiktok-downloader/" data-i18n="nav_tt">TikTok</a><a href="/facebook-downloader/" data-i18n="nav_fb">Facebook</a><a href="/pricing/">Pricing</a><a href="/instagram-downloader/">Instagram</a><a href="/tiktok-downloader/">TikTok</a><a href="/youtube-downloader/">YouTube</a><a href="/twitter-downloader/">X</a><a href="/pinterest-downloader/">Pinterest</a><a href="/privacy/" data-i18n="nav_privacy">Privacy</a><a href="/terms/" data-i18n="nav_terms">Terms</a></nav>
+<nav><a href="/" data-i18n="nav_home">Home</a><a href="/youtube-downloader/" data-i18n="nav_yt">YouTube</a><a href="/instagram-downloader/" data-i18n="nav_ig">Instagram</a><a href="/tiktok-downloader/" data-i18n="nav_tt">TikTok</a><a href="/facebook-downloader/" data-i18n="nav_fb">Facebook</a><a href="/pricing/">Pricing</a><a href="/instagram-downloader/">Instagram</a><a href="/tiktok-downloader/">TikTok</a><a href="/youtube-downloader/">YouTube</a><a href="/twitter-downloader/">X</a><a href="/pinterest-downloader/">Pinterest</a><a href="/privacy/" data-i18n="nav_privacy">Privacy</a><a href="/terms/" data-i18n="nav_terms">Terms</a><a href="/refund/">Refunds</a></nav>
 <p data-i18n="footer_note">Download only what you created or have permission to use. Bulk Media Downloader is not affiliated with Instagram, Meta, TikTok, YouTube, X or Facebook; their names are used only to say which links the site reads.</p>
 </footer>
 </div>
 <script src="/config.js"></script>
 <script src="/ads.js"></script>
+
 <script>
 (function () {
   function spec(name) {

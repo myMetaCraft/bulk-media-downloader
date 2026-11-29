@@ -65,7 +65,14 @@ Set these on the Railway service. Nothing below has to be set for a normal free-
 | `PROXY_URL_RESIDENTIAL` | unset | second extraction proxy, only for platforms listed in `PROXY_PLATFORMS` |
 | `PROXY_PLATFORMS` | `instagram,youtube` | which platforms may fall through to the residential proxy |
 | `EXTRACT_CACHE_SECONDS` | `600` | remember a successful lookup. Shorter when the media URL has an `expire` timestamp |
-| `LICENSES` | unset | comma-separated premium tokens, or `token:premium`. Empty means everyone is Free |
+| `LICENSES` | unset | extra premium tokens, or `token:premium`. Keys issued by FastSpring are stored separately |
+| `FASTSPRING_STORE` | unset | popup storefront path. Also put it in `site/config.js`. The server repeats it on `/api/config` and does not treat it as a secret |
+| `FASTSPRING_PRODUCT_MONTHLY` | unset | product path for Premium at $8 a month. Empty with the yearly path also empty accepts any product |
+| `FASTSPRING_PRODUCT_YEARLY` | unset | product path for Premium at $28 a year |
+| `FASTSPRING_WEBHOOK_SECRET` | unset | HMAC SHA256 secret from the FastSpring webhook. Unsigned webhooks are rejected |
+| `LICENSE_DB_PATH` | `data/licenses.sqlite` | SQLite file for license keys. On Railway, point this at a volume so a redeploy does not wipe keys |
+
+The FastSpring dashboard steps are in `docs/fastspring-setup.md`. Premium is $8 a month or $28 a year.
 | `PREMIUM_MAX_LINKS` | `100` | Premium batch size |
 | `PREMIUM_MAX_QUALITY` | `1080` | Premium height cap |
 | `PREMIUM_MAX_DURATION` | `3600` | Premium length cap, in seconds |

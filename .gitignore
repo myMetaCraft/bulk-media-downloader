@@ -4,3 +4,5 @@ __pycache__/
 cookies.txt
 *.cookies
 deploy/.env
+*.sqlite
+data/
