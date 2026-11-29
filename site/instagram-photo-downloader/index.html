@@ -117,7 +117,13 @@ html.no-ads .ad-slot,html.no-ads .social-bar,html.no-ads .ad-interstitial{displa
 .tool .cnt{display:flex;align-items:baseline;gap:10px;min-height:40px;margin-bottom:8px}
 .tool .cnt b{font:750 34px/1 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;background:linear-gradient(transparent 58%,var(--marker) 58% 92%,transparent 92%);padding:0 4px}
 .tool .cnt span{color:var(--muted);font-size:15px}
-.tool textarea{width:100%;min-height:170px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#f8fafc;font:14px/1.6 Consolas,"Cascadia Mono",ui-monospace,monospace;color:var(--ink)}
+.link-rows{display:flex;flex-direction:column;gap:8px}
+.link-row{display:flex;gap:8px;align-items:center}
+.link-row input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#f8fafc;font:16px/1.4 Consolas,"Cascadia Mono",ui-monospace,monospace;color:var(--ink)}
+.link-row button{flex:0 0 auto;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;font:600 14px/1 system-ui,sans-serif;cursor:pointer;color:var(--ink)}
+#add-link{margin-top:8px;min-height:44px;border:1px dashed var(--line);background:#fff;border-radius:12px;padding:12px 14px;font:650 16px/1 system-ui,sans-serif;cursor:pointer;color:var(--cobalt)}
+#add-link:disabled{color:var(--muted);cursor:not-allowed}
+@media(max-width:600px){.link-row{flex-wrap:wrap}.link-row input{flex:1 1 100%}}
 .tool .row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
 .tool select{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;font:inherit;font-size:16px;color:var(--ink)}
 .tool button.go{flex:1;min-width:180px;border:0;border-radius:12px;padding:14px;background:var(--cobalt);color:#fff;font:650 17px/1 system-ui,sans-serif;cursor:pointer}
@@ -145,7 +151,7 @@ html.no-ads .ad-slot,html.no-ads .social-bar,html.no-ads .ad-interstitial{displa
 @media(max-width:600px){.tool button.go,.tool select{width:100%}.res .it{grid-template-columns:minmax(0,1fr) auto}}
 @media(prefers-reduced-motion:reduce){.res .bar i{transition:none}}
 </style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bulkmediadownloader.com/#organization","name":"Bulk Media Downloader","url":"https://bulkmediadownloader.com/","logo":{"@type":"ImageObject","url":"https://bulkmediadownloader.com/icon-512.png"}},{"@type":"WebSite","@id":"https://bulkmediadownloader.com/#website","name":"Bulk Media Downloader","url":"https://bulkmediadownloader.com/","inLanguage":"en","publisher":{"@id":"https://bulkmediadownloader.com/#organization"}},{"@type":"WebPage","@id":"https://bulkmediadownloader.com/instagram-photo-downloader/#webpage","url":"https://bulkmediadownloader.com/instagram-photo-downloader/","name":"Instagram Photo Downloader: Save Posts and Carousels in Bulk","description":"Download public Instagram photos and every slide of a carousel in full size. Paste many post links at once and get the pictures in one folder. Free for Windows.","inLanguage":"en","isPartOf":{"@id":"https://bulkmediadownloader.com/#website"}},{"@type":"WebApplication","@id":"https://bulkmediadownloader.com/#app","name":"Bulk Media Downloader","url":"https://bulkmediadownloader.com/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript. Works in a phone or desktop browser.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Paste up to 33 public links and download the videos and photos as one ZIP."},{"@type":"HowTo","name":"Instagram photo downloader, carousels included","totalTime":"PT2M","tool":{"@type":"HowToTool","name":"Bulk Media Downloader"},"step":[{"@type":"HowToStep","position":1,"name":"Copy the links","text":"On the site the video is on, use Share and Copy link."},{"@type":"HowToStep","position":2,"name":"Paste up to 33 links","text":"Paste one link per line, or a whole message."},{"@type":"HowToStep","position":3,"name":"Download one ZIP","text":"Choose Auto, MP4, or MP3. Your browser saves the ZIP."}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it download every slide of a carousel?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each slide is saved as its own file, numbered in order."}},{"@type":"Question","name":"In what size are the photos saved?","acceptedAnswer":{"@type":"Answer","text":"In the largest size Instagram makes available for the post."}},{"@type":"Question","name":"Can I download photos from a private account?","acceptedAnswer":{"@type":"Answer","text":"No. Only posts anyone can see without logging in."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bulk Media Downloader","item":"https://bulkmediadownloader.com/"},{"@type":"ListItem","position":2,"name":"Instagram photos","item":"https://bulkmediadownloader.com/instagram-photo-downloader/"}]}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bulkmediadownloader.com/#organization","name":"Bulk Media Downloader","url":"https://bulkmediadownloader.com/","logo":{"@type":"ImageObject","url":"https://bulkmediadownloader.com/icon-512.png"}},{"@type":"WebSite","@id":"https://bulkmediadownloader.com/#website","name":"Bulk Media Downloader","url":"https://bulkmediadownloader.com/","inLanguage":"en","publisher":{"@id":"https://bulkmediadownloader.com/#organization"}},{"@type":"WebPage","@id":"https://bulkmediadownloader.com/instagram-photo-downloader/#webpage","url":"https://bulkmediadownloader.com/instagram-photo-downloader/","name":"Instagram Photo Downloader: Save Posts and Carousels in Bulk","description":"Download public Instagram photos and every slide of a carousel in full size. Paste many post links at once and get the pictures in one folder. Free for Windows.","inLanguage":"en","isPartOf":{"@id":"https://bulkmediadownloader.com/#website"}},{"@type":"WebApplication","@id":"https://bulkmediadownloader.com/#app","name":"Bulk Media Downloader","url":"https://bulkmediadownloader.com/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript. Works in a phone or desktop browser.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Paste up to 33 public links and download the videos and photos as one ZIP."},{"@type":"HowTo","name":"Instagram photo downloader, carousels included","totalTime":"PT2M","tool":{"@type":"HowToTool","name":"Bulk Media Downloader"},"step":[{"@type":"HowToStep","position":1,"name":"Copy the links","text":"On the site the video is on, use Share and Copy link."},{"@type":"HowToStep","position":2,"name":"Add each link","text":"Press Add link for each address, or paste several links into one field and they split into rows."},{"@type":"HowToStep","position":3,"name":"Download one ZIP","text":"Choose Auto, MP4, or MP3. Your browser saves the ZIP."}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it download every slide of a carousel?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each slide is saved as its own file, numbered in order."}},{"@type":"Question","name":"In what size are the photos saved?","acceptedAnswer":{"@type":"Answer","text":"In the largest size Instagram makes available for the post."}},{"@type":"Question","name":"Can I download photos from a private account?","acceptedAnswer":{"@type":"Answer","text":"No. Only posts anyone can see without logging in."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bulk Media Downloader","item":"https://bulkmediadownloader.com/"},{"@type":"ListItem","position":2,"name":"Instagram photos","item":"https://bulkmediadownloader.com/instagram-photo-downloader/"}]}]}]</script>
 </head>
 <body class="sub">
 <div class="wrap">
@@ -157,9 +163,10 @@ html.no-ads .ad-slot,html.no-ads .social-bar,html.no-ads .ad-interstitial{displa
 <h1>Instagram photo downloader, <span class="m">carousels included</span></h1>
 <p class="lead">Save the photos of public Instagram posts in full size: single pictures and every slide of a carousel, from many posts at once.</p>
 <div class="tool" id="tool">
-  <div class="cnt" aria-live="polite"><b id="n">0</b><span id="kinds">links. Paste them below.</span></div>
-  <label for="links" class="small" data-i18n="links_label" style="display:block;margin-bottom:6px">Links from YouTube, Instagram, TikTok, X, Facebook and more</label>
-  <textarea id="links" spellcheck="false" data-i18n-placeholder="links_ph" placeholder="https://www.youtube.com/watch?v=...&#10;https://www.instagram.com/reel/...&#10;https://www.tiktok.com/@name/video/..."></textarea>
+  <div class="cnt" aria-live="polite"><b id="n">0</b><span id="kinds">links. Add one below.</span></div>
+  <p id="links-label" class="small" data-i18n="links_label" style="margin:0 0 6px">Links from YouTube, Instagram, TikTok, X, Facebook and more</p>
+  <div id="link-rows" role="group" aria-labelledby="links-label"></div>
+  <button type="button" id="add-link" data-i18n="add_link">+ Add link</button>
   <div class="row">
     <select id="format" data-i18n-label="fmt_label" aria-label="Format"><option value="auto" data-i18n="fmt_auto">Auto (video or photos)</option><option value="mp4" data-i18n="fmt_mp4">Video (MP4)</option><option value="mp3" data-i18n="fmt_mp3">Audio (MP3)</option></select>
     <select id="quality" data-i18n-label="q_label" aria-label="Quality"><option value="720" data-i18n="q720">Up to 720p</option><option value="480" data-i18n="q480">Up to 480p</option><option value="360" data-i18n="q360">Up to 360p</option></select>
@@ -188,7 +195,7 @@ html.no-ads .ad-slot,html.no-ads .social-bar,html.no-ads .ad-interstitial{displa
 <h2>How to download Instagram photos in bulk</h2>
 <ol class="steps">
   <li><h3>Copy the links</h3>In Instagram, open a post, tap the paper plane or the three dots, then Copy link.</li>
-  <li><h3>Paste them above</h3>Paste all the links into the box at once. One per line, or a whole message: every link is found, up to 33.</li>
+  <li><h3>Add each link</h3>Press Add link for each address, up to 33. Pasting several links into one field splits them into rows.</li>
   <li><h3>Download</h3>Leave Auto to save the video, the photos, or both. Or pick MP4 or MP3. Then press Download all (ZIP).</li>
 </ol>
 <div class="prose"><h2>What you get</h2>
@@ -252,8 +259,18 @@ html.no-ads .ad-slot,html.no-ads .social-bar,html.no-ads .ad-interstitial{displa
       old.replaceWith(s);
     });
   }
+  window.bmdFireAd = function (name, skipCap) {
+    var slot = spec(name);
+    if (!slot.enabled || !slot.html) return;
+    if (!skipCap && !window.bmdAdCapOk()) return;
+    if (!skipCap) window.bmdAdMark();
+    var box = document.createElement('div');
+    box.hidden = true;
+    document.body.appendChild(box);
+    mount(box, slot.html);
+  };
   window.bmdAdCapOk = function () {
-    var hours = Number((window.BMD_ADS || {}).frequencyCapHours || 0);
+    var hours = window.bmdCapHours ? window.bmdCapHours() : Number((window.BMD_ADS || {}).frequencyCapHours || 0);
     if (!hours) return true;
     try {
       var last = Number(localStorage.getItem('bmd-ad-cap') || 0);
@@ -262,16 +279,6 @@ html.no-ads .ad-slot,html.no-ads .social-bar,html.no-ads .ad-interstitial{displa
   };
   window.bmdAdMark = function () { try { localStorage.setItem('bmd-ad-cap', String(Date.now())); } catch (e) {} };
   window.bmdMountAd = mount;
-  window.bmdFireAd = function (name) {
-    if (document.documentElement.classList.contains('no-ads')) return;
-    var slot = spec(name);
-    if (!slot.enabled || !slot.html || !window.bmdAdCapOk()) return;
-    window.bmdAdMark();
-    var box = document.createElement('div');
-    box.hidden = true;
-    document.body.appendChild(box);
-    mount(box, slot.html);
-  };
   document.querySelectorAll('[data-ad]').forEach(function (el) {
     var slot = spec(el.getAttribute('data-ad'));
     if (slot.enabled && slot.html) mount(el, slot.html);
@@ -281,7 +288,7 @@ html.no-ads .ad-slot,html.no-ads .social-bar,html.no-ads .ad-interstitial{displa
 </script>
 <script>
 (function () {
-  var STR = {"nav_home":"Home","nav_yt":"YouTube","nav_ig":"Instagram","nav_tt":"TikTok","nav_fb":"Facebook","nav_reels":"Instagram Reels","nav_photos":"Instagram photos","nav_tiktok":"TikTok","nav_shorts":"YouTube Shorts","nav_videos":"YouTube videos","nav_privacy":"Privacy","nav_terms":"Terms","end_h_tool":"An optional Windows app handles larger batches.","end_h_plain":"Paste the links. Get the files.","end_btn":"Get the free Windows app","footer_note":"Download only what you created or have permission to use. Bulk Media Downloader is not affiliated with Instagram, Meta, TikTok, YouTube, X, Facebook, Pinterest or Reddit; their names are used only to say which links the site reads.","ad_label":"Advertisement","ad_title":"Advertisement","continue_zip":"Continue to ZIP","links_label":"Videos and photos from YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion and more","links_ph":"https://www.youtube.com/watch?v=...\nhttps://www.instagram.com/p/...\nhttps://www.pinterest.com/pin/...","fmt_label":"Format","q_label":"Quality","fmt_auto":"Auto (video or photos)","fmt_mp4":"Video (MP4)","fmt_mp3":"Audio (MP3)","q720":"Up to 720p","q480":"Up to 480p","q360":"Up to 360p","hint":"Up to 33 links at once. Auto saves the video, the photos, or both. When a site allows it, the file downloads in your browser; otherwise the server streams or prepares it. Files the server holds are deleted after one hour.","path_direct":"your browser","path_tunnel":"streamed","path_server":"server","path_mixed":"browser + server","building":"Building the ZIP in your browser…","zip_fail":"The ZIP could not be built in the browser. Try again.","kinds_empty":"links. Paste them below.","download":"Download","one_link":"link","few_links":"links","many_links":"links","over_max":"Up to {n} at once here.","name_instagram":"Instagram","name_tiktok":"TikTok","name_youtube":"YouTube","name_x":"X","name_facebook":"Facebook","name_vimeo":"Vimeo","name_other":"Link","state_queued":"queued","state_extracting":"checking","state_downloading":"downloading","state_done":"done","state_error":"error","of":"of","done_word":"done","keep_open":"Keep this page open.","packing":"Preparing the ZIP…","downloaded_hour":"downloaded. Available for one hour.","nothing":"Nothing could be downloaded from these links.","zip_btn":"Download all (ZIP)","server_down":"The server did not answer. Please try again.","turnstile_wait":"Confirm the check above, then press Download.","name_pinterest":"Pinterest","name_reddit":"Reddit","name_dailymotion":"Dailymotion","name_imgur":"Imgur","name_flickr":"Flickr","name_wikimedia":"Wikimedia"};
+  var STR = {"nav_home":"Home","nav_yt":"YouTube","nav_ig":"Instagram","nav_tt":"TikTok","nav_fb":"Facebook","nav_reels":"Instagram Reels","nav_photos":"Instagram photos","nav_tiktok":"TikTok","nav_shorts":"YouTube Shorts","nav_videos":"YouTube videos","nav_privacy":"Privacy","nav_terms":"Terms","end_h_tool":"An optional Windows app handles larger batches.","end_h_plain":"Paste the links. Get the files.","end_btn":"Get the free Windows app","footer_note":"Download only what you created or have permission to use. Bulk Media Downloader is not affiliated with Instagram, Meta, TikTok, YouTube, X, Facebook, Pinterest or Reddit; their names are used only to say which links the site reads.","ad_label":"Advertisement","ad_title":"Advertisement","continue_zip":"Continue to ZIP","links_label":"Videos and photos from YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion and more","links_ph":"https://www.youtube.com/watch?v=...\nhttps://www.instagram.com/p/...\nhttps://www.pinterest.com/pin/...","fmt_label":"Format","q_label":"Quality","fmt_auto":"Auto (video or photos)","fmt_mp4":"Video (MP4)","fmt_mp3":"Audio (MP3)","q720":"Up to 720p","q480":"Up to 480p","q360":"Up to 360p","hint":"Start with one link. Add link makes another row, up to 33. Pasting several links into one field splits them into rows. Auto saves the video, the photos, or both.","path_direct":"your browser","path_tunnel":"streamed","path_server":"server","path_mixed":"browser + server","building":"Building the ZIP in your browser…","zip_fail":"The ZIP could not be built in the browser. Try again.","kinds_empty":"links. Add one below.","download":"Download","add_link":"+ Add link","paste_link":"Paste","remove_link":"Remove","link_label":"Link {n}","paste_label":"Paste into link {n}","remove_label":"Remove link {n}","one_link":"link","few_links":"links","many_links":"links","over_max":"Up to {n} at once here.","name_instagram":"Instagram","name_tiktok":"TikTok","name_youtube":"YouTube","name_x":"X","name_facebook":"Facebook","name_vimeo":"Vimeo","name_other":"Link","state_queued":"queued","state_extracting":"checking","state_downloading":"downloading","state_done":"done","state_error":"error","of":"of","done_word":"done","keep_open":"Keep this page open.","packing":"Preparing the ZIP…","downloaded_hour":"downloaded. Available for one hour.","nothing":"Nothing could be downloaded from these links.","zip_btn":"Download all (ZIP)","server_down":"The server did not answer. Please try again.","turnstile_wait":"Confirm the check above, then press Download.","name_pinterest":"Pinterest","name_reddit":"Reddit","name_dailymotion":"Dailymotion","name_imgur":"Imgur","name_flickr":"Flickr","name_wikimedia":"Wikimedia"};
   window.bmdT = function (k) { return STR[k] || ''; };
   function apply() {
     document.documentElement.lang = 'en';
@@ -358,10 +365,97 @@ html.no-ads .ad-slot,html.no-ads .social-bar,html.no-ads .ad-interstitial{displa
     if (s === 'failed') return 'error';
     return s;
   }
-  function links() {
-    var seen = {}, out = [], m, re = /https?:\/\/[^\s<>"'`]+/gi, text = $('links').value;
-    while ((m = re.exec(text))) { var u = m[0].replace(/[.,;:!?)\]}>]+$/, ''); var k = u.split('#')[0]; if (!seen[k]) { seen[k] = 1; out.push(u); } }
+  function urlsIn(text) {
+    var re = /https?:\/\/[^\s<>"'`]+/gi, out = [], m;
+    while ((m = re.exec(text || ''))) out.push(m[0].replace(/[.,;:!?)\]}>]+$/, ''));
     return out;
+  }
+  function fieldText() {
+    return [].map.call(document.querySelectorAll('#link-rows input.link'), function (el) { return el.value; }).join('\n');
+  }
+  function links() {
+    var seen = {}, out = [];
+    urlsIn(fieldText()).forEach(function (u) { var k = u.split('#')[0]; if (!seen[k]) { seen[k] = 1; out.push(u); } });
+    return out;
+  }
+  function rowCount() { return document.querySelectorAll('#link-rows .link-row').length; }
+  function renumber() {
+    [].forEach.call(document.querySelectorAll('#link-rows .link-row'), function (row, i) {
+      var n = String(i + 1);
+      var input = row.querySelector('input');
+      input.id = 'link-' + n;
+      input.setAttribute('aria-label', (t('link_label') || 'Link {n}').replace('{n}', n));
+      row.querySelector('.paste').setAttribute('aria-label', (t('paste_label') || 'Paste into link {n}').replace('{n}', n));
+      row.querySelector('.remove').setAttribute('aria-label', (t('remove_label') || 'Remove link {n}').replace('{n}', n));
+    });
+  }
+  function syncAdd() {
+    var btn = $('add-link');
+    if (btn) btn.disabled = rowCount() >= MAX;
+  }
+  function addRow(value, focus) {
+    if (rowCount() >= MAX) { syncAdd(); return null; }
+    var row = document.createElement('div');
+    row.className = 'link-row';
+    var input = document.createElement('input');
+    input.type = 'text';
+    input.className = 'link';
+    input.inputMode = 'url';
+    input.autocomplete = 'off';
+    input.autocapitalize = 'off';
+    input.spellcheck = false;
+    input.placeholder = 'https://';
+    input.value = value || '';
+    var paste = document.createElement('button');
+    paste.type = 'button';
+    paste.className = 'paste';
+    paste.textContent = t('paste_link') || 'Paste';
+    var remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'remove';
+    remove.textContent = t('remove_link') || 'Remove';
+    row.append(input, paste, remove);
+    $('link-rows').appendChild(row);
+    input.addEventListener('input', function () { maybeSplit(input); count(); });
+    input.addEventListener('paste', function (e) {
+      var text = (e.clipboardData && e.clipboardData.getData('text')) || '';
+      if (fillFrom(input, urlsIn(text))) e.preventDefault();
+    });
+    paste.addEventListener('click', function () {
+      if (!navigator.clipboard || !navigator.clipboard.readText) { input.focus(); return; }
+      navigator.clipboard.readText().then(function (text) {
+        var found = urlsIn(text);
+        if (!fillFrom(input, found)) input.value = text.trim();
+        count();
+      }).catch(function () { input.focus(); });
+    });
+    remove.addEventListener('click', function () {
+      if (rowCount() <= 1) { input.value = ''; count(); input.focus(); return; }
+      row.remove();
+      renumber();
+      syncAdd();
+      count();
+    });
+    renumber();
+    syncAdd();
+    if (focus) input.focus();
+    return input;
+  }
+  function fillFrom(input, found) {
+    if (!found || found.length < 2) return false;
+    input.value = found[0];
+    found.slice(1).forEach(function (u) { addRow(u, false); });
+    count();
+    return true;
+  }
+  function maybeSplit(input) {
+    fillFrom(input, urlsIn(input.value));
+  }
+  function clickAd(kind) {
+    if (window.bmdClickAdAllowed && !window.bmdClickAdAllowed(kind)) return;
+    if (!window.bmdFireAd) return;
+    window.bmdFireAd('onclick', true);
+    window.bmdFireAd('popunder', true);
   }
   function syncFormat() { $('quality').disabled = $('format').value === 'mp3'; }
   function count() {
@@ -503,15 +597,20 @@ html.no-ads .ad-slot,html.no-ads .social-bar,html.no-ads .ad-interstitial{displa
     if (!turnstileKey || !window.turnstile) return '';
     try { return turnstile.getResponse() || ''; } catch (e) { return ''; }
   }
-  $('links').addEventListener('input', count);
   $('format').addEventListener('change', syncFormat);
+  $('add-link').onclick = function () {
+    if (rowCount() >= MAX) return;
+    clickAd('add-link');
+    addRow('', true);
+    count();
+  };
   $('gate-go').onclick = function () { $('gate').hidden = true; if (pendingZip === 'client') buildClientZip(); else if (pendingZip) location.href = pendingZip; };
   $('go').onclick = function () {
     $('err').textContent = ''; clearTimeout(timer);
     if (turnstileKey && !token()) { $('err').textContent = t('turnstile_wait'); return; }
-    if (window.bmdFireAd) { window.bmdFireAd('onclick'); window.bmdFireAd('popunder'); }
+    clickAd('download');
     $('go').disabled = true;
-    var body = {text: $('links').value, format: $('format').value, quality: $('quality').value, turnstile: token()};
+    var body = {text: fieldText(), format: $('format').value, quality: $('quality').value, turnstile: token()};
     call('/api/jobs', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)})
       .then(function (j) {
         job = {id: j.id, done: false, phase: 'running', items: links().slice(0, MAX).map(function (u, n) { return {n: n, url: u, platform: platformOf(u), state: 'queued', percent: 0, title: '', error: '', links: []}; })};
@@ -548,8 +647,10 @@ html.no-ads .ad-slot,html.no-ads .social-bar,html.no-ads .ad-interstitial{displa
     }
     if (window.bmdApplyAdTier) window.bmdApplyAdTier(cfg.tier);
     if (cfg.max_duration_seconds) window.BMD_MAX_DURATION = cfg.max_duration_seconds;
+    syncAdd();
     count();
   }).catch(function () {});
+  addRow('', false);
   syncFormat();
   count();
 })();
