@@ -97,9 +97,21 @@ window.bmdApplyAdTier = function (tier) {
 };
 
 (function () {
-  var api = String(window.BMD_API || "https://bulk-media-downloader-production.up.railway.app").replace(/\/$/, "");
+  var PRIMARY = "https://api.bulkmediadownloader.com";
+  var FALLBACK = "https://bulk-media-downloader-production.up.railway.app";
+  var override = "";
+  if (typeof URLSearchParams !== "undefined" && typeof location !== "undefined") {
+    override = new URLSearchParams(location.search).get("api") || "";
+  }
+  var api = String(override || window.BMD_API || PRIMARY).replace(/\/$/, "");
+  function apply(cfg) { if (cfg && cfg.tier) window.bmdApplyAdTier(cfg.tier); }
   fetch(api + "/api/config", { credentials: "include" })
     .then(function (r) { return r.json(); })
-    .then(function (cfg) { if (cfg && cfg.tier) window.bmdApplyAdTier(cfg.tier); })
-    .catch(function () {});
+    .then(apply)
+    .catch(function (e) {
+      if (!override && api !== FALLBACK && e instanceof TypeError) {
+        fetch(FALLBACK + "/api/config", { credentials: "include" })
+          .then(function (r) { return r.json(); }).then(apply).catch(function () {});
+      }
+    });
 })();

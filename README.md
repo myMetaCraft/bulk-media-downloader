@@ -41,7 +41,7 @@ Jobs live in memory. A failed link does not cancel the batch. Instagram runs one
 | `GET /files/<id>/zip` | the ZIP |
 | `GET /files/<id>/<n>` | one file |
 
-`best` and `1080` are accepted and clamped to `MAX_QUALITY`. The site calls the Railway URL by default. `site/config.js` (`window.BMD_API`) or `?api=` points it elsewhere. If that URL is left at the default and the browser cannot reach it, the page tries `https://api.bulkmediadownloader.com`.
+`best` and `1080` are accepted and clamped to `MAX_QUALITY`. The site calls `https://api.bulkmediadownloader.com` (`window.BMD_API` in `site/config.js`). `?api=` points a page somewhere else. If the API hostname cannot be reached, the page tries the Railway URL.
 
 ### Environment variables
 
@@ -81,7 +81,7 @@ Set these on the Railway service. Nothing below has to be set for a normal free-
 | `LICENSE_DB_PATH` | `data/licenses.sqlite` | SQLite file for subscriptions and sign-in sessions. On Railway, point this at a volume |
 | `CLOUDFLARE_ACCOUNT_ID` | unset | Account id for Cloudflare Email Sending |
 | `CLOUDFLARE_EMAIL_API_TOKEN` | unset | API token allowed to send email. Preferred sender |
-| `RESEND_API_KEY` | unset | Alternative sender if the Cloudflare token is unset |
+| `RESEND_API_KEY` | unset | Sends the sign-in email. When this is unset, the server logs that email is not configured |
 | `EMAIL_FROM` | `no-reply@bulkmediadownloader.com` | From address on the sign-in email |
 | `SITE_URL` | `https://bulkmediadownloader.com` | Used in the sign-in link |
 

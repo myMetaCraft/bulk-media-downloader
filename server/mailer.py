@@ -1,7 +1,7 @@
-"""Send the sign-in email. Cloudflare Email Sending is preferred. Resend is the alternative.
-
-Nothing is sent when neither is configured. In production that is an error. In local
-development the link is printed to the server log.
+"""Send the sign-in email. Resend is used when RESEND_API_KEY is set.
+Cloudflare Email Sending is used only when Resend is unset and both Cloudflare
+variables are set. When neither provider is configured, the server logs an error.
+In local development the link is also printed to the server log.
 """
 import json
 import os
@@ -9,10 +9,10 @@ import urllib.request
 
 
 def configured():
-    if os.environ.get('CLOUDFLARE_ACCOUNT_ID', '').strip() and os.environ.get('CLOUDFLARE_EMAIL_API_TOKEN', '').strip():
-        return 'cloudflare'
     if os.environ.get('RESEND_API_KEY', '').strip():
         return 'resend'
+    if os.environ.get('CLOUDFLARE_ACCOUNT_ID', '').strip() and os.environ.get('CLOUDFLARE_EMAIL_API_TOKEN', '').strip():
+        return 'cloudflare'
     return ''
 
 
@@ -73,6 +73,7 @@ def send(email, link, opener=None):
             'https://api.resend.com/emails',
             body, os.environ['RESEND_API_KEY'].strip(), opener)
         return 'sent'
+    print('email sending is not configured: set RESEND_API_KEY', flush=True)
     if production():
         return 'unconfigured'
     print(f'magic link for {email}: {link}', flush=True)

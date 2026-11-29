@@ -65,24 +65,17 @@ In Stripe, Settings, Billing, Customer portal, turn the portal on and allow cust
 
 Magic links are sent from `EMAIL_FROM` (default `no-reply@bulkmediadownloader.com`).
 
-Set one sender:
-
-```
-CLOUDFLARE_ACCOUNT_ID=
-CLOUDFLARE_EMAIL_API_TOKEN=
-EMAIL_FROM=no-reply@bulkmediadownloader.com
-```
-
-or, instead of the Cloudflare token:
+Resend is the sender. Set:
 
 ```
 RESEND_API_KEY=
 EMAIL_FROM=no-reply@bulkmediadownloader.com
+SITE_URL=https://bulkmediadownloader.com
 ```
 
-If neither is set on Railway, sign-in returns an error and no email is sent. Locally, with Railway variables unset, the link is printed in the server log.
+`SITE_URL` is the start of the magic link and of the Stripe success, cancel, and portal return addresses. If `RESEND_API_KEY` is unset, the server logs `email sending is not configured: set RESEND_API_KEY` and, on Railway, sign-in returns an error. Locally, the link is also printed in the server log. Cloudflare Email Sending is used only when Resend is unset and both `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_EMAIL_API_TOKEN` are set.
 
-The session cookie is `HttpOnly`, `Secure` when the request is HTTPS, and `SameSite=Lax`, for 180 days. For that cookie to be sent from `https://bulkmediadownloader.com` to the API, the API must be on the same site, for example `https://api.bulkmediadownloader.com`. A cookie set by `*.up.railway.app` is not sent on requests from the website.
+The session cookie is `HttpOnly`, `Secure` when the request is HTTPS, and `SameSite=Lax`, for 180 days. It is host-only on `https://api.bulkmediadownloader.com`. Pages on `https://bulkmediadownloader.com` send it with `credentials: 'include'` because the two hosts are the same site. A cookie set by `*.up.railway.app` is not sent on requests from the website.
 
 ## DNS to add, not applied here
 
@@ -101,13 +94,7 @@ Optional DMARC, if you do not already have one:
 - Type: TXT
 - Value: `v=DMARC1; p=quarantine; rua=mailto:support@bulkmediadownloader.com`
 
-For the sign-in cookie, add the API hostname on Railway and a DNS record:
-
-- Type: CNAME
-- Name: `api`
-- Target: the Railway service hostname
-
-Do not proxy that CNAME through Cloudflare's orange cloud until Railway's certificate is issued, or use Railway's documented Cloudflare settings. The website then calls `https://api.bulkmediadownloader.com`.
+The API hostname `https://api.bulkmediadownloader.com` is already active. The website calls that host. Do not point the pages back at `*.up.railway.app`.
 
 ## Switch to FastSpring later
 

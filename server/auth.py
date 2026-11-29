@@ -191,6 +191,9 @@ def cookie_value(cookie_header):
 
 
 def cookie_header(token, secure):
+    """Host-only cookie. The API host stores it, and SameSite=Lax sends it on
+    same-site fetches from bulkmediadownloader.com to api.bulkmediadownloader.com.
+    Domain is omitted on purpose so the cookie is not shared with other hosts."""
     bits = f'{COOKIE}={token}; HttpOnly; SameSite=Lax; Path=/; Max-Age={SESSION_DAYS * 24 * 3600}'
     if secure:
         bits += '; Secure'

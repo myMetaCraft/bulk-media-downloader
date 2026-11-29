@@ -1,5 +1,5 @@
 # Bulk Media Downloader web server (Railway: root directory /server, port 8080).
-# engine.py is the download core, kept in step with app/engine.py.
+# engine.py is the download core.
 # yt-dlp is installed at build (latest on PyPI that day) and checked again when the
 # container starts, unless YTDLP_UPDATE=0. Deno is the JavaScript runtime yt-dlp uses for YouTube.
 FROM python:3.13-slim

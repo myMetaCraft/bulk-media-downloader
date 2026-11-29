@@ -2,7 +2,8 @@
    only when the server is switched to that provider and site/config.js has paths.
    Secrets never belong in this file. */
 (function () {
-  var DEFAULT_API = "https://bulk-media-downloader-production.up.railway.app";
+  var PRIMARY = "https://api.bulkmediadownloader.com";
+  var FALLBACK = "https://bulk-media-downloader-production.up.railway.app";
   var fs = window.BMD_FASTSPRING || {};
   var store = String(fs.store || "").trim();
   var monthly = String(fs.monthly || "").trim();
@@ -10,7 +11,19 @@
 
   function apiBase() {
     var params = new URLSearchParams(location.search);
-    return String(params.get("api") || window.BMD_API || DEFAULT_API).replace(/\/$/, "");
+    return String(params.get("api") || window.BMD_API || PRIMARY).replace(/\/$/, "");
+  }
+
+  function fetchApi(path, opt) {
+    opt = opt || {};
+    opt.credentials = "include";
+    var override = new URLSearchParams(location.search).get("api") || "";
+    return fetch(apiBase() + path, opt).catch(function (e) {
+      if (!override && apiBase() !== FALLBACK && e instanceof TypeError) {
+        return fetch(FALLBACK + path, opt);
+      }
+      throw e;
+    });
   }
 
   function ready(product) { return !!(store && product); }
@@ -56,7 +69,7 @@
   function stripeCheckout(plan) {
     var button = document.getElementById(plan === "yearly" ? "buy-yearly" : "buy-monthly");
     if (button) button.disabled = true;
-    fetch(apiBase() + "/api/checkout", {
+    fetchApi("/api/checkout", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ plan: plan })
@@ -98,9 +111,8 @@
     manage.hidden = false;
     manage.onclick = function () {
       manage.disabled = true;
-      fetch(apiBase() + "/api/portal", {
+      fetchApi("/api/portal", {
         method: "POST",
-        credentials: "include",
         headers: { "Content-Type": "application/json" },
         body: "{}"
       }).then(function (r) { return r.json(); }).then(function (j) {
@@ -110,7 +122,7 @@
     };
   }
 
-  fetch(apiBase() + "/api/config").then(function (r) { return r.json(); }).then(function (cfg) {
+  fetchApi("/api/config").then(function (r) { return r.json(); }).then(function (cfg) {
     var payment = (cfg && cfg.payment) || {};
     if (payment.provider === "stripe" && payment.configured) wireStripe();
     else if (payment.provider === "fastspring") wireFastspring();
@@ -119,7 +131,6 @@
   var status = document.getElementById("thanks-status");
   if (!status) return;
   var params = new URLSearchParams(location.search);
-  var api = apiBase();
   var session = params.get("session_id") || "";
   var order = params.get("order") || params.get("orderId") || params.get("id") || params.get("reference") || "";
 
@@ -139,9 +150,8 @@
 
   var tries = 0;
   function poll() {
-    fetch(api + "/api/session/claim", {
+    fetchApi("/api/session/claim", {
       method: "POST",
-      credentials: "include",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(session ? { session_id: session } : { order: order })
     }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, body: j }; }); })

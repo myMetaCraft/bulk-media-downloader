@@ -1,18 +1,34 @@
 /* Header, sign-in, and account. The session cookie is httpOnly, so this file
    never reads a token. */
 (function () {
-  var DEFAULT_API = "https://bulk-media-downloader-production.up.railway.app";
+  var PRIMARY = "https://api.bulkmediadownloader.com";
+  var FALLBACK = "https://bulk-media-downloader-production.up.railway.app";
+  var base = "";
+  var canFallback = true;
 
   function apiBase() {
+    if (base) return base;
     var params = new URLSearchParams(location.search);
-    return String(params.get("api") || window.BMD_API || DEFAULT_API).replace(/\/$/, "");
+    var override = params.get("api") || "";
+    canFallback = !override;
+    base = String(override || window.BMD_API || PRIMARY).replace(/\/$/, "");
+    return base;
+  }
+
+  function read(r) {
+    return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, body: j }; });
   }
 
   function api(path, opt) {
     opt = opt || {};
     opt.credentials = "include";
-    return fetch(apiBase() + path, opt).then(function (r) {
-      return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, body: j }; });
+    return fetch(apiBase() + path, opt).then(read).catch(function (e) {
+      if (canFallback && apiBase() !== FALLBACK && e instanceof TypeError) {
+        base = FALLBACK;
+        canFallback = false;
+        return fetch(apiBase() + path, opt).then(read);
+      }
+      throw e;
     });
   }
 

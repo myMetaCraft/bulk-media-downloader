@@ -314,11 +314,11 @@ html.no-ads .ad-slot,html.no-ads .social-bar,html.no-ads .ad-interstitial{displa
 </script>
 <script>
 (function () {
-  var DEFAULT_API = 'https://bulk-media-downloader-production.up.railway.app', FALLBACK = 'https://bulk-media-downloader-production.up.railway.app';
+  var DEFAULT_API = 'https://api.bulkmediadownloader.com', FALLBACK = 'https://bulk-media-downloader-production.up.railway.app';
   var params = new URLSearchParams(location.search);
-  var explicit = params.get('api') || window.BMD_API || '';
-  var base = String(explicit || DEFAULT_API).replace(/\/$/, '');
-  var canFallback = !explicit;
+  var override = params.get('api') || '';
+  var base = String(override || window.BMD_API || DEFAULT_API).replace(/\/$/, '');
+  var canFallback = !override;
   var MAX = 33, turnstileKey = null, pendingZip = null;
   var $ = function (id) { return document.getElementById(id); };
   var job = null, timer = null;

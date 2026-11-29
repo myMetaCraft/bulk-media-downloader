@@ -1,9 +1,7 @@
-/* Optional settings for the GitHub Pages site.
-   The download API defaults to the Railway server. Uncomment the next line
-   to send jobs somewhere else (no trailing slash). A visitor can also open
-   the page as /?api=https://your-server
-*/
-// window.BMD_API = 'https://bulk-media-downloader-production.up.railway.app';
+/* The download API is on the same site as the pages, so the sign-in cookie is sent.
+   A visitor can override it with /?api=https://your-server
+   If this host cannot be reached, the page falls back to the Railway URL. */
+window.BMD_API = 'https://api.bulkmediadownloader.com';
 
 /* FastSpring Store Builder. Both values are public. Leave them empty until
    the store is approved: the pricing buttons then stay "Coming soon".
