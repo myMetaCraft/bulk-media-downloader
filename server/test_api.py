@@ -1,0 +1,930 @@
+"""Offline checks for the web API: limits, a mixed batch, and the ZIP failure report.
+
+Run from anywhere:
+    python server/test_api.py
+No network and no yt-dlp download. The real download check is separate.
+"""
+import base64, hashlib, hmac, io, json, os, re, shutil, tempfile, threading, time, unittest, zipfile
+from http.server import ThreadingHTTPServer
+
+ROOT = tempfile.mkdtemp(prefix='bmd-test-')
+os.environ['WORK_DIR'] = ROOT
+os.environ['YTDLP_UPDATE'] = '0'
+os.environ['MAX_LINKS'] = '3'
+os.environ['LINKS_PER_HOUR'] = '5'
+os.environ['MAX_JOB_BYTES'] = '100000'
+os.environ['MAX_QUALITY'] = '720'
+os.environ['KEEP_SECONDS'] = '3600'
+os.environ.pop('TURNSTILE_SECRET', None)
+os.environ.pop('PROXY_URL', None)
+os.environ.pop('BUCKET', None)
+os.environ['LICENSE_DB_PATH'] = os.path.join(ROOT, 'licenses.sqlite')
+os.environ['FASTSPRING_WEBHOOK_SECRET'] = 'test-webhook-secret'
+os.environ['FASTSPRING_PRODUCT_MONTHLY'] = 'premium-monthly'
+os.environ['FASTSPRING_PRODUCT_YEARLY'] = 'premium-yearly'
+os.environ['STRIPE_WEBHOOK_SECRET'] = 'whsec_test'
+os.environ['PAYMENT_PROVIDER'] = 'stripe'
+
+import engine  # noqa: E402
+import extract  # noqa: E402
+import extractcache  # noqa: E402
+import photos  # noqa: E402
+import fastspring  # noqa: E402
+import auth  # noqa: E402
+import stripepay  # noqa: E402
+import proxycount  # noqa: E402
+import web  # noqa: E402
+
+ORIG_IMAGES = photos.download_images
+ORIG_PLAN = extract.plan
+
+
+def server_plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
+    return {'title': 'clip', 'delivery': 'server', 'assets': [], 'reason': 'test'}
+
+
+def fake_download(item, quality, folder, overrides=None):
+    if 'bad.example' in item['url']:
+        raise RuntimeError('Unsupported URL: ' + item['url'])
+    if 'huge.example' in item['url']:
+        path = os.path.join(folder, 'huge.mp4')
+        with open(path, 'wb') as f:
+            f.write(b'x' * 200_000)
+        item['files'] = [path]
+        item['title'] = 'huge'
+        return
+    path = os.path.join(folder, 'clip.mp4')
+    with open(path, 'wb') as f:
+        f.write(b'video-bytes')
+    item['files'] = [path]
+    item['title'] = 'clip'
+    item['percent'] = 40
+
+
+class ApiTest(unittest.TestCase):
+    def setUp(self):
+        engine._download = fake_download
+        extract.plan = server_plan
+        photos.download_images = ORIG_IMAGES
+        web.SEEN.clear()
+        web.JOBS.clear()
+        web.CACHE._items.clear()
+        for kind in ('instagram', 'other'):
+            for level in ('premium', 'free'):
+                web.QUEUE[kind][level].clear()
+        self._open_media = web._open_media
+        self._cheap = web.CHEAP_LOCAL
+        self._res = web.RES_LOCAL
+        self._counters = dict(web.COUNTERS)
+
+    def tearDown(self):
+        web._open_media = self._open_media
+        web.CHEAP_LOCAL = self._cheap
+        web.RES_LOCAL = self._res
+        web.COUNTERS.clear()
+        web.COUNTERS.update(self._counters)
+
+    def test_the_site_does_not_offer_an_app(self):
+        site = os.path.join(os.path.dirname(__file__), '..', 'site')
+        banned = (
+            r'windows app', r'desktop app', r'desktop program', r'mobile app',
+            r'setup\.exe', r'(?<![a-z])\.exe\b', r'microsoft store',
+            r'download for windows', r'free for windows', r'softwareapplication',
+            r'\binstaller\b', r'get the free windows',
+        )
+        hits = []
+        for dirpath, _, files in os.walk(site):
+            for name in files:
+                if not name.endswith(('.html', '.xml')):
+                    continue
+                path = os.path.join(dirpath, name)
+                with open(path, encoding='utf-8') as handle:
+                    text = handle.read().lower()
+                for phrase in banned:
+                    if re.search(phrase, text):
+                        hits.append(f'{os.path.relpath(path, site)}: {phrase}')
+        self.assertEqual(hits, [])
+
+    def test_quality_is_capped_at_720(self):
+        self.assertEqual(web.resolve_request({'quality': 'best'}), ('720', False))
+        self.assertEqual(web.resolve_request({'quality': '1080'}), ('720', False))
+        self.assertEqual(web.resolve_request({'format': 'mp4', 'quality': '480'}), ('480', False))
+        self.assertEqual(web.resolve_request({'format': 'auto', 'quality': '1080'}), ('720', True))
+        self.assertEqual(web.resolve_request({'format': 'mp3', 'quality': '720'}), ('audio', False))
+        self.assertEqual(web.resolve_request({'quality': 'audio'}), ('audio', False))
+        with open(web.__file__, encoding='utf-8') as fh:
+            self.assertIn("_int_env('MAX_LINKS', 33)", fh.read())
+
+    def test_auto_saves_a_picture_when_there_is_no_video(self):
+        def images(url, folder, proxy=None, cookies=None, limit=40):
+            path = os.path.join(folder, '01.jpg')
+            with open(path, 'wb') as f:
+                f.write(b'\xff\xd8' + b'x' * 80)
+            return [path]
+
+        def no_video(item, quality, folder, overrides=None):
+            raise RuntimeError('No video formats found')
+
+        photos.download_images = images
+        engine._download = no_video
+        jid = web.new_job('https://photo.example/carousel', '720', '203.0.113.4', photos=True)
+        job = web.JOBS[jid]
+        web._run_item(job, job['items'][0], 'other')
+        self.assertEqual(job['items'][0]['state'], 'done')
+        self.assertTrue(job['items'][0]['files'][0].endswith('.jpg'))
+
+    def test_video_mode_does_not_ask_for_pictures(self):
+        calls = []
+        photos.download_images = lambda *a, **k: calls.append(1)
+        jid = web.new_job('https://good.example/clip', '720', '203.0.113.3')
+        job = web.JOBS[jid]
+        web._run_item(job, job['items'][0], 'other')
+        self.assertEqual(calls, [])
+        self.assertEqual(job['items'][0]['state'], 'done')
+
+    def test_premium_allows_a_larger_batch_than_free(self):
+        text = '\n'.join(f'https://good.example/p{i}' for i in range(4))
+        with self.assertRaises(ValueError):
+            web.new_job(text, '720', '203.0.113.20', tier='free')
+        jid = web.new_job(text, '1080', '203.0.113.21', tier='premium')
+        self.assertEqual(web.JOBS[jid]['tier'], 'premium')
+        self.assertEqual(web.JOBS[jid]['limits']['max_quality'], 1080)
+        self.assertTrue(web.JOBS[jid]['limits']['ads'])
+        self.assertTrue(web.JOBS[jid]['limits']['fewer_ads'])
+
+    def test_unknown_license_is_free(self):
+        self.assertEqual(web.LICENSES.lookup(''), 'free')
+        self.assertEqual(web.LICENSES.lookup('not-a-real-token'), 'free')
+
+    def test_cache_respects_signed_url_expiry(self):
+        soon = int(time.time()) + 80
+        plan = {'assets': [{'upstream': f'https://cdn.example/a.mp4?expire={soon}'}]}
+        ttl = extractcache.ttl_for(plan, 600)
+        self.assertLess(ttl, 80)
+        self.assertGreater(ttl, 15)
+        later = int(time.time()) + 5000
+        long_plan = {'assets': [{'upstream': f'https://cdn.example/a.mp4?expire={later}'}]}
+        self.assertEqual(extractcache.ttl_for(long_plan, 600), 600)
+        cache = extractcache.ExtractCache()
+        key = extractcache.cache_key('https://cdn.example/a', '720', True, 600)
+        cache.put(key, {'delivery': 'direct'}, 0)
+        self.assertIsNone(cache.get(key))
+        cache.put(key, {'delivery': 'direct'}, 30)
+        self.assertEqual(cache.get(key)['delivery'], 'direct')
+
+    def test_counting_proxy_measures_a_forwarded_request(self):
+        import socket
+        upstream = socket.socket()
+        upstream.bind(('127.0.0.1', 0))
+        upstream.listen(1)
+        port = upstream.getsockname()[1]
+
+        def serve():
+            client, _ = upstream.accept()
+            client.recv(65536)
+            client.sendall(b'HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok')
+            client.close()
+
+        threading.Thread(target=serve, daemon=True).start()
+        local, counter = proxycount.start(f'http://127.0.0.1:{port}', 'cheap')
+        host, local_port = local.rsplit(':', 1)
+        sock = socket.create_connection((host.replace('http://', ''), int(local_port)), timeout=5)
+        sock.sendall(b'GET http://example.test/ HTTP/1.1\r\nHost: example.test\r\n\r\n')
+        data = sock.recv(1024)
+        sock.close()
+        self.assertIn(b'200', data)
+        self.assertGreater(counter.snapshot()['out'], 0)
+        self.assertGreater(counter.snapshot()['in'], 0)
+
+    def test_direct_when_the_browser_may_read_the_file(self):
+        self.assertEqual(extract.classify(True, False, False), 'direct')
+        self.assertEqual(extract.classify(False, False, False), 'tunnel')
+        self.assertEqual(extract.classify(True, True, False), 'server')
+        self.assertEqual(extract.classify(True, False, True), 'tunnel')
+
+    def _file_download(self, item, quality, folder, overrides=None):
+        path = os.path.join(folder, 'clip.mp4')
+        with open(path, 'wb') as handle:
+            handle.write(b'video-bytes')
+        item['files'] = [path]
+
+    def test_direct_lookup_and_download_do_not_use_a_proxy(self):
+        steps = []
+
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
+            steps.append(('extract', proxy))
+            return {'title': 'clip', 'delivery': 'server', 'assets': [], 'reason': 'merge'}
+
+        def download(item, quality, folder, overrides=None):
+            steps.append(('media', (overrides or {}).get('proxy')))
+            self._file_download(item, quality, folder, overrides)
+
+        extract.plan = plan
+        engine._download = download
+        jid = web.new_job('https://www.youtube.com/watch?v=abcdefghijk', '720', '203.0.113.41')
+        job = web.JOBS[jid]
+        web._run_item(job, job['items'][0], 'other')
+        self.assertEqual(steps, [('extract', None), ('media', None)])
+        self.assertEqual(job['items'][0]['state'], 'done')
+        self.assertFalse(job['items'][0].get('proxy_extract'))
+        self.assertFalse(job['items'][0].get('proxy_media'))
+
+    def test_a_cors_open_url_is_not_downloaded_on_the_server(self):
+        downloads = []
+
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
+            return {'title': 'clip', 'delivery': 'direct', 'assets': [
+                {'name': 'a.mp4', 'upstream': 'https://cdn.tiktok.com/a.mp4', 'delivery': 'direct', 'size': 4},
+            ]}
+
+        extract.plan = plan
+        engine._download = lambda *args, **kwargs: downloads.append(1)
+        jid = web.new_job('https://www.tiktok.com/@name/video/123', '720', '203.0.113.42')
+        job = web.JOBS[jid]
+        web._run_item(job, job['items'][0], 'other')
+        self.assertEqual(downloads, [])
+        self.assertEqual(job['items'][0]['delivery'], 'direct')
+        self.assertTrue(job['items'][0]['links'][0]['url'].startswith('https://cdn.tiktok.com/'))
+        self.assertFalse(job['items'][0].get('proxy_media'))
+
+    def test_blocked_lookup_then_direct_media_then_proxy_media(self):
+        web.CHEAP_LOCAL = 'http://proxy.example:9'
+        steps = []
+
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
+            steps.append(('extract', proxy))
+            if proxy is None:
+                raise RuntimeError('HTTP Error 403: Forbidden')
+            return {'title': 'clip', 'delivery': 'server', 'assets': [], 'reason': 'merge'}
+
+        def download(item, quality, folder, overrides=None):
+            proxy = (overrides or {}).get('proxy')
+            steps.append(('media', proxy))
+            if not proxy:
+                raise RuntimeError('HTTP Error 403: Forbidden')
+            self._file_download(item, quality, folder, overrides)
+
+        extract.plan = plan
+        engine._download = download
+        jid = web.new_job('https://www.youtube.com/watch?v=abcdefghijk', '720', '203.0.113.43')
+        job = web.JOBS[jid]
+        it = job['items'][0]
+        web._run_item(job, it, 'other')
+        self.assertEqual(it['state'], 'queued')
+        self.assertEqual(it.get('proxy_tier'), 'cheap')
+        web._run_item(job, it, 'other')
+        self.assertEqual(steps, [
+            ('extract', None),
+            ('extract', 'http://proxy.example:9'),
+            ('media', None),
+            ('media', 'http://proxy.example:9'),
+        ])
+        self.assertEqual(it['state'], 'done')
+        self.assertEqual(it['proxy_extract'], 'cheap')
+        self.assertEqual(it['proxy_media'], 'cheap')
+        web._finish_if_done(job)
+        self.assertTrue(job['proxy']['extract'])
+        self.assertTrue(job['proxy']['media'])
+        self.assertIn('proxy', web.public(job))
+
+    def test_proxy_extract_keeps_media_direct_when_that_read_works(self):
+        web.CHEAP_LOCAL = 'http://proxy.example:9'
+        steps = []
+
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
+            steps.append(('extract', proxy))
+            if proxy is None:
+                raise RuntimeError('Sign in to confirm you’re not a bot')
+            return {'title': 'clip', 'delivery': 'server', 'assets': [], 'reason': 'merge'}
+
+        def download(item, quality, folder, overrides=None):
+            steps.append(('media', (overrides or {}).get('proxy')))
+            self._file_download(item, quality, folder, overrides)
+
+        extract.plan = plan
+        engine._download = download
+        jid = web.new_job('https://www.instagram.com/reel/AbCdEfGhIjK/', '720', '203.0.113.44')
+        job = web.JOBS[jid]
+        it = job['items'][0]
+        web._run_item(job, it, 'other')
+        web._run_item(job, it, 'other')
+        self.assertEqual(steps, [
+            ('extract', None),
+            ('extract', 'http://proxy.example:9'),
+            ('media', None),
+        ])
+        self.assertEqual(it['state'], 'done')
+        self.assertEqual(it['proxy_extract'], 'cheap')
+        self.assertFalse(it.get('proxy_media'))
+
+    def test_a_block_without_a_proxy_is_just_an_error(self):
+        web.CHEAP_LOCAL = ''
+        web.RES_LOCAL = ''
+        steps = []
+
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
+            steps.append(proxy)
+            raise RuntimeError('HTTP Error 403: Forbidden')
+
+        extract.plan = plan
+        jid = web.new_job('https://www.tiktok.com/@name/video/123', '720', '203.0.113.45')
+        job = web.JOBS[jid]
+        web._run_item(job, job['items'][0], 'other')
+        self.assertEqual(steps, [None])
+        self.assertEqual(job['items'][0]['state'], 'error')
+        self.assertFalse(job['items'][0].get('proxy_extract'))
+
+    def test_an_ordinary_media_error_does_not_switch_on_the_proxy(self):
+        web.CHEAP_LOCAL = 'http://proxy.example:9'
+        steps = []
+
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
+            steps.append(('extract', proxy))
+            if proxy is None:
+                raise RuntimeError('HTTP Error 403: Forbidden')
+            return {'title': 'clip', 'delivery': 'server', 'assets': [], 'reason': 'merge'}
+
+        def download(item, quality, folder, overrides=None):
+            steps.append(('media', (overrides or {}).get('proxy')))
+            raise RuntimeError('Unsupported URL: ' + item['url'])
+
+        extract.plan = plan
+        engine._download = download
+        jid = web.new_job('https://www.youtube.com/watch?v=abcdefghijk', '720', '203.0.113.46')
+        job = web.JOBS[jid]
+        it = job['items'][0]
+        web._run_item(job, it, 'other')
+        web._run_item(job, it, 'other')
+        self.assertEqual(steps, [
+            ('extract', None),
+            ('extract', 'http://proxy.example:9'),
+            ('media', None),
+        ])
+        self.assertEqual(it['state'], 'error')
+        self.assertFalse(it.get('proxy_media'))
+
+    def test_extract_falls_through_cheap_then_residential(self):
+        web.CHEAP_LOCAL = 'http://cheap.example:9'
+        web.RES_LOCAL = 'http://residential.example:9'
+        steps = []
+
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
+            steps.append(proxy)
+            raise RuntimeError('blocked in your country')
+
+        extract.plan = plan
+        jid = web.new_job('https://www.youtube.com/watch?v=abcdefghijk', '720', '203.0.113.47')
+        job = web.JOBS[jid]
+        it = job['items'][0]
+        web._run_item(job, it, 'other')
+        web._run_item(job, it, 'other')
+        web._run_item(job, it, 'other')
+        self.assertEqual(steps, [None, 'http://cheap.example:9', 'http://residential.example:9'])
+        self.assertEqual(it['state'], 'error')
+
+    def test_tunnel_reads_direct_then_the_extract_proxy(self):
+        web.CHEAP_LOCAL = 'http://proxy.example:9'
+        calls = []
+
+        class Resp:
+            pass
+
+        def opener(url, proxy=None, timeout=60):
+            calls.append(proxy)
+            if proxy is None:
+                raise RuntimeError('HTTP Error 403: Forbidden')
+            return Resp()
+
+        web._open_media = opener
+        jid = web.new_job('https://www.youtube.com/watch?v=abcdefghijk', '720', '203.0.113.48')
+        job = web.JOBS[jid]
+        it = job['items'][0]
+        it['proxy_extract'] = 'cheap'
+        got = web._fetch_upstream(job, it, 'https://rr3.googlevideo.com/videoplayback')
+        self.assertIsInstance(got, Resp)
+        self.assertEqual(calls, [None, 'http://proxy.example:9'])
+        self.assertEqual(it['proxy_media'], 'cheap')
+        self.assertTrue(job['proxy']['media'])
+
+        calls.clear()
+        web._open_media = lambda url, proxy=None, timeout=60: calls.append(proxy) or Resp()
+        it['proxy_media'] = None
+        web._fetch_upstream(job, it, 'https://cdn.instagram.com/a.mp4')
+        self.assertEqual(calls, [None])
+
+    def test_a_failed_direct_fetch_becomes_a_tunnel(self):
+        jid = web.new_job('https://cdn.example/a.jpg', '720', '203.0.113.11', photos=True)
+        job = web.JOBS[jid]
+        it = job['items'][0]
+        it['assets'] = [{'name': 'a.jpg', 'upstream': 'https://cdn.example/a.jpg', 'delivery': 'direct', 'size': 10}]
+        it['delivery'] = 'direct'
+        web._publish_assets(job, it)
+        self.assertTrue(it['links'][0]['url'].startswith('https://cdn.example/'))
+        web.promote_to_tunnel(job, 0, 0)
+        self.assertEqual(it['delivery'], 'tunnel')
+        self.assertTrue(it['links'][0]['url'].startswith('/tunnel/'))
+
+    def test_youtube_is_not_treated_as_a_photo_site(self):
+        self.assertFalse(photos.supports_images('https://www.youtube.com/watch?v=jNQXAC9IVRw'))
+        self.assertFalse(photos.supports_images('https://vimeo.com/76979871'))
+        self.assertTrue(photos.supports_images('https://www.instagram.com/p/abc/'))
+        self.assertTrue(photos.supports_images('https://www.reddit.com/r/pics/comments/abc/title/'))
+        self.assertTrue(photos.supports_images('https://www.pinterest.com/pin/12345/'))
+
+    def test_batch_keeps_going_and_zip_lists_failures(self):
+        text = 'https://good.example/a\nhttps://bad.example/nope\nhttps://good.example/b'
+        jid = web.new_job(text, '720', '203.0.113.5')
+        job = web.JOBS[jid]
+        for it in job['items']:
+            web._run_item(job, it, 'other')
+        web._finish_if_done(job)
+        states = [it['state'] for it in job['items']]
+        self.assertEqual(states, ['done', 'error', 'done'])
+        self.assertTrue(job['items'][1]['error'])
+        self.assertTrue(job['done'] is True)
+        self.assertTrue(job['zip'])
+        with zipfile.ZipFile(job['_zip_path']) as z:
+            names = z.namelist()
+            self.assertIn('failures.txt', names)
+            report = z.read('failures.txt').decode()
+            self.assertIn('https://bad.example/nope', report)
+            self.assertEqual(sum(1 for n in names if n.endswith('.mp4')), 2)
+
+    def test_too_many_links_and_rate_limit(self):
+        four = '\n'.join(f'https://good.example/{i}' for i in range(4))
+        with self.assertRaises(ValueError):
+            web.new_job(four, '720', '203.0.113.9')
+        web.new_job('https://good.example/one\nhttps://good.example/two', '360', '203.0.113.8')
+        web.new_job('https://good.example/three\nhttps://good.example/four', '360', '203.0.113.8')
+        with self.assertRaises(PermissionError):
+            web.new_job('https://good.example/five\nhttps://good.example/six', '360', '203.0.113.8')
+
+    def test_size_limit_does_not_fail_the_whole_batch(self):
+        jid = web.new_job('https://huge.example/a\nhttps://good.example/b', '720', '203.0.113.7')
+        job = web.JOBS[jid]
+        for it in job['items']:
+            web._run_item(job, it, 'other')
+        self.assertEqual(job['items'][0]['state'], 'error')
+        self.assertIn('size', job['items'][0]['error'])
+        self.assertEqual(job['items'][1]['state'], 'done')
+
+    def test_cors_allows_the_public_site_and_local_dev(self):
+        self.assertTrue(web._origin_allowed('https://bulkmediadownloader.com'))
+        self.assertTrue(web._origin_allowed('https://www.bulkmediadownloader.com'))
+        self.assertTrue(web._origin_allowed('http://localhost:8765'))
+        self.assertFalse(web._origin_allowed('https://evil.example'))
+
+    def test_health_and_job_over_http(self):
+        engine._download = fake_download
+        httpd = ThreadingHTTPServer(('127.0.0.1', 0), web.H)
+        port = httpd.server_address[1]
+        threading.Thread(target=httpd.serve_forever, daemon=True).start()
+        try:
+            import urllib.request
+            with urllib.request.urlopen(f'http://127.0.0.1:{port}/healthz') as r:
+                body = json.loads(r.read().decode())
+            self.assertTrue(body['ok'])
+            self.assertIn('yt_dlp', body)
+            self.assertIn('deno', body)
+            self.assertNotIn('hours_left', body)
+            req = urllib.request.Request(
+                f'http://127.0.0.1:{port}/api/jobs',
+                data=json.dumps({'text': 'https://good.example/z', 'format': 'mp4', 'quality': '1080'}).encode(),
+                headers={'Content-Type': 'application/json', 'Origin': 'https://bulkmediadownloader.com'})
+            with urllib.request.urlopen(req) as r:
+                self.assertEqual(r.headers['Access-Control-Allow-Origin'], 'https://bulkmediadownloader.com')
+                jid = json.loads(r.read().decode())['id']
+            job = web.JOBS[jid]
+            web._run_item(job, job['items'][0], 'other')
+            web._finish_if_done(job)
+            with urllib.request.urlopen(f'http://127.0.0.1:{port}/api/jobs/{jid}') as r:
+                status = json.loads(r.read().decode())
+            self.assertEqual(status['items'][0]['state'], 'done')
+            self.assertTrue(status['done'])
+            self.assertEqual(status['phase'], 'done')
+            with urllib.request.urlopen(f'http://127.0.0.1:{port}/files/{jid}/zip') as r:
+                blob = r.read()
+            self.assertTrue(blob.startswith(b'PK'))
+        finally:
+            httpd.shutdown()
+
+    def test_turnstile_rejects_when_secret_is_set(self):
+        web.TURNSTILE_SECRET = 'test-secret'
+        try:
+            self.assertIsNotNone(web.verify_turnstile('', '127.0.0.1'))
+            self.assertIsNotNone(web.verify_turnstile(None, '127.0.0.1'))
+        finally:
+            web.TURNSTILE_SECRET = ''
+
+
+class FastSpringTest(unittest.TestCase):
+    def setUp(self):
+        httpd = ThreadingHTTPServer(('127.0.0.1', 0), web.H)
+        self.port = httpd.server_address[1]
+        self.httpd = httpd
+        threading.Thread(target=httpd.serve_forever, daemon=True).start()
+
+    def tearDown(self):
+        self.httpd.shutdown()
+
+    def _post(self, body, secret='test-webhook-secret', header=None):
+        import urllib.error
+        import urllib.request
+        raw = json.dumps(body).encode()
+        if header is None and secret is not None:
+            header = base64.b64encode(hmac.new(secret.encode(), raw, hashlib.sha256).digest()).decode()
+        req = urllib.request.Request(
+            f'http://127.0.0.1:{self.port}/webhooks/fastspring', data=raw,
+            headers={'Content-Type': 'application/json', 'X-FS-Signature': header or ''})
+        try:
+            with urllib.request.urlopen(req) as r:
+                return r.status, json.loads(r.read().decode())
+        except urllib.error.HTTPError as e:
+            return e.code, json.loads(e.read().decode())
+
+    def test_signature_rejects_a_tampered_body(self):
+        raw = b'{"events":[]}'
+        good = base64.b64encode(hmac.new(b'test-webhook-secret', raw, hashlib.sha256).digest()).decode()
+        self.assertTrue(fastspring.signature_ok(raw, good, 'test-webhook-secret'))
+        self.assertFalse(fastspring.signature_ok(raw + b' ', good, 'test-webhook-secret'))
+        self.assertFalse(fastspring.signature_ok(raw, good, 'other-secret'))
+        code, body = self._post({'events': []}, header='not-a-signature')
+        self.assertEqual(code, 401)
+        self.assertIn('signature', body['error'].lower())
+
+    def test_activation_and_cancel(self):
+        code, body = self._post({'events': [{
+            'id': 'evt-activate-1',
+            'type': 'subscription.activated',
+            'data': {
+                'id': 'sub-1',
+                'subscription': 'sub-1',
+                'product': 'premium-monthly',
+                'initialOrderId': 'order-1',
+                'account': {'contact': {'email': 'Buyer@Example.com'}},
+            },
+        }]})
+        self.assertEqual(code, 200)
+        self.assertTrue(body['ok'])
+        found = fastspring.lookup_order('order-1')
+        self.assertEqual(found['status'], 'active')
+        self.assertEqual(found['email'], 'buyer@example.com')
+        self.assertEqual(web.LICENSES.lookup(found['key']), 'premium')
+        code, _ = self._post({'events': [{
+            'id': 'evt-activate-1',
+            'type': 'subscription.activated',
+            'data': {'id': 'sub-1', 'subscription': 'sub-1', 'product': 'premium-monthly',
+                     'initialOrderId': 'order-1', 'account': {'contact': {'email': 'buyer@example.com'}}},
+        }]})
+        self.assertEqual(code, 200)
+        self.assertEqual(fastspring.lookup_order('order-1')['key'], found['key'])
+        code, _ = self._post({'events': [{
+            'id': 'evt-order-1',
+            'type': 'order.completed',
+            'data': {
+                'id': 'order-year',
+                'reference': 'ref-year',
+                'account': {'contact': {'email': 'year@example.com'}},
+                'items': [{'product': 'premium-yearly', 'subscription': 'sub-year'}],
+            },
+        }]})
+        self.assertEqual(code, 200)
+        self.assertEqual(web.LICENSES.lookup(fastspring.lookup_order('ref-year')['key']), 'premium')
+        code, _ = self._post({'events': [{
+            'id': 'evt-other-product',
+            'type': 'subscription.activated',
+            'data': {'id': 'sub-other', 'subscription': 'sub-other', 'product': 'some-other-product',
+                     'initialOrderId': 'order-other', 'account': {'contact': {'email': 'x@example.com'}}},
+        }]})
+        self.assertEqual(code, 200)
+        self.assertIsNone(fastspring.lookup_order('order-other'))
+        code, _ = self._post({'events': [{
+            'id': 'evt-cancel-1',
+            'type': 'subscription.deactivated',
+            'data': {'id': 'sub-1', 'subscription': 'sub-1', 'product': 'premium-monthly'},
+        }]})
+        self.assertEqual(code, 200)
+        self.assertEqual(fastspring.lookup_order('sub-1')['status'], 'revoked')
+        self.assertEqual(web.LICENSES.lookup(found['key']), 'free')
+
+
+class StripeTest(unittest.TestCase):
+    def setUp(self):
+        httpd = ThreadingHTTPServer(('127.0.0.1', 0), web.H)
+        self.port = httpd.server_address[1]
+        self.httpd = httpd
+        threading.Thread(target=httpd.serve_forever, daemon=True).start()
+
+    def tearDown(self):
+        self.httpd.shutdown()
+
+    def _sign(self, raw, secret='whsec_test', stamp=None):
+        stamp = int(time.time()) if stamp is None else stamp
+        signed = f'{stamp}.'.encode() + raw
+        digest = hmac.new(secret.encode(), signed, hashlib.sha256).hexdigest()
+        return stamp, f't={stamp},v1={digest}'
+
+    def _post(self, event, header=None, secret='whsec_test'):
+        import urllib.error
+        import urllib.request
+        raw = json.dumps(event).encode()
+        if header is None:
+            _, header = self._sign(raw, secret)
+        req = urllib.request.Request(
+            f'http://127.0.0.1:{self.port}/webhooks/stripe', data=raw,
+            headers={'Content-Type': 'application/json', 'Stripe-Signature': header or ''})
+        try:
+            with urllib.request.urlopen(req) as r:
+                return r.status, json.loads(r.read().decode())
+        except urllib.error.HTTPError as e:
+            return e.code, json.loads(e.read().decode())
+
+    def test_signature_rejects_a_bad_or_stale_header(self):
+        raw = b'{"id":"evt_x"}'
+        stamp, header = self._sign(raw)
+        self.assertTrue(stripepay.signature_ok(raw, header, 'whsec_test', now=stamp))
+        self.assertFalse(stripepay.signature_ok(raw + b' ', header, 'whsec_test', now=stamp))
+        self.assertFalse(stripepay.signature_ok(raw, header, 'whsec_test', now=stamp + 1000))
+        code, body = self._post({'id': 'evt_bad', 'type': 'invoice.paid', 'data': {'object': {}}}, header='t=1,v1=nope')
+        self.assertEqual(code, 401)
+        self.assertIn('signature', body['error'].lower())
+
+    def test_checkout_form_uses_the_live_prices_and_success_url(self):
+        pairs = dict(stripepay.checkout_pairs('monthly'))
+        self.assertEqual(pairs['mode'], 'subscription')
+        self.assertEqual(pairs['line_items[0][price]'], 'price_1UhA2dD4yx4F1IOBP3bGgaXs')
+        self.assertEqual(pairs['allow_promotion_codes'], 'true')
+        self.assertIn('{CHECKOUT_SESSION_ID}', pairs['success_url'])
+        self.assertIn('pricing', pairs['cancel_url'])
+        yearly = dict(stripepay.checkout_pairs('yearly'))
+        self.assertEqual(yearly['line_items[0][price]'], 'price_1UhA2eD4yx4F1IOBIK4UO1hX')
+        os.environ['STRIPE_SECRET_KEY'] = 'sk_test_placeholder'
+        try:
+            class Resp:
+                def read(self):
+                    return b'{"data":[{"id":"price_from_lookup"}]}'
+                def __enter__(self):
+                    return self
+                def __exit__(self, *args):
+                    return False
+            def opener(req, timeout=30):
+                self.assertIn('bmd_premium_yearly', req.full_url)
+                return Resp()
+            self.assertEqual(stripepay.resolve_price('yearly', opener), 'price_from_lookup')
+        finally:
+            os.environ.pop('STRIPE_SECRET_KEY', None)
+        encoded = stripepay._form(stripepay.checkout_pairs('monthly')).decode()
+        self.assertIn('{CHECKOUT_SESSION_ID}', encoded)
+
+    def test_lifecycle_issues_and_revokes_a_key(self):
+        code, body = self._post({
+            'id': 'evt_checkout_1',
+            'type': 'checkout.session.completed',
+            'data': {'object': {
+                'id': 'cs_test_1',
+                'mode': 'subscription',
+                'payment_status': 'paid',
+                'customer': 'cus_1',
+                'subscription': 'sub_stripe_1',
+                'customer_details': {'email': 'Buyer@Example.com'},
+            }},
+        })
+        self.assertEqual(code, 200)
+        self.assertTrue(body['ok'])
+        found = fastspring.lookup_session('cs_test_1')
+        self.assertEqual(found['status'], 'active')
+        self.assertEqual(found['email'], 'buyer@example.com')
+        self.assertEqual(found['customer_id'], 'cus_1')
+        self.assertEqual(web.LICENSES.lookup(found['key']), 'premium')
+        code, _ = self._post({
+            'id': 'evt_checkout_1',
+            'type': 'checkout.session.completed',
+            'data': {'object': {
+                'id': 'cs_test_1', 'mode': 'subscription', 'payment_status': 'paid',
+                'customer': 'cus_1', 'subscription': 'sub_stripe_1',
+                'customer_details': {'email': 'buyer@example.com'},
+            }},
+        })
+        self.assertEqual(code, 200)
+        self.assertEqual(fastspring.lookup_session('cs_test_1')['key'], found['key'])
+        code, _ = self._post({
+            'id': 'evt_invoice_1',
+            'type': 'invoice.paid',
+            'data': {'object': {
+                'customer': 'cus_1',
+                'subscription': 'sub_stripe_1',
+                'customer_email': 'buyer@example.com',
+            }},
+        })
+        self.assertEqual(code, 200)
+        self.assertEqual(web.LICENSES.lookup(found['key']), 'premium')
+        code, _ = self._post({
+            'id': 'evt_unpaid_1',
+            'type': 'customer.subscription.updated',
+            'data': {'object': {'id': 'sub_stripe_1', 'status': 'unpaid', 'customer': 'cus_1'}},
+        })
+        self.assertEqual(code, 200)
+        self.assertEqual(fastspring.lookup_session('cs_test_1')['status'], 'revoked')
+        self.assertEqual(web.LICENSES.lookup(found['key']), 'free')
+        fastspring.issue_license('buyer@example.com', 'sub_stripe_1', session_id='cs_test_1', customer_id='cus_1')
+        self.assertEqual(web.LICENSES.lookup(found['key']), 'premium')
+        code, _ = self._post({
+            'id': 'evt_refund_1',
+            'type': 'charge.refunded',
+            'data': {'object': {'id': 'ch_1', 'customer': 'cus_1', 'refunded': True}},
+        })
+        self.assertEqual(code, 200)
+        self.assertEqual(fastspring.lookup_key(found['key'])['status'], 'revoked')
+        fastspring.issue_license('buyer@example.com', 'sub_stripe_1', session_id='cs_test_1', customer_id='cus_1')
+        code, _ = self._post({
+            'id': 'evt_deleted_1',
+            'type': 'customer.subscription.deleted',
+            'data': {'object': {'id': 'sub_stripe_1', 'status': 'canceled', 'customer': 'cus_1'}},
+        })
+        self.assertEqual(code, 200)
+        self.assertEqual(web.LICENSES.lookup(found['key']), 'free')
+
+    def test_price_interval_is_stored_as_the_plan(self):
+        code, _ = self._post({
+            'id': 'evt_plan_month',
+            'type': 'invoice.paid',
+            'data': {'object': {
+                'customer': 'cus_plan',
+                'subscription': 'sub_plan',
+                'customer_email': 'plan@example.com',
+                'lines': {'data': [{'price': {
+                    'id': 'price_1UhA2dD4yx4F1IOBP3bGgaXs',
+                    'recurring': {'interval': 'month'},
+                }, 'period': {'end': 1800000000}}]},
+            }},
+        })
+        self.assertEqual(code, 200)
+        self.assertEqual(fastspring.premium_for_email('plan@example.com')['plan'], 'monthly')
+        self.assertEqual(auth.link_limit_for('monthly'), 500)
+        code, _ = self._post({
+            'id': 'evt_plan_year',
+            'type': 'customer.subscription.updated',
+            'data': {'object': {
+                'id': 'sub_plan',
+                'status': 'active',
+                'customer': 'cus_plan',
+                'items': {'data': [{'price': {
+                    'id': 'price_1UhA2eD4yx4F1IOBIK4UO1hX',
+                    'recurring': {'interval': 'year'},
+                }}]},
+            }},
+        })
+        self.assertEqual(code, 200)
+        self.assertEqual(fastspring.premium_for_email('plan@example.com')['plan'], 'yearly')
+        self.assertEqual(auth.link_limit_for('yearly'), 500)
+        self.assertEqual(stripepay._plan_from_price({'id': 'price_other', 'recurring': {'interval': 'year'}}), 'yearly')
+
+
+class MagicLinkTest(unittest.TestCase):
+    def test_no_enumeration_expiry_single_use_and_rate_limit(self):
+        unknown = auth.request_link('nobody@example.com', '203.0.113.80')
+        fastspring.issue_license('buyer@example.com', 'sub_mail', plan='yearly', renews_at='2027-06-01T00:00:00Z', customer_id='cus_mail')
+        known = auth.request_link('buyer@example.com', '203.0.113.81')
+        self.assertEqual(unknown, known)
+        self.assertTrue(known['ok'])
+        self.assertNotIn('error', known)
+        conn = auth._conn()
+        try:
+            self.assertEqual(conn.execute('SELECT COUNT(*) FROM magic_links').fetchone()[0], 1)
+            for i in range(5):
+                auth.request_link('buyer@example.com', f'198.51.100.{i}')
+            self.assertEqual(conn.execute('SELECT COUNT(*) FROM magic_links').fetchone()[0], 5)
+            limited = auth.request_link('buyer@example.com', '198.51.100.9')
+            self.assertEqual(limited, known)
+            self.assertEqual(conn.execute('SELECT COUNT(*) FROM magic_links').fetchone()[0], 5)
+            raw = 'once-token'
+            future = '2099-01-01T00:00:00Z'
+            past = '2000-01-01T00:00:00Z'
+            conn.execute(
+                'INSERT INTO magic_links (token_hash, email, created_at, expires_at, used) VALUES (?, ?, ?, ?, 0)',
+                (auth._hash(raw), 'buyer@example.com', future, future))
+            conn.execute(
+                'INSERT INTO magic_links (token_hash, email, created_at, expires_at, used) VALUES (?, ?, ?, ?, 0)',
+                (auth._hash('old-token'), 'buyer@example.com', past, past))
+            conn.commit()
+        finally:
+            conn.close()
+        self.assertIsNone(auth.verify_link('old-token'))
+        self.assertEqual(auth.verify_link(raw), 'buyer@example.com')
+        self.assertIsNone(auth.verify_link(raw))
+        session = auth.start_session('buyer@example.com')
+        header = auth.cookie_header(session, True)
+        self.assertIn('HttpOnly', header)
+        self.assertIn('Secure', header)
+        self.assertIn('SameSite=Lax', header)
+        self.assertIn('Max-Age=15552000', header)
+        self.assertEqual(auth.session_email(f'{auth.COOKIE}={session}'), 'buyer@example.com')
+        account = auth.account_for('buyer@example.com')
+        self.assertTrue(account['premium'])
+        self.assertEqual(account['plan'], 'yearly')
+        self.assertTrue(auth.use_secure({'X-Forwarded-Proto': 'https'}))
+
+    def test_each_plan_has_its_own_cap_and_over_cap_keeps_downloads(self):
+        import urllib.error
+        import urllib.request
+        saved = {name: os.environ.get(name) for name in (
+            'PREMIUM_LINK_LIMIT_MONTHLY', 'PREMIUM_LINK_LIMIT_YEARLY', 'PREMIUM_MONTHLY_LINK_LIMIT')}
+        os.environ.pop('PREMIUM_MONTHLY_LINK_LIMIT', None)
+        os.environ.pop('PREMIUM_LINK_LIMIT_MONTHLY', None)
+        os.environ.pop('PREMIUM_LINK_LIMIT_YEARLY', None)
+        self.assertEqual(auth.link_limit_for('monthly'), 500)
+        self.assertEqual(auth.link_limit_for('yearly'), 500)
+        os.environ['PREMIUM_MONTHLY_LINK_LIMIT'] = '9'
+        self.assertEqual(auth.link_limit_for('monthly'), 9)
+        self.assertEqual(auth.link_limit_for('yearly'), 9)
+        os.environ['PREMIUM_LINK_LIMIT_MONTHLY'] = '3'
+        os.environ['PREMIUM_LINK_LIMIT_YEARLY'] = '2'
+        httpd = ThreadingHTTPServer(('127.0.0.1', 0), web.H)
+        threading.Thread(target=httpd.serve_forever, daemon=True).start()
+        try:
+            fastspring.issue_license('month@example.com', 'sub_month', plan='monthly', customer_id='cus_month')
+            fastspring.issue_license('year@example.com', 'sub_year', plan='yearly', customer_id='cus_year')
+            month_cookie = f'{auth.COOKIE}={auth.start_session("month@example.com")}'
+            year_cookie = f'{auth.COOKIE}={auth.start_session("year@example.com")}'
+
+            def call(cookie, method, path, body=None, who='203.0.113.91'):
+                data = json.dumps(body).encode() if body is not None else None
+                req = urllib.request.Request(
+                    f'http://127.0.0.1:{httpd.server_address[1]}{path}', data=data, method=method,
+                    headers={'Cookie': cookie, 'Content-Type': 'application/json', 'X-Forwarded-For': who})
+                try:
+                    with urllib.request.urlopen(req) as r:
+                        return r.status, json.loads(r.read().decode())
+                except urllib.error.HTTPError as e:
+                    return e.code, json.loads(e.read().decode())
+
+            code, cfg = call(month_cookie, 'GET', '/api/config')
+            self.assertEqual(code, 200)
+            self.assertEqual(cfg['tier'], 'premium')
+            self.assertEqual(cfg['plans']['premium']['price_monthly'], '28')
+            self.assertEqual(cfg['plans']['premium']['price_yearly'], '120')
+            code, created = call(month_cookie, 'POST', '/api/jobs', {'text': 'https://www.youtube.com/watch?v=stillpremium'})
+            self.assertEqual(code, 200, created)
+            self.assertEqual(web.JOBS[created['id']]['tier'], 'premium')
+            self.assertEqual(web.JOBS[created['id']]['limits']['max_quality'], 1080)
+            self.assertEqual(web.JOBS[created['id']]['items'][0]['platform'], 'youtube')
+            _, account = call(month_cookie, 'GET', '/api/account')
+            self.assertEqual(account['plan'], 'monthly')
+            self.assertEqual(account['links_this_month'], 1)
+            self.assertEqual(account['links_remaining'], 2)
+            self.assertEqual(account['monthly_link_limit'], 3)
+            self.assertFalse(account['fair_use_reached'])
+            auth.add_month_links('month@example.com', 2)
+            _, cfg = call(month_cookie, 'GET', '/api/config')
+            self.assertEqual(cfg['tier'], 'free')
+            self.assertEqual(cfg['max_quality'], '720')
+            self.assertFalse(cfg['priority'])
+            _, account = call(month_cookie, 'GET', '/api/account')
+            self.assertTrue(account['premium'])
+            self.assertTrue(account['fair_use_reached'])
+            self.assertEqual(account['links_this_month'], 3)
+            self.assertEqual(account['links_remaining'], 0)
+            sites = '\n'.join([
+                'https://www.youtube.com/watch?v=overcap',
+                'https://www.instagram.com/p/overcap/',
+                'https://www.tiktok.com/@name/video/123',
+            ])
+            code, created = call(month_cookie, 'POST', '/api/jobs', {'text': sites}, who='203.0.113.92')
+            self.assertEqual(code, 200, created)
+            self.assertEqual(web.JOBS[created['id']]['tier'], 'free')
+            self.assertEqual([it['platform'] for it in web.JOBS[created['id']]['items']], ['youtube', 'instagram', 'tiktok'])
+            self.assertEqual(auth.links_this_month('month@example.com'), 6)
+            too_many = '\n'.join(f'https://www.youtube.com/watch?v=nope{i}' for i in range(4))
+            code, _ = call(month_cookie, 'POST', '/api/jobs', {'text': too_many}, who='203.0.113.93')
+            self.assertEqual(code, 400)
+            self.assertEqual(auth.links_this_month('month@example.com'), 6)
+
+            code, created = call(year_cookie, 'POST', '/api/jobs', {'text': 'https://www.instagram.com/reel/yearly/'}, who='203.0.113.94')
+            self.assertEqual(code, 200, created)
+            self.assertEqual(web.JOBS[created['id']]['tier'], 'premium')
+            _, account = call(year_cookie, 'GET', '/api/account')
+            self.assertEqual(account['plan'], 'yearly')
+            self.assertEqual(account['monthly_link_limit'], 2)
+            self.assertEqual(account['links_remaining'], 1)
+            auth.add_month_links('year@example.com', 1)
+            _, cfg = call(year_cookie, 'GET', '/api/config', who='203.0.113.95')
+            self.assertEqual(cfg['tier'], 'free')
+            _, account = call(year_cookie, 'GET', '/api/account')
+            self.assertTrue(account['fair_use_reached'])
+            self.assertEqual(account['links_remaining'], 0)
+            self.assertEqual(account['links_this_month'], 2)
+            self.assertEqual(auth.links_this_month('year@example.com', '2020-01'), 0)
+        finally:
+            httpd.shutdown()
+            for name, value in saved.items():
+                if value is None:
+                    os.environ.pop(name, None)
+                else:
+                    os.environ[name] = value
+
+
+if __name__ == '__main__':
+    try:
+        unittest.main()
+    finally:
+        shutil.rmtree(ROOT, ignore_errors=True)

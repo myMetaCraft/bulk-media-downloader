@@ -4,7 +4,7 @@ Videos come through yt-dlp (Instagram, TikTok, YouTube and many more sites). Pho
 yt-dlp answer (the full-size picture of every slide); TikTok photo posts are read from the post's page.
 Everything is fetched from the user's own connection, without logging in: only public posts.
 """
-import os, re, json, time, zipfile, threading, itertools
+import os, re, json, time, zipfile, threading, itertools, shutil
 from concurrent.futures import ThreadPoolExecutor
 
 MAX_LINKS = 100
@@ -26,8 +26,8 @@ UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like 
 
 
 # ------------------------------------------------------------------ links
-def links_in(text):
-    """Every link in the pasted text, once each, in order (at most MAX_LINKS)."""
+def links_in(text, limit=None):
+    """Every link in the pasted text, once each, in order (at most MAX_LINKS, or limit)."""
     out, seen = [], set()
     for m in URL_RE.finditer(text or ''):
         url = m.group(0).rstrip('.,;:!?)]}>')
@@ -35,7 +35,7 @@ def links_in(text):
         if key not in seen:
             seen.add(key)
             out.append(url)
-    return out[:MAX_LINKS]
+    return out[: MAX_LINKS if limit is None else limit]
 
 
 def platform(url):
@@ -46,6 +46,24 @@ def platform(url):
         return 'tiktok'
     if host.endswith('youtube.com') or host.endswith('youtu.be') or host.endswith('youtube-nocookie.com'):
         return 'youtube'
+    if host.endswith('twitter.com') or host == 'x.com' or host.endswith('.x.com'):
+        return 'x'
+    if host.endswith('facebook.com') or host.endswith('fb.watch') or host.endswith('fb.com'):
+        return 'facebook'
+    if host.endswith('vimeo.com'):
+        return 'vimeo'
+    if host.endswith('dailymotion.com') or host == 'dai.ly':
+        return 'dailymotion'
+    if 'pinterest.' in host or host.endswith('pin.it'):
+        return 'pinterest'
+    if host.endswith('reddit.com') or host in ('redd.it', 'v.redd.it') or host.endswith('.redd.it'):
+        return 'reddit'
+    if host.endswith('wikimedia.org') or host.endswith('wikipedia.org'):
+        return 'wikimedia'
+    if host.endswith('imgur.com'):
+        return 'imgur'
+    if host.endswith('flickr.com') or host.endswith('flic.kr'):
+        return 'flickr'
     return 'other'
 
 
@@ -71,6 +89,8 @@ def friendly(msg):
         return 'Nothing to download was found in this post.'
     if 'timed out' in m or 'connection' in m or 'network' in m or 'getaddrinfo' in m:
         return 'The connection failed. Check your internet and retry this link.'
+    if 'max-filesize' in m or 'max filesize' in m or 'larger than max' in m:
+        return 'This file is larger than the free size limit.'
     first = msg.splitlines()[0] if msg else 'Unknown error'
     return re.sub(r'^\[[^\]]+\]\s*[\w-]+:\s*', '', first)[:220]
 
@@ -259,7 +279,15 @@ class _Log:
             print(msg, flush=True)
 
 
-def _options(quality, folder, item, done_files, log):
+def _tool(name):
+    """ffmpeg or deno: beside the app (Windows build) or on PATH (the web server image)."""
+    for p in (os.path.join(BIN, name + '.exe'), os.path.join(BIN, name)):
+        if os.path.isfile(p):
+            return p
+    return shutil.which(name)
+
+
+def _options(quality, folder, item, done_files, log, overrides=None):
     def progress(d):
         if d.get('status') == 'downloading':
             total = d.get('total_bytes') or d.get('total_bytes_estimate') or 0
@@ -291,9 +319,10 @@ def _options(quality, folder, item, done_files, log):
         'http_headers': {'User-Agent': UA},
         'remote_components': ['ejs:github'],   # YouTube's player puzzle solver, if the bundled one is out of date
     }
-    if os.path.isfile(os.path.join(BIN, 'ffmpeg.exe')) or os.path.isfile(os.path.join(BIN, 'ffmpeg')):
-        opts['ffmpeg_location'] = BIN
-    deno = next((p for p in (os.path.join(BIN, 'deno.exe'), os.path.join(BIN, 'deno')) if os.path.isfile(p)), None)
+    ffmpeg = _tool('ffmpeg')
+    if ffmpeg:
+        opts['ffmpeg_location'] = os.path.dirname(ffmpeg)
+    deno = _tool('deno')
     if deno:
         opts['js_runtimes'] = {'deno': {'path': deno}}
     opts.update(EXTRA_OPTS)
@@ -301,11 +330,19 @@ def _options(quality, folder, item, done_files, log):
         opts['format'] = 'ba/b'
         opts['postprocessors'] = [{'key': 'FFmpegExtractAudio', 'preferredcodec': 'mp3', 'preferredquality': '192'}]
     else:
-        opts['format'] = 'bv*+ba/b'
         opts['merge_output_format'] = 'mp4'
-        opts['format_sort'] = {'best': ['res', 'ext:mp4:m4a'],
-                               '1080': ['res:1080', 'vcodec:h264', 'ext:mp4:m4a'],
-                               '720': ['res:720', 'vcodec:h264', 'ext:mp4:m4a']}[quality]
+        opts['postprocessors'] = [{'key': 'FFmpegVideoRemuxer', 'preferedformat': 'mp4'}]
+        height = {'1080': 1080, '720': 720, '480': 480, '360': 360}.get(quality)
+        if height:
+            # A hard cap: "up to 720p" must not fall through to a taller format.
+            # <=? keeps a format whose height is missing (some sites never say). A known taller format is still refused.
+            opts['format'] = f'bv*[height<=?{height}]+ba/b[height<=?{height}]/b[height<=?{height}]'
+            opts['format_sort'] = [f'res:{height}', 'vcodec:h264', 'ext:mp4:m4a']
+        else:
+            opts['format'] = 'bv*+ba/b'
+            opts['format_sort'] = ['res', 'ext:mp4:m4a']
+    if overrides:
+        opts.update(overrides)
     return opts
 
 
@@ -317,11 +354,14 @@ def _entries(info):
     return [info]
 
 
-def _download(item, quality, folder):
-    """Look first, then fetch: every video slide through yt-dlp, every photo slide as its full-size picture."""
+def _download(item, quality, folder, overrides=None):
+    """Look first, then fetch: every video slide through yt-dlp, every photo slide as its full-size picture.
+
+    overrides is an extra yt-dlp options dict (the web server uses it for a proxy fallback).
+    """
     from yt_dlp import YoutubeDL
     done, files, errors, log = [], [], [], _Log(item)
-    with YoutubeDL(_options(quality, folder, item, done, log)) as ydl:
+    with YoutubeDL(_options(quality, folder, item, done, log, overrides)) as ydl:
         try:
             info = ydl.extract_info(item['url'], download=False)
         except Exception:

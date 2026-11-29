@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in | Bulk Media Downloader</title>
+<meta name="description" content="Sign in to Bulk Media Downloader with the email you used at checkout. We email a one-time link.">
+<link rel="canonical" href="https://bulkmediadownloader.com/login/">
+<link rel="alternate" hreflang="en" href="https://bulkmediadownloader.com/login/">
+<link rel="alternate" hreflang="x-default" href="https://bulkmediadownloader.com/login/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Bulk Media Downloader">
+<meta property="og:title" content="Sign in | Bulk Media Downloader">
+<meta property="og:description" content="Sign in to Bulk Media Downloader with the email you used at checkout. We email a one-time link.">
+<meta property="og:url" content="https://bulkmediadownloader.com/login/">
+<meta property="og:image" content="https://bulkmediadownloader.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sign in | Bulk Media Downloader">
+<meta name="twitter:description" content="Sign in to Bulk Media Downloader with the email you used at checkout. We email a one-time link.">
+<meta name="theme-color" content="#2346d9">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{--paper:#eef1f6;--card:#fff;--ink:#0e1b2e;--muted:#55657c;--line:#d5dce7;--cobalt:#2346d9;--cobalt-dark:#1a36ad;--marker:#f6d743}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--cobalt);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.top{display:flex;align-items:center;gap:12px;padding:18px 0}
+.top a.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:650}
+.top img{width:32px;height:32px;border-radius:8px}
+.top nav{margin-left:auto;display:flex;gap:18px;font-size:15px;flex-wrap:wrap}
+.top nav a{color:var(--muted);text-decoration:none}
+.top nav a:hover{color:var(--ink)}
+@media(max-width:700px){.top{flex-wrap:wrap}.top nav{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap;gap:16px;font-size:14px;white-space:nowrap;padding-bottom:4px}}
+h1,h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.15;letter-spacing:-.015em}
+h1{font-size:clamp(32px,4.4vw,46px);margin:12px 0 8px;font-weight:750;max-width:18em}
+h1 .m{background:linear-gradient(transparent 60%,var(--marker) 60% 92%,transparent 92%)}
+.sub h1{font-size:clamp(30px,4vw,42px);margin:8px 0 8px}
+h2{font-size:clamp(26px,3.4vw,34px);margin:64px 0 14px;font-weight:700}
+h3{font-size:19px;margin:0 0 6px;font-weight:650}
+p.lead{font-size:20px;color:var(--muted);max-width:36em;margin:0 0 26px}
+.cta{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--cobalt);color:#fff;text-decoration:none;font-weight:650;padding:15px 26px;border-radius:12px;font-size:18px}
+.btn[hidden],button[hidden]{display:none !important}
+.btn:hover{background:var(--cobalt-dark)}
+.small{font-size:14px;color:var(--muted)}
+.hero{padding:0 0 8px}
+.hero .lead{font-size:18px;margin:0 0 14px;max-width:40em}
+.prose h3{margin:22px 0 6px}
+.related{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;padding:0;list-style:none}
+.related a{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none;font-size:14px}
+.demo{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;font:13px/1.9 Consolas,"Cascadia Mono",ui-monospace,monospace}
+.demo .col{background:#f6f8fb;border-radius:10px;padding:10px 12px;overflow:hidden}
+.demo .col div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo .arrow{font:700 26px system-ui;color:var(--cobalt)}
+.demo .files div::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--cobalt);margin-right:8px}
+.demo .files div.ph::before{background:var(--marker)}
+.cap{grid-column:1/-1;font:13px/1.4 system-ui;color:var(--muted);margin:2px 2px 0}
+ol.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+@media(max-width:780px){ol.steps{grid-template-columns:1fr}}
+ol.steps li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;counter-increment:s}
+ol.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card a.more{font-size:15px}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px 34px}
+.why p{margin:4px 0 14px;color:var(--muted)}
+.why h3{margin-top:8px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{margin:10px 0 2px;color:var(--muted)}
+.note{border-left:4px solid var(--marker);background:#fff;padding:14px 18px;border-radius:0 12px 12px 0;margin:28px 0}
+.prose{max-width:46em}
+.prose p,.prose li{color:#24344b}
+.crumbs{font-size:14px;color:var(--muted);margin-top:10px}
+.crumbs a{color:var(--muted)}
+.end{background:var(--ink);color:#fff;border-radius:20px;padding:34px;margin:70px 0 30px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.end h2{margin:0;color:#fff;font-size:28px}
+.end .btn{background:var(--marker);color:var(--ink);margin-left:auto}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color:var(--muted)}
+footer nav{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+footer a{color:var(--muted)}
+.ad-slot{margin:18px 0;min-height:90px;display:flex;align-items:center;justify-content:center;background:#f3f5f8;border:1px dashed #c5ceda;border-radius:12px;color:#7b8798;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.platforms{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.plat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px}
+.plat h3{margin:0 0 8px}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:700;letter-spacing:.02em;padding:3px 8px;border-radius:999px}
+.badge.v{background:#e7eefe;color:#2346d9}
+.badge.p{background:#fff4c8;color:#6a4e00}
+.plat p{margin:8px 0 0;color:var(--muted);font-size:14px}
+.ad-slot .ad-placeholder{padding:28px 12px}
+.social-bar{margin:18px 0 0;min-height:52px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:20px 0 28px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.plan h2{margin:0 0 8px;font-size:28px}
+.plan.featured{border-color:var(--cobalt);box-shadow:0 0 0 1px var(--cobalt)}
+.plan .price{font:750 36px/1 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;margin:8px 0}
+.plan button[disabled]{background:#9aa7bd;color:#fff;border:0;border-radius:12px;padding:12px 18px;font:650 16px/1 system-ui,sans-serif;width:100%}
+.plan .btn, .plan button.btn{display:block;width:100%;text-align:center;border:0;cursor:pointer}
+.save{display:inline-block;background:#e7f6ee;color:#0d6b3d;font-size:13px;font-weight:700;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+html.no-ads .ad-slot,html.no-ads .social-bar,html.no-ads .ad-interstitial{display:none !important}
+.ad-interstitial{position:fixed;inset:0;background:rgba(14,27,46,.55);display:grid;place-items:center;z-index:50;padding:18px}
+.ad-interstitial[hidden]{display:none}
+.ad-card{background:#fff;border-radius:16px;padding:18px;max-width:420px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.2)}
+.ad-card h3{margin:0 0 8px}
+.ad-card button{width:100%;margin-top:12px;border:0;border-radius:12px;padding:14px;background:var(--cobalt);color:#fff;font:650 16px/1 system-ui,sans-serif;cursor:pointer}
+.ad-card button:hover{background:var(--cobalt-dark)}
+</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bulkmediadownloader.com/#organization","name":"Bulk Media Downloader","url":"https://bulkmediadownloader.com/","logo":{"@type":"ImageObject","url":"https://bulkmediadownloader.com/icon-512.png"}},{"@type":"WebSite","@id":"https://bulkmediadownloader.com/#website","name":"Bulk Media Downloader","url":"https://bulkmediadownloader.com/","inLanguage":"en","publisher":{"@id":"https://bulkmediadownloader.com/#organization"}},{"@type":"WebPage","@id":"https://bulkmediadownloader.com/login/#webpage","url":"https://bulkmediadownloader.com/login/","name":"Sign in | Bulk Media Downloader","description":"Sign in to Bulk Media Downloader with the email you used at checkout. We email a one-time link.","inLanguage":"en","isPartOf":{"@id":"https://bulkmediadownloader.com/#website"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What if I do not get the email?","acceptedAnswer":{"@type":"Answer","text":"Check the spam folder. The message is sent only when that email has a subscription. The page says the same thing either way."}},{"@type":"Question","name":"How long does the link last?","acceptedAnswer":{"@type":"Answer","text":"15 minutes, and it can be used once."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bulk Media Downloader","item":"https://bulkmediadownloader.com/"},{"@type":"ListItem","position":2,"name":"Sign in","item":"https://bulkmediadownloader.com/login/"}]}]}]</script>
+</head>
+<body class="sub">
+<div class="wrap">
+<header class="top"><a class="brand" href="/"><img src="/icon-512.png" alt="" width="32" height="32">Bulk Media Downloader</a><nav aria-label="Downloaders"><a href="/youtube-downloader/" data-i18n="nav_yt">YouTube</a><a href="/instagram-downloader/" data-i18n="nav_ig">Instagram</a><a href="/tiktok-downloader/" data-i18n="nav_tt">TikTok</a><a href="/facebook-downloader/" data-i18n="nav_fb">Facebook</a><a href="/pricing/">Pricing</a><a href="/login/" id="nav-account">Sign in</a></nav></header>
+<div class="crumbs"><a href="/">Bulk Media Downloader</a> / Sign in</div>
+<main>
+
+
+<h1>Sign in</h1>
+<p class="lead">Enter the email you used at checkout. We will email a link that signs this browser in. It expires in 15 minutes and works once.</p>
+<form id="login-form">
+  <p><label for="email">Email</label><br><input id="email" name="email" type="email" required autocomplete="email" style="width:min(100%,420px);padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit"></p>
+  <p><button class="btn" type="submit">Email me a sign-in link</button></p>
+  <p id="login-note" class="small" role="status"></p>
+</form>
+<div id="login-sent" hidden>
+  <h2>Check your email</h2>
+  <p>If this address has a subscription, a sign-in link is on its way. It expires in 15 minutes and works once.</p>
+</div>
+
+
+<h2 id="faq">Frequently asked questions</h2><div class="prose"><h3>What if I do not get the email?</h3><p>Check the spam folder. The message is sent only when that email has a subscription. The page says the same thing either way.</p><h3>How long does the link last?</h3><p>15 minutes, and it can be used once.</p></div>
+
+<div class="ad-slot social-bar" data-ad="social-bar"><div class="ad-placeholder" data-i18n="ad_label">Social bar</div></div>
+<section class="end"><h2 data-i18n="end_h_plain">Paste the links. Get the files.</h2><a class="btn" data-i18n="end_btn" href="/">Open the downloader</a></section>
+</main>
+<footer>
+<nav><a href="/" data-i18n="nav_home">Home</a><a href="/youtube-downloader/" data-i18n="nav_yt">YouTube</a><a href="/instagram-downloader/" data-i18n="nav_ig">Instagram</a><a href="/tiktok-downloader/" data-i18n="nav_tt">TikTok</a><a href="/facebook-downloader/" data-i18n="nav_fb">Facebook</a><a href="/pricing/">Pricing</a><a href="/instagram-downloader/">Instagram</a><a href="/tiktok-downloader/">TikTok</a><a href="/youtube-downloader/">YouTube</a><a href="/twitter-downloader/">X</a><a href="/pinterest-downloader/">Pinterest</a><a href="/privacy/" data-i18n="nav_privacy">Privacy</a><a href="/terms/" data-i18n="nav_terms">Terms</a><a href="/refund/">Refunds</a></nav>
+<p data-i18n="footer_note">Download only what you created or have permission to use. Bulk Media Downloader is not affiliated with Instagram, Meta, TikTok, YouTube, X or Facebook; their names are used only to say which links the site reads.</p>
+</footer>
+</div>
+<script src="/config.js"></script>
+<script src="/ads.js"></script>
+<script src="/auth.js"></script>
+
+<script>
+(function () {
+  function spec(name) {
+    var ads = window.BMD_ADS || {};
+    return (ads.slots || {})[name] || {enabled: true, html: ''};
+  }
+  function mount(el, html) {
+    el.innerHTML = html;
+    el.querySelectorAll('script').forEach(function (old) {
+      var s = document.createElement('script');
+      Array.prototype.forEach.call(old.attributes, function (a) { s.setAttribute(a.name, a.value); });
+      s.text = old.text;
+      old.replaceWith(s);
+    });
+  }
+  window.bmdFireAd = function (name, skipCap) {
+    var slot = spec(name);
+    if (!slot.enabled || !slot.html) return;
+    if (!skipCap && !window.bmdAdCapOk()) return;
+    if (!skipCap) window.bmdAdMark();
+    var box = document.createElement('div');
+    box.hidden = true;
+    document.body.appendChild(box);
+    mount(box, slot.html);
+  };
+  window.bmdAdCapOk = function () {
+    var hours = window.bmdCapHours ? window.bmdCapHours() : Number((window.BMD_ADS || {}).frequencyCapHours || 0);
+    if (!hours) return true;
+    try {
+      var last = Number(localStorage.getItem('bmd-ad-cap') || 0);
+      return !last || (Date.now() - last) > hours * 3600000;
+    } catch (e) { return true; }
+  };
+  window.bmdAdMark = function () { try { localStorage.setItem('bmd-ad-cap', String(Date.now())); } catch (e) {} };
+  window.bmdMountAd = mount;
+  document.querySelectorAll('[data-ad]').forEach(function (el) {
+    var slot = spec(el.getAttribute('data-ad'));
+    if (slot.enabled && slot.html) mount(el, slot.html);
+    if (slot.enabled === false) el.hidden = true;
+  });
+})();
+</script>
+<script>
+(function () {
+  var STR = {"nav_home":"Home","nav_yt":"YouTube","nav_ig":"Instagram","nav_tt":"TikTok","nav_fb":"Facebook","nav_reels":"Instagram Reels","nav_photos":"Instagram photos","nav_tiktok":"TikTok","nav_shorts":"YouTube Shorts","nav_videos":"YouTube videos","nav_privacy":"Privacy","nav_terms":"Terms","end_h_tool":"Paste the links. Get the files.","end_h_plain":"Paste the links. Get the files.","end_btn":"Open the downloader","footer_note":"Download only what you created or have permission to use. Bulk Media Downloader is not affiliated with Instagram, Meta, TikTok, YouTube, X, Facebook, Pinterest or Reddit; their names are used only to say which links the site reads.","ad_label":"Advertisement","ad_title":"Advertisement","continue_zip":"Continue to ZIP","links_label":"Videos and photos from YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion and more","links_ph":"https://www.youtube.com/watch?v=...\nhttps://www.instagram.com/p/...\nhttps://www.pinterest.com/pin/...","fmt_label":"Format","q_label":"Quality","fmt_auto":"Auto (video or photos)","fmt_mp4":"Video (MP4)","fmt_mp3":"Audio (MP3)","q720":"Up to 720p","q480":"Up to 480p","q360":"Up to 360p","hint":"Start with one link. Add link makes another row, up to 33. Pasting several links into one field splits them into rows. Auto saves the video, the photos, or both.","path_direct":"your browser","path_tunnel":"streamed","path_server":"server","path_mixed":"browser + server","building":"Building the ZIP in your browser…","zip_fail":"The ZIP could not be built in the browser. Try again.","kinds_empty":"links. Add one below.","download":"Download","add_link":"+ Add link","paste_link":"Paste","remove_link":"Remove","link_label":"Link {n}","paste_label":"Paste into link {n}","remove_label":"Remove link {n}","one_link":"link","few_links":"links","many_links":"links","over_max":"Up to {n} at once here.","name_instagram":"Instagram","name_tiktok":"TikTok","name_youtube":"YouTube","name_x":"X","name_facebook":"Facebook","name_vimeo":"Vimeo","name_other":"Link","state_queued":"queued","state_extracting":"checking","state_downloading":"downloading","state_done":"done","state_error":"error","of":"of","done_word":"done","keep_open":"Keep this page open.","packing":"Preparing the ZIP…","downloaded_hour":"downloaded. Available for one hour.","nothing":"Nothing could be downloaded from these links.","zip_btn":"Download all (ZIP)","server_down":"The server did not answer. Please try again.","turnstile_wait":"Confirm the check above, then press Download.","name_pinterest":"Pinterest","name_reddit":"Reddit","name_dailymotion":"Dailymotion","name_imgur":"Imgur","name_flickr":"Flickr","name_wikimedia":"Wikimedia"};
+  window.bmdT = function (k) { return STR[k] || ''; };
+  function apply() {
+    document.documentElement.lang = 'en';
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var v = window.bmdT(el.getAttribute('data-i18n'));
+      if (v) el.textContent = v;
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+      var v = window.bmdT(el.getAttribute('data-i18n-placeholder'));
+      if (v) el.setAttribute('placeholder', v);
+    });
+    document.querySelectorAll('[data-i18n-label]').forEach(function (el) {
+      var v = window.bmdT(el.getAttribute('data-i18n-label'));
+      if (v) el.setAttribute('aria-label', v);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
+  else apply();
+})();
+</script>
+
+</body>
+</html>

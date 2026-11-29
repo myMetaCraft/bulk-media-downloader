@@ -3,19 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>YouTube Video Downloader: Bulk Download in HD or MP3</title>
-<meta name="description" content="Download many YouTube videos at once in up to 4K, 1080p or 720p, or as MP3. Paste the links and get every video in one folder. Free Windows app, no ads.">
+<title>YouTube to MP4: Save a List of Videos</title>
+<meta name="description" content="YouTube to MP4 for many links at once. The server joins picture and sound into one MP4, up to 720p and about 10 minutes, then you download one ZIP.">
 <link rel="canonical" href="https://bulkmediadownloader.com/youtube-video-downloader/">
+<link rel="alternate" hreflang="en" href="https://bulkmediadownloader.com/youtube-video-downloader/">
+<link rel="alternate" hreflang="x-default" href="https://bulkmediadownloader.com/youtube-video-downloader/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="Bulk Media Downloader">
-<meta property="og:title" content="YouTube Video Downloader: Bulk Download in HD or MP3">
-<meta property="og:description" content="Download many YouTube videos at once in up to 4K, 1080p or 720p, or as MP3. Paste the links and get every video in one folder. Free Windows app, no ads.">
+<meta property="og:title" content="YouTube to MP4: Save a List of Videos">
+<meta property="og:description" content="YouTube to MP4 for many links at once. The server joins picture and sound into one MP4, up to 720p and about 10 minutes, then you download one ZIP.">
 <meta property="og:url" content="https://bulkmediadownloader.com/youtube-video-downloader/">
 <meta property="og:image" content="https://bulkmediadownloader.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="YouTube to MP4: Save a List of Videos">
+<meta name="twitter:description" content="YouTube to MP4 for many links at once. The server joins picture and sound into one MP4, up to 720p and about 10 minutes, then you download one ZIP.">
 <meta name="theme-color" content="#2346d9">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -35,19 +40,22 @@ a{color:var(--cobalt);text-underline-offset:3px}
 .top nav a:hover{color:var(--ink)}
 @media(max-width:700px){.top{flex-wrap:wrap}.top nav{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap;gap:16px;font-size:14px;white-space:nowrap;padding-bottom:4px}}
 h1,h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.15;letter-spacing:-.015em}
-h1{font-size:clamp(36px,6vw,64px);margin:24px 0 16px;font-weight:750;max-width:14em}
+h1{font-size:clamp(32px,4.4vw,46px);margin:12px 0 8px;font-weight:750;max-width:18em}
 h1 .m{background:linear-gradient(transparent 60%,var(--marker) 60% 92%,transparent 92%)}
-.sub h1{font-size:clamp(32px,5vw,50px)}
+.sub h1{font-size:clamp(30px,4vw,42px);margin:8px 0 8px}
 h2{font-size:clamp(26px,3.4vw,34px);margin:64px 0 14px;font-weight:700}
 h3{font-size:19px;margin:0 0 6px;font-weight:650}
 p.lead{font-size:20px;color:var(--muted);max-width:36em;margin:0 0 26px}
 .cta{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .btn{display:inline-block;background:var(--cobalt);color:#fff;text-decoration:none;font-weight:650;padding:15px 26px;border-radius:12px;font-size:18px}
+.btn[hidden],button[hidden]{display:none !important}
 .btn:hover{background:var(--cobalt-dark)}
 .small{font-size:14px;color:var(--muted)}
-.hero{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px;align-items:center;padding:10px 0 20px}
-.hero h1{font-size:clamp(36px,5.2vw,60px)}
-@media(max-width:880px){.hero{grid-template-columns:1fr}}
+.hero{padding:0 0 8px}
+.hero .lead{font-size:18px;margin:0 0 14px;max-width:40em}
+.prose h3{margin:22px 0 6px}
+.related{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;padding:0;list-style:none}
+.related a{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none;font-size:14px}
 .demo{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;font:13px/1.9 Consolas,"Cascadia Mono",ui-monospace,monospace}
 .demo .col{background:#f6f8fb;border-radius:10px;padding:10px 12px;overflow:hidden}
 .demo .col div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -79,12 +87,44 @@ details p{margin:10px 0 2px;color:var(--muted)}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color:var(--muted)}
 footer nav{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px}
 footer a{color:var(--muted)}
+.ad-slot{margin:18px 0;min-height:90px;display:flex;align-items:center;justify-content:center;background:#f3f5f8;border:1px dashed #c5ceda;border-radius:12px;color:#7b8798;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.platforms{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.plat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px}
+.plat h3{margin:0 0 8px}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:700;letter-spacing:.02em;padding:3px 8px;border-radius:999px}
+.badge.v{background:#e7eefe;color:#2346d9}
+.badge.p{background:#fff4c8;color:#6a4e00}
+.plat p{margin:8px 0 0;color:var(--muted);font-size:14px}
+.ad-slot .ad-placeholder{padding:28px 12px}
+.social-bar{margin:18px 0 0;min-height:52px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:20px 0 28px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.plan h2{margin:0 0 8px;font-size:28px}
+.plan.featured{border-color:var(--cobalt);box-shadow:0 0 0 1px var(--cobalt)}
+.plan .price{font:750 36px/1 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;margin:8px 0}
+.plan button[disabled]{background:#9aa7bd;color:#fff;border:0;border-radius:12px;padding:12px 18px;font:650 16px/1 system-ui,sans-serif;width:100%}
+.plan .btn, .plan button.btn{display:block;width:100%;text-align:center;border:0;cursor:pointer}
+.save{display:inline-block;background:#e7f6ee;color:#0d6b3d;font-size:13px;font-weight:700;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+html.no-ads .ad-slot,html.no-ads .social-bar,html.no-ads .ad-interstitial{display:none !important}
+.ad-interstitial{position:fixed;inset:0;background:rgba(14,27,46,.55);display:grid;place-items:center;z-index:50;padding:18px}
+.ad-interstitial[hidden]{display:none}
+.ad-card{background:#fff;border-radius:16px;padding:18px;max-width:420px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.2)}
+.ad-card h3{margin:0 0 8px}
+.ad-card button{width:100%;margin-top:12px;border:0;border-radius:12px;padding:14px;background:var(--cobalt);color:#fff;font:650 16px/1 system-ui,sans-serif;cursor:pointer}
+.ad-card button:hover{background:var(--cobalt-dark)}
 
 .tool{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 1px 0 var(--line)}
 .tool .cnt{display:flex;align-items:baseline;gap:10px;min-height:40px;margin-bottom:8px}
 .tool .cnt b{font:750 34px/1 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;background:linear-gradient(transparent 58%,var(--marker) 58% 92%,transparent 92%);padding:0 4px}
 .tool .cnt span{color:var(--muted);font-size:15px}
-.tool textarea{width:100%;min-height:170px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#f8fafc;font:14px/1.6 Consolas,"Cascadia Mono",ui-monospace,monospace;color:var(--ink)}
+.link-rows{display:flex;flex-direction:column;gap:8px}
+.link-row{display:flex;gap:8px;align-items:center}
+.link-row input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#f8fafc;font:16px/1.4 Consolas,"Cascadia Mono",ui-monospace,monospace;color:var(--ink)}
+.link-row button{flex:0 0 auto;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;font:600 14px/1 system-ui,sans-serif;cursor:pointer;color:var(--ink)}
+#add-link{margin-top:8px;min-height:44px;border:1px dashed var(--line);background:#fff;border-radius:12px;padding:12px 14px;font:650 16px/1 system-ui,sans-serif;cursor:pointer;color:var(--cobalt)}
+#add-link:disabled{color:var(--muted);cursor:not-allowed}
+@media(max-width:600px){.link-row{flex-wrap:wrap}.link-row input{flex:1 1 100%}}
 .tool .row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
 .tool select{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;font:inherit;font-size:16px;color:var(--ink)}
 .tool button.go{flex:1;min-width:180px;border:0;border-radius:12px;padding:14px;background:var(--cobalt);color:#fff;font:650 17px/1 system-ui,sans-serif;cursor:pointer}
@@ -107,131 +147,513 @@ footer a{color:var(--muted)}
 .zip{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#f6f8fb;border-radius:12px;padding:12px 14px;margin-bottom:10px}
 .zip a{background:var(--ink);color:#fff;text-decoration:none;font-weight:650;padding:11px 18px;border-radius:10px}
 .zip span{font-size:13.5px;color:var(--muted)}
+.zip button{background:var(--ink);color:#fff;border:0;font-weight:650;padding:11px 18px;border-radius:10px;cursor:pointer;font-size:16px}
+.zip button:hover{background:#000}
+@media(max-width:600px){.tool button.go,.tool select{width:100%}.res .it{grid-template-columns:minmax(0,1fr) auto}}
 @media(prefers-reduced-motion:reduce){.res .bar i{transition:none}}
 </style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Bulk Media Downloader","operatingSystem":"Windows 10, Windows 11","applicationCategory":"MultimediaApplication","softwareVersion":"0.1.2","url":"https://bulkmediadownloader.com/","downloadUrl":"https://github.com/myMetaCraft/bulk-media-downloader/releases/latest/download/BulkMediaDownloader-Setup.exe","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Download videos and photos from many Instagram, TikTok and YouTube links at once."},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I download YouTube videos in 4K?","acceptedAnswer":{"@type":"Answer","text":"Yes, when the video is available in 4K, choose Best quality."}},{"@type":"Question","name":"Can I download YouTube as MP3?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose Audio only (MP3)."}},{"@type":"Question","name":"Does a playlist link download the whole playlist?","acceptedAnswer":{"@type":"Answer","text":"A link to one video in a playlist downloads that video only."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bulk Media Downloader","item":"https://bulkmediadownloader.com/"},{"@type":"ListItem","position":2,"name":"YouTube videos","item":"https://bulkmediadownloader.com/youtube-video-downloader/"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bulkmediadownloader.com/#organization","name":"Bulk Media Downloader","url":"https://bulkmediadownloader.com/","logo":{"@type":"ImageObject","url":"https://bulkmediadownloader.com/icon-512.png"}},{"@type":"WebSite","@id":"https://bulkmediadownloader.com/#website","name":"Bulk Media Downloader","url":"https://bulkmediadownloader.com/","inLanguage":"en","publisher":{"@id":"https://bulkmediadownloader.com/#organization"}},{"@type":"WebPage","@id":"https://bulkmediadownloader.com/youtube-video-downloader/#webpage","url":"https://bulkmediadownloader.com/youtube-video-downloader/","name":"YouTube to MP4: Save a List of Videos","description":"YouTube to MP4 for many links at once. The server joins picture and sound into one MP4, up to 720p and about 10 minutes, then you download one ZIP.","inLanguage":"en","isPartOf":{"@id":"https://bulkmediadownloader.com/#website"}},{"@type":"WebApplication","@id":"https://bulkmediadownloader.com/#webapp","name":"Bulk Media Downloader","url":"https://bulkmediadownloader.com/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript. Works in a phone or computer browser.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Paste up to 33 public links and download the videos and photos as one ZIP."},{"@type":"HowTo","name":"YouTube to MP4","totalTime":"PT2M","tool":{"@type":"HowToTool","name":"Bulk Media Downloader"},"step":[{"@type":"HowToStep","position":1,"name":"Copy the links","text":"On the site the video is on, use Share and Copy link."},{"@type":"HowToStep","position":2,"name":"Add each link","text":"Press Add link for each address, or paste several links into one field and they split into rows."},{"@type":"HowToStep","position":3,"name":"Download one ZIP","text":"Choose Auto, MP4, or MP3. Your browser saves the ZIP."}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I download YouTube videos in 4K?","acceptedAnswer":{"@type":"Answer","text":"Not on this website. Video stops at 720p."}},{"@type":"Question","name":"Can I download YouTube as MP3?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose Audio (MP3) as the format."}},{"@type":"Question","name":"Does a playlist link download the whole playlist?","acceptedAnswer":{"@type":"Answer","text":"A link to one video in a playlist downloads that video only."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bulk Media Downloader","item":"https://bulkmediadownloader.com/"},{"@type":"ListItem","position":2,"name":"YouTube to MP4","item":"https://bulkmediadownloader.com/youtube-video-downloader/"}]}]}]</script>
 </head>
 <body class="sub">
 <div class="wrap">
-<header class="top"><a class="brand" href="/"><img src="/icon-512.png" alt="" width="32" height="32">Bulk Media Downloader</a><nav aria-label="Downloaders"><a href="/instagram-reels-downloader/">Instagram Reels</a><a href="/instagram-photo-downloader/">Instagram photos</a><a href="/tiktok-downloader/">TikTok</a><a href="/youtube-shorts-downloader/">YouTube Shorts</a><a href="/youtube-video-downloader/">YouTube videos</a></nav></header>
-<div class="crumbs"><a href="/">Bulk Media Downloader</a> / YouTube videos</div>
+<header class="top"><a class="brand" href="/"><img src="/icon-512.png" alt="" width="32" height="32">Bulk Media Downloader</a><nav aria-label="Downloaders"><a href="/youtube-downloader/" data-i18n="nav_yt">YouTube</a><a href="/instagram-downloader/" data-i18n="nav_ig">Instagram</a><a href="/tiktok-downloader/" data-i18n="nav_tt">TikTok</a><a href="/facebook-downloader/" data-i18n="nav_fb">Facebook</a><a href="/pricing/">Pricing</a><a href="/login/" id="nav-account">Sign in</a></nav></header>
+<div class="crumbs"><a href="/">Bulk Media Downloader</a> / YouTube to MP4</div>
 <main>
 
-<h1>YouTube video downloader: <span class="m">many videos, one click</span></h1>
-<p class="lead">Paste a list of YouTube links and download every video in the quality you choose: the best available (up to 4K), 1080p, 720p, or audio only as MP3.</p>
+
+<h1>YouTube to MP4</h1>
+<p class="lead">Paste a list of YouTube links and save each public video as one MP4, or as MP3. The main guide is the <a href="/youtube-downloader/">YouTube video downloader</a>.</p>
 <div class="tool" id="tool">
-  <div class="cnt" aria-live="polite"><b id="n">0</b><span id="kinds">links. Paste them below.</span></div>
-  <label for="links" class="small" style="display:block;margin-bottom:6px">Links from Instagram, TikTok or YouTube</label>
-  <textarea id="links" spellcheck="false" placeholder="https://www.instagram.com/reel/...&#10;https://www.tiktok.com/@name/video/...&#10;https://www.youtube.com/shorts/..."></textarea>
+  <div class="cnt" aria-live="polite"><b id="n">0</b><span id="kinds">links. Add one below.</span></div>
+  <p id="links-label" class="small" data-i18n="links_label" style="margin:0 0 6px">Links from YouTube, Instagram, TikTok, X, Facebook and more</p>
+  <div id="link-rows" role="group" aria-labelledby="links-label"></div>
+  <button type="button" id="add-link" data-i18n="add_link">+ Add link</button>
   <div class="row">
-    <select id="quality" aria-label="Quality"><option value="best">Best quality (up to 1080p)</option><option value="720">Up to 720p</option><option value="audio">Audio only (MP3)</option></select>
-    <button class="go" id="go" type="button" disabled>Download</button>
+    <select id="format" data-i18n-label="fmt_label" aria-label="Format"><option value="auto" data-i18n="fmt_auto">Auto (video or photos)</option><option value="mp4" data-i18n="fmt_mp4">Video (MP4)</option><option value="mp3" data-i18n="fmt_mp3">Audio (MP3)</option></select>
+    <select id="quality" data-i18n-label="q_label" aria-label="Quality"><option value="720" data-i18n="q720">Up to 720p</option><option value="480" data-i18n="q480">Up to 480p</option><option value="360" data-i18n="q360">Up to 360p</option></select>
+    <button class="go" id="go" type="button" disabled data-i18n="download">Download</button>
   </div>
+  <div id="turnstile" hidden></div>
   <div class="err" id="err" role="alert"></div>
-  <div class="hint">Up to 30 links at once. Public posts only. Files are deleted after one hour.</div>
+  <div class="hint" data-i18n="hint">Up to 33 links at once. Auto saves the video, the photos, or both. When a site allows it, the file downloads in your browser; otherwise the server streams or prepares it.</div>
   <div class="res" id="res" hidden></div>
 </div>
-<p class="small" style="margin-top:12px">For up to 100 links at once and 4K, get the <a href="https://github.com/myMetaCraft/bulk-media-downloader/releases/latest/download/BulkMediaDownloader-Setup.exe">free Windows app</a>.</p>
-<h2>How to download YouTube videos in bulk</h2>
+<div id="gate" class="ad-interstitial" hidden>
+  <div class="ad-card" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <h3 id="gate-title" data-i18n="ad_title">Advertisement</h3>
+    <div class="ad-slot" data-ad="interstitial">
+<!-- AD:interstitial
+     Paste an Adsterra or PropellerAds tag inside this element, in place of the placeholder.
+     Google AdSense usually disallows sites that download YouTube videos, so do not use it here.
+     This slot is the only one shown before the ZIP. There is no ad per link.
+-->
+      <div class="ad-placeholder" data-i18n="ad_label">Advertisement</div>
+    </div>
+    <button type="button" id="gate-go" data-i18n="continue_zip">Continue to ZIP</button>
+  </div>
+</div>
+<p class="small" style="margin-top:12px">On this website, up to 33 links. Video is up to 720p and about 10 minutes. Auto also saves photos where the site has them.</p>
+<h2>How to download YouTube to MP4 in bulk</h2>
 <ol class="steps">
   <li><h3>Copy the links</h3>In YouTube, tap Share under a video, then Copy link. Links like youtu.be/… and youtube.com/watch?v=… both work.</li>
-  <li><h3>Paste them above</h3>Paste all the links into the box at once. One per line, or a whole message: every link is found.</li>
-  <li><h3>Download</h3>Choose the quality and press Download. Then save one ZIP with everything, or each file on its own.</li>
+  <li><h3>Add each link</h3>Press Add link for each address, up to 33. Pasting several links into one field splits them into rows.</li>
+  <li><h3>Download</h3>Leave Auto to save the video, the photos, or both. Or pick MP4 or MP3. Then press Download all (ZIP).</li>
 </ol>
 <div class="prose"><h2>What you get</h2>
-<p>YouTube keeps the picture and the sound of high-quality videos apart; the app joins them into one MP4 file for you. "Up to 1080p" and "Up to 720p" prefer the most compatible format, which plays everywhere and opens in every video editor.</p>
+<p>YouTube keeps the picture and the sound apart; the server joins them into one MP4. On the website the tallest picture is 720p. Videos longer than about 10 minutes are refused here.</p>
 <p>A link to a video inside a playlist downloads only that video.</p>
 <h2>Good to know</h2>
 <ul><li>Age-restricted and members-only videos need a login and cannot be downloaded.</li>
-<li>Long videos in 4K are large; check you have enough free space.</li>
+<li>This page saves up to 720p. It does not offer 4K.</li>
 <li>For Shorts, see the <a href="/youtube-shorts-downloader/">YouTube Shorts downloader</a>.</li></ul></div>
-<p class="note">Download only what you made or have permission to use. Posts that are private or need a login cannot be downloaded.</p>
+<p class="note">Download only what you made or have the right to save. Posts that are private or need a login cannot be downloaded.</p>
 
-<h2 id="faq">Questions</h2><details><summary>Can I download YouTube videos in 4K?</summary><p>Yes, when the video is available in 4K, choose Best quality.</p></details><details><summary>Can I download YouTube as MP3?</summary><p>Yes. Choose Audio only (MP3).</p></details><details><summary>Does a playlist link download the whole playlist?</summary><p>A link to one video in a playlist downloads that video only.</p></details>
-<section class="end"><h2>Need 100 links at once, or 4K?</h2><a class="btn" href="https://github.com/myMetaCraft/bulk-media-downloader/releases/latest/download/BulkMediaDownloader-Setup.exe">Get the free Windows app</a></section>
+<div class="ad-slot" data-ad="banner-top">
+<!-- AD:banner-top
+     Paste an Adsterra or PropellerAds script tag inside this element, in place of the placeholder.
+     Google AdSense usually disallows sites that download YouTube videos, so do not use it here.
+-->
+<div class="ad-placeholder" data-i18n="ad_label">Advertisement</div>
+</div><div class="ad-slot" data-ad="banner-native">
+<!-- AD:banner-native
+     Paste an Adsterra or PropellerAds script tag inside this element, in place of the placeholder.
+     Google AdSense usually disallows sites that download YouTube videos, so do not use it here.
+-->
+<div class="ad-placeholder" data-i18n="ad_label">Advertisement</div>
+</div><div class="ad-slot" data-ad="banner-mid">
+<!-- AD:banner-mid
+     Paste an Adsterra or PropellerAds script tag inside this element, in place of the placeholder.
+     Google AdSense usually disallows sites that download YouTube videos, so do not use it here.
+-->
+<div class="ad-placeholder" data-i18n="ad_label">Advertisement</div>
+</div>
+<h2 id="faq">Frequently asked questions</h2><div class="prose"><h3>Can I download YouTube videos in 4K?</h3><p>Not on this website. Video stops at 720p.</p><h3>Can I download YouTube as MP3?</h3><p>Yes. Choose Audio (MP3) as the format.</p><h3>Does a playlist link download the whole playlist?</h3><p>A link to one video in a playlist downloads that video only.</p></div>
+<div class="ad-slot" data-ad="banner-bottom">
+<!-- AD:banner-bottom
+     Paste an Adsterra or PropellerAds script tag inside this element, in place of the placeholder.
+     Google AdSense usually disallows sites that download YouTube videos, so do not use it here.
+-->
+<div class="ad-placeholder" data-i18n="ad_label">Advertisement</div>
+</div>
+<div class="ad-slot social-bar" data-ad="social-bar"><div class="ad-placeholder" data-i18n="ad_label">Social bar</div></div>
+<section class="end"><h2 data-i18n="end_h_plain">Paste the links. Get the files.</h2><a class="btn" data-i18n="end_btn" href="/">Open the downloader</a></section>
 </main>
 <footer>
-<nav><a href="/">Home</a><a href="/instagram-reels-downloader/">Instagram Reels</a><a href="/instagram-photo-downloader/">Instagram photos</a><a href="/tiktok-downloader/">TikTok</a><a href="/youtube-shorts-downloader/">YouTube Shorts</a><a href="/youtube-video-downloader/">YouTube videos</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
-<p>Download only what you created or have permission to use. Bulk Media Downloader is not affiliated with Instagram, Meta, TikTok, YouTube or Google; their names are used only to say which links the app reads.</p>
+<nav><a href="/" data-i18n="nav_home">Home</a><a href="/youtube-downloader/" data-i18n="nav_yt">YouTube</a><a href="/instagram-downloader/" data-i18n="nav_ig">Instagram</a><a href="/tiktok-downloader/" data-i18n="nav_tt">TikTok</a><a href="/facebook-downloader/" data-i18n="nav_fb">Facebook</a><a href="/pricing/">Pricing</a><a href="/instagram-downloader/">Instagram</a><a href="/tiktok-downloader/">TikTok</a><a href="/youtube-downloader/">YouTube</a><a href="/twitter-downloader/">X</a><a href="/pinterest-downloader/">Pinterest</a><a href="/privacy/" data-i18n="nav_privacy">Privacy</a><a href="/terms/" data-i18n="nav_terms">Terms</a><a href="/refund/">Refunds</a></nav>
+<p data-i18n="footer_note">Download only what you created or have permission to use. Bulk Media Downloader is not affiliated with Instagram, Meta, TikTok, YouTube, X or Facebook; their names are used only to say which links the site reads.</p>
 </footer>
 </div>
+<script src="/config.js"></script>
+<script src="/ads.js"></script>
+<script src="/auth.js"></script>
+
 <script>
 (function () {
-  var API = 'https://api.bulkmediadownloader.com', API2 = 'https://bulk-media-downloader-production.up.railway.app', base = API, MAX = 30;
-  var NAMES = {instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube', other: 'Link'};
+  function spec(name) {
+    var ads = window.BMD_ADS || {};
+    return (ads.slots || {})[name] || {enabled: true, html: ''};
+  }
+  function mount(el, html) {
+    el.innerHTML = html;
+    el.querySelectorAll('script').forEach(function (old) {
+      var s = document.createElement('script');
+      Array.prototype.forEach.call(old.attributes, function (a) { s.setAttribute(a.name, a.value); });
+      s.text = old.text;
+      old.replaceWith(s);
+    });
+  }
+  window.bmdFireAd = function (name, skipCap) {
+    var slot = spec(name);
+    if (!slot.enabled || !slot.html) return;
+    if (!skipCap && !window.bmdAdCapOk()) return;
+    if (!skipCap) window.bmdAdMark();
+    var box = document.createElement('div');
+    box.hidden = true;
+    document.body.appendChild(box);
+    mount(box, slot.html);
+  };
+  window.bmdAdCapOk = function () {
+    var hours = window.bmdCapHours ? window.bmdCapHours() : Number((window.BMD_ADS || {}).frequencyCapHours || 0);
+    if (!hours) return true;
+    try {
+      var last = Number(localStorage.getItem('bmd-ad-cap') || 0);
+      return !last || (Date.now() - last) > hours * 3600000;
+    } catch (e) { return true; }
+  };
+  window.bmdAdMark = function () { try { localStorage.setItem('bmd-ad-cap', String(Date.now())); } catch (e) {} };
+  window.bmdMountAd = mount;
+  document.querySelectorAll('[data-ad]').forEach(function (el) {
+    var slot = spec(el.getAttribute('data-ad'));
+    if (slot.enabled && slot.html) mount(el, slot.html);
+    if (slot.enabled === false) el.hidden = true;
+  });
+})();
+</script>
+<script>
+(function () {
+  var STR = {"nav_home":"Home","nav_yt":"YouTube","nav_ig":"Instagram","nav_tt":"TikTok","nav_fb":"Facebook","nav_reels":"Instagram Reels","nav_photos":"Instagram photos","nav_tiktok":"TikTok","nav_shorts":"YouTube Shorts","nav_videos":"YouTube videos","nav_privacy":"Privacy","nav_terms":"Terms","end_h_tool":"Paste the links. Get the files.","end_h_plain":"Paste the links. Get the files.","end_btn":"Open the downloader","footer_note":"Download only what you created or have permission to use. Bulk Media Downloader is not affiliated with Instagram, Meta, TikTok, YouTube, X, Facebook, Pinterest or Reddit; their names are used only to say which links the site reads.","ad_label":"Advertisement","ad_title":"Advertisement","continue_zip":"Continue to ZIP","links_label":"Videos and photos from YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion and more","links_ph":"https://www.youtube.com/watch?v=...\nhttps://www.instagram.com/p/...\nhttps://www.pinterest.com/pin/...","fmt_label":"Format","q_label":"Quality","fmt_auto":"Auto (video or photos)","fmt_mp4":"Video (MP4)","fmt_mp3":"Audio (MP3)","q720":"Up to 720p","q480":"Up to 480p","q360":"Up to 360p","hint":"Start with one link. Add link makes another row, up to 33. Pasting several links into one field splits them into rows. Auto saves the video, the photos, or both.","path_direct":"your browser","path_tunnel":"streamed","path_server":"server","path_mixed":"browser + server","building":"Building the ZIP in your browser…","zip_fail":"The ZIP could not be built in the browser. Try again.","kinds_empty":"links. Add one below.","download":"Download","add_link":"+ Add link","paste_link":"Paste","remove_link":"Remove","link_label":"Link {n}","paste_label":"Paste into link {n}","remove_label":"Remove link {n}","one_link":"link","few_links":"links","many_links":"links","over_max":"Up to {n} at once here.","name_instagram":"Instagram","name_tiktok":"TikTok","name_youtube":"YouTube","name_x":"X","name_facebook":"Facebook","name_vimeo":"Vimeo","name_other":"Link","state_queued":"queued","state_extracting":"checking","state_downloading":"downloading","state_done":"done","state_error":"error","of":"of","done_word":"done","keep_open":"Keep this page open.","packing":"Preparing the ZIP…","downloaded_hour":"downloaded. Available for one hour.","nothing":"Nothing could be downloaded from these links.","zip_btn":"Download all (ZIP)","server_down":"The server did not answer. Please try again.","turnstile_wait":"Confirm the check above, then press Download.","name_pinterest":"Pinterest","name_reddit":"Reddit","name_dailymotion":"Dailymotion","name_imgur":"Imgur","name_flickr":"Flickr","name_wikimedia":"Wikimedia"};
+  window.bmdT = function (k) { return STR[k] || ''; };
+  function apply() {
+    document.documentElement.lang = 'en';
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var v = window.bmdT(el.getAttribute('data-i18n'));
+      if (v) el.textContent = v;
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+      var v = window.bmdT(el.getAttribute('data-i18n-placeholder'));
+      if (v) el.setAttribute('placeholder', v);
+    });
+    document.querySelectorAll('[data-i18n-label]').forEach(function (el) {
+      var v = window.bmdT(el.getAttribute('data-i18n-label'));
+      if (v) el.setAttribute('aria-label', v);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
+  else apply();
+})();
+</script>
+<script>
+(function () {
+  var DEFAULT_API = 'https://bulk-media-downloader-production.up.railway.app', FALLBACK = 'https://bulk-media-downloader-production.up.railway.app';
+  var params = new URLSearchParams(location.search);
+  var explicit = params.get('api') || window.BMD_API || '';
+  var base = String(explicit || DEFAULT_API).replace(/\/$/, '');
+  var canFallback = !explicit;
+  var MAX = 33, turnstileKey = null, pendingZip = null;
   var $ = function (id) { return document.getElementById(id); };
   var job = null, timer = null;
-  function call(path, opt) {
-    return fetch(base + path, opt).catch(function (e) {
-      if (base === API) { base = API2; return fetch(base + path, opt); }
-      throw e;
-    }).then(function (r) {
+  function t(k) { return (window.bmdT && window.bmdT(k)) || k; }
+  function plural(n) { return n === 1 ? t('one_link') : t('many_links'); }
+  function pname(p) { return t('name_' + p) || t('name_other'); }
+  function once(url, path, opt) {
+    return fetch(url + path, opt).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) {
-        if (!r.ok) throw new Error(j.error || 'The server did not answer. Please try again.');
+        if (!r.ok) throw new Error(j.error || t('server_down'));
         return j;
       });
     });
   }
+  function call(path, opt) {
+    opt = opt || {};
+    opt.credentials = 'include';
+    opt.headers = opt.headers || {};
+    return once(base, path, opt).catch(function (e) {
+      if (canFallback && base !== FALLBACK && e instanceof TypeError) {
+        base = FALLBACK; canFallback = false;
+        return once(base, path, opt);
+      }
+      throw e;
+    });
+  }
   function platformOf(u) {
-    var h = u.toLowerCase().replace(/^https?:\/\//, '').split('/')[0];
+    var h = u.toLowerCase().replace(/^https?:\/\//, '').split('/')[0].split(':')[0];
     if (/(^|\.)instagram\.com$/.test(h) || h === 'instagr.am') return 'instagram';
     if (/(^|\.)tiktok\.com$/.test(h)) return 'tiktok';
-    if (/(^|\.)(youtube\.com|youtu\.be)$/.test(h)) return 'youtube';
+    if (/(^|\.)(youtube\.com|youtu\.be|youtube-nocookie\.com)$/.test(h)) return 'youtube';
+    if (/(^|\.)(twitter\.com|x\.com)$/.test(h)) return 'x';
+    if (/(^|\.)(facebook\.com|fb\.watch|fb\.com)$/.test(h)) return 'facebook';
+    if (/(^|\.)vimeo\.com$/.test(h)) return 'vimeo';
+    if (/(^|\.)(dailymotion\.com|dai\.ly)$/.test(h)) return 'dailymotion';
+    if (/(^|\.)pinterest\.[a-z.]+$/.test(h) || h === 'pin.it') return 'pinterest';
+    if (/(^|\.)reddit\.com$/.test(h) || h === 'redd.it' || /(^|\.)redd\.it$/.test(h)) return 'reddit';
+    if (/(^|\.)wikimedia\.org$/.test(h) || /(^|\.)wikipedia\.org$/.test(h)) return 'wikimedia';
+    if (/(^|\.)imgur\.com$/.test(h)) return 'imgur';
+    if (/(^|\.)flickr\.com$/.test(h) || h === 'flic.kr') return 'flickr';
     return 'other';
   }
-  function links() {
-    var seen = {}, out = [], m, re = /https?:\/\/[^\s<>"'`]+/gi, t = $('links').value;
-    while ((m = re.exec(t))) { var u = m[0].replace(/[.,;:!?)\]}>]+$/, ''); var k = u.split('#')[0]; if (!seen[k]) { seen[k] = 1; out.push(u); } }
+  function normState(s) {
+    if (s === 'waiting') return 'queued';
+    if (s === 'working') return 'downloading';
+    if (s === 'failed') return 'error';
+    return s;
+  }
+  function urlsIn(text) {
+    var re = /https?:\/\/[^\s<>"'`]+/gi, out = [], m;
+    while ((m = re.exec(text || ''))) out.push(m[0].replace(/[.,;:!?)\]}>]+$/, ''));
     return out;
   }
+  function fieldText() {
+    return [].map.call(document.querySelectorAll('#link-rows input.link'), function (el) { return el.value; }).join('\n');
+  }
+  function links() {
+    var seen = {}, out = [];
+    urlsIn(fieldText()).forEach(function (u) { var k = u.split('#')[0]; if (!seen[k]) { seen[k] = 1; out.push(u); } });
+    return out;
+  }
+  function rowCount() { return document.querySelectorAll('#link-rows .link-row').length; }
+  function renumber() {
+    [].forEach.call(document.querySelectorAll('#link-rows .link-row'), function (row, i) {
+      var n = String(i + 1);
+      var input = row.querySelector('input');
+      input.id = 'link-' + n;
+      input.setAttribute('aria-label', (t('link_label') || 'Link {n}').replace('{n}', n));
+      row.querySelector('.paste').setAttribute('aria-label', (t('paste_label') || 'Paste into link {n}').replace('{n}', n));
+      row.querySelector('.remove').setAttribute('aria-label', (t('remove_label') || 'Remove link {n}').replace('{n}', n));
+    });
+  }
+  function syncAdd() {
+    var btn = $('add-link');
+    if (btn) btn.disabled = rowCount() >= MAX;
+  }
+  function addRow(value, focus) {
+    if (rowCount() >= MAX) { syncAdd(); return null; }
+    var row = document.createElement('div');
+    row.className = 'link-row';
+    var input = document.createElement('input');
+    input.type = 'text';
+    input.className = 'link';
+    input.inputMode = 'url';
+    input.autocomplete = 'off';
+    input.autocapitalize = 'off';
+    input.spellcheck = false;
+    input.placeholder = 'https://';
+    input.value = value || '';
+    var paste = document.createElement('button');
+    paste.type = 'button';
+    paste.className = 'paste';
+    paste.textContent = t('paste_link') || 'Paste';
+    var remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'remove';
+    remove.textContent = t('remove_link') || 'Remove';
+    row.append(input, paste, remove);
+    $('link-rows').appendChild(row);
+    input.addEventListener('input', function () { maybeSplit(input); count(); });
+    input.addEventListener('paste', function (e) {
+      var text = (e.clipboardData && e.clipboardData.getData('text')) || '';
+      if (fillFrom(input, urlsIn(text))) e.preventDefault();
+    });
+    paste.addEventListener('click', function () {
+      if (!navigator.clipboard || !navigator.clipboard.readText) { input.focus(); return; }
+      navigator.clipboard.readText().then(function (text) {
+        var found = urlsIn(text);
+        if (!fillFrom(input, found)) input.value = text.trim();
+        count();
+      }).catch(function () { input.focus(); });
+    });
+    remove.addEventListener('click', function () {
+      if (rowCount() <= 1) { input.value = ''; count(); input.focus(); return; }
+      row.remove();
+      renumber();
+      syncAdd();
+      count();
+    });
+    renumber();
+    syncAdd();
+    if (focus) input.focus();
+    return input;
+  }
+  function fillFrom(input, found) {
+    if (!found || found.length < 2) return false;
+    input.value = found[0];
+    found.slice(1).forEach(function (u) { addRow(u, false); });
+    count();
+    return true;
+  }
+  function maybeSplit(input) {
+    fillFrom(input, urlsIn(input.value));
+  }
+  function clickAd(kind) {
+    if (window.bmdClickAdAllowed && !window.bmdClickAdAllowed(kind)) return;
+    if (!window.bmdFireAd) return;
+    window.bmdFireAd('onclick', true);
+    window.bmdFireAd('popunder', true);
+  }
+  function syncFormat() { $('quality').disabled = $('format').value === 'mp3'; }
   function count() {
     var ls = links(), c = {};
     $('n').textContent = ls.length;
     ls.forEach(function (u) { var p = platformOf(u); c[p] = (c[p] || 0) + 1; });
-    var parts = Object.keys(c).map(function (p) { return c[p] + ' ' + NAMES[p]; });
-    $('kinds').textContent = ls.length ? (ls.length === 1 ? 'link: ' : 'links: ') + parts.join(', ') + (ls.length > MAX ? '. Up to ' + MAX + ' at once here.' : '') : 'links. Paste them below.';
+    var parts = Object.keys(c).map(function (p) { return c[p] + ' ' + pname(p); });
+    $('kinds').textContent = ls.length ? (ls.length + ' ' + plural(ls.length) + ': ' + parts.join(', ') + (ls.length > MAX ? '. ' + t('over_max').replace('{n}', MAX) : '')) : t('kinds_empty');
     $('go').disabled = !ls.length || ls.length > MAX || (job && !job.done);
-    $('go').textContent = ls.length ? 'Download ' + ls.length + (ls.length === 1 ? ' link' : ' links') : 'Download';
+    $('go').textContent = ls.length ? (t('download') + ' ' + ls.length + ' ' + plural(ls.length)) : t('download');
   }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
   function size(b) { return b > 1e9 ? (b / 1e9).toFixed(1) + ' GB' : b > 1e6 ? Math.round(b / 1e6) + ' MB' : Math.max(1, Math.round(b / 1e3)) + ' KB'; }
   function full(u) { return u.charAt(0) === '/' ? base + u : u; }
-  function render() {
+  var CRC = (function () {
+    var table = new Uint32Array(256), n, k, c;
+    for (n = 0; n < 256; n++) { c = n; for (k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1); table[n] = c >>> 0; }
+    return table;
+  })();
+  function crc32(data) {
+    var c = 0xffffffff, i;
+    for (i = 0; i < data.length; i++) c = CRC[(c ^ data[i]) & 255] ^ (c >>> 8);
+    return (c ^ 0xffffffff) >>> 0;
+  }
+  function le(n, bytes) {
+    var out = new Uint8Array(bytes), i;
+    for (i = 0; i < bytes; i++) { out[i] = n & 255; n = Math.floor(n / 256); }
+    return out;
+  }
+  function zipStore(files) {
+    var parts = [], central = [], offset = 0, enc = new TextEncoder();
+    files.forEach(function (file) {
+      var name = enc.encode(file.name), crc = crc32(file.data), local = [
+        le(0x04034b50, 4), le(20, 2), le(0, 2), le(0, 2), le(0, 2), le(0, 2),
+        le(crc, 4), le(file.data.length, 4), le(file.data.length, 4), le(name.length, 2), le(0, 2), name
+      ];
+      var localSize = local.reduce(function (sum, part) { return sum + part.length; }, 0);
+      parts.push.apply(parts, local); parts.push(file.data);
+      central.push(le(0x02014b50, 4), le(20, 2), le(20, 2), le(0, 2), le(0, 2), le(0, 2), le(0, 2),
+        le(crc, 4), le(file.data.length, 4), le(file.data.length, 4), le(name.length, 2), le(0, 2), le(0, 2),
+        le(0, 2), le(0, 2), le(0, 4), le(offset, 4), name);
+      offset += localSize + file.data.length;
+    });
+    var cdSize = central.reduce(function (sum, part) { return sum + part.length; }, 0);
+    parts.push.apply(parts, central);
+    parts.push(le(0x06054b50, 4), le(0, 2), le(0, 2), le(files.length, 2), le(files.length, 2), le(cdSize, 4), le(offset, 4), le(0, 2));
+    return new Blob(parts, {type: 'application/zip'});
+  }
+  function uniqueName(name, used) {
+    var next = name, k = 2;
+    while (used[next]) { var dot = name.lastIndexOf('.'); next = (dot > 0 ? name.slice(0, dot) + ' (' + k + ')' + name.slice(dot) : name + ' (' + k + ')'); k++; }
+    used[next] = 1;
+    return next;
+  }
+  function pathText(kind) { return t('path_' + kind) || ''; }
+  function fetchBytes(link) {
+    return fetch(full(link.url), {mode: 'cors'}).then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.arrayBuffer();
+    }).then(function (buf) { return new Uint8Array(buf); });
+  }
+  function buildClientZip() {
+    $('err').textContent = t('building');
+    var used = {}, files = [], failures = [], chain = Promise.resolve();
+    job.items.forEach(function (item) {
+      if (!item.links || !item.links.length) {
+        if (item.error) failures.push(item.url + '\n  ' + item.error);
+        return;
+      }
+      item.links.forEach(function (link, index) {
+        chain = chain.then(function () {
+          return fetchBytes(link).catch(function () {
+            if ((link.delivery || item.delivery) !== 'direct') throw new Error(t('zip_fail'));
+            return call('/api/jobs/' + job.id + '/fallback', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({n: item.n, i: index})})
+              .then(function (updated) {
+                job = updated;
+                var again = job.items[item.n].links[index];
+                item.delivery = job.items[item.n].delivery;
+                return fetchBytes(again);
+              });
+          }).then(function (data) { files.push({name: uniqueName(link.name || 'file', used), data: data}); });
+        });
+      });
+    });
+    chain.then(function () {
+      if (!files.length) { $('err').textContent = t('nothing'); return; }
+      if (failures.length) files.push({name: 'failures.txt', data: new TextEncoder().encode('Bulk Media Downloader\nThese links could not be downloaded.\n\n' + failures.join('\n\n') + '\n')});
+      var blob = zipStore(files), a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'Bulk Media Downloader.zip';
+      document.body.appendChild(a); a.click(); a.remove();
+      $('err').textContent = '';
+      renderJob();
+    }).catch(function (e) { $('err').textContent = e.message || t('zip_fail'); });
+  }
+  function renderJob() {
     var box = $('res'); box.hidden = false; box.replaceChildren();
-    var ok = job.items.filter(function (i) { return i.state === 'done'; }).length;
-    if (job.done && job.zip) {
-      var z = el('div', 'zip'), a = el('a', '', 'Download ZIP (' + size(job.zip.size) + ')');
-      a.href = full(job.zip.url); a.rel = 'nofollow'; z.append(a);
-      z.append(el('span', '', ok + ' of ' + job.items.length + ' downloaded. Available for one hour.'));
+    var ok = job.items.filter(function (i) { return normState(i.state) === 'done' && i.links && i.links.length; }).length;
+    if (job.done && (job.client_zip || job.zip)) {
+      var z = el('div', 'zip'), b = el('button', '', t('zip_btn'));
+      b.type = 'button';
+      b.onclick = function () {
+        pendingZip = 'client';
+        var ads = window.BMD_ADS || {}, slot = (ads.slots || {}).interstitial || {};
+        if (slot.enabled === false || (slot.html && window.bmdAdCapOk && !window.bmdAdCapOk())) { buildClientZip(); return; }
+        var box = document.querySelector('[data-ad="interstitial"]');
+        if (slot.html && box && window.bmdMountAd) window.bmdMountAd(box, slot.html);
+        if (slot.html && window.bmdAdMark) window.bmdAdMark();
+        $('gate').hidden = false; $('gate-go').focus();
+      };
+      z.append(b);
+      z.append(el('span', '', ok + ' ' + t('of') + ' ' + job.items.length + ' ' + t('downloaded_hour')));
       box.append(z);
     } else if (job.done) {
-      box.append(el('div', 'e', job.zip_error || 'Nothing could be downloaded from these links.'));
+      box.append(el('div', 'e', job.zip_error || t('nothing')));
     } else {
-      box.append(el('div', 'small', ok + ' of ' + job.items.length + ' done. Keep this page open.'));
+      var msg = (job.phase === 'packing' ? t('packing') : t('keep_open'));
+      box.append(el('div', 'small', ok + ' ' + t('of') + ' ' + job.items.length + ' ' + t('done_word') + '. ' + msg));
     }
     job.items.forEach(function (i) {
+      var st = normState(i.state);
       var row = el('div', 'it'), what = el('div');
-      row.append(el('span', 'src', NAMES[i.platform] || 'Link'));
+      row.append(el('span', 'src', pname(i.platform)));
       what.append(el('div', 't', i.title || i.url));
-      if (i.state === 'working') { var b = el('div', 'bar'), f = el('i'); f.style.width = Math.max(4, i.percent) + '%'; b.append(f); what.append(b); }
+      if (st === 'downloading' || st === 'extracting') { var bar = el('div', 'bar'), fill = el('i'); fill.style.width = Math.max(4, i.percent || 8) + '%'; bar.append(fill); what.append(bar); }
       if (i.error) what.append(el('div', 'e', i.error));
-      if (i.links && i.links.length) { var fl = el('div', 'files'); i.links.forEach(function (l) { var a = el('a', '', l.name + ' (' + size(l.size) + ')'); a.href = full(l.url); a.rel = 'nofollow'; fl.append(a); }); what.append(fl); }
       row.append(what);
-      row.append(el('span', 'st ' + i.state, i.state === 'done' ? 'done' : i.state === 'failed' ? 'failed' : i.state === 'working' ? (i.percent ? i.percent + '%' : 'working') : 'waiting'));
+      var label = st === 'downloading' && i.percent ? (i.percent + '%') : (t('state_' + st) || st);
+      if (st === 'done' && i.delivery) label += ' · ' + pathText(i.delivery);
+      row.append(el('span', 'st ' + st, label));
       box.append(row);
     });
   }
   function poll() {
-    call('/api/jobs/' + job.id).then(function (j) { job = j; render(); count(); if (!j.done) timer = setTimeout(poll, 1500); })
+    call('/api/jobs/' + job.id).then(function (j) { job = j; renderJob(); count(); if (!j.done) timer = setTimeout(poll, 1500); })
       .catch(function (e) { $('err').textContent = e.message; timer = setTimeout(poll, 4000); });
   }
-  $('links').addEventListener('input', count);
+  function token() {
+    if (!turnstileKey || !window.turnstile) return '';
+    try { return turnstile.getResponse() || ''; } catch (e) { return ''; }
+  }
+  $('format').addEventListener('change', syncFormat);
+  $('add-link').onclick = function () {
+    if (rowCount() >= MAX) return;
+    clickAd('add-link');
+    addRow('', true);
+    count();
+  };
+  $('gate-go').onclick = function () { $('gate').hidden = true; if (pendingZip === 'client') buildClientZip(); else if (pendingZip) location.href = pendingZip; };
   $('go').onclick = function () {
-    $('err').textContent = ''; clearTimeout(timer); $('go').disabled = true;
-    call('/api/jobs', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({text: $('links').value, quality: $('quality').value})})
-      .then(function (j) { job = {id: j.id, done: false, items: links().map(function (u, n) { return {n: n, url: u, platform: platformOf(u), state: 'waiting', percent: 0, title: '', error: '', links: []}; })}; render(); poll(); })
+    $('err').textContent = ''; clearTimeout(timer);
+    if (turnstileKey && !token()) { $('err').textContent = t('turnstile_wait'); return; }
+    clickAd('download');
+    $('go').disabled = true;
+    var body = {text: fieldText(), format: $('format').value, quality: $('quality').value, turnstile: token()};
+    call('/api/jobs', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)})
+      .then(function (j) {
+        job = {id: j.id, done: false, phase: 'running', items: links().slice(0, MAX).map(function (u, n) { return {n: n, url: u, platform: platformOf(u), state: 'queued', percent: 0, title: '', error: '', links: []}; })};
+        if (window.turnstile && turnstileKey) { try { turnstile.reset(); } catch (e) {} }
+        renderJob(); poll();
+      })
       .catch(function (e) { $('err').textContent = e.message; job = null; count(); });
   };
+  call('/api/config').then(function (cfg) {
+    if (cfg.max_links) MAX = cfg.max_links;
+    if (cfg.qualities && cfg.qualities.length && $('quality')) {
+      var sel = $('quality'), cur = sel.value;
+      sel.replaceChildren();
+      cfg.qualities.slice().sort(function (a, b) { return Number(b) - Number(a); }).forEach(function (h) {
+        var o = document.createElement('option');
+        o.value = String(h); o.setAttribute('data-i18n', 'q' + h); o.textContent = t('q' + h) || h;
+        sel.appendChild(o);
+      });
+      var values = [].map.call(sel.options, function (o) { return o.value; });
+      sel.value = values.indexOf(cur) >= 0 ? cur : values[0];
+    }
+    if (cfg.turnstile_site_key) {
+      turnstileKey = cfg.turnstile_site_key;
+      var s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+      s.async = true; s.defer = true;
+      document.head.appendChild(s);
+      var w = document.createElement('div');
+      w.className = 'cf-turnstile';
+      w.setAttribute('data-sitekey', turnstileKey);
+      w.setAttribute('data-action', 'download');
+      $('turnstile').hidden = false;
+      $('turnstile').appendChild(w);
+    }
+    if (window.bmdApplyAdTier) window.bmdApplyAdTier(cfg.tier);
+    if (cfg.max_duration_seconds) window.BMD_MAX_DURATION = cfg.max_duration_seconds;
+    syncAdd();
+    count();
+  }).catch(function () {});
+  addRow('', false);
+  syncFormat();
   count();
 })();
 </script>

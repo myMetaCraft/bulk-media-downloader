@@ -1,0 +1,6 @@
+# Automatic HTTPS for the API subdomain. DNS must point here before this starts,
+# and the Cloudflare record must be DNS-only (grey cloud) so Let's Encrypt can see port 80.
+{$SITE_ADDRESS:api.bulkmediadownloader.com} {
+	encode gzip
+	reverse_proxy server:8080
+}

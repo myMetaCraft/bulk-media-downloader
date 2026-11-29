@@ -1,0 +1,27 @@
+#!/bin/sh
+# One command on a fresh Ubuntu VPS: install Docker if needed, then build and start.
+# Does not buy a server or create an account. Run from the deploy directory.
+set -eu
+cd "$(dirname "$0")"
+
+if ! command -v docker >/dev/null 2>&1; then
+  curl -fsSL https://get.docker.com | sh
+fi
+
+if [ ! -f .env ]; then
+  cp .env.example .env
+  echo "Wrote deploy/.env from the example. Edit it, then run this script again."
+  exit 0
+fi
+
+docker compose up -d --build
+docker compose ps
+
+if command -v ufw >/dev/null 2>&1; then
+  ufw allow OpenSSH >/dev/null || true
+  ufw allow 80/tcp >/dev/null || true
+  ufw allow 443/tcp >/dev/null || true
+  ufw --force enable >/dev/null || true
+fi
+
+echo "API should answer on https://${SITE_ADDRESS:-api.bulkmediadownloader.com}/healthz once DNS points here."

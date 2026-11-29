@@ -1,3 +1,8 @@
 build/
 __pycache__/
 *.pyc
+cookies.txt
+*.cookies
+deploy/.env
+*.sqlite
+data/
