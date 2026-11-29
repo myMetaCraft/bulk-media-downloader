@@ -1,4 +1,4 @@
-"""Writes the website into site/ (run: python tools/make_site.py). Static pages, no tracking, no cookies."""
+"""Writes the website into site/ (run: python tools/make_site.py)."""
 import os, json, html, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -6,6 +6,8 @@ SITE = os.path.join(ROOT, 'site')
 DOMAIN = 'https://bulkmediadownloader.com'
 TODAY = datetime.date.today().isoformat()
 NAME = 'Bulk Media Downloader'
+# Change this one constant to point Google Analytics 4 at another property.
+GA_MEASUREMENT_ID = 'G-F0VVLE71P2'
 
 CSS = """
 :root{--paper:#eef1f6;--card:#fff;--ink:#0e1b2e;--muted:#55657c;--line:#d5dce7;--cobalt:#2346d9;--cobalt-dark:#1a36ad;--marker:#f6d743}
@@ -68,8 +70,19 @@ details p{margin:10px 0 2px;color:var(--muted)}
 .end h2{margin:0;color:#fff;font-size:28px}
 .end .btn{background:var(--marker);color:var(--ink);margin-left:auto}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color:var(--muted)}
-footer nav{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px}
-footer a{color:var(--muted)}
+footer nav{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+footer a,footer .text-link{color:var(--muted)}
+footer .text-link{background:none;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.consent{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(14,27,46,.08)}
+.consent[hidden]{display:none}
+.consent .bar{max-width:1080px;margin:0 auto;padding:12px 24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.consent p{margin:0;flex:1 1 220px;font-size:14.5px;line-height:1.45}
+.consent .actions{display:flex;gap:8px;flex:1 1 220px}
+.consent button{flex:1;min-height:44px;border-radius:10px;padding:10px 16px;font:650 15px/1 system-ui,sans-serif;cursor:pointer}
+.consent .no{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.consent .yes{background:var(--cobalt);color:#fff;border:2px solid var(--cobalt)}
+body.consent-open{padding-bottom:8.5rem}
+@media(max-width:600px){.consent .actions{flex-basis:100%}}
 .ad-slot{margin:18px 0;min-height:90px;display:flex;align-items:center;justify-content:center;background:#f3f5f8;border:1px dashed #c5ceda;border-radius:12px;color:#7b8798;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .platforms{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
 .plat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px}
@@ -107,6 +120,9 @@ STRINGS = {
         'nav_reels': 'Instagram Reels', 'nav_photos': 'Instagram photos',
         'nav_tiktok': 'TikTok', 'nav_shorts': 'YouTube Shorts', 'nav_videos': 'YouTube videos',
         'nav_privacy': 'Privacy', 'nav_terms': 'Terms',
+        'cookie_settings': 'Cookie settings',
+        'consent_text': 'Cookies for analytics and ads stay off until you press Accept. Reject leaves them off.',
+        'consent_yes': 'Accept', 'consent_no': 'Reject',
         'end_h_tool': 'Paste the links. Get the files.', 'end_h_plain': 'Paste the links. Get the files.',
         'end_btn': 'Open the downloader',
         'footer_note': 'Download only what you created or have permission to use. Bulk Media Downloader is not affiliated with Instagram, Meta, TikTok, YouTube, X, Facebook, Pinterest or Reddit; their names are used only to say which links the site reads.',
@@ -501,8 +517,44 @@ TOOL_JS = r"""<script>
       box.append(row);
     });
   }
+  var jobQuality = '720';
+  var reported = {};
+  function limitKind(message) {
+    var m = String(message || '').toLowerCase();
+    if (/longer than|too long|duration/.test(m)) return 'duration';
+    if (/larger than|size limit|too (big|large)|\bmb\b/.test(m)) return 'size';
+    if (/taller|height|above \d+p|\b720p\b|\b1080p\b/.test(m) && /free|premium|plan|cap|stop/.test(m)) return 'height';
+    return '';
+  }
+  function errorType(message) {
+    var m = String(message || '').toLowerCase();
+    if (/private|login|logged|sign in/.test(m)) return 'private';
+    if (/rate|limiting|too many/.test(m)) return 'rate';
+    if (/not supported|unsupported/.test(m)) return 'unsupported';
+    if (/unavailable|not available|restricted|blocked/.test(m)) return 'unavailable';
+    if (/connection|network|timed out/.test(m)) return 'network';
+    return 'other';
+  }
+  function trackItems(j) {
+    if (!j || !j.items || !window.bmdTrack) return;
+    j.items.forEach(function (item) {
+      var st = normState(item.state);
+      if (st !== 'done' && st !== 'error') return;
+      var key = String(item.n) + ':' + st;
+      if (reported[key]) return;
+      reported[key] = 1;
+      var platform = item.platform || platformOf(item.url || '');
+      if (st === 'done') {
+        window.bmdTrack('download_success', {platform: platform, quality: jobQuality});
+        return;
+      }
+      var kind = limitKind(item.error);
+      if (kind) window.bmdTrack('limit_hit', {platform: platform, limit_type: kind});
+      else window.bmdTrack('download_error', {platform: platform, error_type: errorType(item.error)});
+    });
+  }
   function poll() {
-    call('/api/jobs/' + job.id).then(function (j) { job = j; renderJob(); count(); if (!j.done) timer = setTimeout(poll, 1500); })
+    call('/api/jobs/' + job.id).then(function (j) { job = j; trackItems(j); renderJob(); count(); if (!j.done) timer = setTimeout(poll, 1500); })
       .catch(function (e) { $('err').textContent = e.message; timer = setTimeout(poll, 4000); });
   }
   var turnstileShown = false;
@@ -538,10 +590,14 @@ TOOL_JS = r"""<script>
     if (turnstileShown && !token()) { $('err').textContent = t('turnstile_wait'); return; }
     if (window.bmdMaybePopunder) window.bmdMaybePopunder();
     $('go').disabled = true;
+    jobQuality = $('format').value === 'mp3' ? 'audio' : String($('quality').value || '720');
+    var submitted = links().slice(0, MAX);
     var body = {text: fieldText(), format: $('format').value, quality: $('quality').value, turnstile: token()};
     call('/api/jobs', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)})
       .then(function (j) {
-        job = {id: j.id, done: false, phase: 'running', items: links().slice(0, MAX).map(function (u, n) { return {n: n, url: u, platform: platformOf(u), state: 'queued', percent: 0, title: '', error: '', links: []}; })};
+        reported = {};
+        if (window.bmdTrack) submitted.forEach(function (u) { window.bmdTrack('link_submitted', {platform: platformOf(u)}); });
+        job = {id: j.id, done: false, phase: 'running', items: submitted.map(function (u, n) { return {n: n, url: u, platform: platformOf(u), state: 'queued', percent: 0, title: '', error: '', links: []}; })};
         if (window.turnstile && turnstileKey) { try { turnstile.reset(); } catch (e) {} }
         renderJob(); poll();
       })
@@ -646,6 +702,91 @@ def i18n_script():
 </script>'''
 
 
+def consent_head():
+    gid = GA_MEASUREMENT_ID
+    return f"""<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){{dataLayer.push(arguments);}}
+gtag('consent', 'default', {{
+  analytics_storage: 'denied',
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+  wait_for_update: 500
+}});
+try {{
+  if (localStorage.getItem('bmd-consent') === 'granted') {{
+    gtag('consent', 'update', {{
+      analytics_storage: 'granted',
+      ad_storage: 'granted',
+      ad_user_data: 'granted',
+      ad_personalization: 'granted'
+    }});
+  }}
+}} catch (e) {{}}
+gtag('js', new Date());
+gtag('config', '{gid}');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id={gid}"></script>"""
+
+
+def consent_banner():
+    return """<div id="consent" class="consent" hidden>
+  <div class="bar">
+    <p data-i18n="consent_text">Cookies for analytics and ads stay off until you press Accept. Reject leaves them off.</p>
+    <div class="actions">
+      <button type="button" class="no" id="consent-no" data-i18n="consent_no">Reject</button>
+      <button type="button" class="yes" id="consent-yes" data-i18n="consent_yes">Accept</button>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var KEY = 'bmd-consent';
+  var bar = document.getElementById('consent');
+  function read() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+  function save(value) { try { localStorage.setItem(KEY, value); } catch (e) {} }
+  function apply(granted) {
+    var state = granted ? 'granted' : 'denied';
+    gtag('consent', 'update', {
+      analytics_storage: state,
+      ad_storage: state,
+      ad_user_data: state,
+      ad_personalization: state
+    });
+    save(state);
+    if (bar) bar.hidden = true;
+    document.body.classList.remove('consent-open');
+  }
+  function openBar() {
+    if (!bar) return;
+    bar.hidden = false;
+    document.body.classList.add('consent-open');
+  }
+  if (!read()) openBar();
+  var yes = document.getElementById('consent-yes');
+  var no = document.getElementById('consent-no');
+  if (yes) yes.addEventListener('click', function () { apply(true); });
+  if (no) no.addEventListener('click', function () { apply(false); });
+  var settings = document.getElementById('cookie-settings');
+  if (settings) settings.addEventListener('click', openBar);
+})();
+window.bmdTrack = function (name, params) {
+  if (typeof gtag !== 'function') return;
+  var allowed = {platform: 1, quality: 1, error_type: 1, limit_type: 1, value: 1, currency: 1, transaction_id: 1};
+  var clean = {};
+  params = params || {};
+  Object.keys(allowed).forEach(function (key) {
+    if (params[key] == null || params[key] === '') return;
+    var value = params[key];
+    if (typeof value === 'string' && (value.indexOf('http') >= 0 || value.indexOf('@') >= 0 || value.indexOf('://') >= 0)) return;
+    clean[key] = value;
+  });
+  gtag('event', name, clean);
+};
+</script>"""
+
+
 def render(slug, p):
     url = DOMAIN + slug
     canon = p.get('canonical') or url
@@ -734,6 +875,7 @@ def render(slug, p):
 <meta name="theme-color" content="#2346d9">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+{consent_head()}
 <style>{CSS}{TOOL_CSS if p.get('tool') else ''}</style>
 <script type="application/ld+json">{json.dumps(ld, separators=(',', ':'))}</script>
 </head>
@@ -750,10 +892,11 @@ def render(slug, p):
 <section class="end"><h2 data-i18n="{end_key}">{end_fallback}</h2><a class="btn" data-i18n="end_btn" href="/">Open the downloader</a></section>
 </main>
 <footer>
-<nav><a href="/" data-i18n="nav_home">Home</a>{nav}<a href="/pricing/">Pricing</a><a href="/instagram-downloader/">Instagram</a><a href="/tiktok-downloader/">TikTok</a><a href="/youtube-downloader/">YouTube</a><a href="/twitter-downloader/">X</a><a href="/pinterest-downloader/">Pinterest</a><a href="/privacy/" data-i18n="nav_privacy">Privacy</a><a href="/terms/" data-i18n="nav_terms">Terms</a><a href="/refund/">Refunds</a></nav>
+<nav><a href="/" data-i18n="nav_home">Home</a>{nav}<a href="/pricing/">Pricing</a><a href="/instagram-downloader/">Instagram</a><a href="/tiktok-downloader/">TikTok</a><a href="/youtube-downloader/">YouTube</a><a href="/twitter-downloader/">X</a><a href="/pinterest-downloader/">Pinterest</a><a href="/privacy/" data-i18n="nav_privacy">Privacy</a><a href="/terms/" data-i18n="nav_terms">Terms</a><a href="/refund/">Refunds</a><button type="button" class="text-link" id="cookie-settings" data-i18n="cookie_settings">Cookie settings</button></nav>
 <p data-i18n="footer_note">Download only what you created or have permission to use. {NAME} is not affiliated with Instagram, Meta, TikTok, YouTube, X or Facebook; their names are used only to say which links the site reads.</p>
 </footer>
 </div>
+{consent_banner()}
 <script src="/config.js"></script>
 {('<script src="/ads.js"></script>' if p.get('tool') else '')}
 <script src="/auth.js"></script>
@@ -1374,7 +1517,11 @@ page('/privacy/', 'Privacy | Bulk Media Downloader', 'What Bulk Media Downloader
 <p>When you press Download, the links you pasted are sent to our download server (hosted by Railway). The server fetches the public posts and prepares one ZIP. The files and the ZIP are deleted about one hour after the ZIP is ready. Your IP address is kept only in memory, to limit how many links one visitor can send per hour. It is not written to a database. We do not keep an account of what you downloaded, and the job disappears when the server restarts or the hour is up.</p>
 <p>If a human-check is turned on (Cloudflare Turnstile), the page loads Cloudflare's script and the server asks Cloudflare whether the check succeeded. That is off unless the operator sets it up. Turnstile uses its own cookies according to Cloudflare's policy.</p>
 <h2>This website</h2>
-<p>The pages are hosted on GitHub Pages. They set no analytics cookies. Marked advertisement slots are empty placeholders: no ad network is loaded today. If an ad script is added later (for example Adsterra or PropellerAds), that network can set its own cookies; the slots are labelled Advertisement. GitHub and Railway may log technical data such as IP addresses to run and protect their services.</p>
+<p>The pages are hosted on GitHub Pages. Marked advertisement slots are empty placeholders: no ad network is loaded today. If an ad script is added later (for example Adsterra or PropellerAds), that network can set its own cookies; the slots are labelled Advertisement. GitHub and Railway may log technical data such as IP addresses to run and protect their services.</p>
+<h2>Analytics</h2>
+<p>Google Analytics 4 can run on these pages. It stays off until you press Accept on the cookie bar. Until then, analytics storage and advertising storage are denied in Google Consent Mode. Press Reject and they stay denied. Nothing is sent to Google Analytics before Accept.</p>
+<p>After you accept, Google Analytics receives the pages you open, a general location, the browser and device type, and the site that linked you here. Google processes that data for us so we can see which pages are used. Google Analytics 4 does not give us your full IP address. We do not use it to sell a profile of you.</p>
+<p>The choice is saved in this browser only. Cookie settings in the footer opens the bar again. Press Reject there to withdraw consent. You can also block googletagmanager.com in your browser.</p>
 <h2>Premium payments</h2>
 <p>Premium is for faster bulk downloads, higher quality, and more links per batch. Stripe processes the card, tax, and the receipt. If the operator switches the server to FastSpring, FastSpring is the seller of record for that checkout instead. We do not receive or store your card number. When the payment provider tells our server that a subscription started or renewed, we store the email address, the subscription id, the plan, and the renewal date. Signing in uses a one-time email link and then a session cookie on this browser. Premium ends when the subscription is canceled, unpaid, or refunded. See the <a href="/refund/">refund policy</a>.</p>
 </div>""", crumb='Privacy')
