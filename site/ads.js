@@ -1,9 +1,11 @@
 /* Adsterra on the downloader pages only.
    Free visitors, and Premium visitors who are over the monthly link cap, see every unit.
    Premium visitors under the cap see one leaderboard, a popunder at most every 48 hours,
-   and the add-link overlay on every second new field.
+   the add-link overlay on every second new field, and the paste overlay on every second Paste click.
    The popunder script is not requested until Download is clicked.
    The add-link overlay is not shown until Add link is clicked.
+   The paste overlay is the same closable interstitial, shown only after the clipboard read has been started.
+   If Add link and Paste both ask while the overlay is already open, it stays one overlay.
    If the account request fails, the visitor is treated as free. */
 window.BMD_ADS = {
   premiumAdRatio: 0.5,
@@ -60,12 +62,13 @@ window.bmdMarkPopunder = function (now) {
   try { localStorage.setItem("bmd-popunder-at", String(now || Date.now())); } catch (e) {}
 };
 
-window.bmdInterstitialAllowed = function () {
+window.bmdInterstitialAllowed = function (kind) {
   if (window.bmdAdAudience !== "reduced") return true;
+  var key = kind === "paste" ? "bmd-paste-ads" : "bmd-add-field-ads";
   var n = 0;
-  try { n = Number(localStorage.getItem("bmd-add-field-ads") || 0); } catch (e) {}
+  try { n = Number(localStorage.getItem(key) || 0); } catch (e) {}
   n += 1;
-  try { localStorage.setItem("bmd-add-field-ads", String(n)); } catch (e) {}
+  try { localStorage.setItem(key, String(n)); } catch (e) {}
   return n % 2 === 0;
 };
 
@@ -148,10 +151,12 @@ window.bmdCloseInterstitial = function () {
   if (slot) slot.textContent = "";
 };
 
-window.bmdShowInterstitial = function () {
-  if (!window.bmdInterstitialAllowed()) return false;
+window.bmdShowInterstitial = function (kind) {
+  var allowed = window.bmdInterstitialAllowed(kind);
   var gate = document.getElementById ? document.getElementById("gate") : null;
   var slot = document.getElementById ? document.getElementById("gate-slot") : null;
+  if (gate && gate.hidden === false) return false;
+  if (!allowed) return false;
   if (!gate || !slot || !document.createElement) return false;
   slot.textContent = "";
   slot.appendChild(window.bmdBannerFrame(window.BMD_ADS.banners.rect));

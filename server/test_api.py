@@ -135,6 +135,29 @@ class ApiTest(unittest.TestCase):
         self.assertIn('https://accountut.com/1/f5c8e8b11980c347a9c91dcd1104da3d', script)
         self.assertIn('https://bellnewyork.org/22/f4491afeec6ac93aa2b253fecfc5afa0', script)
 
+    def test_paste_click_shows_interstitial_after_the_clipboard_read(self):
+        site = os.path.join(os.path.dirname(__file__), '..', 'site')
+        with open(os.path.join(site, 'index.html'), encoding='utf-8') as handle:
+            home = handle.read()
+        start = home.find("paste.addEventListener('click'")
+        end = home.find("remove.addEventListener", start)
+        chunk = home[start:end]
+        read_at = chunk.find('readText()')
+        show_at = chunk.find("bmdShowInterstitial('paste')")
+        self.assertGreater(read_at, -1)
+        self.assertGreater(show_at, read_at)
+        then = chunk.split('.then(function (text)', 1)[1].split('}).catch', 1)[0]
+        self.assertLess(then.find('input.value'), then.find("bmdShowInterstitial('paste')"))
+        self.assertLess(then.find('count()'), then.find("bmdShowInterstitial('paste')"))
+        add = home[home.find("$('add-link').onclick"):home.find("$('go').onclick")]
+        self.assertIn('bmdShowInterstitial()', add)
+        self.assertNotIn("bmdShowInterstitial('paste')", add)
+        with open(os.path.join(site, 'ads.js'), encoding='utf-8') as handle:
+            script = handle.read()
+        self.assertIn('kind === "paste"', script)
+        self.assertIn('bmd-paste-ads', script)
+        self.assertIn('gate.hidden === false', script)
+
     def test_robots_llms_sitemap_and_prices(self):
         site = os.path.join(os.path.dirname(__file__), '..', 'site')
         robots = open(os.path.join(site, 'robots.txt'), encoding='utf-8').read()

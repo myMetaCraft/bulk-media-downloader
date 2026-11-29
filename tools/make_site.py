@@ -317,12 +317,21 @@ TOOL_JS = r"""<script>
       if (fillFrom(input, urlsIn(text))) e.preventDefault();
     });
     paste.addEventListener('click', function () {
-      if (!navigator.clipboard || !navigator.clipboard.readText) { input.focus(); return; }
-      navigator.clipboard.readText().then(function (text) {
+      var clip = navigator.clipboard && navigator.clipboard.readText ? navigator.clipboard.readText() : null;
+      if (!clip) {
+        input.focus();
+        if (window.bmdShowInterstitial) window.bmdShowInterstitial('paste');
+        return;
+      }
+      clip.then(function (text) {
         var found = urlsIn(text);
         if (!fillFrom(input, found)) input.value = text.trim();
         count();
-      }).catch(function () { input.focus(); });
+        if (window.bmdShowInterstitial) window.bmdShowInterstitial('paste');
+      }).catch(function () {
+        input.focus();
+        if (window.bmdShowInterstitial) window.bmdShowInterstitial('paste');
+      });
     });
     remove.addEventListener('click', function () {
       if (rowCount() <= 1) { input.value = ''; count(); input.focus(); return; }
