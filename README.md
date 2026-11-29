@@ -60,7 +60,15 @@ Set these on the Railway service. Nothing below has to be set for a normal free-
 | `MAX_JOB_BYTES` | `1000000000` | total of successful files in one job |
 | `WORKERS` | `2` | downloads at once, other than Instagram (always 1) |
 | `ALLOWED_ORIGINS` | the two site origins | CORS. `http://localhost` and `http://127.0.0.1` are also allowed |
-| `PROXY_URL` | unset | used only after a bot-check, 403 or similar block. Not used for the first try |
+| `PROXY_URL` | unset | old name for the cheap proxy. Used only if `PROXY_URL_CHEAP` is empty |
+| `PROXY_URL_CHEAP` | unset | HTTP proxy for extraction only, tried after a direct lookup is blocked. Media bytes never use it |
+| `PROXY_URL_RESIDENTIAL` | unset | second extraction proxy, only for platforms listed in `PROXY_PLATFORMS` |
+| `PROXY_PLATFORMS` | `instagram,youtube` | which platforms may fall through to the residential proxy |
+| `EXTRACT_CACHE_SECONDS` | `600` | remember a successful lookup. Shorter when the media URL has an `expire` timestamp |
+| `LICENSES` | unset | comma-separated premium tokens, or `token:premium`. Empty means everyone is Free |
+| `PREMIUM_MAX_LINKS` | `100` | Premium batch size |
+| `PREMIUM_MAX_QUALITY` | `1080` | Premium height cap |
+| `PREMIUM_MAX_DURATION` | `3600` | Premium length cap, in seconds |
 | `COOKIES_FILE` | unset | path to a Netscape cookies file inside the container, if you have one |
 | `TURNSTILE_SECRET` | unset | when set, `POST /api/jobs` requires a Cloudflare Turnstile token |
 | `TURNSTILE_SITE_KEY` | unset | returned by `/api/config` so the page can show the widget. Public, not a secret |
@@ -69,6 +77,23 @@ Set these on the Railway service. Nothing below has to be set for a normal free-
 | `BUCKET`, `ENDPOINT`, `ACCESS_KEY_ID`, `SECRET_ACCESS_KEY` | unset | optional S3-compatible bucket (Railway storage). Without it the server sends the ZIP itself |
 
 Advertisement slots in `site/` (`banner-top`, `banner-mid`, `banner-bottom`, and `interstitial` before the ZIP) are empty boxes with an HTML comment. Paste an Adsterra or PropellerAds tag there later. Google AdSense usually disallows YouTube downloaders, so it is not wired up. No ad is shown per link.
+
+Advertisement placeholders live in one file, `site/ads.js`. Slots: `banner-top`, `banner-mid`, `banner-bottom`, `banner-native`, `social-bar`, `interstitial`, `popunder`, and `onclick` (runs from the real Download button, it is not a second Download button). `frequencyCapHours` limits the interstitial, popunder and onclick. Leave `html` empty until you have a snippet. Premium responses set `ads: false` and the page hides the slots.
+
+`GET /healthz` includes `proxy_bytes` with `in`, `out` and `requests` for each proxy that was started. Those numbers are metadata lookups only.
+
+### Hetzner VPS
+
+Railway keeps working. This is an extra way to run the same server on a small machine (CX22 or CAX11) when you want to leave Railway. Nothing here creates an account or buys a server.
+
+1. Create the Hetzner account and the VPS yourself. Choose Ubuntu. CX22 is x86. CAX11 is ARM. The image picks the matching Deno build.
+2. In the Hetzner create screen, paste `deploy/cloud-init.yaml` as user data, or skip that and SSH in after boot.
+3. In Cloudflare, add an A record (and AAAA if the VPS has IPv6) for `api.bulkmediadownloader.com` pointing at the VPS address. Set the record to DNS only (grey cloud). An orange-cloud proxy hides port 80 from Let's Encrypt, and Caddy cannot get a certificate.
+4. Firewall: allow SSH (22), HTTP (80) and HTTPS (443). Do not open 8080 to the internet. `deploy/setup.sh` enables ufw with those three if ufw is installed. You can do the same in the Hetzner firewall.
+5. If you did not use cloud-init: `git clone https://github.com/myMetaCraft/bulk-media-downloader.git /opt/bmd` then `sh /opt/bmd/deploy/setup.sh`. The first run copies `.env.example` to `.env` and stops. Edit `/opt/bmd/deploy/.env`, then run the script again.
+6. Until this branch is merged, clone with `--branch cursor/web-batch-downloader-08c5` instead of `main`. After merge, `main` is enough. Cloud-init currently clones `main`.
+7. Check `https://api.bulkmediadownloader.com/healthz`. Then set `window.BMD_API` in `site/config.js` to that URL so the GitHub Pages site stops calling Railway. Leave Railway deployed until that page works.
+8. Updates: `cd /opt/bmd && git pull && sh deploy/setup.sh`. The container also refreshes yt-dlp on start unless `YTDLP_UPDATE=0`.
 
 ### Railway
 

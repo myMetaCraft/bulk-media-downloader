@@ -4,7 +4,7 @@ Run from anywhere:
     python server/test_api.py
 No network and no yt-dlp download. The real download check is separate.
 """
-import io, json, os, shutil, tempfile, threading, unittest, zipfile
+import io, json, os, shutil, tempfile, threading, time, unittest, zipfile
 from http.server import ThreadingHTTPServer
 
 ROOT = tempfile.mkdtemp(prefix='bmd-test-')
@@ -21,14 +21,16 @@ os.environ.pop('BUCKET', None)
 
 import engine  # noqa: E402
 import extract  # noqa: E402
+import extractcache  # noqa: E402
 import photos  # noqa: E402
+import proxycount  # noqa: E402
 import web  # noqa: E402
 
 ORIG_IMAGES = photos.download_images
 ORIG_PLAN = extract.plan
 
 
-def server_plan(url, quality, photos_too, proxy=None, cookies=None):
+def server_plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
     return {'title': 'clip', 'delivery': 'server', 'assets': [], 'reason': 'test'}
 
 
@@ -57,8 +59,9 @@ class ApiTest(unittest.TestCase):
         photos.download_images = ORIG_IMAGES
         web.SEEN.clear()
         web.JOBS.clear()
-        web.QUEUE['instagram'].clear()
-        web.QUEUE['other'].clear()
+        for kind in ('instagram', 'other'):
+            for level in ('premium', 'free'):
+                web.QUEUE[kind][level].clear()
 
     def test_quality_is_capped_at_720(self):
         self.assertEqual(web.resolve_request({'quality': 'best'}), ('720', False))
@@ -96,6 +99,59 @@ class ApiTest(unittest.TestCase):
         web._run_item(job, job['items'][0], 'other')
         self.assertEqual(calls, [])
         self.assertEqual(job['items'][0]['state'], 'done')
+
+    def test_premium_allows_a_larger_batch_than_free(self):
+        text = '\n'.join(f'https://good.example/p{i}' for i in range(4))
+        with self.assertRaises(ValueError):
+            web.new_job(text, '720', '203.0.113.20', tier='free')
+        jid = web.new_job(text, '1080', '203.0.113.21', tier='premium')
+        self.assertEqual(web.JOBS[jid]['tier'], 'premium')
+        self.assertEqual(web.JOBS[jid]['limits']['max_quality'], 1080)
+        self.assertFalse(web.JOBS[jid]['limits']['ads'])
+
+    def test_unknown_license_is_free(self):
+        self.assertEqual(web.LICENSES.lookup(''), 'free')
+        self.assertEqual(web.LICENSES.lookup('not-a-real-token'), 'free')
+
+    def test_cache_respects_signed_url_expiry(self):
+        soon = int(time.time()) + 80
+        plan = {'assets': [{'upstream': f'https://cdn.example/a.mp4?expire={soon}'}]}
+        ttl = extractcache.ttl_for(plan, 600)
+        self.assertLess(ttl, 80)
+        self.assertGreater(ttl, 15)
+        later = int(time.time()) + 5000
+        long_plan = {'assets': [{'upstream': f'https://cdn.example/a.mp4?expire={later}'}]}
+        self.assertEqual(extractcache.ttl_for(long_plan, 600), 600)
+        cache = extractcache.ExtractCache()
+        key = extractcache.cache_key('https://cdn.example/a', '720', True, 600)
+        cache.put(key, {'delivery': 'direct'}, 0)
+        self.assertIsNone(cache.get(key))
+        cache.put(key, {'delivery': 'direct'}, 30)
+        self.assertEqual(cache.get(key)['delivery'], 'direct')
+
+    def test_counting_proxy_measures_a_forwarded_request(self):
+        import socket
+        upstream = socket.socket()
+        upstream.bind(('127.0.0.1', 0))
+        upstream.listen(1)
+        port = upstream.getsockname()[1]
+
+        def serve():
+            client, _ = upstream.accept()
+            client.recv(65536)
+            client.sendall(b'HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok')
+            client.close()
+
+        threading.Thread(target=serve, daemon=True).start()
+        local, counter = proxycount.start(f'http://127.0.0.1:{port}', 'cheap')
+        host, local_port = local.rsplit(':', 1)
+        sock = socket.create_connection((host.replace('http://', ''), int(local_port)), timeout=5)
+        sock.sendall(b'GET http://example.test/ HTTP/1.1\r\nHost: example.test\r\n\r\n')
+        data = sock.recv(1024)
+        sock.close()
+        self.assertIn(b'200', data)
+        self.assertGreater(counter.snapshot()['out'], 0)
+        self.assertGreater(counter.snapshot()['in'], 0)
 
     def test_direct_when_the_browser_may_read_the_file(self):
         self.assertEqual(extract.classify(True, False, False), 'direct')

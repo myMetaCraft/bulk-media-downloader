@@ -107,13 +107,17 @@ def image_urls(url, proxy=None, cookies=None, limit=40):
     return [line.strip() for line in (result.stdout or '').splitlines() if line.startswith('http')][:limit]
 
 
-def video_choice(url, quality, proxy=None):
+def video_choice(url, quality, proxy=None, match_filter=None):
     """-> (title, single_url or None, needs_server_merge). Raises the yt-dlp error."""
     import engine
     from yt_dlp import YoutubeDL
     item = {'url': url, 'platform': engine.platform(url), 'title': '', 'error': '', 'percent': 0, 'files': []}
-    overrides = {'proxy': proxy} if proxy else None
-    opts = engine._options(quality if quality != 'audio' else 'audio', '/tmp', item, [], engine._Log(item), overrides)
+    overrides = {}
+    if proxy:
+        overrides['proxy'] = proxy
+    if match_filter:
+        overrides['match_filter'] = match_filter
+    opts = engine._options(quality if quality != 'audio' else 'audio', '/tmp', item, [], engine._Log(item), overrides or None)
     opts['skip_download'] = True
     opts['simulate'] = True
     with YoutubeDL(opts) as ydl:
@@ -133,7 +137,7 @@ def video_choice(url, quality, proxy=None):
     return title, media, False
 
 
-def plan(url, quality, photos_too, proxy=None, cookies=None):
+def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
     """-> {title, assets:[{name, upstream, delivery, size}]}. Raises when nothing can be found."""
     title = ''
     assets = []
@@ -150,7 +154,7 @@ def plan(url, quality, photos_too, proxy=None, cookies=None):
         except Exception as error:
             print('images:', type(error).__name__, flush=True)
     try:
-        title, media, needs_server = video_choice(url, quality, proxy)
+        title, media, needs_server = video_choice(url, quality, proxy, match_filter)
     except Exception as error:
         video_error = error
         needs_server = False

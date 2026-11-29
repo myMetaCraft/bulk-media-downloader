@@ -1,0 +1,19 @@
+#cloud-config
+# Paste this as user data when creating the VPS. It clones the repo and starts the stack.
+# It does not create a Hetzner or Cloudflare account.
+package_update: true
+packages:
+  - ca-certificates
+  - curl
+  - git
+  - ufw
+runcmd:
+  - curl -fsSL https://get.docker.com | sh
+  - ufw allow OpenSSH
+  - ufw allow 80/tcp
+  - ufw allow 443/tcp
+  - ufw --force enable
+  - git clone --branch main --depth 1 https://github.com/myMetaCraft/bulk-media-downloader.git /opt/bmd
+  - cp /opt/bmd/deploy/.env.example /opt/bmd/deploy/.env
+  - sh /opt/bmd/deploy/setup.sh
+write_files: []

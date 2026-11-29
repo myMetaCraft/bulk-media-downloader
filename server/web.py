@@ -18,7 +18,10 @@ from urllib.parse import urlparse, quote
 
 import engine
 import extract
+import extractcache
 import photos
+import proxycount
+import tiers
 import updater
 
 
@@ -39,7 +42,16 @@ MAX_JOB_BYTES = _int_env('MAX_JOB_BYTES', 1_000_000_000)
 MAX_QUALITY = _int_env('MAX_QUALITY', 720)
 WORKERS = max(1, _int_env('WORKERS', 2))
 WORK = os.environ.get('WORK_DIR', '/tmp/bmd')
-PROXY_URL = (os.environ.get('PROXY_URL') or '').strip()
+# PROXY_URL is the old name. It is the cheap proxy when PROXY_URL_CHEAP is unset.
+CHEAP_UPSTREAM = (os.environ.get('PROXY_URL_CHEAP') or os.environ.get('PROXY_URL') or '').strip()
+RES_UPSTREAM = (os.environ.get('PROXY_URL_RESIDENTIAL') or '').strip()
+RES_PLATFORMS = {p.strip().lower() for p in os.environ.get('PROXY_PLATFORMS', 'instagram,youtube').split(',') if p.strip()}
+EXTRACT_CACHE_SECONDS = _int_env('EXTRACT_CACHE_SECONDS', 600)
+CHEAP_LOCAL = ''
+RES_LOCAL = ''
+COUNTERS = {}
+LICENSES = tiers.LicenseStore()
+CACHE = extractcache.ExtractCache()
 COOKIES_FILE = (os.environ.get('COOKIES_FILE') or '').strip()
 TURNSTILE_SECRET = (os.environ.get('TURNSTILE_SECRET') or '').strip()
 TURNSTILE_SITE_KEY = (os.environ.get('TURNSTILE_SITE_KEY') or '').strip()
@@ -61,7 +73,7 @@ ACTIVE = ('queued', 'extracting', 'downloading')
 JOBS = {}
 LOCK = threading.Lock()
 SEEN = defaultdict(deque)        # visitor address -> times of their links in the last hour
-QUEUE = {'instagram': deque(), 'other': deque()}
+QUEUE = {kind: {'premium': deque(), 'free': deque()} for kind in ('instagram', 'other')}
 WAKE = threading.Condition()
 
 
@@ -69,14 +81,20 @@ def _cap():
     return MAX_QUALITY if MAX_QUALITY in HEIGHTS else 720
 
 
+def _duration_filter_for(limit):
+    def filt(info, incomplete=False):
+        if info.get('is_live'):
+            return 'Live streams are not downloaded on the website.'
+        dur = info.get('duration') or 0
+        if limit and dur > limit:
+            mins = max(1, int(limit) // 60)
+            return f'This video is longer than {mins} minutes on your plan.'
+        return None
+    return filt
+
+
 def _duration_filter(info, incomplete=False):
-    if info.get('is_live'):
-        return 'Live streams are not downloaded on the free website.'
-    dur = info.get('duration') or 0
-    if dur > MAX_DURATION:
-        mins = max(1, MAX_DURATION // 60)
-        return f'This video is longer than {mins} minutes. The free website stops at that length.'
-    return None
+    return _duration_filter_for(MAX_DURATION)(info, incomplete)
 
 
 engine.EXTRA_OPTS.update({
@@ -92,9 +110,10 @@ if COOKIES_FILE:
         print('COOKIES_FILE is set but the file is missing; continuing without cookies', flush=True)
 
 
-def resolve_request(body):
+def resolve_request(body, max_quality=None):
     """-> (yt-dlp quality, save pictures). Auto keeps the chosen video quality and also saves photos."""
     body = body or {}
+    cap = max_quality if max_quality in HEIGHTS else _cap()
     fmt = str(body.get('format') or '').lower()
     q = str(body.get('quality') or '720').lower()
     pictures = fmt in ('auto', 'photos', 'photo', 'images')
@@ -107,9 +126,9 @@ def resolve_request(body):
         try:
             h = int(q)
         except ValueError:
-            h = _cap()
-    choices = [x for x in HEIGHTS if x <= _cap()] or [360]
-    h = min(h, _cap())
+            h = cap
+    choices = [x for x in HEIGHTS if x <= cap] or [360]
+    h = min(h, cap)
     h = max((x for x in choices if x <= h), default=choices[0])
     return str(h), pictures
 
@@ -182,12 +201,17 @@ def _delete_prefix(prefix):
 
 
 # ------------------------------------------------------------------ jobs
-def new_job(text, quality, who, photos=False):
-    links = engine.links_in(text, limit=MAX_LINKS + 1)
+def _enqueue(kind, tier, pair):
+    QUEUE[kind]['premium' if tier == 'premium' else 'free'].append(pair)
+
+
+def new_job(text, quality, who, photos=False, tier='free'):
+    limits = tiers.limits_for(tier, MAX_LINKS, _cap(), MAX_DURATION)
+    links = engine.links_in(text, limit=limits['max_links'] + 1)
     if not links:
         raise ValueError('No links found. Paste links that start with https://')
-    if len(links) > MAX_LINKS:
-        raise ValueError(f'Up to {MAX_LINKS} links at once. Split them into smaller batches.')
+    if len(links) > limits['max_links']:
+        raise ValueError(f'Up to {limits["max_links"]} links at once on the {limits["name"]} plan.')
     now = time.time()
     with LOCK:
         seen = SEEN[who]
@@ -199,7 +223,8 @@ def new_job(text, quality, who, photos=False):
         jid = uuid.uuid4().hex[:16]
         folder = os.path.join(WORK, jid)
         os.makedirs(folder, exist_ok=True)
-        job = {'id': jid, 'created': now, 'expires': now + KEEP, 'quality': quality, 'photos': bool(photos), 'folder': folder,
+        job = {'id': jid, 'created': now, 'expires': now + KEEP, 'quality': quality, 'photos': bool(photos),
+               'tier': limits['name'], 'limits': limits, 'folder': folder,
                'done': False, 'zip': None, 'zip_error': None, 'bytes': 0,
                'items': [{'n': i, 'url': u, 'platform': engine.platform(u), 'state': 'queued', 'percent': 0,
                           'title': '', 'files': [], 'links': [], 'assets': [], 'delivery': '',
@@ -207,27 +232,67 @@ def new_job(text, quality, who, photos=False):
                          for i, u in enumerate(links)]}
         JOBS[jid] = job
         for it in job['items']:
-            QUEUE['instagram' if it['platform'] == 'instagram' else 'other'].append((jid, it['n']))
+            _enqueue('instagram' if it['platform'] == 'instagram' else 'other', job['tier'], (jid, it['n']))
     with WAKE:
         WAKE.notify_all()
     return jid
 
 
 def _next(kind):
-    """The next item of this kind that may run now (items waiting for a retry stay in line)."""
+    """Premium jobs go first. Items waiting for a retry stay in their own line."""
     with LOCK:
-        q = QUEUE[kind]
-        for _ in range(len(q)):
-            jid, n = q.popleft()
-            job = JOBS.get(jid)
-            if not job:
-                continue
-            it = job['items'][n]
-            if it['not_before'] > time.time():
-                q.append((jid, n))
-                continue
-            return job, it
+        for level in ('premium', 'free'):
+            q = QUEUE[kind][level]
+            for _ in range(len(q)):
+                jid, n = q.popleft()
+                job = JOBS.get(jid)
+                if not job:
+                    continue
+                it = job['items'][n]
+                if it['not_before'] > time.time():
+                    q.append((jid, n))
+                    continue
+                return job, it
     return None
+
+
+def _local_proxy(tier):
+    if tier == 'cheap':
+        return CHEAP_LOCAL or None
+    if tier == 'residential':
+        return RES_LOCAL or None
+    return None
+
+
+def _advance_proxy(it):
+    """Cheap proxy first. Residential only for platforms named in PROXY_PLATFORMS."""
+    tier = it.get('proxy_tier')
+    platform = (it.get('platform') or '').lower()
+    if tier is None and CHEAP_LOCAL:
+        it['proxy_tier'] = 'cheap'
+        return True
+    if platform in RES_PLATFORMS and RES_LOCAL and tier != 'residential':
+        it['proxy_tier'] = 'residential'
+        return True
+    return False
+
+
+def _log_proxy(tier):
+    counter = COUNTERS.get(tier or '')
+    if not counter:
+        return
+    snap = counter.snapshot()
+    print(f"proxy {tier} bytes_in={snap['in']} bytes_out={snap['out']} requests={snap['requests']}", flush=True)
+
+
+def _boot_proxies():
+    global CHEAP_LOCAL, RES_LOCAL
+    if CHEAP_UPSTREAM:
+        CHEAP_LOCAL, COUNTERS['cheap'] = proxycount.start(CHEAP_UPSTREAM, 'cheap')
+        print('cheap proxy counter on', CHEAP_LOCAL, flush=True)
+    if RES_UPSTREAM:
+        RES_LOCAL, COUNTERS['residential'] = proxycount.start(RES_UPSTREAM, 'residential')
+        print('residential proxy counter on', RES_LOCAL, flush=True)
 
 
 def _asset_url(job, it, index, asset):
@@ -254,17 +319,26 @@ def _run_item(job, it, kind):
     sub = os.path.join(job['folder'], f"{it['n'] + 1:02d}")
     shutil.rmtree(sub, ignore_errors=True)
     os.makedirs(sub, exist_ok=True)
-    proxy = PROXY_URL if it.get('use_proxy') and PROXY_URL else None
+    limits = job.get('limits') or tiers.limits_for('free', MAX_LINKS, _cap(), MAX_DURATION)
+    proxy = _local_proxy(it.get('proxy_tier'))
+    filt = _duration_filter_for(limits['max_duration'])
+    key = extractcache.cache_key(it['url'], job['quality'], job.get('photos'), limits['max_duration'])
     try:
         if kind == 'instagram':
             time.sleep(1.5)
-        chosen = extract.plan(it['url'], job['quality'], job.get('photos'), proxy, COOKIES_FILE or None)
+        chosen = None if proxy else CACHE.get(key)
+        if chosen:
+            it['cached'] = True
+        else:
+            chosen = extract.plan(it['url'], job['quality'], job.get('photos'), proxy, COOKIES_FILE or None, filt)
+            CACHE.put(key, chosen, extractcache.ttl_for(chosen, EXTRACT_CACHE_SECONDS))
+            _log_proxy(it.get('proxy_tier'))
         if chosen.get('title'):
             it['title'] = chosen['title']
         it['delivery'] = chosen['delivery']
         it['assets'] = chosen.get('assets') or []
         if chosen['delivery'] in ('server', 'mixed') or chosen.get('server_video'):
-            _download_on_server(job, it, sub, proxy)
+            _download_on_server(job, it, sub, filt)
         if it.get('assets') or it.get('files'):
             _publish_assets(job, it)
             it['state'], it['percent'], it['error'] = 'done', 100, ''
@@ -273,17 +347,18 @@ def _run_item(job, it, kind):
     except Exception as e:
         msg = engine.friendly(e)
         raw = str(e)
-        if PROXY_URL and not it.get('use_proxy') and (_blocked(raw) or _blocked(msg)):
-            it['use_proxy'] = True
+        if _blocked(raw) or _blocked(msg):
+            if not _advance_proxy(it):
+                raise
             it['files'] = []
             it['assets'] = []
             it['state'], it['error'], it['percent'] = 'queued', '', 0
             shutil.rmtree(sub, ignore_errors=True)
             with LOCK:
-                QUEUE[kind].append((job['id'], it['n']))
+                _enqueue(kind, job.get('tier') or 'free', (job['id'], it['n']))
             with WAKE:
                 WAKE.notify_all()
-            print('proxy fallback for', it['platform'], flush=True)
+            print('proxy fallback for', it['platform'], it.get('proxy_tier'), flush=True)
             return
         if any(w in msg.lower() for w in RATE_WORDS) and it['tries'] < len(RETRY_AFTER):
             it['not_before'] = time.time() + RETRY_AFTER[it['tries']]
@@ -292,7 +367,7 @@ def _run_item(job, it, kind):
             it['assets'] = []
             it['state'], it['error'] = 'queued', 'The site is busy; trying again in a minute.'
             with LOCK:
-                QUEUE[kind].append((job['id'], it['n']))
+                _enqueue(kind, job.get('tier') or 'free', (job['id'], it['n']))
             with WAKE:
                 WAKE.notify_all()
             return
@@ -300,10 +375,10 @@ def _run_item(job, it, kind):
         print('failed:', it['url'], '->', raw[:300], flush=True)
 
 
-def _download_on_server(job, it, sub, proxy):
-    """Merge or MP3. Picture URLs already on the item stay direct or tunneled."""
+def _download_on_server(job, it, sub, match_filter):
+    """Merge or MP3 on this machine, with no proxy. Pictures already extracted stay direct or tunneled."""
     it['state'] = 'downloading'
-    overrides = {'proxy': proxy} if proxy else None
+    overrides = {'match_filter': match_filter} if match_filter else None
     err = None
     try:
         engine._download(it, job['quality'], sub, overrides)
@@ -311,7 +386,7 @@ def _download_on_server(job, it, sub, proxy):
         err = error
     files = [f for f in it.get('files') or [] if os.path.isfile(f) and not _still_frame(f)]
     if job.get('photos') and not any(a.get('upstream') for a in it.get('assets') or []):
-        images = photos.download_images(it['url'], sub, proxy=proxy, cookies=COOKIES_FILE or None)
+        images = photos.download_images(it['url'], sub, proxy=None, cookies=COOKIES_FILE or None)
         files = [f for f in files if not photos.is_image(f)] + images
     kept, skipped = [], False
     for path in files:
@@ -476,19 +551,29 @@ def public(job):
                       for it in job['items']]}
 
 
-def config_public():
-    cap = _cap()
+def config_public(limits=None):
+    limits = limits or tiers.limits_for('free', MAX_LINKS, _cap(), MAX_DURATION)
+    cap = limits['max_quality'] if limits['max_quality'] in HEIGHTS else _cap()
     return {
-        'max_links': MAX_LINKS,
+        'tier': limits['name'],
+        'ads': limits['ads'],
+        'priority': limits['priority'],
+        'price': limits.get('price') or '0',
+        'max_links': limits['max_links'],
         'max_quality': str(cap),
         'qualities': [str(h) for h in HEIGHTS if h <= cap],
-        'max_duration_seconds': MAX_DURATION,
+        'max_duration_seconds': limits['max_duration'],
         'max_file_bytes': MAX_FILE_BYTES,
         'max_job_bytes': MAX_JOB_BYTES,
         'keep_seconds': KEEP,
         'links_per_hour': LINKS_PER_HOUR,
         'turnstile_site_key': TURNSTILE_SITE_KEY or None,
         'turnstile_required': bool(TURNSTILE_SECRET),
+        'plans': {
+            'free': {'price': '0', 'max_links': MAX_LINKS, 'max_quality': _cap(), 'max_duration': MAX_DURATION, 'ads': True},
+            'premium': {'price': '4.99', 'max_links': tiers.PREMIUM['max_links'], 'max_quality': tiers.PREMIUM['max_quality'],
+                        'max_duration': tiers.PREMIUM['max_duration'], 'ads': False},
+        },
     }
 
 
@@ -544,7 +629,7 @@ class H(BaseHTTPRequestHandler):
             self.send_header('Access-Control-Allow-Origin', origin)
             self.send_header('Vary', 'Origin')
             self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
-            self.send_header('Access-Control-Allow-Headers', 'Content-Type')
+            self.send_header('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-License')
             self.send_header('Access-Control-Max-Age', '600')
 
     def send_json(self, code, body):
@@ -556,6 +641,10 @@ class H(BaseHTTPRequestHandler):
         self.send_header('Content-Length', str(len(data)))
         self.end_headers()
         self.wfile.write(data)
+
+    def _limits(self):
+        tier = LICENSES.lookup(tiers.token_from_headers(self.headers))
+        return tiers.limits_for(tier, MAX_LINKS, _cap(), MAX_DURATION)
 
     def who(self):
         fwd = self.headers.get('X-Forwarded-For', '')
@@ -574,9 +663,10 @@ class H(BaseHTTPRequestHandler):
             except Exception:
                 __version__ = '?'
             return self.send_json(200, {'ok': True, 'yt_dlp': __version__, 'deno': bool(engine._tool('deno')),
-                                        'bucket': bool(_s3), 'jobs': len(JOBS)})
+                                        'bucket': bool(_s3), 'jobs': len(JOBS),
+                                        'proxy_bytes': {name: counter.snapshot() for name, counter in COUNTERS.items()}})
         if path == '/api/config':
-            return self.send_json(200, config_public())
+            return self.send_json(200, config_public(self._limits()))
         m = re.fullmatch(r'/api/jobs/([0-9a-f]{16})', path)
         if m:
             job = JOBS.get(m.group(1))
@@ -621,15 +711,8 @@ class H(BaseHTTPRequestHandler):
         headers = {'User-Agent': extract.UA}
         if asset.get('referer'):
             headers['Referer'] = asset['referer']
-        proxy = PROXY_URL if job['items'][n].get('use_proxy') and PROXY_URL else None
         try:
-            if proxy:
-                # A tunneled URL was extracted through the proxy, so the bytes must use it too.
-                import urllib.request as _req
-                opener = _req.build_opener(_req.ProxyHandler({'http': proxy, 'https': proxy}))
-                response = opener.open(_req.Request(upstream, headers=headers), timeout=60)
-            else:
-                response = urllib.request.urlopen(urllib.request.Request(upstream, headers=headers), timeout=60)
+            response = urllib.request.urlopen(urllib.request.Request(upstream, headers=headers), timeout=60)
         except Exception as error:
             print('tunnel:', type(error).__name__, flush=True)
             return self.send_json(502, {'error': 'The file could not be streamed. Try again.'})
@@ -708,8 +791,9 @@ class H(BaseHTTPRequestHandler):
             turned = verify_turnstile(body.get('turnstile'), self.who())
             if turned:
                 return self.send_json(403, {'error': turned})
-            quality, save_photos = resolve_request(body)
-            return self.send_json(200, {'id': new_job(str(body.get('text', '')), quality, self.who(), save_photos)})
+            limits = self._limits()
+            quality, save_photos = resolve_request(body, limits['max_quality'])
+            return self.send_json(200, {'id': new_job(str(body.get('text', '')), quality, self.who(), save_photos, limits['name'])})
         except PermissionError as e:
             return self.send_json(429, {'error': str(e)})
         except ValueError as e:
@@ -720,6 +804,7 @@ def main():
     shutil.rmtree(WORK, ignore_errors=True)
     os.makedirs(WORK, exist_ok=True)
     print('checking yt-dlp...', flush=True)
+    _boot_proxies()
     updater.update()
     for kind, n in (('instagram', 1), ('other', WORKERS)):
         for _ in range(n):
@@ -729,7 +814,8 @@ def main():
     port = int(os.environ.get('PORT', '8080'))
     print(f'web downloader on {port}; bucket: {BUCKET or "none"}; '
           f'quality cap { _cap() }p; duration {MAX_DURATION}s; workers {WORKERS}+1 instagram; '
-          f'proxy: {"on" if PROXY_URL else "off"}; turnstile: {"on" if TURNSTILE_SECRET else "off"}', flush=True)
+          f'proxy cheap: {"on" if CHEAP_UPSTREAM else "off"}; residential: {"on" if RES_UPSTREAM else "off"}; '
+          f'turnstile: {"on" if TURNSTILE_SECRET else "off"}', flush=True)
     ThreadingHTTPServer(('0.0.0.0', port), H).serve_forever()
 
 

@@ -79,6 +79,14 @@ footer a{color:var(--muted)}
 .badge.p{background:#fff4c8;color:#6a4e00}
 .plat p{margin:8px 0 0;color:var(--muted);font-size:14px}
 .ad-slot .ad-placeholder{padding:28px 12px}
+.social-bar{position:sticky;bottom:0;z-index:30;margin:18px 0 0;min-height:52px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:20px 0 28px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.plan h2{margin:0 0 8px;font-size:28px}
+.plan.featured{border-color:var(--cobalt);box-shadow:0 0 0 1px var(--cobalt)}
+.plan .price{font:750 36px/1 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;margin:8px 0}
+.plan button[disabled]{background:#9aa7bd;color:#fff;border:0;border-radius:12px;padding:12px 18px;font:650 16px/1 system-ui,sans-serif}
+html.no-ads .ad-slot,html.no-ads .social-bar,html.no-ads .ad-interstitial{display:none !important}
 .ad-interstitial{position:fixed;inset:0;background:rgba(14,27,46,.55);display:grid;place-items:center;z-index:50;padding:18px}
 .ad-interstitial[hidden]{display:none}
 .ad-card{background:#fff;border-radius:16px;padding:18px;max-width:420px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.2)}
@@ -208,6 +216,10 @@ TOOL_JS = r"""<script>
     });
   }
   function call(path, opt) {
+    opt = opt || {};
+    var headers = opt.headers || {};
+    try { var key = localStorage.getItem('bmd-license'); if (key) headers.Authorization = 'Bearer ' + key; } catch (e) {}
+    opt.headers = headers;
     return once(base, path, opt).catch(function (e) {
       if (canFallback && base !== FALLBACK && e instanceof TypeError) {
         base = FALLBACK; canFallback = false;
@@ -343,7 +355,15 @@ TOOL_JS = r"""<script>
     if (job.done && (job.client_zip || job.zip)) {
       var z = el('div', 'zip'), b = el('button', '', t('zip_btn'));
       b.type = 'button';
-      b.onclick = function () { pendingZip = 'client'; $('gate').hidden = false; $('gate-go').focus(); };
+      b.onclick = function () {
+        pendingZip = 'client';
+        var ads = window.BMD_ADS || {}, slot = (ads.slots || {}).interstitial || {};
+        if (slot.html && window.bmdAdCapOk && !window.bmdAdCapOk()) { buildClientZip(); return; }
+        var box = document.querySelector('[data-ad="interstitial"]');
+        if (slot.html && box && window.bmdMountAd) window.bmdMountAd(box, slot.html);
+        if (slot.html && window.bmdAdMark) window.bmdAdMark();
+        $('gate').hidden = false; $('gate-go').focus();
+      };
       z.append(b);
       z.append(el('span', '', ok + ' ' + t('of') + ' ' + job.items.length + ' ' + t('downloaded_hour')));
       box.append(z);
@@ -381,6 +401,7 @@ TOOL_JS = r"""<script>
   $('go').onclick = function () {
     $('err').textContent = ''; clearTimeout(timer);
     if (turnstileKey && !token()) { $('err').textContent = t('turnstile_wait'); return; }
+    if (window.bmdFireAd) { window.bmdFireAd('onclick'); window.bmdFireAd('popunder'); }
     $('go').disabled = true;
     var body = {text: $('links').value, format: $('format').value, quality: $('quality').value, turnstile: token()};
     call('/api/jobs', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)})
@@ -417,6 +438,8 @@ TOOL_JS = r"""<script>
       $('turnstile').hidden = false;
       $('turnstile').appendChild(w);
     }
+    if (cfg.ads === false) document.documentElement.classList.add('no-ads');
+    if (cfg.max_duration_seconds) window.BMD_MAX_DURATION = cfg.max_duration_seconds;
     count();
   }).catch(function () {});
   syncFormat();
@@ -427,8 +450,9 @@ TOOL_JS = r"""<script>
 PAGES = {}
 
 
-def page(slug, title, description, h1, body, faq=None, crumb=None, tool=False):
-    PAGES[slug] = dict(title=title, description=description, h1=h1, body=body, faq=faq or [], crumb=crumb, tool=tool)
+def page(slug, title, description, h1, body, faq=None, crumb=None, tool=False, howto=None, canonical=None):
+    PAGES[slug] = dict(title=title, description=description, h1=h1, body=body, faq=faq or [], crumb=crumb, tool=tool,
+                       howto=howto, canonical=canonical)
 
 
 def esc(s):
@@ -502,6 +526,18 @@ def render(slug, p):
         import re
         ld.append({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
             {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': re.sub('<[^>]+>', '', a)}} for q, a in p['faq']]})
+    if p.get('tool'):
+        steps = p.get('howto') or [
+            ('Copy the links', 'On the site the video is on, use Share and Copy link.'),
+            ('Paste up to 33 links', 'Paste one link per line, or a whole message.'),
+            ('Download one ZIP', 'Choose Auto, MP4, or MP3. Your browser saves the ZIP.'),
+        ]
+        ld.append({'@context': 'https://schema.org', '@type': 'HowTo', 'name': p['h1'] or p['title'],
+                   'step': [{'@type': 'HowToStep', 'position': i, 'name': name, 'text': text} for i, (name, text) in enumerate(steps, 1)]})
+        ld.append({'@context': 'https://schema.org', '@type': 'WebApplication', 'name': NAME, 'url': DOMAIN + '/',
+                   'applicationCategory': 'MultimediaApplication', 'browserRequirements': 'Requires JavaScript',
+                   'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
+                   'description': p['description']})
     if p['crumb']:
         ld.append({'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': NAME, 'item': DOMAIN + '/'},
@@ -521,7 +557,7 @@ def render(slug, p):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(p['title'])}</title>
 <meta name="description" content="{esc(p['description'])}">
-<link rel="canonical" href="{url}">
+<link rel="canonical" href="{p.get('canonical') or url}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{NAME}">
@@ -540,7 +576,7 @@ def render(slug, p):
 </head>
 <body class="{'sub' if p['crumb'] else 'home'}">
 <div class="wrap">
-<header class="top"><a class="brand" href="/"><img src="/icon-512.png" alt="" width="32" height="32">{NAME}</a><nav aria-label="Downloaders">{nav}</nav></header>
+<header class="top"><a class="brand" href="/"><img src="/icon-512.png" alt="" width="32" height="32">{NAME}</a><nav aria-label="Downloaders">{nav}<a href="/pricing/">Pricing</a></nav></header>
 {crumbs}
 <main>
 {top}
@@ -548,14 +584,58 @@ def render(slug, p):
 {mid}
 {faq_en}
 {bottom}
+<div class="ad-slot social-bar" data-ad="social-bar"><div class="ad-placeholder" data-i18n="ad_label">Social bar</div></div>
 <section class="end"><h2 data-i18n="{end_key}">{end_fallback}</h2><a class="btn" data-i18n="end_btn" href="{DOWNLOAD}">Get the free Windows app</a></section>
 </main>
 <footer>
-<nav><a href="/" data-i18n="nav_home">Home</a>{nav}<a href="/privacy/" data-i18n="nav_privacy">Privacy</a><a href="/terms/" data-i18n="nav_terms">Terms</a></nav>
+<nav><a href="/" data-i18n="nav_home">Home</a>{nav}<a href="/pricing/">Pricing</a><a href="/instagram-downloader/">Instagram</a><a href="/tiktok-downloader/">TikTok</a><a href="/youtube-downloader/">YouTube</a><a href="/twitter-downloader/">X</a><a href="/pinterest-downloader/">Pinterest</a><a href="/privacy/" data-i18n="nav_privacy">Privacy</a><a href="/terms/" data-i18n="nav_terms">Terms</a></nav>
 <p data-i18n="footer_note">Download only what you created or have permission to use. {NAME} is not affiliated with Instagram, Meta, TikTok, YouTube, X or Facebook; their names are used only to say which links the site reads.</p>
 </footer>
 </div>
 <script src="/config.js"></script>
+<script src="/ads.js"></script>
+<script>
+(function () {{
+  function spec(name) {{
+    var ads = window.BMD_ADS || {{}};
+    return (ads.slots || {{}})[name] || {{enabled: true, html: ''}};
+  }}
+  function mount(el, html) {{
+    el.innerHTML = html;
+    el.querySelectorAll('script').forEach(function (old) {{
+      var s = document.createElement('script');
+      Array.prototype.forEach.call(old.attributes, function (a) {{ s.setAttribute(a.name, a.value); }});
+      s.text = old.text;
+      old.replaceWith(s);
+    }});
+  }}
+  window.bmdAdCapOk = function () {{
+    var hours = Number((window.BMD_ADS || {{}}).frequencyCapHours || 0);
+    if (!hours) return true;
+    try {{
+      var last = Number(localStorage.getItem('bmd-ad-cap') || 0);
+      return !last || (Date.now() - last) > hours * 3600000;
+    }} catch (e) {{ return true; }}
+  }};
+  window.bmdAdMark = function () {{ try {{ localStorage.setItem('bmd-ad-cap', String(Date.now())); }} catch (e) {{}} }};
+  window.bmdMountAd = mount;
+  window.bmdFireAd = function (name) {{
+    if (document.documentElement.classList.contains('no-ads')) return;
+    var slot = spec(name);
+    if (!slot.enabled || !slot.html || !window.bmdAdCapOk()) return;
+    window.bmdAdMark();
+    var box = document.createElement('div');
+    box.hidden = true;
+    document.body.appendChild(box);
+    mount(box, slot.html);
+  }};
+  document.querySelectorAll('[data-ad]').forEach(function (el) {{
+    var slot = spec(el.getAttribute('data-ad'));
+    if (slot.enabled && slot.html) mount(el, slot.html);
+    if (slot.enabled === false) el.hidden = true;
+  }});
+}})();
+</script>
 {i18n_script()}
 {TOOL_JS if p.get('tool') else ''}
 </body>
@@ -570,13 +650,13 @@ def plat(name, blurb, kinds, href=None):
     return f'<div class="plat"><h3>{name}</h3><div class="badges">{badges}</div><p>{blurb}</p>{more}</div>'
 
 
-page('/', 'Bulk Media Downloader: Free Bulk Video & Photo Downloader',
-     'Paste up to 33 links from YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit and more. Download videos and photos as one ZIP.',
-     'Paste 33 links. Get one ZIP.', f"""
+page('/', 'Bulk Video Downloader: Download Multiple Videos at Once',
+     'Download multiple videos at once. Paste up to 33 YouTube, Instagram, TikTok, X, or Pinterest links and save one ZIP. Free YouTube to MP4, up to 720p.',
+     'Bulk video downloader', f"""
 <section class="hero">
   <div>
-    <h1>Paste 33 links. <span class="m">Get one ZIP.</span></h1>
-    <p class="lead">Download public videos and photos from YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion and more, many at once. You get one ZIP on your device.</p>
+    <h1>Bulk video downloader. <span class="m">Many links, one ZIP.</span></h1>
+    <p class="lead">Download multiple videos at once from YouTube, Instagram, TikTok, X, and Pinterest. Paste up to 33 public links and save MP4, MP3, or photos on your device.</p>
     <p class="small">Free, no account. On the website, video is up to 720p and about 10 minutes. Need 100 links or 4K? Get the <a href="{DOWNLOAD}">free Windows app</a>.</p>
   </div>
   {TOOL}
@@ -591,15 +671,15 @@ page('/', 'Bulk Media Downloader: Free Bulk Video & Photo Downloader',
 <h2 id="platforms">Supported platforms</h2>
 <p class="lead">A badge is shown only where this server actually downloads that kind of file. Video uses yt-dlp. Photos use gallery-dl, plus the picture extractors already built for Instagram and TikTok.</p>
 <div class="platforms">
-{plat('YouTube', 'Videos and Shorts, up to 720p or MP3.', ['Video'], '/youtube-video-downloader/')}
-{plat('Instagram', 'Reels, video posts, single photos and carousel slides.', ['Video', 'Photo'], '/instagram-reels-downloader/')}
-{plat('TikTok', 'Videos and photo slideshows.', ['Video', 'Photo'], '/tiktok-downloader/')}
-{plat('Facebook', 'Public videos and photo posts.', ['Video', 'Photo'])}
-{plat('X', 'Videos and images on public posts.', ['Video', 'Photo'])}
-{plat('Pinterest', 'Pins with a picture, a carousel, or a video.', ['Video', 'Photo'])}
-{plat('Reddit', 'Videos, images and galleries.', ['Video', 'Photo'])}
-{plat('Vimeo', 'Public videos.', ['Video'])}
-{plat('Dailymotion', 'Public videos.', ['Video'])}
+{plat('YouTube', 'Videos and Shorts as MP4, up to 720p, or MP3.', ['Video'], '/youtube-downloader/')}
+{plat('Instagram', 'Reels, video posts, single photos and carousel slides.', ['Video', 'Photo'], '/instagram-downloader/')}
+{plat('TikTok', 'Videos, usually without the watermark, and photo slideshows.', ['Video', 'Photo'], '/tiktok-downloader/')}
+{plat('Facebook', 'Public videos and photo posts.', ['Video', 'Photo'], '/facebook-downloader/')}
+{plat('X', 'Videos and images on public posts.', ['Video', 'Photo'], '/twitter-downloader/')}
+{plat('Pinterest', 'Pins with a picture, a carousel, or a video.', ['Video', 'Photo'], '/pinterest-downloader/')}
+{plat('Reddit', 'Videos, images and galleries.', ['Video', 'Photo'], '/reddit-downloader/')}
+{plat('Vimeo', 'Public videos.', ['Video'], '/vimeo-downloader/')}
+{plat('Dailymotion', 'Public videos.', ['Video'], '/dailymotion-downloader/')}
 {plat('Other sites', 'Imgur, Flickr, Tumblr and other links yt-dlp or gallery-dl can read.', ['Video', 'Photo'])}
 </div>
 <h2>Why Bulk Media Downloader</h2>
@@ -677,10 +757,10 @@ platform_page('/instagram-photo-downloader/', 'Instagram photos',
                ('Can I download photos from a private account?', 'No. Only posts anyone can see without logging in.')])
 
 platform_page('/tiktok-downloader/', 'TikTok',
-              'TikTok Downloader: Bulk Download TikTok Videos for Free',
-              'Download many public TikTok videos at once. Paste the links, press Download and get every TikTok as MP4 in one folder or ZIP. Free Windows app, no account.',
-              'TikTok downloader for <span class="m">many videos at once</span>',
-              'Paste a list of TikTok links and get every video as an MP4 file. No account and no ads, and no pasting links one by one into a website.',
+              'TikTok Downloader Without Watermark: Many Videos at Once',
+              'Download TikTok videos without the watermark when TikTok serves that file. Paste up to 33 links and save MP4 or a photo slideshow in one ZIP.',
+              'TikTok downloader <span class="m">without a watermark</span>',
+              'Paste TikTok links and save each public video as MP4. The extractor asks TikTok for the player file, which is usually the copy without the watermark.',
               'In TikTok, tap Share on a video, then Copy link. Short links like vm.tiktok.com work too.',
               """<h2>What you get</h2>
 <p>Each TikTok is saved as an MP4 file named after the creator and the caption, up to 720p on the website. Choose Audio (MP3) if you only need the sound. A link that fails is listed in the ZIP and the rest of the batch goes on.</p>
@@ -724,6 +804,198 @@ platform_page('/youtube-video-downloader/', 'YouTube videos',
               [('Can I download YouTube videos in 4K?', 'Not on the website: video there stops at 720p. The Windows app can save 4K when the video has it.'),
                ('Can I download YouTube as MP3?', 'Yes. Choose Audio (MP3) as the format.'),
                ('Does a playlist link download the whole playlist?', 'A link to one video in a playlist downloads that video only.')])
+
+# ------------------------------------------------------------------ keyword landings
+def landing(slug, crumb, title, description, h1, lead, body_html, faq, howto):
+    page(slug, title, description, h1, f"""
+<h1>{h1}</h1>
+<p class="lead">{lead}</p>
+{TOOL}
+<div class="prose">{body_html}</div>
+<p class="note">Download only what you made or have the right to save. Private posts and posts that need a login cannot be downloaded. See the <a href="/terms/">terms</a>.</p>
+""", faq=faq, crumb=crumb, tool=True, howto=howto)
+
+
+landing('/instagram-downloader/', 'Instagram downloader',
+        'Instagram Downloader: Reels, Videos and Photo Carousels',
+        'Instagram downloader for public Reels, video posts and photo carousels. Paste up to 33 links and save one ZIP. No login.',
+        'Instagram downloader for <span class="m">Reels and carousels</span>',
+        'Save public Instagram Reels, video posts and every slide of a photo carousel. Paste the links once, then download one ZIP.',
+        """<h2>What you can save</h2>
+<p>A Reel or video post is saved as MP4, up to 720p on the free site. A photo post or carousel is saved as pictures, one file per slide. Choose Audio (MP3) if you only want the sound of a Reel.</p>
+<p>Instagram often hides posts from servers that are not logged in. When that happens the row shows the reason and the rest of the batch continues. This page never asks for your Instagram password.</p>
+<h2>How to copy a link</h2>
+<p>Open the Reel or post, tap the paper plane or the three dots, then Copy link. Short links and full instagram.com links both work.</p>""",
+        [('Does it download Instagram photos?', 'Yes. Public photo posts and carousel slides are saved as pictures.'),
+         ('Do I need to log in?', 'No. Only posts that anyone can open without an account can be saved.'),
+         ('How many links at once?', 'Up to 33 on the free site.')],
+        [('Copy the Instagram link', 'Use Share or the three dots, then Copy link.'),
+         ('Paste up to 33 links', 'Paste them into the box on this page.'),
+         ('Download the ZIP', 'Leave Auto selected so videos and photos both save.')])
+
+landing('/youtube-downloader/', 'YouTube downloader',
+        'YouTube to MP4: Download Videos and Shorts in Bulk',
+        'YouTube to MP4 for many videos at once. Paste up to 33 links and save MP4 up to 720p, or MP3. One ZIP in your browser.',
+        'YouTube to MP4, <span class="m">many videos at once</span>',
+        'Turn a list of YouTube links into MP4 files, or keep only the audio as MP3. Shorts and normal videos use the same box.',
+        """<h2>What you can save</h2>
+<p>On the free site each video is capped at 720p and about 10 minutes. YouTube keeps picture and sound apart on many videos, so those are joined into one MP4 before you download them. A link that points at one video inside a playlist saves that video only.</p>
+<p>YouTube often asks a server to prove it is not a bot. When that happens the row shows the error and the other links still finish. Age-restricted videos need a login and are skipped.</p>
+<h2>Shorts</h2>
+<p>Shorts stay vertical. For a page that talks only about Shorts, see the <a href="/youtube-shorts-downloader/">YouTube Shorts downloader</a>.</p>""",
+        [('Can I download YouTube as MP4?', 'Yes. Choose Video (MP4) or leave Auto selected. Free downloads are up to 720p.'),
+         ('Can I download YouTube as MP3?', 'Yes. Choose Audio (MP3).'),
+         ('Why do some videos fail?', 'YouTube may block the server, or the video may be private, age-restricted, or longer than the free limit.')],
+        [('Copy the YouTube link', 'Use Share, then Copy link. youtu.be links work.'),
+         ('Paste the list', 'One link per line, up to 33.'),
+         ('Save MP4 or MP3', 'Pick the format and download one ZIP.')])
+
+landing('/twitter-downloader/', 'Twitter video downloader',
+        'Twitter Video Downloader and X Image Saver',
+        'Twitter video downloader for public posts on X. Save the video as MP4 or the images from a post. Paste up to 33 links.',
+        'Twitter video downloader for <span class="m">public posts on X</span>',
+        'Paste a link from X, formerly Twitter. A public video is saved as MP4. Images on the post are saved as pictures.',
+        """<h2>What you can save</h2>
+<p>Video posts become MP4 files, up to 720p on the free site. Image posts and pictures attached to a post are saved one file each. Protected accounts and posts that only show to logged-in people cannot be saved, because this site never logs in.</p>
+<p>Copy the link from Share on the post. Both x.com and twitter.com links are accepted.</p>""",
+        [('Does it work on X and Twitter links?', 'Yes. x.com and twitter.com links to a public post are the same kind of link here.'),
+         ('Can I save images from a post?', 'Yes. Auto mode saves pictures as well as video when the post has them.'),
+         ('What if the post has no video?', 'An image post still saves the pictures. A text-only post has nothing to download.')],
+        [('Copy the post link', 'Tap Share on the X post, then Copy link.'),
+         ('Paste it with your other links', 'Up to 33 links in one batch.'),
+         ('Download', 'Auto keeps the video, the images, or both.')])
+
+landing('/pinterest-downloader/', 'Pinterest downloader',
+        'Pinterest Downloader: Save Pins, Images and Videos',
+        'Pinterest downloader for public pins. Save the picture, a carousel, or the video as MP4. Paste up to 33 pin links.',
+        'Pinterest downloader for <span class="m">pins and videos</span>',
+        'Paste pin links and save the image, each slide of a carousel, or the video on the pin.',
+        """<h2>What you can save</h2>
+<p>An image pin is saved as a picture. A carousel pin is saved as one picture per slide. A video pin is saved as MP4, up to 720p on the free site. Idea pins that Pinterest only shows to logged-in visitors cannot be saved.</p>
+<p>Open the pin, tap Share, and copy the link. Short pin.it links work too.</p>""",
+        [('Can I download a Pinterest video?', 'Yes, when the pin has a public video.'),
+         ('Are carousel pins supported?', 'Yes. Each slide is saved as its own picture.'),
+         ('Do I need a Pinterest account?', 'No. Only pins that open without a login can be saved.')],
+        [('Copy the pin link', 'Use Share on the pin. pin.it links are fine.'),
+         ('Paste up to 33 pins', 'One link per line.'),
+         ('Download the ZIP', 'Auto saves pictures and video together.')])
+
+landing('/facebook-downloader/', 'Facebook downloader',
+        'Facebook Video Downloader for Public Posts',
+        'Facebook video downloader for public videos and photo posts. Paste up to 33 links and save one ZIP. No Facebook login.',
+        'Facebook downloader for <span class="m">public videos and photos</span>',
+        'Save a public Facebook video as MP4, or the photos on a public post. This site does not log in to Facebook.',
+        """<h2>What you can save</h2>
+<p>Public videos are saved as MP4, up to 720p and about 10 minutes on the free site. Public photo posts are saved as pictures. Posts that Facebook shows only after you log in, and private groups, cannot be saved.</p>
+<p>Facebook often blocks server addresses. When a link fails, the reason is written on that row and the other links continue.</p>""",
+        [('Can I download Facebook videos?', 'Yes, when the video is public and Facebook does not block the server.'),
+         ('Are Facebook photos supported?', 'Yes. Public photo posts are saved as pictures in Auto mode.'),
+         ('Why was my link blocked?', 'Facebook often refuses visitors that are not logged in, especially from a data-center address.')],
+        [('Copy the Facebook link', 'Use Share on the post, then Copy link.'),
+         ('Paste the links', 'Up to 33 at once.'),
+         ('Download', 'Choose Auto so videos and photos are both kept.')])
+
+landing('/reddit-downloader/', 'Reddit downloader',
+        'Reddit Video and Image Downloader',
+        'Reddit downloader for public videos, images and galleries. Paste up to 33 post links and save one ZIP.',
+        'Reddit downloader for <span class="m">videos and galleries</span>',
+        'Paste Reddit post links. A hosted video is saved as MP4. An image or gallery is saved as pictures.',
+        """<h2>What you can save</h2>
+<p>v.redd.it videos and other public videos become MP4 files. Image posts and galleries become one picture per image. Posts on private subreddits, and posts Reddit hides from logged-out visitors, cannot be saved.</p>
+<p>Reddit sometimes blocks data-center addresses outright. The row then shows the error and the rest of the batch goes on.</p>""",
+        [('Can I download Reddit videos?', 'Yes, when the post has a public video and Reddit does not block the server.'),
+         ('Do galleries work?', 'Yes. Each image in a public gallery is saved.'),
+         ('Do I need a Reddit account?', 'No. Only posts that open without a login can be saved.')],
+        [('Copy the post link', 'Use Share on the Reddit post.'),
+         ('Paste up to 33 links', 'One per line is easiest.'),
+         ('Download the ZIP', 'Auto keeps videos and images.')])
+
+landing('/vimeo-downloader/', 'Vimeo downloader',
+        'Vimeo Video Downloader: Public Videos to MP4',
+        'Vimeo downloader for public videos. Paste up to 33 links and save MP4 up to 720p, or MP3, in one ZIP.',
+        'Vimeo downloader for <span class="m">public videos</span>',
+        'Paste Vimeo links and save each public video as MP4 or as MP3. Private and password-protected videos are skipped.',
+        """<h2>What you can save</h2>
+<p>Public Vimeo videos are saved as MP4, up to 720p and about 10 minutes on the free site, or as MP3 if you only want the sound. Videos that require a Vimeo login or a password cannot be saved. This page does not download still images from Vimeo.</p>""",
+        [('Can I download a private Vimeo video?', 'No. Only videos anyone can play without logging in.'),
+         ('Is there an MP3 option?', 'Yes. Choose Audio (MP3).'),
+         ('How many at once?', 'Up to 33 links on the free site.')],
+        [('Copy the Vimeo link', 'Use Share on the video, then Copy link.'),
+         ('Paste the list', 'Up to 33 links.'),
+         ('Choose MP4 or MP3', 'Then download one ZIP.')])
+
+landing('/dailymotion-downloader/', 'Dailymotion downloader',
+        'Dailymotion Video Downloader to MP4',
+        'Dailymotion downloader for public videos. Paste up to 33 links and save MP4 up to 720p or MP3 in one ZIP.',
+        'Dailymotion downloader, <span class="m">MP4 or MP3</span>',
+        'Paste Dailymotion links and save each public video. Picture and sound are joined into one MP4 when Dailymotion splits them.',
+        """<h2>What you can save</h2>
+<p>Public videos are saved as MP4, up to 720p and about 10 minutes on the free site, or as MP3. Private videos and videos limited to certain countries may fail, and the reason is shown on that row. This page saves video, not a still image from the player.</p>""",
+        [('Can I save Dailymotion as MP4?', 'Yes. Leave Auto selected or choose Video (MP4).'),
+         ('What about age-restricted videos?', 'If Dailymotion requires a login, the video cannot be saved.'),
+         ('How many links?', 'Up to 33 on the free site.')],
+        [('Copy the video link', 'Use Share on Dailymotion, then Copy link.'),
+         ('Paste up to 33 links', 'One per line.'),
+         ('Download', 'Pick MP4 or MP3 and save one ZIP.')])
+
+page('/pricing/', 'Pricing: Free or Premium Bulk Video Downloader',
+     'Free bulk video downloader, or Premium for $4.99 a month. Free is 33 links, 720p and 10 minutes. Premium is 100 links, 1080p, longer videos and no ads. Not on sale yet.',
+     'Pricing', f"""
+<h1>Pricing</h1>
+<p class="lead">The downloader is free. Premium is $4.99 a month. It raises the limits and hides the ad slots. Payment is not open yet.</p>
+<div class="plans">
+  <div class="plan">
+    <h2>Free</h2>
+    <p class="price">$0</p>
+    <ul>
+      <li>33 links at once</li>
+      <li>Video up to 720p</li>
+      <li>Videos up to 10 minutes</li>
+      <li>Photos and carousels in Auto mode</li>
+      <li>Ad slots on the page</li>
+    </ul>
+    <p><a class="btn" href="/">Use the free downloader</a></p>
+  </div>
+  <div class="plan featured">
+    <h2>Premium</h2>
+    <p class="price">$4.99<span class="small"> / month</span></p>
+    <ul>
+      <li>100 links at once</li>
+      <li>Video up to 1080p</li>
+      <li>Videos up to 60 minutes</li>
+      <li>No ad slots</li>
+      <li>Your jobs run before free jobs</li>
+    </ul>
+    <p><button type="button" disabled>Coming soon</button></p>
+  </div>
+</div>
+<div class="prose">
+<h2>Already have a license key?</h2>
+<p>Payment is not connected yet. When it is, a key from Lemon Squeezy, Paddle or Stripe will unlock Premium in the browser. You can store a test key on this device now. It is sent only to our download server as a bearer token.</p>
+<p><label for="license">License key</label><br><input id="license" type="text" autocomplete="off" style="width:min(100%,420px);padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit" placeholder="Paste a key if you have one"></p>
+<p><button type="button" id="save-license">Save key on this device</button></p>
+<p id="license-note" class="small"></p>
+</div>
+<script>
+(function () {{
+  var input = document.getElementById('license');
+  var note = document.getElementById('license-note');
+  try {{ input.value = localStorage.getItem('bmd-license') || ''; }} catch (e) {{}}
+  document.getElementById('save-license').onclick = function () {{
+    try {{
+      var value = input.value.trim();
+      if (value) localStorage.setItem('bmd-license', value);
+      else localStorage.removeItem('bmd-license');
+      note.textContent = value ? 'Saved on this device. The next download sends it to the server.' : 'Cleared.';
+    }} catch (e) {{ note.textContent = 'This browser blocked local storage.'; }}
+  }};
+}})();
+</script>
+""", crumb='Pricing', faq=[
+    ('Is Premium for sale?', 'Not yet. The button says Coming soon. The free downloader works without paying.'),
+    ('What does Premium change?', '100 links at once, video up to 1080p, videos up to 60 minutes, no ad slots, and your batch is queued ahead of free batches.'),
+    ('Which payment service will you use?', 'Not chosen. The server already checks a license token so Lemon Squeezy, Paddle or Stripe can be connected later.'),
+])
 
 # ------------------------------------------------------------------ legal
 page('/privacy/', 'Privacy | Bulk Media Downloader', 'What Bulk Media Downloader stores: links for the download, an in-memory rate limit, and files for about an hour.',

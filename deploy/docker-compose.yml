@@ -1,0 +1,29 @@
+# Production on a small VPS. Railway keeps using server/Dockerfile on its own;
+# this file is only for the Hetzner (or any other) machine.
+services:
+  server:
+    build:
+      context: ../server
+    env_file:
+      - .env
+    restart: unless-stopped
+    expose:
+      - "8080"
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-api.bulkmediadownloader.com}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - server
+
+volumes:
+  caddy_data:
+  caddy_config:
