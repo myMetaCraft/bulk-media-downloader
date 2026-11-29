@@ -135,6 +135,29 @@ class ApiTest(unittest.TestCase):
         self.assertIn('https://accountut.com/1/f5c8e8b11980c347a9c91dcd1104da3d', script)
         self.assertIn('https://bellnewyork.org/22/f4491afeec6ac93aa2b253fecfc5afa0', script)
 
+    def test_pages_load_analytics_only_after_consent(self):
+        site = os.path.join(os.path.dirname(__file__), '..', 'site')
+        for rel in ('index.html', 'privacy/index.html', '404.html', 'pricing/index.html'):
+            with open(os.path.join(site, rel), encoding='utf-8') as handle:
+                text = handle.read()
+            head = text.split('</head>', 1)[0]
+            self.assertIn('G-F0VVLE71P2', head, rel)
+            default_at = head.find("analytics_storage: 'denied'")
+            config_at = head.find("gtag('config'")
+            self.assertGreater(default_at, -1, rel)
+            self.assertLess(default_at, config_at, rel)
+            for key in ('ad_storage', 'ad_user_data', 'ad_personalization'):
+                self.assertIn(f"{key}: 'denied'", head, rel)
+            self.assertIn('id="cookie-settings"', text, rel)
+            self.assertIn('id="consent-yes"', text, rel)
+            self.assertIn('id="consent-no"', text, rel)
+        with open(os.path.join(site, 'privacy', 'index.html'), encoding='utf-8') as handle:
+            privacy = handle.read()
+        self.assertNotIn('no analytics cookies', privacy)
+        self.assertIn('Google Analytics 4', privacy)
+        self.assertIn('Cookie settings', privacy)
+        self.assertIn('withdraw', privacy.lower())
+
     def test_paste_click_shows_interstitial_after_the_clipboard_read(self):
         site = os.path.join(os.path.dirname(__file__), '..', 'site')
         with open(os.path.join(site, 'index.html'), encoding='utf-8') as handle:

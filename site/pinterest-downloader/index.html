@@ -24,6 +24,30 @@
 <meta name="theme-color" content="#2346d9">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  analytics_storage: 'denied',
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+  wait_for_update: 500
+});
+try {
+  if (localStorage.getItem('bmd-consent') === 'granted') {
+    gtag('consent', 'update', {
+      analytics_storage: 'granted',
+      ad_storage: 'granted',
+      ad_user_data: 'granted',
+      ad_personalization: 'granted'
+    });
+  }
+} catch (e) {}
+gtag('js', new Date());
+gtag('config', 'G-F0VVLE71P2');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-F0VVLE71P2"></script>
 <style>
 :root{--paper:#eef1f6;--card:#fff;--ink:#0e1b2e;--muted:#55657c;--line:#d5dce7;--cobalt:#2346d9;--cobalt-dark:#1a36ad;--marker:#f6d743}
 *{box-sizing:border-box}
@@ -85,8 +109,19 @@ details p{margin:10px 0 2px;color:var(--muted)}
 .end h2{margin:0;color:#fff;font-size:28px}
 .end .btn{background:var(--marker);color:var(--ink);margin-left:auto}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color:var(--muted)}
-footer nav{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px}
-footer a{color:var(--muted)}
+footer nav{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+footer a,footer .text-link{color:var(--muted)}
+footer .text-link{background:none;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.consent{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(14,27,46,.08)}
+.consent[hidden]{display:none}
+.consent .bar{max-width:1080px;margin:0 auto;padding:12px 24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.consent p{margin:0;flex:1 1 220px;font-size:14.5px;line-height:1.45}
+.consent .actions{display:flex;gap:8px;flex:1 1 220px}
+.consent button{flex:1;min-height:44px;border-radius:10px;padding:10px 16px;font:650 15px/1 system-ui,sans-serif;cursor:pointer}
+.consent .no{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.consent .yes{background:var(--cobalt);color:#fff;border:2px solid var(--cobalt)}
+body.consent-open{padding-bottom:8.5rem}
+@media(max-width:600px){.consent .actions{flex-basis:100%}}
 .ad-slot{margin:18px 0;min-height:90px;display:flex;align-items:center;justify-content:center;background:#f3f5f8;border:1px dashed #c5ceda;border-radius:12px;color:#7b8798;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .platforms{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
 .plat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px}
@@ -229,17 +264,58 @@ html.ads-fewer [data-ad="banner-rect"],html.ads-fewer [data-ad="banner-native"]{
 <section class="end"><h2 data-i18n="end_h_plain">Paste the links. Get the files.</h2><a class="btn" data-i18n="end_btn" href="/">Open the downloader</a></section>
 </main>
 <footer>
-<nav><a href="/" data-i18n="nav_home">Home</a><a href="/youtube-downloader/" data-i18n="nav_yt">YouTube</a><a href="/instagram-downloader/" data-i18n="nav_ig">Instagram</a><a href="/tiktok-downloader/" data-i18n="nav_tt">TikTok</a><a href="/facebook-downloader/" data-i18n="nav_fb">Facebook</a><a href="/pricing/">Pricing</a><a href="/instagram-downloader/">Instagram</a><a href="/tiktok-downloader/">TikTok</a><a href="/youtube-downloader/">YouTube</a><a href="/twitter-downloader/">X</a><a href="/pinterest-downloader/">Pinterest</a><a href="/privacy/" data-i18n="nav_privacy">Privacy</a><a href="/terms/" data-i18n="nav_terms">Terms</a><a href="/refund/">Refunds</a></nav>
+<nav><a href="/" data-i18n="nav_home">Home</a><a href="/youtube-downloader/" data-i18n="nav_yt">YouTube</a><a href="/instagram-downloader/" data-i18n="nav_ig">Instagram</a><a href="/tiktok-downloader/" data-i18n="nav_tt">TikTok</a><a href="/facebook-downloader/" data-i18n="nav_fb">Facebook</a><a href="/pricing/">Pricing</a><a href="/instagram-downloader/">Instagram</a><a href="/tiktok-downloader/">TikTok</a><a href="/youtube-downloader/">YouTube</a><a href="/twitter-downloader/">X</a><a href="/pinterest-downloader/">Pinterest</a><a href="/privacy/" data-i18n="nav_privacy">Privacy</a><a href="/terms/" data-i18n="nav_terms">Terms</a><a href="/refund/">Refunds</a><button type="button" class="text-link" id="cookie-settings" data-i18n="cookie_settings">Cookie settings</button></nav>
 <p data-i18n="footer_note">Download only what you created or have permission to use. Bulk Media Downloader is not affiliated with Instagram, Meta, TikTok, YouTube, X or Facebook; their names are used only to say which links the site reads.</p>
 </footer>
 </div>
+<div id="consent" class="consent" hidden>
+  <div class="bar">
+    <p data-i18n="consent_text">Cookies for analytics and ads stay off until you press Accept. Reject leaves them off.</p>
+    <div class="actions">
+      <button type="button" class="no" id="consent-no" data-i18n="consent_no">Reject</button>
+      <button type="button" class="yes" id="consent-yes" data-i18n="consent_yes">Accept</button>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var KEY = 'bmd-consent';
+  var bar = document.getElementById('consent');
+  function read() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+  function save(value) { try { localStorage.setItem(KEY, value); } catch (e) {} }
+  function apply(granted) {
+    var state = granted ? 'granted' : 'denied';
+    gtag('consent', 'update', {
+      analytics_storage: state,
+      ad_storage: state,
+      ad_user_data: state,
+      ad_personalization: state
+    });
+    save(state);
+    if (bar) bar.hidden = true;
+    document.body.classList.remove('consent-open');
+  }
+  function openBar() {
+    if (!bar) return;
+    bar.hidden = false;
+    document.body.classList.add('consent-open');
+  }
+  if (!read()) openBar();
+  var yes = document.getElementById('consent-yes');
+  var no = document.getElementById('consent-no');
+  if (yes) yes.addEventListener('click', function () { apply(true); });
+  if (no) no.addEventListener('click', function () { apply(false); });
+  var settings = document.getElementById('cookie-settings');
+  if (settings) settings.addEventListener('click', openBar);
+})();
+</script>
 <script src="/config.js"></script>
 <script src="/ads.js"></script>
 <script src="/auth.js"></script>
 
 <script>
 (function () {
-  var STR = {"nav_home":"Home","nav_yt":"YouTube","nav_ig":"Instagram","nav_tt":"TikTok","nav_fb":"Facebook","nav_reels":"Instagram Reels","nav_photos":"Instagram photos","nav_tiktok":"TikTok","nav_shorts":"YouTube Shorts","nav_videos":"YouTube videos","nav_privacy":"Privacy","nav_terms":"Terms","end_h_tool":"Paste the links. Get the files.","end_h_plain":"Paste the links. Get the files.","end_btn":"Open the downloader","footer_note":"Download only what you created or have permission to use. Bulk Media Downloader is not affiliated with Instagram, Meta, TikTok, YouTube, X, Facebook, Pinterest or Reddit; their names are used only to say which links the site reads.","ad_label":"Advertisement","ad_title":"Advertisement","continue_zip":"Continue to ZIP","links_label":"Videos and photos from YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion and more","links_ph":"https://www.youtube.com/watch?v=...\nhttps://www.instagram.com/p/...\nhttps://www.pinterest.com/pin/...","fmt_label":"Format","q_label":"Quality","fmt_auto":"Auto (video or photos)","fmt_mp4":"Video (MP4)","fmt_mp3":"Audio (MP3)","q1080":"Up to 1080p","q720":"Up to 720p","q480":"Up to 480p","q360":"Up to 360p","yt_hd_note":"YouTube above {n}p is for Premium.","hint":"Start with one link. Add link makes another row, up to 33. Pasting several links into one field splits them into rows. Auto saves the video, the photos, or both.","path_direct":"your browser","path_link":"direct link","path_tunnel":"streamed","path_server":"server","path_mixed":"browser + server","building":"Building the ZIP in your browser…","zip_fail":"The ZIP could not be built in the browser. Try again.","kinds_empty":"links. Add one below.","download":"Download","add_link":"+ Add link","paste_link":"Paste","remove_link":"Remove","link_label":"Link {n}","paste_label":"Paste into link {n}","remove_label":"Remove link {n}","one_link":"link","few_links":"links","many_links":"links","over_max":"Up to {n} at once here.","name_instagram":"Instagram","name_tiktok":"TikTok","name_youtube":"YouTube","name_x":"X","name_facebook":"Facebook","name_vimeo":"Vimeo","name_other":"Link","state_queued":"queued","state_extracting":"checking","state_downloading":"downloading","state_done":"done","state_error":"error","of":"of","done_word":"done","keep_open":"Keep this page open.","packing":"Preparing the ZIP…","downloaded_hour":"downloaded. Available for one hour.","nothing":"Nothing could be downloaded from these links.","zip_btn":"Download all (ZIP)","server_down":"The server did not answer. Please try again.","turnstile_wait":"Confirm the check above, then press Download.","name_pinterest":"Pinterest","name_reddit":"Reddit","name_dailymotion":"Dailymotion","name_imgur":"Imgur","name_flickr":"Flickr","name_wikimedia":"Wikimedia"};
+  var STR = {"nav_home":"Home","nav_yt":"YouTube","nav_ig":"Instagram","nav_tt":"TikTok","nav_fb":"Facebook","nav_reels":"Instagram Reels","nav_photos":"Instagram photos","nav_tiktok":"TikTok","nav_shorts":"YouTube Shorts","nav_videos":"YouTube videos","nav_privacy":"Privacy","nav_terms":"Terms","cookie_settings":"Cookie settings","consent_text":"Cookies for analytics and ads stay off until you press Accept. Reject leaves them off.","consent_yes":"Accept","consent_no":"Reject","end_h_tool":"Paste the links. Get the files.","end_h_plain":"Paste the links. Get the files.","end_btn":"Open the downloader","footer_note":"Download only what you created or have permission to use. Bulk Media Downloader is not affiliated with Instagram, Meta, TikTok, YouTube, X, Facebook, Pinterest or Reddit; their names are used only to say which links the site reads.","ad_label":"Advertisement","ad_title":"Advertisement","continue_zip":"Continue to ZIP","links_label":"Videos and photos from YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion and more","links_ph":"https://www.youtube.com/watch?v=...\nhttps://www.instagram.com/p/...\nhttps://www.pinterest.com/pin/...","fmt_label":"Format","q_label":"Quality","fmt_auto":"Auto (video or photos)","fmt_mp4":"Video (MP4)","fmt_mp3":"Audio (MP3)","q1080":"Up to 1080p","q720":"Up to 720p","q480":"Up to 480p","q360":"Up to 360p","yt_hd_note":"YouTube above {n}p is for Premium.","hint":"Start with one link. Add link makes another row, up to 33. Pasting several links into one field splits them into rows. Auto saves the video, the photos, or both.","path_direct":"your browser","path_link":"direct link","path_tunnel":"streamed","path_server":"server","path_mixed":"browser + server","building":"Building the ZIP in your browser…","zip_fail":"The ZIP could not be built in the browser. Try again.","kinds_empty":"links. Add one below.","download":"Download","add_link":"+ Add link","paste_link":"Paste","remove_link":"Remove","link_label":"Link {n}","paste_label":"Paste into link {n}","remove_label":"Remove link {n}","one_link":"link","few_links":"links","many_links":"links","over_max":"Up to {n} at once here.","name_instagram":"Instagram","name_tiktok":"TikTok","name_youtube":"YouTube","name_x":"X","name_facebook":"Facebook","name_vimeo":"Vimeo","name_other":"Link","state_queued":"queued","state_extracting":"checking","state_downloading":"downloading","state_done":"done","state_error":"error","of":"of","done_word":"done","keep_open":"Keep this page open.","packing":"Preparing the ZIP…","downloaded_hour":"downloaded. Available for one hour.","nothing":"Nothing could be downloaded from these links.","zip_btn":"Download all (ZIP)","server_down":"The server did not answer. Please try again.","turnstile_wait":"Confirm the check above, then press Download.","name_pinterest":"Pinterest","name_reddit":"Reddit","name_dailymotion":"Dailymotion","name_imgur":"Imgur","name_flickr":"Flickr","name_wikimedia":"Wikimedia"};
   window.bmdT = function (k) { return STR[k] || ''; };
   function apply() {
     document.documentElement.lang = 'en';
