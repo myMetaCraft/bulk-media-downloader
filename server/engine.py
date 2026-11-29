@@ -58,6 +58,8 @@ def platform(url):
         return 'pinterest'
     if host.endswith('reddit.com') or host in ('redd.it', 'v.redd.it') or host.endswith('.redd.it'):
         return 'reddit'
+    if host.endswith('wikimedia.org') or host.endswith('wikipedia.org'):
+        return 'wikimedia'
     if host.endswith('imgur.com'):
         return 'imgur'
     if host.endswith('flickr.com') or host.endswith('flic.kr'):

@@ -15,12 +15,17 @@ Download only content you created or have permission to use. Not affiliated with
 A visitor of https://bulkmediadownloader.com pastes up to 33 public links, picks Auto (video or photos), MP4 or MP3, and a quality up to 720p, and downloads one ZIP. Auto uses yt-dlp for the video and gallery-dl for pictures (Instagram carousels, TikTok slideshows, Facebook, X, Pinterest, Reddit and other gallery-dl sites). YouTube, Vimeo and Dailymotion are video only. The page is static (`site/`, built by `python tools/make_site.py`) and GitHub Actions (`.github/workflows/pages.yml`) publishes it. The download API is `server/`, a small Python process deployed on Railway from `main` with root directory `/server`, its Dockerfile, and port 8080.
 
 ```
-browser  --POST /api/jobs-->  Railway (yt-dlp, ffmpeg, deno)
-         <-- poll status --   one queue, a few downloads at a time
-         --GET the ZIP---->   successful files + failures.txt, deleted after ~1 hour
+browser  --POST /api/jobs-->  Railway extracts direct file URLs (yt-dlp, gallery-dl)
+         <-- poll status --   each link is marked direct, streamed, or server
+browser downloads the file itself when the CDN allows it (CORS)
+         otherwise GET /tunnel  streams the bytes through Railway without saving them
+         merge / MP3 stays on the server (ffmpeg), then the browser fetches that file
+browser builds one ZIP locally
 ```
 
-Jobs live in memory. A failed link does not cancel the batch. Instagram runs one at a time; other sites share `WORKERS` (default 2) slots. There is no database.
+This is the same split cobalt.tools uses: a redirect when the browser can fetch the file, and a tunnel when it cannot. Sites such as snapinsta, ssstik and savefrom also extract on a server and then either hand the browser a CDN address or proxy the file. Extraction still comes from the server's address, so a platform can block that step; `PROXY_URL` is only used then, as a retry. File bytes stay off the server whenever the CDN allows the browser to read them.
+
+Jobs live in memory. A failed link does not cancel the batch. Instagram runs one at a time; other sites share `WORKERS` (default 2) slots. There is no database. The browser builds the ZIP (stored, not compressed). `GET /files/<id>/zip` remains for a batch the server had to save itself.
 
 `hours_left` is not part of this server. An earlier temporary probe (`server/probe.py` in git history, not deployed now) answered `/healthz` with `hours_left` and refused lookups 48 hours after boot. That countdown limited the probe, not downloads, and the current `/healthz` does not include it:
 
@@ -31,7 +36,7 @@ Jobs live in memory. A failed link does not cancel the batch. Instagram runs one
 | | |
 |---|---|
 | `POST /api/jobs` | `{"text", "format": "auto"\|"mp4"\|"mp3", "quality": "720"\|"480"\|"360", "turnstile"?}` → `{"id"}`. `auto` saves the video and, on sites that have them, the photos. |
-| `GET /api/jobs/<id>` | `items[].state` is `queued`, `downloading`, `done` or `error` (with `error`) |
+| `GET /api/jobs/<id>` | each link is `queued`, `extracting`, `downloading`, `done` or `error`. `delivery` is `direct` (browser), `tunnel` (streamed, not saved), `server` (merged or converted) or `mixed` |
 | `GET /api/config` | public limits and the Turnstile site key, never the secret |
 | `GET /files/<id>/zip` | the ZIP |
 | `GET /files/<id>/<n>` | one file |

@@ -17,6 +17,7 @@ from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, quote
 
 import engine
+import extract
 import photos
 import updater
 
@@ -55,7 +56,7 @@ BLOCK_HINTS = (
     'too many requests', 'http error 429', 'rate-limit', 'rate limit', 'empty media response',
     'blocked by', 'ip address has been blocked', 'access denied',
 )
-ACTIVE = ('queued', 'downloading')
+ACTIVE = ('queued', 'extracting', 'downloading')
 
 JOBS = {}
 LOCK = threading.Lock()
@@ -201,8 +202,9 @@ def new_job(text, quality, who, photos=False):
         job = {'id': jid, 'created': now, 'expires': now + KEEP, 'quality': quality, 'photos': bool(photos), 'folder': folder,
                'done': False, 'zip': None, 'zip_error': None, 'bytes': 0,
                'items': [{'n': i, 'url': u, 'platform': engine.platform(u), 'state': 'queued', 'percent': 0,
-                          'title': '', 'files': [], 'links': [], 'error': '', 'tries': 0, 'not_before': 0,
-                          'use_proxy': False} for i, u in enumerate(links)]}
+                          'title': '', 'files': [], 'links': [], 'assets': [], 'delivery': '',
+                          'error': '', 'tries': 0, 'not_before': 0, 'use_proxy': False}
+                         for i, u in enumerate(links)]}
         JOBS[jid] = job
         for it in job['items']:
             QUEUE['instagram' if it['platform'] == 'instagram' else 'other'].append((jid, it['n']))
@@ -228,63 +230,53 @@ def _next(kind):
     return None
 
 
+def _asset_url(job, it, index, asset):
+    if asset.get('delivery') == 'direct':
+        return asset['upstream']
+    if asset.get('delivery') == 'tunnel':
+        return f"/tunnel/{job['id']}/{it['n']}/{index}"
+    if asset.get('path'):
+        return f"/saved/{job['id']}/{it['n']}/{index}"
+    return ''
+
+
+def _publish_assets(job, it):
+    it['links'] = []
+    for index, asset in enumerate(it.get('assets') or []):
+        url = _asset_url(job, it, index, asset)
+        if not url:
+            continue
+        it['links'].append({'name': asset['name'], 'size': asset.get('size') or 0, 'url': url, 'delivery': asset.get('delivery')})
+
+
 def _run_item(job, it, kind):
-    it['state'], it['error'] = 'downloading', ''
+    it['state'], it['error'] = 'extracting', ''
     sub = os.path.join(job['folder'], f"{it['n'] + 1:02d}")
     shutil.rmtree(sub, ignore_errors=True)
     os.makedirs(sub, exist_ok=True)
-    if job.get('bytes', 0) >= MAX_JOB_BYTES:
-        it['state'], it['error'], it['files'] = 'error', 'This batch reached the free size limit.', []
-        return
-    overrides = {'proxy': PROXY_URL} if it.get('use_proxy') and PROXY_URL else None
+    proxy = PROXY_URL if it.get('use_proxy') and PROXY_URL else None
     try:
         if kind == 'instagram':
             time.sleep(1.5)
-        err = None
-        try:
-            engine._download(it, job['quality'], sub, overrides)
-        except Exception as e:
-            err = e
-        files = [f for f in it.get('files') or [] if os.path.isfile(f)]
-        if job.get('photos'):
-            images = photos.download_images(
-                it['url'], sub,
-                proxy=PROXY_URL if it.get('use_proxy') and PROXY_URL else None,
-                cookies=COOKIES_FILE or None)
-            videos = [f for f in files if not photos.is_image(f)]
-            own = [f for f in files if photos.is_image(f)]
-            if images:
-                for f in own:
-                    try:
-                        os.remove(f)
-                    except OSError:
-                        pass
-                # A still picture that yt-dlp wrapped as a one-frame MP4 is not the video.
-                videos = [f for f in videos if not _still_frame(f)]
-                files = videos + images
-            else:
-                files = videos + own
-        it['files'] = files
-        if not files:
-            raise err or RuntimeError(it.get('error') or 'Nothing to download was found in this post.')
-        size = sum(os.path.getsize(f) for f in files)
-        if job.get('bytes', 0) + size > MAX_JOB_BYTES:
-            for f in files:
-                try:
-                    os.remove(f)
-                except OSError:
-                    pass
-            it['files'] = []
-            it['state'], it['error'] = 'error', 'This batch reached the free size limit.'
+        chosen = extract.plan(it['url'], job['quality'], job.get('photos'), proxy, COOKIES_FILE or None)
+        if chosen.get('title'):
+            it['title'] = chosen['title']
+        it['delivery'] = chosen['delivery']
+        it['assets'] = chosen.get('assets') or []
+        if chosen['delivery'] in ('server', 'mixed') or chosen.get('server_video'):
+            _download_on_server(job, it, sub, proxy)
+        if it.get('assets') or it.get('files'):
+            _publish_assets(job, it)
+            it['state'], it['percent'], it['error'] = 'done', 100, ''
             return
-        job['bytes'] = job.get('bytes', 0) + size
-        it['state'], it['percent'], it['error'] = 'done', 100, ''
+        raise RuntimeError('Nothing to download was found in this post.')
     except Exception as e:
         msg = engine.friendly(e)
         raw = str(e)
         if PROXY_URL and not it.get('use_proxy') and (_blocked(raw) or _blocked(msg)):
             it['use_proxy'] = True
             it['files'] = []
+            it['assets'] = []
             it['state'], it['error'], it['percent'] = 'queued', '', 0
             shutil.rmtree(sub, ignore_errors=True)
             with LOCK:
@@ -297,6 +289,7 @@ def _run_item(job, it, kind):
             it['not_before'] = time.time() + RETRY_AFTER[it['tries']]
             it['tries'] += 1
             it['files'] = []
+            it['assets'] = []
             it['state'], it['error'] = 'queued', 'The site is busy; trying again in a minute.'
             with LOCK:
                 QUEUE[kind].append((job['id'], it['n']))
@@ -305,6 +298,60 @@ def _run_item(job, it, kind):
             return
         it['state'], it['error'], it['files'] = 'error', msg, []
         print('failed:', it['url'], '->', raw[:300], flush=True)
+
+
+def _download_on_server(job, it, sub, proxy):
+    """Merge or MP3. Picture URLs already on the item stay direct or tunneled."""
+    it['state'] = 'downloading'
+    overrides = {'proxy': proxy} if proxy else None
+    err = None
+    try:
+        engine._download(it, job['quality'], sub, overrides)
+    except Exception as error:
+        err = error
+    files = [f for f in it.get('files') or [] if os.path.isfile(f) and not _still_frame(f)]
+    if job.get('photos') and not any(a.get('upstream') for a in it.get('assets') or []):
+        images = photos.download_images(it['url'], sub, proxy=proxy, cookies=COOKIES_FILE or None)
+        files = [f for f in files if not photos.is_image(f)] + images
+    kept, skipped = [], False
+    for path in files:
+        size = os.path.getsize(path)
+        if job.get('bytes', 0) + size > MAX_JOB_BYTES:
+            skipped = True
+            try:
+                os.remove(path)
+            except OSError:
+                pass
+            continue
+        job['bytes'] = job.get('bytes', 0) + size
+        kept.append(path)
+    files = kept
+    if not files and (err or skipped) and not it.get('assets'):
+        if skipped and not err:
+            raise RuntimeError('This batch reached the free size limit.')
+        raise err or RuntimeError('Nothing to download was found in this post.')
+    for path in files:
+        it.setdefault('assets', []).append({
+            'name': os.path.basename(path),
+            'upstream': '',
+            'delivery': 'server',
+            'size': os.path.getsize(path),
+            'path': path,
+        })
+    it['files'] = files
+    it['delivery'] = 'server' if not any(a.get('delivery') in ('direct', 'tunnel') for a in it['assets']) else 'mixed'
+
+
+def promote_to_tunnel(job, n, index):
+    """The browser could not read a direct URL. Stream that one file through this server instead."""
+    it = job['items'][n]
+    asset = it['assets'][index]
+    if asset.get('delivery') != 'direct' or not asset.get('upstream'):
+        return
+    asset['delivery'] = 'tunnel'
+    kinds = {a.get('delivery') for a in it['assets']}
+    it['delivery'] = 'tunnel' if kinds == {'tunnel'} else 'mixed'
+    _publish_assets(job, it)
 
 
 def worker(kind):
@@ -330,6 +377,9 @@ def _finish_if_done(job):
         job['zip_error'] = 'The files could not be prepared for download. Please try again.'
         print('publish:', job['id'], e, flush=True)
     job['expires'] = time.time() + KEEP
+    job['client_zip'] = any(i.get('links') for i in job['items'])
+    if not job['client_zip'] and not job.get('zip'):
+        job['zip_error'] = job.get('zip_error') or 'Nothing could be downloaded from these links.'
     job['done'] = True
 
 
@@ -380,12 +430,13 @@ def _publish(job):
     zip_name = f"Bulk Media Downloader {time.strftime('%Y-%m-%d %H-%M', time.gmtime(job['created']))}.zip"
     for idx, (it, f, name) in enumerate(names):
         size = os.path.getsize(f)
-        if _s3:
-            key = f"{job['id']}/{idx}{os.path.splitext(name)[1]}"
-            _put(f, key)
-            it['links'].append({'name': name, 'size': size, 'url': _link(key, name)})
-        else:
-            it['links'].append({'name': name, 'size': size, 'url': f"/files/{job['id']}/{idx}"})
+        if not it.get('links'):
+            if _s3:
+                key = f"{job['id']}/{idx}{os.path.splitext(name)[1]}"
+                _put(f, key)
+                it['links'].append({'name': name, 'size': size, 'url': _link(key, name), 'delivery': 'server'})
+            else:
+                it['links'].append({'name': name, 'size': size, 'url': f"/files/{job['id']}/{idx}", 'delivery': 'server'})
         job.setdefault('_paths', []).append(f)
     zsize = os.path.getsize(zip_path)
     if _s3:
@@ -419,8 +470,9 @@ def downloads_idle():
 def public(job):
     phase = 'done' if job['done'] is True else ('packing' if job['done'] == 'packing' else 'running')
     return {'id': job['id'], 'done': job['done'] is True, 'phase': phase, 'expires': job['expires'],
-            'zip': job['zip'], 'zip_error': job['zip_error'],
-            'items': [{k: it[k] for k in ('n', 'url', 'platform', 'state', 'percent', 'title', 'error', 'links')}
+            'zip': job['zip'], 'zip_error': job['zip_error'], 'client_zip': bool(job.get('client_zip')),
+            'items': [{k: it[k] for k in ('n', 'url', 'platform', 'state', 'percent', 'title', 'error', 'links', 'delivery')
+                       if k in it}
                       for it in job['items']]}
 
 
@@ -532,7 +584,73 @@ class H(BaseHTTPRequestHandler):
         m = re.fullmatch(r'/files/([0-9a-f]{16})/(zip|\d+)', path)
         if m:
             return self.send_file(m.group(1), m.group(2))
+        m = re.fullmatch(r'/(tunnel|saved)/([0-9a-f]{16})/(\d+)/(\d+)', path)
+        if m:
+            return self.stream_asset(m.group(1), m.group(2), int(m.group(3)), int(m.group(4)))
         return self.send_json(404, {'error': 'not found'})
+
+    def stream_asset(self, kind, jid, n, index):
+        job = JOBS.get(jid)
+        if not job or n >= len(job['items']):
+            return self.send_json(404, {'error': 'This download has expired.'})
+        assets = job['items'][n].get('assets') or []
+        if index >= len(assets):
+            return self.send_json(404, {'error': 'not found'})
+        asset = assets[index]
+        name = asset.get('name') or 'file'
+        if kind == 'saved':
+            path = asset.get('path')
+            if not path or not os.path.isfile(path):
+                return self.send_json(404, {'error': 'This download has expired.'})
+            self.send_response(200)
+            self._cors()
+            self.send_header('Content-Type', mimetypes.guess_type(path)[0] or 'application/octet-stream')
+            self.send_header('Content-Length', str(os.path.getsize(path)))
+            self.send_header('Content-Disposition', f"attachment; filename*=UTF-8''{quote(name)}")
+            self.send_header('Cache-Control', 'no-store')
+            self.end_headers()
+            try:
+                with open(path, 'rb') as fh:
+                    shutil.copyfileobj(fh, self.wfile, 1 << 16)
+            except (BrokenPipeError, ConnectionResetError):
+                pass
+            return
+        upstream = asset.get('upstream')
+        if not upstream:
+            return self.send_json(404, {'error': 'not found'})
+        headers = {'User-Agent': extract.UA}
+        if asset.get('referer'):
+            headers['Referer'] = asset['referer']
+        proxy = PROXY_URL if job['items'][n].get('use_proxy') and PROXY_URL else None
+        try:
+            if proxy:
+                # A tunneled URL was extracted through the proxy, so the bytes must use it too.
+                import urllib.request as _req
+                opener = _req.build_opener(_req.ProxyHandler({'http': proxy, 'https': proxy}))
+                response = opener.open(_req.Request(upstream, headers=headers), timeout=60)
+            else:
+                response = urllib.request.urlopen(urllib.request.Request(upstream, headers=headers), timeout=60)
+        except Exception as error:
+            print('tunnel:', type(error).__name__, flush=True)
+            return self.send_json(502, {'error': 'The file could not be streamed. Try again.'})
+        length = response.headers.get('Content-Length')
+        if length and int(length) > MAX_FILE_BYTES:
+            response.close()
+            return self.send_json(413, {'error': 'This file is larger than the free size limit.'})
+        self.send_response(200)
+        self._cors()
+        self.send_header('Content-Type', response.headers.get('Content-Type') or 'application/octet-stream')
+        if length:
+            self.send_header('Content-Length', length)
+        self.send_header('Content-Disposition', f"attachment; filename*=UTF-8''{quote(name)}")
+        self.send_header('Cache-Control', 'no-store')
+        self.end_headers()
+        try:
+            shutil.copyfileobj(response, self.wfile, 1 << 16)
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+        finally:
+            response.close()
 
     def send_file(self, jid, which):
         job = JOBS.get(jid)
@@ -563,7 +681,19 @@ class H(BaseHTTPRequestHandler):
             pass
 
     def do_POST(self):
-        if urlparse(self.path).path != '/api/jobs':
+        path = urlparse(self.path).path
+        fallback = re.fullmatch(r'/api/jobs/([0-9a-f]{16})/fallback', path)
+        if fallback:
+            job = JOBS.get(fallback.group(1))
+            if not job:
+                return self.send_json(404, {'error': 'This download has expired.'})
+            try:
+                body = json.loads(self.rfile.read(min(int(self.headers.get('Content-Length') or 0), 20_000)) or b'{}')
+                promote_to_tunnel(job, int(body.get('n')), int(body.get('i')))
+            except (TypeError, ValueError, IndexError, KeyError):
+                return self.send_json(400, {'error': 'not found'})
+            return self.send_json(200, public(job))
+        if path != '/api/jobs':
             return self.send_json(404, {'error': 'not found'})
         try:
             raw = self.rfile.read(min(int(self.headers.get('Content-Length') or 0), 200_000)) or b'{}'

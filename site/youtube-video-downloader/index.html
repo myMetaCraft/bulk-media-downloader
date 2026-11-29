@@ -156,7 +156,7 @@ footer a{color:var(--muted)}
   </div>
   <div id="turnstile" hidden></div>
   <div class="err" id="err" role="alert"></div>
-  <div class="hint" data-i18n="hint">Up to 33 links at once. Auto saves the video, the photos, or both. Public posts you have the right to save. Files are deleted after one hour.</div>
+  <div class="hint" data-i18n="hint">Up to 33 links at once. Auto saves the video, the photos, or both. When a site allows it, the file downloads in your browser; otherwise the server streams or prepares it.</div>
   <div class="res" id="res" hidden></div>
 </div>
 <div id="gate" class="ad-interstitial" hidden>
@@ -208,7 +208,7 @@ footer a{color:var(--muted)}
 <script src="/config.js"></script>
 <script>
 (function () {
-  var STR = {"nav_home":"Home","nav_reels":"Instagram Reels","nav_photos":"Instagram photos","nav_tiktok":"TikTok","nav_shorts":"YouTube Shorts","nav_videos":"YouTube videos","nav_privacy":"Privacy","nav_terms":"Terms","end_h_tool":"Need 100 links at once, or 4K?","end_h_plain":"Paste the links. Get the files.","end_btn":"Get the free Windows app","footer_note":"Download only what you created or have permission to use. Bulk Media Downloader is not affiliated with Instagram, Meta, TikTok, YouTube, X, Facebook, Pinterest or Reddit; their names are used only to say which links the site reads.","ad_label":"Advertisement","ad_title":"Advertisement","continue_zip":"Continue to ZIP","links_label":"Videos and photos from YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion and more","links_ph":"https://www.youtube.com/watch?v=...\nhttps://www.instagram.com/p/...\nhttps://www.pinterest.com/pin/...","fmt_label":"Format","q_label":"Quality","fmt_auto":"Auto (video or photos)","fmt_mp4":"Video (MP4)","fmt_mp3":"Audio (MP3)","q720":"Up to 720p","q480":"Up to 480p","q360":"Up to 360p","hint":"Up to 33 links at once. Auto saves the video, the photos, or both. Public posts you have the right to save. Files are deleted after one hour.","kinds_empty":"links. Paste them below.","download":"Download","one_link":"link","few_links":"links","many_links":"links","over_max":"Up to {n} at once here.","name_instagram":"Instagram","name_tiktok":"TikTok","name_youtube":"YouTube","name_x":"X","name_facebook":"Facebook","name_vimeo":"Vimeo","name_other":"Link","state_queued":"queued","state_downloading":"downloading","state_done":"done","state_error":"error","of":"of","done_word":"done","keep_open":"Keep this page open.","packing":"Preparing the ZIP…","downloaded_hour":"downloaded. Available for one hour.","nothing":"Nothing could be downloaded from these links.","zip_btn":"Download all (ZIP)","server_down":"The server did not answer. Please try again.","turnstile_wait":"Confirm the check above, then press Download.","name_pinterest":"Pinterest","name_reddit":"Reddit","name_dailymotion":"Dailymotion","name_imgur":"Imgur","name_flickr":"Flickr"};
+  var STR = {"nav_home":"Home","nav_reels":"Instagram Reels","nav_photos":"Instagram photos","nav_tiktok":"TikTok","nav_shorts":"YouTube Shorts","nav_videos":"YouTube videos","nav_privacy":"Privacy","nav_terms":"Terms","end_h_tool":"Need 100 links at once, or 4K?","end_h_plain":"Paste the links. Get the files.","end_btn":"Get the free Windows app","footer_note":"Download only what you created or have permission to use. Bulk Media Downloader is not affiliated with Instagram, Meta, TikTok, YouTube, X, Facebook, Pinterest or Reddit; their names are used only to say which links the site reads.","ad_label":"Advertisement","ad_title":"Advertisement","continue_zip":"Continue to ZIP","links_label":"Videos and photos from YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion and more","links_ph":"https://www.youtube.com/watch?v=...\nhttps://www.instagram.com/p/...\nhttps://www.pinterest.com/pin/...","fmt_label":"Format","q_label":"Quality","fmt_auto":"Auto (video or photos)","fmt_mp4":"Video (MP4)","fmt_mp3":"Audio (MP3)","q720":"Up to 720p","q480":"Up to 480p","q360":"Up to 360p","hint":"Up to 33 links at once. Auto saves the video, the photos, or both. When a site allows it, the file downloads in your browser; otherwise the server streams or prepares it. Files the server holds are deleted after one hour.","path_direct":"your browser","path_tunnel":"streamed","path_server":"server","path_mixed":"browser + server","building":"Building the ZIP in your browser…","zip_fail":"The ZIP could not be built in the browser. Try again.","kinds_empty":"links. Paste them below.","download":"Download","one_link":"link","few_links":"links","many_links":"links","over_max":"Up to {n} at once here.","name_instagram":"Instagram","name_tiktok":"TikTok","name_youtube":"YouTube","name_x":"X","name_facebook":"Facebook","name_vimeo":"Vimeo","name_other":"Link","state_queued":"queued","state_extracting":"checking","state_downloading":"downloading","state_done":"done","state_error":"error","of":"of","done_word":"done","keep_open":"Keep this page open.","packing":"Preparing the ZIP…","downloaded_hour":"downloaded. Available for one hour.","nothing":"Nothing could be downloaded from these links.","zip_btn":"Download all (ZIP)","server_down":"The server did not answer. Please try again.","turnstile_wait":"Confirm the check above, then press Download.","name_pinterest":"Pinterest","name_reddit":"Reddit","name_dailymotion":"Dailymotion","name_imgur":"Imgur","name_flickr":"Flickr","name_wikimedia":"Wikimedia"};
   window.bmdT = function (k) { return STR[k] || ''; };
   function apply() {
     document.documentElement.lang = 'en';
@@ -270,6 +270,7 @@ footer a{color:var(--muted)}
     if (/(^|\.)(dailymotion\.com|dai\.ly)$/.test(h)) return 'dailymotion';
     if (/(^|\.)pinterest\.[a-z.]+$/.test(h) || h === 'pin.it') return 'pinterest';
     if (/(^|\.)reddit\.com$/.test(h) || h === 'redd.it' || /(^|\.)redd\.it$/.test(h)) return 'reddit';
+    if (/(^|\.)wikimedia\.org$/.test(h) || /(^|\.)wikipedia\.org$/.test(h)) return 'wikimedia';
     if (/(^|\.)imgur\.com$/.test(h)) return 'imgur';
     if (/(^|\.)flickr\.com$/.test(h) || h === 'flic.kr') return 'flickr';
     return 'other';
@@ -298,13 +299,94 @@ footer a{color:var(--muted)}
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
   function size(b) { return b > 1e9 ? (b / 1e9).toFixed(1) + ' GB' : b > 1e6 ? Math.round(b / 1e6) + ' MB' : Math.max(1, Math.round(b / 1e3)) + ' KB'; }
   function full(u) { return u.charAt(0) === '/' ? base + u : u; }
+  var CRC = (function () {
+    var table = new Uint32Array(256), n, k, c;
+    for (n = 0; n < 256; n++) { c = n; for (k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1); table[n] = c >>> 0; }
+    return table;
+  })();
+  function crc32(data) {
+    var c = 0xffffffff, i;
+    for (i = 0; i < data.length; i++) c = CRC[(c ^ data[i]) & 255] ^ (c >>> 8);
+    return (c ^ 0xffffffff) >>> 0;
+  }
+  function le(n, bytes) {
+    var out = new Uint8Array(bytes), i;
+    for (i = 0; i < bytes; i++) { out[i] = n & 255; n = Math.floor(n / 256); }
+    return out;
+  }
+  function zipStore(files) {
+    var parts = [], central = [], offset = 0, enc = new TextEncoder();
+    files.forEach(function (file) {
+      var name = enc.encode(file.name), crc = crc32(file.data), local = [
+        le(0x04034b50, 4), le(20, 2), le(0, 2), le(0, 2), le(0, 2), le(0, 2),
+        le(crc, 4), le(file.data.length, 4), le(file.data.length, 4), le(name.length, 2), le(0, 2), name
+      ];
+      var localSize = local.reduce(function (sum, part) { return sum + part.length; }, 0);
+      parts.push.apply(parts, local); parts.push(file.data);
+      central.push(le(0x02014b50, 4), le(20, 2), le(20, 2), le(0, 2), le(0, 2), le(0, 2), le(0, 2),
+        le(crc, 4), le(file.data.length, 4), le(file.data.length, 4), le(name.length, 2), le(0, 2), le(0, 2),
+        le(0, 2), le(0, 2), le(0, 4), le(offset, 4), name);
+      offset += localSize + file.data.length;
+    });
+    var cdSize = central.reduce(function (sum, part) { return sum + part.length; }, 0);
+    parts.push.apply(parts, central);
+    parts.push(le(0x06054b50, 4), le(0, 2), le(0, 2), le(files.length, 2), le(files.length, 2), le(cdSize, 4), le(offset, 4), le(0, 2));
+    return new Blob(parts, {type: 'application/zip'});
+  }
+  function uniqueName(name, used) {
+    var next = name, k = 2;
+    while (used[next]) { var dot = name.lastIndexOf('.'); next = (dot > 0 ? name.slice(0, dot) + ' (' + k + ')' + name.slice(dot) : name + ' (' + k + ')'); k++; }
+    used[next] = 1;
+    return next;
+  }
+  function pathText(kind) { return t('path_' + kind) || ''; }
+  function fetchBytes(link) {
+    return fetch(full(link.url), {mode: 'cors'}).then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.arrayBuffer();
+    }).then(function (buf) { return new Uint8Array(buf); });
+  }
+  function buildClientZip() {
+    $('err').textContent = t('building');
+    var used = {}, files = [], failures = [], chain = Promise.resolve();
+    job.items.forEach(function (item) {
+      if (!item.links || !item.links.length) {
+        if (item.error) failures.push(item.url + '\n  ' + item.error);
+        return;
+      }
+      item.links.forEach(function (link, index) {
+        chain = chain.then(function () {
+          return fetchBytes(link).catch(function () {
+            if ((link.delivery || item.delivery) !== 'direct') throw new Error(t('zip_fail'));
+            return call('/api/jobs/' + job.id + '/fallback', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({n: item.n, i: index})})
+              .then(function (updated) {
+                job = updated;
+                var again = job.items[item.n].links[index];
+                item.delivery = job.items[item.n].delivery;
+                return fetchBytes(again);
+              });
+          }).then(function (data) { files.push({name: uniqueName(link.name || 'file', used), data: data}); });
+        });
+      });
+    });
+    chain.then(function () {
+      if (!files.length) { $('err').textContent = t('nothing'); return; }
+      if (failures.length) files.push({name: 'failures.txt', data: new TextEncoder().encode('Bulk Media Downloader\nThese links could not be downloaded.\n\n' + failures.join('\n\n') + '\n')});
+      var blob = zipStore(files), a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'Bulk Media Downloader.zip';
+      document.body.appendChild(a); a.click(); a.remove();
+      $('err').textContent = '';
+      renderJob();
+    }).catch(function (e) { $('err').textContent = e.message || t('zip_fail'); });
+  }
   function renderJob() {
     var box = $('res'); box.hidden = false; box.replaceChildren();
-    var ok = job.items.filter(function (i) { return normState(i.state) === 'done'; }).length;
-    if (job.done && job.zip) {
-      var z = el('div', 'zip'), b = el('button', '', t('zip_btn') + ' (' + size(job.zip.size) + ')');
+    var ok = job.items.filter(function (i) { return normState(i.state) === 'done' && i.links && i.links.length; }).length;
+    if (job.done && (job.client_zip || job.zip)) {
+      var z = el('div', 'zip'), b = el('button', '', t('zip_btn'));
       b.type = 'button';
-      b.onclick = function () { pendingZip = full(job.zip.url); $('gate').hidden = false; $('gate-go').focus(); };
+      b.onclick = function () { pendingZip = 'client'; $('gate').hidden = false; $('gate-go').focus(); };
       z.append(b);
       z.append(el('span', '', ok + ' ' + t('of') + ' ' + job.items.length + ' ' + t('downloaded_hour')));
       box.append(z);
@@ -319,11 +401,11 @@ footer a{color:var(--muted)}
       var row = el('div', 'it'), what = el('div');
       row.append(el('span', 'src', pname(i.platform)));
       what.append(el('div', 't', i.title || i.url));
-      if (st === 'downloading') { var bar = el('div', 'bar'), fill = el('i'); fill.style.width = Math.max(4, i.percent || 0) + '%'; bar.append(fill); what.append(bar); }
+      if (st === 'downloading' || st === 'extracting') { var bar = el('div', 'bar'), fill = el('i'); fill.style.width = Math.max(4, i.percent || 8) + '%'; bar.append(fill); what.append(bar); }
       if (i.error) what.append(el('div', 'e', i.error));
-      if (i.links && i.links.length) { var fl = el('div', 'files'); i.links.forEach(function (l) { var a = el('a', '', l.name + ' (' + size(l.size) + ')'); a.href = full(l.url); a.rel = 'nofollow'; fl.append(a); }); what.append(fl); }
       row.append(what);
       var label = st === 'downloading' && i.percent ? (i.percent + '%') : (t('state_' + st) || st);
+      if (st === 'done' && i.delivery) label += ' · ' + pathText(i.delivery);
       row.append(el('span', 'st ' + st, label));
       box.append(row);
     });
@@ -338,7 +420,7 @@ footer a{color:var(--muted)}
   }
   $('links').addEventListener('input', count);
   $('format').addEventListener('change', syncFormat);
-  $('gate-go').onclick = function () { $('gate').hidden = true; if (pendingZip) location.href = pendingZip; };
+  $('gate-go').onclick = function () { $('gate').hidden = true; if (pendingZip === 'client') buildClientZip(); else if (pendingZip) location.href = pendingZip; };
   $('go').onclick = function () {
     $('err').textContent = ''; clearTimeout(timer);
     if (turnstileKey && !token()) { $('err').textContent = t('turnstile_wait'); return; }
@@ -352,7 +434,6 @@ footer a{color:var(--muted)}
       })
       .catch(function (e) { $('err').textContent = e.message; job = null; count(); });
   };
-  document.addEventListener('bmd-lang', function () { count(); if (job) renderJob(); });
   call('/api/config').then(function (cfg) {
     if (cfg.max_links) MAX = cfg.max_links;
     if (cfg.qualities && cfg.qualities.length && $('quality')) {

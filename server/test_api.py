@@ -20,10 +20,16 @@ os.environ.pop('PROXY_URL', None)
 os.environ.pop('BUCKET', None)
 
 import engine  # noqa: E402
+import extract  # noqa: E402
 import photos  # noqa: E402
 import web  # noqa: E402
 
 ORIG_IMAGES = photos.download_images
+ORIG_PLAN = extract.plan
+
+
+def server_plan(url, quality, photos_too, proxy=None, cookies=None):
+    return {'title': 'clip', 'delivery': 'server', 'assets': [], 'reason': 'test'}
 
 
 def fake_download(item, quality, folder, overrides=None):
@@ -47,6 +53,7 @@ def fake_download(item, quality, folder, overrides=None):
 class ApiTest(unittest.TestCase):
     def setUp(self):
         engine._download = fake_download
+        extract.plan = server_plan
         photos.download_images = ORIG_IMAGES
         web.SEEN.clear()
         web.JOBS.clear()
@@ -89,6 +96,24 @@ class ApiTest(unittest.TestCase):
         web._run_item(job, job['items'][0], 'other')
         self.assertEqual(calls, [])
         self.assertEqual(job['items'][0]['state'], 'done')
+
+    def test_direct_when_the_browser_may_read_the_file(self):
+        self.assertEqual(extract.classify(True, False, False), 'direct')
+        self.assertEqual(extract.classify(False, False, False), 'tunnel')
+        self.assertEqual(extract.classify(True, True, False), 'server')
+        self.assertEqual(extract.classify(True, False, True), 'tunnel')
+
+    def test_a_failed_direct_fetch_becomes_a_tunnel(self):
+        jid = web.new_job('https://cdn.example/a.jpg', '720', '203.0.113.11', photos=True)
+        job = web.JOBS[jid]
+        it = job['items'][0]
+        it['assets'] = [{'name': 'a.jpg', 'upstream': 'https://cdn.example/a.jpg', 'delivery': 'direct', 'size': 10}]
+        it['delivery'] = 'direct'
+        web._publish_assets(job, it)
+        self.assertTrue(it['links'][0]['url'].startswith('https://cdn.example/'))
+        web.promote_to_tunnel(job, 0, 0)
+        self.assertEqual(it['delivery'], 'tunnel')
+        self.assertTrue(it['links'][0]['url'].startswith('/tunnel/'))
 
     def test_youtube_is_not_treated_as_a_photo_site(self):
         self.assertFalse(photos.supports_images('https://www.youtube.com/watch?v=jNQXAC9IVRw'))
