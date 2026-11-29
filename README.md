@@ -23,7 +23,7 @@ browser downloads the file itself when the CDN allows it (CORS)
 browser builds one ZIP locally
 ```
 
-This is the same split cobalt.tools uses: a redirect when the browser can fetch the file, and a tunnel when it cannot. Sites such as snapinsta, ssstik and savefrom also extract on a server and then either hand the browser a CDN address or proxy the file. Extraction still comes from the server's address, so a platform can block that step; `PROXY_URL` is only used then, as a retry. File bytes stay off the server whenever the CDN allows the browser to read them.
+This is the same split cobalt.tools uses: a redirect when the browser can fetch the file, and a tunnel when it cannot. Sites such as snapinsta, ssstik and savefrom also extract on a server and then either hand the browser a CDN address or proxy the file. Lookup and download both start with no proxy. `PROXY_URL` is optional. It is used only after a block, and the file itself is sent through it only when a direct download of that result fails. A CORS-open CDN URL is handed to the browser, so those bytes never touch the proxy.
 
 Jobs live in memory. A failed link does not cancel the batch. Instagram runs one at a time; other sites share `WORKERS` (default 2) slots. There is no database. The browser builds the ZIP (stored, not compressed). `GET /files/<id>/zip` remains for a batch the server had to save itself.
 
@@ -60,9 +60,9 @@ Set these on the Railway service. Nothing below has to be set for a normal free-
 | `MAX_JOB_BYTES` | `1000000000` | total of successful files in one job |
 | `WORKERS` | `2` | downloads at once, other than Instagram (always 1) |
 | `ALLOWED_ORIGINS` | the two site origins | CORS. `http://localhost` and `http://127.0.0.1` are also allowed |
-| `PROXY_URL` | unset | old name for the cheap proxy. Used only if `PROXY_URL_CHEAP` is empty |
-| `PROXY_URL_CHEAP` | unset | HTTP proxy for extraction only, tried after a direct lookup is blocked. Media bytes never use it |
-| `PROXY_URL_RESIDENTIAL` | unset | second extraction proxy, only for platforms listed in `PROXY_PLATFORMS` |
+| `PROXY_URL` | unset | optional. Old name for the cheap proxy, used only if `PROXY_URL_CHEAP` is empty. The site works with this empty |
+| `PROXY_URL_CHEAP` | unset | optional HTTP proxy. Tried after a direct lookup is blocked. Media uses it only if a direct download of that result fails |
+| `PROXY_URL_RESIDENTIAL` | unset | optional second proxy, only after the cheap one fails, and only for platforms in `PROXY_PLATFORMS` |
 | `PROXY_PLATFORMS` | `instagram,youtube` | which platforms may fall through to the residential proxy |
 | `EXTRACT_CACHE_SECONDS` | `600` | remember a successful lookup. Shorter when the media URL has an `expire` timestamp |
 | `LICENSES` | unset | extra premium tokens, or `token:premium`. Keys issued by FastSpring are stored separately |
@@ -76,7 +76,7 @@ Set these on the Railway service. Nothing below has to be set for a normal free-
 | `STRIPE_PRICE_MONTHLY` | lookup key `bmd_premium_monthly`, else `price_1UhA2dD4yx4F1IOBP3bGgaXs` | $28/month. Older prices are archived |
 | `STRIPE_PRICE_YEARLY` | lookup key `bmd_premium_yearly`, else `price_1UhA2eD4yx4F1IOBIK4UO1hX` | $120/year. Older prices are archived |
 | `PREMIUM_LINK_LIMIT_MONTHLY` | `500` | Monthly-plan links per signed-in account each UTC calendar month. After this, downloads continue with 100% ads |
-| `PREMIUM_LINK_LIMIT_YEARLY` | `350` | Yearly-plan links per signed-in account each UTC calendar month. After this, downloads continue with 100% ads |
+| `PREMIUM_LINK_LIMIT_YEARLY` | `500` | Yearly-plan links per signed-in account each UTC calendar month, the same default as monthly. After this, downloads continue with 100% ads |
 | `PREMIUM_MONTHLY_LINK_LIMIT` | unset | Older single cap. Used only for a plan whose new limit variable is unset |
 | `LICENSE_DB_PATH` | `data/licenses.sqlite` | SQLite file for subscriptions and sign-in sessions. On Railway, point this at a volume |
 | `CLOUDFLARE_ACCOUNT_ID` | unset | Account id for Cloudflare Email Sending |
@@ -85,7 +85,7 @@ Set these on the Railway service. Nothing below has to be set for a normal free-
 | `EMAIL_FROM` | `no-reply@bulkmediadownloader.com` | From address on the sign-in email |
 | `SITE_URL` | `https://bulkmediadownloader.com` | Used in the sign-in link |
 
-Stripe setup is in `docs/stripe-setup.md`. FastSpring, kept for later, is in `docs/fastspring-setup.md`. Premium is $28 a month (500 links) or $120 a year (350 links). After that limit you can download further, but with 100% ads.
+Stripe setup is in `docs/stripe-setup.md`. FastSpring, kept for later, is in `docs/fastspring-setup.md`. Premium is $28 a month or $120 a year. Both plans include 500 links each calendar month. After that limit you can download further, but with 100% ads.
 | `PREMIUM_MAX_LINKS` | `100` | Premium batch size |
 | `PREMIUM_MAX_QUALITY` | `1080` | Premium height cap |
 | `PREMIUM_MAX_DURATION` | `3600` | Premium length cap, in seconds |
@@ -100,7 +100,7 @@ Advertisement slots in `site/` (`banner-top`, `banner-mid`, `banner-bottom`, and
 
 Advertisement placeholders live in one file, `site/ads.js`. Slots: `banner-top`, `banner-mid`, `banner-bottom`, `banner-native`, `social-bar`, `interstitial`, `popunder`, and `onclick` (runs from the real Download button, it is not a second Download button). `frequencyCapHours` limits the interstitial. `premiumAdRatio` is `0.5`: Premium sees every ad type, about half as often. Click ads (Add link, and the Download popunder) show on every second trigger. Time caps double, so 12 hours becomes 24. Each banner shows on about half of page views. `popunderOnAddLink` and `addLinkCapSeconds` control the Add link ad (`0` means every eligible click). Leave `html` empty until you have a snippet.
 
-`GET /healthz` includes `proxy_bytes` with `in`, `out` and `requests` for each proxy that was started. Those numbers are metadata lookups only.
+`GET /healthz` includes `proxy_bytes` with `in`, `out` and `requests` for each proxy that was started. Each finished job also logs `proxy job=... extract=yes|no media=yes|no bytes=...`. That byte count is what the proxy carried for the job, lookup plus any media that could not be fetched directly. The same summary is on the job status as `proxy`.
 
 ### Hetzner VPS
 

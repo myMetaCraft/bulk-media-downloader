@@ -66,10 +66,12 @@ HEIGHTS = (360, 480, 720, 1080)
 RETRY_AFTER = [60, 180]
 RATE_WORDS = ('limiting downloads', 'too many requests', 'rate limit', 'rate-limit')
 # A datacenter IP is often told "you are a bot" or answered with 403. The proxy is only tried then.
+# Media bytes use it only after that, and only when a direct download of the extracted URL fails.
 BLOCK_HINTS = (
     'not a bot', 'sign in to confirm', 'http error 403', '403 forbidden', 'forbidden', 'captcha',
     'too many requests', 'http error 429', 'rate-limit', 'rate limit', 'empty media response',
-    'blocked by', 'ip address has been blocked', 'access denied',
+    'blocked by', 'blocked in your country', 'not available in your country', 'geo-restricted',
+    'geo restricted', 'ip address has been blocked', 'access denied',
 )
 ACTIVE = ('queued', 'extracting', 'downloading')
 
@@ -280,12 +282,68 @@ def _advance_proxy(it):
     return False
 
 
-def _log_proxy(tier):
+def _counter_snap(tier):
     counter = COUNTERS.get(tier or '')
-    if not counter:
-        return
-    snap = counter.snapshot()
-    print(f"proxy {tier} bytes_in={snap['in']} bytes_out={snap['out']} requests={snap['requests']}", flush=True)
+    return counter.snapshot() if counter else None
+
+
+def _store_proxy(job):
+    extracts = [it.get('proxy_extract') for it in job['items'] if it.get('proxy_extract')]
+    medias = [it.get('proxy_media') for it in job['items'] if it.get('proxy_media')]
+    report = {
+        'extract': bool(extracts),
+        'media': bool(medias),
+        'bytes': sum(int(it.get('proxy_bytes') or 0) for it in job['items']),
+    }
+    job['proxy'] = report
+    return report
+
+
+def _add_proxy_bytes(job, it, tier, before):
+    added = 0
+    after = _counter_snap(tier)
+    if before and after:
+        added = max(0, after['in'] - before['in']) + max(0, after['out'] - before['out'])
+    it['proxy_bytes'] = int(it.get('proxy_bytes') or 0) + added
+    return _store_proxy(job)
+
+
+def _log_proxy(job):
+    report = _store_proxy(job)
+    print(
+        f"proxy job={job['id']} extract={'yes' if report['extract'] else 'no'} "
+        f"media={'yes' if report['media'] else 'no'} bytes={report['bytes']}",
+        flush=True)
+    return report
+
+
+def _open_media(url, proxy=None, timeout=60):
+    """Fetch one media URL. proxy is set only for the last-resort retry."""
+    req = urllib.request.Request(url, headers={'User-Agent': extract.UA})
+    if not proxy:
+        return urllib.request.urlopen(req, timeout=timeout)
+    handler = urllib.request.ProxyHandler({'http': proxy, 'https': proxy})
+    return urllib.request.build_opener(handler).open(req, timeout=timeout)
+
+
+def _fetch_upstream(job, it, url):
+    """Direct bytes first. The proxy is used only when extraction already needed it and this read is blocked."""
+    try:
+        return _open_media(url, None)
+    except Exception as error:
+        tier = it.get('proxy_extract')
+        proxy = _local_proxy(tier) if tier and _blocked(str(error)) else None
+        if not proxy:
+            raise
+        before = _counter_snap(tier)
+        try:
+            response = _open_media(url, proxy)
+        finally:
+            _add_proxy_bytes(job, it, tier, before)
+        it['proxy_media'] = tier
+        _store_proxy(job)
+        print(f"proxy job={job['id']} link={it['n']} media={tier} after a direct read failed", flush=True)
+        return response
 
 
 def _boot_proxies():
@@ -333,9 +391,17 @@ def _run_item(job, it, kind):
         if chosen:
             it['cached'] = True
         else:
-            chosen = extract.plan(it['url'], job['quality'], job.get('photos'), proxy, COOKIES_FILE or None, filt)
-            CACHE.put(key, chosen, extractcache.ttl_for(chosen, EXTRACT_CACHE_SECONDS))
-            _log_proxy(it.get('proxy_tier'))
+            before = _counter_snap(it.get('proxy_tier')) if proxy else None
+            if proxy:
+                it['proxy_extract'] = it.get('proxy_tier')
+            try:
+                chosen = extract.plan(it['url'], job['quality'], job.get('photos'), proxy, COOKIES_FILE or None, filt)
+            finally:
+                if proxy:
+                    _add_proxy_bytes(job, it, it.get('proxy_tier'), before)
+            # A proxy-extracted URL can be tied to that proxy's address, so it is not reused for a direct visitor.
+            if not proxy:
+                CACHE.put(key, chosen, extractcache.ttl_for(chosen, EXTRACT_CACHE_SECONDS))
         if chosen.get('title'):
             it['title'] = chosen['title']
         it['delivery'] = chosen['delivery']
@@ -350,9 +416,7 @@ def _run_item(job, it, kind):
     except Exception as e:
         msg = engine.friendly(e)
         raw = str(e)
-        if _blocked(raw) or _blocked(msg):
-            if not _advance_proxy(it):
-                raise
+        if (_blocked(raw) or _blocked(msg)) and _advance_proxy(it):
             it['files'] = []
             it['assets'] = []
             it['state'], it['error'], it['percent'] = 'queued', '', 0
@@ -378,15 +442,38 @@ def _run_item(job, it, kind):
         print('failed:', it['url'], '->', raw[:300], flush=True)
 
 
-def _download_on_server(job, it, sub, match_filter):
-    """Merge or MP3 on this machine, with no proxy. Pictures already extracted stay direct or tunneled."""
-    it['state'] = 'downloading'
-    overrides = {'match_filter': match_filter} if match_filter else None
-    err = None
+def _fetch_media(job, it, sub, match_filter, proxy):
+    overrides = {'match_filter': match_filter} if match_filter else {}
+    tier = it.get('proxy_extract') if proxy else None
+    before = _counter_snap(tier) if proxy else None
+    if proxy:
+        overrides['proxy'] = proxy
     try:
-        engine._download(it, job['quality'], sub, overrides)
+        engine._download(it, job['quality'], sub, overrides or None)
+        return None
     except Exception as error:
-        err = error
+        return error
+    finally:
+        if proxy and tier:
+            _add_proxy_bytes(job, it, tier, before)
+
+
+def _download_on_server(job, it, sub, match_filter):
+    """Save a merged file or an MP3 on this machine.
+
+    The download is direct even when extraction used a proxy. The proxy carries the
+    file only when that direct read is blocked, which is what an IP-bound URL does.
+    """
+    it['state'] = 'downloading'
+    err = _fetch_media(job, it, sub, match_filter, None)
+    if err and it.get('proxy_extract') and _blocked(f'{err}\n{engine.friendly(err)}'):
+        proxy = _local_proxy(it['proxy_extract'])
+        if proxy:
+            it['files'] = []
+            err = _fetch_media(job, it, sub, match_filter, proxy)
+            if err is None:
+                it['proxy_media'] = it['proxy_extract']
+                _store_proxy(job)
     files = [f for f in it.get('files') or [] if os.path.isfile(f) and not _still_frame(f)]
     if job.get('photos') and not any(a.get('upstream') for a in it.get('assets') or []):
         images = photos.download_images(it['url'], sub, proxy=None, cookies=COOKIES_FILE or None)
@@ -459,6 +546,7 @@ def _finish_if_done(job):
     if not job['client_zip'] and not job.get('zip'):
         job['zip_error'] = job.get('zip_error') or 'Nothing could be downloaded from these links.'
     job['done'] = True
+    _log_proxy(job)
 
 
 def _failure_report(job):
@@ -549,6 +637,7 @@ def public(job):
     phase = 'done' if job['done'] is True else ('packing' if job['done'] == 'packing' else 'running')
     return {'id': job['id'], 'done': job['done'] is True, 'phase': phase, 'expires': job['expires'],
             'zip': job['zip'], 'zip_error': job['zip_error'], 'client_zip': bool(job.get('client_zip')),
+            'proxy': job.get('proxy') or {'extract': False, 'media': False, 'bytes': 0},
             'items': [{k: it[k] for k in ('n', 'url', 'platform', 'state', 'percent', 'title', 'error', 'links', 'delivery')
                        if k in it}
                       for it in job['items']]}
@@ -741,11 +830,8 @@ class H(BaseHTTPRequestHandler):
         upstream = asset.get('upstream')
         if not upstream:
             return self.send_json(404, {'error': 'not found'})
-        headers = {'User-Agent': extract.UA}
-        if asset.get('referer'):
-            headers['Referer'] = asset['referer']
         try:
-            response = urllib.request.urlopen(urllib.request.Request(upstream, headers=headers), timeout=60)
+            response = _fetch_upstream(job, job['items'][n], upstream)
         except Exception as error:
             print('tunnel:', type(error).__name__, flush=True)
             return self.send_json(502, {'error': 'The file could not be streamed. Try again.'})

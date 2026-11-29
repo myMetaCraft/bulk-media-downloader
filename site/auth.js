@@ -82,7 +82,8 @@
     if (usage && body.premium) {
       var used = Number(body.links_this_month || 0);
       var remaining = body.links_remaining != null ? Number(body.links_remaining) : Math.max(0, Number(body.monthly_link_limit || 0) - used);
-      usage.textContent = used.toLocaleString("en-US") + " used, " + remaining.toLocaleString("en-US") + " remaining";
+      var limit = Number(body.monthly_link_limit || 0);
+      usage.textContent = used.toLocaleString("en-US") + " used, " + remaining.toLocaleString("en-US") + " remaining of " + limit.toLocaleString("en-US");
     }
     if (notice && body.fair_use_reached) {
       notice.hidden = false;

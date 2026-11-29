@@ -222,10 +222,10 @@ def _env_limit(name):
 
 
 def link_limit_for(plan):
-    """Links allowed this UTC month. Yearly and monthly caps differ. The old single cap still applies when the new vars are unset."""
+    """Links allowed this UTC month. Both plans default to 500. The old single cap still applies when the new vars are unset."""
     if (plan or '').strip().lower() == 'yearly':
         specific = _env_limit('PREMIUM_LINK_LIMIT_YEARLY')
-        default = 350
+        default = 500
     else:
         specific = _env_limit('PREMIUM_LINK_LIMIT_MONTHLY')
         default = 500

@@ -8,7 +8,10 @@ saving them. Merging separate video and audio, or making an MP3, still has to
 happen on the server.
 
 Extraction itself runs from this machine's address, so a site can still block it.
-PROXY_URL is applied by the caller on a retry, the same as a blocked download.
+The caller retries that lookup through a proxy only after a block. A CORS-open CDN
+URL (often TikTok or Instagram) is given to the browser, so those bytes skip the
+proxy. YouTube addresses are left for the server because they are tied to the IP
+that asked for them. The server still tries those bytes directly before the proxy.
 """
 import os, subprocess, sys
 from urllib.parse import urlparse

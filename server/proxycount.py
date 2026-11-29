@@ -1,8 +1,8 @@
 """A localhost HTTP proxy that forwards to an upstream proxy and counts bytes.
 
-Extraction tools (yt-dlp, gallery-dl) are pointed at 127.0.0.1 so every metadata
-request is measured. The listener is not reachable from outside the machine.
-Media downloads do not use it.
+Extraction tools (yt-dlp, gallery-dl) are pointed at 127.0.0.1 so every request
+is measured. The listener is not reachable from outside the machine. Media uses
+it only after a direct download of a proxy-extracted URL fails.
 """
 import base64, select, socket, threading
 from urllib.parse import urlparse

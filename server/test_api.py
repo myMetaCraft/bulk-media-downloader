@@ -68,9 +68,21 @@ class ApiTest(unittest.TestCase):
         photos.download_images = ORIG_IMAGES
         web.SEEN.clear()
         web.JOBS.clear()
+        web.CACHE._items.clear()
         for kind in ('instagram', 'other'):
             for level in ('premium', 'free'):
                 web.QUEUE[kind][level].clear()
+        self._open_media = web._open_media
+        self._cheap = web.CHEAP_LOCAL
+        self._res = web.RES_LOCAL
+        self._counters = dict(web.COUNTERS)
+
+    def tearDown(self):
+        web._open_media = self._open_media
+        web.CHEAP_LOCAL = self._cheap
+        web.RES_LOCAL = self._res
+        web.COUNTERS.clear()
+        web.COUNTERS.update(self._counters)
 
     def test_quality_is_capped_at_720(self):
         self.assertEqual(web.resolve_request({'quality': 'best'}), ('720', False))
@@ -168,6 +180,216 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(extract.classify(False, False, False), 'tunnel')
         self.assertEqual(extract.classify(True, True, False), 'server')
         self.assertEqual(extract.classify(True, False, True), 'tunnel')
+
+    def _file_download(self, item, quality, folder, overrides=None):
+        path = os.path.join(folder, 'clip.mp4')
+        with open(path, 'wb') as handle:
+            handle.write(b'video-bytes')
+        item['files'] = [path]
+
+    def test_direct_lookup_and_download_do_not_use_a_proxy(self):
+        steps = []
+
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
+            steps.append(('extract', proxy))
+            return {'title': 'clip', 'delivery': 'server', 'assets': [], 'reason': 'merge'}
+
+        def download(item, quality, folder, overrides=None):
+            steps.append(('media', (overrides or {}).get('proxy')))
+            self._file_download(item, quality, folder, overrides)
+
+        extract.plan = plan
+        engine._download = download
+        jid = web.new_job('https://www.youtube.com/watch?v=abcdefghijk', '720', '203.0.113.41')
+        job = web.JOBS[jid]
+        web._run_item(job, job['items'][0], 'other')
+        self.assertEqual(steps, [('extract', None), ('media', None)])
+        self.assertEqual(job['items'][0]['state'], 'done')
+        self.assertFalse(job['items'][0].get('proxy_extract'))
+        self.assertFalse(job['items'][0].get('proxy_media'))
+
+    def test_a_cors_open_url_is_not_downloaded_on_the_server(self):
+        downloads = []
+
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
+            return {'title': 'clip', 'delivery': 'direct', 'assets': [
+                {'name': 'a.mp4', 'upstream': 'https://cdn.tiktok.com/a.mp4', 'delivery': 'direct', 'size': 4},
+            ]}
+
+        extract.plan = plan
+        engine._download = lambda *args, **kwargs: downloads.append(1)
+        jid = web.new_job('https://www.tiktok.com/@name/video/123', '720', '203.0.113.42')
+        job = web.JOBS[jid]
+        web._run_item(job, job['items'][0], 'other')
+        self.assertEqual(downloads, [])
+        self.assertEqual(job['items'][0]['delivery'], 'direct')
+        self.assertTrue(job['items'][0]['links'][0]['url'].startswith('https://cdn.tiktok.com/'))
+        self.assertFalse(job['items'][0].get('proxy_media'))
+
+    def test_blocked_lookup_then_direct_media_then_proxy_media(self):
+        web.CHEAP_LOCAL = 'http://proxy.example:9'
+        steps = []
+
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
+            steps.append(('extract', proxy))
+            if proxy is None:
+                raise RuntimeError('HTTP Error 403: Forbidden')
+            return {'title': 'clip', 'delivery': 'server', 'assets': [], 'reason': 'merge'}
+
+        def download(item, quality, folder, overrides=None):
+            proxy = (overrides or {}).get('proxy')
+            steps.append(('media', proxy))
+            if not proxy:
+                raise RuntimeError('HTTP Error 403: Forbidden')
+            self._file_download(item, quality, folder, overrides)
+
+        extract.plan = plan
+        engine._download = download
+        jid = web.new_job('https://www.youtube.com/watch?v=abcdefghijk', '720', '203.0.113.43')
+        job = web.JOBS[jid]
+        it = job['items'][0]
+        web._run_item(job, it, 'other')
+        self.assertEqual(it['state'], 'queued')
+        self.assertEqual(it.get('proxy_tier'), 'cheap')
+        web._run_item(job, it, 'other')
+        self.assertEqual(steps, [
+            ('extract', None),
+            ('extract', 'http://proxy.example:9'),
+            ('media', None),
+            ('media', 'http://proxy.example:9'),
+        ])
+        self.assertEqual(it['state'], 'done')
+        self.assertEqual(it['proxy_extract'], 'cheap')
+        self.assertEqual(it['proxy_media'], 'cheap')
+        web._finish_if_done(job)
+        self.assertTrue(job['proxy']['extract'])
+        self.assertTrue(job['proxy']['media'])
+        self.assertIn('proxy', web.public(job))
+
+    def test_proxy_extract_keeps_media_direct_when_that_read_works(self):
+        web.CHEAP_LOCAL = 'http://proxy.example:9'
+        steps = []
+
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
+            steps.append(('extract', proxy))
+            if proxy is None:
+                raise RuntimeError('Sign in to confirm you’re not a bot')
+            return {'title': 'clip', 'delivery': 'server', 'assets': [], 'reason': 'merge'}
+
+        def download(item, quality, folder, overrides=None):
+            steps.append(('media', (overrides or {}).get('proxy')))
+            self._file_download(item, quality, folder, overrides)
+
+        extract.plan = plan
+        engine._download = download
+        jid = web.new_job('https://www.instagram.com/reel/AbCdEfGhIjK/', '720', '203.0.113.44')
+        job = web.JOBS[jid]
+        it = job['items'][0]
+        web._run_item(job, it, 'other')
+        web._run_item(job, it, 'other')
+        self.assertEqual(steps, [
+            ('extract', None),
+            ('extract', 'http://proxy.example:9'),
+            ('media', None),
+        ])
+        self.assertEqual(it['state'], 'done')
+        self.assertEqual(it['proxy_extract'], 'cheap')
+        self.assertFalse(it.get('proxy_media'))
+
+    def test_a_block_without_a_proxy_is_just_an_error(self):
+        web.CHEAP_LOCAL = ''
+        web.RES_LOCAL = ''
+        steps = []
+
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
+            steps.append(proxy)
+            raise RuntimeError('HTTP Error 403: Forbidden')
+
+        extract.plan = plan
+        jid = web.new_job('https://www.tiktok.com/@name/video/123', '720', '203.0.113.45')
+        job = web.JOBS[jid]
+        web._run_item(job, job['items'][0], 'other')
+        self.assertEqual(steps, [None])
+        self.assertEqual(job['items'][0]['state'], 'error')
+        self.assertFalse(job['items'][0].get('proxy_extract'))
+
+    def test_an_ordinary_media_error_does_not_switch_on_the_proxy(self):
+        web.CHEAP_LOCAL = 'http://proxy.example:9'
+        steps = []
+
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
+            steps.append(('extract', proxy))
+            if proxy is None:
+                raise RuntimeError('HTTP Error 403: Forbidden')
+            return {'title': 'clip', 'delivery': 'server', 'assets': [], 'reason': 'merge'}
+
+        def download(item, quality, folder, overrides=None):
+            steps.append(('media', (overrides or {}).get('proxy')))
+            raise RuntimeError('Unsupported URL: ' + item['url'])
+
+        extract.plan = plan
+        engine._download = download
+        jid = web.new_job('https://www.youtube.com/watch?v=abcdefghijk', '720', '203.0.113.46')
+        job = web.JOBS[jid]
+        it = job['items'][0]
+        web._run_item(job, it, 'other')
+        web._run_item(job, it, 'other')
+        self.assertEqual(steps, [
+            ('extract', None),
+            ('extract', 'http://proxy.example:9'),
+            ('media', None),
+        ])
+        self.assertEqual(it['state'], 'error')
+        self.assertFalse(it.get('proxy_media'))
+
+    def test_extract_falls_through_cheap_then_residential(self):
+        web.CHEAP_LOCAL = 'http://cheap.example:9'
+        web.RES_LOCAL = 'http://residential.example:9'
+        steps = []
+
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
+            steps.append(proxy)
+            raise RuntimeError('blocked in your country')
+
+        extract.plan = plan
+        jid = web.new_job('https://www.youtube.com/watch?v=abcdefghijk', '720', '203.0.113.47')
+        job = web.JOBS[jid]
+        it = job['items'][0]
+        web._run_item(job, it, 'other')
+        web._run_item(job, it, 'other')
+        web._run_item(job, it, 'other')
+        self.assertEqual(steps, [None, 'http://cheap.example:9', 'http://residential.example:9'])
+        self.assertEqual(it['state'], 'error')
+
+    def test_tunnel_reads_direct_then_the_extract_proxy(self):
+        web.CHEAP_LOCAL = 'http://proxy.example:9'
+        calls = []
+
+        class Resp:
+            pass
+
+        def opener(url, proxy=None, timeout=60):
+            calls.append(proxy)
+            if proxy is None:
+                raise RuntimeError('HTTP Error 403: Forbidden')
+            return Resp()
+
+        web._open_media = opener
+        jid = web.new_job('https://www.youtube.com/watch?v=abcdefghijk', '720', '203.0.113.48')
+        job = web.JOBS[jid]
+        it = job['items'][0]
+        it['proxy_extract'] = 'cheap'
+        got = web._fetch_upstream(job, it, 'https://rr3.googlevideo.com/videoplayback')
+        self.assertIsInstance(got, Resp)
+        self.assertEqual(calls, [None, 'http://proxy.example:9'])
+        self.assertEqual(it['proxy_media'], 'cheap')
+        self.assertTrue(job['proxy']['media'])
+
+        calls.clear()
+        web._open_media = lambda url, proxy=None, timeout=60: calls.append(proxy) or Resp()
+        it['proxy_media'] = None
+        web._fetch_upstream(job, it, 'https://cdn.instagram.com/a.mp4')
+        self.assertEqual(calls, [None])
 
     def test_a_failed_direct_fetch_becomes_a_tunnel(self):
         jid = web.new_job('https://cdn.example/a.jpg', '720', '203.0.113.11', photos=True)
@@ -533,7 +755,7 @@ class StripeTest(unittest.TestCase):
         })
         self.assertEqual(code, 200)
         self.assertEqual(fastspring.premium_for_email('plan@example.com')['plan'], 'yearly')
-        self.assertEqual(auth.link_limit_for('yearly'), 350)
+        self.assertEqual(auth.link_limit_for('yearly'), 500)
         self.assertEqual(stripepay._plan_from_price({'id': 'price_other', 'recurring': {'interval': 'year'}}), 'yearly')
 
 
@@ -590,7 +812,7 @@ class MagicLinkTest(unittest.TestCase):
         os.environ.pop('PREMIUM_LINK_LIMIT_MONTHLY', None)
         os.environ.pop('PREMIUM_LINK_LIMIT_YEARLY', None)
         self.assertEqual(auth.link_limit_for('monthly'), 500)
-        self.assertEqual(auth.link_limit_for('yearly'), 350)
+        self.assertEqual(auth.link_limit_for('yearly'), 500)
         os.environ['PREMIUM_MONTHLY_LINK_LIMIT'] = '9'
         self.assertEqual(auth.link_limit_for('monthly'), 9)
         self.assertEqual(auth.link_limit_for('yearly'), 9)

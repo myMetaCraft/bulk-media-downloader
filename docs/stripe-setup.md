@@ -1,6 +1,6 @@
 # Stripe setup
 
-Premium is for faster bulk downloads, higher quality, and more links per batch. It is $28 a month or $120 a year. The monthly plan includes 500 links each calendar month (UTC). The yearly plan includes 350. After the limit you can download further, but with 100% ads. Stripe processes the card. FastSpring stays in the code for later: set `PAYMENT_PROVIDER=fastspring` only after that application is approved. The default is `stripe`.
+Premium is for faster bulk downloads, higher quality, and more links per batch. It is $28 a month or $120 a year. Both the monthly and yearly plans include 500 links each calendar month (UTC). After the limit you can download further, but with 100% ads. Stripe processes the card. FastSpring stays in the code for later: set `PAYMENT_PROVIDER=fastspring` only after that application is approved. The default is `stripe`.
 
 The live product and prices already exist:
 
@@ -25,7 +25,7 @@ LICENSE_DB_PATH=/data/licenses.sqlite
 
 Leave `STRIPE_PRICE_MONTHLY` and `STRIPE_PRICE_YEARLY` unset unless you replace the prices. The server looks up `bmd_premium_monthly` and `bmd_premium_yearly` first, and uses the price IDs above if the lookup fails. The plan stored on the account comes from that Stripe price, or from the price interval when the id is not one of these two.
 
-`PREMIUM_LINK_LIMIT_MONTHLY` defaults to 500 and `PREMIUM_LINK_LIMIT_YEARLY` defaults to 350. Set either one to change that plan's cap. If a new variable is unset, `PREMIUM_MONTHLY_LINK_LIMIT` still applies to that plan.
+`PREMIUM_LINK_LIMIT_MONTHLY` and `PREMIUM_LINK_LIMIT_YEARLY` both default to 500. Set either one to change that plan's cap. If a new variable is unset, `PREMIUM_MONTHLY_LINK_LIMIT` still applies to that plan.
 
 Mount a Railway volume at `/data` before the first real payment. Without it, a new deploy can delete the SQLite file, including subscriptions and sign-in sessions.
 

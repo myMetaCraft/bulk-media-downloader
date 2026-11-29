@@ -11,7 +11,7 @@ Prices:
 | Premium monthly | $28.00 USD every month | `premium-monthly` |
 | Premium yearly | $120.00 USD every year | `premium-yearly` |
 
-Twelve months at $28 would be $336. The yearly plan is $120, which is $10 a month and a 64% saving. Monthly includes 500 links each calendar month. Yearly includes 350. After the limit you can download further, but with 100% ads.
+Twelve months at $28 would be $336. The yearly plan is $120, which is $10 a month and a 64% saving. Both plans include 500 links each calendar month. After the limit you can download further, but with 100% ads.
 
 ## What FastSpring asks for before they approve a seller
 
