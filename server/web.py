@@ -320,33 +320,126 @@ def _log_proxy(job):
     return report
 
 
-def _open_media(url, proxy=None, timeout=60):
+def _request_headers(headers):
+    """Headers for one CDN read. Extraction headers replace the generic browser ones."""
+    merged = {'User-Agent': extract.UA}
+    for key, value in (headers or {}).items():
+        if value is None or value == '':
+            continue
+        merged[str(key)] = str(value)
+    return merged
+
+
+def _open_media(url, proxy=None, timeout=60, headers=None):
     """Fetch one media URL. proxy is set only for the last-resort retry."""
-    req = urllib.request.Request(url, headers={'User-Agent': extract.UA})
+    req = urllib.request.Request(url, headers=_request_headers(headers))
     if not proxy:
         return urllib.request.urlopen(req, timeout=timeout)
     handler = urllib.request.ProxyHandler({'http': proxy, 'https': proxy})
     return urllib.request.build_opener(handler).open(req, timeout=timeout)
 
 
-def _fetch_upstream(job, it, url):
+def _open_impersonated(url, headers=None, timeout=60):
+    """Same headers, with a browser TLS fingerprint. Used after a plain CDN read is refused."""
+    from curl_cffi import requests as curl_requests
+    response = curl_requests.get(
+        url, headers=_request_headers(headers), impersonate='chrome',
+        timeout=timeout, stream=True, allow_redirects=True,
+    )
+    if response.status_code >= 400:
+        response.close()
+        raise urllib.error.HTTPError(url, response.status_code, 'impersonate', hdrs=None, fp=None)
+
+    class Body:
+        def __init__(self):
+            self.headers = response.headers
+            self._buf = b''
+            self._iter = response.iter_content(65536)
+            self._response = response
+
+        def read(self, n=-1):
+            if n is None or n < 0:
+                chunks = [self._buf]
+                self._buf = b''
+                chunks.extend(self._iter)
+                return b''.join(chunks)
+            while len(self._buf) < n:
+                try:
+                    self._buf += next(self._iter)
+                except StopIteration:
+                    break
+            out, self._buf = self._buf[:n], self._buf[n:]
+            return out
+
+        def close(self):
+            self._response.close()
+
+    return Body()
+
+
+def _fetch_upstream(job, it, url, headers=None):
     """Direct bytes first. The proxy is used only when extraction already needed it and this read is blocked."""
     try:
-        return _open_media(url, None)
+        return _open_media(url, None, headers=headers)
     except Exception as error:
-        tier = it.get('proxy_extract')
-        proxy = _local_proxy(tier) if tier and _blocked(str(error)) else None
-        if not proxy:
-            raise
-        before = _counter_snap(tier)
+        first = error
+    if headers:
         try:
-            response = _open_media(url, proxy)
-        finally:
-            _add_proxy_bytes(job, it, tier, before)
-        it['proxy_media'] = tier
-        _store_proxy(job)
-        print(f"proxy job={job['id']} link={it['n']} media={tier} after a direct read failed", flush=True)
-        return response
+            return _open_impersonated(url, headers)
+        except Exception as error:
+            first = error
+    tier = it.get('proxy_extract')
+    proxy = _local_proxy(tier) if tier and _blocked(str(first)) else None
+    if not proxy:
+        raise first
+    before = _counter_snap(tier)
+    try:
+        response = _open_media(url, proxy, headers=headers)
+    finally:
+        _add_proxy_bytes(job, it, tier, before)
+    it['proxy_media'] = tier
+    _store_proxy(job)
+    print(f"proxy job={job['id']} link={it['n']} media={tier} after a direct read failed", flush=True)
+    return response
+
+
+def _download_tunnel_file(job, it, asset):
+    """yt-dlp saves the format itself when the CDN refuses a direct read."""
+    folder = os.path.join(job['folder'], f"tunnel-{it['n']}")
+    os.makedirs(folder, exist_ok=True)
+    overrides = {}
+    if asset.get('format_id'):
+        overrides['format'] = asset['format_id']
+    proxy = _local_proxy(it.get('proxy_extract'))
+    if proxy:
+        overrides['proxy'] = proxy
+    saved = dict(it)
+    saved['files'] = []
+    try:
+        engine._download(saved, quality_for(job, it), folder, overrides or None)
+    except Exception as error:
+        print('tunnel download:', type(error).__name__, flush=True)
+        return None
+    files = [path for path in (saved.get('files') or []) if os.path.isfile(path)]
+    if not files and os.path.isdir(folder):
+        files = [os.path.join(folder, name) for name in os.listdir(folder)
+                 if os.path.isfile(os.path.join(folder, name)) and not name.endswith('.part')]
+    return files[0] if files else None
+
+
+def open_for_tunnel(job, it, asset):
+    """A streaming response, or a filesystem path when yt-dlp had to save the file."""
+    upstream = asset.get('upstream')
+    if not upstream:
+        raise RuntimeError('not found')
+    try:
+        return _fetch_upstream(job, it, upstream, asset.get('headers') or None)
+    except Exception as error:
+        print('tunnel:', type(error).__name__, flush=True)
+        path = _download_tunnel_file(job, it, asset)
+        if not path:
+            raise
+        return path
 
 
 def _boot_proxies():
@@ -868,10 +961,27 @@ class H(BaseHTTPRequestHandler):
         if not upstream:
             return self.send_json(404, {'error': 'not found'})
         try:
-            response = _fetch_upstream(job, job['items'][n], upstream)
-        except Exception as error:
-            print('tunnel:', type(error).__name__, flush=True)
+            opened = open_for_tunnel(job, job['items'][n], asset)
+        except Exception:
             return self.send_json(502, {'error': 'The file could not be streamed. Try again.'})
+        if isinstance(opened, str):
+            size = os.path.getsize(opened)
+            if size > MAX_FILE_BYTES:
+                return self.send_json(413, {'error': 'This file is larger than the free size limit.'})
+            self.send_response(200)
+            self._cors()
+            self.send_header('Content-Type', mimetypes.guess_type(opened)[0] or 'video/mp4')
+            self.send_header('Content-Length', str(size))
+            self.send_header('Content-Disposition', f"attachment; filename*=UTF-8''{quote(name)}")
+            self.send_header('Cache-Control', 'no-store')
+            self.end_headers()
+            try:
+                with open(opened, 'rb') as fh:
+                    shutil.copyfileobj(fh, self.wfile, 1 << 16)
+            except (BrokenPipeError, ConnectionResetError):
+                pass
+            return
+        response = opened
         length = response.headers.get('Content-Length')
         if length and int(length) > MAX_FILE_BYTES:
             response.close()
