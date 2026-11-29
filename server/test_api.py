@@ -4,7 +4,7 @@ Run from anywhere:
     python server/test_api.py
 No network and no yt-dlp download. The real download check is separate.
 """
-import base64, hashlib, hmac, io, json, os, shutil, tempfile, threading, time, unittest, zipfile
+import base64, hashlib, hmac, io, json, os, re, shutil, tempfile, threading, time, unittest, zipfile
 from http.server import ThreadingHTTPServer
 
 ROOT = tempfile.mkdtemp(prefix='bmd-test-')
@@ -83,6 +83,27 @@ class ApiTest(unittest.TestCase):
         web.RES_LOCAL = self._res
         web.COUNTERS.clear()
         web.COUNTERS.update(self._counters)
+
+    def test_the_site_does_not_offer_an_app(self):
+        site = os.path.join(os.path.dirname(__file__), '..', 'site')
+        banned = (
+            r'windows app', r'desktop app', r'desktop program', r'mobile app',
+            r'setup\.exe', r'(?<![a-z])\.exe\b', r'microsoft store',
+            r'download for windows', r'free for windows', r'softwareapplication',
+            r'\binstaller\b', r'get the free windows',
+        )
+        hits = []
+        for dirpath, _, files in os.walk(site):
+            for name in files:
+                if not name.endswith(('.html', '.xml')):
+                    continue
+                path = os.path.join(dirpath, name)
+                with open(path, encoding='utf-8') as handle:
+                    text = handle.read().lower()
+                for phrase in banned:
+                    if re.search(phrase, text):
+                        hits.append(f'{os.path.relpath(path, site)}: {phrase}')
+        self.assertEqual(hits, [])
 
     def test_quality_is_capped_at_720(self):
         self.assertEqual(web.resolve_request({'quality': 'best'}), ('720', False))

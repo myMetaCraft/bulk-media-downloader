@@ -4,8 +4,6 @@ import os, json, html, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, 'site')
 DOMAIN = 'https://bulkmediadownloader.com'
-DOWNLOAD = 'https://github.com/myMetaCraft/bulk-media-downloader/releases/latest/download/BulkMediaDownloader-Setup.exe'
-VERSION = open(os.path.join(ROOT, 'VERSION')).read().strip()
 TODAY = datetime.date.today().isoformat()
 NAME = 'Bulk Media Downloader'
 
@@ -110,8 +108,8 @@ STRINGS = {
         'nav_reels': 'Instagram Reels', 'nav_photos': 'Instagram photos',
         'nav_tiktok': 'TikTok', 'nav_shorts': 'YouTube Shorts', 'nav_videos': 'YouTube videos',
         'nav_privacy': 'Privacy', 'nav_terms': 'Terms',
-        'end_h_tool': 'An optional Windows app handles larger batches.', 'end_h_plain': 'Paste the links. Get the files.',
-        'end_btn': 'Get the free Windows app',
+        'end_h_tool': 'Paste the links. Get the files.', 'end_h_plain': 'Paste the links. Get the files.',
+        'end_btn': 'Open the downloader',
         'footer_note': 'Download only what you created or have permission to use. Bulk Media Downloader is not affiliated with Instagram, Meta, TikTok, YouTube, X, Facebook, Pinterest or Reddit; their names are used only to say which links the site reads.',
         'ad_label': 'Advertisement', 'ad_title': 'Advertisement', 'continue_zip': 'Continue to ZIP',
         'links_label': 'Videos and photos from YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion and more',
@@ -574,9 +572,8 @@ NAV = [('/youtube-downloader/', 'nav_yt', 'YouTube'),
        ('/facebook-downloader/', 'nav_fb', 'Facebook')]
 
 
-def cta(text='Download for Windows'):
-    return (f'<div class="cta"><a class="btn" href="{DOWNLOAD}" id="download">{text}</a>'
-            f'<span class="small">Free. Windows 10 and 11. No account.<br>Version {VERSION}</span></div>')
+def cta(text='Open the downloader'):
+    return f'<div class="cta"><a class="btn" href="/" id="download">{text}</a></div>'
 
 
 def ad_slot(name):
@@ -637,9 +634,9 @@ def render(slug, p):
          'inLanguage': 'en', 'isPartOf': {'@id': DOMAIN + '/#website'}},
     ]
     if p.get('tool'):
-        graph.append({'@type': 'WebApplication', '@id': DOMAIN + '/#app', 'name': NAME, 'url': DOMAIN + '/',
+        graph.append({'@type': 'WebApplication', '@id': DOMAIN + '/#webapp', 'name': NAME, 'url': DOMAIN + '/',
                       'applicationCategory': 'MultimediaApplication', 'operatingSystem': 'Any',
-                      'browserRequirements': 'Requires JavaScript. Works in a phone or desktop browser.',
+                      'browserRequirements': 'Requires JavaScript. Works in a phone or computer browser.',
                       'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
                       'description': 'Paste up to 33 public links and download the videos and photos as one ZIP.'})
         steps = p.get('howto') or [
@@ -676,8 +673,8 @@ def render(slug, p):
     top = ''
     mid = (ad_slot('banner-top') + ad_slot('banner-native') + ad_slot('banner-mid')) if p.get('tool') else ''
     bottom = ad_slot('banner-bottom') if p.get('tool') else ''
-    end_key = 'end_h_tool' if p.get('tool') else 'end_h_plain'
-    end_fallback = 'An optional Windows app handles larger batches.' if p.get('tool') else 'Paste the links. Get the files.'
+    end_key = 'end_h_plain'
+    end_fallback = 'Paste the links. Get the files.'
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -718,7 +715,7 @@ def render(slug, p):
 {faq_en}
 {bottom}
 <div class="ad-slot social-bar" data-ad="social-bar"><div class="ad-placeholder" data-i18n="ad_label">Social bar</div></div>
-<section class="end"><h2 data-i18n="{end_key}">{end_fallback}</h2><a class="btn" data-i18n="end_btn" href="{DOWNLOAD}">Get the free Windows app</a></section>
+<section class="end"><h2 data-i18n="{end_key}">{end_fallback}</h2><a class="btn" data-i18n="end_btn" href="/">Open the downloader</a></section>
 </main>
 <footer>
 <nav><a href="/" data-i18n="nav_home">Home</a>{nav}<a href="/pricing/">Pricing</a><a href="/instagram-downloader/">Instagram</a><a href="/tiktok-downloader/">TikTok</a><a href="/youtube-downloader/">YouTube</a><a href="/twitter-downloader/">X</a><a href="/pinterest-downloader/">Pinterest</a><a href="/privacy/" data-i18n="nav_privacy">Privacy</a><a href="/terms/" data-i18n="nav_terms">Terms</a><a href="/refund/">Refunds</a></nav>
@@ -809,7 +806,7 @@ page('/', 'Bulk Video Downloader: Download Multiple Videos at Once',
   <p class="lead">Download multiple videos at once. Add up to 33 public links, or paste a list into one field, and save one ZIP on your device. No account and no extension.</p>
   {TOOL}
 </section>
-<p class="small">Free on the website: video up to 720p and about 10 minutes. Photos are saved as pictures. An optional <a href="{DOWNLOAD}">Windows app</a> is for larger batches. You do not need it to use this page.</p>
+<p class="small">Free on this page: video up to 720p and about 10 minutes. Photos are saved as pictures. Premium raises those limits. See <a href="/pricing/">pricing</a>.</p>
 
 <h2>How to download multiple videos at once</h2>
 <ol class="steps">
@@ -824,8 +821,7 @@ page('/', 'Bulk Video Downloader: Download Multiple Videos at Once',
 <h2>MP4, MP3, and photos</h2>
 <p>Auto keeps the video, the photos, or both, depending on what the link points at. Video (MP4) asks for a video file up to 720p. Audio (MP3) keeps the sound and skips the picture. A photo post or a carousel is saved as pictures, one file per image, when you leave Auto selected. Choosing MP3 on a photo post skips the pictures, so leave Auto on if the list mixes videos and photos.</p>
 <h2>On a phone and on a computer</h2>
-<p>The page works in Chrome, Firefox, Safari, and Edge, on a phone, a tablet, or a computer. You do not install an extension. On a computer the ZIP usually lands in Downloads. On an iPhone it opens through the Files app. Android saves it to the Downloads folder of the browser.</p>
-<p>There is a free Windows app for people who want a larger batch on their own connection. The website does not need that app. Premium, which raises the website limits, is not for sale yet. See <a href="/pricing/">pricing</a>.</p>
+<p>The page works in Chrome, Firefox, Safari, and Edge, on a phone, a tablet, or a computer. You do not install anything. On a computer the ZIP usually lands in Downloads. On an iPhone it opens through Files. Android saves it to the browser's Downloads folder.</p>
 <h2>What the free page will not do</h2>
 <p>It does not log in, so private posts, members-only videos, and anything behind a password are skipped. It does not download Stories. Video on the free page stops at 720p and about 10 minutes, and a batch stops at 33 links, with about 120 links per hour from one address. A site that blocks a data-center address shows the reason on that row. The other rows continue.</p>
 <p>Download only what you made or have the right to save. See the <a href="/terms/">terms</a>.</p>
@@ -852,8 +848,8 @@ page('/', 'Bulk Video Downloader: Download Multiple Videos at Once',
 ], faq=[
     ('Is this bulk video downloader free?', 'Yes. The page needs no account. A batch is up to 33 links, about 120 links per hour from one address. Video is up to 720p and about 10 minutes. Photos are saved as pictures.'),
     ('How do I download multiple videos at once?', 'Copy a link into the first field. Press Add link for the next one, or paste several links into one field and they split into rows. Then press Download. You get one ZIP of the files that worked, plus a short report of the ones that failed.'),
-    ('Do I need an extension or an app?', 'No. The box on this page is the downloader. It works in a phone or desktop browser. A Windows app exists for larger batches, and you do not need it here.'),
-    ('Where is the ZIP saved?', 'Your browser saves it, usually in Downloads. On an iPhone it opens through the Files app.'),
+    ('Do I need an extension?', 'No. The box on this page is the downloader. It works in a phone or computer browser.'),
+    ('Where is the ZIP saved?', 'Your browser saves it, usually in Downloads. On an iPhone it opens through Files.'),
     ('Which sites can I mix in one list?', 'YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, Vimeo, and Dailymotion can share one batch. Other public links that yt-dlp or gallery-dl can read are accepted too.'),
     ('Can I download private posts?', 'No. The site never logs in, so it only saves posts anyone can open without an account. Stories are not supported.'),
     ('Why does one link fail while the others finish?', 'The post may be private, deleted, longer than the free limit, or the site may be blocking the server. The reason is written on that row and in failures.txt. The rest of the batch continues.'),
@@ -882,7 +878,7 @@ def platform_page(slug, crumb, title, desc, h1, lead, copy_steps, details_html, 
 
 platform_page('/instagram-reels-downloader/', 'Instagram Reels',
               'Instagram Reels Downloader: Download Many Reels at Once',
-              'Download public Instagram Reels in bulk: paste up to 33 reel links on the website, or 100 in the Windows app, and get every video as MP4 in one ZIP.',
+              'Download public Instagram Reels in bulk: paste up to 33 reel links and get every video as MP4 in one ZIP.',
               'Instagram Reels downloader for <span class="m">many reels at once</span>',
               'Save public Instagram Reels by the dozen. Paste the reel links, press Download, and get every reel as an MP4 in one ZIP (up to 720p on the website).',
               'In Instagram, open a reel, tap the paper plane or the three dots, then Copy link. Do it for every reel you want.',
@@ -890,24 +886,24 @@ platform_page('/instagram-reels-downloader/', 'Instagram Reels',
 <p>Each reel is saved as an MP4 file named after the account and the caption, so you can tell them apart at a glance. Reels download one after another with a short pause between them, because Instagram limits how fast visitors who are not logged in can open posts. A batch of 33 reels usually takes a few minutes.</p>
 <p>Links to normal posts work too: a video post is saved as a video, a photo post as pictures, and a carousel slide by slide. For photo posts, see the <a href="/instagram-photo-downloader/">Instagram photo downloader</a>.</p>
 <h2>Good to know</h2>
-<ul><li>Only public reels can be downloaded. The app never asks for your Instagram login.</li>
-<li>If Instagram shows a reel only to logged-in users, the app marks it with the reason, and the rest of the batch goes on.</li>
+<ul><li>Only public reels can be downloaded. This page never asks for your Instagram login.</li>
+<li>If Instagram shows a reel only to logged-in users, that row shows the reason, and the rest of the batch goes on.</li>
 <li>If Instagram starts limiting downloads, wait a few minutes and press Retry on the reels that failed.</li></ul>""",
-              [('How many reels can I download at once?', 'Up to 33 on the website, and up to 100 in the Windows app.'),
-               ('Are the reels saved in full quality?', 'On the website, up to 720p as MP4. The Windows app saves the best version Instagram offers.'),
+              [('How many reels can I download at once?', 'Up to 33 on this page, in one ZIP.'),
+               ('Are the reels saved in full quality?', 'Up to 720p as MP4 on the free page. Premium on this site allows up to 1080p.'),
                ('Do I need an Instagram account?', 'No. Only public reels are downloaded, without logging in.'),
                ('Can I save only the sound of a reel?', 'Yes. Choose Audio (MP3) as the format.')])
 
 platform_page('/instagram-photo-downloader/', 'Instagram photos',
               'Instagram Photo Downloader: Save Posts and Carousels in Bulk',
-              'Download public Instagram photos and every slide of a carousel in full size. Paste many post links at once and get the pictures in one folder. Free for Windows.',
+              'Download public Instagram photos and every slide of a carousel in full size. Paste many post links at once and get the pictures in one ZIP.',
               'Instagram photo downloader, <span class="m">carousels included</span>',
               'Save the photos of public Instagram posts in full size: single pictures and every slide of a carousel, from many posts at once.',
               'In Instagram, open a post, tap the paper plane or the three dots, then Copy link.',
               """<h2>What you get</h2>
 <p>Every photo is saved in the largest size Instagram offers. A carousel with several slides gives you one file per slide, numbered in order, and video slides inside a carousel are saved as MP4 next to the pictures.</p>
 <h2>Good to know</h2>
-<ul><li>Only public posts can be downloaded; the app never logs in to Instagram.</li>
+<ul><li>Only public posts can be downloaded. This page never logs in to Instagram.</li>
 <li>Choosing Audio (MP3) skips photos, so keep Video (MP4) selected for photo posts.</li>
 <li>For reels, see the <a href="/instagram-reels-downloader/">Instagram Reels downloader</a>.</li></ul>""",
               [('Does it download every slide of a carousel?', 'Yes. Each slide is saved as its own file, numbered in order.'),
@@ -924,7 +920,7 @@ platform_page('/tiktok-downloader/', 'TikTok',
 <p>Each TikTok is saved as an MP4 file named after the creator and the caption, up to 720p on the website. Choose Audio (MP3) if you only need the sound. A link that fails is listed in the ZIP and the rest of the batch goes on.</p>
 <p>Photo posts (slideshows) are saved as pictures when TikTok shows them without a login.</p>
 <h2>Good to know</h2>
-<ul><li>Only public videos can be downloaded; the app never logs in to TikTok.</li>
+<ul><li>Only public videos can be downloaded. This page never logs in to TikTok.</li>
 <li>A video that was deleted or made private is marked with the reason, and the rest of the batch goes on.</li></ul>""",
               [('Can I paste short TikTok links?', 'Yes. Links like vm.tiktok.com/… and full links both work.'),
                ('How many TikTok videos can I download at once?', 'Up to 33 on this website, in one ZIP.'),
@@ -980,16 +976,16 @@ def landing(slug, crumb, title, description, h1, lead, body_html, faq, howto):
 
 landing('/instagram-downloader/', 'Instagram downloader',
         'Instagram Downloader - Download Instagram Video, Photos, and Reels',
-        'Instagram downloader for public videos, Reels, photos, and carousel posts. Paste up to 33 links and save one ZIP. No login and no app.',
+        'Instagram downloader for public videos, Reels, photos, and carousel posts. Paste up to 33 links and save one ZIP. No login and nothing to install.',
         'Instagram Downloader',
         'Download Instagram videos, Reels, photos, and carousel slides. Paste up to 33 public links and save one ZIP.',
         """<h2>How to download from Instagram</h2>
 <h3>Copy the URL</h3>
-<p>Open Instagram in the app or in a browser. On a Reel or a post, tap the paper plane or the three dots, then Copy link. A full instagram.com address and a short link both work. Repeat that for every post you want. You can copy them one after another before you come back here.</p>
+<p>Open Instagram. On a Reel or a post, tap the paper plane or the three dots, then Copy link. A full instagram.com address and a short link both work. Repeat that for every post you want. You can copy them one after another before you come back here.</p>
 <h3>Paste the links</h3>
 <p>Press Add link for each post, or paste several links into one field and they split into rows. The counter stops at 33. Leave the format on Auto if the list mixes Reels and photo posts.</p>
 <h3>Download</h3>
-<p>Press Download. Each public Reel or video post becomes an MP4, up to 720p on this free page. Each photo becomes a picture, and a carousel becomes one picture per slide, in order. When the rows finish, download one ZIP. Your browser saves it, usually in Downloads. On an iPhone it opens through the Files app.</p>
+<p>Press Download. Each public Reel or video post becomes an MP4, up to 720p on this free page. Each photo becomes a picture, and a carousel becomes one picture per slide, in order. When the rows finish, download one ZIP. Your browser saves it, usually in Downloads. On an iPhone it opens through Files.</p>
 <h2>Instagram videos, photos, Reels, and carousels</h2>
 <h3>Video downloader</h3>
 <p>A public video post is saved as MP4. Instagram often stores picture and sound separately. When that happens the server joins them into one file before the ZIP is built. Videos longer than about 10 minutes are refused on the free page. Choose Audio (MP3) if you only want the sound of a video or a Reel.</p>
@@ -1012,7 +1008,7 @@ landing('/instagram-downloader/', 'Instagram downloader',
          ('Does it save every slide of a carousel?', 'Yes, when the post is public. Each slide is its own file, numbered in order. A video slide is an MP4 next to the pictures.'),
          ('How many Instagram links at once?', 'Up to 33 on this free page, and about 120 links per hour from one address. You get one ZIP.'),
          ('Are Stories supported?', 'No. Stories are not downloaded.'),
-         ('Where do the files go?', 'Your browser saves one ZIP, usually in Downloads. On iPhone, use the Files app.'),
+         ('Where do the files go?', 'Your browser saves one ZIP, usually in Downloads. On iPhone, use Files.'),
          ('Is my link list stored?', 'The links are sent to the download server to fetch the public posts. Files the server has to hold are deleted about an hour after the ZIP is ready. There is no account of your downloads.'),
          ('Why would a Reel fail?', 'It may be private, deleted, or Instagram may be blocking the server. The reason is on that row. The rest of the batch continues.'),
          ('Is downloading from Instagram legal?', 'Only when you have the rights. Save your own posts, or posts that are licensed for you to keep.')],
@@ -1041,7 +1037,7 @@ landing('/youtube-downloader/', 'YouTube downloader',
 <h2>Many YouTube videos, one ZIP</h2>
 <p>A typical YouTube downloader saves one video, then you go back for the next. Here the list is one job. Successful files share a ZIP. If YouTube asks the server to prove it is not a bot, that row shows the error and the other videos still finish. Age-restricted videos, members-only videos, and private videos are skipped, because this site never logs in to a YouTube account.</p>
 <h2>On a phone and on a computer</h2>
-<p>The page works in a mobile browser and on a desktop. No helper extension. The ZIP is a normal download: Downloads on a computer or Android, Files on an iPhone. After you unzip, each video is an MP4 you can play offline, within the limits above.</p>
+<p>The page works in a phone browser and on a computer. No helper extension. The ZIP is a normal download: Downloads on a computer or Android, Files on an iPhone. After you unzip, each video is an MP4 you can play offline, within the limits above.</p>
 <h2>Which YouTube links work</h2>
 <p>Paste youtube.com/watch links, youtu.be links, and youtube.com/shorts links that point at one public video. A channel page, a playlist page, or a YouTube Mix does not download every video on that page. Copy each video on its own. A live stream that is still broadcasting is not a finished file here. Use the video after it is a normal upload, and only if it is within the 10-minute free limit.</p>
 <h2>What this page does not do</h2>
@@ -1073,7 +1069,7 @@ landing('/tiktok-downloader/', 'TikTok downloader',
 <h3>Save the file</h3>
 <p>Press Download. A video is saved as MP4, up to 720p on this free page. Choose Audio (MP3) if you only want the sound. A photo slideshow is saved as pictures when you leave Auto selected. Then download one ZIP.</p>
 <h2>TikTok without a watermark</h2>
-<p>Inside the TikTok app, the video is drawn with a logo. The file the player streams is often a clean MP4 without that logo. This downloader asks TikTok for that player file. It does not paint over a logo, and it does not run a separate remover. If TikTok only returns the version with the logo, that is the file you get. There is no switch for a logo version versus a clean version. This page makes that one request for every link in the list.</p>
+<p>Inside TikTok, the video is drawn with a logo. The file the player streams is often a clean MP4 without that logo. This downloader asks TikTok for that player file. It does not paint over a logo, and it does not run a separate remover. If TikTok only returns the version with the logo, that is the file you get. There is no switch for a logo version versus a clean version. This page makes that one request for every link in the list.</p>
 <h2>MP4 and MP3</h2>
 <p>Video (MP4) keeps the picture and the sound in one file. Audio (MP3) keeps the sound. Both follow the free limits: about 10 minutes, and 720p for video. This is not an unlimited HD claim. 720p is the cap on the free page, even when TikTok has a taller file. A shorter video makes a smaller MP4. Picking 480p or 360p in the quality menu makes it smaller still, which matters on a phone with little free space. The ZIP is one download either way, so you are not saving ten separate files from ten result pages.</p>
 <h2>Photo slideshows</h2>
@@ -1081,14 +1077,14 @@ landing('/tiktok-downloader/', 'TikTok downloader',
 <h2>Many TikTok links, one ZIP</h2>
 <p>Paste a list. TikTok links can share that list with YouTube or Instagram links. Each public video that succeeds goes into the same ZIP. A deleted video, a private video, or a video TikTok refuses to a server is marked on its row, and the other links continue. failures.txt inside the ZIP lists what did not save. You do not install an extension to do this.</p>
 <h2>On a phone and on a computer</h2>
-<p>On Android or iPhone, copy the link from the TikTok app, then open this page in the browser and paste. The ZIP saves through the browser, not through the TikTok app. On a computer, copy the link from tiktok.com and paste it here. Windows, Mac, and Linux all use the same page. No desktop program is required.</p>
+<p>On a phone, copy the link from TikTok, then open this page in the browser and paste. The ZIP saves through the browser. On a computer, copy the link from tiktok.com and paste it here. A phone and a computer use the same page.</p>
 <h2>After the ZIP downloads</h2>
-<p>Unzip on your phone or computer and you have ordinary MP4 files. They play in the phone's player, or in VLC, QuickTime, or the Films and TV app. When TikTok sends a creator name and a caption, the file name uses those, so a batch of ten videos is not ten files all called video.mp4. If you chose MP3, the ZIP contains audio instead. Slideshow photos stay images. Nothing is posted back to TikTok, and the page does not ask you to install a TikTok downloader app.</p>
+<p>Unzip on your phone or computer and you have ordinary MP4 files. They play in the phone's player, or in VLC or QuickTime. When TikTok sends a creator name and a caption, the file name uses those, so a batch of ten videos is not ten files all called video.mp4. If you chose MP3, the ZIP contains audio instead. Slideshow photos stay images. Nothing is posted back to TikTok, and this page does not ask you to install anything.</p>
 <h2>What this TikTok downloader does not do</h2>
 <p>It does not download private accounts. It does not download Stories. It does not log in. It does not promise a watermark-free file when TikTok does not offer one. It does not remove a logo from a file that already has one.</p>""",
         [('How do I download a TikTok without a watermark?', 'Paste the video link. The downloader requests the file the TikTok player uses, which is usually the MP4 without the logo. If TikTok only offers the logo version, that is what is saved.'),
          ('Do I have to pay?', 'No. The page is free, up to 33 links at once.'),
-         ('Do I need an extension or an app?', 'No. A browser and the link are enough.'),
+         ('Do I need an extension?', 'No. A browser and the link are enough.'),
          ('Where are TikTok videos saved?', 'In one ZIP from your browser, usually the Downloads folder. On iPhone, use Files.'),
          ('Do I need a TikTok account?', 'No. Only public videos that play without a login can be saved.'),
          ('Can I save videos from a private account?', 'No.'),
@@ -1125,7 +1121,7 @@ landing('/facebook-downloader/', 'Facebook downloader',
         [('How do I download a Facebook video?', 'Copy the link of a public video, paste it here with any other links, and download one ZIP of MP4 files.'),
          ('Where is the video saved?', 'Your browser saves one ZIP, usually in Downloads. On a phone, move the MP4 out of the ZIP into your camera roll if you want it there.'),
          ('Why does a video play instead of download?', 'Some browsers open a media file. Use the ZIP, which is a file save. If a single file opens in a tab, use the browser save command.'),
-         ('Does it work on mobile?', 'Yes, in Chrome, Safari, Firefox, or Edge on Android and iPhone. No app to install.'),
+         ('Does it work on a phone?', 'Yes, in Chrome, Safari, Firefox, or Edge on Android and iPhone. Nothing to install.'),
          ('Can I download private Facebook videos?', 'No. There is no private-video mode. If the video needs a Facebook login, it is skipped.'),
          ('Can I download Facebook photos?', 'Yes, when the photo post is public. Leave Auto selected so pictures are kept.'),
          ('Does Facebook Live work?', 'This page does not claim live recordings. Use a public video that has already been posted as a normal video.'),
@@ -1153,7 +1149,7 @@ landing('/twitter-downloader/', 'Twitter video downloader',
 <h2>Several posts, one ZIP</h2>
 <p>Paste the thread of links you actually need, not a whole profile. This page does not crawl an account. It saves the posts whose links you pasted. A failed post is listed, and the others still finish.</p>
 <h2>Phone and computer</h2>
-<p>Copy the link in the X app, then paste it in your browser on this page. No extension. The same steps work on a computer from x.com.</p>""",
+<p>Copy the link in X, then paste it in your browser on this page. No extension. The same steps work on a computer from x.com.</p>""",
         [('Does it work with X and Twitter links?', 'Yes. x.com and twitter.com links to a public post are both accepted.'),
          ('Can I save images from a post?', 'Yes. Auto mode saves the pictures as well as a video when the post has them.'),
          ('What if the post has no video?', 'An image post still saves the pictures. A text-only post has nothing to download.'),
@@ -1181,7 +1177,7 @@ landing('/pinterest-downloader/', 'Pinterest downloader',
 <h2>A list of pins</h2>
 <p>Paste every pin you need. One failed pin does not cancel the others. The ZIP holds the files that worked and a short failure report.</p>
 <h2>Phone and computer</h2>
-<p>Use the Pinterest app or site to copy the link, then this page in your browser to download. No extension on either a phone or a computer.</p>""",
+<p>Use Pinterest to copy the link, then this page in your browser to download. No extension on either a phone or a computer.</p>""",
         [('Can I download a Pinterest video?', 'Yes, when the pin has a public video. It is saved as MP4 up to 720p.'),
          ('Are carousel pins supported?', 'Yes. Each public slide is its own picture.'),
          ('Do I need a Pinterest account?', 'No. Only pins that open without a login can be saved.'),
@@ -1207,7 +1203,7 @@ landing('/reddit-downloader/', 'Reddit downloader',
 <h2>Videos and galleries</h2>
 <p>This page saves media hosted on the public post. It does not log in, so a private subreddit and a post Reddit hides from logged-out visitors are skipped. Some data-center addresses are blocked by Reddit entirely. The row shows that error, and the other links continue.</p>
 <h2>Phone and computer</h2>
-<p>Copy the link in the Reddit app or on the site, then paste it here in a browser. No extension.</p>""",
+<p>Copy the link in Reddit, then paste it here in a browser. No extension.</p>""",
         [('Can I download Reddit videos?', 'Yes, when the post has a public video and Reddit does not block the server. Picture and sound are joined into one MP4.'),
          ('Do galleries work?', 'Yes. Each image in a public gallery is saved.'),
          ('Do I need a Reddit account?', 'No.'),
@@ -1383,15 +1379,11 @@ page('/account/', 'Account | Bulk Media Downloader',
 page('/privacy/', 'Privacy | Bulk Media Downloader', 'What Bulk Media Downloader stores: links for the download, an in-memory rate limit, and files for about an hour.',
      'Privacy', f"""<h1>Privacy</h1><div class="prose">
 <p>Updated {TODAY}.</p>
-<h2>The Windows app</h2>
-<p>The app runs on your computer. The links you paste and the files you download stay on your computer: it downloads straight from the sites you link to, using your own internet connection. It does not send those links to us.</p>
-<p>The app connects to the internet only to download the links you give it, to check for a newer version of its download engine (from PyPI), and to check whether a newer version of the app is out (from GitHub). These requests carry no information about you or your downloads.</p>
-<p>Settings and a small log file are kept in your user folder (%LOCALAPPDATA%\\Bulk Media Downloader). Uninstalling the app removes the program; you can delete that folder too.</p>
 <h2>Downloading on this website</h2>
 <p>When you press Download, the links you pasted are sent to our download server (hosted by Railway). The server fetches the public posts and prepares one ZIP. The files and the ZIP are deleted about one hour after the ZIP is ready. Your IP address is kept only in memory, to limit how many links one visitor can send per hour. It is not written to a database. We do not keep an account of what you downloaded, and the job disappears when the server restarts or the hour is up.</p>
 <p>If a human-check is turned on (Cloudflare Turnstile), the page loads Cloudflare's script and the server asks Cloudflare whether the check succeeded. That is off unless the operator sets it up. Turnstile uses its own cookies according to Cloudflare's policy.</p>
 <h2>This website</h2>
-<p>The pages are hosted on GitHub Pages. They set no analytics cookies. Marked advertisement slots are empty placeholders: no ad network is loaded today. If an ad script is added later (for example Adsterra or PropellerAds), that network can set its own cookies; the slots are labelled Advertisement. GitHub and Railway may log technical data such as IP addresses to run and protect their services. The Windows app download is served by GitHub.</p>
+<p>The pages are hosted on GitHub Pages. They set no analytics cookies. Marked advertisement slots are empty placeholders: no ad network is loaded today. If an ad script is added later (for example Adsterra or PropellerAds), that network can set its own cookies; the slots are labelled Advertisement. GitHub and Railway may log technical data such as IP addresses to run and protect their services.</p>
 <h2>Premium payments</h2>
 <p>Premium is for faster bulk downloads, higher quality, and more links per batch. Stripe processes the card, tax, and the receipt. If the operator switches the server to FastSpring, FastSpring is the seller of record for that checkout instead. We do not receive or store your card number. When the payment provider tells our server that a subscription started or renewed, we store the email address, the subscription id, the plan, and the renewal date. Signing in uses a one-time email link and then a session cookie on this browser. Premium ends when the subscription is canceled, unpaid, or refunded. See the <a href="/refund/">refund policy</a>.</p>
 </div>""", crumb='Privacy')
@@ -1399,7 +1391,7 @@ page('/privacy/', 'Privacy | Bulk Media Downloader', 'What Bulk Media Downloader
 page('/terms/', 'Terms of use | Bulk Media Downloader', 'Terms of use: download only content you have the rights to. Bulk Media Downloader is provided as it is.',
      'Terms of use', f"""<h1>Terms of use</h1><div class="prose">
 <p>Updated {TODAY}.</p>
-<p>{NAME} (the website and the Windows app) is free and provided as it is, without any warranty. We are not liable for any damage from using it, as far as the law allows.</p>
+<p>{NAME} is a website. It is provided as it is, without any warranty. We are not liable for any damage from using it, as far as the law allows.</p>
 <p>You may download only content you created, or content that is freely licensed so that you have the right to save it. You must follow the terms of the sites you download from. You are responsible for what you download and what you do with it. Do not use {NAME} to infringe anyone's copyright or other rights.</p>
 <p>The website is a convenience for small batches of public links: up to 33 at once, video up to 720p, and a limit on length and size. Auto also saves photos from posts and carousels when the site provides them. A link that fails does not cancel the others. Files are deleted from the server about one hour after the ZIP is ready. We can refuse or slow a visitor who sends too many links.</p>
 <p>Premium is an optional paid subscription for faster bulk downloads, higher quality, and more links per batch. It is $28 a month or $120 a year. Stripe processes the card. If the operator switches the server to FastSpring, FastSpring sells that checkout instead. While you are signed in, and within this calendar month's 500 links (the same allowance on the monthly and yearly plans, counted in UTC), the website allows 100 links at once, up to 1080p, and about 60 minutes, shows about 50% fewer ads, and runs that batch ahead of free batches. YouTube, Instagram, TikTok, and the other supported sites stay available. After the limit you can download further, but with 100% ads, until the month resets. The subscription continues until you cancel it. Access ends when the payment provider tells us the subscription is canceled, unpaid, or refunded. The <a href="/refund/">refund policy</a> explains how to ask for a refund.</p>
