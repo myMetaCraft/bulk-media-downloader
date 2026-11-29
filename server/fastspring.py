@@ -12,7 +12,7 @@ import sqlite3
 import threading
 from datetime import datetime, timezone
 
-_LOCK = threading.Lock()
+_LOCK = threading.RLock()
 ACTIVATE = {'subscription.activated', 'subscription.charge.completed', 'order.completed'}
 REVOKE = {
     'subscription.canceled', 'subscription.cancelled', 'subscription.deactivated',
@@ -54,6 +54,10 @@ def _connect():
         conn.execute("ALTER TABLE licenses ADD COLUMN session_id TEXT NOT NULL DEFAULT ''")
     if 'customer_id' not in cols:
         conn.execute("ALTER TABLE licenses ADD COLUMN customer_id TEXT NOT NULL DEFAULT ''")
+    if 'plan' not in cols:
+        conn.execute("ALTER TABLE licenses ADD COLUMN plan TEXT NOT NULL DEFAULT ''")
+    if 'renews_at' not in cols:
+        conn.execute("ALTER TABLE licenses ADD COLUMN renews_at TEXT NOT NULL DEFAULT ''")
     conn.execute('CREATE INDEX IF NOT EXISTS idx_licenses_session ON licenses(session_id)')
     conn.execute('CREATE INDEX IF NOT EXISTS idx_licenses_customer ON licenses(customer_id)')
     return conn
@@ -178,7 +182,7 @@ def _find(conn, subscription_id, order_id, reference):
     return conn.execute('SELECT * FROM licenses WHERE ' + ' OR '.join(clauses) + ' LIMIT 1', args).fetchone()
 
 
-def _activate(conn, email, subscription_id, order_id, reference, session_id='', customer_id=''):
+def _activate(conn, email, subscription_id, order_id, reference, session_id='', customer_id='', plan='', renews_at=''):
     row = _find(conn, subscription_id, order_id, reference)
     now = _now()
     if row:
@@ -191,17 +195,20 @@ def _activate(conn, email, subscription_id, order_id, reference, session_id='', 
                    order_reference = CASE WHEN ? != '' THEN ? ELSE order_reference END,
                    session_id = CASE WHEN ? != '' THEN ? ELSE session_id END,
                    customer_id = CASE WHEN ? != '' THEN ? ELSE customer_id END,
+                   plan = CASE WHEN ? != '' THEN ? ELSE plan END,
+                   renews_at = CASE WHEN ? != '' THEN ? ELSE renews_at END,
                    updated_at = ?
                WHERE key = ?""",
             (email, email, subscription_id, subscription_id, order_id, order_id,
-             reference, reference, session_id, session_id, customer_id, customer_id, now, row['key']))
+             reference, reference, session_id, session_id, customer_id, customer_id,
+             plan, plan, renews_at, renews_at, now, row['key']))
         return row['key']
     key = 'bmd_' + secrets.token_urlsafe(24)
     conn.execute(
         """INSERT INTO licenses
-           (key, email, subscription_id, order_id, order_reference, session_id, customer_id, status, created_at, updated_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, 'active', ?, ?)""",
-        (key, email, subscription_id, order_id, reference, session_id, customer_id, now, now))
+           (key, email, subscription_id, order_id, order_reference, session_id, customer_id, plan, renews_at, status, created_at, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'active', ?, ?)""",
+        (key, email, subscription_id, order_id, reference, session_id, customer_id, plan, renews_at, now, now))
     return key
 
 
@@ -247,16 +254,45 @@ def handle_payload(payload):
             conn.close()
 
 
-def issue_license(email, subscription_id, order_id='', reference='', session_id='', customer_id=''):
-    """Create or refresh the Premium key for this subscription. Returns the key."""
+def issue_license(email, subscription_id, order_id='', reference='', session_id='', customer_id='', plan='', renews_at=''):
+    """Create or refresh Premium for this email and subscription. The key stays internal."""
     email = (email or '').strip().lower()
     with _LOCK:
         conn = _connect()
         try:
             key = _activate(conn, email, subscription_id or '', order_id or '', reference or '',
-                            session_id or '', customer_id or '')
+                            session_id or '', customer_id or '', plan or '', renews_at or '')
             conn.commit()
             return key
+        finally:
+            conn.close()
+
+
+def premium_for_email(email):
+    email = (email or '').strip().lower()
+    if not email:
+        return None
+    with _LOCK:
+        conn = _connect()
+        try:
+            row = conn.execute(
+                """SELECT email, status, plan, renews_at, customer_id, subscription_id FROM licenses
+                   WHERE email = ? AND status = 'active' ORDER BY updated_at DESC LIMIT 1""",
+                (email,)).fetchone()
+            return dict(row) if row else None
+        finally:
+            conn.close()
+
+
+def known_email(email):
+    email = (email or '').strip().lower()
+    if not email:
+        return False
+    with _LOCK:
+        conn = _connect()
+        try:
+            row = conn.execute('SELECT 1 FROM licenses WHERE email = ? LIMIT 1', (email,)).fetchone()
+            return row is not None
         finally:
             conn.close()
 

@@ -10,11 +10,14 @@ import os
 import time
 import urllib.parse
 import urllib.request
+from datetime import datetime, timezone
 
 import fastspring
 
 DEFAULT_PRICE_MONTHLY = 'price_1Uh8sXD4yx4F1IOBnxvOXzfa'
-DEFAULT_PRICE_YEARLY = 'price_1Uh8saD4yx4F1IOB8NNk98Q2'
+DEFAULT_PRICE_YEARLY = 'price_1Uh9npD4yx4F1IOB6VTcKSk0'
+LOOKUP_MONTHLY = 'bmd_premium_monthly'
+LOOKUP_YEARLY = 'bmd_premium_yearly'
 SUCCESS_URL = 'https://bulkmediadownloader.com/thanks/?session_id={CHECKOUT_SESSION_ID}'
 CANCEL_URL = 'https://bulkmediadownloader.com/pricing/'
 PORTAL_RETURN = 'https://bulkmediadownloader.com/pricing/'
@@ -39,6 +42,7 @@ def configured():
 
 
 def price_for(plan):
+    """Explicit env override, otherwise the live price id."""
     if plan == 'yearly':
         return os.environ.get('STRIPE_PRICE_YEARLY', '').strip() or DEFAULT_PRICE_YEARLY
     if plan == 'monthly':
@@ -46,14 +50,37 @@ def price_for(plan):
     raise ValueError('Choose monthly or yearly.')
 
 
-def checkout_pairs(plan):
+def resolve_price(plan, opener=None):
+    """Prefer the Stripe lookup key. Fall back to the hardcoded price id."""
+    env_name = 'STRIPE_PRICE_YEARLY' if plan == 'yearly' else 'STRIPE_PRICE_MONTHLY' if plan == 'monthly' else ''
+    if not env_name:
+        raise ValueError('Choose monthly or yearly.')
+    explicit = os.environ.get(env_name, '').strip()
+    if explicit:
+        return explicit
+    lookup = LOOKUP_YEARLY if plan == 'yearly' else LOOKUP_MONTHLY
+    if secret_key():
+        try:
+            query = urllib.parse.urlencode([('lookup_keys[]', lookup), ('limit', '1')])
+            body = _get('/v1/prices?' + query, opener)
+            data = body.get('data') or []
+            if data and isinstance(data[0], dict) and data[0].get('id'):
+                return data[0]['id']
+        except Exception:
+            pass
+    return price_for(plan)
+
+
+def checkout_pairs(plan, opener=None):
     return [
         ('mode', 'subscription'),
         ('success_url', SUCCESS_URL),
         ('cancel_url', CANCEL_URL),
         ('allow_promotion_codes', 'true'),
-        ('line_items[0][price]', price_for(plan)),
+        ('line_items[0][price]', resolve_price(plan, opener)),
         ('line_items[0][quantity]', '1'),
+        ('metadata[plan]', plan),
+        ('subscription_data[metadata][plan]', plan),
     ]
 
 
@@ -61,6 +88,16 @@ def _form(pairs):
     return '&'.join(
         urllib.parse.quote(key, safe='') + '=' + urllib.parse.quote(value, safe='{}')
         for key, value in pairs).encode()
+
+
+def _get(path, opener=None):
+    key = secret_key()
+    if not key:
+        raise RuntimeError('Stripe is not configured.')
+    req = urllib.request.Request('https://api.stripe.com' + path, headers={'Authorization': 'Bearer ' + key})
+    open_fn = opener or urllib.request.urlopen
+    with open_fn(req, timeout=30) as resp:
+        return json.loads(resp.read().decode())
 
 
 def _post(path, pairs, opener=None):
@@ -129,6 +166,36 @@ def _id(value):
     return ''
 
 
+def _iso(stamp):
+    try:
+        return datetime.fromtimestamp(int(stamp), timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    except (TypeError, ValueError, OSError):
+        return ''
+
+
+def _plan_and_renewal(obj):
+    meta = obj.get('metadata') if isinstance(obj.get('metadata'), dict) else {}
+    plan = meta.get('plan') if isinstance(meta.get('plan'), str) else ''
+    renews = _iso(obj.get('current_period_end'))
+    lines = obj.get('lines') if isinstance(obj.get('lines'), dict) else {}
+    data = lines.get('data') if isinstance(lines.get('data'), list) else []
+    items = obj.get('items') if isinstance(obj.get('items'), dict) else {}
+    item_data = items.get('data') if isinstance(items.get('data'), list) else []
+    sources = data or item_data
+    if sources and isinstance(sources[0], dict):
+        price = sources[0].get('price') if isinstance(sources[0].get('price'), dict) else {}
+        price_id = price.get('id') if isinstance(price.get('id'), str) else ''
+        if not plan:
+            if price_id == price_for('yearly'):
+                plan = 'yearly'
+            elif price_id == price_for('monthly'):
+                plan = 'monthly'
+        period = sources[0].get('period') if isinstance(sources[0].get('period'), dict) else {}
+        if not renews:
+            renews = _iso(period.get('end'))
+    return plan, renews
+
+
 def _email_from(obj):
     details = obj.get('customer_details') if isinstance(obj.get('customer_details'), dict) else {}
     for value in (details.get('email'), obj.get('customer_email'), obj.get('email')):
@@ -151,15 +218,17 @@ def handle_event(event):
         if status in ('paid', 'no_payment_required', None, ''):
             email = _email_from(obj)
             subscription = _id(obj.get('subscription'))
+            plan, renews = _plan_and_renewal(obj)
             if email and subscription:
                 fastspring.issue_license(
-                    email, subscription, session_id=_id(obj.get('id')) or obj.get('id') or '',
-                    customer_id=_id(obj.get('customer')))
+                    email, subscription, session_id=_id(obj.get('id')) or '',
+                    customer_id=_id(obj.get('customer')), plan=plan, renews_at=renews)
     elif event_type == 'invoice.paid':
         email = _email_from(obj)
         subscription = _id(obj.get('subscription'))
+        plan, renews = _plan_and_renewal(obj)
         if subscription and email:
-            fastspring.issue_license(email, subscription, customer_id=_id(obj.get('customer')))
+            fastspring.issue_license(email, subscription, customer_id=_id(obj.get('customer')), plan=plan, renews_at=renews)
         elif subscription:
             fastspring.reactivate_subscription(subscription)
     elif event_type == 'customer.subscription.deleted':

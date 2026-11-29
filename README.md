@@ -68,16 +68,22 @@ Set these on the Railway service. Nothing below has to be set for a normal free-
 | `LICENSES` | unset | extra premium tokens, or `token:premium`. Keys issued by FastSpring are stored separately |
 | `FASTSPRING_STORE` | unset | popup storefront path. Also put it in `site/config.js`. The server repeats it on `/api/config` and does not treat it as a secret |
 | `FASTSPRING_PRODUCT_MONTHLY` | unset | product path for Premium at $8 a month. Empty with the yearly path also empty accepts any product |
-| `FASTSPRING_PRODUCT_YEARLY` | unset | product path for Premium at $28 a year |
+| `FASTSPRING_PRODUCT_YEARLY` | unset | product path for Premium at $53 a year |
 | `FASTSPRING_WEBHOOK_SECRET` | unset | HMAC SHA256 secret from the FastSpring webhook. Unsigned webhooks are rejected |
 | `PAYMENT_PROVIDER` | `stripe` | `stripe` or `fastspring`. Stripe is the live checkout. FastSpring stays in the code for when that application is approved |
 | `STRIPE_SECRET_KEY` | unset | Stripe secret key. Required before Checkout or the customer portal will start. Never commit it |
 | `STRIPE_WEBHOOK_SECRET` | unset | Signing secret from the Stripe webhook endpoint (`whsec_...`) |
 | `STRIPE_PRICE_MONTHLY` | `price_1Uh8sXD4yx4F1IOBnxvOXzfa` | $8/month price, lookup key `bmd_premium_monthly` |
-| `STRIPE_PRICE_YEARLY` | `price_1Uh8saD4yx4F1IOB8NNk98Q2` | $28/year price, lookup key `bmd_premium_yearly` |
-| `LICENSE_DB_PATH` | `data/licenses.sqlite` | SQLite file for license keys. On Railway, point this at a volume so a redeploy does not wipe keys |
+| `STRIPE_PRICE_YEARLY` | lookup key `bmd_premium_yearly`, else `price_1Uh9npD4yx4F1IOB6VTcKSk0` | $53/year. The old $28 price is archived |
+| `PREMIUM_MONTHLY_LINK_LIMIT` | `1000` | Premium links per signed-in account each UTC calendar month. After this, downloads continue at free limits and full ads until the month resets |
+| `LICENSE_DB_PATH` | `data/licenses.sqlite` | SQLite file for subscriptions and sign-in sessions. On Railway, point this at a volume |
+| `CLOUDFLARE_ACCOUNT_ID` | unset | Account id for Cloudflare Email Sending |
+| `CLOUDFLARE_EMAIL_API_TOKEN` | unset | API token allowed to send email. Preferred sender |
+| `RESEND_API_KEY` | unset | Alternative sender if the Cloudflare token is unset |
+| `EMAIL_FROM` | `no-reply@bulkmediadownloader.com` | From address on the sign-in email |
+| `SITE_URL` | `https://bulkmediadownloader.com` | Used in the sign-in link |
 
-Stripe setup is in `docs/stripe-setup.md`. FastSpring, kept for later, is in `docs/fastspring-setup.md`. Premium is $8 a month or $28 a year: faster bulk downloads, higher quality, and more links per batch.
+Stripe setup is in `docs/stripe-setup.md`. FastSpring, kept for later, is in `docs/fastspring-setup.md`. Premium is $8 a month or $53 a year: faster bulk downloads, higher quality, and more links per batch, up to 1,000 links a month.
 | `PREMIUM_MAX_LINKS` | `100` | Premium batch size |
 | `PREMIUM_MAX_QUALITY` | `1080` | Premium height cap |
 | `PREMIUM_MAX_DURATION` | `3600` | Premium length cap, in seconds |

@@ -95,15 +95,13 @@
   var manage = document.getElementById("manage-sub");
   function showManage() {
     if (!manage) return;
-    var key = "";
-    try { key = localStorage.getItem("bmd-license") || ""; } catch (e) {}
-    if (!key) return;
     manage.hidden = false;
     manage.onclick = function () {
       manage.disabled = true;
       fetch(apiBase() + "/api/portal", {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
         body: "{}"
       }).then(function (r) { return r.json(); }).then(function (j) {
         if (j.url) location.href = j.url;
@@ -116,7 +114,6 @@
     var payment = (cfg && cfg.payment) || {};
     if (payment.provider === "stripe" && payment.configured) wireStripe();
     else if (payment.provider === "fastspring") wireFastspring();
-    if (payment.provider === "stripe") showManage();
   }).catch(function () {});
 
   var status = document.getElementById("thanks-status");
@@ -125,52 +122,41 @@
   var api = apiBase();
   var session = params.get("session_id") || "";
   var order = params.get("order") || params.get("orderId") || params.get("id") || params.get("reference") || "";
-  var keyBox = document.getElementById("thanks-key");
-  var save = document.getElementById("thanks-save");
 
-  function showKey(key) {
-    keyBox.hidden = false;
-    keyBox.value = key;
-    save.hidden = false;
-    if (manage) manage.hidden = false;
-    status.textContent = "Premium is active for this order. Save the key in this browser. It is sent with your next download.";
-    try { localStorage.setItem("bmd-license", key); } catch (e) {}
+  function signedIn(body) {
+    status.textContent = body.premium
+      ? "You're signed in on this browser. Premium is active for " + (body.email || "your email") + "."
+      : "You're signed in on this browser.";
+    var go = document.getElementById("thanks-account");
+    if (go) go.hidden = false;
     showManage();
   }
 
-  save.onclick = function () {
-    try {
-      localStorage.setItem("bmd-license", keyBox.value.trim());
-      status.textContent = "Saved on this device.";
-      showManage();
-    } catch (e) {
-      status.textContent = "This browser blocked local storage. Copy the key and paste it on the pricing page.";
-    }
-  };
-
   if (!session && !order) {
-    status.textContent = "No order number was in this link. If you already have a key, paste it below.";
-    showManage();
+    status.textContent = "Payment was canceled, or this page was opened without a checkout. You can sign in with your email.";
     return;
   }
 
-  var query = session ? ("session_id=" + encodeURIComponent(session)) : ("order=" + encodeURIComponent(order));
   var tries = 0;
   function poll() {
-    fetch(api + "/api/license?" + query)
-      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, body: j }; }); })
+    fetch(api + "/api/session/claim", {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(session ? { session_id: session } : { order: order })
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, body: j }; }); })
       .then(function (res) {
-        if (res.ok && res.body.key) { showKey(res.body.key); return; }
+        if (res.ok && res.body.signed_in) { signedIn(res.body); return; }
         if (res.body && res.body.status === "revoked") {
           status.textContent = "This subscription is no longer active.";
           return;
         }
         tries += 1;
         if (tries < 8) {
-          status.textContent = "Payment received. Waiting for the license key…";
+          status.textContent = "Payment received. Signing you in…";
           setTimeout(poll, 1500);
         } else {
-          status.textContent = "The key is not ready yet. Wait a minute and reload this page. You can also paste a key below if you already have one.";
+          status.textContent = "Sign-in is not ready yet. Wait a minute and reload this page, or use Sign in with the email from checkout.";
         }
       })
       .catch(function () {

@@ -25,7 +25,7 @@ PREMIUM = {
     'priority': True,
     'price': '8',
     'price_monthly': '8',
-    'price_yearly': '28',
+    'price_yearly': '53',
 }
 
 

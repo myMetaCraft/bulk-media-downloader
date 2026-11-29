@@ -1,6 +1,6 @@
 # FastSpring setup
 
-Premium is two subscriptions. FastSpring is the seller of record: they charge the card, add tax, and send the receipt. This server never sees the card number. When a subscription starts, the server creates a license key and the thank-you page shows it.
+Premium is two subscriptions. FastSpring is the seller of record when `PAYMENT_PROVIDER=fastspring`: they charge the card, add tax, and send the receipt. This server never sees the card number. When a subscription starts, Premium is tied to the buyer email. The thank-you page signs that browser in. No code is shown.
 
 Nothing here is filled in yet. Leave every variable empty until FastSpring approves the store. The pricing buttons stay **Coming soon** until `site/config.js` has a store path and a product path.
 
@@ -9,9 +9,9 @@ Prices:
 | Plan | Price | Suggested product path |
 |---|---|---|
 | Premium monthly | $8.00 USD every month | `premium-monthly` |
-| Premium yearly | $28.00 USD every year | `premium-yearly` |
+| Premium yearly | $53.00 USD every year | `premium-yearly` |
 
-Twelve months at $8 would be $96. The yearly plan is $68 less.
+Twelve months at $8 would be $96. The yearly plan is $43 less. Both plans include 1,000 links each calendar month.
 
 ## What FastSpring asks for before they approve a seller
 
@@ -37,7 +37,7 @@ In the FastSpring app:
 1. Open **Products** and create a subscription. Name it **Premium monthly**.
 2. Set the path to `premium-monthly` (or another path you will copy exactly into the env and into `site/config.js`).
 3. Price **$8.00 USD**. Billing interval **month**, length **1**. It renews until the customer cancels.
-4. Create a second subscription, **Premium yearly**. Path `premium-yearly`. Price **$28.00 USD**. Interval **year**, length **1**.
+4. Create a second subscription, **Premium yearly**. Path `premium-yearly`. Price **$53.00 USD**. Interval **year**, length **1**.
 5. Do not add a third checkout button. Both products unlock the same Premium limits.
 
 ## Storefront
@@ -97,8 +97,7 @@ Commit and let GitHub Pages publish. Each pricing button opens the FastSpring po
 
 1. They choose monthly or yearly.
 2. FastSpring checks out and returns them to `/thanks/?order=...`.
-3. The page asks `GET /api/license?order=...` until the webhook has stored the key.
-4. They save the key in the browser. Later downloads send it as `Authorization: Bearer ...`.
-5. They can also paste the key on the pricing page. It is stored in `localStorage` under `bmd-license`.
+3. That page signs the browser in. Premium is tied to the buyer email.
+4. On another device, Sign in emails a one-time link.
 
-Canceling or a refund sends one of the webhook events above. The same key then no longer unlocks Premium.
+Canceling or a refund removes Premium from that email.

@@ -33,6 +33,7 @@ h3{font-size:19px;margin:0 0 6px;font-weight:650}
 p.lead{font-size:20px;color:var(--muted);max-width:36em;margin:0 0 26px}
 .cta{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .btn{display:inline-block;background:var(--cobalt);color:#fff;text-decoration:none;font-weight:650;padding:15px 26px;border-radius:12px;font-size:18px}
+.btn[hidden],button[hidden]{display:none !important}
 .btn:hover{background:var(--cobalt-dark)}
 .small{font-size:14px;color:var(--muted)}
 .hero{padding:0 0 8px}
@@ -232,9 +233,8 @@ TOOL_JS = r"""<script>
   }
   function call(path, opt) {
     opt = opt || {};
-    var headers = opt.headers || {};
-    try { var key = localStorage.getItem('bmd-license'); if (key) headers.Authorization = 'Bearer ' + key; } catch (e) {}
-    opt.headers = headers;
+    opt.credentials = 'include';
+    opt.headers = opt.headers || {};
     return once(base, path, opt).catch(function (e) {
       if (canFallback && base !== FALLBACK && e instanceof TypeError) {
         base = FALLBACK; canFallback = false;
@@ -661,12 +661,12 @@ def render(slug, p):
             {'@type': 'ListItem', 'position': 2, 'name': p['crumb'], 'item': url}]})
     if slug == '/pricing/':
         graph.append({'@type': 'Product', 'name': 'Bulk Media Downloader Premium',
-                      'description': 'Premium is for faster bulk downloads, higher quality, and more links per batch, with 50% fewer ads. $8 a month, or $28 a year.',
+                      'description': 'Premium is for faster bulk downloads, higher quality, and more links per batch, with 50% fewer ads. $8 a month, or $53 a year.',
                       'offers': [
                           {'@type': 'Offer', 'name': 'Premium monthly', 'price': '8.00', 'priceCurrency': 'USD',
                            'description': 'Premium billed every month at $8.'},
-                          {'@type': 'Offer', 'name': 'Premium yearly', 'price': '28.00', 'priceCurrency': 'USD',
-                           'description': 'Premium billed once a year at $28. Paying monthly would be $96.'},
+                          {'@type': 'Offer', 'name': 'Premium yearly', 'price': '53.00', 'priceCurrency': 'USD',
+                           'description': 'Premium billed once a year at $53. Paying monthly would be $96.'},
                       ]})
     ld = [{'@context': 'https://schema.org', '@graph': graph}]
     nav = ''.join(f'<a href="{s}" data-i18n="{k}">{esc(t)}</a>' for s, k, t in NAV)
@@ -709,7 +709,7 @@ def render(slug, p):
 </head>
 <body class="{'sub' if p['crumb'] else 'home'}">
 <div class="wrap">
-<header class="top"><a class="brand" href="/"><img src="/icon-512.png" alt="" width="32" height="32">{NAME}</a><nav aria-label="Downloaders">{nav}<a href="/pricing/">Pricing</a></nav></header>
+<header class="top"><a class="brand" href="/"><img src="/icon-512.png" alt="" width="32" height="32">{NAME}</a><nav aria-label="Downloaders">{nav}<a href="/pricing/">Pricing</a><a href="/login/" id="nav-account">Sign in</a></nav></header>
 {crumbs}
 <main>
 {top}
@@ -727,6 +727,7 @@ def render(slug, p):
 </div>
 <script src="/config.js"></script>
 <script src="/ads.js"></script>
+<script src="/auth.js"></script>
 {('<script src="/checkout.js"></script>' if slug in ('/pricing/', '/thanks/') else '')}
 <script>
 (function () {{
@@ -1269,11 +1270,11 @@ landing('/dailymotion-downloader/', 'Dailymotion downloader',
          ('Paste up to 33 links', 'One per line.'),
          ('Download', 'Pick MP4 or MP3 and save one ZIP.')])
 
-page('/pricing/', 'Pricing: Free, or Premium at $8 a month or $28 a year',
-     'Free bulk video downloader, or Premium for $8 a month or $28 a year. Free is 33 links, 720p and 10 minutes. Premium is 100 links, 1080p, longer videos and 50% fewer ads.',
+page('/pricing/', 'Pricing: Free, or Premium at $8 a month or $53 a year',
+     'Free bulk video downloader, or Premium for $8 a month or $53 a year. Free is 33 links, 720p and 10 minutes. Premium is 100 links, 1080p, longer videos, 50% fewer ads, and 1,000 links a month.',
      'Pricing', f"""
 <h1>Pricing</h1>
-<p class="lead">The downloader is free. Premium is for faster bulk downloads, higher quality, and more links per batch. It is $8 a month or $28 a year, with 50% fewer ads. Stripe processes the card.</p>
+<p class="lead">The downloader is free. Premium is for faster bulk downloads, higher quality, and more links per batch. It is $8 a month or $53 a year, with 50% fewer ads, up to 1,000 links each calendar month. Stripe processes the card.</p>
 <div class="plans">
   <div class="plan">
     <h2>Free</h2>
@@ -1300,9 +1301,9 @@ page('/pricing/', 'Pricing: Free, or Premium at $8 a month or $28 a year',
     <p><button type="button" id="buy-monthly" disabled>Coming soon</button></p>
   </div>
   <div class="plan featured">
-    <h2>Premium yearly <span class="save">Save $68</span></h2>
-    <p class="price">$28<span class="small"> / year</span></p>
-    <p class="small">$2.33 a month, billed once a year. Paying $8 each month would be $96.</p>
+    <h2>Premium yearly <span class="save">Save $43</span></h2>
+    <p class="price">$53<span class="small"> / year</span></p>
+    <p class="small">$4.42 a month, billed once a year. Paying $8 each month would be $96.</p>
     <ul>
       <li>Same Premium limits as the monthly plan</li>
       <li>100 links, 1080p, 60 minutes</li>
@@ -1313,52 +1314,67 @@ page('/pricing/', 'Pricing: Free, or Premium at $8 a month or $28 a year',
   </div>
 </div>
 <div class="prose">
-<h2>Already have a license key?</h2>
-<p>After Stripe completes the order, the <a href="/thanks/">thank-you page</a> shows the key. Paste it here to keep Premium in this browser. The next download sends it to the server. The buttons above say Coming soon until the server has a Stripe key configured. See the <a href="/refund/">refund policy</a>.</p>
-<p><button type="button" id="manage-sub" hidden>Manage subscription</button></p>
-<p><label for="license">License key</label><br><input id="license" type="text" autocomplete="off" style="width:min(100%,420px);padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit" placeholder="Paste a key if you have one"></p>
-<p><button type="button" id="save-license">Save key on this device</button></p>
-<p id="license-note" class="small"></p>
+<h2>Already subscribed?</h2>
+<p>Use <a href="/login/">Sign in</a> with the email from checkout. This browser keeps you signed in. The buttons above say Coming soon until the server has a Stripe secret configured. See the <a href="/refund/">refund policy</a>.</p>
+<p id="license-note" class="small" role="status"></p>
 </div>
-<script>
-(function () {{
-  var input = document.getElementById('license');
-  var note = document.getElementById('license-note');
-  try {{ input.value = localStorage.getItem('bmd-license') || ''; }} catch (e) {{}}
-  document.getElementById('save-license').onclick = function () {{
-    try {{
-      var value = input.value.trim();
-      if (value) localStorage.setItem('bmd-license', value);
-      else localStorage.removeItem('bmd-license');
-      note.textContent = value ? 'Saved on this device. The next download sends it to the server.' : 'Cleared.';
-    }} catch (e) {{ note.textContent = 'This browser blocked local storage.'; }}
-  }};
-}})();
-</script>
 """, crumb='Pricing', faq=[
-    ('Is Premium for sale?', 'The price is $8 a month or $28 a year. The buttons say Coming soon until Stripe is configured on the server. The free downloader works without paying.'),
-    ('What does Premium change?', 'Faster bulk downloads, higher quality, and more links per batch: 100 links at once, video up to 1080p, videos up to 60 minutes, 50% fewer ads, and your batch runs ahead of free batches. Premium sees the same ad placements as Free, about half as often. Monthly and yearly are the same Premium.'),
-    ('Why is the yearly plan $28?', 'Twelve months at $8 would be $96. The yearly plan is $28, which is $68 less, about $2.33 a month.'),
+    ('Is Premium for sale?', 'The price is $8 a month or $53 a year. The buttons say Coming soon until Stripe is configured on the server. The free downloader works without paying.'),
+    ('What does Premium change?', 'Faster bulk downloads, higher quality, and more links per batch: 100 links at once, video up to 1080p, videos up to 60 minutes, 50% fewer ads, and your batch runs ahead of free batches. Both plans include 1,000 links each calendar month (UTC). After that, downloads continue at the free limits, including the usual ads, until the month resets. Monthly and yearly are the same Premium.'),
+    ('Why is the yearly plan $53?', 'Twelve months at $8 would be $96. The yearly plan is $53, which is $43 less, about $4.42 a month.'),
     ('Who charges my card?', 'Stripe processes the card, tax, and the receipt. If the operator switches the server to FastSpring, FastSpring is the seller for that checkout instead. This site never sees the card number.'),
-    ('How do I get the license key?', 'After payment, open the thank-you page from the receipt return link, or wait on the page the checkout sends you to. It looks up the order and shows the key. Paste the key on this page. It stays in this browser and is sent with the next download.'),
+    ('How do I stay signed in?', 'After payment this browser is signed in automatically. On another device, open Sign in and enter the same email. The link in that email works once and expires in 15 minutes.'),
 ])
 
-page('/thanks/', 'Your Premium key | Bulk Media Downloader',
-     'After checkout, this page shows the Premium license key for faster bulk downloads, higher quality, and more links per batch.',
-     'Your Premium key', """
-<h1>Your Premium key</h1>
-<p class="lead" id="thanks-status">Looking up your order…</p>
-<p><input id="thanks-key" type="text" readonly hidden style="width:min(100%,520px);padding:10px;border:1px solid var(--line);border-radius:10px;font:14px/1.4 ui-monospace,monospace"></p>
-<p><button type="button" id="thanks-save" hidden>Save key on this device</button></p>
+page('/thanks/', 'Payment received | Bulk Media Downloader',
+     'After checkout, this browser is signed in for faster bulk downloads, higher quality, and more links per batch.',
+     'Payment received', """
+<h1>Payment received</h1>
+<p class="lead" id="thanks-status">Signing you in…</p>
+<p><a class="btn" id="thanks-account" hidden href="/account/">Go to your account</a></p>
 <p><button type="button" id="manage-sub" hidden>Manage subscription</button></p>
 <div class="prose">
-<h2>Paste a key you already have</h2>
-<p>The key is also stored if you paste it on the <a href="/pricing/">pricing page</a>. Premium is $8 a month or $28 a year. Refunds are described in the <a href="/refund/">refund policy</a>.</p>
+<p>Premium is for faster bulk downloads, higher quality, and more links per batch. On another device, use <a href="/login/">Sign in</a> with the same email. Refunds are described in the <a href="/refund/">refund policy</a>.</p>
 </div>
 """, crumb='Thank you', faq=[
-    ('Where does the key come from?', 'The download server creates it when Stripe, or FastSpring if that provider is switched on, reports that the subscription started. This page looks the checkout up. It does not trust the price shown in the browser.'),
-    ('What if the key is not here yet?', 'Wait a minute and reload. The payment provider notifies the server a few seconds after payment.'),
+    ('Do I need to copy a code?', 'No. This browser is signed in for you. On another browser, use Sign in and the email from checkout.'),
+    ('What if sign-in is not ready yet?', 'Wait a minute and reload. The payment provider notifies the server a few seconds after payment.'),
 ])
+
+page('/login/', 'Sign in | Bulk Media Downloader',
+     'Sign in to Bulk Media Downloader with the email you used at checkout. We email a one-time link.',
+     'Sign in', """
+<h1>Sign in</h1>
+<p class="lead">Enter the email you used at checkout. We will email a link that signs this browser in. It expires in 15 minutes and works once.</p>
+<form id="login-form">
+  <p><label for="email">Email</label><br><input id="email" name="email" type="email" required autocomplete="email" style="width:min(100%,420px);padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit"></p>
+  <p><button class="btn" type="submit">Email me a sign-in link</button></p>
+  <p id="login-note" class="small" role="status"></p>
+</form>
+<div id="login-sent" hidden>
+  <h2>Check your email</h2>
+  <p>If this address has a subscription, a sign-in link is on its way. It expires in 15 minutes and works once.</p>
+</div>
+""", crumb='Sign in', faq=[
+    ('What if I do not get the email?', 'Check the spam folder. The message is sent only when that email has a subscription. The page says the same thing either way.'),
+    ('How long does the link last?', '15 minutes, and it can be used once.'),
+])
+
+page('/account/', 'Account | Bulk Media Downloader',
+     'Your Bulk Media Downloader account: plan, renewal date, and subscription management.',
+     'Account', """
+<h1>Account</h1>
+<p id="account-status" class="lead">Loading your account…</p>
+<div id="account-card" class="plan" hidden>
+  <p id="account-email"></p>
+  <p id="account-plan"></p>
+  <p id="account-renew"></p>
+  <p id="account-usage"></p>
+  <p id="account-notice" class="note" hidden></p>
+  <p><button type="button" class="btn" id="manage-sub">Manage subscription</button></p>
+  <p><button type="button" id="sign-out">Sign out</button></p>
+</div>
+""", crumb='Account')
 
 # ------------------------------------------------------------------ legal
 
@@ -1376,7 +1392,7 @@ page('/privacy/', 'Privacy | Bulk Media Downloader', 'What Bulk Media Downloader
 <h2>This website</h2>
 <p>The pages are hosted on GitHub Pages. They set no analytics cookies. Marked advertisement slots are empty placeholders: no ad network is loaded today. If an ad script is added later (for example Adsterra or PropellerAds), that network can set its own cookies; the slots are labelled Advertisement. GitHub and Railway may log technical data such as IP addresses to run and protect their services. The Windows app download is served by GitHub.</p>
 <h2>Premium payments</h2>
-<p>Premium is for faster bulk downloads, higher quality, and more links per batch. Stripe processes the card, tax, and the receipt. If the operator switches the server to FastSpring, FastSpring is the seller of record for that checkout instead. We do not receive or store your card number. When the payment provider tells our server that a subscription started or renewed, we store the email address, the subscription id, and a license key in a database on the download server. The key stays until the subscription is canceled, unpaid, or refunded. You can paste the key into this browser, where it is kept in local storage and sent with a download so the higher limits apply. See the <a href="/refund/">refund policy</a>.</p>
+<p>Premium is for faster bulk downloads, higher quality, and more links per batch. Stripe processes the card, tax, and the receipt. If the operator switches the server to FastSpring, FastSpring is the seller of record for that checkout instead. We do not receive or store your card number. When the payment provider tells our server that a subscription started or renewed, we store the email address, the subscription id, the plan, and the renewal date. Signing in uses a one-time email link and then a session cookie on this browser. Premium ends when the subscription is canceled, unpaid, or refunded. See the <a href="/refund/">refund policy</a>.</p>
 </div>""", crumb='Privacy')
 
 page('/terms/', 'Terms of use | Bulk Media Downloader', 'Terms of use: download only content you have the rights to. Bulk Media Downloader is provided as it is.',
@@ -1385,22 +1401,22 @@ page('/terms/', 'Terms of use | Bulk Media Downloader', 'Terms of use: download 
 <p>{NAME} (the website and the Windows app) is free and provided as it is, without any warranty. We are not liable for any damage from using it, as far as the law allows.</p>
 <p>You may download only content you created, or content that is freely licensed so that you have the right to save it. You must follow the terms of the sites you download from. You are responsible for what you download and what you do with it. Do not use {NAME} to infringe anyone's copyright or other rights.</p>
 <p>The website is a convenience for small batches of public links: up to 33 at once, video up to 720p, and a limit on length and size. Auto also saves photos from posts and carousels when the site provides them. A link that fails does not cancel the others. Files are deleted from the server about one hour after the ZIP is ready. We can refuse or slow a visitor who sends too many links.</p>
-<p>Premium is an optional paid subscription for faster bulk downloads, higher quality, and more links per batch. It is $8 a month or $28 a year. Stripe processes the card. If the operator switches the server to FastSpring, FastSpring sells that checkout instead. A valid license key raises the website limits to 100 links, up to 1080p, and about 60 minutes, shows about 50% fewer ads, and runs that batch ahead of free batches. The subscription continues until you cancel it. Access ends when the payment provider tells us the subscription is canceled, unpaid, or refunded. The <a href="/refund/">refund policy</a> explains how to ask for a refund.</p>
+<p>Premium is an optional paid subscription for faster bulk downloads, higher quality, and more links per batch. It is $8 a month or $53 a year. Stripe processes the card. If the operator switches the server to FastSpring, FastSpring sells that checkout instead. While you are signed in, and within 1,000 links in the current calendar month (UTC), the website allows 100 links at once, up to 1080p, and about 60 minutes, shows about 50% fewer ads, and runs that batch ahead of free batches. After 1,000 links in that month, downloads continue at the free limits, including the usual ads, until the month resets. The subscription continues until you cancel it. Access ends when the payment provider tells us the subscription is canceled, unpaid, or refunded. The <a href="/refund/">refund policy</a> explains how to ask for a refund.</p>
 <p>{NAME} is not affiliated with, endorsed by or sponsored by Instagram, Meta, TikTok, ByteDance, YouTube, Google, X, Pinterest or Reddit. Their names are trademarks of their owners and are used only to say which links the site can read.</p>
 <p>The software includes open-source components (yt-dlp, gallery-dl, FFmpeg, Deno, Python and others) under their own licenses; see NOTICE.txt.</p>
 </div>""", crumb='Terms')
 
 page('/refund/', 'Refund policy | Bulk Media Downloader',
-     'Refunds for Bulk Media Downloader Premium: $8 a month or $28 a year. Stripe processes the card. Ask within 14 days of a charge.',
+     'Refunds for Bulk Media Downloader Premium: $8 a month or $53 a year. Stripe processes the card. Ask within 14 days of a charge.',
      'Refund policy', f"""<h1>Refund policy</h1><div class="prose">
 <p>Updated {TODAY}.</p>
 <p>The free downloader costs nothing. This policy covers Premium only.</p>
 <h2>The price</h2>
-<p>Premium is for faster bulk downloads, higher quality, and more links per batch. It is $8 a month, or $28 a year. Twelve monthly payments would be $96, so the yearly plan is $68 less. Stripe processes the card, the tax, and the receipt. If the operator switches the server to FastSpring, FastSpring is the seller for that checkout instead. We never see or store the card number.</p>
+<p>Premium is for faster bulk downloads, higher quality, and more links per batch. It is $8 a month, or $53 a year. Twelve monthly payments would be $96, so the yearly plan is $43 less. Both plans include 1,000 links each calendar month (UTC). After that, downloads continue at the free limits until the month resets. Stripe processes the card, the tax, and the receipt. If the operator switches the server to FastSpring, FastSpring is the seller for that checkout instead. We never see or store the card number.</p>
 <h2>Cancel</h2>
-<p>You can cancel from the Stripe customer portal, or from the link in the receipt. If FastSpring is the processor, use the link in the FastSpring receipt. Canceling stops the next charge. Premium keeps working until the processor tells our server the subscription is canceled or unpaid. After that the license key no longer unlocks Premium.</p>
+<p>Sign in, open Account, and choose Manage subscription. That opens the Stripe customer portal. If FastSpring is the processor, use the link in the FastSpring receipt. Canceling stops the next charge. Premium keeps working until the processor tells our server the subscription is canceled or unpaid. After that this email no longer has Premium.</p>
 <h2>Refunds</h2>
-<p>You may ask for a refund within 14 days of a charge. Use the receipt from Stripe, or the customer portal. If FastSpring took the payment, use FastSpring's order lookup. The processor that took the payment decides and pays the refund. When they notify us that the charge was refunded or the subscription ended, we revoke the license key.</p>
+<p>You may ask for a refund within 14 days of a charge. Use the receipt from Stripe, or the customer portal. If FastSpring took the payment, use FastSpring's order lookup. The processor that took the payment decides and pays the refund. When they notify us that the charge was refunded or the subscription ended, Premium stops for that email.</p>
 <p>A refund request after 14 days is up to that processor. We do not keep a separate payment account that can refund a card.</p>
 <h2>Contact</h2>
 <p>Questions about a charge go to the address on the receipt. Questions about the downloader can be sent through the GitHub repository for {NAME}.</p>

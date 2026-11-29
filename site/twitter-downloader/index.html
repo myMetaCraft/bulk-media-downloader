@@ -48,6 +48,7 @@ h3{font-size:19px;margin:0 0 6px;font-weight:650}
 p.lead{font-size:20px;color:var(--muted);max-width:36em;margin:0 0 26px}
 .cta{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .btn{display:inline-block;background:var(--cobalt);color:#fff;text-decoration:none;font-weight:650;padding:15px 26px;border-radius:12px;font-size:18px}
+.btn[hidden],button[hidden]{display:none !important}
 .btn:hover{background:var(--cobalt-dark)}
 .small{font-size:14px;color:var(--muted)}
 .hero{padding:0 0 8px}
@@ -155,7 +156,7 @@ html.no-ads .ad-slot,html.no-ads .social-bar,html.no-ads .ad-interstitial{displa
 </head>
 <body class="sub">
 <div class="wrap">
-<header class="top"><a class="brand" href="/"><img src="/icon-512.png" alt="" width="32" height="32">Bulk Media Downloader</a><nav aria-label="Downloaders"><a href="/youtube-downloader/" data-i18n="nav_yt">YouTube</a><a href="/instagram-downloader/" data-i18n="nav_ig">Instagram</a><a href="/tiktok-downloader/" data-i18n="nav_tt">TikTok</a><a href="/facebook-downloader/" data-i18n="nav_fb">Facebook</a><a href="/pricing/">Pricing</a></nav></header>
+<header class="top"><a class="brand" href="/"><img src="/icon-512.png" alt="" width="32" height="32">Bulk Media Downloader</a><nav aria-label="Downloaders"><a href="/youtube-downloader/" data-i18n="nav_yt">YouTube</a><a href="/instagram-downloader/" data-i18n="nav_ig">Instagram</a><a href="/tiktok-downloader/" data-i18n="nav_tt">TikTok</a><a href="/facebook-downloader/" data-i18n="nav_fb">Facebook</a><a href="/pricing/">Pricing</a><a href="/login/" id="nav-account">Sign in</a></nav></header>
 <div class="crumbs"><a href="/">Bulk Media Downloader</a> / Twitter video downloader</div>
 <main>
 
@@ -261,6 +262,7 @@ html.no-ads .ad-slot,html.no-ads .social-bar,html.no-ads .ad-interstitial{displa
 </div>
 <script src="/config.js"></script>
 <script src="/ads.js"></script>
+<script src="/auth.js"></script>
 
 <script>
 (function () {
@@ -350,9 +352,8 @@ html.no-ads .ad-slot,html.no-ads .social-bar,html.no-ads .ad-interstitial{displa
   }
   function call(path, opt) {
     opt = opt || {};
-    var headers = opt.headers || {};
-    try { var key = localStorage.getItem('bmd-license'); if (key) headers.Authorization = 'Bearer ' + key; } catch (e) {}
-    opt.headers = headers;
+    opt.credentials = 'include';
+    opt.headers = opt.headers || {};
     return once(base, path, opt).catch(function (e) {
       if (canFallback && base !== FALLBACK && e instanceof TypeError) {
         base = FALLBACK; canFallback = false;

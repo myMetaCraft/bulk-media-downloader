@@ -21,6 +21,7 @@ import extract
 import extractcache
 import photos
 import proxycount
+import auth
 import fastspring
 import stripepay
 import tiers
@@ -639,21 +640,34 @@ class H(BaseHTTPRequestHandler):
             self.send_header('Vary', 'Origin')
             self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
             self.send_header('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-License')
+            self.send_header('Access-Control-Allow-Credentials', 'true')
             self.send_header('Access-Control-Max-Age', '600')
 
-    def send_json(self, code, body):
+    def send_json(self, code, body, cookie=None):
         data = json.dumps(body).encode()
         self.send_response(code)
         self._cors()
+        if cookie:
+            self.send_header('Set-Cookie', cookie)
         self.send_header('Content-Type', 'application/json')
         self.send_header('Cache-Control', 'no-store')
         self.send_header('Content-Length', str(len(data)))
         self.end_headers()
         self.wfile.write(data)
 
+    def _session_email(self):
+        return auth.session_email(self.headers.get('Cookie'))
+
+    def _tier_name(self):
+        email = self._session_email()
+        if email and fastspring.premium_for_email(email):
+            return auth.effective_tier(email)
+        if LICENSES.lookup(tiers.token_from_headers(self.headers)) == 'premium':
+            return 'premium'
+        return 'free'
+
     def _limits(self):
-        tier = LICENSES.lookup(tiers.token_from_headers(self.headers))
-        return tiers.limits_for(tier, MAX_LINKS, _cap(), MAX_DURATION)
+        return tiers.limits_for(self._tier_name(), MAX_LINKS, _cap(), MAX_DURATION)
 
     def who(self):
         fwd = self.headers.get('X-Forwarded-For', '')
@@ -676,6 +690,8 @@ class H(BaseHTTPRequestHandler):
                                         'proxy_bytes': {name: counter.snapshot() for name, counter in COUNTERS.items()}})
         if path == '/api/config':
             return self.send_json(200, config_public(self._limits()))
+        if path == '/api/account':
+            return self.send_json(200, auth.account_for(self._session_email()))
         if path == '/api/license':
             query = urllib.parse.parse_qs(urlparse(self.path).query)
             session = (query.get('session_id') or query.get('session') or [''])[0]
@@ -683,7 +699,7 @@ class H(BaseHTTPRequestHandler):
             found = fastspring.lookup_session(session) if session else fastspring.lookup_order(order)
             if not found or found['status'] != 'active':
                 return self.send_json(404, {'ok': False, 'status': (found or {}).get('status') or 'pending'})
-            return self.send_json(200, {'ok': True, 'status': 'active', 'key': found['key'], 'email': found['email']})
+            return self.send_json(200, {'ok': True, 'status': 'active', 'email': found['email']})
         m = re.fullmatch(r'/api/jobs/([0-9a-f]{16})', path)
         if m:
             job = JOBS.get(m.group(1))
@@ -782,6 +798,45 @@ class H(BaseHTTPRequestHandler):
 
     def do_POST(self):
         path = urlparse(self.path).path
+        if path == '/api/login':
+            try:
+                body = json.loads(self.rfile.read(min(int(self.headers.get('Content-Length') or 0), 10_000)) or b'{}')
+            except Exception:
+                body = {}
+            email = body.get('email') if isinstance(body, dict) else ''
+            return self.send_json(200, auth.request_link(email, self.who()))
+        if path == '/api/login/verify':
+            try:
+                body = json.loads(self.rfile.read(min(int(self.headers.get('Content-Length') or 0), 10_000)) or b'{}')
+            except Exception:
+                body = {}
+            token = body.get('token') if isinstance(body, dict) else ''
+            email = auth.verify_link(token or '')
+            if not email:
+                return self.send_json(400, {'ok': False, 'error': 'This sign-in link is invalid or has expired.'})
+            session = auth.start_session(email)
+            return self.send_json(200, {'ok': True, 'email': email}, auth.cookie_header(session, auth.use_secure(self.headers)))
+        if path == '/api/logout':
+            auth.end_session(auth.cookie_value(self.headers.get('Cookie')))
+            return self.send_json(200, {'ok': True}, auth.clear_cookie(auth.use_secure(self.headers)))
+        if path == '/api/session/claim':
+            try:
+                body = json.loads(self.rfile.read(min(int(self.headers.get('Content-Length') or 0), 10_000)) or b'{}')
+            except Exception:
+                body = {}
+            if not isinstance(body, dict):
+                body = {}
+            found = None
+            if body.get('session_id'):
+                found = fastspring.lookup_session(body.get('session_id'))
+            elif body.get('order'):
+                found = fastspring.lookup_order(body.get('order'))
+            if not found or found.get('status') != 'active' or not found.get('email'):
+                return self.send_json(404, {'ok': False, 'status': (found or {}).get('status') or 'pending'})
+            session = auth.start_session(found['email'])
+            account = auth.account_for(found['email'])
+            account['ok'] = True
+            return self.send_json(200, account, auth.cookie_header(session, auth.use_secure(self.headers)))
         if path == '/api/checkout':
             if stripepay.provider() != 'stripe':
                 return self.send_json(409, {'error': 'Checkout is not using Stripe.'})
@@ -803,10 +858,10 @@ class H(BaseHTTPRequestHandler):
                 body = json.loads(self.rfile.read(min(int(self.headers.get('Content-Length') or 0), 20_000)) or b'{}')
             except Exception:
                 body = {}
-            token = (body.get('key') if isinstance(body, dict) else '') or tiers.token_from_headers(self.headers)
-            row = fastspring.lookup_key(token)
+            email = self._session_email()
+            row = fastspring.premium_for_email(email) if email else None
             if not row or row.get('status') != 'active' or not row.get('customer_id'):
-                return self.send_json(404, {'error': 'No Stripe subscription is linked to this key.'})
+                return self.send_json(404, {'error': 'No Stripe subscription is linked to this account.'})
             try:
                 url = stripepay.create_portal(row['customer_id'])
             except Exception:
@@ -868,7 +923,11 @@ class H(BaseHTTPRequestHandler):
                 return self.send_json(403, {'error': turned})
             limits = self._limits()
             quality, save_photos = resolve_request(body, limits['max_quality'])
-            return self.send_json(200, {'id': new_job(str(body.get('text', '')), quality, self.who(), save_photos, limits['name'])})
+            jid = new_job(str(body.get('text', '')), quality, self.who(), save_photos, limits['name'])
+            email = self._session_email()
+            if email and fastspring.premium_for_email(email):
+                auth.add_month_links(email, len(JOBS[jid]['items']))
+            return self.send_json(200, {'id': jid})
         except PermissionError as e:
             return self.send_json(429, {'error': str(e)})
         except ValueError as e:

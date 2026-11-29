@@ -97,11 +97,8 @@ window.bmdApplyAdTier = function (tier) {
 };
 
 (function () {
-  var key = "";
-  try { key = localStorage.getItem("bmd-license") || ""; } catch (e) {}
-  if (!key) return;
   var api = String(window.BMD_API || "https://bulk-media-downloader-production.up.railway.app").replace(/\/$/, "");
-  fetch(api + "/api/config", { headers: { Authorization: "Bearer " + key } })
+  fetch(api + "/api/config", { credentials: "include" })
     .then(function (r) { return r.json(); })
     .then(function (cfg) { if (cfg && cfg.tier) window.bmdApplyAdTier(cfg.tier); })
     .catch(function () {});
