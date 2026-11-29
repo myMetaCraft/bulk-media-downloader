@@ -6,6 +6,7 @@ Everything is fetched from the user's own connection, without logging in: only p
 """
 import os, re, json, time, zipfile, threading, itertools, shutil
 from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 MAX_LINKS = 100
 URL_RE = re.compile(r'https?://[^\s<>"\'`]+', re.I)
@@ -25,12 +26,42 @@ IMAGE_EXT = {'image/jpeg': '.jpg', 'image/jpg': '.jpg', 'image/png': '.png', 'im
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
 
 
+# Share links add these. They are not part of the post address.
+_TRACKING_KEYS = {
+    'igsh', 'igshid', 'ig_rid', 'ig_cache_key', 'fbclid', 'gclid', 'mc_eid', 'mibextid',
+    'si', 'feature', 'pp', 'ref', 'ref_src', 'ref_url',
+}
+
+
+def _host(url):
+    host = (urlsplit(url).hostname or '').lower()
+    return host[4:] if host.startswith('www.') else host
+
+
+def clean_link(url):
+    """Drop tracking query parameters. An Instagram shortcode lives in the path, so share params go too."""
+    parts = urlsplit(url)
+    host = _host(url)
+    instagram = host.endswith('instagram.com') or host == 'instagr.am'
+    kept = []
+    for key, value in parse_qsl(parts.query, keep_blank_values=True):
+        name = key.lower()
+        if instagram:
+            if name == 'img_index':
+                kept.append((key, value))
+            continue
+        if name in _TRACKING_KEYS or name.startswith('utm_') or name.startswith('ig_'):
+            continue
+        kept.append((key, value))
+    return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(kept), '' if instagram else parts.fragment))
+
+
 # ------------------------------------------------------------------ links
 def links_in(text, limit=None):
     """Every link in the pasted text, once each, in order (at most MAX_LINKS, or limit)."""
     out, seen = [], set()
     for m in URL_RE.finditer(text or ''):
-        url = m.group(0).rstrip('.,;:!?)]}>')
+        url = clean_link(m.group(0).rstrip('.,;:!?)]}>'))
         key = url.split('#')[0]
         if key not in seen:
             seen.add(key)
@@ -70,15 +101,16 @@ def platform(url):
 def friendly(msg):
     """yt-dlp's error -> one sentence a person understands."""
     msg = ANSI_RE.sub('', str(msg or '')).replace('ERROR: ', '').strip()
-    m = msg.lower()
+    m = msg.lower().replace('\u2019', "'").replace('\u2018', "'")
     if 'rate-limit' in m or 'rate limit' in m or 'too many requests' in m or ' 429' in m:
         return 'The site is limiting downloads right now. Wait a few minutes and retry this link.'
     if 'sign in to confirm' in m and 'bot' in m:
         return 'YouTube asked to confirm you are not a bot. Wait a while and retry this link.'
     if 'sign in to confirm your age' in m or 'age-restricted' in m or 'age restricted' in m:
         return 'This video is age-restricted, so it needs a login. Only public videos can be downloaded.'
-    if 'empty media response' in m:
-        return 'Instagram did not show this post to visitors who are not logged in (it may be private or age-restricted). Only public posts can be downloaded.'
+    if ('certain audiences' in m or "isn't available to everyone" in m or 'not available to everyone' in m
+            or 'empty media response' in m):
+        return 'Instagram blocked or restricted this post. Try again later, or use a public post that opens without logging in.'
     if 'private' in m or 'registered users' in m or 'logged-in' in m or 'logged in' in m or 'login required' in m or 'log in' in m or 'login' in m or 'cookies' in m:
         return 'This post is private or needs a login. Only public posts can be downloaded.'
     if 'unsupported url' in m:

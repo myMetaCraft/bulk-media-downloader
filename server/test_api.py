@@ -415,6 +415,57 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(it['proxy_extract'], 'cheap')
         self.assertFalse(it.get('proxy_media'))
 
+    def test_instagram_share_params_are_stripped_and_an_audience_block_can_use_the_proxy(self):
+        raw = "ERROR: [Instagram] DgTyJOlNawY: This content isn't available to everyone: It can't be seen by certain audiences."
+        plain = 'Instagram blocked or restricted this post. Try again later, or use a public post that opens without logging in.'
+        self.assertEqual(engine.friendly(raw), plain)
+        self.assertEqual(engine.friendly('Instagram sent an empty media response. Check if this post is accessible.'), plain)
+        curly = 'This content isn\u2019t available to everyone: It can\u2019t be seen by certain audiences.'
+        self.assertEqual(engine.friendly(curly), plain)
+        self.assertTrue(web._blocked(raw))
+        self.assertTrue(web._blocked(curly))
+        pasted = 'https://www.instagram.com/reel/DgTyJOlNawY/?igsh=MXYzZjE1dGVzdA&utm_source=ig_web_copy_link'
+        self.assertEqual(engine.links_in(pasted), ['https://www.instagram.com/reel/DgTyJOlNawY/'])
+        self.assertEqual(
+            engine.links_in('https://www.instagram.com/p/AbCdEfGhIjK/?img_index=2&igsh=zzz'),
+            ['https://www.instagram.com/p/AbCdEfGhIjK/?img_index=2'])
+        self.assertEqual(
+            engine.links_in('https://www.youtube.com/watch?v=abcdefghijk&si=tracking'),
+            ['https://www.youtube.com/watch?v=abcdefghijk'])
+
+        web.CHEAP_LOCAL = 'http://proxy.example:9'
+        web.RES_LOCAL = ''
+        steps = []
+
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
+            steps.append((url, proxy))
+            raise RuntimeError(raw)
+
+        extract.plan = plan
+        jid = web.new_job(pasted, '720', '203.0.113.71')
+        job = web.JOBS[jid]
+        it = job['items'][0]
+        self.assertEqual(it['url'], 'https://www.instagram.com/reel/DgTyJOlNawY/')
+        web._run_item(job, it, 'other')
+        self.assertEqual(it['state'], 'queued')
+        self.assertEqual(it.get('proxy_tier'), 'cheap')
+        web._run_item(job, it, 'other')
+        self.assertEqual(steps, [
+            ('https://www.instagram.com/reel/DgTyJOlNawY/', None),
+            ('https://www.instagram.com/reel/DgTyJOlNawY/', 'http://proxy.example:9'),
+        ])
+        self.assertEqual(it['state'], 'error')
+        self.assertEqual(it['error'], plain)
+        self.assertNotIn('certain audiences', it['error'])
+
+        web.CHEAP_LOCAL = ''
+        jid = web.new_job('https://www.instagram.com/reel/DgTyJOlNawY/', '720', '203.0.113.72')
+        job = web.JOBS[jid]
+        web._run_item(job, job['items'][0], 'other')
+        self.assertEqual(job['items'][0]['state'], 'error')
+        self.assertEqual(job['items'][0]['error'], plain)
+        self.assertEqual(len(steps), 3)
+
     def test_a_block_without_a_proxy_is_just_an_error(self):
         web.CHEAP_LOCAL = ''
         web.RES_LOCAL = ''

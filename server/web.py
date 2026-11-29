@@ -70,6 +70,7 @@ RATE_WORDS = ('limiting downloads', 'too many requests', 'rate limit', 'rate-lim
 BLOCK_HINTS = (
     'not a bot', 'sign in to confirm', 'http error 403', '403 forbidden', 'forbidden', 'captcha',
     'too many requests', 'http error 429', 'rate-limit', 'rate limit', 'empty media response',
+    'certain audiences', "isn't available to everyone", 'not available to everyone',
     'blocked by', 'blocked in your country', 'not available in your country', 'geo-restricted',
     'geo restricted', 'ip address has been blocked', 'access denied',
 )
@@ -164,7 +165,7 @@ def _still_frame(path):
 
 
 def _blocked(text):
-    m = (text or '').lower()
+    m = (text or '').lower().replace('\u2019', "'").replace('\u2018', "'")
     return any(w in m for w in BLOCK_HINTS)
 
 
