@@ -108,12 +108,8 @@ engine.EXTRA_OPTS.update({
     'match_filter': _duration_filter,
     'concurrent_fragment_downloads': 3,
 })
-if COOKIES_FILE:
-    if os.path.isfile(COOKIES_FILE):
-        engine.EXTRA_OPTS['cookiefile'] = COOKIES_FILE
-        print('cookies file loaded', flush=True)
-    else:
-        print('COOKIES_FILE is set but the file is missing; continuing without cookies', flush=True)
+if COOKIES_FILE and not os.path.isfile(COOKIES_FILE):
+    print('COOKIES_FILE is set but the file is missing; continuing without cookies', flush=True)
 
 
 def resolve_request(body, max_quality=None):
@@ -211,7 +207,16 @@ def _enqueue(kind, tier, pair):
     QUEUE[kind]['premium' if tier == 'premium' else 'free'].append(pair)
 
 
-def new_job(text, quality, who, photos=False, tier='free'):
+def over_hour_limit(who, adding, now=None):
+    """True when this many more links would pass the per-address hour limit."""
+    now = time.time() if now is None else now
+    seen = SEEN[who]
+    while seen and now - seen[0] > 3600:
+        seen.popleft()
+    return len(seen) + int(adding) > LINKS_PER_HOUR
+
+
+def new_job(text, quality, who, photos=False, tier='free', over_limit_ok=False):
     limits = tiers.limits_for(tier, MAX_LINKS, _cap(), MAX_DURATION)
     links = engine.links_in(text, limit=limits['max_links'] + 1)
     if not links:
@@ -220,12 +225,9 @@ def new_job(text, quality, who, photos=False, tier='free'):
         raise ValueError(f'Up to {limits["max_links"]} links at once on the {limits["name"]} plan.')
     now = time.time()
     with LOCK:
-        seen = SEEN[who]
-        while seen and now - seen[0] > 3600:
-            seen.popleft()
-        if len(seen) + len(links) > LINKS_PER_HOUR:
+        if over_hour_limit(who, len(links), now) and not over_limit_ok:
             raise PermissionError(f'You reached {LINKS_PER_HOUR} links per hour. Please wait a bit and try again.')
-        seen.extend([now] * len(links))
+        SEEN[who].extend([now] * len(links))
         jid = uuid.uuid4().hex[:16]
         folder = os.path.join(WORK, jid)
         os.makedirs(folder, exist_ok=True)
@@ -357,9 +359,19 @@ def _boot_proxies():
         print('residential proxy counter on', RES_LOCAL, flush=True)
 
 
+def quality_for(job, it):
+    """Free YouTube stays a 360p progressive file. HD is the merge job."""
+    quality = job['quality']
+    if it.get('platform') == 'youtube' and job.get('tier') != 'premium' and quality != 'audio':
+        return '360'
+    return quality
+
+
 def _asset_url(job, it, index, asset):
     if asset.get('delivery') == 'direct':
         return asset['upstream']
+    if asset.get('delivery') == 'link':
+        return f"/go/{job['id']}/{it['n']}/{index}"
     if asset.get('delivery') == 'tunnel':
         return f"/tunnel/{job['id']}/{it['n']}/{index}"
     if asset.get('path'):
@@ -384,7 +396,8 @@ def _run_item(job, it, kind):
     limits = job.get('limits') or tiers.limits_for('free', MAX_LINKS, _cap(), MAX_DURATION)
     proxy = _local_proxy(it.get('proxy_tier'))
     filt = _duration_filter_for(limits['max_duration'])
-    key = extractcache.cache_key(it['url'], job['quality'], job.get('photos'), limits['max_duration'])
+    quality = quality_for(job, it)
+    key = extractcache.cache_key(it['url'], quality, job.get('photos'), limits['max_duration'])
     try:
         if kind == 'instagram':
             time.sleep(1.5)
@@ -396,7 +409,7 @@ def _run_item(job, it, kind):
             if proxy:
                 it['proxy_extract'] = it.get('proxy_tier')
             try:
-                chosen = extract.plan(it['url'], job['quality'], job.get('photos'), proxy, COOKIES_FILE or None, filt)
+                chosen = extract.plan(it['url'], quality, job.get('photos'), proxy, COOKIES_FILE or None, filt)
             finally:
                 if proxy:
                     _add_proxy_bytes(job, it, it.get('proxy_tier'), before)
@@ -543,8 +556,9 @@ def _finish_if_done(job):
         job['zip_error'] = 'The files could not be prepared for download. Please try again.'
         print('publish:', job['id'], e, flush=True)
     job['expires'] = time.time() + KEEP
-    job['client_zip'] = any(i.get('links') for i in job['items'])
-    if not job['client_zip'] and not job.get('zip'):
+    deliveries = [link.get('delivery') for i in job['items'] for link in (i.get('links') or [])]
+    job['client_zip'] = any(kind in ('direct', 'tunnel', 'server') for kind in deliveries)
+    if not deliveries and not job.get('zip'):
         job['zip_error'] = job.get('zip_error') or 'Nothing could be downloaded from these links.'
     job['done'] = True
     _log_proxy(job)
@@ -661,7 +675,7 @@ def config_public(limits=None):
         'keep_seconds': KEEP,
         'links_per_hour': LINKS_PER_HOUR,
         'turnstile_site_key': TURNSTILE_SITE_KEY or None,
-        'turnstile_required': bool(TURNSTILE_SECRET),
+        'turnstile_required': False,
         'plans': {
             'free': {'price': '0', 'max_links': MAX_LINKS, 'max_quality': _cap(), 'max_duration': MAX_DURATION, 'ads': True},
             'premium': {'price_monthly': tiers.PREMIUM['price_monthly'], 'price_yearly': tiers.PREMIUM['price_yearly'],
@@ -797,10 +811,32 @@ class H(BaseHTTPRequestHandler):
         m = re.fullmatch(r'/files/([0-9a-f]{16})/(zip|\d+)', path)
         if m:
             return self.send_file(m.group(1), m.group(2))
+        m = re.fullmatch(r'/go/([0-9a-f]{16})/(\d+)/(\d+)', path)
+        if m:
+            return self.redirect_asset(m.group(1), int(m.group(2)), int(m.group(3)))
         m = re.fullmatch(r'/(tunnel|saved)/([0-9a-f]{16})/(\d+)/(\d+)', path)
         if m:
             return self.stream_asset(m.group(1), m.group(2), int(m.group(3)), int(m.group(4)))
         return self.send_json(404, {'error': 'not found'})
+
+    def redirect_asset(self, jid, n, index):
+        """Send the browser to the CDN. This response has no media bytes."""
+        job = JOBS.get(jid)
+        if not job or n >= len(job['items']):
+            return self.send_json(404, {'error': 'This download has expired.'})
+        assets = job['items'][n].get('assets') or []
+        if index >= len(assets):
+            return self.send_json(404, {'error': 'not found'})
+        target = assets[index].get('upstream') or ''
+        if not target.startswith('https://') and not target.startswith('http://'):
+            return self.send_json(404, {'error': 'not found'})
+        self.send_response(302)
+        self._cors()
+        self.send_header('Location', target)
+        self.send_header('Referrer-Policy', 'no-referrer')
+        self.send_header('Cache-Control', 'no-store')
+        self.send_header('Content-Length', '0')
+        self.end_headers()
 
     def stream_asset(self, kind, jid, n, index):
         job = JOBS.get(jid)
@@ -1005,12 +1041,17 @@ class H(BaseHTTPRequestHandler):
         except Exception:
             return self.send_json(400, {'error': 'No links found. Paste links that start with https://'})
         try:
-            turned = verify_turnstile(body.get('turnstile'), self.who())
-            if turned:
-                return self.send_json(403, {'error': turned})
             limits = self._limits()
             quality, save_photos = resolve_request(body, limits['max_quality'])
-            jid = new_job(str(body.get('text', '')), quality, self.who(), save_photos, limits['name'])
+            text = str(body.get('text', ''))
+            adding = len(engine.links_in(text, limit=limits['max_links'] + 1))
+            past_limit = over_hour_limit(self.who(), adding)
+            # The check is off until the hour limit is hit, and off entirely when no secret is set.
+            if past_limit and TURNSTILE_SECRET:
+                turned = verify_turnstile(body.get('turnstile'), self.who())
+                if turned:
+                    return self.send_json(429, {'error': turned, 'turnstile_required': True})
+            jid = new_job(text, quality, self.who(), save_photos, limits['name'], over_limit_ok=past_limit and bool(TURNSTILE_SECRET))
             email = self._session_email()
             if email and fastspring.premium_for_email(email):
                 auth.add_month_links(email, len(JOBS[jid]['items']))

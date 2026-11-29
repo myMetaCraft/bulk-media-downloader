@@ -358,6 +358,17 @@ def _options(quality, folder, item, done_files, log, overrides=None):
     if deno:
         opts['js_runtimes'] = {'deno': {'path': deno}}
     opts.update(EXTRA_OPTS)
+    platform = item.get('platform')
+    extractor_args = dict(opts.get('extractor_args') or {})
+    if platform == 'youtube':
+        # web_embedded is the client that returns a progressive googlevideo file.
+        # mweb, tv and ios are the fallbacks when that client is refused.
+        extractor_args['youtube'] = {'player_client': ['web_embedded', 'mweb', 'tv', 'ios']}
+        pot_home = os.environ.get('BGUTIL_SERVER_HOME', '/opt/bgutil-ytdlp-pot-provider/server')
+        if os.path.isdir(pot_home):
+            extractor_args['youtubepot-bgutilscript'] = {'server_home': [pot_home]}
+    if extractor_args:
+        opts['extractor_args'] = extractor_args
     if quality == 'audio':
         opts['format'] = 'ba/b'
         opts['postprocessors'] = [{'key': 'FFmpegExtractAudio', 'preferredcodec': 'mp3', 'preferredquality': '192'}]
@@ -365,7 +376,21 @@ def _options(quality, folder, item, done_files, log, overrides=None):
         opts['merge_output_format'] = 'mp4'
         opts['postprocessors'] = [{'key': 'FFmpegVideoRemuxer', 'preferedformat': 'mp4'}]
         height = {'1080': 1080, '720': 720, '480': 480, '360': 360}.get(quality)
-        if height:
+        if platform == 'youtube' and (height or 0) <= 360:
+            # Free downloads: one progressive file (itag 18 is 360p mp4 with audio).
+            opts['format'] = '18/22/b[height<=?360][ext=mp4][acodec!=none][vcodec!=none][protocol!*=m3u8]/b[height<=?360]'
+            opts['format_sort'] = ['res:360', 'proto:https', 'ext:mp4']
+        elif platform == 'facebook':
+            opts['format'] = 'hd/sd/b[ext=mp4][protocol^=http][protocol!*=m3u8]/b'
+            opts['format_sort'] = ['proto:https', 'ext:mp4']
+        elif platform == 'instagram':
+            opts['format'] = 'best[ext=mp4][protocol=https]/best[protocol=https]/best'
+            opts['format_sort'] = ['proto:https', 'ext:mp4', 'res']
+        elif platform == 'tiktok':
+            # The mobile app API is yt-dlp's default. Prefer the copy without a watermark.
+            opts['format'] = 'b[format_note!*=watermark][ext=mp4]/b[format_note!*=watermark]/b[ext=mp4]/b'
+            opts['format_sort'] = ['proto:https', 'ext:mp4']
+        elif height:
             # A hard cap: "up to 720p" must not fall through to a taller format.
             # <=? keeps a format whose height is missing (some sites never say). A known taller format is still refused.
             opts['format'] = f'bv*[height<=?{height}]+ba/b[height<=?{height}]/b[height<=?{height}]'

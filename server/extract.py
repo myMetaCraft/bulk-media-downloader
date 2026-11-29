@@ -1,17 +1,16 @@
 """Decide how a link should travel, without downloading it yet.
 
-Popular web downloaders (cobalt is the clearest public example) do not pull every
-byte onto their disk. They ask yt-dlp or gallery-dl for the direct file address.
-If the visitor's browser is allowed to read that address (CORS), the browser
-downloads it. If not, the server only tunnels the bytes through, still without
-saving them. Merging separate video and audio, or making an MP3, still has to
-happen on the server.
+The lookup runs on this server. A progressive file that another machine can read
+(a googlevideo itag 18, an fbcdn mp4, a cdninstagram file) is handed to the browser
+as that CDN address. The browser saves it. Those bytes do not pass through here.
+A file the browser can read with a page script goes straight into the ZIP. The
+tunnel is only for a file the CDN will not give the browser, when the ZIP still
+needs those bytes. Merging separate video and audio, or making an MP3, still
+happens on the server.
 
 Extraction itself runs from this machine's address, so a site can still block it.
-The caller retries that lookup through a proxy only after a block. A CORS-open CDN
-URL (often TikTok or Instagram) is given to the browser, so those bytes skip the
-proxy. YouTube addresses are left for the server because they are tied to the IP
-that asked for them. The server still tries those bytes directly before the proxy.
+The caller retries that lookup through a proxy only after a block. The proxy is
+not used for the media bytes when the CDN address works on its own.
 """
 import os, subprocess, sys
 from urllib.parse import urlparse
@@ -21,10 +20,9 @@ from urllib.error import HTTPError, URLError
 import photos
 
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
-# These CDNs sign the URL for the address that requested it, and they do not
-# allow a browser page to read the response. A direct browser fetch would fail.
+# Player pages, not the file itself. A googlevideo URL is judged by a real request.
 FORCE_NOT_DIRECT = (
-    'youtube.com', 'youtu.be', 'youtube-nocookie.com', 'googlevideo.com',
+    'youtube.com', 'youtu.be', 'youtube-nocookie.com',
 )
 
 
@@ -40,19 +38,24 @@ def _forced(url):
     return any(host == name or host.endswith('.' + name) for name in FORCE_NOT_DIRECT)
 
 
-def classify(cors_ok, needs_processing, forced=False):
-    """direct: browser fetches the CDN. tunnel: server streams, no disk. server: merge or MP3."""
+def classify(cors_ok, needs_processing, forced=False, cross_ip=False):
+    """direct: the page script can read the file. link: the browser opens the CDN URL.
+    tunnel: this server streams the bytes. server: merge or MP3."""
     if needs_processing:
         return 'server'
-    if forced or not cors_ok:
+    if forced:
         return 'tunnel'
-    return 'direct'
+    if cors_ok:
+        return 'direct'
+    if cross_ip:
+        return 'link'
+    return 'tunnel'
 
 
-def browser_can_read(url, timeout=20):
-    """True when a browser page is allowed to read this URL (Access-Control-Allow-Origin)."""
+def access(url, timeout=20):
+    """(cors_ok, cross_ip_ok) for one media URL, using a plain browser request."""
     if not url or _forced(url):
-        return False
+        return False, False
     req = Request(url, headers={
         'User-Agent': UA,
         'Origin': 'https://bulkmediadownloader.com',
@@ -60,13 +63,23 @@ def browser_can_read(url, timeout=20):
     })
     try:
         with urlopen(req, timeout=timeout) as response:
-            return _allows(response.headers)
+            status, headers = response.status, response.headers
+            chunk = response.read(64)
     except HTTPError as error:
-        if error.code in (200, 206) and error.headers and _allows(error.headers):
-            return True
-        return False
+        status, headers, chunk = error.code, error.headers, b''
     except (URLError, TimeoutError, OSError):
-        return False
+        return False, False
+    if status not in (200, 206) or not chunk:
+        return False, False
+    kind = (headers.get('Content-Type') or '').split(';', 1)[0].strip().lower() if headers else ''
+    if kind.startswith('text/'):
+        return False, False
+    return _allows(headers), True
+
+
+def browser_can_read(url, timeout=20):
+    """True when a browser page is allowed to read this URL (Access-Control-Allow-Origin)."""
+    return access(url, timeout)[0]
 
 
 def _allows(headers):
@@ -110,8 +123,32 @@ def image_urls(url, proxy=None, cookies=None, limit=40):
     return [line.strip() for line in (result.stdout or '').splitlines() if line.startswith('http')][:limit]
 
 
-def video_choice(url, quality, proxy=None, match_filter=None):
-    """-> (title, single_url or None, needs_server_merge). Raises the yt-dlp error."""
+def _gated(error):
+    text = str(error or '').lower().replace('\u2019', "'").replace('\u2018', "'")
+    return ('certain audiences' in text or "isn't available to everyone" in text
+            or 'not available to everyone' in text or 'empty media response' in text)
+
+
+def _http_url(entry):
+    media = entry.get('url') if isinstance(entry, dict) else None
+    if str(media or '').startswith('http'):
+        return media
+    return None
+
+
+def _progressive(entry):
+    media = _http_url(entry)
+    if not media:
+        return None
+    protocol = str(entry.get('protocol') or '')
+    path = media.split('?', 1)[0]
+    if protocol.startswith('m3u8') or path.endswith('.m3u8') or 'm3u8' in protocol:
+        return None
+    return media
+
+
+def video_choice(url, quality, proxy=None, match_filter=None, cookies=None):
+    """-> (title, [single file URLs], needs_server_merge). Raises the yt-dlp error."""
     import engine
     from yt_dlp import YoutubeDL
     item = {'url': url, 'platform': engine.platform(url), 'title': '', 'error': '', 'percent': 0, 'files': []}
@@ -121,23 +158,43 @@ def video_choice(url, quality, proxy=None, match_filter=None):
     if match_filter:
         overrides['match_filter'] = match_filter
     opts = engine._options(quality if quality != 'audio' else 'audio', '/tmp', item, [], engine._Log(item), overrides or None)
+    # Anonymous first. A cookies file is added only by the caller on the fallback attempt.
+    opts.pop('cookiefile', None)
+    if cookies and os.path.isfile(cookies):
+        opts['cookiefile'] = cookies
     opts['skip_download'] = True
     opts['simulate'] = True
     with YoutubeDL(opts) as ydl:
         info = ydl.extract_info(url, download=False) or {}
     title = str(info.get('title') or item.get('title') or '')[:140]
+    if item['platform'] == 'facebook':
+        found = []
+        for name in ('sd', 'hd'):
+            for entry in info.get('formats') or []:
+                if entry.get('format_id') == name:
+                    media = _progressive(entry)
+                    if media and media not in found:
+                        found.append(media)
+                    break
+        if found:
+            return title, found, False
     requested = [entry for entry in (info.get('requested_formats') or []) if entry]
     if len(requested) > 1 or quality == 'audio':
-        return title, None, True
+        return title, [], True
     if (info.get('vcodec') in ('png', 'webp', 'gif', 'mjpeg', 'none', None)
             and (info.get('duration') or 0) < 1 and info.get('acodec') in (None, 'none', '')):
-        return title, None, False
-    media = info.get('url') if str(info.get('url') or '').startswith('http') else None
-    protocol = str(info.get('protocol') or '')
-    if media and (protocol.startswith('m3u8') or '.m3u8' in media.split('?', 1)[0]):
-        # A playlist is not a file the browser can drop into a ZIP. ffmpeg has to fetch the segments.
-        return title, None, True
-    return title, media, False
+        return title, [], False
+    media = _progressive(info)
+    if not media and item['platform'] == 'instagram':
+        for entry in info.get('formats') or []:
+            if str(entry.get('ext') or '') != 'mp4':
+                continue
+            candidate = _progressive(entry)
+            if candidate:
+                media = candidate
+    if not media:
+        return title, [], False
+    return title, [media], False
 
 
 def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
@@ -148,7 +205,10 @@ def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
     if quality != 'audio':
         try:
             if photos_too:
-                for index, media in enumerate(image_urls(url, proxy, cookies), 1):
+                pictures = image_urls(url, proxy, None)
+                if not pictures and cookies:
+                    pictures = image_urls(url, proxy, cookies)
+                for index, media in enumerate(pictures, 1):
                     assets.append({
                         'name': _name_from_url(media, index, 'jpg'),
                         'upstream': media,
@@ -156,20 +216,28 @@ def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
                     })
         except Exception as error:
             print('images:', type(error).__name__, flush=True)
+    medias = []
     try:
-        title, media, needs_server = video_choice(url, quality, proxy, match_filter)
+        title, medias, needs_server = video_choice(url, quality, proxy, match_filter, cookies=None)
     except Exception as error:
         video_error = error
         needs_server = False
-        media = None
+        if cookies and _gated(error):
+            try:
+                title, medias, needs_server = video_choice(url, quality, proxy, match_filter, cookies=cookies)
+                video_error = None
+            except Exception as again:
+                video_error = again
+                medias = []
+                needs_server = False
     if needs_server and quality == 'audio':
         return {'title': title, 'delivery': 'server', 'assets': [], 'reason': 'mp3'}
     if needs_server and not assets:
         return {'title': title, 'delivery': 'server', 'assets': [], 'reason': 'merge'}
-    if media and not assets:
-        assets.append({'name': _name_from_url(media, 1, 'mp4'), 'upstream': media, 'size': 0})
-    elif media and assets and not needs_server:
-        assets.append({'name': _name_from_url(media, len(assets) + 1, 'mp4'), 'upstream': media, 'size': 0})
+    start = len(assets) + 1
+    for offset, media in enumerate(medias):
+        if media:
+            assets.append({'name': _name_from_url(media, start + offset, 'mp4'), 'upstream': media, 'size': 0})
     if needs_server and assets:
         # Pictures can still go direct or through the tunnel. The video is merged on the server.
         for asset in assets:
@@ -184,13 +252,12 @@ def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
     for asset in assets:
         host = _host(asset['upstream'])
         if host not in seen:
-            seen[host] = classify(browser_can_read(asset['upstream']), False, _forced(asset['upstream']))
+            cors_ok, cross_ip = access(asset['upstream'])
+            seen[host] = classify(cors_ok, False, _forced(asset['upstream']), cross_ip)
         asset['delivery'] = seen[host]
     kinds = {asset['delivery'] for asset in assets}
-    if kinds == {'direct'}:
-        delivery = 'direct'
-    elif kinds == {'tunnel'}:
-        delivery = 'tunnel'
+    if len(kinds) == 1:
+        delivery = next(iter(kinds))
     elif 'server' in kinds:
         delivery = 'server'
     else:
@@ -199,4 +266,5 @@ def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
 
 
 def _delivery_for(url):
-    return classify(browser_can_read(url), False, _forced(url))
+    cors_ok, cross_ip = access(url)
+    return classify(cors_ok, False, _forced(url), cross_ip)
