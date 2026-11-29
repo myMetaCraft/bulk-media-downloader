@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>try{if(localStorage.getItem('bmd-lang')==='sk')document.documentElement.classList.add('lang-sk')}catch(e){}</script>
 <title>YouTube Video Downloader: Bulk Download in HD or MP3</title>
 <meta name="description" content="Download many YouTube videos at once as MP4 (up to 720p on the website) or MP3, in one ZIP. The Windows app goes higher, including 4K.">
 <link rel="canonical" href="https://bulkmediadownloader.com/youtube-video-downloader/">
@@ -80,14 +79,15 @@ details p{margin:10px 0 2px;color:var(--muted)}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color:var(--muted)}
 footer nav{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px}
 footer a{color:var(--muted)}
-.langs{display:flex;gap:4px;margin-left:12px;flex:none}
-.langs button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 9px;font:650 12px/1 system-ui,sans-serif;cursor:pointer;color:var(--muted)}
-.langs button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.lang-sk{display:none}
-html.lang-sk{display:block}
-html.lang-sk .lang-en{display:none}
-html.lang-sk .lang-sk{display:block}
 .ad-slot{margin:18px 0;min-height:90px;display:flex;align-items:center;justify-content:center;background:#f3f5f8;border:1px dashed #c5ceda;border-radius:12px;color:#7b8798;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.platforms{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.plat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px}
+.plat h3{margin:0 0 8px}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:700;letter-spacing:.02em;padding:3px 8px;border-radius:999px}
+.badge.v{background:#e7eefe;color:#2346d9}
+.badge.p{background:#fff4c8;color:#6a4e00}
+.plat p{margin:8px 0 0;color:var(--muted);font-size:14px}
 .ad-slot .ad-placeholder{padding:28px 12px}
 .ad-interstitial{position:fixed;inset:0;background:rgba(14,27,46,.55);display:grid;place-items:center;z-index:50;padding:18px}
 .ad-interstitial[hidden]{display:none}
@@ -132,7 +132,7 @@ html.lang-sk .lang-sk{display:block}
 </head>
 <body class="sub">
 <div class="wrap">
-<header class="top"><a class="brand" href="/"><img src="/icon-512.png" alt="" width="32" height="32">Bulk Media Downloader</a><nav aria-label="Downloaders"><a href="/instagram-reels-downloader/" data-i18n="nav_reels">Instagram Reels</a><a href="/instagram-photo-downloader/" data-i18n="nav_photos">Instagram photos</a><a href="/tiktok-downloader/" data-i18n="nav_tiktok">TikTok</a><a href="/youtube-shorts-downloader/" data-i18n="nav_shorts">YouTube Shorts</a><a href="/youtube-video-downloader/" data-i18n="nav_videos">YouTube videos</a></nav><div class="langs" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="sk">SK</button></div></header>
+<header class="top"><a class="brand" href="/"><img src="/icon-512.png" alt="" width="32" height="32">Bulk Media Downloader</a><nav aria-label="Downloaders"><a href="/instagram-reels-downloader/" data-i18n="nav_reels">Instagram Reels</a><a href="/instagram-photo-downloader/" data-i18n="nav_photos">Instagram photos</a><a href="/tiktok-downloader/" data-i18n="nav_tiktok">TikTok</a><a href="/youtube-shorts-downloader/" data-i18n="nav_shorts">YouTube Shorts</a><a href="/youtube-video-downloader/" data-i18n="nav_videos">YouTube videos</a></nav></header>
 <div class="crumbs"><a href="/">Bulk Media Downloader</a> / YouTube videos</div>
 <main>
 <div class="ad-slot" data-ad="banner-top">
@@ -143,21 +143,20 @@ html.lang-sk .lang-sk{display:block}
 <div class="ad-placeholder" data-i18n="ad_label">Advertisement</div>
 </div>
 
-<div class="lang-en"><h1>YouTube video downloader: <span class="m">many videos, one ZIP</span></h1>
-<p class="lead">Paste a list of YouTube links and download every video as MP4 up to 720p, or as MP3. The Windows app can save up to 4K.</p></div>
-<div class="lang-sk"><h1>Sťahovanie videí z YouTube: <span class="m">veľa videí, jedno kliknutie</span></h1><p class="lead">Vložte zoznam odkazov na YouTube. Na webe je video do 720p alebo zvuk ako MP3, všetko v jednom ZIPe.</p></div>
+<h1>YouTube video downloader: <span class="m">many videos, one ZIP</span></h1>
+<p class="lead">Paste a list of YouTube links and download every video as MP4 up to 720p, or as MP3. The Windows app can save up to 4K.</p>
 <div class="tool" id="tool">
   <div class="cnt" aria-live="polite"><b id="n">0</b><span id="kinds">links. Paste them below.</span></div>
   <label for="links" class="small" data-i18n="links_label" style="display:block;margin-bottom:6px">Links from YouTube, Instagram, TikTok, X, Facebook and more</label>
   <textarea id="links" spellcheck="false" data-i18n-placeholder="links_ph" placeholder="https://www.youtube.com/watch?v=...&#10;https://www.instagram.com/reel/...&#10;https://www.tiktok.com/@name/video/..."></textarea>
   <div class="row">
-    <select id="format" data-i18n-label="fmt_label" aria-label="Format"><option value="mp4" data-i18n="fmt_mp4">Video (MP4)</option><option value="mp3" data-i18n="fmt_mp3">Audio (MP3)</option></select>
+    <select id="format" data-i18n-label="fmt_label" aria-label="Format"><option value="auto" data-i18n="fmt_auto">Auto (video or photos)</option><option value="mp4" data-i18n="fmt_mp4">Video (MP4)</option><option value="mp3" data-i18n="fmt_mp3">Audio (MP3)</option></select>
     <select id="quality" data-i18n-label="q_label" aria-label="Quality"><option value="720" data-i18n="q720">Up to 720p</option><option value="480" data-i18n="q480">Up to 480p</option><option value="360" data-i18n="q360">Up to 360p</option></select>
     <button class="go" id="go" type="button" disabled data-i18n="download">Download</button>
   </div>
   <div id="turnstile" hidden></div>
   <div class="err" id="err" role="alert"></div>
-  <div class="hint" data-i18n="hint">Up to 30 links at once. Public posts you have the right to save. Files are deleted after one hour.</div>
+  <div class="hint" data-i18n="hint">Up to 33 links at once. Auto saves the video, the photos, or both. Public posts you have the right to save. Files are deleted after one hour.</div>
   <div class="res" id="res" hidden></div>
 </div>
 <div id="gate" class="ad-interstitial" hidden>
@@ -174,13 +173,12 @@ html.lang-sk .lang-sk{display:block}
     <button type="button" id="gate-go" data-i18n="continue_zip">Continue to ZIP</button>
   </div>
 </div>
-<div class="lang-en">
-<p class="small" style="margin-top:12px">On this website, video is up to 720p and about 10 minutes. For up to 100 links and 4K, get the <a href="https://github.com/myMetaCraft/bulk-media-downloader/releases/latest/download/BulkMediaDownloader-Setup.exe">free Windows app</a>.</p>
+<p class="small" style="margin-top:12px">On this website, up to 33 links. Video is up to 720p and about 10 minutes. Auto also saves photos where the site has them. For up to 100 links and 4K, get the <a href="https://github.com/myMetaCraft/bulk-media-downloader/releases/latest/download/BulkMediaDownloader-Setup.exe">free Windows app</a>.</p>
 <h2>How to download YouTube videos in bulk</h2>
 <ol class="steps">
   <li><h3>Copy the links</h3>In YouTube, tap Share under a video, then Copy link. Links like youtu.be/… and youtube.com/watch?v=… both work.</li>
-  <li><h3>Paste them above</h3>Paste all the links into the box at once. One per line, or a whole message: every link is found.</li>
-  <li><h3>Download</h3>Choose MP4 or MP3, and a quality up to 720p. Then press Download all (ZIP).</li>
+  <li><h3>Paste them above</h3>Paste all the links into the box at once. One per line, or a whole message: every link is found, up to 33.</li>
+  <li><h3>Download</h3>Leave Auto to save the video, the photos, or both. Or pick MP4 or MP3. Then press Download all (ZIP).</li>
 </ol>
 <div class="prose"><h2>What you get</h2>
 <p>YouTube keeps the picture and the sound apart; the server joins them into one MP4. On the website the tallest picture is 720p. Videos longer than about 10 minutes are refused here.</p>
@@ -190,16 +188,9 @@ html.lang-sk .lang-sk{display:block}
 <li>Long videos in 4K are large; check you have enough free space.</li>
 <li>For Shorts, see the <a href="/youtube-shorts-downloader/">YouTube Shorts downloader</a>.</li></ul></div>
 <p class="note">Download only what you made or have the right to save. Posts that are private or need a login cannot be downloaded.</p>
-</div>
-<div class="lang-sk"><p class="small" style="margin-top:12px">Na tomto webe je video najviac 720p a približne 10 minút. Na 100 odkazov a 4K je <a href="https://github.com/myMetaCraft/bulk-media-downloader/releases/latest/download/BulkMediaDownloader-Setup.exe">bezplatná aplikácia pre Windows</a>.</p><h2>Ako stiahnuť videá z YouTube</h2>
-<ol class="steps"><li><h3>Skopírujte odkaz</h3>Pod videom klepnite na Zdieľať a Kopírovať odkaz. Funguje youtu.be aj youtube.com/watch.</li>
-<li><h3>Vložte ich hore</h3>Všetky naraz.</li>
-<li><h3>Stiahnite</h3>Na webe najviac 720p, alebo Zvuk (MP3). Potom jeden ZIP.</li></ol>
-<div class="prose"><p>YouTube drží obraz a zvuk osobitne; server ich spojí do jedného MP4. Odkaz na video v playliste stiahne len to video. Videá dlhšie ako približne 10 minút web odmietne. 4K je v aplikácii pre Windows, nie na bezplatnom webe.</p></div><p class="note">Sťahujte len to, čo ste vytvorili alebo na čo máte právo. Súkromné príspevky a príspevky, ktoré vyžadujú prihlásenie, stiahnuť nejde.</p></div>
 
 
-<div class="lang-en"><h2 id="faq">Questions</h2><details><summary>Can I download YouTube videos in 4K?</summary><p>Not on the website: video there stops at 720p. The Windows app can save 4K when the video has it.</p></details><details><summary>Can I download YouTube as MP3?</summary><p>Yes. Choose Audio (MP3) as the format.</p></details><details><summary>Does a playlist link download the whole playlist?</summary><p>A link to one video in a playlist downloads that video only.</p></details></div>
-<div class="lang-sk"><h2 id="faq-sk">Otázky</h2><details><summary>Dá sa YouTube v 4K?</summary><p>Na webe nie, limit je 720p. 4K je v bezplatnej aplikácii pre Windows, keď video 4K má.</p></details><details><summary>Dá sa YouTube ako MP3?</summary><p>Áno. Vyberte Zvuk (MP3).</p></details><details><summary>Stiahne odkaz na playlist celý playlist?</summary><p>Odkaz na jedno video v playliste stiahne len to video.</p></details></div>
+<h2 id="faq">Questions</h2><details><summary>Can I download YouTube videos in 4K?</summary><p>Not on the website: video there stops at 720p. The Windows app can save 4K when the video has it.</p></details><details><summary>Can I download YouTube as MP3?</summary><p>Yes. Choose Audio (MP3) as the format.</p></details><details><summary>Does a playlist link download the whole playlist?</summary><p>A link to one video in a playlist downloads that video only.</p></details>
 <div class="ad-slot" data-ad="banner-bottom">
 <!-- AD:banner-bottom
      Paste an Adsterra or PropellerAds script tag inside this element, in place of the placeholder.
@@ -217,29 +208,13 @@ html.lang-sk .lang-sk{display:block}
 <script src="/config.js"></script>
 <script>
 (function () {
-  var STR = {"en":{"nav_home":"Home","nav_reels":"Instagram Reels","nav_photos":"Instagram photos","nav_tiktok":"TikTok","nav_shorts":"YouTube Shorts","nav_videos":"YouTube videos","nav_privacy":"Privacy","nav_terms":"Terms","lang_label":"Language","end_h_tool":"Need 100 links at once, or 4K?","end_h_plain":"Paste the links. Get the files.","end_btn":"Get the free Windows app","footer_note":"Download only what you created or have permission to use. Bulk Media Downloader is not affiliated with Instagram, Meta, TikTok, YouTube, X or Facebook; their names are used only to say which links the site reads.","ad_label":"Advertisement","ad_title":"Advertisement","continue_zip":"Continue to ZIP","links_label":"Links from YouTube, Instagram, TikTok, X, Facebook and more","links_ph":"https://www.youtube.com/watch?v=...\nhttps://www.instagram.com/reel/...\nhttps://www.tiktok.com/@name/video/...","fmt_label":"Format","q_label":"Quality","fmt_mp4":"Video (MP4)","fmt_mp3":"Audio (MP3)","q720":"Up to 720p","q480":"Up to 480p","q360":"Up to 360p","hint":"Up to 30 links at once. Public posts you have the right to save. Files are deleted after one hour.","kinds_empty":"links. Paste them below.","download":"Download","one_link":"link","few_links":"links","many_links":"links","over_max":"Up to {n} at once here.","name_instagram":"Instagram","name_tiktok":"TikTok","name_youtube":"YouTube","name_x":"X","name_facebook":"Facebook","name_vimeo":"Vimeo","name_other":"Link","state_queued":"queued","state_downloading":"downloading","state_done":"done","state_error":"error","of":"of","done_word":"done","keep_open":"Keep this page open.","packing":"Preparing the ZIP…","downloaded_hour":"downloaded. Available for one hour.","nothing":"Nothing could be downloaded from these links.","zip_btn":"Download all (ZIP)","server_down":"The server did not answer. Please try again.","turnstile_wait":"Confirm the check above, then press Download."},"sk":{"nav_home":"Domov","nav_reels":"Instagram Reels","nav_photos":"Instagram fotky","nav_tiktok":"TikTok","nav_shorts":"YouTube Shorts","nav_videos":"YouTube videá","nav_privacy":"Súkromie","nav_terms":"Podmienky","lang_label":"Jazyk","end_h_tool":"Potrebujete 100 odkazov naraz, alebo 4K?","end_h_plain":"Vložte odkazy. Stiahnite súbory.","end_btn":"Bezplatná aplikácia pre Windows","footer_note":"Sťahujte len to, čo ste vytvorili alebo na čo máte práva. Bulk Media Downloader nie je spojený s Instagramom, Meta, TikTokom, YouTube, X ani Facebookom; ich názvy slúžia len na to, aby bolo jasné, ktoré odkazy stránka číta.","ad_label":"Reklama","ad_title":"Reklama","continue_zip":"Pokračovať k ZIP","links_label":"Odkazy z YouTube, Instagramu, TikToku, X, Facebooku a ďalších","links_ph":"https://www.youtube.com/watch?v=...\nhttps://www.instagram.com/reel/...\nhttps://www.tiktok.com/@name/video/...","fmt_label":"Formát","q_label":"Kvalita","fmt_mp4":"Video (MP4)","fmt_mp3":"Zvuk (MP3)","q720":"Najviac 720p","q480":"Najviac 480p","q360":"Najviac 360p","hint":"Najviac 30 odkazov naraz. Len verejný obsah, na ktorý máte právo. Súbory mažeme po hodine.","kinds_empty":"odkazov. Vložte ich nižšie.","download":"Stiahnuť","one_link":"odkaz","few_links":"odkazy","many_links":"odkazov","over_max":"Najviac {n} naraz.","name_instagram":"Instagram","name_tiktok":"TikTok","name_youtube":"YouTube","name_x":"X","name_facebook":"Facebook","name_vimeo":"Vimeo","name_other":"Odkaz","state_queued":"vo fronte","state_downloading":"sťahuje sa","state_done":"hotovo","state_error":"chyba","of":"z","done_word":"hotovo","keep_open":"Nechajte túto stránku otvorenú.","packing":"Pripravujem ZIP…","downloaded_hour":"stiahnutých. K dispozícii jednu hodinu.","nothing":"Z týchto odkazov sa nepodarilo nič stiahnuť.","zip_btn":"Stiahnuť všetko (ZIP)","server_down":"Server neodpovedal. Skúste to znova.","turnstile_wait":"Najprv potvrďte kontrolu vyššie a potom stlačte Stiahnuť."}};
-  function lang() {
-    try {
-      if (document.documentElement.classList.contains('lang-sk')) return 'sk';
-      return localStorage.getItem('bmd-lang') === 'sk' ? 'sk' : 'en';
-    } catch (e) { return 'en'; }
-  }
-  window.bmdLang = lang;
-  window.bmdT = function (k) {
-    var l = lang();
-    return (STR[l] && STR[l][k]) || (STR.en && STR.en[k]) || '';
-  };
+  var STR = {"nav_home":"Home","nav_reels":"Instagram Reels","nav_photos":"Instagram photos","nav_tiktok":"TikTok","nav_shorts":"YouTube Shorts","nav_videos":"YouTube videos","nav_privacy":"Privacy","nav_terms":"Terms","end_h_tool":"Need 100 links at once, or 4K?","end_h_plain":"Paste the links. Get the files.","end_btn":"Get the free Windows app","footer_note":"Download only what you created or have permission to use. Bulk Media Downloader is not affiliated with Instagram, Meta, TikTok, YouTube, X, Facebook, Pinterest or Reddit; their names are used only to say which links the site reads.","ad_label":"Advertisement","ad_title":"Advertisement","continue_zip":"Continue to ZIP","links_label":"Videos and photos from YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion and more","links_ph":"https://www.youtube.com/watch?v=...\nhttps://www.instagram.com/p/...\nhttps://www.pinterest.com/pin/...","fmt_label":"Format","q_label":"Quality","fmt_auto":"Auto (video or photos)","fmt_mp4":"Video (MP4)","fmt_mp3":"Audio (MP3)","q720":"Up to 720p","q480":"Up to 480p","q360":"Up to 360p","hint":"Up to 33 links at once. Auto saves the video, the photos, or both. Public posts you have the right to save. Files are deleted after one hour.","kinds_empty":"links. Paste them below.","download":"Download","one_link":"link","few_links":"links","many_links":"links","over_max":"Up to {n} at once here.","name_instagram":"Instagram","name_tiktok":"TikTok","name_youtube":"YouTube","name_x":"X","name_facebook":"Facebook","name_vimeo":"Vimeo","name_other":"Link","state_queued":"queued","state_downloading":"downloading","state_done":"done","state_error":"error","of":"of","done_word":"done","keep_open":"Keep this page open.","packing":"Preparing the ZIP…","downloaded_hour":"downloaded. Available for one hour.","nothing":"Nothing could be downloaded from these links.","zip_btn":"Download all (ZIP)","server_down":"The server did not answer. Please try again.","turnstile_wait":"Confirm the check above, then press Download.","name_pinterest":"Pinterest","name_reddit":"Reddit","name_dailymotion":"Dailymotion","name_imgur":"Imgur","name_flickr":"Flickr"};
+  window.bmdT = function (k) { return STR[k] || ''; };
   function apply() {
-    var sk = lang() === 'sk';
-    document.documentElement.lang = sk ? 'sk' : 'en';
-    document.documentElement.classList.toggle('lang-sk', sk);
+    document.documentElement.lang = 'en';
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var v = window.bmdT(el.getAttribute('data-i18n'));
       if (v) el.textContent = v;
-    });
-    document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
-      var v = window.bmdT(el.getAttribute('data-i18n-html'));
-      if (v) el.innerHTML = v;
     });
     document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
       var v = window.bmdT(el.getAttribute('data-i18n-placeholder'));
@@ -249,23 +224,7 @@ html.lang-sk .lang-sk{display:block}
       var v = window.bmdT(el.getAttribute('data-i18n-label'));
       if (v) el.setAttribute('aria-label', v);
     });
-    document.querySelectorAll('.langs button').forEach(function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === (sk ? 'sk' : 'en') ? 'true' : 'false');
-    });
-    var group = document.querySelector('.langs');
-    if (group) group.setAttribute('aria-label', window.bmdT('lang_label') || 'Language');
-    document.dispatchEvent(new Event('bmd-lang'));
   }
-  window.bmdSetLang = function (l) {
-    try { localStorage.setItem('bmd-lang', l === 'sk' ? 'sk' : 'en'); } catch (e) {}
-    document.documentElement.classList.toggle('lang-sk', l === 'sk');
-    apply();
-  };
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('.langs [data-lang]');
-    if (!b) return;
-    window.bmdSetLang(b.getAttribute('data-lang'));
-  });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
   else apply();
 })();
@@ -277,15 +236,11 @@ html.lang-sk .lang-sk{display:block}
   var explicit = params.get('api') || window.BMD_API || '';
   var base = String(explicit || DEFAULT_API).replace(/\/$/, '');
   var canFallback = !explicit;
-  var MAX = 30, turnstileKey = null, pendingZip = null;
+  var MAX = 33, turnstileKey = null, pendingZip = null;
   var $ = function (id) { return document.getElementById(id); };
   var job = null, timer = null;
   function t(k) { return (window.bmdT && window.bmdT(k)) || k; }
-  function lang() { return (window.bmdLang && window.bmdLang()) || 'en'; }
-  function plural(n) {
-    if (lang() === 'sk') return n === 1 ? t('one_link') : (n >= 2 && n <= 4 ? t('few_links') : t('many_links'));
-    return n === 1 ? t('one_link') : t('many_links');
-  }
+  function plural(n) { return n === 1 ? t('one_link') : t('many_links'); }
   function pname(p) { return t('name_' + p) || t('name_other'); }
   function once(url, path, opt) {
     return fetch(url + path, opt).then(function (r) {
@@ -312,6 +267,11 @@ html.lang-sk .lang-sk{display:block}
     if (/(^|\.)(twitter\.com|x\.com)$/.test(h)) return 'x';
     if (/(^|\.)(facebook\.com|fb\.watch|fb\.com)$/.test(h)) return 'facebook';
     if (/(^|\.)vimeo\.com$/.test(h)) return 'vimeo';
+    if (/(^|\.)(dailymotion\.com|dai\.ly)$/.test(h)) return 'dailymotion';
+    if (/(^|\.)pinterest\.[a-z.]+$/.test(h) || h === 'pin.it') return 'pinterest';
+    if (/(^|\.)reddit\.com$/.test(h) || h === 'redd.it' || /(^|\.)redd\.it$/.test(h)) return 'reddit';
+    if (/(^|\.)imgur\.com$/.test(h)) return 'imgur';
+    if (/(^|\.)flickr\.com$/.test(h) || h === 'flic.kr') return 'flickr';
     return 'other';
   }
   function normState(s) {

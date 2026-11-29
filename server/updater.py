@@ -10,7 +10,8 @@ import os, sys, subprocess, time
 def update():
     if os.environ.get('YTDLP_UPDATE', '1').strip() == '0':
         return False
-    cmd = [sys.executable, '-m', 'pip', 'install', '-U', '--disable-pip-version-check', 'yt-dlp[default,curl-cffi]']
+    cmd = [sys.executable, '-m', 'pip', 'install', '-U', '--disable-pip-version-check',
+           'yt-dlp[default,curl-cffi]', 'gallery-dl']
     try:
         timeout = int(os.environ.get('YTDLP_UPDATE_TIMEOUT', '180'))
         result = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)

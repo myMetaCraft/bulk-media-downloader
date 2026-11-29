@@ -52,6 +52,16 @@ def platform(url):
         return 'facebook'
     if host.endswith('vimeo.com'):
         return 'vimeo'
+    if host.endswith('dailymotion.com') or host == 'dai.ly':
+        return 'dailymotion'
+    if 'pinterest.' in host or host.endswith('pin.it'):
+        return 'pinterest'
+    if host.endswith('reddit.com') or host in ('redd.it', 'v.redd.it') or host.endswith('.redd.it'):
+        return 'reddit'
+    if host.endswith('imgur.com'):
+        return 'imgur'
+    if host.endswith('flickr.com') or host.endswith('flic.kr'):
+        return 'flickr'
     return 'other'
 
 

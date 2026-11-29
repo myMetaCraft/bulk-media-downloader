@@ -1,7 +1,7 @@
 """Bulk Media Downloader on the web (Railway): the website sends links here, this server downloads them, packs a ZIP
 and hands back a download link. Files are kept for about one hour after the ZIP is ready.
 
-    POST /api/jobs        {"text", "format": "mp4|mp3", "quality": "720|480|360", "turnstile"?}
+    POST /api/jobs        {"text", "format": "auto|mp4|mp3", "quality": "720|480|360", "turnstile"?}
                           -> {"id"}
     GET  /api/jobs/<id>   -> per-link state: queued | downloading | done | error, plus the ZIP when ready
     GET  /api/config      -> public limits and the Turnstile site key (never the secret)
@@ -17,6 +17,7 @@ from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, quote
 
 import engine
+import photos
 import updater
 
 
@@ -28,7 +29,7 @@ def _int_env(name, default):
         return int(default)
 
 
-MAX_LINKS = _int_env('MAX_LINKS', 30)
+MAX_LINKS = _int_env('MAX_LINKS', 33)
 KEEP = _int_env('KEEP_SECONDS', 3600)
 LINKS_PER_HOUR = _int_env('LINKS_PER_HOUR', 120)
 MAX_DURATION = _int_env('MAX_DURATION_SECONDS', 600)
@@ -90,12 +91,14 @@ if COOKIES_FILE:
         print('COOKIES_FILE is set but the file is missing; continuing without cookies', flush=True)
 
 
-def resolve_quality(body):
-    """Map a request onto audio or a height the free tier allows. Legacy values (best, 1080, audio) still work."""
-    fmt = str((body or {}).get('format') or '').lower()
-    q = str((body or {}).get('quality') or '720').lower()
+def resolve_request(body):
+    """-> (yt-dlp quality, save pictures). Auto keeps the chosen video quality and also saves photos."""
+    body = body or {}
+    fmt = str(body.get('format') or '').lower()
+    q = str(body.get('quality') or '720').lower()
+    pictures = fmt in ('auto', 'photos', 'photo', 'images')
     if fmt in ('mp3', 'audio') or q in ('audio', 'mp3'):
-        return 'audio'
+        return 'audio', False
     named = {'best': 1080, '1080': 1080, '720': 720, '480': 480, '360': 360}
     if q in named:
         h = named[q]
@@ -107,7 +110,32 @@ def resolve_quality(body):
     choices = [x for x in HEIGHTS if x <= _cap()] or [360]
     h = min(h, _cap())
     h = max((x for x in choices if x <= h), default=choices[0])
-    return str(h)
+    return str(h), pictures
+
+
+def resolve_quality(body):
+    """The video quality only. Kept so older callers still get a string."""
+    return resolve_request(body)[0]
+
+
+def _still_frame(path):
+    """True when the file is a single picture packed as a video (yt-dlp does this for some image pages)."""
+    try:
+        import subprocess
+        result = subprocess.run(
+            ['ffprobe', '-v', 'error', '-select_streams', 'v:0',
+             '-show_entries', 'stream=codec_name:format=duration',
+             '-of', 'json', path],
+            capture_output=True, text=True, timeout=20)
+        info = json.loads(result.stdout or '{}')
+    except Exception:
+        return False
+    try:
+        dur = float((info.get('format') or {}).get('duration') or 0)
+    except (TypeError, ValueError):
+        dur = 0
+    codec = ((info.get('streams') or [{}])[0].get('codec_name') or '')
+    return codec in ('png', 'mjpeg', 'webp', 'gif') or (dur and dur < 0.25)
 
 
 def _blocked(text):
@@ -153,7 +181,7 @@ def _delete_prefix(prefix):
 
 
 # ------------------------------------------------------------------ jobs
-def new_job(text, quality, who):
+def new_job(text, quality, who, photos=False):
     links = engine.links_in(text, limit=MAX_LINKS + 1)
     if not links:
         raise ValueError('No links found. Paste links that start with https://')
@@ -170,7 +198,7 @@ def new_job(text, quality, who):
         jid = uuid.uuid4().hex[:16]
         folder = os.path.join(WORK, jid)
         os.makedirs(folder, exist_ok=True)
-        job = {'id': jid, 'created': now, 'expires': now + KEEP, 'quality': quality, 'folder': folder,
+        job = {'id': jid, 'created': now, 'expires': now + KEEP, 'quality': quality, 'photos': bool(photos), 'folder': folder,
                'done': False, 'zip': None, 'zip_error': None, 'bytes': 0,
                'items': [{'n': i, 'url': u, 'platform': engine.platform(u), 'state': 'queued', 'percent': 0,
                           'title': '', 'files': [], 'links': [], 'error': '', 'tries': 0, 'not_before': 0,
@@ -212,11 +240,33 @@ def _run_item(job, it, kind):
     try:
         if kind == 'instagram':
             time.sleep(1.5)
-        engine._download(it, job['quality'], sub, overrides)
+        err = None
+        try:
+            engine._download(it, job['quality'], sub, overrides)
+        except Exception as e:
+            err = e
         files = [f for f in it.get('files') or [] if os.path.isfile(f)]
+        if job.get('photos'):
+            images = photos.download_images(
+                it['url'], sub,
+                proxy=PROXY_URL if it.get('use_proxy') and PROXY_URL else None,
+                cookies=COOKIES_FILE or None)
+            videos = [f for f in files if not photos.is_image(f)]
+            own = [f for f in files if photos.is_image(f)]
+            if images:
+                for f in own:
+                    try:
+                        os.remove(f)
+                    except OSError:
+                        pass
+                # A still picture that yt-dlp wrapped as a one-frame MP4 is not the video.
+                videos = [f for f in videos if not _still_frame(f)]
+                files = videos + images
+            else:
+                files = videos + own
         it['files'] = files
         if not files:
-            raise RuntimeError(it['error'] or 'Nothing to download was found in this post.')
+            raise err or RuntimeError(it.get('error') or 'Nothing to download was found in this post.')
         size = sum(os.path.getsize(f) for f in files)
         if job.get('bytes', 0) + size > MAX_JOB_BYTES:
             for f in files:
@@ -528,7 +578,8 @@ class H(BaseHTTPRequestHandler):
             turned = verify_turnstile(body.get('turnstile'), self.who())
             if turned:
                 return self.send_json(403, {'error': turned})
-            return self.send_json(200, {'id': new_job(str(body.get('text', '')), resolve_quality(body), self.who())})
+            quality, save_photos = resolve_request(body)
+            return self.send_json(200, {'id': new_job(str(body.get('text', '')), quality, self.who(), save_photos)})
         except PermissionError as e:
             return self.send_json(429, {'error': str(e)})
         except ValueError as e:

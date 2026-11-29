@@ -20,7 +20,10 @@ os.environ.pop('PROXY_URL', None)
 os.environ.pop('BUCKET', None)
 
 import engine  # noqa: E402
+import photos  # noqa: E402
 import web  # noqa: E402
+
+ORIG_IMAGES = photos.download_images
 
 
 def fake_download(item, quality, folder, overrides=None):
@@ -44,17 +47,55 @@ def fake_download(item, quality, folder, overrides=None):
 class ApiTest(unittest.TestCase):
     def setUp(self):
         engine._download = fake_download
+        photos.download_images = ORIG_IMAGES
         web.SEEN.clear()
         web.JOBS.clear()
         web.QUEUE['instagram'].clear()
         web.QUEUE['other'].clear()
 
     def test_quality_is_capped_at_720(self):
-        self.assertEqual(web.resolve_quality({'quality': 'best'}), '720')
-        self.assertEqual(web.resolve_quality({'quality': '1080'}), '720')
-        self.assertEqual(web.resolve_quality({'quality': '480'}), '480')
-        self.assertEqual(web.resolve_quality({'format': 'mp3', 'quality': '720'}), 'audio')
-        self.assertEqual(web.resolve_quality({'quality': 'audio'}), 'audio')
+        self.assertEqual(web.resolve_request({'quality': 'best'}), ('720', False))
+        self.assertEqual(web.resolve_request({'quality': '1080'}), ('720', False))
+        self.assertEqual(web.resolve_request({'format': 'mp4', 'quality': '480'}), ('480', False))
+        self.assertEqual(web.resolve_request({'format': 'auto', 'quality': '1080'}), ('720', True))
+        self.assertEqual(web.resolve_request({'format': 'mp3', 'quality': '720'}), ('audio', False))
+        self.assertEqual(web.resolve_request({'quality': 'audio'}), ('audio', False))
+        with open(web.__file__, encoding='utf-8') as fh:
+            self.assertIn("_int_env('MAX_LINKS', 33)", fh.read())
+
+    def test_auto_saves_a_picture_when_there_is_no_video(self):
+        def images(url, folder, proxy=None, cookies=None, limit=40):
+            path = os.path.join(folder, '01.jpg')
+            with open(path, 'wb') as f:
+                f.write(b'\xff\xd8' + b'x' * 80)
+            return [path]
+
+        def no_video(item, quality, folder, overrides=None):
+            raise RuntimeError('No video formats found')
+
+        photos.download_images = images
+        engine._download = no_video
+        jid = web.new_job('https://photo.example/carousel', '720', '203.0.113.4', photos=True)
+        job = web.JOBS[jid]
+        web._run_item(job, job['items'][0], 'other')
+        self.assertEqual(job['items'][0]['state'], 'done')
+        self.assertTrue(job['items'][0]['files'][0].endswith('.jpg'))
+
+    def test_video_mode_does_not_ask_for_pictures(self):
+        calls = []
+        photos.download_images = lambda *a, **k: calls.append(1)
+        jid = web.new_job('https://good.example/clip', '720', '203.0.113.3')
+        job = web.JOBS[jid]
+        web._run_item(job, job['items'][0], 'other')
+        self.assertEqual(calls, [])
+        self.assertEqual(job['items'][0]['state'], 'done')
+
+    def test_youtube_is_not_treated_as_a_photo_site(self):
+        self.assertFalse(photos.supports_images('https://www.youtube.com/watch?v=jNQXAC9IVRw'))
+        self.assertFalse(photos.supports_images('https://vimeo.com/76979871'))
+        self.assertTrue(photos.supports_images('https://www.instagram.com/p/abc/'))
+        self.assertTrue(photos.supports_images('https://www.reddit.com/r/pics/comments/abc/title/'))
+        self.assertTrue(photos.supports_images('https://www.pinterest.com/pin/12345/'))
 
     def test_batch_keeps_going_and_zip_lists_failures(self):
         text = 'https://good.example/a\nhttps://bad.example/nope\nhttps://good.example/b'

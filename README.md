@@ -12,7 +12,7 @@ Download only content you created or have permission to use. Not affiliated with
 
 ## Website and download server
 
-A visitor of https://bulkmediadownloader.com pastes up to 30 public links, picks MP4 or MP3 and a quality up to 720p, and downloads one ZIP. The page is static (`site/`, built by `python tools/make_site.py`) and GitHub Actions (`.github/workflows/pages.yml`) publishes it. The download API is `server/`, a small Python process deployed on Railway from `main` with root directory `/server`, its Dockerfile, and port 8080.
+A visitor of https://bulkmediadownloader.com pastes up to 33 public links, picks Auto (video or photos), MP4 or MP3, and a quality up to 720p, and downloads one ZIP. Auto uses yt-dlp for the video and gallery-dl for pictures (Instagram carousels, TikTok slideshows, Facebook, X, Pinterest, Reddit and other gallery-dl sites). YouTube, Vimeo and Dailymotion are video only. The page is static (`site/`, built by `python tools/make_site.py`) and GitHub Actions (`.github/workflows/pages.yml`) publishes it. The download API is `server/`, a small Python process deployed on Railway from `main` with root directory `/server`, its Dockerfile, and port 8080.
 
 ```
 browser  --POST /api/jobs-->  Railway (yt-dlp, ffmpeg, deno)
@@ -30,7 +30,7 @@ Jobs live in memory. A failed link does not cancel the batch. Instagram runs one
 
 | | |
 |---|---|
-| `POST /api/jobs` | `{"text", "format": "mp4"\|"mp3", "quality": "720"\|"480"\|"360", "turnstile"?}` → `{"id"}` |
+| `POST /api/jobs` | `{"text", "format": "auto"\|"mp4"\|"mp3", "quality": "720"\|"480"\|"360", "turnstile"?}` → `{"id"}`. `auto` saves the video and, on sites that have them, the photos. |
 | `GET /api/jobs/<id>` | `items[].state` is `queued`, `downloading`, `done` or `error` (with `error`) |
 | `GET /api/config` | public limits and the Turnstile site key, never the secret |
 | `GET /files/<id>/zip` | the ZIP |
@@ -47,7 +47,7 @@ Set these on the Railway service. Nothing below has to be set for a normal free-
 | `PORT` | `8080` | listen port |
 | `WORK_DIR` | `/tmp/bmd` | where files sit until they are deleted |
 | `KEEP_SECONDS` | `3600` | delete a finished job about this long after the ZIP is ready |
-| `MAX_LINKS` | `30` | links in one job |
+| `MAX_LINKS` | `33` | links in one job |
 | `LINKS_PER_HOUR` | `120` | per visitor IP, counted in memory |
 | `MAX_QUALITY` | `720` | tallest video allowed (`360`, `480`, `720` or `1080`) |
 | `MAX_DURATION_SECONDS` | `600` | longer videos are refused |
