@@ -1,3 +1,2960 @@
-"""Content-type page translations for the eight wave-1 locales. Filled in batches."""
+"""Type-page translations for the eight wave-1 locales.
 
-TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de Instagram: muchos a la vez', 'desc': 'Descarga Reels públicos de Instagram en lote. Pega hasta 33 enlaces y guarda cada Reel como MP4 en un ZIP, sin iniciar sesión.', 'h1': 'Descargador de Reels de Instagram para <span class="m">muchos Reels a la vez</span>', 'lead': 'Guarda Reels públicos de Instagram por docenas. Pega los enlaces, pulsa Descargar y obtén cada Reel como MP4 en un ZIP.', 'crumb': 'Reels de Instagram', 'howto': [('Copia el enlace del Reel', 'En Instagram, abre el Reel, toca el avión o los tres puntos y elige Copiar enlace.'), ('Añade hasta 33 enlaces', 'Puedes mezclar Reels con fotos, carruseles u otras redes. Deja Auto o Vídeo (MP4).'), ('Descarga el ZIP', 'Cada Reel público se guarda como MP4, hasta 720p en la página gratuita.')], 'sections': [['Lo que obtienes', 'Cada Reel se guarda como MP4, con un nombre basado en la cuenta y la descripción, hasta 720p en la página gratuita. Premium permite 1080p. Si solo quieres el sonido, elige Audio (MP3) a 192 kbps.', 'Los enlaces a publicaciones normales también valen: un vídeo se guarda como vídeo, una foto como imagen y un carrusel diapositiva a diapositiva. Para fotos, mira el <a href="/instagram-photo-downloader/">descargador de fotos</a>.'], ['Lo que esta página no hace', 'No inicia sesión en Instagram. No descarga Stories ni Highlights. Si Instagram solo muestra un Reel tras iniciar sesión, esa fila muestra el motivo y queda en failures.txt; el resto del lote sigue.', 'Relacionado: <a href="/instagram-downloader/">descargador de Instagram</a>, <a href="/instagram-to-mp3/">Instagram a MP3</a>, <a href="/how-to/instagram/">guía masiva</a>.']], 'faq': [('¿Cuántos Reels puedo descargar a la vez?', 'Hasta 33 en esta página, en un ZIP.'), ('¿Se guardan en máxima calidad?', 'Hasta 720p como MP4 en la página gratuita. Premium en este sitio permite hasta 1080p.'), ('¿Hace falta una cuenta de Instagram?', 'No. Solo se descargan Reels públicos, sin iniciar sesión.'), ('¿Puedo guardar solo el sonido de un Reel?', 'Sí. Elige Audio (MP3) como formato.')], 'tool': True}, '/instagram-photo-downloader/': {'title': 'Descargar fotos de Instagram, también carruseles', 'desc': 'Descarga fotos públicas de Instagram y cada diapositiva de un carrusel a tamaño completo. Hasta 33 enlaces y un ZIP.', 'h1': 'Descargador de fotos de Instagram, <span class="m">carruseles incluidos</span>', 'lead': 'Guarda las fotos de publicaciones públicas de Instagram a tamaño completo: una sola imagen o cada diapositiva de un carrusel, de muchas publicaciones a la vez.', 'crumb': 'Fotos de Instagram', 'howto': [('Copia el enlace de la publicación', 'En Instagram, abre la publicación, toca el avión o los tres puntos y elige Copiar enlace.'), ('Añade hasta 33 enlaces', 'Puedes mezclar fotos con Reels u otras redes. Deja Auto; el modo MP3 omite las fotos.'), ('Descarga el ZIP', 'Cada foto se guarda en el tamaño más grande que Instagram ofrece. Un carrusel es un archivo por diapositiva.')], 'sections': [['Lo que obtienes', 'Cada foto se guarda en el tamaño más grande que Instagram ofrece para esa publicación. Un carrusel con varias diapositivas da un archivo por diapositiva, numerado en orden, y las diapositivas de vídeo se guardan como MP4 junto a las fotos.', 'Solo se pueden descargar publicaciones públicas. Esta página no inicia sesión en Instagram. Elige Audio (MP3) solo si quieres el sonido de un vídeo; en un post de fotos omite las imágenes.'], ['Lo que esta página no hace', 'No descarga Stories ni Highlights. No convierte un perfil en una lista de todas las fotos. Si una publicación no está disponible, esa fila queda en failures.txt y el resto sigue.', 'Relacionado: <a href="/instagram-carousel-downloader/">carruseles</a>, <a href="/instagram-reels-downloader/">Reels</a>, <a href="/how-to/instagram/">guía masiva</a>.']], 'faq': [('¿Se descarga cada diapositiva de un carrusel?', 'Sí. Cada diapositiva se guarda como su propio archivo, numerada en orden.'), ('¿En qué tamaño se guardan las fotos?', 'En el tamaño más grande que Instagram pone a disposición de esa publicación.'), ('¿Puedo descargar fotos de una cuenta privada?', 'No. Solo publicaciones que cualquiera puede ver sin iniciar sesión.'), ('¿Debo usar Auto o MP3?', 'Auto. El modo MP3 omite las fotos.')], 'tool': True}, '/instagram-carousel-downloader/': {'title': 'Descargar carruseles de Instagram: cada diapositiva', 'desc': 'Descarga cada diapositiva de un carrusel público de Instagram, foto o vídeo, de muchas publicaciones a la vez, en un ZIP.', 'h1': 'Descargador de carruseles de Instagram para <span class="m">cada diapositiva</span>', 'lead': 'Pega enlaces de carruseles públicos de Instagram y guarda cada diapositiva como su propio archivo, numerada en orden, en un ZIP. Mézclalos con Reels u otras redes.', 'crumb': 'Carruseles de Instagram', 'howto': [('Copia el enlace del carrusel', 'Abre la publicación pública y copia el enlace. Un perfil o un hashtag no bastan.'), ('Pega la lista', 'Añade hasta 33 enlaces, o mézclalos con Reels y otras redes. Deja Auto.'), ('Descarga el ZIP', 'Cada diapositiva se guarda como su propio archivo, en orden, en un ZIP.')], 'sections': [['Un archivo por diapositiva, en el orden original', 'Un carrusel público es una publicación con más de una diapositiva. Esta página guarda todas: una foto se queda en imagen y una diapositiva de vídeo se guarda como MP4. Los archivos se numeran en el mismo orden que en la publicación.', 'La caja de arriba es la misma herramienta masiva que en el <a href="/instagram-downloader/">descargador de Instagram</a>. Auto es la opción correcta, porque Audio (MP3) omite las fotos y perdería las diapositivas de imagen.'], ['Lo que esta página no hace', 'No inicia sesión. No descarga Stories ni Highlights. No convierte un perfil en una lista de todos los carruseles: pega las publicaciones que quieras. Si un carrusel no está disponible, esa fila queda en failures.txt y el resto sigue.', 'Relacionado: <a href="/instagram-photo-downloader/">fotos</a>, <a href="/instagram-reels-downloader/">Reels</a>, <a href="/instagram-to-mp3/">Instagram a MP3</a>.']], 'faq': [('¿Cada diapositiva es un archivo?', 'Sí. Las fotos se quedan en imagen y las de vídeo en MP4, numeradas en el mismo orden.'), ('¿Puedo mezclar carruseles con Reels en un ZIP?', 'Sí. Pégalos en la misma lista, hasta 33 en la página gratuita, y deja Auto.'), ('¿Funcionan las Stories?', 'No. Este sitio no descarga Stories ni Highlights de Instagram.'), ('¿Hace falta una cuenta?', 'No. Solo se guardan carruseles públicos que se abren sin iniciar sesión.')], 'tool': True}, '/youtube-shorts-downloader/': {'title': 'Descargar YouTube Shorts en lote, en vertical', 'desc': 'Descarga muchos YouTube Shorts a la vez como MP4 verticales, o su sonido como MP3. Hasta 33 enlaces y un ZIP, sin cuenta.', 'h1': 'Descargador de YouTube Shorts para <span class="m">listas enteras de Shorts</span>', 'lead': 'Reúne los Shorts que necesites, pega todos sus enlaces y obtén cada Short como un MP4 vertical en una carpeta, en un ZIP.', 'crumb': 'YouTube Shorts', 'howto': [('Copia el enlace del Short', 'En YouTube, toca Compartir en el Short y luego Copiar enlace. Valen los enlaces youtube.com/shorts/…'), ('Pega hasta 33 enlaces', 'Puedes mezclar Shorts con vídeos horizontales u otras redes. Deja Auto o Vídeo (MP4).'), ('Descarga el ZIP', 'Cada Short público se guarda en vertical, hasta 720×1280 en la página gratuita.')], 'sections': [['Lo que obtienes', 'En esta página cada Short es un MP4 hasta 720p en el lado corto, así que un Short vertical puede ser 720×1280, o solo el sonido como MP3 a 192 kbps. Para vídeos normales, usa el <a href="/youtube-downloader/">descargador de YouTube</a> o la página <a href="/youtube-video-downloader/">YouTube a MP4</a>.', 'Los Shorts con restricción de edad necesitan un inicio de sesión y no se pueden descargar. Si YouTube pide confirmar que no eres un robot, espera un poco y pulsa Reintentar en esa fila.'], ['Lo que esta página no hace', 'No inicia sesión en Google. No descarga un canal entero ni una lista de reproducción completa: un enlace a un Short dentro de una lista solo guarda ese Short. Las filas fallidas van a failures.txt.', 'Relacionado: <a href="/youtube-to-mp3/">YouTube a MP3</a>, <a href="/how-to/youtube/">guía masiva de YouTube</a>, <a href="/tiktok-downloader/">TikTok</a>.']], 'faq': [('¿Los Shorts se guardan en vertical?', 'Sí, en la misma forma 9:16 que en YouTube, hasta 720×1280 en la página gratuita.'), ('¿Puedo descargar Shorts como MP3?', 'Sí. Elige Audio (MP3) como formato, a 192 kbps.'), ('¿Cuántos Shorts a la vez?', 'Hasta 33 en este sitio, en un ZIP.'), ('¿Y los Shorts con restricción de edad?', 'No se pueden descargar. Este sitio no inicia sesión en Google.')], 'tool': True}, '/youtube-video-downloader/': {'title': 'YouTube a MP4: guardar una lista de vídeos', 'desc': 'YouTube a MP4 para muchos enlaces a la vez. El servidor une imagen y sonido en un MP4, hasta 720p y unos 10 minutos, en un ZIP.', 'h1': 'YouTube a MP4', 'lead': 'Pega una lista de enlaces de YouTube y guarda cada vídeo público como un MP4, o como MP3. La guía principal es el <a href="/youtube-downloader/">descargador de YouTube</a>.', 'crumb': 'YouTube a MP4', 'howto': [('Copia el enlace del vídeo', 'En YouTube, toca Compartir y luego Copiar enlace. Valen youtu.be/… y youtube.com/watch?v=…'), ('Pega hasta 33 enlaces', 'Puedes mezclarlos con Shorts u otras redes. Auto o Vídeo (MP4) guarda la imagen.'), ('Descarga el ZIP', 'El servidor une imagen y sonido en un MP4, hasta 720p en la página gratuita.')], 'sections': [['Lo que obtienes', 'YouTube suele guardar la imagen y el sonido por separado; el servidor los une en un MP4. En este sitio la imagen más alta es 720p. Los vídeos de más de unos 10 minutos se rechazan en la página gratuita; Premium permite unos 60 minutos.', 'Un enlace a un vídeo dentro de una lista de reproducción descarga solo ese vídeo, no toda la lista. Copia cada vídeo que quieras, hasta 33 en la página gratuita.'], ['Lo que esta página no hace', 'No inicia sesión en Google. Los vídeos con restricción de edad, solo para miembros o privados no se pueden guardar. Esta página no ofrece 4K. Para Shorts, mira el <a href="/youtube-shorts-downloader/">descargador de Shorts</a>.', 'Relacionado: <a href="/youtube-to-mp3/">YouTube a MP3</a>, <a href="/how-to/youtube/">guía masiva</a>, <a href="/mp3-downloader/">MP3</a>.']], 'faq': [('¿Puedo descargar YouTube en 4K?', 'No en este sitio. El vídeo se detiene en 720p en la página gratuita y en 1080p con Premium.'), ('¿Puedo descargar YouTube como MP3?', 'Sí. Elige Audio (MP3); la calidad es 192 kbps.'), ('¿Un enlace de lista descarga toda la lista?', 'Un enlace a un vídeo dentro de una lista descarga solo ese vídeo.'), ('¿Y los vídeos con restricción de edad?', 'No se pueden descargar. Este sitio no inicia sesión en Google.')], 'tool': True}}, 'pt': {'/instagram-reels-downloader/': {'title': 'Baixar Reels do Instagram: muitos de uma vez', 'desc': 'Baixe Reels públicos do Instagram em lote. Cole até 33 links e grave cada Reel como MP4 num ZIP, sem iniciar sessão.', 'h1': 'Downloader de Reels do Instagram para <span class="m">muitos Reels de uma vez</span>', 'lead': 'Salve Reels públicos do Instagram às dezenas. Cole os links, pressione Download e obtenha cada Reel como MP4 num ZIP.', 'crumb': 'Reels do Instagram', 'howto': [('Copie o link do Reel', 'No Instagram, abra o Reel, toque no avião ou nos três pontos e escolha Copiar link.'), ('Adicione até 33 links', 'Você pode misturar Reels com fotos, carrosséis ou outras redes. Deixe Auto ou Vídeo (MP4).'), ('Baixe o ZIP', 'Cada Reel público é gravado como MP4, até 720p na página gratuita.')], 'sections': [['O que você recebe', 'Cada Reel é gravado como MP4, com um nome baseado na conta e na legenda, até 720p na página gratuita. O Premium permite 1080p. Se quiser só o som, escolha Áudio (MP3) a 192 kbps.', 'Links de publicações normais também valem: um vídeo é gravado como vídeo, uma foto como imagem e um carrossel slide a slide. Para fotos, veja o <a href="/instagram-photo-downloader/">downloader de fotos</a>.'], ['O que esta página não faz', 'Não inicia sessão no Instagram. Não baixa Stories nem Highlights. Se o Instagram só mostra um Reel após o login, essa linha mostra o motivo e vai para failures.txt; o resto do lote continua.', 'Relacionado: <a href="/instagram-downloader/">downloader do Instagram</a>, <a href="/instagram-to-mp3/">Instagram para MP3</a>, <a href="/how-to/instagram/">guia em lote</a>.']], 'faq': [('Quantos Reels posso baixar de uma vez?', 'Até 33 nesta página, num ZIP.'), ('São gravados na qualidade máxima?', 'Até 720p como MP4 na página gratuita. O Premium neste site permite até 1080p.'), ('Preciso de uma conta no Instagram?', 'Não. Só Reels públicos são baixados, sem iniciar sessão.'), ('Posso gravar só o som de um Reel?', 'Sim. Escolha Áudio (MP3) como formato.')], 'tool': True}, '/instagram-photo-downloader/': {'title': 'Baixar fotos do Instagram, incluindo carrosséis', 'desc': 'Baixe fotos públicas do Instagram e cada slide de um carrossel no tamanho máximo. Até 33 links e um ZIP.', 'h1': 'Downloader de fotos do Instagram, <span class="m">carrosséis incluídos</span>', 'lead': 'Salve as fotos de publicações públicas do Instagram no tamanho máximo: uma imagem só ou cada slide de um carrossel, de muitas publicações de uma vez.', 'crumb': 'Fotos do Instagram', 'howto': [('Copie o link da publicação', 'No Instagram, abra a publicação, toque no avião ou nos três pontos e escolha Copiar link.'), ('Adicione até 33 links', 'Você pode misturar fotos com Reels ou outras redes. Deixe Auto; o modo MP3 ignora as fotos.'), ('Baixe o ZIP', 'Cada foto é gravada no maior tamanho que o Instagram oferece. Um carrossel vira um arquivo por slide.')], 'sections': [['O que você recebe', 'Cada foto é gravada no maior tamanho que o Instagram oferece para essa publicação. Um carrossel com vários slides dá um arquivo por slide, numerado em ordem, e os slides de vídeo são gravados como MP4 ao lado das fotos.', 'Só publicações públicas podem ser baixadas. Esta página não inicia sessão no Instagram. Escolha Áudio (MP3) só se quiser o som de um vídeo; num post de fotos isso ignora as imagens.'], ['O que esta página não faz', 'Não baixa Stories nem Highlights. Não transforma um perfil numa lista de todas as fotos. Se uma publicação estiver indisponível, essa linha vai para failures.txt e o resto continua.', 'Relacionado: <a href="/instagram-carousel-downloader/">carrosséis</a>, <a href="/instagram-reels-downloader/">Reels</a>, <a href="/how-to/instagram/">guia em lote</a>.']], 'faq': [('Cada slide de um carrossel é baixado?', 'Sim. Cada slide é gravado como o seu próprio arquivo, numerado em ordem.'), ('Em que tamanho as fotos são gravadas?', 'No maior tamanho que o Instagram disponibiliza para essa publicação.'), ('Posso baixar fotos de uma conta privada?', 'Não. Só publicações que qualquer pessoa vê sem iniciar sessão.'), ('Devo usar Auto ou MP3?', 'Auto. O modo MP3 ignora as fotos.')], 'tool': True}, '/instagram-carousel-downloader/': {'title': 'Baixar carrosséis do Instagram: cada slide', 'desc': 'Baixe cada slide de um carrossel público do Instagram, foto ou vídeo, de muitas publicações de uma vez, num ZIP.', 'h1': 'Downloader de carrosséis do Instagram para <span class="m">cada slide</span>', 'lead': 'Cole links de carrosséis públicos do Instagram e grave cada slide como o seu próprio arquivo, numerado em ordem, num ZIP. Misture-os com Reels ou outras redes.', 'crumb': 'Carrosséis do Instagram', 'howto': [('Copie o link do carrossel', 'Abra a publicação pública e copie o link. Um perfil ou uma hashtag não bastam.'), ('Cole a lista', 'Adicione até 33 links, ou misture-os com Reels e outras redes. Deixe Auto.'), ('Baixe o ZIP', 'Cada slide é gravado como o seu próprio arquivo, em ordem, num ZIP.')], 'sections': [['Um arquivo por slide, na ordem original', 'Um carrossel público é uma publicação com mais de um slide. Esta página grava todos: uma foto continua imagem e um slide de vídeo é gravado como MP4. Os arquivos são numerados na mesma ordem da publicação.', 'A caixa acima é a mesma ferramenta em lote do <a href="/instagram-downloader/">downloader do Instagram</a>. Auto é a escolha certa, porque Áudio (MP3) ignora fotos e perderia os slides de imagem.'], ['O que esta página não faz', 'Não inicia sessão. Não baixa Stories nem Highlights. Não transforma um perfil numa lista de todos os carrosséis: cole as publicações que quiser. Se um carrossel estiver indisponível, essa linha vai para failures.txt e o resto continua.', 'Relacionado: <a href="/instagram-photo-downloader/">fotos</a>, <a href="/instagram-reels-downloader/">Reels</a>, <a href="/instagram-to-mp3/">Instagram para MP3</a>.']], 'faq': [('Cada slide vira um arquivo?', 'Sim. Fotos continuam imagens e slides de vídeo viram MP4, numerados na mesma ordem.'), ('Posso misturar carrosséis com Reels num ZIP?', 'Sim. Cole-os na mesma lista, até 33 na página gratuita, e deixe Auto.'), ('Stories funcionam?', 'Não. Este site não baixa Stories nem Highlights do Instagram.'), ('Preciso de uma conta?', 'Não. Só carrosséis públicos que abrem sem iniciar sessão são gravados.')], 'tool': True}, '/youtube-shorts-downloader/': {'title': 'Baixar YouTube Shorts em lote, na vertical', 'desc': 'Baixe muitos YouTube Shorts de uma vez como MP4 verticais, ou o som como MP3. Até 33 links e um ZIP, sem conta.', 'h1': 'Downloader de YouTube Shorts para <span class="m">listas inteiras de Shorts</span>', 'lead': 'Junte os Shorts que precisa, cole todos os links e obtenha cada Short como um MP4 vertical numa pasta, num ZIP.', 'crumb': 'YouTube Shorts', 'howto': [('Copie o link do Short', 'No YouTube, toque em Compartilhar no Short e depois Copiar link. Links youtube.com/shorts/… funcionam.'), ('Cole até 33 links', 'Você pode misturar Shorts com vídeos horizontais ou outras redes. Deixe Auto ou Vídeo (MP4).'), ('Baixe o ZIP', 'Cada Short público é gravado na vertical, até 720×1280 na página gratuita.')], 'sections': [['O que você recebe', 'Nesta página cada Short é um MP4 até 720p no lado curto, então um Short vertical pode ter 720×1280, ou só o som como MP3 a 192 kbps. Para vídeos comuns, use o <a href="/youtube-downloader/">downloader do YouTube</a> ou a página <a href="/youtube-video-downloader/">YouTube para MP4</a>.', 'Shorts com restrição de idade precisam de login e não podem ser baixados. Se o YouTube pedir para confirmar que você não é um robô, espere um pouco e pressione Tentar de novo nessa linha.'], ['O que esta página não faz', 'Não inicia sessão no Google. Não baixa um canal inteiro nem uma playlist completa: um link para um Short dentro de uma playlist grava só esse Short. Linhas com falha vão para failures.txt.', 'Relacionado: <a href="/youtube-to-mp3/">YouTube para MP3</a>, <a href="/how-to/youtube/">guia em lote do YouTube</a>, <a href="/tiktok-downloader/">TikTok</a>.']], 'faq': [('Os Shorts são gravados na vertical?', 'Sim, no mesmo formato 9:16 do YouTube, até 720×1280 na página gratuita.'), ('Posso baixar Shorts como MP3?', 'Sim. Escolha Áudio (MP3) como formato, a 192 kbps.'), ('Quantos Shorts de uma vez?', 'Até 33 neste site, num ZIP.'), ('E os Shorts com restrição de idade?', 'Não podem ser baixados. Este site não inicia sessão no Google.')], 'tool': True}, '/youtube-video-downloader/': {'title': 'YouTube para MP4: gravar uma lista de vídeos', 'desc': 'YouTube para MP4 com muitos links de uma vez. O servidor une imagem e som num MP4, até 720p e cerca de 10 minutos, num ZIP.', 'h1': 'YouTube para MP4', 'lead': 'Cole uma lista de links do YouTube e grave cada vídeo público como um MP4, ou como MP3. O guia principal é o <a href="/youtube-downloader/">downloader do YouTube</a>.', 'crumb': 'YouTube para MP4', 'howto': [('Copie o link do vídeo', 'No YouTube, toque em Compartilhar e depois Copiar link. Funcionam youtu.be/… e youtube.com/watch?v=…'), ('Cole até 33 links', 'Você pode misturá-los com Shorts ou outras redes. Auto ou Vídeo (MP4) grava a imagem.'), ('Baixe o ZIP', 'O servidor une imagem e som num MP4, até 720p na página gratuita.')], 'sections': [['O que você recebe', 'O YouTube costuma guardar a imagem e o som em separado; o servidor os une num MP4. Neste site a imagem mais alta é 720p. Vídeos com mais de cerca de 10 minutos são recusados na página gratuita; o Premium permite cerca de 60 minutos.', 'Um link para um vídeo dentro de uma playlist baixa só esse vídeo, não a playlist inteira. Copie cada vídeo que quiser, até 33 na página gratuita.'], ['O que esta página não faz', 'Não inicia sessão no Google. Vídeos com restrição de idade, só para membros ou privados não podem ser gravados. Esta página não oferece 4K. Para Shorts, veja o <a href="/youtube-shorts-downloader/">downloader de Shorts</a>.', 'Relacionado: <a href="/youtube-to-mp3/">YouTube para MP3</a>, <a href="/how-to/youtube/">guia em lote</a>, <a href="/mp3-downloader/">MP3</a>.']], 'faq': [('Posso baixar YouTube em 4K?', 'Não neste site. O vídeo para em 720p na página gratuita e em 1080p no Premium.'), ('Posso baixar YouTube como MP3?', 'Sim. Escolha Áudio (MP3); a qualidade é 192 kbps.'), ('Um link de playlist baixa a playlist inteira?', 'Um link para um vídeo dentro de uma playlist baixa só esse vídeo.'), ('E os vídeos com restrição de idade?', 'Não podem ser baixados. Este site não inicia sessão no Google.')], 'tool': True}}, 'fr': {'/instagram-reels-downloader/': {'title': 'Télécharger des Reels Instagram en lot', 'desc': 'Téléchargez des Reels Instagram publics en lot. Collez jusqu’à 33 liens et enregistrez chaque Reel en MP4 dans un ZIP, sans connexion.', 'h1': 'Téléchargeur de Reels Instagram pour <span class="m">plusieurs Reels à la fois</span>', 'lead': 'Enregistrez des Reels Instagram publics par dizaines. Collez les liens, appuyez sur Télécharger et obtenez chaque Reel en MP4 dans un ZIP.', 'crumb': 'Reels Instagram', 'howto': [('Copiez le lien du Reel', 'Dans Instagram, ouvrez le Reel, touchez l’avion ou les trois points, puis Copier le lien.'), ('Ajoutez jusqu’à 33 liens', 'Vous pouvez mélanger Reels, photos, carrousels ou d’autres réseaux. Laissez Auto ou Vidéo (MP4).'), ('Téléchargez le ZIP', 'Chaque Reel public est enregistré en MP4, jusqu’à 720p sur la page gratuite.')], 'sections': [['Ce que vous obtenez', 'Chaque Reel est enregistré en MP4, nommé d’après le compte et la légende, jusqu’à 720p sur la page gratuite. Premium permet 1080p. Pour le son seulement, choisissez Audio (MP3) à 192 kbps.', 'Les liens vers des publications normales fonctionnent aussi : une vidéo est enregistrée comme vidéo, une photo comme image, un carrousel diapositive par diapositive. Pour les photos, voir le <a href="/instagram-photo-downloader/">téléchargeur de photos</a>.'], ['Ce que cette page ne fait pas', 'Elle ne se connecte pas à Instagram. Elle ne télécharge pas les Stories ni les Highlights. Si Instagram n’affiche un Reel qu’après une connexion, cette ligne indique la raison et va dans failures.txt ; le reste du lot continue.', 'Voir aussi : <a href="/instagram-downloader/">téléchargeur Instagram</a>, <a href="/instagram-to-mp3/">Instagram vers MP3</a>, <a href="/how-to/instagram/">guide en lot</a>.']], 'faq': [('Combien de Reels puis-je télécharger à la fois ?', 'Jusqu’à 33 sur cette page, dans un ZIP.'), ('Sont-ils enregistrés en pleine qualité ?', 'Jusqu’à 720p en MP4 sur la page gratuite. Premium sur ce site permet jusqu’à 1080p.'), ('Faut-il un compte Instagram ?', 'Non. Seuls les Reels publics sont téléchargés, sans connexion.'), ('Puis-je n’enregistrer que le son d’un Reel ?', 'Oui. Choisissez Audio (MP3) comme format.')], 'tool': True}, '/instagram-photo-downloader/': {'title': 'Télécharger des photos Instagram, carrousels inclus', 'desc': 'Téléchargez des photos Instagram publiques et chaque diapositive d’un carrousel en pleine taille. Jusqu’à 33 liens et un ZIP.', 'h1': 'Téléchargeur de photos Instagram, <span class="m">carrousels inclus</span>', 'lead': 'Enregistrez les photos des publications Instagram publiques en pleine taille : une image seule ou chaque diapositive d’un carrousel, pour plusieurs publications à la fois.', 'crumb': 'Photos Instagram', 'howto': [('Copiez le lien de la publication', 'Dans Instagram, ouvrez la publication, touchez l’avion ou les trois points, puis Copier le lien.'), ('Ajoutez jusqu’à 33 liens', 'Vous pouvez mélanger photos, Reels ou d’autres réseaux. Laissez Auto ; le mode MP3 ignore les photos.'), ('Téléchargez le ZIP', 'Chaque photo est enregistrée dans la plus grande taille qu’Instagram propose. Un carrousel donne un fichier par diapositive.')], 'sections': [['Ce que vous obtenez', 'Chaque photo est enregistrée dans la plus grande taille qu’Instagram propose pour cette publication. Un carrousel à plusieurs diapositives donne un fichier par diapositive, numéroté dans l’ordre, et les diapositives vidéo sont enregistrées en MP4 à côté des photos.', 'Seules les publications publiques peuvent être téléchargées. Cette page ne se connecte pas à Instagram. Choisissez Audio (MP3) seulement pour le son d’une vidéo ; sur un post photo, cela ignore les images.'], ['Ce que cette page ne fait pas', 'Elle ne télécharge pas les Stories ni les Highlights. Elle ne transforme pas un profil en liste de toutes les photos. Si une publication est indisponible, cette ligne va dans failures.txt et le reste continue.', 'Voir aussi : <a href="/instagram-carousel-downloader/">carrousels</a>, <a href="/instagram-reels-downloader/">Reels</a>, <a href="/how-to/instagram/">guide en lot</a>.']], 'faq': [('Chaque diapositive d’un carrousel est-elle téléchargée ?', 'Oui. Chaque diapositive est enregistrée comme son propre fichier, numérotée dans l’ordre.'), ('Dans quelle taille les photos sont-elles enregistrées ?', 'Dans la plus grande taille qu’Instagram met à disposition pour cette publication.'), ('Puis-je télécharger des photos d’un compte privé ?', 'Non. Uniquement les publications que n’importe qui peut voir sans connexion.'), ('Dois-je utiliser Auto ou MP3 ?', 'Auto. Le mode MP3 ignore les photos.')], 'tool': True}, '/instagram-carousel-downloader/': {'title': 'Télécharger un carrousel Instagram, chaque slide', 'desc': 'Téléchargez chaque diapositive d’un carrousel Instagram public, photo ou vidéo, pour plusieurs publications à la fois, dans un ZIP.', 'h1': 'Téléchargeur de carrousels Instagram pour <span class="m">chaque diapositive</span>', 'lead': 'Collez des liens de carrousels Instagram publics et enregistrez chaque diapositive comme son propre fichier, numérotée dans l’ordre, dans un ZIP. Mélangez-les à des Reels ou à d’autres réseaux.', 'crumb': 'Carrousels Instagram', 'howto': [('Copiez le lien du carrousel', 'Ouvrez la publication publique, puis copiez le lien. Un profil ou un hashtag ne suffisent pas.'), ('Collez la liste', 'Ajoutez jusqu’à 33 liens, ou mélangez-les à des Reels et à d’autres réseaux. Laissez Auto.'), ('Téléchargez le ZIP', 'Chaque diapositive est enregistrée comme son propre fichier, dans l’ordre, dans un ZIP.')], 'sections': [['Un fichier par diapositive, dans l’ordre d’origine', 'Un carrousel public est une publication avec plus d’une diapositive. Cette page les enregistre toutes : une photo reste une image, une diapositive vidéo est enregistrée en MP4. Les fichiers sont numérotés dans le même ordre que la publication.', 'La zone du haut est le même outil de lot que le <a href="/instagram-downloader/">téléchargeur Instagram</a>. Auto est le bon choix, car Audio (MP3) ignore les photos et ferait perdre les diapositives d’image.'], ['Ce que cette page ne fait pas', 'Elle ne se connecte pas. Elle ne télécharge pas les Stories ni les Highlights. Elle ne transforme pas un profil en liste de tous les carrousels : collez les publications voulues. Si un carrousel est indisponible, cette ligne va dans failures.txt et le reste continue.', 'Voir aussi : <a href="/instagram-photo-downloader/">photos</a>, <a href="/instagram-reels-downloader/">Reels</a>, <a href="/instagram-to-mp3/">Instagram vers MP3</a>.']], 'faq': [('Chaque diapositive devient-elle un fichier ?', 'Oui. Les photos restent des images et les diapositives vidéo deviennent des MP4, numérotées dans le même ordre.'), ('Puis-je mélanger carrousels et Reels dans un ZIP ?', 'Oui. Collez-les dans la même liste, jusqu’à 33 sur la page gratuite, et laissez Auto.'), ('Les Stories fonctionnent-elles ?', 'Non. Ce site ne télécharge pas les Stories ni les Highlights Instagram.'), ('Faut-il un compte ?', 'Non. Seuls les carrousels publics qui s’ouvrent sans connexion sont enregistrés.')], 'tool': True}, '/youtube-shorts-downloader/': {'title': 'Télécharger des YouTube Shorts en lot, en vertical', 'desc': 'Téléchargez beaucoup de YouTube Shorts à la fois en MP4 vertical, ou leur son en MP3. Jusqu’à 33 liens et un ZIP, sans compte.', 'h1': 'Téléchargeur de YouTube Shorts pour <span class="m">des listes entières de Shorts</span>', 'lead': 'Rassemblez les Shorts dont vous avez besoin, collez tous leurs liens et obtenez chaque Short en MP4 vertical dans un dossier, dans un ZIP.', 'crumb': 'YouTube Shorts', 'howto': [('Copiez le lien du Short', 'Dans YouTube, touchez Partager sur le Short, puis Copier le lien. Les liens youtube.com/shorts/… fonctionnent.'), ('Collez jusqu’à 33 liens', 'Vous pouvez mélanger Shorts, vidéos horizontales ou d’autres réseaux. Laissez Auto ou Vidéo (MP4).'), ('Téléchargez le ZIP', 'Chaque Short public est enregistré à la verticale, jusqu’à 720×1280 sur la page gratuite.')], 'sections': [['Ce que vous obtenez', 'Sur cette page chaque Short est un MP4 jusqu’à 720p sur le petit côté, donc un Short vertical peut faire 720×1280, ou seulement le son en MP3 à 192 kbps. Pour les vidéos ordinaires, utilisez le <a href="/youtube-downloader/">téléchargeur YouTube</a> ou la page <a href="/youtube-video-downloader/">YouTube vers MP4</a>.', 'Les Shorts soumis à une restriction d’âge nécessitent une connexion et ne peuvent pas être téléchargés. Si YouTube demande de confirmer que vous n’êtes pas un robot, attendez un peu et réessayez cette ligne.'], ['Ce que cette page ne fait pas', 'Elle ne se connecte pas à Google. Elle ne télécharge pas toute une chaîne ni toute une playlist : un lien vers un Short dans une playlist n’enregistre que ce Short. Les lignes en échec vont dans failures.txt.', 'Voir aussi : <a href="/youtube-to-mp3/">YouTube vers MP3</a>, <a href="/how-to/youtube/">guide YouTube en lot</a>, <a href="/tiktok-downloader/">TikTok</a>.']], 'faq': [('Les Shorts sont-ils enregistrés à la verticale ?', 'Oui, dans le même format 9:16 que sur YouTube, jusqu’à 720×1280 sur la page gratuite.'), ('Puis-je télécharger des Shorts en MP3 ?', 'Oui. Choisissez Audio (MP3) comme format, à 192 kbps.'), ('Combien de Shorts à la fois ?', 'Jusqu’à 33 sur ce site, dans un ZIP.'), ('Et les Shorts avec restriction d’âge ?', 'Ils ne peuvent pas être téléchargés. Ce site ne se connecte pas à Google.')], 'tool': True}, '/youtube-video-downloader/': {'title': 'YouTube vers MP4 : enregistrer une liste de vidéos', 'desc': 'YouTube vers MP4 pour beaucoup de liens à la fois. Le serveur joint l’image et le son en un MP4, jusqu’à 720p et environ 10 minutes, dans un ZIP.', 'h1': 'YouTube vers MP4', 'lead': 'Collez une liste de liens YouTube et enregistrez chaque vidéo publique en un MP4, ou en MP3. Le guide principal est le <a href="/youtube-downloader/">téléchargeur YouTube</a>.', 'crumb': 'YouTube vers MP4', 'howto': [('Copiez le lien de la vidéo', 'Dans YouTube, touchez Partager, puis Copier le lien. Les liens youtu.be/… et youtube.com/watch?v=… fonctionnent.'), ('Collez jusqu’à 33 liens', 'Vous pouvez les mélanger à des Shorts ou à d’autres réseaux. Auto ou Vidéo (MP4) garde l’image.'), ('Téléchargez le ZIP', 'Le serveur joint l’image et le son en un MP4, jusqu’à 720p sur la page gratuite.')], 'sections': [['Ce que vous obtenez', 'YouTube sépare souvent l’image et le son ; le serveur les joint en un MP4. Sur ce site l’image la plus haute est 720p. Les vidéos de plus d’environ 10 minutes sont refusées sur la page gratuite ; Premium permet environ 60 minutes.', 'Un lien vers une vidéo dans une playlist n’enregistre que cette vidéo, pas toute la liste. Copiez chaque vidéo voulue, jusqu’à 33 sur la page gratuite.'], ['Ce que cette page ne fait pas', 'Elle ne se connecte pas à Google. Les vidéos avec restriction d’âge, réservées aux membres ou privées ne peuvent pas être enregistrées. Cette page n’offre pas le 4K. Pour les Shorts, voir le <a href="/youtube-shorts-downloader/">téléchargeur de Shorts</a>.', 'Voir aussi : <a href="/youtube-to-mp3/">YouTube vers MP3</a>, <a href="/how-to/youtube/">guide en lot</a>, <a href="/mp3-downloader/">MP3</a>.']], 'faq': [('Puis-je télécharger YouTube en 4K ?', 'Pas sur ce site. La vidéo s’arrête à 720p sur la page gratuite et à 1080p avec Premium.'), ('Puis-je télécharger YouTube en MP3 ?', 'Oui. Choisissez Audio (MP3) ; le débit est de 192 kbps.'), ('Un lien de playlist télécharge-t-il toute la playlist ?', 'Un lien vers une vidéo dans une playlist n’enregistre que cette vidéo.'), ('Et les vidéos avec restriction d’âge ?', 'Elles ne peuvent pas être téléchargées. Ce site ne se connecte pas à Google.')], 'tool': True}}, 'de': {'/instagram-reels-downloader/': {'title': 'Instagram-Reels herunterladen: viele auf einmal', 'desc': 'Laden Sie öffentliche Instagram-Reels gesammelt herunter. Bis zu 33 Links, jedes Reel als MP4 in einer ZIP-Datei, ohne Anmeldung.', 'h1': 'Instagram-Reels-Downloader für <span class="m">viele Reels auf einmal</span>', 'lead': 'Speichern Sie öffentliche Instagram-Reels dutzendweise. Fügen Sie die Links ein, drücken Sie Download und erhalten Sie jedes Reel als MP4 in einer ZIP-Datei.', 'crumb': 'Instagram Reels', 'howto': [('Kopieren Sie den Reel-Link', 'Öffnen Sie in Instagram das Reel, tippen Sie auf das Flugzeug oder die drei Punkte und wählen Sie Link kopieren.'), ('Fügen Sie bis zu 33 Links hinzu', 'Sie können Reels mit Fotos, Karussells oder anderen Netzen mischen. Lassen Sie Auto oder Video (MP4) an.'), ('Laden Sie die ZIP-Datei herunter', 'Jedes öffentliche Reel wird als MP4 gespeichert, bis 720p auf der kostenlosen Seite.')], 'sections': [['Was Sie erhalten', 'Jedes Reel wird als MP4 gespeichert, benannt nach Konto und Beschreibung, bis 720p auf der kostenlosen Seite. Premium erlaubt 1080p. Für nur den Ton wählen Sie Audio (MP3) mit 192 kbps.', 'Links zu normalen Beiträgen funktionieren auch: ein Video wird als Video gespeichert, ein Foto als Bild, ein Karussell Folie für Folie. Für Fotos siehe den <a href="/instagram-photo-downloader/">Foto-Downloader</a>.'], ['Was diese Seite nicht tut', 'Sie meldet sich nicht bei Instagram an. Sie lädt keine Stories und keine Highlights herunter. Wenn Instagram ein Reel nur nach der Anmeldung zeigt, steht der Grund in dieser Zeile und in failures.txt; der Rest des Stapels läuft weiter.', 'Siehe auch: <a href="/instagram-downloader/">Instagram-Downloader</a>, <a href="/instagram-to-mp3/">Instagram zu MP3</a>, <a href="/how-to/instagram/">Sammelanleitung</a>.']], 'faq': [('Wie viele Reels kann ich auf einmal herunterladen?', 'Bis zu 33 auf dieser Seite, in einer ZIP-Datei.'), ('Werden sie in voller Qualität gespeichert?', 'Bis 720p als MP4 auf der kostenlosen Seite. Premium auf dieser Website erlaubt bis 1080p.'), ('Brauche ich ein Instagram-Konto?', 'Nein. Es werden nur öffentliche Reels heruntergeladen, ohne Anmeldung.'), ('Kann ich nur den Ton eines Reels speichern?', 'Ja. Wählen Sie Audio (MP3) als Format.')], 'tool': True}, '/instagram-photo-downloader/': {'title': 'Instagram-Fotos laden, inklusive Karussells', 'desc': 'Laden Sie öffentliche Instagram-Fotos und jede Karussell-Folie in voller Größe herunter. Bis zu 33 Links, eine ZIP-Datei.', 'h1': 'Instagram-Foto-Downloader, <span class="m">inklusive Karussells</span>', 'lead': 'Speichern Sie die Fotos öffentlicher Instagram-Beiträge in voller Größe: ein einzelnes Bild oder jede Folie eines Karussells, von vielen Beiträgen auf einmal.', 'crumb': 'Instagram-Fotos', 'howto': [('Kopieren Sie den Beitragslink', 'Öffnen Sie in Instagram den Beitrag, tippen Sie auf das Flugzeug oder die drei Punkte und wählen Sie Link kopieren.'), ('Fügen Sie bis zu 33 Links hinzu', 'Sie können Fotos mit Reels oder anderen Netzen mischen. Lassen Sie Auto an; der MP3-Modus überspringt Fotos.'), ('Laden Sie die ZIP-Datei herunter', 'Jedes Foto wird in der größten Größe gespeichert, die Instagram anbietet. Ein Karussell ergibt eine Datei pro Folie.')], 'sections': [['Was Sie erhalten', 'Jedes Foto wird in der größten Größe gespeichert, die Instagram für diesen Beitrag anbietet. Ein Karussell mit mehreren Folien ergibt eine Datei pro Folie, der Reihe nach nummeriert, und Video-Folien werden als MP4 neben den Fotos gespeichert.', 'Nur öffentliche Beiträge können heruntergeladen werden. Diese Seite meldet sich nicht bei Instagram an. Wählen Sie Audio (MP3) nur für den Ton eines Videos; bei einem Foto-Beitrag überspringt das die Bilder.'], ['Was diese Seite nicht tut', 'Sie lädt keine Stories und keine Highlights herunter. Sie macht aus einem Profil keine Liste aller Fotos. Wenn ein Beitrag nicht verfügbar ist, steht die Zeile in failures.txt und der Rest läuft weiter.', 'Siehe auch: <a href="/instagram-carousel-downloader/">Karussells</a>, <a href="/instagram-reels-downloader/">Reels</a>, <a href="/how-to/instagram/">Sammelanleitung</a>.']], 'faq': [('Wird jede Karussell-Folie heruntergeladen?', 'Ja. Jede Folie wird als eigene Datei gespeichert, der Reihe nach nummeriert.'), ('In welcher Größe werden die Fotos gespeichert?', 'In der größten Größe, die Instagram für diesen Beitrag bereitstellt.'), ('Kann ich Fotos eines privaten Kontos herunterladen?', 'Nein. Nur Beiträge, die ohne Anmeldung zu sehen sind.'), ('Soll ich Auto oder MP3 verwenden?', 'Auto. Der MP3-Modus überspringt Fotos.')], 'tool': True}, '/instagram-carousel-downloader/': {'title': 'Instagram-Karussells: jede Folie in einer ZIP', 'desc': 'Laden Sie jede Folie eines öffentlichen Instagram-Karussells herunter, Foto oder Video, von vielen Beiträgen, in einer ZIP-Datei.', 'h1': 'Instagram-Karussell-Downloader für <span class="m">jede Folie</span>', 'lead': 'Fügen Sie Links zu öffentlichen Instagram-Karussells ein und speichern Sie jede Folie als eigene Datei, der Reihe nach nummeriert, in einer ZIP-Datei. Mischen Sie sie mit Reels oder anderen Netzen.', 'crumb': 'Instagram-Karussells', 'howto': [('Kopieren Sie den Karussell-Link', 'Öffnen Sie den öffentlichen Beitrag und kopieren Sie den Link. Ein Profil oder ein Hashtag reicht nicht.'), ('Fügen Sie die Liste ein', 'Fügen Sie bis zu 33 Links hinzu oder mischen Sie sie mit Reels und anderen Netzen. Lassen Sie Auto an.'), ('Laden Sie die ZIP-Datei herunter', 'Jede Folie wird als eigene Datei gespeichert, in der Reihenfolge, in einer ZIP-Datei.')], 'sections': [['Eine Datei pro Folie, in der Originalreihenfolge', 'Ein öffentliches Karussell ist ein Beitrag mit mehr als einer Folie. Diese Seite speichert jede: ein Foto bleibt ein Bild, eine Video-Folie wird als MP4 gespeichert. Die Dateien werden in derselben Reihenfolge wie im Beitrag nummeriert.', 'Das Feld oben ist dasselbe Sammel-Tool wie der <a href="/instagram-downloader/">Instagram-Downloader</a>. Auto ist die richtige Wahl, weil Audio (MP3) Fotos überspringt und Bildfolien verloren gehen würden.'], ['Was diese Seite nicht tut', 'Sie meldet sich nicht an. Sie lädt keine Stories und keine Highlights herunter. Sie macht aus einem Profil keine Liste aller Karussells: Fügen Sie die gewünschten Beiträge ein. Wenn ein Karussell nicht verfügbar ist, steht die Zeile in failures.txt und der Rest läuft weiter.', 'Siehe auch: <a href="/instagram-photo-downloader/">Fotos</a>, <a href="/instagram-reels-downloader/">Reels</a>, <a href="/instagram-to-mp3/">Instagram zu MP3</a>.']], 'faq': [('Wird jede Folie zur eigenen Datei?', 'Ja. Fotos bleiben Bilder und Video-Folien werden zu MP4, in derselben Reihenfolge nummeriert.'), ('Kann ich Karussells mit Reels in einer ZIP-Datei mischen?', 'Ja. Fügen Sie beide in dieselbe Liste ein, bis zu 33 auf der kostenlosen Seite, und lassen Sie Auto an.'), ('Funktionieren Stories?', 'Nein. Diese Website lädt keine Instagram-Stories und keine Highlights herunter.'), ('Brauche ich ein Konto?', 'Nein. Es werden nur öffentliche Karussells gespeichert, die ohne Anmeldung zu öffnen sind.')], 'tool': True}, '/youtube-shorts-downloader/': {'title': 'YouTube Shorts gesammelt laden, im Hochformat', 'desc': 'Laden Sie viele YouTube Shorts auf einmal als vertikale MP4-Dateien oder deren Ton als MP3. Bis zu 33 Links, eine ZIP-Datei, ohne Konto.', 'h1': 'YouTube-Shorts-Downloader für <span class="m">ganze Listen von Shorts</span>', 'lead': 'Sammeln Sie die Shorts, die Sie brauchen, fügen Sie alle Links ein und erhalten Sie jedes Short als vertikale MP4-Datei in einem Ordner, in einer ZIP-Datei.', 'crumb': 'YouTube Shorts', 'howto': [('Kopieren Sie den Short-Link', 'Tippen Sie in YouTube unter dem Short auf Teilen und dann auf Link kopieren. Links wie youtube.com/shorts/… funktionieren.'), ('Fügen Sie bis zu 33 Links ein', 'Sie können Shorts mit Querformat-Videos oder anderen Netzen mischen. Lassen Sie Auto oder Video (MP4) an.'), ('Laden Sie die ZIP-Datei herunter', 'Jedes öffentliche Short wird im Hochformat gespeichert, bis 720×1280 auf der kostenlosen Seite.')], 'sections': [['Was Sie erhalten', 'Auf dieser Seite ist jedes Short ein MP4 bis 720p auf der kurzen Seite, also kann ein vertikales Short 720×1280 haben, oder nur der Ton als MP3 mit 192 kbps. Für gewöhnliche Videos nutzen Sie den <a href="/youtube-downloader/">YouTube-Downloader</a> oder die Seite <a href="/youtube-video-downloader/">YouTube zu MP4</a>.', 'Altersbeschränkte Shorts brauchen eine Anmeldung und können nicht heruntergeladen werden. Wenn YouTube bestätigt haben möchte, dass Sie kein Roboter sind, warten Sie etwas und versuchen Sie diese Zeile erneut.'], ['Was diese Seite nicht tut', 'Sie meldet sich nicht bei Google an. Sie lädt nicht einen ganzen Kanal oder eine ganze Playlist herunter: ein Link zu einem Short in einer Playlist speichert nur dieses Short. Fehlgeschlagene Zeilen stehen in failures.txt.', 'Siehe auch: <a href="/youtube-to-mp3/">YouTube zu MP3</a>, <a href="/how-to/youtube/">YouTube-Sammelanleitung</a>, <a href="/tiktok-downloader/">TikTok</a>.']], 'faq': [('Werden Shorts im Hochformat gespeichert?', 'Ja, im selben 9:16-Format wie auf YouTube, bis 720×1280 auf der kostenlosen Seite.'), ('Kann ich Shorts als MP3 herunterladen?', 'Ja. Wählen Sie Audio (MP3) als Format, mit 192 kbps.'), ('Wie viele Shorts auf einmal?', 'Bis zu 33 auf dieser Website, in einer ZIP-Datei.'), ('Und altersbeschränkte Shorts?', 'Sie können nicht heruntergeladen werden. Diese Website meldet sich nicht bei Google an.')], 'tool': True}, '/youtube-video-downloader/': {'title': 'YouTube zu MP4: eine Liste von Videos speichern', 'desc': 'YouTube zu MP4 für viele Links auf einmal. Der Server fügt Bild und Ton zu einem MP4 zusammen, bis 720p und etwa 10 Minuten, in einer ZIP-Datei.', 'h1': 'YouTube zu MP4', 'lead': 'Fügen Sie eine Liste von YouTube-Links ein und speichern Sie jedes öffentliche Video als ein MP4 oder als MP3. Die Hauptanleitung ist der <a href="/youtube-downloader/">YouTube-Downloader</a>.', 'crumb': 'YouTube zu MP4', 'howto': [('Kopieren Sie den Video-Link', 'Tippen Sie in YouTube auf Teilen und dann auf Link kopieren. youtu.be/… und youtube.com/watch?v=… funktionieren.'), ('Fügen Sie bis zu 33 Links ein', 'Sie können sie mit Shorts oder anderen Netzen mischen. Auto oder Video (MP4) behält das Bild.'), ('Laden Sie die ZIP-Datei herunter', 'Der Server fügt Bild und Ton zu einem MP4 zusammen, bis 720p auf der kostenlosen Seite.')], 'sections': [['Was Sie erhalten', 'YouTube hält Bild und Ton oft getrennt; der Server fügt sie zu einem MP4 zusammen. Auf dieser Website ist das höchste Bild 720p. Videos länger als etwa 10 Minuten werden auf der kostenlosen Seite abgelehnt; Premium erlaubt etwa 60 Minuten.', 'Ein Link zu einem Video in einer Playlist lädt nur dieses Video herunter, nicht die ganze Liste. Kopieren Sie jedes gewünschte Video, bis zu 33 auf der kostenlosen Seite.'], ['Was diese Seite nicht tut', 'Sie meldet sich nicht bei Google an. Altersbeschränkte, mitglieder-only oder private Videos können nicht gespeichert werden. Diese Seite bietet kein 4K. Für Shorts siehe den <a href="/youtube-shorts-downloader/">Shorts-Downloader</a>.', 'Siehe auch: <a href="/youtube-to-mp3/">YouTube zu MP3</a>, <a href="/how-to/youtube/">Sammelanleitung</a>, <a href="/mp3-downloader/">MP3</a>.']], 'faq': [('Kann ich YouTube in 4K herunterladen?', 'Nicht auf dieser Website. Das Video endet bei 720p auf der kostenlosen Seite und bei 1080p mit Premium.'), ('Kann ich YouTube als MP3 herunterladen?', 'Ja. Wählen Sie Audio (MP3); die Bitrate ist 192 kbps.'), ('Lädt ein Playlist-Link die ganze Playlist herunter?', 'Ein Link zu einem Video in einer Playlist lädt nur dieses Video herunter.'), ('Und altersbeschränkte Videos?', 'Sie können nicht heruntergeladen werden. Diese Website meldet sich nicht bei Google an.')], 'tool': True}}, 'it': {'/instagram-reels-downloader/': {'title': 'Scaricare Reels di Instagram: tanti insieme', 'desc': 'Scarica Reels pubblici di Instagram in blocco. Incolla fino a 33 link e salva ogni Reel come MP4 in uno ZIP, senza accedere.', 'h1': 'Downloader di Reels Instagram per <span class="m">molti Reels alla volta</span>', 'lead': 'Salva Reels pubblici di Instagram a decine. Incolla i link, premi Download e ottieni ogni Reel come MP4 in uno ZIP.', 'crumb': 'Reels di Instagram', 'howto': [('Copia il link del Reel', 'In Instagram apri il Reel, tocca l’aereo o i tre puntini e scegli Copia link.'), ('Aggiungi fino a 33 link', 'Puoi mescolare Reels con foto, caroselli o altre reti. Lascia Auto o Video (MP4).'), ('Scarica lo ZIP', 'Ogni Reel pubblico viene salvato come MP4, fino a 720p nella pagina gratuita.')], 'sections': [['Cosa ottieni', 'Ogni Reel viene salvato come MP4, con un nome basato sull’account e sulla didascalia, fino a 720p nella pagina gratuita. Premium consente 1080p. Se vuoi solo l’audio, scegli Audio (MP3) a 192 kbps.', 'I link ai post normali funzionano anch’essi: un video si salva come video, una foto come immagine e un carosello diapositiva per diapositiva. Per le foto vedi il <a href="/instagram-photo-downloader/">downloader di foto</a>.'], ['Cosa questa pagina non fa', 'Non accede a Instagram. Non scarica Stories né Highlights. Se Instagram mostra un Reel solo dopo l’accesso, quella riga indica il motivo e va in failures.txt; il resto del lotto continua.', 'Vedi anche: <a href="/instagram-downloader/">downloader di Instagram</a>, <a href="/instagram-to-mp3/">Instagram in MP3</a>, <a href="/how-to/instagram/">guida collettiva</a>.']], 'faq': [('Quanti Reels posso scaricare insieme?', 'Fino a 33 in questa pagina, in uno ZIP.'), ('Sono salvati alla massima qualità?', 'Fino a 720p come MP4 nella pagina gratuita. Premium su questo sito consente fino a 1080p.'), ('Serve un account Instagram?', 'No. Si scaricano solo Reels pubblici, senza accedere.'), ('Posso salvare solo l’audio di un Reel?', 'Sì. Scegli Audio (MP3) come formato.')], 'tool': True}, '/instagram-photo-downloader/': {'title': 'Scaricare foto di Instagram, caroselli inclusi', 'desc': 'Scarica foto pubbliche di Instagram e ogni diapositiva di un carosello a piena dimensione. Fino a 33 link e uno ZIP.', 'h1': 'Downloader di foto Instagram, <span class="m">caroselli inclusi</span>', 'lead': 'Salva le foto dei post pubblici di Instagram a piena dimensione: una sola immagine o ogni diapositiva di un carosello, da molti post alla volta.', 'crumb': 'Foto di Instagram', 'howto': [('Copia il link del post', 'In Instagram apri il post, tocca l’aereo o i tre puntini e scegli Copia link.'), ('Aggiungi fino a 33 link', 'Puoi mescolare foto con Reels o altre reti. Lascia Auto; la modalità MP3 salta le foto.'), ('Scarica lo ZIP', 'Ogni foto è salvata nella dimensione più grande che Instagram offre. Un carosello diventa un file per diapositiva.')], 'sections': [['Cosa ottieni', 'Ogni foto è salvata nella dimensione più grande che Instagram offre per quel post. Un carosello con più diapositive dà un file per diapositiva, numerato in ordine, e le diapositive video sono salvate come MP4 accanto alle foto.', 'Si possono scaricare solo i post pubblici. Questa pagina non accede a Instagram. Scegli Audio (MP3) solo per il suono di un video; su un post di foto salta le immagini.'], ['Cosa questa pagina non fa', 'Non scarica Stories né Highlights. Non trasforma un profilo in un elenco di tutte le foto. Se un post non è disponibile, quella riga va in failures.txt e il resto continua.', 'Vedi anche: <a href="/instagram-carousel-downloader/">caroselli</a>, <a href="/instagram-reels-downloader/">Reels</a>, <a href="/how-to/instagram/">guida collettiva</a>.']], 'faq': [('Ogni diapositiva di un carosello viene scaricata?', 'Sì. Ogni diapositiva è salvata come file proprio, numerata in ordine.'), ('In che dimensione sono salvate le foto?', 'Nella dimensione più grande che Instagram rende disponibile per quel post.'), ('Posso scaricare foto da un account privato?', 'No. Solo i post che chiunque può vedere senza accedere.'), ('Devo usare Auto o MP3?', 'Auto. La modalità MP3 salta le foto.')], 'tool': True}, '/instagram-carousel-downloader/': {'title': 'Scaricare caroselli Instagram: ogni diapositiva', 'desc': 'Scarica ogni diapositiva di un carosello pubblico di Instagram, foto o video, da molti post alla volta, in uno ZIP.', 'h1': 'Downloader di caroselli Instagram per <span class="m">ogni diapositiva</span>', 'lead': 'Incolla link di caroselli pubblici di Instagram e salva ogni diapositiva come file proprio, numerata in ordine, in uno ZIP. Mescolali con Reels o altre reti.', 'crumb': 'Caroselli di Instagram', 'howto': [('Copia il link del carosello', 'Apri il post pubblico e copia il link. Un profilo o un hashtag non bastano.'), ('Incolla l’elenco', 'Aggiungi fino a 33 link, o mescolali con Reels e altre reti. Lascia Auto.'), ('Scarica lo ZIP', 'Ogni diapositiva è salvata come file proprio, in ordine, in uno ZIP.')], 'sections': [['Un file per diapositiva, nell’ordine originale', 'Un carosello pubblico è un post con più di una diapositiva. Questa pagina le salva tutte: una foto resta un’immagine e una diapositiva video è salvata come MP4. I file sono numerati nello stesso ordine del post.', 'La casella in alto è lo stesso strumento collettivo del <a href="/instagram-downloader/">downloader di Instagram</a>. Auto è la scelta giusta, perché Audio (MP3) salta le foto e perderebbe le diapositive di immagine.'], ['Cosa questa pagina non fa', 'Non accede. Non scarica Stories né Highlights. Non trasforma un profilo in un elenco di tutti i caroselli: incolla i post che vuoi. Se un carosello non è disponibile, quella riga va in failures.txt e il resto continua.', 'Vedi anche: <a href="/instagram-photo-downloader/">foto</a>, <a href="/instagram-reels-downloader/">Reels</a>, <a href="/instagram-to-mp3/">Instagram in MP3</a>.']], 'faq': [('Ogni diapositiva diventa un file?', 'Sì. Le foto restano immagini e le diapositive video diventano MP4, numerate nello stesso ordine.'), ('Posso mescolare caroselli e Reels in uno ZIP?', 'Sì. Incollali nella stessa lista, fino a 33 nella pagina gratuita, e lascia Auto.'), ('Le Stories funzionano?', 'No. Questo sito non scarica Stories né Highlights di Instagram.'), ('Serve un account?', 'No. Si salvano solo i caroselli pubblici che si aprono senza accedere.')], 'tool': True}, '/youtube-shorts-downloader/': {'title': 'Scaricare YouTube Shorts in blocco, in verticale', 'desc': 'Scarica molti YouTube Shorts insieme come MP4 verticali, o il loro audio come MP3. Fino a 33 link e uno ZIP, senza account.', 'h1': 'Downloader di YouTube Shorts per <span class="m">interi elenchi di Shorts</span>', 'lead': 'Raccogli gli Shorts che ti servono, incolla tutti i link e ottieni ogni Short come MP4 verticale in una cartella, in uno ZIP.', 'crumb': 'YouTube Shorts', 'howto': [('Copia il link dello Short', 'Su YouTube tocca Condividi sullo Short, poi Copia link. I link youtube.com/shorts/… funzionano.'), ('Incolla fino a 33 link', 'Puoi mescolare Shorts con video orizzontali o altre reti. Lascia Auto o Video (MP4).'), ('Scarica lo ZIP', 'Ogni Short pubblico è salvato in verticale, fino a 720×1280 nella pagina gratuita.')], 'sections': [['Cosa ottieni', 'In questa pagina ogni Short è un MP4 fino a 720p sul lato corto, quindi uno Short verticale può essere 720×1280, oppure solo l’audio come MP3 a 192 kbps. Per i video normali usa il <a href="/youtube-downloader/">downloader di YouTube</a> o la pagina <a href="/youtube-video-downloader/">YouTube in MP4</a>.', 'Gli Shorts con limite di età richiedono un accesso e non si possono scaricare. Se YouTube chiede di confermare che non sei un robot, aspetta un po’ e riprova quella riga.'], ['Cosa questa pagina non fa', 'Non accede a Google. Non scarica un intero canale né un’intera playlist: un link a uno Short in una playlist salva solo quello Short. Le righe non riuscite vanno in failures.txt.', 'Vedi anche: <a href="/youtube-to-mp3/">YouTube in MP3</a>, <a href="/how-to/youtube/">guida collettiva YouTube</a>, <a href="/tiktok-downloader/">TikTok</a>.']], 'faq': [('Gli Shorts sono salvati in verticale?', 'Sì, nella stessa forma 9:16 di YouTube, fino a 720×1280 nella pagina gratuita.'), ('Posso scaricare gli Shorts come MP3?', 'Sì. Scegli Audio (MP3) come formato, a 192 kbps.'), ('Quanti Shorts alla volta?', 'Fino a 33 su questo sito, in uno ZIP.'), ('E gli Shorts con limite di età?', 'Non si possono scaricare. Questo sito non accede a Google.')], 'tool': True}, '/youtube-video-downloader/': {'title': 'YouTube in MP4: salvare un elenco di video', 'desc': 'YouTube in MP4 per molti link insieme. Il server unisce immagine e audio in un MP4, fino a 720p e circa 10 minuti, in uno ZIP.', 'h1': 'YouTube in MP4', 'lead': 'Incolla un elenco di link YouTube e salva ogni video pubblico come un MP4, o come MP3. La guida principale è il <a href="/youtube-downloader/">downloader di YouTube</a>.', 'crumb': 'YouTube in MP4', 'howto': [('Copia il link del video', 'Su YouTube tocca Condividi, poi Copia link. Funzionano youtu.be/… e youtube.com/watch?v=…'), ('Incolla fino a 33 link', 'Puoi mescolarli con Shorts o altre reti. Auto o Video (MP4) tiene l’immagine.'), ('Scarica lo ZIP', 'Il server unisce immagine e audio in un MP4, fino a 720p nella pagina gratuita.')], 'sections': [['Cosa ottieni', 'YouTube spesso tiene immagine e audio separati; il server li unisce in un MP4. Su questo sito l’immagine più alta è 720p. I video più lunghi di circa 10 minuti vengono rifiutati nella pagina gratuita; Premium consente circa 60 minuti.', 'Un link a un video in una playlist scarica solo quel video, non l’intera lista. Copia ogni video che vuoi, fino a 33 nella pagina gratuita.'], ['Cosa questa pagina non fa', 'Non accede a Google. I video con limite di età, solo per i membri o privati non si possono salvare. Questa pagina non offre il 4K. Per gli Shorts vedi il <a href="/youtube-shorts-downloader/">downloader di Shorts</a>.', 'Vedi anche: <a href="/youtube-to-mp3/">YouTube in MP3</a>, <a href="/how-to/youtube/">guida collettiva</a>, <a href="/mp3-downloader/">MP3</a>.']], 'faq': [('Posso scaricare YouTube in 4K?', 'Non su questo sito. Il video si ferma a 720p nella pagina gratuita e a 1080p con Premium.'), ('Posso scaricare YouTube come MP3?', 'Sì. Scegli Audio (MP3); il bitrate è 192 kbps.'), ('Un link di playlist scarica tutta la playlist?', 'Un link a un video in una playlist scarica solo quel video.'), ('E i video con limite di età?', 'Non si possono scaricare. Questo sito non accede a Google.')], 'tool': True}}, 'id': {'/instagram-reels-downloader/': {'title': 'Unduh Reels Instagram: banyak sekaligus', 'desc': 'Unduh Reels Instagram publik sekaligus. Tempel hingga 33 tautan dan simpan setiap Reel sebagai MP4 dalam satu ZIP, tanpa masuk akun.', 'h1': 'Pengunduh Reels Instagram untuk <span class="m">banyak Reels sekaligus</span>', 'lead': 'Simpan Reels Instagram publik berlusin-lusin. Tempel tautannya, tekan Unduh, dan dapatkan setiap Reel sebagai MP4 dalam satu ZIP.', 'crumb': 'Reels Instagram', 'howto': [('Salin tautan Reel', 'Di Instagram, buka Reel, ketuk ikon pesawat atau tiga titik, lalu Salin tautan.'), ('Tambahkan hingga 33 tautan', 'Anda dapat mencampur Reels dengan foto, karousel, atau jaringan lain. Biarkan Auto atau Video (MP4).'), ('Unduh ZIP', 'Setiap Reel publik disimpan sebagai MP4, hingga 720p di halaman gratis.')], 'sections': [['Yang Anda dapatkan', 'Setiap Reel disimpan sebagai MP4, diberi nama dari akun dan keterangan, hingga 720p di halaman gratis. Premium memungkinkan 1080p. Jika hanya ingin suaranya, pilih Audio (MP3) pada 192 kbps.', 'Tautan ke pos biasa juga berlaku: video disimpan sebagai video, foto sebagai gambar, dan karousel slide demi slide. Untuk foto, lihat <a href="/instagram-photo-downloader/">pengunduh foto</a>.'], ['Yang tidak dilakukan halaman ini', 'Tidak masuk ke Instagram. Tidak mengunduh Stories atau Highlights. Jika Instagram hanya menampilkan Reel setelah masuk, baris itu menampilkan alasan dan masuk ke failures.txt; sisa batch tetap berjalan.', 'Lihat juga: <a href="/instagram-downloader/">pengunduh Instagram</a>, <a href="/instagram-to-mp3/">Instagram ke MP3</a>, <a href="/how-to/instagram/">panduan massal</a>.']], 'faq': [('Berapa banyak Reels yang dapat saya unduh sekaligus?', 'Hingga 33 di halaman ini, dalam satu ZIP.'), ('Apakah disimpan dalam kualitas penuh?', 'Hingga 720p sebagai MP4 di halaman gratis. Premium di situs ini memungkinkan hingga 1080p.'), ('Perlukah akun Instagram?', 'Tidak. Hanya Reels publik yang diunduh, tanpa masuk.'), ('Bisakah saya hanya menyimpan suara Reel?', 'Ya. Pilih Audio (MP3) sebagai format.')], 'tool': True}, '/instagram-photo-downloader/': {'title': 'Unduh foto Instagram, termasuk karousel', 'desc': 'Unduh foto Instagram publik dan setiap slide karousel dalam ukuran penuh. Hingga 33 tautan dan satu ZIP.', 'h1': 'Pengunduh foto Instagram, <span class="m">termasuk karousel</span>', 'lead': 'Simpan foto dari pos Instagram publik dalam ukuran penuh: satu gambar atau setiap slide karousel, dari banyak pos sekaligus.', 'crumb': 'Foto Instagram', 'howto': [('Salin tautan pos', 'Di Instagram, buka pos, ketuk ikon pesawat atau tiga titik, lalu Salin tautan.'), ('Tambahkan hingga 33 tautan', 'Anda dapat mencampur foto dengan Reels atau jaringan lain. Biarkan Auto; mode MP3 melewati foto.'), ('Unduh ZIP', 'Setiap foto disimpan dalam ukuran terbesar yang ditawarkan Instagram. Karousel menjadi satu berkas per slide.')], 'sections': [['Yang Anda dapatkan', 'Setiap foto disimpan dalam ukuran terbesar yang ditawarkan Instagram untuk pos itu. Karousel dengan beberapa slide memberi satu berkas per slide, bernomor urut, dan slide video disimpan sebagai MP4 di samping foto.', 'Hanya pos publik yang dapat diunduh. Halaman ini tidak masuk ke Instagram. Pilih Audio (MP3) hanya untuk suara video; pada pos foto, itu melewati gambar.'], ['Yang tidak dilakukan halaman ini', 'Tidak mengunduh Stories atau Highlights. Tidak mengubah profil menjadi daftar semua foto. Jika suatu pos tidak tersedia, baris itu masuk ke failures.txt dan sisanya tetap berjalan.', 'Lihat juga: <a href="/instagram-carousel-downloader/">karousel</a>, <a href="/instagram-reels-downloader/">Reels</a>, <a href="/how-to/instagram/">panduan massal</a>.']], 'faq': [('Apakah setiap slide karousel diunduh?', 'Ya. Setiap slide disimpan sebagai berkas sendiri, bernomor urut.'), ('Dalam ukuran berapa foto disimpan?', 'Dalam ukuran terbesar yang disediakan Instagram untuk pos itu.'), ('Bisakah saya mengunduh foto dari akun pribadi?', 'Tidak. Hanya pos yang dapat dilihat siapa pun tanpa masuk.'), ('Haruskah saya memakai Auto atau MP3?', 'Auto. Mode MP3 melewati foto.')], 'tool': True}, '/instagram-carousel-downloader/': {'title': 'Unduh karousel Instagram: setiap slidenya', 'desc': 'Unduh setiap slide karousel Instagram publik, foto atau video, dari banyak pos sekaligus, dalam satu ZIP.', 'h1': 'Pengunduh karousel Instagram untuk <span class="m">setiap slide</span>', 'lead': 'Tempel tautan karousel Instagram publik dan simpan setiap slide sebagai berkas sendiri, bernomor urut, dalam satu ZIP. Campur dengan Reels atau jaringan lain.', 'crumb': 'Karousel Instagram', 'howto': [('Salin tautan karousel', 'Buka pos publik lalu salin tautannya. Profil atau hashtag tidak cukup.'), ('Tempel daftar', 'Tambahkan hingga 33 tautan, atau campur dengan Reels dan jaringan lain. Biarkan Auto.'), ('Unduh ZIP', 'Setiap slide disimpan sebagai berkas sendiri, berurutan, dalam satu ZIP.')], 'sections': [['Satu berkas per slide, dalam urutan asli', 'Karousel publik adalah pos dengan lebih dari satu slide. Halaman ini menyimpan semuanya: foto tetap gambar, slide video disimpan sebagai MP4. Berkas diberi nomor dalam urutan yang sama seperti di pos.', 'Kotak di atas adalah alat massal yang sama seperti <a href="/instagram-downloader/">pengunduh Instagram</a>. Auto adalah pilihan yang tepat, karena Audio (MP3) melewati foto dan akan menghilangkan slide gambar.'], ['Yang tidak dilakukan halaman ini', 'Tidak masuk akun. Tidak mengunduh Stories atau Highlights. Tidak mengubah profil menjadi daftar semua karousel: tempel pos yang Anda inginkan. Jika karousel tidak tersedia, baris itu masuk ke failures.txt dan sisanya tetap berjalan.', 'Lihat juga: <a href="/instagram-photo-downloader/">foto</a>, <a href="/instagram-reels-downloader/">Reels</a>, <a href="/instagram-to-mp3/">Instagram ke MP3</a>.']], 'faq': [('Apakah setiap slide menjadi berkas sendiri?', 'Ya. Foto tetap gambar dan slide video menjadi MP4, bernomor dalam urutan yang sama.'), ('Bisakah saya mencampur karousel dengan Reels dalam satu ZIP?', 'Ya. Tempel keduanya dalam daftar yang sama, hingga 33 di halaman gratis, dan biarkan Auto.'), ('Apakah Stories berfungsi?', 'Tidak. Situs ini tidak mengunduh Stories atau Highlights Instagram.'), ('Perlukah akun?', 'Tidak. Hanya karousel publik yang terbuka tanpa masuk yang disimpan.')], 'tool': True}, '/youtube-shorts-downloader/': {'title': 'Unduh YouTube Shorts sekaligus, vertikal', 'desc': 'Unduh banyak YouTube Shorts sekaligus sebagai MP4 vertikal, atau suaranya sebagai MP3. Hingga 33 tautan dan satu ZIP, tanpa akun.', 'h1': 'Pengunduh YouTube Shorts untuk <span class="m">seluruh daftar Shorts</span>', 'lead': 'Kumpulkan Shorts yang Anda butuhkan, tempel semua tautannya, dan dapatkan setiap Short sebagai MP4 vertikal dalam satu folder, dalam satu ZIP.', 'crumb': 'YouTube Shorts', 'howto': [('Salin tautan Short', 'Di YouTube, ketuk Bagikan pada Short, lalu Salin tautan. Tautan youtube.com/shorts/… berfungsi.'), ('Tempel hingga 33 tautan', 'Anda dapat mencampur Shorts dengan video horizontal atau jaringan lain. Biarkan Auto atau Video (MP4).'), ('Unduh ZIP', 'Setiap Short publik disimpan secara vertikal, hingga 720×1280 di halaman gratis.')], 'sections': [['Yang Anda dapatkan', 'Di halaman ini setiap Short adalah MP4 hingga 720p pada sisi pendek, jadi Short vertikal dapat berukuran 720×1280, atau hanya suaranya sebagai MP3 192 kbps. Untuk video biasa, gunakan <a href="/youtube-downloader/">pengunduh YouTube</a> atau halaman <a href="/youtube-video-downloader/">YouTube ke MP4</a>.', 'Shorts dengan batasan usia memerlukan login dan tidak dapat diunduh. Jika YouTube meminta konfirmasi bahwa Anda bukan bot, tunggu sebentar dan coba lagi baris itu.'], ['Yang tidak dilakukan halaman ini', 'Tidak masuk ke Google. Tidak mengunduh seluruh saluran atau seluruh playlist: tautan ke Short di dalam playlist hanya menyimpan Short itu. Baris yang gagal masuk ke failures.txt.', 'Lihat juga: <a href="/youtube-to-mp3/">YouTube ke MP3</a>, <a href="/how-to/youtube/">panduan massal YouTube</a>, <a href="/tiktok-downloader/">TikTok</a>.']], 'faq': [('Apakah Shorts disimpan secara vertikal?', 'Ya, dalam bentuk 9:16 yang sama seperti di YouTube, hingga 720×1280 di halaman gratis.'), ('Bisakah saya mengunduh Shorts sebagai MP3?', 'Ya. Pilih Audio (MP3) sebagai format, pada 192 kbps.'), ('Berapa banyak Shorts sekaligus?', 'Hingga 33 di situs ini, dalam satu ZIP.'), ('Bagaimana dengan Shorts berbatas usia?', 'Tidak dapat diunduh. Situs ini tidak masuk ke Google.')], 'tool': True}, '/youtube-video-downloader/': {'title': 'YouTube ke MP4: simpan daftar video', 'desc': 'YouTube ke MP4 untuk banyak tautan sekaligus. Server menggabungkan gambar dan suara menjadi satu MP4, hingga 720p dan sekitar 10 menit, dalam satu ZIP.', 'h1': 'YouTube ke MP4', 'lead': 'Tempel daftar tautan YouTube dan simpan setiap video publik sebagai satu MP4, atau sebagai MP3. Panduan utamanya adalah <a href="/youtube-downloader/">pengunduh YouTube</a>.', 'crumb': 'YouTube ke MP4', 'howto': [('Salin tautan video', 'Di YouTube, ketuk Bagikan lalu Salin tautan. Tautan youtu.be/… dan youtube.com/watch?v=… berfungsi.'), ('Tempel hingga 33 tautan', 'Anda dapat mencampurnya dengan Shorts atau jaringan lain. Auto atau Video (MP4) menyimpan gambar.'), ('Unduh ZIP', 'Server menggabungkan gambar dan suara menjadi satu MP4, hingga 720p di halaman gratis.')], 'sections': [['Yang Anda dapatkan', 'YouTube sering memisahkan gambar dan suara; server menggabungkannya menjadi satu MP4. Di situs ini gambar tertinggi adalah 720p. Video lebih dari sekitar 10 menit ditolak di halaman gratis; Premium mengizinkan sekitar 60 menit.', 'Tautan ke video di dalam playlist hanya mengunduh video itu, bukan seluruh daftar. Salin setiap video yang Anda inginkan, hingga 33 di halaman gratis.'], ['Yang tidak dilakukan halaman ini', 'Tidak masuk ke Google. Video berbatas usia, khusus anggota, atau pribadi tidak dapat disimpan. Halaman ini tidak menawarkan 4K. Untuk Shorts, lihat <a href="/youtube-shorts-downloader/">pengunduh Shorts</a>.', 'Lihat juga: <a href="/youtube-to-mp3/">YouTube ke MP3</a>, <a href="/how-to/youtube/">panduan massal</a>, <a href="/mp3-downloader/">MP3</a>.']], 'faq': [('Bisakah saya mengunduh YouTube dalam 4K?', 'Tidak di situs ini. Video berhenti di 720p di halaman gratis dan di 1080p dengan Premium.'), ('Bisakah saya mengunduh YouTube sebagai MP3?', 'Ya. Pilih Audio (MP3); kualitasnya 192 kbps.'), ('Apakah tautan playlist mengunduh seluruh playlist?', 'Tautan ke satu video dalam playlist hanya mengunduh video itu.'), ('Bagaimana dengan video berbatas usia?', 'Tidak dapat diunduh. Situs ini tidak masuk ke Google.')], 'tool': True}}, 'tr': {'/instagram-reels-downloader/': {'title': 'Instagram Reels indirme: birden fazla birden', 'desc': 'Herkese açık Instagram Reels videolarını toplu indirin. En fazla 33 bağlantı yapıştırın ve her Reel’i MP4 olarak bir ZIP’te kaydedin, oturum açmadan.', 'h1': 'Instagram Reels indirici: <span class="m">birden fazla Reel birden</span>', 'lead': 'Herkese açık Instagram Reels videolarını düzine düzine kaydedin. Bağlantıları yapıştırın, İndir’e basın ve her Reel’i MP4 olarak bir ZIP’te alın.', 'crumb': 'Instagram Reels', 'howto': [('Reel bağlantısını kopyalayın', 'Instagram’da Reel’i açın, uçak simgesine veya üç noktaya dokunup Bağlantıyı kopyala’yı seçin.'), ('En fazla 33 bağlantı ekleyin', 'Reels’i fotoğraflar, karuseller veya başka ağlarla karıştırabilirsiniz. Auto veya Video (MP4) bırakın.'), ('ZIP’i indirin', 'Herkese açık her Reel MP4 olarak kaydedilir, ücretsiz sayfada 720p’ye kadar.')], 'sections': [['Ne elde edersiniz', 'Her Reel, hesap ve açıklamaya göre adlandırılmış bir MP4 olarak kaydedilir, ücretsiz sayfada 720p’ye kadar. Premium 1080p’ye izin verir. Yalnızca sesi istiyorsanız 192 kbps Audio (MP3) seçin.', 'Normal gönderi bağlantıları da çalışır: video video olarak, fotoğraf görsel olarak, karusel slayt slayt kaydedilir. Fotoğraflar için <a href="/instagram-photo-downloader/">fotoğraf indiriciye</a> bakın.'], ['Bu sayfanın yapmadıkları', 'Instagram’da oturum açmaz. Stories veya Highlights indirmez. Instagram bir Reel’i yalnızca girişten sonra gösteriyorsa o satır nedeni gösterir ve failures.txt’ye yazılır; grubun gerisi devam eder.', 'İlgili: <a href="/instagram-downloader/">Instagram indirici</a>, <a href="/instagram-to-mp3/">Instagram’dan MP3</a>, <a href="/how-to/instagram/">toplu rehber</a>.']], 'faq': [('Bir seferde kaç Reel indirebilirim?', 'Bu sayfada en fazla 33, bir ZIP’te.'), ('Tam kalitede mi kaydedilir?', 'Ücretsiz sayfada MP4 olarak 720p’ye kadar. Bu sitedeki Premium 1080p’ye kadar izin verir.'), ('Instagram hesabı gerekir mi?', 'Hayır. Yalnızca herkese açık Reels, oturum açmadan indirilir.'), ('Bir Reel’in yalnızca sesini kaydedebilir miyim?', 'Evet. Format olarak Audio (MP3) seçin.')], 'tool': True}, '/instagram-photo-downloader/': {'title': 'Instagram fotoğraf indirme, karuseller dahil', 'desc': 'Herkese açık Instagram fotoğraflarını ve bir karuselın her slaydını tam boyutta indirin. 33 bağlantıya kadar, tek ZIP.', 'h1': 'Instagram fotoğraf indirici, <span class="m">karuseller dahil</span>', 'lead': 'Herkese açık Instagram gönderilerindeki fotoğrafları tam boyutta kaydedin: tek bir görsel veya bir karuselın her slaydı, birçok gönderiden birden.', 'crumb': 'Instagram fotoğrafları', 'howto': [('Gönderi bağlantısını kopyalayın', 'Instagram’da gönderiyi açın, uçak simgesine veya üç noktaya dokunup Bağlantıyı kopyala’yı seçin.'), ('En fazla 33 bağlantı ekleyin', 'Fotoğrafları Reels veya başka ağlarla karıştırabilirsiniz. Auto’yu bırakın; MP3 kipi fotoğrafları atlar.'), ('ZIP’i indirin', 'Her fotoğraf Instagram’ın sunduğu en büyük boyutta kaydedilir. Bir karusel, slayt başına bir dosya olur.')], 'sections': [['Ne elde edersiniz', 'Her fotoğraf, Instagram’ın o gönderi için sunduğu en büyük boyutta kaydedilir. Birden fazla slaytı olan bir karusel, sırayla numaralanmış slayt başına bir dosya verir; video slaytları fotoğrafların yanında MP4 olarak kaydedilir.', 'Yalnızca herkese açık gönderiler indirilebilir. Bu sayfa Instagram’da oturum açmaz. Audio (MP3) yalnızca bir videonun sesi için seçin; fotoğraf gönderisinde görselleri atlar.'], ['Bu sayfanın yapmadıkları', 'Stories veya Highlights indirmez. Bir profili tüm fotoğrafların listesine çevirmez. Bir gönderi yoksa o satır failures.txt’ye yazılır ve gerisi devam eder.', 'İlgili: <a href="/instagram-carousel-downloader/">karuseller</a>, <a href="/instagram-reels-downloader/">Reels</a>, <a href="/how-to/instagram/">toplu rehber</a>.']], 'faq': [('Bir karuselın her slaydı indirilir mi?', 'Evet. Her slayt kendi dosyası olarak, sırayla numaralanmış şekilde kaydedilir.'), ('Fotoğraflar hangi boyutta kaydedilir?', 'Instagram’ın o gönderi için sunduğu en büyük boyutta.'), ('Özel bir hesaptan fotoğraf indirebilir miyim?', 'Hayır. Yalnızca oturum açmadan herkesin görebileceği gönderiler.'), ('Auto mu MP3 mü kullanmalıyım?', 'Auto. MP3 kipi fotoğrafları atlar.')], 'tool': True}, '/instagram-carousel-downloader/': {'title': 'Instagram karusel indirme: her slayt bir dosya', 'desc': 'Herkese açık bir Instagram karuselının her slaydını, fotoğraf veya video, birçok gönderiden birden bir ZIP’te indirin.', 'h1': 'Instagram karusel indirici: <span class="m">her slayt</span>', 'lead': 'Herkese açık Instagram karusel bağlantılarını yapıştırın ve her slaydı kendi dosyası olarak, sırayla numaralanmış biçimde, bir ZIP’te kaydedin. Reels veya başka ağlarla karıştırın.', 'crumb': 'Instagram karuselleri', 'howto': [('Karusel bağlantısını kopyalayın', 'Herkese açık gönderiyi açın ve bağlantıyı kopyalayın. Bir profil veya hashtag yetmez.'), ('Listeyi yapıştırın', 'En fazla 33 bağlantı ekleyin veya bunları Reels ve başka ağlarla karıştırın. Auto’yu bırakın.'), ('ZIP’i indirin', 'Her slayt kendi dosyası olarak, sırayla, bir ZIP’te kaydedilir.')], 'sections': [['Slayt başına bir dosya, özgün sırada', 'Herkese açık bir karusel, birden fazla slaydı olan bir gönderidir. Bu sayfa hepsini kaydeder: fotoğraf görsel kalır, video slaydı MP4 olarak kaydedilir. Dosyalar gönderideki sırayla numaralanır.', 'Üstteki kutu, <a href="/instagram-downloader/">Instagram indiriciyle</a> aynı toplu araçtır. Auto doğru seçimdir, çünkü Audio (MP3) fotoğrafları atlar ve görsel slaytları kaybettirir.'], ['Bu sayfanın yapmadıkları', 'Oturum açmaz. Stories veya Highlights indirmez. Bir profili tüm karusellerin listesine çevirmez: istediğiniz gönderileri yapıştırın. Bir karusel yoksa o satır failures.txt’ye yazılır ve gerisi devam eder.', 'İlgili: <a href="/instagram-photo-downloader/">fotoğraflar</a>, <a href="/instagram-reels-downloader/">Reels</a>, <a href="/instagram-to-mp3/">Instagram’dan MP3</a>.']], 'faq': [('Her slayt kendi dosyası mı olur?', 'Evet. Fotoğraflar görsel kalır, video slaytları MP4 olur, aynı sırayla numaralanır.'), ('Karuselleri Reels ile bir ZIP’te karıştırabilir miyim?', 'Evet. İkisini aynı listeye yapıştırın, ücretsiz sayfada en fazla 33, Auto’yu bırakın.'), ('Stories çalışır mı?', 'Hayır. Bu site Instagram Stories veya Highlights indirmez.'), ('Hesap gerekir mi?', 'Hayır. Yalnızca oturum açmadan açılan herkese açık karuseller kaydedilir.')], 'tool': True}, '/youtube-shorts-downloader/': {'title': 'YouTube Shorts toplu indirme, dikey olarak', 'desc': 'Birçok YouTube Shorts’u birden dikey MP4 olarak, veya sesini MP3 olarak indirin. 33 bağlantıya kadar, tek ZIP, hesapsız.', 'h1': 'YouTube Shorts indirici: <span class="m">tüm Shorts listeleri</span>', 'lead': 'İhtiyacınız olan Shorts’ları toplayın, tüm bağlantılarını yapıştırın ve her Short’u dikey bir MP4 olarak bir klasörde, bir ZIP’te alın.', 'crumb': 'YouTube Shorts', 'howto': [('Short bağlantısını kopyalayın', 'YouTube’da Short’ta Paylaş’a, sonra Bağlantıyı kopyala’ya dokunun. youtube.com/shorts/… bağlantıları çalışır.'), ('En fazla 33 bağlantı yapıştırın', 'Shorts’ları yatay videolar veya başka ağlarla karıştırabilirsiniz. Auto veya Video (MP4) bırakın.'), ('ZIP’i indirin', 'Herkese açık her Short dikey olarak kaydedilir, ücretsiz sayfada 720×1280’e kadar.')], 'sections': [['Ne elde edersiniz', 'Bu sayfada her Short, kısa kenarda 720p’ye kadar bir MP4’tür, yani dikey bir Short 720×1280 olabilir; veya yalnızca ses 192 kbps MP3 olur. Sıradan videolar için <a href="/youtube-downloader/">YouTube indiriciyi</a> veya <a href="/youtube-video-downloader/">YouTube’dan MP4</a> sayfasını kullanın.', 'Yaş sınırlı Shorts bir giriş gerektirir ve indirilemez. YouTube bot olmadığınızı doğrulamanızı isterse biraz bekleyip o satırı yeniden deneyin.'], ['Bu sayfanın yapmadıkları', 'Google’da oturum açmaz. Tüm bir kanalı veya tüm bir oynatma listesini indirmez: listedeki bir Short bağlantısı yalnızca o Short’u kaydeder. Başarısız satırlar failures.txt’dedir.', 'İlgili: <a href="/youtube-to-mp3/">YouTube’dan MP3</a>, <a href="/how-to/youtube/">toplu YouTube rehberi</a>, <a href="/tiktok-downloader/">TikTok</a>.']], 'faq': [('Shorts dikey mi kaydedilir?', 'Evet, YouTube’daki gibi 9:16 biçimde, ücretsiz sayfada 720×1280’e kadar.'), ('Shorts’ları MP3 olarak indirebilir miyim?', 'Evet. Format olarak Audio (MP3) seçin, 192 kbps.'), ('Bir seferde kaç Short?', 'Bu sitede en fazla 33, bir ZIP’te.'), ('Yaş sınırlı Shorts ne olur?', 'İndirilemez. Bu site Google’da oturum açmaz.')], 'tool': True}, '/youtube-video-downloader/': {'title': 'YouTube’dan MP4: bir video listesi kaydedin', 'desc': 'Birçok bağlantı için YouTube’dan MP4. Sunucu görüntü ve sesi tek MP4’te birleştirir, 720p ve yaklaşık 10 dakikaya kadar, bir ZIP’te.', 'h1': 'YouTube’dan MP4', 'lead': 'Bir YouTube bağlantı listesi yapıştırın ve herkese açık her videoyu bir MP4 veya MP3 olarak kaydedin. Ana rehber <a href="/youtube-downloader/">YouTube indiricidir</a>.', 'crumb': 'YouTube’dan MP4', 'howto': [('Video bağlantısını kopyalayın', 'YouTube’da Paylaş’a, sonra Bağlantıyı kopyala’ya dokunun. youtu.be/… ve youtube.com/watch?v=… çalışır.'), ('En fazla 33 bağlantı yapıştırın', 'Bunları Shorts veya başka ağlarla karıştırabilirsiniz. Auto veya Video (MP4) görüntüyü tutar.'), ('ZIP’i indirin', 'Sunucu görüntü ve sesi tek bir MP4’te birleştirir, ücretsiz sayfada 720p’ye kadar.')], 'sections': [['Ne elde edersiniz', 'YouTube çoğu kez görüntü ve sesi ayrı tutar; sunucu bunları tek bir MP4’te birleştirir. Bu sitede en yüksek görüntü 720p’dir. Yaklaşık 10 dakikadan uzun videolar ücretsiz sayfada reddedilir; Premium yaklaşık 60 dakikaya izin verir.', 'Bir oynatma listesindeki video bağlantısı yalnızca o videoyu indirir, listenin tamamını değil. İstediğiniz her videoyu kopyalayın, ücretsiz sayfada en fazla 33.'], ['Bu sayfanın yapmadıkları', 'Google’da oturum açmaz. Yaş sınırlı, yalnızca üyelere açık veya özel videolar kaydedilemez. Bu sayfa 4K sunmaz. Shorts için <a href="/youtube-shorts-downloader/">Shorts indiriciye</a> bakın.', 'İlgili: <a href="/youtube-to-mp3/">YouTube’dan MP3</a>, <a href="/how-to/youtube/">toplu rehber</a>, <a href="/mp3-downloader/">MP3</a>.']], 'faq': [('YouTube’u 4K olarak indirebilir miyim?', 'Bu sitede hayır. Video ücretsiz sayfada 720p’de, Premium’da 1080p’de durur.'), ('YouTube’u MP3 olarak indirebilir miyim?', 'Evet. Audio (MP3) seçin; hız 192 kbps’dir.'), ('Oynatma listesi bağlantısı tüm listeyi indirir mi?', 'Listedeki bir video bağlantısı yalnızca o videoyu indirir.'), ('Yaş sınırlı videolar ne olur?', 'İndirilemez. Bu site Google’da oturum açmaz.')], 'tool': True}}, 'ru': {'/instagram-reels-downloader/': {'title': 'Скачать Reels Instagram: много сразу', 'desc': 'Скачивайте публичные Reels Instagram пакетом. Вставьте до 33 ссылок и сохраните каждый Reel как MP4 в одном ZIP, без входа.', 'h1': 'Загрузчик Reels Instagram для <span class="m">многих Reels сразу</span>', 'lead': 'Сохраняйте публичные Reels Instagram десятками. Вставьте ссылки, нажмите «Скачать» и получите каждый Reel как MP4 в одном ZIP.', 'crumb': 'Reels Instagram', 'howto': [('Скопируйте ссылку на Reel', 'В Instagram откройте Reel, нажмите на самолётик или три точки и выберите «Копировать ссылку».'), ('Добавьте до 33 ссылок', 'Reels можно смешать с фото, каруселями или другими сетями. Оставьте Авто или Видео (MP4).'), ('Скачайте ZIP', 'Каждый публичный Reel сохраняется как MP4, до 720p на бесплатной странице.')], 'sections': [['Что вы получаете', 'Каждый Reel сохраняется как MP4, с именем по аккаунту и подписи, до 720p на бесплатной странице. Premium позволяет 1080p. Если нужен только звук, выберите Аудио (MP3) с битрейтом 192 кбит/с.', 'Ссылки на обычные публикации тоже подходят: видео сохраняется как видео, фото — как изображение, карусель — слайд за слайдом. Для фото см. <a href="/instagram-photo-downloader/">загрузчик фото</a>.'], ['Чего эта страница не делает', 'Она не входит в Instagram. Не скачивает Stories и Highlights. Если Instagram показывает Reel только после входа, строка указывает причину и попадает в failures.txt; остальной пакет продолжается.', 'См. также: <a href="/instagram-downloader/">загрузчик Instagram</a>, <a href="/instagram-to-mp3/">Instagram в MP3</a>, <a href="/how-to/instagram/">массовое руководство</a>.']], 'faq': [('Сколько Reels можно скачать за раз?', 'До 33 на этой странице, в одном ZIP.'), ('Сохраняются ли они в полном качестве?', 'До 720p как MP4 на бесплатной странице. Premium на этом сайте позволяет до 1080p.'), ('Нужен ли аккаунт Instagram?', 'Нет. Скачиваются только публичные Reels, без входа.'), ('Можно ли сохранить только звук Reel?', 'Да. Выберите формат Аудио (MP3).')], 'tool': True}, '/instagram-photo-downloader/': {'title': 'Скачать фото Instagram, включая карусели', 'desc': 'Скачивайте публичные фото Instagram и каждый слайд карусели в полном размере. До 33 ссылок и один ZIP.', 'h1': 'Загрузчик фото Instagram, <span class="m">включая карусели</span>', 'lead': 'Сохраняйте фото публичных публикаций Instagram в полном размере: одно изображение или каждый слайд карусели, из многих публикаций сразу.', 'crumb': 'Фото Instagram', 'howto': [('Скопируйте ссылку на публикацию', 'В Instagram откройте публикацию, нажмите на самолётик или три точки и выберите «Копировать ссылку».'), ('Добавьте до 33 ссылок', 'Фото можно смешать с Reels или другими сетями. Оставьте Авто; режим MP3 пропускает фото.'), ('Скачайте ZIP', 'Каждое фото сохраняется в самом большом размере, который предлагает Instagram. Карусель даёт по файлу на слайд.')], 'sections': [['Что вы получаете', 'Каждое фото сохраняется в самом большом размере, который Instagram отдаёт для этой публикации. Карусель с несколькими слайдами даёт по файлу на слайд, пронумерованным по порядку, а видеослайды сохраняются как MP4 рядом с фото.', 'Скачивать можно только публичные публикации. Эта страница не входит в Instagram. Выбирайте Аудио (MP3) только для звука видео; в фотопосте это пропускает изображения.'], ['Чего эта страница не делает', 'Она не скачивает Stories и Highlights. Не превращает профиль в список всех фото. Если публикация недоступна, строка попадает в failures.txt, остальные продолжаются.', 'См. также: <a href="/instagram-carousel-downloader/">карусели</a>, <a href="/instagram-reels-downloader/">Reels</a>, <a href="/how-to/instagram/">массовое руководство</a>.']], 'faq': [('Скачивается ли каждый слайд карусели?', 'Да. Каждый слайд сохраняется как отдельный файл, пронумерованный по порядку.'), ('В каком размере сохраняются фото?', 'В самом большом размере, который Instagram отдаёт для этой публикации.'), ('Можно ли скачать фото с закрытого аккаунта?', 'Нет. Только публикации, которые можно увидеть без входа.'), ('Что выбрать: Авто или MP3?', 'Авто. Режим MP3 пропускает фото.')], 'tool': True}, '/instagram-carousel-downloader/': {'title': 'Скачать карусель Instagram: каждый слайд', 'desc': 'Скачивайте каждый слайд публичной карусели Instagram, фото или видео, из многих публикаций сразу, в одном ZIP.', 'h1': 'Загрузчик каруселей Instagram для <span class="m">каждого слайда</span>', 'lead': 'Вставьте ссылки на публичные карусели Instagram и сохраните каждый слайд как отдельный файл, пронумерованный по порядку, в одном ZIP. Их можно смешать с Reels или другими сетями.', 'crumb': 'Карусели Instagram', 'howto': [('Скопируйте ссылку на карусель', 'Откройте публичную публикацию и скопируйте ссылку. Профиля или хештега недостаточно.'), ('Вставьте список', 'Добавьте до 33 ссылок или смешайте их с Reels и другими сетями. Оставьте Авто.'), ('Скачайте ZIP', 'Каждый слайд сохраняется как отдельный файл, по порядку, в одном ZIP.')], 'sections': [['По файлу на слайд, в исходном порядке', 'Публичная карусель — это публикация с несколькими слайдами. Эта страница сохраняет все: фото остаётся изображением, видеослайд сохраняется как MP4. Файлы нумеруются в том же порядке, что и в публикации.', 'Поле сверху — тот же пакетный инструмент, что и <a href="/instagram-downloader/">загрузчик Instagram</a>. Авто — правильный выбор, потому что Аудио (MP3) пропускает фото и потеряет слайды-изображения.'], ['Чего эта страница не делает', 'Она не входит в аккаунт. Не скачивает Stories и Highlights. Не превращает профиль в список всех каруселей: вставьте нужные публикации. Если карусель недоступна, строка попадает в failures.txt, остальные продолжаются.', 'См. также: <a href="/instagram-photo-downloader/">фото</a>, <a href="/instagram-reels-downloader/">Reels</a>, <a href="/instagram-to-mp3/">Instagram в MP3</a>.']], 'faq': [('Каждый слайд становится отдельным файлом?', 'Да. Фото остаются изображениями, видеослайды — MP4, пронумерованные в том же порядке.'), ('Можно ли смешать карусели с Reels в одном ZIP?', 'Да. Вставьте оба в один список, до 33 на бесплатной странице, и оставьте Авто.'), ('Работают ли Stories?', 'Нет. Этот сайт не скачивает Stories и Highlights Instagram.'), ('Нужен ли аккаунт?', 'Нет. Сохраняются только публичные карусели, которые открываются без входа.')], 'tool': True}, '/youtube-shorts-downloader/': {'title': 'Скачать YouTube Shorts пакетом, вертикально', 'desc': 'Скачивайте много YouTube Shorts сразу как вертикальные MP4 или их звук как MP3. До 33 ссылок и один ZIP, без аккаунта.', 'h1': 'Загрузчик YouTube Shorts для <span class="m">целых списков Shorts</span>', 'lead': 'Соберите нужные Shorts, вставьте все ссылки и получите каждый Short как вертикальный MP4 в одной папке, в одном ZIP.', 'crumb': 'YouTube Shorts', 'howto': [('Скопируйте ссылку на Short', 'В YouTube нажмите «Поделиться» на Short, затем «Копировать ссылку». Ссылки вида youtube.com/shorts/… работают.'), ('Вставьте до 33 ссылок', 'Shorts можно смешать с горизонтальными видео или другими сетями. Оставьте Авто или Видео (MP4).'), ('Скачайте ZIP', 'Каждый публичный Short сохраняется вертикально, до 720×1280 на бесплатной странице.')], 'sections': [['Что вы получаете', 'На этой странице каждый Short — это MP4 до 720p по короткой стороне, поэтому вертикальный Short может быть 720×1280, либо только звук как MP3 с битрейтом 192 кбит/с. Для обычных видео используйте <a href="/youtube-downloader/">загрузчик YouTube</a> или страницу <a href="/youtube-video-downloader/">YouTube в MP4</a>.', 'Shorts с возрастным ограничением требуют входа и не могут быть скачаны. Если YouTube просит подтвердить, что вы не робот, подождите немного и повторите эту строку.'], ['Чего эта страница не делает', 'Она не входит в Google. Не скачивает весь канал и не всю подборку: ссылка на Short внутри плейлиста сохраняет только этот Short. Неудачные строки попадают в failures.txt.', 'См. также: <a href="/youtube-to-mp3/">YouTube в MP3</a>, <a href="/how-to/youtube/">массовое руководство по YouTube</a>, <a href="/tiktok-downloader/">TikTok</a>.']], 'faq': [('Сохраняются ли Shorts вертикально?', 'Да, в том же формате 9:16, что и на YouTube, до 720×1280 на бесплатной странице.'), ('Можно ли скачать Shorts как MP3?', 'Да. Выберите формат Аудио (MP3), битрейт 192 кбит/с.'), ('Сколько Shorts за раз?', 'До 33 на этом сайте, в одном ZIP.'), ('А Shorts с возрастным ограничением?', 'Их нельзя скачать. Этот сайт не входит в Google.')], 'tool': True}, '/youtube-video-downloader/': {'title': 'YouTube в MP4: сохранить список видео', 'desc': 'YouTube в MP4 для многих ссылок сразу. Сервер объединяет изображение и звук в один MP4, до 720p и около 10 минут, в одном ZIP.', 'h1': 'YouTube в MP4', 'lead': 'Вставьте список ссылок YouTube и сохраните каждое публичное видео как один MP4 или как MP3. Основное руководство — <a href="/youtube-downloader/">загрузчик YouTube</a>.', 'crumb': 'YouTube в MP4', 'howto': [('Скопируйте ссылку на видео', 'В YouTube нажмите «Поделиться», затем «Копировать ссылку». Работают youtu.be/… и youtube.com/watch?v=…'), ('Вставьте до 33 ссылок', 'Их можно смешать с Shorts или другими сетями. Авто или Видео (MP4) сохраняет изображение.'), ('Скачайте ZIP', 'Сервер объединяет изображение и звук в один MP4, до 720p на бесплатной странице.')], 'sections': [['Что вы получаете', 'YouTube часто хранит изображение и звук отдельно; сервер объединяет их в один MP4. На этом сайте самое высокое изображение — 720p. Видео длиннее примерно 10 минут отклоняются на бесплатной странице; Premium позволяет около 60 минут.', 'Ссылка на видео внутри плейлиста скачивает только это видео, не весь список. Копируйте каждое нужное видео, до 33 на бесплатной странице.'], ['Чего эта страница не делает', 'Она не входит в Google. Видео с возрастным ограничением, только для участников или частные сохранить нельзя. Эта страница не предлагает 4K. Для Shorts см. <a href="/youtube-shorts-downloader/">загрузчик Shorts</a>.', 'См. также: <a href="/youtube-to-mp3/">YouTube в MP3</a>, <a href="/how-to/youtube/">массовое руководство</a>, <a href="/mp3-downloader/">MP3</a>.']], 'faq': [('Можно ли скачать YouTube в 4K?', 'На этом сайте нет. Видео останавливается на 720p на бесплатной странице и на 1080p с Premium.'), ('Можно ли скачать YouTube как MP3?', 'Да. Выберите Аудио (MP3); битрейт 192 кбит/с.'), ('Ссылка на плейлист скачивает весь плейлист?', 'Ссылка на видео внутри плейлиста скачивает только это видео.'), ('А видео с возрастным ограничением?', 'Их нельзя скачать. Этот сайт не входит в Google.')], 'tool': True}}}
+The first five slugs shipped earlier; later batches merge the remaining
+type pages (MP3 and photo/video variants) as their packs are ready.
+"""
+
+TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de Instagram: muchos a la vez',
+                                         'desc': 'Descarga Reels públicos de Instagram en lote. Pega hasta 33 '
+                                                 'enlaces y guarda cada Reel como MP4 en un ZIP, sin iniciar '
+                                                 'sesión.',
+                                         'h1': 'Descargador de Reels de Instagram para <span class="m">muchos '
+                                               'Reels a la vez</span>',
+                                         'lead': 'Guarda Reels públicos de Instagram por docenas. Pega los '
+                                                 'enlaces, pulsa Descargar y obtén cada Reel como MP4 en un ZIP.',
+                                         'crumb': 'Reels de Instagram',
+                                         'howto': [('Copia el enlace del Reel',
+                                                    'En Instagram, abre el Reel, toca el avión o los tres puntos y '
+                                                    'elige Copiar enlace.'),
+                                                   ('Añade hasta 33 enlaces',
+                                                    'Puedes mezclar Reels con fotos, carruseles u otras redes. '
+                                                    'Deja Auto o Vídeo (MP4).'),
+                                                   ('Descarga el ZIP',
+                                                    'Cada Reel público se guarda como MP4, hasta 720p en la página '
+                                                    'gratuita.')],
+                                         'sections': [['Lo que obtienes',
+                                                       'Cada Reel se guarda como MP4, con un nombre basado en la '
+                                                       'cuenta y la descripción, hasta 720p en la página gratuita. '
+                                                       'Premium permite 1080p. Si solo quieres el sonido, elige '
+                                                       'Audio (MP3) a 192 kbps.',
+                                                       'Los enlaces a publicaciones normales también valen: un '
+                                                       'vídeo se guarda como vídeo, una foto como imagen y un '
+                                                       'carrusel diapositiva a diapositiva. Para fotos, mira el <a '
+                                                       'href="/instagram-photo-downloader/">descargador de '
+                                                       'fotos</a>.'],
+                                                      ['Lo que esta página no hace',
+                                                       'No inicia sesión en Instagram. No descarga Stories ni '
+                                                       'Highlights. Si Instagram solo muestra un Reel tras iniciar '
+                                                       'sesión, esa fila muestra el motivo y queda en '
+                                                       'failures.txt; el resto del lote sigue.',
+                                                       'Relacionado: <a href="/instagram-downloader/">descargador '
+                                                       'de Instagram</a>, <a href="/instagram-to-mp3/">Instagram a '
+                                                       'MP3</a>, <a href="/how-to/instagram/">guía masiva</a>.']],
+                                         'faq': [('¿Cuántos Reels puedo descargar a la vez?',
+                                                  'Hasta 33 en esta página, en un ZIP.'),
+                                                 ('¿Se guardan en máxima calidad?',
+                                                  'Hasta 720p como MP4 en la página gratuita. Premium en este '
+                                                  'sitio permite hasta 1080p.'),
+                                                 ('¿Hace falta una cuenta de Instagram?',
+                                                  'No. Solo se descargan Reels públicos, sin iniciar sesión.'),
+                                                 ('¿Puedo guardar solo el sonido de un Reel?',
+                                                  'Sí. Elige Audio (MP3) como formato.')],
+                                         'tool': True},
+        '/instagram-photo-downloader/': {'title': 'Descargar fotos de Instagram, también carruseles',
+                                         'desc': 'Descarga fotos públicas de Instagram y cada diapositiva de un '
+                                                 'carrusel a tamaño completo. Hasta 33 enlaces y un ZIP.',
+                                         'h1': 'Descargador de fotos de Instagram, <span class="m">carruseles '
+                                               'incluidos</span>',
+                                         'lead': 'Guarda las fotos de publicaciones públicas de Instagram a tamaño '
+                                                 'completo: una sola imagen o cada diapositiva de un carrusel, de '
+                                                 'muchas publicaciones a la vez.',
+                                         'crumb': 'Fotos de Instagram',
+                                         'howto': [('Copia el enlace de la publicación',
+                                                    'En Instagram, abre la publicación, toca el avión o los tres '
+                                                    'puntos y elige Copiar enlace.'),
+                                                   ('Añade hasta 33 enlaces',
+                                                    'Puedes mezclar fotos con Reels u otras redes. Deja Auto; el '
+                                                    'modo MP3 omite las fotos.'),
+                                                   ('Descarga el ZIP',
+                                                    'Cada foto se guarda en el tamaño más grande que Instagram '
+                                                    'ofrece. Un carrusel es un archivo por diapositiva.')],
+                                         'sections': [['Lo que obtienes',
+                                                       'Cada foto se guarda en el tamaño más grande que Instagram '
+                                                       'ofrece para esa publicación. Un carrusel con varias '
+                                                       'diapositivas da un archivo por diapositiva, numerado en '
+                                                       'orden, y las diapositivas de vídeo se guardan como MP4 '
+                                                       'junto a las fotos.',
+                                                       'Solo se pueden descargar publicaciones públicas. Esta '
+                                                       'página no inicia sesión en Instagram. Elige Audio (MP3) '
+                                                       'solo si quieres el sonido de un vídeo; en un post de fotos '
+                                                       'omite las imágenes.'],
+                                                      ['Lo que esta página no hace',
+                                                       'No descarga Stories ni Highlights. No convierte un perfil '
+                                                       'en una lista de todas las fotos. Si una publicación no '
+                                                       'está disponible, esa fila queda en failures.txt y el resto '
+                                                       'sigue.',
+                                                       'Relacionado: <a '
+                                                       'href="/instagram-carousel-downloader/">carruseles</a>, <a '
+                                                       'href="/instagram-reels-downloader/">Reels</a>, <a '
+                                                       'href="/how-to/instagram/">guía masiva</a>.']],
+                                         'faq': [('¿Se descarga cada diapositiva de un carrusel?',
+                                                  'Sí. Cada diapositiva se guarda como su propio archivo, numerada '
+                                                  'en orden.'),
+                                                 ('¿En qué tamaño se guardan las fotos?',
+                                                  'En el tamaño más grande que Instagram pone a disposición de esa '
+                                                  'publicación.'),
+                                                 ('¿Puedo descargar fotos de una cuenta privada?',
+                                                  'No. Solo publicaciones que cualquiera puede ver sin iniciar '
+                                                  'sesión.'),
+                                                 ('¿Debo usar Auto o MP3?', 'Auto. El modo MP3 omite las fotos.')],
+                                         'tool': True},
+        '/instagram-carousel-downloader/': {'title': 'Descargar carruseles de Instagram: cada diapositiva',
+                                            'desc': 'Descarga cada diapositiva de un carrusel público de '
+                                                    'Instagram, foto o vídeo, de muchas publicaciones a la vez, en '
+                                                    'un ZIP.',
+                                            'h1': 'Descargador de carruseles de Instagram para <span '
+                                                  'class="m">cada diapositiva</span>',
+                                            'lead': 'Pega enlaces de carruseles públicos de Instagram y guarda '
+                                                    'cada diapositiva como su propio archivo, numerada en orden, '
+                                                    'en un ZIP. Mézclalos con Reels u otras redes.',
+                                            'crumb': 'Carruseles de Instagram',
+                                            'howto': [('Copia el enlace del carrusel',
+                                                       'Abre la publicación pública y copia el enlace. Un perfil o '
+                                                       'un hashtag no bastan.'),
+                                                      ('Pega la lista',
+                                                       'Añade hasta 33 enlaces, o mézclalos con Reels y otras '
+                                                       'redes. Deja Auto.'),
+                                                      ('Descarga el ZIP',
+                                                       'Cada diapositiva se guarda como su propio archivo, en '
+                                                       'orden, en un ZIP.')],
+                                            'sections': [['Un archivo por diapositiva, en el orden original',
+                                                          'Un carrusel público es una publicación con más de una '
+                                                          'diapositiva. Esta página guarda todas: una foto se '
+                                                          'queda en imagen y una diapositiva de vídeo se guarda '
+                                                          'como MP4. Los archivos se numeran en el mismo orden que '
+                                                          'en la publicación.',
+                                                          'La caja de arriba es la misma herramienta masiva que en '
+                                                          'el <a href="/instagram-downloader/">descargador de '
+                                                          'Instagram</a>. Auto es la opción correcta, porque Audio '
+                                                          '(MP3) omite las fotos y perdería las diapositivas de '
+                                                          'imagen.'],
+                                                         ['Lo que esta página no hace',
+                                                          'No inicia sesión. No descarga Stories ni Highlights. No '
+                                                          'convierte un perfil en una lista de todos los '
+                                                          'carruseles: pega las publicaciones que quieras. Si un '
+                                                          'carrusel no está disponible, esa fila queda en '
+                                                          'failures.txt y el resto sigue.',
+                                                          'Relacionado: <a '
+                                                          'href="/instagram-photo-downloader/">fotos</a>, <a '
+                                                          'href="/instagram-reels-downloader/">Reels</a>, <a '
+                                                          'href="/instagram-to-mp3/">Instagram a MP3</a>.']],
+                                            'faq': [('¿Cada diapositiva es un archivo?',
+                                                     'Sí. Las fotos se quedan en imagen y las de vídeo en MP4, '
+                                                     'numeradas en el mismo orden.'),
+                                                    ('¿Puedo mezclar carruseles con Reels en un ZIP?',
+                                                     'Sí. Pégalos en la misma lista, hasta 33 en la página '
+                                                     'gratuita, y deja Auto.'),
+                                                    ('¿Funcionan las Stories?',
+                                                     'No. Este sitio no descarga Stories ni Highlights de '
+                                                     'Instagram.'),
+                                                    ('¿Hace falta una cuenta?',
+                                                     'No. Solo se guardan carruseles públicos que se abren sin '
+                                                     'iniciar sesión.')],
+                                            'tool': True},
+        '/youtube-shorts-downloader/': {'title': 'Descargar YouTube Shorts en lote, en vertical',
+                                        'desc': 'Descarga muchos YouTube Shorts a la vez como MP4 verticales, o su '
+                                                'sonido como MP3. Hasta 33 enlaces y un ZIP, sin cuenta.',
+                                        'h1': 'Descargador de YouTube Shorts para <span class="m">listas enteras '
+                                              'de Shorts</span>',
+                                        'lead': 'Reúne los Shorts que necesites, pega todos sus enlaces y obtén '
+                                                'cada Short como un MP4 vertical en una carpeta, en un ZIP.',
+                                        'crumb': 'YouTube Shorts',
+                                        'howto': [('Copia el enlace del Short',
+                                                   'En YouTube, toca Compartir en el Short y luego Copiar enlace. '
+                                                   'Valen los enlaces youtube.com/shorts/…'),
+                                                  ('Pega hasta 33 enlaces',
+                                                   'Puedes mezclar Shorts con vídeos horizontales u otras redes. '
+                                                   'Deja Auto o Vídeo (MP4).'),
+                                                  ('Descarga el ZIP',
+                                                   'Cada Short público se guarda en vertical, hasta 720×1280 en la '
+                                                   'página gratuita.')],
+                                        'sections': [['Lo que obtienes',
+                                                      'En esta página cada Short es un MP4 hasta 720p en el lado '
+                                                      'corto, así que un Short vertical puede ser 720×1280, o solo '
+                                                      'el sonido como MP3 a 192 kbps. Para vídeos normales, usa el '
+                                                      '<a href="/youtube-downloader/">descargador de YouTube</a> o '
+                                                      'la página <a href="/youtube-video-downloader/">YouTube a '
+                                                      'MP4</a>.',
+                                                      'Los Shorts con restricción de edad necesitan un inicio de '
+                                                      'sesión y no se pueden descargar. Si YouTube pide confirmar '
+                                                      'que no eres un robot, espera un poco y pulsa Reintentar en '
+                                                      'esa fila.'],
+                                                     ['Lo que esta página no hace',
+                                                      'No inicia sesión en Google. No descarga un canal entero ni '
+                                                      'una lista de reproducción completa: un enlace a un Short '
+                                                      'dentro de una lista solo guarda ese Short. Las filas '
+                                                      'fallidas van a failures.txt.',
+                                                      'Relacionado: <a href="/youtube-to-mp3/">YouTube a MP3</a>, '
+                                                      '<a href="/how-to/youtube/">guía masiva de YouTube</a>, <a '
+                                                      'href="/tiktok-downloader/">TikTok</a>.']],
+                                        'faq': [('¿Los Shorts se guardan en vertical?',
+                                                 'Sí, en la misma forma 9:16 que en YouTube, hasta 720×1280 en la '
+                                                 'página gratuita.'),
+                                                ('¿Puedo descargar Shorts como MP3?',
+                                                 'Sí. Elige Audio (MP3) como formato, a 192 kbps.'),
+                                                ('¿Cuántos Shorts a la vez?', 'Hasta 33 en este sitio, en un ZIP.'),
+                                                ('¿Y los Shorts con restricción de edad?',
+                                                 'No se pueden descargar. Este sitio no inicia sesión en Google.')],
+                                        'tool': True},
+        '/youtube-video-downloader/': {'title': 'YouTube a MP4: guardar una lista de vídeos',
+                                       'desc': 'YouTube a MP4 para muchos enlaces a la vez. El servidor une imagen '
+                                               'y sonido en un MP4, hasta 720p y unos 10 minutos, en un ZIP.',
+                                       'h1': 'YouTube a MP4',
+                                       'lead': 'Pega una lista de enlaces de YouTube y guarda cada vídeo público '
+                                               'como un MP4, o como MP3. La guía principal es el <a '
+                                               'href="/youtube-downloader/">descargador de YouTube</a>.',
+                                       'crumb': 'YouTube a MP4',
+                                       'howto': [('Copia el enlace del vídeo',
+                                                  'En YouTube, toca Compartir y luego Copiar enlace. Valen '
+                                                  'youtu.be/… y youtube.com/watch?v=…'),
+                                                 ('Pega hasta 33 enlaces',
+                                                  'Puedes mezclarlos con Shorts u otras redes. Auto o Vídeo (MP4) '
+                                                  'guarda la imagen.'),
+                                                 ('Descarga el ZIP',
+                                                  'El servidor une imagen y sonido en un MP4, hasta 720p en la '
+                                                  'página gratuita.')],
+                                       'sections': [['Lo que obtienes',
+                                                     'YouTube suele guardar la imagen y el sonido por separado; el '
+                                                     'servidor los une en un MP4. En este sitio la imagen más alta '
+                                                     'es 720p. Los vídeos de más de unos 10 minutos se rechazan en '
+                                                     'la página gratuita; Premium permite unos 60 minutos.',
+                                                     'Un enlace a un vídeo dentro de una lista de reproducción '
+                                                     'descarga solo ese vídeo, no toda la lista. Copia cada vídeo '
+                                                     'que quieras, hasta 33 en la página gratuita.'],
+                                                    ['Lo que esta página no hace',
+                                                     'No inicia sesión en Google. Los vídeos con restricción de '
+                                                     'edad, solo para miembros o privados no se pueden guardar. '
+                                                     'Esta página no ofrece 4K. Para Shorts, mira el <a '
+                                                     'href="/youtube-shorts-downloader/">descargador de '
+                                                     'Shorts</a>.',
+                                                     'Relacionado: <a href="/youtube-to-mp3/">YouTube a MP3</a>, '
+                                                     '<a href="/how-to/youtube/">guía masiva</a>, <a '
+                                                     'href="/mp3-downloader/">MP3</a>.']],
+                                       'faq': [('¿Puedo descargar YouTube en 4K?',
+                                                'No en este sitio. El vídeo se detiene en 720p en la página '
+                                                'gratuita y en 1080p con Premium.'),
+                                               ('¿Puedo descargar YouTube como MP3?',
+                                                'Sí. Elige Audio (MP3); la calidad es 192 kbps.'),
+                                               ('¿Un enlace de lista descarga toda la lista?',
+                                                'Un enlace a un vídeo dentro de una lista descarga solo ese '
+                                                'vídeo.'),
+                                               ('¿Y los vídeos con restricción de edad?',
+                                                'No se pueden descargar. Este sitio no inicia sesión en Google.')],
+                                       'tool': True},
+        '/mp3-downloader/': {'title': 'Descargador MP3: el audio de muchos vídeos a la vez',
+                             'desc': 'Extraiga MP3 de muchos vídeos públicos a la vez. Mezcle YouTube, TikTok, '
+                                     'Instagram y más, hasta 33 enlaces, en un ZIP.',
+                             'h1': 'Descargador MP3 para <span class="m">muchos enlaces a la vez</span>',
+                             'lead': 'Elija Audio (MP3) y pegue una lista de vídeos públicos. El sonido se guarda '
+                                     'como MP3, hasta 33 enlaces a la vez, en un ZIP. Puede mezclar YouTube, '
+                                     'TikTok, Instagram, Facebook, X, Vimeo y Dailymotion en la misma lista.',
+                             'crumb': 'Descargador MP3',
+                             'tool': True,
+                             'howto': [('Copie los enlaces de los vídeos',
+                                        'Copie direcciones de vídeos públicos de YouTube, TikTok u otra red '
+                                        'compatible.'),
+                                       ('Elija Audio (MP3)',
+                                        'Añada cada enlace o pegue una lista en un campo. Ponga el formato en '
+                                        'Audio (MP3).'),
+                                       ('Descargue un ZIP',
+                                        'Pulse Descargar. El navegador guarda un ZIP con los MP3 que '
+                                        'funcionaron.')],
+                             'sections': [['Audio en lote, no una conversión cada vez',
+                                           'Las páginas de “YouTube a MP3” de un solo enlace le hacen repetir los '
+                                           'mismos pasos en cada dirección. Esta es un descargador MP3 masivo: '
+                                           'añade muchos enlaces públicos, pulsa Descargar una vez y obtiene un '
+                                           'ZIP de archivos MP3. Un enlace sin sonido, privado o más largo que su '
+                                           'plan queda en failures.txt; el resto sí termina.',
+                                           'El control de formato es el mismo que en la página de inicio. Audio '
+                                           '(MP3) indica al servidor que conserve el sonido y descarte la imagen. '
+                                           'Funciona con vídeos públicos de las redes anteriores. No desbloquea '
+                                           'audio de pago, solo para miembros o privado. No descarga pódcasts ni '
+                                           'tiendas de música que exigen iniciar sesión.'],
+                                          ['Cuándo usar Auto en su lugar',
+                                           'Si la lista mezcla vídeos y publicaciones con fotos, deje Auto. Auto '
+                                           'guarda los vídeos como MP4 (o imágenes si son fotos). El modo MP3 '
+                                           'omite las imágenes fijas, así que una foto de Flickr o Instagram en un '
+                                           'lote MP3 no genera un archivo de imagen.',
+                                           'Relacionado: <a href="/youtube-to-mp3/">YouTube a MP3</a>, <a '
+                                           'href="/tiktok-to-mp3/">TikTok a MP3</a>, <a '
+                                           'href="/limits/">límites</a>, <a href="/">descargador de vídeo '
+                                           'masivo</a>.']],
+                             'faq': [('¿Qué sitios puedo usar para MP3?',
+                                      'Vídeos públicos de YouTube, TikTok, Instagram, Facebook, X, Vimeo, '
+                                      'Dailymotion y otras redes que este descargador puede leer. Mézclelos en una '
+                                      'sola lista.'),
+                                     ('¿Qué calidad tiene el MP3?',
+                                      'El servidor extrae el audio como MP3 a 192 kbps.'),
+                                     ('¿Puedo convertir 33 enlaces de YouTube a la vez?',
+                                      'Sí, en la página gratuita. Premium permite 100 enlaces a la vez, con 500 '
+                                      'enlaces al mes de calendario para una cuenta iniciada.'),
+                                     ('¿Por qué se omitió una publicación de foto?',
+                                      'Audio (MP3) conserva el sonido y omite las imágenes fijas. Use Auto si la '
+                                      'lista incluye fotos.')]},
+        '/youtube-to-mp3/': {'title': 'YouTube a MP3: convertir muchos vídeos a la vez',
+                             'desc': 'Convierta muchos vídeos públicos de YouTube a MP3 a la vez. Pegue hasta 33 '
+                                     'enlaces, o mezcle TikTok y otros, y guarde un ZIP.',
+                             'h1': 'YouTube a MP3 para <span class="m">una lista entera a la vez</span>',
+                             'lead': 'Pegue una lista de enlaces públicos de YouTube o Shorts, elija Audio (MP3) y '
+                                     'guarde un ZIP de archivos de sonido. También puede añadir vídeos públicos de '
+                                     'TikTok o Instagram en el mismo lote.',
+                             'crumb': 'YouTube a MP3',
+                             'tool': True,
+                             'howto': [('Copie cada enlace público',
+                                        'Copie una dirección watch, youtu.be o Shorts de cada vídeo público.'),
+                                       ('Elija Audio (MP3)',
+                                        'Añada hasta 33 enlaces, o mezcle otras redes, y ponga el formato en Audio '
+                                        '(MP3).'),
+                                       ('Descargue el ZIP',
+                                        'Pulse Descargar. El sonido se guarda como MP3 a 192 kbps en un solo '
+                                        'archivo ZIP.')],
+                             'sections': [['Una lista de enlaces de YouTube, un ZIP de MP3',
+                                           'Copie cada enlace watch o Shorts (youtube.com/watch, youtu.be o '
+                                           'youtube.com/shorts). Pulse Añadir enlace, o pegue varias direcciones '
+                                           'en un campo y se dividirán en filas. Ponga el formato en Audio (MP3) y '
+                                           'pulse Descargar. Se descarta la imagen; el sonido se guarda como MP3 a '
+                                           '192 kbps.',
+                                           'Los vídeos solo para miembros, los privados y los de edad restringida '
+                                           'que exigen iniciar sesión en Google no se pueden convertir aquí. El '
+                                           'sitio nunca inicia sesión en YouTube. Un vídeo más largo que su plan '
+                                           'se rechaza solo en esa fila.'],
+                                          ['No solo YouTube',
+                                           'A diferencia de un convertidor solo para YouTube, este descargador '
+                                           'puede incluir enlaces de TikTok, Instagram o Vimeo en el mismo lote '
+                                           'MP3. Ese es el diseño masivo y multi-red: una lista, un ZIP. Si '
+                                           'también quiere las imágenes o los MP4, use el <a '
+                                           'href="/youtube-downloader/">descargador de vídeos de YouTube</a> con '
+                                           'Auto o Vídeo (MP4).',
+                                           'Relacionado: <a href="/mp3-downloader/">descargador MP3</a>, <a '
+                                           'href="/how-to/youtube/">guía masiva de YouTube</a>, <a '
+                                           'href="/troubleshooting/">errores de descarga</a>.']],
+                             'faq': [('¿Qué calidad tiene el MP3?',
+                                      '192 kbps, a partir de la pista de sonido pública del vídeo.'),
+                                     ('¿Un enlace de lista de reproducción convierte todos los vídeos?',
+                                      'No. Si el enlace es un vídeo dentro de una lista, solo se convierte ese '
+                                      'vídeo. Copie cada vídeo que quiera, hasta 33 en la página gratuita.'),
+                                     ('¿Puedo mezclar TikTok o Instagram en el mismo ZIP de MP3?',
+                                      'Sí. Pegue ambos y elija Audio (MP3).'),
+                                     ('¿Por qué falló un vídeo?',
+                                      'Puede ser privado, solo para miembros, de edad restringida o más largo que '
+                                      'su plan. Lea esa fila y failures.txt.')]},
+        '/tiktok-to-mp3/': {'title': 'TikTok a MP3: el audio de muchos vídeos a la vez',
+                            'desc': 'Guarde el sonido de muchos vídeos públicos de TikTok como MP3 a la vez. Pegue '
+                                    'hasta 33 enlaces, o mezcle otras redes, en un ZIP.',
+                            'h1': 'TikTok a MP3 para <span class="m">muchos vídeos a la vez</span>',
+                            'lead': 'Pegue enlaces de vídeos públicos de TikTok, elija Audio (MP3) y guarde el '
+                                    'sonido a 192 kbps en un ZIP. Puede mezclar YouTube u otras redes en el mismo '
+                                    'lote. No es una página solo para TikTok.',
+                            'crumb': 'TikTok a MP3',
+                            'tool': True,
+                            'howto': [('Copie cada vídeo público',
+                                       'En la app, toque Compartir y luego Copiar enlace. También vale un enlace '
+                                       'corto vm.tiktok.com.'),
+                                      ('Elija Audio (MP3)',
+                                       'Pegue hasta 33 enlaces en el descargador o en la página de inicio y ponga '
+                                       'el formato en Audio (MP3).'),
+                                      ('Descargue el ZIP',
+                                       'Pulse Descargar y deje la pestaña abierta hasta que el navegador guarde el '
+                                       'ZIP.')],
+                            'sections': [['Muchos enlaces de TikTok, un ZIP de MP3',
+                                          'Abra el <a href="/tiktok-to-mp3/">convertidor de TikTok a MP3</a> o la '
+                                          '<a href="/">página de inicio</a>, pegue hasta 33 enlaces y elija Audio '
+                                          '(MP3). El sonido se guarda a 192 kbps. Las presentaciones de fotos se '
+                                          'omiten en este modo; para ellas use Auto en el <a '
+                                          'href="/tiktok-photo-downloader/">descargador de fotos de TikTok</a>.',
+                                          'Una página solo para TikTok le haría repetir el mismo paso en cada '
+                                          'dirección. Aquí la lista es el trabajo, y una fila fallida no detiene '
+                                          'el resto. Las Stories de TikTok no se admiten, porque el sitio no '
+                                          'inicia sesión.'],
+                                         ['Mezclar redes y límites',
+                                          'Puede añadir YouTube, Instagram u otras redes al mismo ZIP de MP3. En '
+                                          'la página gratuita: 33 enlaces y unos 10 minutos por vídeo. Premium (28 '
+                                          '$ al mes o 120 $ al año) permite 100 enlaces, unos 60 minutos y 500 '
+                                          'enlaces al mes de calendario con una cuenta iniciada.',
+                                          'Relacionado: <a href="/tiktok-downloader/">descargador de vídeos de '
+                                          'TikTok</a>, <a href="/mp3-downloader/">descargador MP3</a>, <a '
+                                          'href="/how-to/tiktok/">guía masiva de TikTok</a>, <a '
+                                          'href="/compare-downloaders/">en qué se diferencia de las herramientas '
+                                          'de un solo enlace</a>.']],
+                            'faq': [('¿Es una página solo para TikTok?',
+                                     'No. TikTok es una de doce redes, y puede mezclarlas en un mismo lote MP3.'),
+                                    ('¿Qué calidad tiene el MP3?',
+                                     '192 kbps, a partir de la pista pública del vídeo.'),
+                                    ('¿Puedo mezclar enlaces de YouTube?',
+                                     'Sí. Pegue ambos y elija Audio (MP3); obtendrá un solo ZIP.'),
+                                    ('¿Qué ocurre con una presentación de fotos?',
+                                     'El modo MP3 omite las imágenes fijas. Use Auto en la página de fotos de '
+                                     'TikTok.')]},
+        '/vimeo-to-mp3/': {'title': 'Vimeo a MP3: el audio de muchos vídeos a la vez',
+                           'desc': 'Convierta vídeos públicos de Vimeo a MP3 a 192 kbps. Pegue hasta 33 enlaces y '
+                                   'guarde el sonido en un ZIP.',
+                           'h1': 'Vimeo a MP3 para <span class="m">una lista de vídeos públicos</span>',
+                           'lead': 'Pegue enlaces públicos de Vimeo, elija Audio (MP3) y guarde el sonido a 192 '
+                                   'kbps en un ZIP. Los vídeos privados o con contraseña se omiten, porque el '
+                                   'sitio no inicia sesión. YouTube puede ir en la misma lista.',
+                           'crumb': 'Vimeo a MP3',
+                           'tool': True,
+                           'howto': [('Copie cada enlace público de Vimeo',
+                                      'Abra el vídeo público y copie la dirección de vimeo.com.'),
+                                     ('Elija Audio (MP3)',
+                                      'Pegue hasta 33 enlaces y ponga el formato en Audio (MP3). Puede mezclar '
+                                      'otras redes.'),
+                                     ('Descargue el ZIP',
+                                      'Pulse Descargar. Cada vídeo público se convierte en un MP3 a 192 kbps.')],
+                           'sections': [['Solo el sonido, de vídeos públicos de Vimeo',
+                                         'Esta página extrae la pista de sonido de vídeos públicos de Vimeo y la '
+                                         'guarda como MP3 a 192 kbps. No exporta una imagen fija. Auto o Vídeo '
+                                         '(MP4) en el <a href="/vimeo-downloader/">descargador de Vimeo</a> '
+                                         'conserva la imagen si la necesita.',
+                                         'El recuadro es la misma herramienta masiva. Puede mezclar enlaces de '
+                                         'Vimeo con YouTube u otras redes en un lote MP3, hasta 33 en la página '
+                                         'gratuita. El sitio no inicia sesión en Vimeo, así que los vídeos '
+                                         'privados o con contraseña no se pueden guardar.'],
+                                        ['Límites y errores',
+                                         'Un vídeo más largo que su plan (unos 10 minutos en la página gratuita, '
+                                         'unos 60 con Premium) se rechaza solo en esa fila. Si Vimeo pide iniciar '
+                                         'sesión o una contraseña, esa fila muestra el motivo y queda en '
+                                         'failures.txt; el resto del lote sigue. Conserva el ZIP; las copias del '
+                                         'servidor se eliminan al cabo de una hora aproximadamente.',
+                                         'Relacionado: <a href="/vimeo-downloader/">vídeos de Vimeo</a>, <a '
+                                         'href="/mp3-downloader/">descargador MP3</a>, <a '
+                                         'href="/how-to/vimeo/">guía masiva de Vimeo</a>.']],
+                           'faq': [('¿Qué calidad tiene el MP3?',
+                                    '192 kbps, a partir de la pista pública del vídeo.'),
+                                   ('¿Puedo convertir un vídeo privado o con contraseña?',
+                                    'No. No hay modo de vídeo privado ni inicio de sesión en Vimeo.'),
+                                   ('¿Hay exportación de una imagen fija?',
+                                    'No. Esta página guarda solo el sonido como MP3. Use Auto o MP4 si quiere el '
+                                    'vídeo.'),
+                                   ('¿Puedo mezclar YouTube en el mismo ZIP de MP3?',
+                                    'Sí. Pegue ambos y elija Audio (MP3).')]},
+        '/instagram-to-mp3/': {'title': 'Instagram a MP3: el audio de Reels y vídeos',
+                               'desc': 'Guarde el sonido de Reels y vídeos públicos de Instagram como MP3 a 192 '
+                                       'kbps. Pegue hasta 33 enlaces y descargue un ZIP.',
+                               'h1': 'Instagram a MP3 para <span class="m">Reels y vídeos públicos</span>',
+                               'lead': 'Pegue Reels o publicaciones de vídeo públicos, elija Audio (MP3) y guarde '
+                                       'el sonido a 192 kbps en un ZIP. Las fotos se omiten en este modo. El sitio '
+                                       'no inicia sesión, así que no convierte Stories ni Highlights.',
+                               'crumb': 'Instagram a MP3',
+                               'tool': True,
+                               'howto': [('Copie cada Reel o vídeo público',
+                                          'En la app, toque el avión de papel o los tres puntos y elija Copiar '
+                                          'enlace.'),
+                                         ('Elija Audio (MP3)',
+                                          'Pegue hasta 33 enlaces y ponga el formato en Audio (MP3). Las fotos se '
+                                          'omitirán.'),
+                                         ('Descargue el ZIP',
+                                          'Pulse Descargar. Cada vídeo público se convierte en un MP3 a 192 '
+                                          'kbps.')],
+                               'sections': [['Sonido de Reels y publicaciones de vídeo públicos',
+                                             'Audio (MP3) extrae la pista de un Reel o un vídeo público y la '
+                                             'guarda a 192 kbps. Omite las fotos y las diapositivas fijas de un '
+                                             'carrusel. Si la lista también incluye fotos, use Auto en el <a '
+                                             'href="/instagram-downloader/">descargador de Instagram</a> o en la '
+                                             'página de <a href="/instagram-photo-downloader/">fotos</a>.',
+                                             'Puede mezclar Reels con vídeos de YouTube o TikTok en el mismo lote '
+                                             'MP3, hasta 33 en la página gratuita. El sitio no inicia sesión en '
+                                             'Instagram. Stories, Highlights y cuentas privadas no se convierten.'],
+                                            ['Límites y errores',
+                                             'Si Instagram limita las solicitudes, esa fila muestra el motivo; '
+                                             'espere unos minutos y reintente solo los enlaces fallidos. Un vídeo '
+                                             'más largo que su plan se rechaza en esa fila. El resto del lote '
+                                             'sigue. Conserva el ZIP; las copias del servidor se eliminan al cabo '
+                                             'de una hora aproximadamente.',
+                                             'Relacionado: <a href="/instagram-reels-downloader/">Reels</a>, <a '
+                                             'href="/mp3-downloader/">descargador MP3</a>, <a '
+                                             'href="/how-to/instagram/">guía masiva de Instagram</a>.']],
+                               'faq': [('¿Qué calidad tiene el MP3?',
+                                        '192 kbps, a partir de la pista pública del Reel o del vídeo.'),
+                                       ('¿Puedo convertir Stories o Highlights?',
+                                        'No. El sitio no inicia sesión en Instagram, así que se omiten.'),
+                                       ('¿Qué ocurre con una foto o un carrusel?',
+                                        'El modo MP3 omite las imágenes fijas. Use Auto para guardar las '
+                                        'diapositivas.'),
+                                       ('¿Puedo mezclar YouTube en el mismo ZIP?',
+                                        'Sí. Pegue ambos y elija Audio (MP3).')]},
+        '/facebook-to-mp3/': {'title': 'Facebook a MP3: el audio de vídeos públicos',
+                              'desc': 'Guarde el sonido de vídeos públicos de Facebook como MP3 a 192 kbps. Pegue '
+                                      'hasta 33 enlaces y descargue un ZIP. Sin iniciar sesión.',
+                              'h1': 'Facebook a MP3 para <span class="m">vídeos públicos</span>',
+                              'lead': 'Pegue vídeos públicos de Facebook, elija Audio (MP3) y guarde el sonido a '
+                                      '192 kbps en un ZIP. El sitio no inicia sesión, así que los vídeos solo para '
+                                      'amigos o de un grupo cerrado se omiten. Puede mezclar YouTube en la misma '
+                                      'lista.',
+                              'crumb': 'Facebook a MP3',
+                              'tool': True,
+                              'howto': [('Copie cada vídeo público',
+                                         'Use Compartir en un vídeo que cualquiera pueda abrir y luego Copiar '
+                                         'enlace (facebook.com o fb.watch).'),
+                                        ('Elija Audio (MP3)',
+                                         'Pegue hasta 33 enlaces, mezclados con otras redes si quiere, y ponga '
+                                         'MP3.'),
+                                        ('Descargue el ZIP',
+                                         'Cada vídeo público se convierte en un MP3 a 192 kbps en un solo '
+                                         'archivo.')],
+                              'sections': [['Sonido de vídeos públicos de Facebook',
+                                            'Audio (MP3) extrae la pista de un vídeo público de Facebook y la '
+                                            'guarda a 192 kbps. Omite las publicaciones de fotos; para ellas use '
+                                            'Auto en el <a href="/facebook-photo-downloader/">descargador de fotos '
+                                            'de Facebook</a>.',
+                                            'El recuadro es la misma herramienta que el <a '
+                                            'href="/facebook-downloader/">descargador de Facebook</a>. Puede '
+                                            'mezclar enlaces de vídeo de Facebook con YouTube u otras redes en un '
+                                            'lote MP3, hasta 33 en la página gratuita. El sitio nunca inicia '
+                                            'sesión en Facebook, así que no se pueden guardar vídeos solo para '
+                                            'amigos, de grupos privados ni publicaciones que solo aparecen tras '
+                                            'iniciar sesión.'],
+                                           ['Límites y errores',
+                                            'Facebook a menudo rechaza visitas desde una dirección de centro de '
+                                            'datos. Cuando ocurre, la fila muestra el motivo, la dirección queda '
+                                            'en failures.txt y el resto del lote sigue. La página gratuita limita '
+                                            'cada vídeo a unos 10 minutos. Premium permite unos 60 minutos. '
+                                            'Conserva el ZIP; las copias del servidor se eliminan al cabo de una '
+                                            'hora aproximadamente.',
+                                            'Relacionado: <a href="/facebook-downloader/">vídeos de Facebook</a>, '
+                                            '<a href="/facebook-photo-downloader/">fotos de Facebook</a>, <a '
+                                            'href="/mp3-downloader/">descargador MP3</a>, <a '
+                                            'href="/how-to/facebook/">guía masiva de Facebook</a>.']],
+                              'faq': [('¿Qué calidad tiene el MP3?',
+                                       '192 kbps, a partir de la pista de sonido pública del vídeo.'),
+                                      ('¿Puedo convertir un vídeo privado de Facebook?',
+                                       'No. No hay modo de vídeo privado ni inicio de sesión en Facebook.'),
+                                      ('¿Y las publicaciones de fotos?',
+                                       'El modo MP3 omite las imágenes. Use Auto en la página de fotos de '
+                                       'Facebook.'),
+                                      ('¿Puedo mezclar Facebook y YouTube en un ZIP de MP3?',
+                                       'Sí. Pegue ambos y elija Audio (MP3).')]},
+        '/facebook-photo-downloader/': {'title': 'Descargar fotos de Facebook, en lote y públicas',
+                                        'desc': 'Descargue publicaciones de fotos públicas de Facebook en lote. '
+                                                'Pegue hasta 33 enlaces y guarde las imágenes en un ZIP, sin '
+                                                'iniciar sesión.',
+                                        'h1': 'Descargador de fotos de Facebook para <span class="m">imágenes '
+                                              'públicas</span>',
+                                        'lead': 'Pegue publicaciones de fotos públicas de Facebook y guarde las '
+                                                'imágenes en un ZIP, hasta 33 enlaces. Puede mezclarlas con vídeos '
+                                                'u otras redes. El sitio no inicia sesión.',
+                                        'crumb': 'Fotos de Facebook',
+                                        'tool': True,
+                                        'howto': [('Copie cada publicación de foto pública',
+                                                   'Abra la foto pública y copie el enlace (Compartir y Copiar '
+                                                   'enlace, o la barra: facebook.com).'),
+                                                  ('Añada hasta 33 enlaces',
+                                                   'Péguelos en el descargador o en la página de inicio. Puede '
+                                                   'mezclar otras redes. Deje Auto.'),
+                                                  ('Descargue el ZIP',
+                                                   'Pulse Descargar. Cada foto pública se guarda como imagen en un '
+                                                   'ZIP.')],
+                                        'sections': [['Publicaciones de fotos públicas, un ZIP',
+                                                      'Esta página guarda las publicaciones de fotos públicas de '
+                                                      'Facebook como imágenes. Deje Auto, para que las fotos sigan '
+                                                      'siendo fotos. Si un enlace es un vídeo, Auto lo guarda como '
+                                                      'MP4; el modo Audio (MP3) omite las imágenes, así que no lo '
+                                                      'use en un lote de fotos.',
+                                                      'El recuadro es la misma herramienta masiva que el <a '
+                                                      'href="/facebook-downloader/">descargador de Facebook</a>. '
+                                                      'Puede mezclar fotos de Facebook con Instagram, Flickr u '
+                                                      'otras redes, hasta 33 en la página gratuita.'],
+                                                     ['Cómo copiar el enlace',
+                                                      'Abra la publicación pública y copie la dirección. En la '
+                                                      'app, use Compartir y Copiar enlace. Compruebe el enlace en '
+                                                      'una ventana privada: si Facebook pide iniciar sesión, este '
+                                                      'sitio tampoco puede abrirla. Las publicaciones solo para '
+                                                      'amigos o de un grupo cerrado se omiten.'],
+                                                     ['Lo que esta página no hace',
+                                                      'No inicia sesión en Facebook. No abre álbumes completos ni '
+                                                      'un perfil a partir de un solo enlace: copie cada '
+                                                      'publicación que quiera. No entrega una copia SD y una HD de '
+                                                      'un vídeo; de un vídeo público guarda un solo archivo, el '
+                                                      'mejor, en HD si existe.',
+                                                      'Relacionado: <a href="/facebook-downloader/">vídeos de '
+                                                      'Facebook</a>, <a href="/facebook-to-mp3/">Facebook a '
+                                                      'MP3</a>, <a href="/how-to/facebook/">guía masiva de '
+                                                      'Facebook</a>.']],
+                                        'faq': [('¿Hace falta una cuenta de Facebook?',
+                                                 'No. Solo se guardan las fotos que se abren sin iniciar sesión.'),
+                                                ('¿Puedo descargar un álbum entero con un enlace?',
+                                                 'No. Añada el enlace de cada publicación pública, hasta 33 en la '
+                                                 'página gratuita.'),
+                                                ('¿Puedo mezclar vídeos o Instagram en el mismo ZIP?',
+                                                 'Sí. Deje Auto para que las fotos sigan siendo imágenes y los '
+                                                 'vídeos, MP4.'),
+                                                ('¿Por qué se omitió una foto?',
+                                                 'Puede ser solo para amigos, de un grupo cerrado o exigir inicio '
+                                                 'de sesión. Lea esa fila y failures.txt.')]},
+        '/reddit-image-downloader/': {'title': 'Descargar imágenes de Reddit y de galerías',
+                                      'desc': 'Descargue imágenes públicas de Reddit y diapositivas de galerías en '
+                                              'lote. Pegue hasta 33 enlaces de publicaciones y guárdelas en un '
+                                              'ZIP.',
+                                      'h1': 'Descargador de imágenes de Reddit para <span class="m">publicaciones '
+                                            'y galerías</span>',
+                                      'lead': 'Guarde imágenes públicas de Reddit y cada elemento de una galería '
+                                              'en un ZIP, hasta 33 enlaces, sin iniciar sesión. Las publicaciones '
+                                              'solo de texto no tienen archivo. Puede mezclar YouTube o Imgur en '
+                                              'la misma lista.',
+                                      'crumb': 'Imágenes de Reddit',
+                                      'tool': True,
+                                      'howto': [('Copie cada publicación pública',
+                                                 'Abra la publicación y copie la dirección de reddit.com (o el '
+                                                 'enlace corto que muestre Reddit).'),
+                                                ('Pegue hasta 33 enlaces',
+                                                 'Puede mezclar galerías, fotos sueltas y otras redes. Deje Auto.'),
+                                                ('Descargue el ZIP',
+                                                 'Cada imagen pública y cada diapositiva de galería se guarda como '
+                                                 'archivo propio.')],
+                                      'sections': [['Imágenes y galerías, no publicaciones de texto',
+                                                    'Esta página guarda las imágenes de publicaciones públicas de '
+                                                    'Reddit. Una galería se guarda como un archivo por elemento, '
+                                                    'en orden, si deja Auto. Una publicación solo de texto no '
+                                                    'produce archivo y esa fila acaba en failures.txt; el resto '
+                                                    'del lote sigue.',
+                                                    'El recuadro es la misma herramienta que el <a '
+                                                    'href="/reddit-downloader/">descargador de Reddit</a>. Puede '
+                                                    'mezclar imágenes de Reddit con Imgur, Flickr o vídeos de '
+                                                    'YouTube, hasta 33 en la página gratuita. No hace falta una '
+                                                    'cuenta de Reddit.'],
+                                                   ['Lo que esta página no hace',
+                                                    'No inicia sesión en Reddit. No recorre un subreddit entero ni '
+                                                    'guarda los comentarios. Si una publicación es privada, se '
+                                                    'eliminó o Reddit pide iniciar sesión, esa fila muestra el '
+                                                    'motivo.',
+                                                    'Relacionado: <a href="/reddit-downloader/">vídeos de '
+                                                    'Reddit</a>, <a href="/how-to/reddit/">guía masiva de '
+                                                    'Reddit</a>, <a href="/troubleshooting/">errores de '
+                                                    'descarga</a>.']],
+                                      'faq': [('¿Hace falta una cuenta de Reddit?',
+                                               'No. Solo se guardan las publicaciones que se abren sin iniciar '
+                                               'sesión.'),
+                                              ('¿Qué ocurre con una galería?',
+                                               'Cada imagen o vídeo de la galería pública se guarda como archivo '
+                                               'propio, en orden.'),
+                                              ('¿Y si la publicación es solo texto?',
+                                               'No hay archivo que guardar. Esa fila acaba en failures.txt; el '
+                                               'resto termina.'),
+                                              ('¿Puedo mezclar Imgur o YouTube?',
+                                               'Sí. Deje Auto para que cada tipo de archivo se conserve bien, en '
+                                               'un ZIP.')]},
+        '/pinterest-video-downloader/': {'title': 'Descargar vídeos de Pinterest: pines de vídeo',
+                                         'desc': 'Descargue pines de vídeo públicos de Pinterest en lote. Pegue '
+                                                 'hasta 33 enlaces de pines y guarde los vídeos como MP4 en un '
+                                                 'ZIP.',
+                                         'h1': 'Descargador de vídeos de Pinterest para <span class="m">pines de '
+                                               'vídeo públicos</span>',
+                                         'lead': 'Pegue pines de vídeo públicos de Pinterest y guárdelos como MP4 '
+                                                 'en un ZIP, hasta 33 enlaces. Un enlace de tablero o de perfil no '
+                                                 'descarga todos los pines. Puede mezclar YouTube u otras redes.',
+                                         'crumb': 'Vídeos de Pinterest',
+                                         'tool': True,
+                                         'howto': [('Copie el enlace de cada pin de vídeo',
+                                                    'Abra el pin público y copie su dirección, no la del tablero '
+                                                    'ni la del perfil.'),
+                                                   ('Añada hasta 33 enlaces',
+                                                    'Péguelos en el descargador. Puede mezclar otras redes. Deje '
+                                                    'Auto o Vídeo (MP4).'),
+                                                   ('Descargue el ZIP',
+                                                    'Cada pin de vídeo público se guarda como MP4 en un solo '
+                                                    'ZIP.')],
+                                         'sections': [['Pines de vídeo, no un tablero entero',
+                                                       'Esta página guarda pines de vídeo públicos como MP4. Deje '
+                                                       'Auto o elija Vídeo (MP4). Si elige Audio (MP3), se guarda '
+                                                       'solo el sonido a 192 kbps. Un tablero, un perfil o una '
+                                                       'búsqueda no se recorren: copie cada pin que quiera, hasta '
+                                                       '33 en la página gratuita.',
+                                                       'El recuadro es la misma herramienta que el <a '
+                                                       'href="/pinterest-downloader/">descargador de '
+                                                       'Pinterest</a>. Puede mezclar pines de vídeo con pines de '
+                                                       'foto, Flickr o YouTube en el mismo ZIP.'],
+                                                      ['Lo que esta página no hace',
+                                                       'No inicia sesión en Pinterest. Si Pinterest pide iniciar '
+                                                       'sesión para ver el pin, este sitio tampoco lo abre. '
+                                                       '“Público” no es un permiso para volver a publicar. '
+                                                       'Descargue solo lo que tenga derecho a guardar.',
+                                                       'Relacionado: <a href="/pinterest-downloader/">descargador '
+                                                       'de Pinterest</a>, <a href="/how-to/pinterest/">guía masiva '
+                                                       'de Pinterest</a>, <a href="/terms/">términos</a>.']],
+                                         'faq': [('¿Puedo descargar un tablero entero con un enlace?',
+                                                  'No. Añada el enlace de cada pin público, hasta 33 en la página '
+                                                  'gratuita.'),
+                                                 ('¿Los pines de foto también valen?',
+                                                  'Sí, si deja Auto. Esta página está pensada para pines de vídeo; '
+                                                  'las fotos se guardan como imágenes.'),
+                                                 ('¿Puedo guardar solo el sonido de un pin de vídeo?',
+                                                  'Sí. Elija Audio (MP3); el sonido se guarda a 192 kbps.'),
+                                                 ('¿Por qué se omitió un pin?',
+                                                  'Puede ser privado, haberse eliminado o ser un enlace de '
+                                                  'tablero. Lea esa fila y failures.txt.')]},
+        '/twitter-photo-downloader/': {'title': 'Descargar fotos de X (Twitter) de posts públicos',
+                                       'desc': 'Descargue imágenes de posts públicos de X (Twitter) en lote. Pegue '
+                                               'hasta 33 enlaces y guarde las fotos en un ZIP.',
+                                       'h1': 'Descargador de fotos de X para <span class="m">posts públicos</span>',
+                                       'lead': 'Guarde las imágenes de posts públicos de X (Twitter) en un ZIP, '
+                                               'hasta 33 enlaces. Si un post tiene varias imágenes, cada una se '
+                                               'guarda como archivo propio. Valen x.com y twitter.com. El sitio no '
+                                               'inicia sesión.',
+                                       'crumb': 'Fotos de X',
+                                       'tool': True,
+                                       'howto': [('Copie cada post público',
+                                                  'En la app, toque Compartir y luego Copiar enlace, o copie la '
+                                                  'dirección de x.com o twitter.com.'),
+                                                 ('Pegue hasta 33 enlaces',
+                                                  'Puede mezclar fotos, vídeos y otras redes. Deje Auto.'),
+                                                 ('Descargue el ZIP',
+                                                  'Cada imagen pública se guarda como archivo propio en un solo '
+                                                  'ZIP.')],
+                                       'sections': [['Imágenes de posts públicos',
+                                                     'Esta página guarda las imágenes de posts públicos de X. Si '
+                                                     'un post tiene varias fotos, cada una se convierte en un '
+                                                     'archivo, en orden, si deja Auto. Un vídeo del mismo post se '
+                                                     'guarda como MP4. El modo Audio (MP3) omite las imágenes '
+                                                     'fijas.',
+                                                     'El recuadro es la misma herramienta que el <a '
+                                                     'href="/twitter-downloader/">descargador de X</a>. Valen las '
+                                                     'direcciones de x.com y de twitter.com. Puede mezclar posts '
+                                                     'de X con Instagram o Reddit, hasta 33 en la página gratuita. '
+                                                     'Un hilo o un perfil no se recorre por completo: copie cada '
+                                                     'post que quiera.'],
+                                                    ['Lo que esta página no hace',
+                                                     'No inicia sesión. No abre cuentas protegidas. No descarga un '
+                                                     'perfil ni un hilo entero a partir de un solo enlace. Si un '
+                                                     'navegador sin cuenta no abre el post, este descargador '
+                                                     'tampoco puede.',
+                                                     'Relacionado: <a href="/twitter-downloader/">vídeos de X</a>, '
+                                                     '<a href="/how-to/x/">guía masiva de X</a>, <a '
+                                                     'href="/troubleshooting/">errores de descarga</a>.']],
+                                       'faq': [('¿Valen los enlaces de x.com y de twitter.com?',
+                                                'Sí. Ambos apuntan al mismo post público y se aceptan.'),
+                                               ('¿Y si un post tiene varias imágenes?',
+                                                'Cada imagen pública se guarda como archivo propio en el ZIP.'),
+                                               ('¿Puedo descargar una cuenta protegida?',
+                                                'No. El sitio no inicia sesión, así que solo se guardan los posts '
+                                                'que se abren sin cuenta.'),
+                                               ('¿Puedo mezclar Instagram o Reddit?',
+                                                'Sí. Deje Auto para que las fotos sigan siendo imágenes, en un '
+                                                'ZIP.')]},
+        '/tiktok-photo-downloader/': {'title': 'Descargar fotos de TikTok: presentaciones públicas',
+                                      'desc': 'Descargue presentaciones de fotos públicas de TikTok en lote. Pegue '
+                                              'hasta 33 enlaces y guarde cada imagen en un ZIP.',
+                                      'h1': 'Descargador de fotos de TikTok para <span class="m">presentaciones '
+                                            'públicas</span>',
+                                      'lead': 'Guarde cada imagen de una publicación de fotos pública de TikTok. '
+                                              'Pegue hasta 33 enlaces y obtenga las diapositivas en un ZIP, solas '
+                                              'o mezcladas con vídeos.',
+                                      'crumb': 'Fotos de TikTok',
+                                      'tool': True,
+                                      'howto': [('Copie cada publicación de fotos',
+                                                 'Toque Compartir y luego Copiar enlace. Los enlaces cortos '
+                                                 'vm.tiktok.com también valen.'),
+                                                ('Pegue hasta 33 enlaces',
+                                                 'Las publicaciones de fotos pueden compartir lote con vídeos de '
+                                                 'TikTok u otras redes.'),
+                                                ('Descargue el ZIP',
+                                                 'Deje Auto para que cada diapositiva pública se conserve como '
+                                                 'imagen.')],
+                                      'sections': [['Publicaciones de fotos, diapositiva a diapositiva',
+                                                    'Algunas publicaciones públicas de TikTok son presentaciones '
+                                                    'de fotos, no vídeos. Esta página guarda cada imagen como '
+                                                    'archivo propio, en el orden de la presentación, cuando TikTok '
+                                                    'muestra la publicación sin iniciar sesión. Deje Auto. Audio '
+                                                    '(MP3) omite las imágenes fijas, así que no es el formato '
+                                                    'adecuado para una publicación de fotos.',
+                                                    'El recuadro es la misma herramienta masiva que el <a '
+                                                    'href="/tiktok-downloader/">descargador de TikTok</a>. Puede '
+                                                    'mezclar publicaciones de fotos con vídeos habituales de '
+                                                    'TikTok, o con Instagram y YouTube, hasta 33 en la página '
+                                                    'gratuita. Los enlaces cortos vm.tiktok.com funcionan igual '
+                                                    'que las direcciones completas.'],
+                                                   ['Lo que esta página no hace',
+                                                    'No inicia sesión en TikTok. Las publicaciones privadas y las '
+                                                    'eliminadas se omiten. No descarga un perfil entero. Si TikTok '
+                                                    'oculta una presentación hasta que inicie sesión, esa fila '
+                                                    'muestra el motivo y queda en failures.txt; las demás sí '
+                                                    'terminan.',
+                                                    'Relacionado: <a href="/tiktok-downloader/">vídeos de '
+                                                    'TikTok</a>, <a href="/tiktok-to-mp3/">TikTok a MP3</a>, <a '
+                                                    'href="/how-to/tiktok/">guía masiva de TikTok</a>.']],
+                                      'faq': [('¿Las diapositivas se guardan por separado?',
+                                               'Sí. Cada diapositiva pública se convierte en su propio archivo, en '
+                                               'orden.'),
+                                              ('¿Puedo mezclar publicaciones de fotos con vídeos de TikTok?',
+                                               'Sí. Deje Auto para que las imágenes sigan siendo fotos y los '
+                                               'vídeos, MP4.'),
+                                              ('¿Valen los enlaces cortos vm.tiktok.com?',
+                                               'Sí. Se aceptan tanto los enlaces cortos como los completos.'),
+                                              ('¿Puedo usar Audio (MP3) en una publicación de fotos?',
+                                               'No. El modo MP3 omite las imágenes fijas. Use Auto para las '
+                                               'presentaciones de fotos.')]}},
+ 'pt': {'/instagram-reels-downloader/': {'title': 'Baixar Reels do Instagram: muitos de uma vez',
+                                         'desc': 'Baixe Reels públicos do Instagram em lote. Cole até 33 links e '
+                                                 'grave cada Reel como MP4 num ZIP, sem iniciar sessão.',
+                                         'h1': 'Downloader de Reels do Instagram para <span class="m">muitos Reels '
+                                               'de uma vez</span>',
+                                         'lead': 'Salve Reels públicos do Instagram às dezenas. Cole os links, '
+                                                 'pressione Download e obtenha cada Reel como MP4 num ZIP.',
+                                         'crumb': 'Reels do Instagram',
+                                         'howto': [('Copie o link do Reel',
+                                                    'No Instagram, abra o Reel, toque no avião ou nos três pontos '
+                                                    'e escolha Copiar link.'),
+                                                   ('Adicione até 33 links',
+                                                    'Você pode misturar Reels com fotos, carrosséis ou outras '
+                                                    'redes. Deixe Auto ou Vídeo (MP4).'),
+                                                   ('Baixe o ZIP',
+                                                    'Cada Reel público é gravado como MP4, até 720p na página '
+                                                    'gratuita.')],
+                                         'sections': [['O que você recebe',
+                                                       'Cada Reel é gravado como MP4, com um nome baseado na conta '
+                                                       'e na legenda, até 720p na página gratuita. O Premium '
+                                                       'permite 1080p. Se quiser só o som, escolha Áudio (MP3) a '
+                                                       '192 kbps.',
+                                                       'Links de publicações normais também valem: um vídeo é '
+                                                       'gravado como vídeo, uma foto como imagem e um carrossel '
+                                                       'slide a slide. Para fotos, veja o <a '
+                                                       'href="/instagram-photo-downloader/">downloader de '
+                                                       'fotos</a>.'],
+                                                      ['O que esta página não faz',
+                                                       'Não inicia sessão no Instagram. Não baixa Stories nem '
+                                                       'Highlights. Se o Instagram só mostra um Reel após o login, '
+                                                       'essa linha mostra o motivo e vai para failures.txt; o '
+                                                       'resto do lote continua.',
+                                                       'Relacionado: <a href="/instagram-downloader/">downloader '
+                                                       'do Instagram</a>, <a href="/instagram-to-mp3/">Instagram '
+                                                       'para MP3</a>, <a href="/how-to/instagram/">guia em '
+                                                       'lote</a>.']],
+                                         'faq': [('Quantos Reels posso baixar de uma vez?',
+                                                  'Até 33 nesta página, num ZIP.'),
+                                                 ('São gravados na qualidade máxima?',
+                                                  'Até 720p como MP4 na página gratuita. O Premium neste site '
+                                                  'permite até 1080p.'),
+                                                 ('Preciso de uma conta no Instagram?',
+                                                  'Não. Só Reels públicos são baixados, sem iniciar sessão.'),
+                                                 ('Posso gravar só o som de um Reel?',
+                                                  'Sim. Escolha Áudio (MP3) como formato.')],
+                                         'tool': True},
+        '/instagram-photo-downloader/': {'title': 'Baixar fotos do Instagram, incluindo carrosséis',
+                                         'desc': 'Baixe fotos públicas do Instagram e cada slide de um carrossel '
+                                                 'no tamanho máximo. Até 33 links e um ZIP.',
+                                         'h1': 'Downloader de fotos do Instagram, <span class="m">carrosséis '
+                                               'incluídos</span>',
+                                         'lead': 'Salve as fotos de publicações públicas do Instagram no tamanho '
+                                                 'máximo: uma imagem só ou cada slide de um carrossel, de muitas '
+                                                 'publicações de uma vez.',
+                                         'crumb': 'Fotos do Instagram',
+                                         'howto': [('Copie o link da publicação',
+                                                    'No Instagram, abra a publicação, toque no avião ou nos três '
+                                                    'pontos e escolha Copiar link.'),
+                                                   ('Adicione até 33 links',
+                                                    'Você pode misturar fotos com Reels ou outras redes. Deixe '
+                                                    'Auto; o modo MP3 ignora as fotos.'),
+                                                   ('Baixe o ZIP',
+                                                    'Cada foto é gravada no maior tamanho que o Instagram oferece. '
+                                                    'Um carrossel vira um arquivo por slide.')],
+                                         'sections': [['O que você recebe',
+                                                       'Cada foto é gravada no maior tamanho que o Instagram '
+                                                       'oferece para essa publicação. Um carrossel com vários '
+                                                       'slides dá um arquivo por slide, numerado em ordem, e os '
+                                                       'slides de vídeo são gravados como MP4 ao lado das fotos.',
+                                                       'Só publicações públicas podem ser baixadas. Esta página '
+                                                       'não inicia sessão no Instagram. Escolha Áudio (MP3) só se '
+                                                       'quiser o som de um vídeo; num post de fotos isso ignora as '
+                                                       'imagens.'],
+                                                      ['O que esta página não faz',
+                                                       'Não baixa Stories nem Highlights. Não transforma um perfil '
+                                                       'numa lista de todas as fotos. Se uma publicação estiver '
+                                                       'indisponível, essa linha vai para failures.txt e o resto '
+                                                       'continua.',
+                                                       'Relacionado: <a '
+                                                       'href="/instagram-carousel-downloader/">carrosséis</a>, <a '
+                                                       'href="/instagram-reels-downloader/">Reels</a>, <a '
+                                                       'href="/how-to/instagram/">guia em lote</a>.']],
+                                         'faq': [('Cada slide de um carrossel é baixado?',
+                                                  'Sim. Cada slide é gravado como o seu próprio arquivo, numerado '
+                                                  'em ordem.'),
+                                                 ('Em que tamanho as fotos são gravadas?',
+                                                  'No maior tamanho que o Instagram disponibiliza para essa '
+                                                  'publicação.'),
+                                                 ('Posso baixar fotos de uma conta privada?',
+                                                  'Não. Só publicações que qualquer pessoa vê sem iniciar sessão.'),
+                                                 ('Devo usar Auto ou MP3?', 'Auto. O modo MP3 ignora as fotos.')],
+                                         'tool': True},
+        '/instagram-carousel-downloader/': {'title': 'Baixar carrosséis do Instagram: cada slide',
+                                            'desc': 'Baixe cada slide de um carrossel público do Instagram, foto '
+                                                    'ou vídeo, de muitas publicações de uma vez, num ZIP.',
+                                            'h1': 'Downloader de carrosséis do Instagram para <span class="m">cada '
+                                                  'slide</span>',
+                                            'lead': 'Cole links de carrosséis públicos do Instagram e grave cada '
+                                                    'slide como o seu próprio arquivo, numerado em ordem, num ZIP. '
+                                                    'Misture-os com Reels ou outras redes.',
+                                            'crumb': 'Carrosséis do Instagram',
+                                            'howto': [('Copie o link do carrossel',
+                                                       'Abra a publicação pública e copie o link. Um perfil ou uma '
+                                                       'hashtag não bastam.'),
+                                                      ('Cole a lista',
+                                                       'Adicione até 33 links, ou misture-os com Reels e outras '
+                                                       'redes. Deixe Auto.'),
+                                                      ('Baixe o ZIP',
+                                                       'Cada slide é gravado como o seu próprio arquivo, em ordem, '
+                                                       'num ZIP.')],
+                                            'sections': [['Um arquivo por slide, na ordem original',
+                                                          'Um carrossel público é uma publicação com mais de um '
+                                                          'slide. Esta página grava todos: uma foto continua '
+                                                          'imagem e um slide de vídeo é gravado como MP4. Os '
+                                                          'arquivos são numerados na mesma ordem da publicação.',
+                                                          'A caixa acima é a mesma ferramenta em lote do <a '
+                                                          'href="/instagram-downloader/">downloader do '
+                                                          'Instagram</a>. Auto é a escolha certa, porque Áudio '
+                                                          '(MP3) ignora fotos e perderia os slides de imagem.'],
+                                                         ['O que esta página não faz',
+                                                          'Não inicia sessão. Não baixa Stories nem Highlights. '
+                                                          'Não transforma um perfil numa lista de todos os '
+                                                          'carrosséis: cole as publicações que quiser. Se um '
+                                                          'carrossel estiver indisponível, essa linha vai para '
+                                                          'failures.txt e o resto continua.',
+                                                          'Relacionado: <a '
+                                                          'href="/instagram-photo-downloader/">fotos</a>, <a '
+                                                          'href="/instagram-reels-downloader/">Reels</a>, <a '
+                                                          'href="/instagram-to-mp3/">Instagram para MP3</a>.']],
+                                            'faq': [('Cada slide vira um arquivo?',
+                                                     'Sim. Fotos continuam imagens e slides de vídeo viram MP4, '
+                                                     'numerados na mesma ordem.'),
+                                                    ('Posso misturar carrosséis com Reels num ZIP?',
+                                                     'Sim. Cole-os na mesma lista, até 33 na página gratuita, e '
+                                                     'deixe Auto.'),
+                                                    ('Stories funcionam?',
+                                                     'Não. Este site não baixa Stories nem Highlights do '
+                                                     'Instagram.'),
+                                                    ('Preciso de uma conta?',
+                                                     'Não. Só carrosséis públicos que abrem sem iniciar sessão são '
+                                                     'gravados.')],
+                                            'tool': True},
+        '/youtube-shorts-downloader/': {'title': 'Baixar YouTube Shorts em lote, na vertical',
+                                        'desc': 'Baixe muitos YouTube Shorts de uma vez como MP4 verticais, ou o '
+                                                'som como MP3. Até 33 links e um ZIP, sem conta.',
+                                        'h1': 'Downloader de YouTube Shorts para <span class="m">listas inteiras '
+                                              'de Shorts</span>',
+                                        'lead': 'Junte os Shorts que precisa, cole todos os links e obtenha cada '
+                                                'Short como um MP4 vertical numa pasta, num ZIP.',
+                                        'crumb': 'YouTube Shorts',
+                                        'howto': [('Copie o link do Short',
+                                                   'No YouTube, toque em Compartilhar no Short e depois Copiar '
+                                                   'link. Links youtube.com/shorts/… funcionam.'),
+                                                  ('Cole até 33 links',
+                                                   'Você pode misturar Shorts com vídeos horizontais ou outras '
+                                                   'redes. Deixe Auto ou Vídeo (MP4).'),
+                                                  ('Baixe o ZIP',
+                                                   'Cada Short público é gravado na vertical, até 720×1280 na '
+                                                   'página gratuita.')],
+                                        'sections': [['O que você recebe',
+                                                      'Nesta página cada Short é um MP4 até 720p no lado curto, '
+                                                      'então um Short vertical pode ter 720×1280, ou só o som como '
+                                                      'MP3 a 192 kbps. Para vídeos comuns, use o <a '
+                                                      'href="/youtube-downloader/">downloader do YouTube</a> ou a '
+                                                      'página <a href="/youtube-video-downloader/">YouTube para '
+                                                      'MP4</a>.',
+                                                      'Shorts com restrição de idade precisam de login e não podem '
+                                                      'ser baixados. Se o YouTube pedir para confirmar que você '
+                                                      'não é um robô, espere um pouco e pressione Tentar de novo '
+                                                      'nessa linha.'],
+                                                     ['O que esta página não faz',
+                                                      'Não inicia sessão no Google. Não baixa um canal inteiro nem '
+                                                      'uma playlist completa: um link para um Short dentro de uma '
+                                                      'playlist grava só esse Short. Linhas com falha vão para '
+                                                      'failures.txt.',
+                                                      'Relacionado: <a href="/youtube-to-mp3/">YouTube para '
+                                                      'MP3</a>, <a href="/how-to/youtube/">guia em lote do '
+                                                      'YouTube</a>, <a href="/tiktok-downloader/">TikTok</a>.']],
+                                        'faq': [('Os Shorts são gravados na vertical?',
+                                                 'Sim, no mesmo formato 9:16 do YouTube, até 720×1280 na página '
+                                                 'gratuita.'),
+                                                ('Posso baixar Shorts como MP3?',
+                                                 'Sim. Escolha Áudio (MP3) como formato, a 192 kbps.'),
+                                                ('Quantos Shorts de uma vez?', 'Até 33 neste site, num ZIP.'),
+                                                ('E os Shorts com restrição de idade?',
+                                                 'Não podem ser baixados. Este site não inicia sessão no Google.')],
+                                        'tool': True},
+        '/youtube-video-downloader/': {'title': 'YouTube para MP4: gravar uma lista de vídeos',
+                                       'desc': 'YouTube para MP4 com muitos links de uma vez. O servidor une '
+                                               'imagem e som num MP4, até 720p e cerca de 10 minutos, num ZIP.',
+                                       'h1': 'YouTube para MP4',
+                                       'lead': 'Cole uma lista de links do YouTube e grave cada vídeo público como '
+                                               'um MP4, ou como MP3. O guia principal é o <a '
+                                               'href="/youtube-downloader/">downloader do YouTube</a>.',
+                                       'crumb': 'YouTube para MP4',
+                                       'howto': [('Copie o link do vídeo',
+                                                  'No YouTube, toque em Compartilhar e depois Copiar link. '
+                                                  'Funcionam youtu.be/… e youtube.com/watch?v=…'),
+                                                 ('Cole até 33 links',
+                                                  'Você pode misturá-los com Shorts ou outras redes. Auto ou Vídeo '
+                                                  '(MP4) grava a imagem.'),
+                                                 ('Baixe o ZIP',
+                                                  'O servidor une imagem e som num MP4, até 720p na página '
+                                                  'gratuita.')],
+                                       'sections': [['O que você recebe',
+                                                     'O YouTube costuma guardar a imagem e o som em separado; o '
+                                                     'servidor os une num MP4. Neste site a imagem mais alta é '
+                                                     '720p. Vídeos com mais de cerca de 10 minutos são recusados '
+                                                     'na página gratuita; o Premium permite cerca de 60 minutos.',
+                                                     'Um link para um vídeo dentro de uma playlist baixa só esse '
+                                                     'vídeo, não a playlist inteira. Copie cada vídeo que quiser, '
+                                                     'até 33 na página gratuita.'],
+                                                    ['O que esta página não faz',
+                                                     'Não inicia sessão no Google. Vídeos com restrição de idade, '
+                                                     'só para membros ou privados não podem ser gravados. Esta '
+                                                     'página não oferece 4K. Para Shorts, veja o <a '
+                                                     'href="/youtube-shorts-downloader/">downloader de Shorts</a>.',
+                                                     'Relacionado: <a href="/youtube-to-mp3/">YouTube para '
+                                                     'MP3</a>, <a href="/how-to/youtube/">guia em lote</a>, <a '
+                                                     'href="/mp3-downloader/">MP3</a>.']],
+                                       'faq': [('Posso baixar YouTube em 4K?',
+                                                'Não neste site. O vídeo para em 720p na página gratuita e em '
+                                                '1080p no Premium.'),
+                                               ('Posso baixar YouTube como MP3?',
+                                                'Sim. Escolha Áudio (MP3); a qualidade é 192 kbps.'),
+                                               ('Um link de playlist baixa a playlist inteira?',
+                                                'Um link para um vídeo dentro de uma playlist baixa só esse '
+                                                'vídeo.'),
+                                               ('E os vídeos com restrição de idade?',
+                                                'Não podem ser baixados. Este site não inicia sessão no Google.')],
+                                       'tool': True},
+        '/mp3-downloader/': {'title': 'Downloader de MP3: o áudio de muitos vídeos de uma vez',
+                             'desc': 'Extraia MP3 de muitos vídeos públicos de uma vez. Misture YouTube, TikTok, '
+                                     'Instagram e mais, até 33 links, em um ZIP.',
+                             'h1': 'Downloader de MP3 para <span class="m">muitos links de uma vez</span>',
+                             'lead': 'Escolha Áudio (MP3) e cole uma lista de vídeos públicos. O som é salvo como '
+                                     'MP3, até 33 links de uma vez, em um ZIP. Você pode misturar YouTube, TikTok, '
+                                     'Instagram, Facebook, X, Vimeo e Dailymotion na mesma lista.',
+                             'crumb': 'Downloader de MP3',
+                             'tool': True,
+                             'howto': [('Copie os links dos vídeos',
+                                        'Copie endereços de vídeos públicos do YouTube, TikTok ou outra rede '
+                                        'compatível.'),
+                                       ('Escolha Áudio (MP3)',
+                                        'Adicione cada link ou cole uma lista em um campo. Defina o formato como '
+                                        'Áudio (MP3).'),
+                                       ('Baixe um ZIP',
+                                        'Toque em Baixar. O navegador salva um ZIP com os MP3 que funcionaram.')],
+                             'sections': [['Áudio em lote, não uma conversão por vez',
+                                           'Sites de “YouTube para MP3” de um link só fazem você repetir os mesmos '
+                                           'passos em cada endereço. Esta página é um downloader de MP3 em massa: '
+                                           'você adiciona muitos links públicos, toca em Baixar uma vez e recebe '
+                                           'um ZIP de arquivos MP3. Um link sem som, privado ou mais longo do que '
+                                           'o seu plano vai para o failures.txt; o restante termina.',
+                                           'O controle de formato é o mesmo da página inicial. Áudio (MP3) pede ao '
+                                           'servidor que mantenha o som e descarte a imagem. Funciona em vídeos '
+                                           'públicos das redes acima. Não destrava áudio pago, só para membros ou '
+                                           'privado. Não baixa podcasts nem lojas de música que exigem login.'],
+                                          ['Quando usar Automático',
+                                           'Se a lista mistura vídeos e publicações com fotos, deixe Automático. O '
+                                           'Automático salva vídeos como MP4 (ou imagens, se forem fotos). O modo '
+                                           'MP3 ignora imagens estáticas, então uma foto do Flickr ou do Instagram '
+                                           'em um lote MP3 não gera um arquivo de imagem.',
+                                           'Relacionado: <a href="/youtube-to-mp3/">YouTube para MP3</a>, <a '
+                                           'href="/tiktok-to-mp3/">TikTok para MP3</a>, <a '
+                                           'href="/limits/">limites</a>, <a href="/">downloader de vídeo em '
+                                           'massa</a>.']],
+                             'faq': [('Quais sites posso usar para MP3?',
+                                      'Vídeos públicos do YouTube, TikTok, Instagram, Facebook, X, Vimeo, '
+                                      'Dailymotion e outras redes que este downloader consegue ler. Misture-os em '
+                                      'uma só lista.'),
+                                     ('Qual é a qualidade do MP3?',
+                                      'O servidor extrai o áudio como MP3 a 192 kbps.'),
+                                     ('Posso converter 33 links do YouTube de uma vez?',
+                                      'Sim, na página gratuita. O Premium permite 100 links de uma vez, com 500 '
+                                      'links por mês civil para uma conta conectada.'),
+                                     ('Por que uma publicação de foto foi ignorada?',
+                                      'Áudio (MP3) mantém o som e ignora imagens estáticas. Use Automático se a '
+                                      'lista incluir fotos.')]},
+        '/youtube-to-mp3/': {'title': 'YouTube para MP3: converter muitos vídeos de uma vez',
+                             'desc': 'Converta muitos vídeos públicos do YouTube para MP3 de uma vez. Cole até 33 '
+                                     'links, ou misture TikTok e outros, e salve um ZIP.',
+                             'h1': 'YouTube para MP3 para <span class="m">uma lista inteira de uma vez</span>',
+                             'lead': 'Cole uma lista de links públicos do YouTube ou de Shorts, escolha Áudio '
+                                     '(MP3) e salve um ZIP de arquivos de som. Você também pode adicionar vídeos '
+                                     'públicos do TikTok ou do Instagram no mesmo lote.',
+                             'crumb': 'YouTube para MP3',
+                             'tool': True,
+                             'howto': [('Copie cada link público',
+                                        'Copie um endereço watch, youtu.be ou Shorts de cada vídeo público.'),
+                                       ('Escolha Áudio (MP3)',
+                                        'Adicione até 33 links, ou misture outras redes, e defina o formato como '
+                                        'Áudio (MP3).'),
+                                       ('Baixe o ZIP',
+                                        'Toque em Baixar. O som é salvo como MP3 a 192 kbps em um único ZIP.')],
+                             'sections': [['Uma lista de links do YouTube, um ZIP de MP3',
+                                           'Copie cada link watch ou Shorts (youtube.com/watch, youtu.be ou '
+                                           'youtube.com/shorts). Toque em Adicionar link, ou cole vários endereços '
+                                           'em um campo e eles se dividem em linhas. Defina o formato como Áudio '
+                                           '(MP3) e toque em Baixar. A imagem é descartada; o som é salvo como MP3 '
+                                           'a 192 kbps.',
+                                           'Vídeos só para membros, privados e com restrição de idade que pedem '
+                                           'login no Google não podem ser convertidos aqui. O site nunca entra no '
+                                           'YouTube. Um vídeo mais longo do que o seu plano é recusado só nessa '
+                                           'linha.'],
+                                          ['Não é só YouTube',
+                                           'Diferente de um conversor só para YouTube, este downloader pode '
+                                           'incluir links do TikTok, Instagram ou Vimeo no mesmo lote de MP3. Esse '
+                                           'é o desenho em massa e com várias redes: uma lista, um ZIP. Se você '
+                                           'também quiser as imagens ou os MP4, use o <a '
+                                           'href="/youtube-downloader/">downloader de vídeos do YouTube</a> com '
+                                           'Automático ou Vídeo (MP4).',
+                                           'Relacionado: <a href="/mp3-downloader/">downloader de MP3</a>, <a '
+                                           'href="/how-to/youtube/">guia em massa do YouTube</a>, <a '
+                                           'href="/troubleshooting/">erros de download</a>.']],
+                             'faq': [('Qual é a qualidade do MP3?',
+                                      '192 kbps, a partir da faixa de som pública do vídeo.'),
+                                     ('Um link de playlist converte todos os vídeos?',
+                                      'Não. Se o link é um vídeo dentro de uma playlist, só esse vídeo é '
+                                      'convertido. Copie cada vídeo que quiser, até 33 na página gratuita.'),
+                                     ('Posso misturar TikTok ou Instagram no mesmo ZIP de MP3?',
+                                      'Sim. Cole os dois e escolha Áudio (MP3).'),
+                                     ('Por que um vídeo falhou?',
+                                      'Pode ser privado, só para membros, com restrição de idade ou mais longo do '
+                                      'que o seu plano. Leia essa linha e o failures.txt.')]},
+        '/tiktok-to-mp3/': {'title': 'TikTok para MP3: o áudio de muitos vídeos de uma vez',
+                            'desc': 'Salve o som de muitos vídeos públicos do TikTok como MP3 de uma vez. Cole até '
+                                    '33 links, ou misture outras redes, em um ZIP.',
+                            'h1': 'TikTok para MP3 para <span class="m">muitos vídeos de uma vez</span>',
+                            'lead': 'Cole links de vídeos públicos do TikTok, escolha Áudio (MP3) e salve o som a '
+                                    '192 kbps em um ZIP. Você pode misturar YouTube ou outras redes no mesmo lote. '
+                                    'Esta não é uma página só para TikTok.',
+                            'crumb': 'TikTok para MP3',
+                            'tool': True,
+                            'howto': [('Copie cada vídeo público',
+                                       'No aplicativo, toque em Compartilhar e depois em Copiar link. Um link '
+                                       'curto vm.tiktok.com também vale.'),
+                                      ('Escolha Áudio (MP3)',
+                                       'Cole até 33 links no downloader ou na página inicial e defina o formato '
+                                       'como Áudio (MP3).'),
+                                      ('Baixe o ZIP',
+                                       'Toque em Baixar e deixe a aba aberta até o navegador salvar o ZIP.')],
+                            'sections': [['Muitos links do TikTok, um ZIP de MP3',
+                                          'Abra o conversor de TikTok para MP3 ou a <a href="/">página '
+                                          'inicial</a>, cole até 33 links e escolha Áudio (MP3). O som é salvo a '
+                                          '192 kbps. Apresentações de fotos são ignoradas neste modo; para elas, '
+                                          'use Automático no <a href="/tiktok-photo-downloader/">downloader de '
+                                          'fotos do TikTok</a>.',
+                                          'Uma página só para TikTok faria você repetir o mesmo passo em cada '
+                                          'endereço. Aqui o trabalho é a lista, e uma linha que falha não '
+                                          'interrompe o restante. Stories do TikTok não são suportadas, porque o '
+                                          'site não faz login.'],
+                                         ['Misturar redes e limites',
+                                          'Você pode adicionar YouTube, Instagram ou outras redes ao mesmo ZIP de '
+                                          'MP3. Na página gratuita: 33 links e cerca de 10 minutos por vídeo. O '
+                                          'Premium (US$ 28 por mês ou US$ 120 por ano) permite 100 links, cerca de '
+                                          '60 minutos e 500 links por mês civil com uma conta conectada.',
+                                          'Relacionado: <a href="/tiktok-downloader/">downloader de vídeos do '
+                                          'TikTok</a>, <a href="/mp3-downloader/">downloader de MP3</a>, <a '
+                                          'href="/how-to/tiktok/">guia em massa do TikTok</a>, <a '
+                                          'href="/compare-downloaders/">como isso difere das ferramentas de um '
+                                          'link só</a>.']],
+                            'faq': [('Esta é uma página só para TikTok?',
+                                     'Não. O TikTok é uma de doze redes, e você pode misturá-las no mesmo lote de '
+                                     'MP3.'),
+                                    ('Qual é a qualidade do MP3?', '192 kbps, a partir da faixa pública do vídeo.'),
+                                    ('Posso misturar links do YouTube?',
+                                     'Sim. Cole os dois e escolha Áudio (MP3); você recebe um só ZIP.'),
+                                    ('E uma apresentação de fotos?',
+                                     'O modo MP3 ignora imagens estáticas. Use Automático na página de fotos do '
+                                     'TikTok.')]},
+        '/vimeo-to-mp3/': {'title': 'Vimeo para MP3: o áudio de muitos vídeos de uma vez',
+                           'desc': 'Converta vídeos públicos do Vimeo para MP3 a 192 kbps. Cole até 33 links e '
+                                   'salve o som em um ZIP.',
+                           'h1': 'Vimeo para MP3 para <span class="m">uma lista de vídeos públicos</span>',
+                           'lead': 'Cole links públicos do Vimeo, escolha Áudio (MP3) e salve o som a 192 kbps em '
+                                   'um ZIP. Vídeos privados ou com senha são ignorados, porque o site não faz '
+                                   'login. O YouTube pode entrar na mesma lista.',
+                           'crumb': 'Vimeo para MP3',
+                           'tool': True,
+                           'howto': [('Copie cada link público do Vimeo',
+                                      'Abra o vídeo público e copie o endereço de vimeo.com.'),
+                                     ('Escolha Áudio (MP3)',
+                                      'Cole até 33 links e defina o formato como Áudio (MP3). Você pode misturar '
+                                      'outras redes.'),
+                                     ('Baixe o ZIP',
+                                      'Toque em Baixar. Cada vídeo público vira um MP3 a 192 kbps.')],
+                           'sections': [['Só o som, de vídeos públicos do Vimeo',
+                                         'Esta página extrai a faixa de som de vídeos públicos do Vimeo e a salva '
+                                         'como MP3 a 192 kbps. Não exporta um quadro fixo. Automático ou Vídeo '
+                                         '(MP4) no <a href="/vimeo-downloader/">downloader do Vimeo</a> mantém a '
+                                         'imagem se você precisar dela.',
+                                         'A caixa é a mesma ferramenta em massa. Você pode misturar links do Vimeo '
+                                         'com YouTube ou outras redes em um lote de MP3, até 33 na página '
+                                         'gratuita. O site não entra no Vimeo, então vídeos privados ou com senha '
+                                         'não podem ser salvos.'],
+                                        ['Limites e erros',
+                                         'Um vídeo mais longo do que o seu plano (cerca de 10 minutos na página '
+                                         'gratuita, cerca de 60 no Premium) é recusado só nessa linha. Se o Vimeo '
+                                         'pedir login ou senha, essa linha mostra o motivo e vai para o '
+                                         'failures.txt; o restante do lote continua. Guarde o ZIP; as cópias no '
+                                         'servidor são apagadas depois de cerca de uma hora.',
+                                         'Relacionado: <a href="/vimeo-downloader/">vídeos do Vimeo</a>, <a '
+                                         'href="/mp3-downloader/">downloader de MP3</a>, <a '
+                                         'href="/how-to/vimeo/">guia em massa do Vimeo</a>.']],
+                           'faq': [('Qual é a qualidade do MP3?', '192 kbps, a partir da faixa pública do vídeo.'),
+                                   ('Posso converter um vídeo privado ou com senha?',
+                                    'Não. Não há modo de vídeo privado nem login no Vimeo.'),
+                                   ('Há exportação de um quadro fixo?',
+                                    'Não. Esta página salva só o som como MP3. Use Automático ou MP4 se quiser o '
+                                    'vídeo.'),
+                                   ('Posso misturar YouTube no mesmo ZIP de MP3?',
+                                    'Sim. Cole os dois e escolha Áudio (MP3).')]},
+        '/instagram-to-mp3/': {'title': 'Instagram para MP3: o áudio de Reels e vídeos',
+                               'desc': 'Salve o som de Reels e vídeos públicos do Instagram como MP3 a 192 kbps. '
+                                       'Cole até 33 links e baixe um ZIP.',
+                               'h1': 'Instagram para MP3 para <span class="m">Reels e vídeos públicos</span>',
+                               'lead': 'Cole Reels ou publicações de vídeo públicas, escolha Áudio (MP3) e salve o '
+                                       'som a 192 kbps em um ZIP. As fotos são ignoradas neste modo. O site não '
+                                       'faz login, então não converte Stories nem Destaques.',
+                               'crumb': 'Instagram para MP3',
+                               'tool': True,
+                               'howto': [('Copie cada Reel ou vídeo público',
+                                          'No aplicativo, toque no avião de papel ou nos três pontos e escolha '
+                                          'Copiar link.'),
+                                         ('Escolha Áudio (MP3)',
+                                          'Cole até 33 links e defina o formato como Áudio (MP3). As fotos serão '
+                                          'ignoradas.'),
+                                         ('Baixe o ZIP',
+                                          'Toque em Baixar. Cada vídeo público vira um MP3 a 192 kbps.')],
+                               'sections': [['Som de Reels e publicações de vídeo públicas',
+                                             'Áudio (MP3) extrai a faixa de um Reel ou de um vídeo público e a '
+                                             'salva a 192 kbps. Ignora fotos e slides estáticos de um carrossel. '
+                                             'Se a lista também incluir fotos, use Automático no <a '
+                                             'href="/instagram-downloader/">downloader do Instagram</a> ou na '
+                                             'página de <a href="/instagram-photo-downloader/">fotos</a>.',
+                                             'Você pode misturar Reels com vídeos do YouTube ou do TikTok no mesmo '
+                                             'lote de MP3, até 33 na página gratuita. O site não entra no '
+                                             'Instagram. Stories, Destaques e contas privadas não são '
+                                             'convertidos.'],
+                                            ['Limites e erros',
+                                             'Se o Instagram limitar as solicitações, essa linha mostra o motivo; '
+                                             'espere alguns minutos e tente de novo só os links que falharam. Um '
+                                             'vídeo mais longo do que o seu plano é recusado nessa linha. O '
+                                             'restante do lote continua. Guarde o ZIP; as cópias no servidor são '
+                                             'apagadas depois de cerca de uma hora.',
+                                             'Relacionado: <a href="/instagram-reels-downloader/">Reels</a>, <a '
+                                             'href="/mp3-downloader/">downloader de MP3</a>, <a '
+                                             'href="/how-to/instagram/">guia em massa do Instagram</a>.']],
+                               'faq': [('Qual é a qualidade do MP3?',
+                                        '192 kbps, a partir da faixa pública do Reel ou do vídeo.'),
+                                       ('Posso converter Stories ou Destaques?',
+                                        'Não. O site não entra no Instagram, então eles são ignorados.'),
+                                       ('E uma foto ou um carrossel?',
+                                        'O modo MP3 ignora imagens estáticas. Use Automático para salvar os '
+                                        'slides.'),
+                                       ('Posso misturar YouTube no mesmo ZIP?',
+                                        'Sim. Cole os dois e escolha Áudio (MP3).')]},
+        '/facebook-to-mp3/': {'title': 'Facebook para MP3: o áudio de vídeos públicos',
+                              'desc': 'Salve o som de vídeos públicos do Facebook como MP3 a 192 kbps. Cole até 33 '
+                                      'links e baixe um ZIP. Sem login.',
+                              'h1': 'Facebook para MP3 para <span class="m">vídeos públicos</span>',
+                              'lead': 'Cole vídeos públicos do Facebook, escolha Áudio (MP3) e salve o som a 192 '
+                                      'kbps em um ZIP. O site não faz login, então vídeos só para amigos ou de um '
+                                      'grupo fechado são ignorados. Você pode misturar YouTube na mesma lista.',
+                              'crumb': 'Facebook para MP3',
+                              'tool': True,
+                              'howto': [('Copie cada vídeo público',
+                                         'Use Compartilhar em um vídeo que qualquer pessoa possa abrir e depois '
+                                         'Copiar link (facebook.com ou fb.watch).'),
+                                        ('Escolha Áudio (MP3)',
+                                         'Cole até 33 links, misturados com outras redes se quiser, e defina MP3.'),
+                                        ('Baixe o ZIP',
+                                         'Cada vídeo público vira um MP3 a 192 kbps em um único arquivo.')],
+                              'sections': [['Som de vídeos públicos do Facebook',
+                                            'Áudio (MP3) extrai a faixa de um vídeo público do Facebook e a salva '
+                                            'a 192 kbps. Ignora publicações de fotos; para elas, use Automático no '
+                                            '<a href="/facebook-photo-downloader/">downloader de fotos do '
+                                            'Facebook</a>.',
+                                            'A caixa é a mesma ferramenta do <a '
+                                            'href="/facebook-downloader/">downloader do Facebook</a>. Você pode '
+                                            'misturar links de vídeo do Facebook com YouTube ou outras redes em um '
+                                            'lote de MP3, até 33 na página gratuita. O site nunca entra no '
+                                            'Facebook, então não é possível salvar vídeos só para amigos, de '
+                                            'grupos privados ou publicações que só aparecem depois do login.'],
+                                           ['Limites e erros',
+                                            'O Facebook muitas vezes recusa visitas de um endereço de data center. '
+                                            'Quando isso acontece, a linha mostra o motivo, o endereço vai para o '
+                                            'failures.txt e o restante do lote continua. A página gratuita limita '
+                                            'cada vídeo a cerca de 10 minutos. O Premium permite cerca de 60 '
+                                            'minutos. Guarde o ZIP; as cópias no servidor são apagadas depois de '
+                                            'cerca de uma hora.',
+                                            'Relacionado: <a href="/facebook-downloader/">vídeos do Facebook</a>, '
+                                            '<a href="/facebook-photo-downloader/">fotos do Facebook</a>, <a '
+                                            'href="/mp3-downloader/">downloader de MP3</a>, <a '
+                                            'href="/how-to/facebook/">guia em massa do Facebook</a>.']],
+                              'faq': [('Qual é a qualidade do MP3?',
+                                       '192 kbps, a partir da faixa de som pública do vídeo.'),
+                                      ('Posso converter um vídeo privado do Facebook?',
+                                       'Não. Não há modo de vídeo privado nem login no Facebook.'),
+                                      ('E as publicações de fotos?',
+                                       'O modo MP3 ignora imagens. Use Automático na página de fotos do Facebook.'),
+                                      ('Posso misturar Facebook e YouTube em um ZIP de MP3?',
+                                       'Sim. Cole os dois e escolha Áudio (MP3).')]},
+        '/facebook-photo-downloader/': {'title': 'Baixar fotos do Facebook, em lote e públicas',
+                                        'desc': 'Baixe publicações de fotos públicas do Facebook em lote. Cole até '
+                                                '33 links e salve as imagens em um ZIP, sem login.',
+                                        'h1': 'Downloader de fotos do Facebook para <span class="m">imagens '
+                                              'públicas</span>',
+                                        'lead': 'Cole publicações de fotos públicas do Facebook e salve as imagens '
+                                                'em um ZIP, até 33 links. Você pode misturá-las com vídeos ou '
+                                                'outras redes. O site não faz login.',
+                                        'crumb': 'Fotos do Facebook',
+                                        'tool': True,
+                                        'howto': [('Copie cada publicação de foto pública',
+                                                   'Abra a foto pública e copie o link (Compartilhar e Copiar '
+                                                   'link, ou a barra: facebook.com).'),
+                                                  ('Adicione até 33 links',
+                                                   'Cole no downloader ou na página inicial. Você pode misturar '
+                                                   'outras redes. Deixe Automático.'),
+                                                  ('Baixe o ZIP',
+                                                   'Toque em Baixar. Cada foto pública é salva como imagem em um '
+                                                   'ZIP.')],
+                                        'sections': [['Publicações de fotos públicas, um ZIP',
+                                                      'Esta página salva publicações de fotos públicas do Facebook '
+                                                      'como imagens. Deixe Automático, para que as fotos continuem '
+                                                      'sendo fotos. Se um link for um vídeo, o Automático o salva '
+                                                      'como MP4; o modo Áudio (MP3) ignora imagens, então não o '
+                                                      'use em um lote de fotos.',
+                                                      'A caixa é a mesma ferramenta em massa do <a '
+                                                      'href="/facebook-downloader/">downloader do Facebook</a>. '
+                                                      'Você pode misturar fotos do Facebook com Instagram, Flickr '
+                                                      'ou outras redes, até 33 na página gratuita.'],
+                                                     ['Como copiar o link',
+                                                      'Abra a publicação pública e copie o endereço. No '
+                                                      'aplicativo, use Compartilhar e Copiar link. Confira o link '
+                                                      'em uma janela privada: se o Facebook pedir login, este site '
+                                                      'também não consegue abri-la. Publicações só para amigos ou '
+                                                      'de um grupo fechado são ignoradas.'],
+                                                     ['O que esta página não faz',
+                                                      'Não entra no Facebook. Não abre álbuns inteiros nem um '
+                                                      'perfil a partir de um só link: copie cada publicação que '
+                                                      'quiser. Não entrega uma cópia SD e uma HD de um vídeo; de '
+                                                      'um vídeo público ela salva um só arquivo, o melhor, em HD '
+                                                      'se existir.',
+                                                      'Relacionado: <a href="/facebook-downloader/">vídeos do '
+                                                      'Facebook</a>, <a href="/facebook-to-mp3/">Facebook para '
+                                                      'MP3</a>, <a href="/how-to/facebook/">guia em massa do '
+                                                      'Facebook</a>.']],
+                                        'faq': [('Preciso de uma conta do Facebook?',
+                                                 'Não. Só são salvas as fotos que abrem sem login.'),
+                                                ('Posso baixar um álbum inteiro com um link?',
+                                                 'Não. Adicione o link de cada publicação pública, até 33 na '
+                                                 'página gratuita.'),
+                                                ('Posso misturar vídeos ou Instagram no mesmo ZIP?',
+                                                 'Sim. Deixe Automático para que as fotos continuem imagens e os '
+                                                 'vídeos, MP4.'),
+                                                ('Por que uma foto foi ignorada?',
+                                                 'Pode ser só para amigos, de um grupo fechado ou exigir login. '
+                                                 'Leia essa linha e o failures.txt.')]},
+        '/reddit-image-downloader/': {'title': 'Baixar imagens do Reddit e de galerias',
+                                      'desc': 'Baixe imagens públicas do Reddit e slides de galerias em lote. Cole '
+                                              'até 33 links de publicações e salve as fotos em um ZIP.',
+                                      'h1': 'Downloader de imagens do Reddit para <span class="m">publicações e '
+                                            'galerias</span>',
+                                      'lead': 'Salve imagens públicas do Reddit e cada item de uma galeria em um '
+                                              'ZIP, até 33 links, sem login. Publicações só de texto não têm '
+                                              'arquivo. Você pode misturar YouTube ou Imgur na mesma lista.',
+                                      'crumb': 'Imagens do Reddit',
+                                      'tool': True,
+                                      'howto': [('Copie cada publicação pública',
+                                                 'Abra a publicação e copie o endereço de reddit.com (ou o link '
+                                                 'curto que o Reddit mostrar).'),
+                                                ('Cole até 33 links',
+                                                 'Você pode misturar galerias, fotos avulsas e outras redes. Deixe '
+                                                 'Automático.'),
+                                                ('Baixe o ZIP',
+                                                 'Cada imagem pública e cada slide de galeria é salvo como um '
+                                                 'arquivo próprio.')],
+                                      'sections': [['Imagens e galerias, não publicações de texto',
+                                                    'Esta página salva as imagens de publicações públicas do '
+                                                    'Reddit. Uma galeria é salva como um arquivo por item, em '
+                                                    'ordem, se você deixar Automático. Uma publicação só de texto '
+                                                    'não gera arquivo e essa linha vai para o failures.txt; o '
+                                                    'restante do lote continua.',
+                                                    'A caixa é a mesma ferramenta do <a '
+                                                    'href="/reddit-downloader/">downloader do Reddit</a>. Você '
+                                                    'pode misturar imagens do Reddit com Imgur, Flickr ou vídeos '
+                                                    'do YouTube, até 33 na página gratuita. Não é preciso ter uma '
+                                                    'conta do Reddit.'],
+                                                   ['O que esta página não faz',
+                                                    'Não entra no Reddit. Não percorre um subreddit inteiro nem '
+                                                    'salva os comentários. Se uma publicação for privada, tiver '
+                                                    'sido apagada ou o Reddit pedir login, essa linha mostra o '
+                                                    'motivo.',
+                                                    'Relacionado: <a href="/reddit-downloader/">vídeos do '
+                                                    'Reddit</a>, <a href="/how-to/reddit/">guia em massa do '
+                                                    'Reddit</a>, <a href="/troubleshooting/">erros de '
+                                                    'download</a>.']],
+                                      'faq': [('Preciso de uma conta do Reddit?',
+                                               'Não. Só são salvas as publicações que abrem sem login.'),
+                                              ('E uma galeria?',
+                                               'Cada imagem ou vídeo da galeria pública é salvo como um arquivo '
+                                               'próprio, em ordem.'),
+                                              ('E se a publicação for só texto?',
+                                               'Não há arquivo para salvar. Essa linha vai para o failures.txt; o '
+                                               'restante termina.'),
+                                              ('Posso misturar Imgur ou YouTube?',
+                                               'Sim. Deixe Automático para que cada tipo de arquivo se preserve '
+                                               'bem, em um ZIP.')]},
+        '/pinterest-video-downloader/': {'title': 'Baixar vídeos do Pinterest: pins de vídeo',
+                                         'desc': 'Baixe pins de vídeo públicos do Pinterest em lote. Cole até 33 '
+                                                 'links de pins e salve os vídeos como MP4 em um ZIP.',
+                                         'h1': 'Downloader de vídeos do Pinterest para <span class="m">pins de '
+                                               'vídeo públicos</span>',
+                                         'lead': 'Cole pins de vídeo públicos do Pinterest e salve-os como MP4 em '
+                                                 'um ZIP, até 33 links. Um link de pasta ou de perfil não baixa '
+                                                 'todos os pins. Você pode misturar YouTube ou outras redes.',
+                                         'crumb': 'Vídeos do Pinterest',
+                                         'tool': True,
+                                         'howto': [('Copie o link de cada pin de vídeo',
+                                                    'Abra o pin público e copie o endereço dele, não o da pasta '
+                                                    'nem o do perfil.'),
+                                                   ('Adicione até 33 links',
+                                                    'Cole no downloader. Você pode misturar outras redes. Deixe '
+                                                    'Automático ou Vídeo (MP4).'),
+                                                   ('Baixe o ZIP',
+                                                    'Cada pin de vídeo público é salvo como MP4 em um único ZIP.')],
+                                         'sections': [['Pins de vídeo, não uma pasta inteira',
+                                                       'Esta página salva pins de vídeo públicos como MP4. Deixe '
+                                                       'Automático ou escolha Vídeo (MP4). Se escolher Áudio '
+                                                       '(MP3), só o som é salvo a 192 kbps. Uma pasta, um perfil '
+                                                       'ou uma busca não é percorrida: copie cada pin que quiser, '
+                                                       'até 33 na página gratuita.',
+                                                       'A caixa é a mesma ferramenta do <a '
+                                                       'href="/pinterest-downloader/">downloader do Pinterest</a>. '
+                                                       'Você pode misturar pins de vídeo com pins de foto, Flickr '
+                                                       'ou YouTube no mesmo ZIP.'],
+                                                      ['O que esta página não faz',
+                                                       'Não entra no Pinterest. Se o Pinterest pedir login para '
+                                                       'ver o pin, este site também não o abre. “Público” não é '
+                                                       'permissão para republicar. Baixe só o que você tem o '
+                                                       'direito de guardar.',
+                                                       'Relacionado: <a href="/pinterest-downloader/">downloader '
+                                                       'do Pinterest</a>, <a href="/how-to/pinterest/">guia em '
+                                                       'massa do Pinterest</a>, <a href="/terms/">termos</a>.']],
+                                         'faq': [('Posso baixar uma pasta inteira com um link?',
+                                                  'Não. Adicione o link de cada pin público, até 33 na página '
+                                                  'gratuita.'),
+                                                 ('Pins de foto também valem?',
+                                                  'Sim, se você deixar Automático. Esta página é pensada para pins '
+                                                  'de vídeo; as fotos são salvas como imagens.'),
+                                                 ('Posso salvar só o som de um pin de vídeo?',
+                                                  'Sim. Escolha Áudio (MP3); o som é salvo a 192 kbps.'),
+                                                 ('Por que um pin foi ignorado?',
+                                                  'Pode ser privado, ter sido apagado ou ser um link de pasta. '
+                                                  'Leia essa linha e o failures.txt.')]},
+        '/twitter-photo-downloader/': {'title': 'Baixar fotos do X (Twitter) de posts públicos',
+                                       'desc': 'Baixe imagens de posts públicos do X (Twitter) em lote. Cole até '
+                                               '33 links e salve as fotos em um ZIP.',
+                                       'h1': 'Downloader de fotos do X para <span class="m">posts públicos</span>',
+                                       'lead': 'Salve as imagens de posts públicos do X (Twitter) em um ZIP, até '
+                                               '33 links. Se um post tiver várias imagens, cada uma é salva como '
+                                               'um arquivo próprio. Valem x.com e twitter.com. O site não faz '
+                                               'login.',
+                                       'crumb': 'Fotos do X',
+                                       'tool': True,
+                                       'howto': [('Copie cada post público',
+                                                  'No aplicativo, toque em Compartilhar e depois em Copiar link, '
+                                                  'ou copie o endereço de x.com ou twitter.com.'),
+                                                 ('Cole até 33 links',
+                                                  'Você pode misturar fotos, vídeos e outras redes. Deixe '
+                                                  'Automático.'),
+                                                 ('Baixe o ZIP',
+                                                  'Cada imagem pública é salva como um arquivo próprio em um único '
+                                                  'ZIP.')],
+                                       'sections': [['Imagens de posts públicos',
+                                                     'Esta página salva as imagens de posts públicos do X. Se um '
+                                                     'post tiver várias fotos, cada uma vira um arquivo, em ordem, '
+                                                     'se você deixar Automático. Um vídeo no mesmo post é salvo '
+                                                     'como MP4. O modo Áudio (MP3) ignora imagens estáticas.',
+                                                     'A caixa é a mesma ferramenta do <a '
+                                                     'href="/twitter-downloader/">downloader do X</a>. Valem '
+                                                     'endereços de x.com e de twitter.com. Você pode misturar '
+                                                     'posts do X com Instagram ou Reddit, até 33 na página '
+                                                     'gratuita. Um fio ou um perfil não é percorrido por completo: '
+                                                     'copie cada post que quiser.'],
+                                                    ['O que esta página não faz',
+                                                     'Não faz login. Não abre contas protegidas. Não baixa um '
+                                                     'perfil nem um fio inteiro a partir de um só link. Se um '
+                                                     'navegador sem conta não abre o post, este downloader também '
+                                                     'não consegue.',
+                                                     'Relacionado: <a href="/twitter-downloader/">vídeos do X</a>, '
+                                                     '<a href="/how-to/x/">guia em massa do X</a>, <a '
+                                                     'href="/troubleshooting/">erros de download</a>.']],
+                                       'faq': [('Links de x.com e de twitter.com valem?',
+                                                'Sim. Os dois apontam para o mesmo post público e são aceitos.'),
+                                               ('E se um post tiver várias imagens?',
+                                                'Cada imagem pública é salva como um arquivo próprio no ZIP.'),
+                                               ('Posso baixar de uma conta protegida?',
+                                                'Não. O site não faz login, então só são salvos os posts que abrem '
+                                                'sem conta.'),
+                                               ('Posso misturar Instagram ou Reddit?',
+                                                'Sim. Deixe Automático para que as fotos continuem imagens, em um '
+                                                'ZIP.')]},
+        '/tiktok-photo-downloader/': {'title': 'Baixar fotos do TikTok: apresentações públicas',
+                                      'desc': 'Baixe apresentações de fotos públicas do TikTok em lote. Cole até '
+                                              '33 links e salve cada imagem em um ZIP.',
+                                      'h1': 'Downloader de fotos do TikTok para <span class="m">apresentações '
+                                            'públicas</span>',
+                                      'lead': 'Salve cada imagem de uma publicação de fotos pública do TikTok. '
+                                              'Cole até 33 links e receba os slides em um ZIP, sozinhos ou '
+                                              'misturados com vídeos.',
+                                      'crumb': 'Fotos do TikTok',
+                                      'tool': True,
+                                      'howto': [('Copie cada publicação de fotos',
+                                                 'Toque em Compartilhar e depois em Copiar link. Links curtos '
+                                                 'vm.tiktok.com também valem.'),
+                                                ('Cole até 33 links',
+                                                 'Publicações de fotos podem dividir o lote com vídeos do TikTok '
+                                                 'ou outras redes.'),
+                                                ('Baixe o ZIP',
+                                                 'Deixe Automático para que cada slide público seja mantido como '
+                                                 'imagem.')],
+                                      'sections': [['Publicações de fotos, slide a slide',
+                                                    'Algumas publicações públicas do TikTok são apresentações de '
+                                                    'fotos, não vídeos. Esta página salva cada imagem como um '
+                                                    'arquivo próprio, na ordem da apresentação, quando o TikTok '
+                                                    'mostra a publicação sem login. Deixe Automático. Áudio (MP3) '
+                                                    'ignora imagens estáticas, então não é o formato certo para '
+                                                    'uma publicação de fotos.',
+                                                    'A caixa é a mesma ferramenta em massa do <a '
+                                                    'href="/tiktok-downloader/">downloader do TikTok</a>. Você '
+                                                    'pode misturar publicações de fotos com vídeos comuns do '
+                                                    'TikTok, ou com Instagram e YouTube, até 33 na página '
+                                                    'gratuita. Links curtos vm.tiktok.com funcionam como os '
+                                                    'endereços completos.'],
+                                                   ['O que esta página não faz',
+                                                    'Não entra no TikTok. Publicações privadas e apagadas são '
+                                                    'ignoradas. Não baixa um perfil inteiro. Se o TikTok esconder '
+                                                    'uma apresentação até você entrar, essa linha mostra o motivo '
+                                                    'e vai para o failures.txt; as outras terminam.',
+                                                    'Relacionado: <a href="/tiktok-downloader/">vídeos do '
+                                                    'TikTok</a>, <a href="/tiktok-to-mp3/">TikTok para MP3</a>, <a '
+                                                    'href="/how-to/tiktok/">guia em massa do TikTok</a>.']],
+                                      'faq': [('Os slides são salvos em separado?',
+                                               'Sim. Cada slide público vira o seu próprio arquivo, em ordem.'),
+                                              ('Posso misturar publicações de fotos com vídeos do TikTok?',
+                                               'Sim. Deixe Automático para que as imagens continuem fotos e os '
+                                               'vídeos, MP4.'),
+                                              ('Links curtos vm.tiktok.com valem?',
+                                               'Sim. São aceitos tanto os links curtos quanto os completos.'),
+                                              ('Posso usar Áudio (MP3) em uma publicação de fotos?',
+                                               'Não. O modo MP3 ignora imagens estáticas. Use Automático para '
+                                               'apresentações de fotos.')]}},
+ 'fr': {'/instagram-reels-downloader/': {'title': 'Télécharger des Reels Instagram en lot',
+                                         'desc': 'Téléchargez des Reels Instagram publics en lot. Collez jusqu’à '
+                                                 '33 liens et enregistrez chaque Reel en MP4 dans un ZIP, sans '
+                                                 'connexion.',
+                                         'h1': 'Téléchargeur de Reels Instagram pour <span class="m">plusieurs '
+                                               'Reels à la fois</span>',
+                                         'lead': 'Enregistrez des Reels Instagram publics par dizaines. Collez les '
+                                                 'liens, appuyez sur Télécharger et obtenez chaque Reel en MP4 '
+                                                 'dans un ZIP.',
+                                         'crumb': 'Reels Instagram',
+                                         'howto': [('Copiez le lien du Reel',
+                                                    'Dans Instagram, ouvrez le Reel, touchez l’avion ou les trois '
+                                                    'points, puis Copier le lien.'),
+                                                   ('Ajoutez jusqu’à 33 liens',
+                                                    'Vous pouvez mélanger Reels, photos, carrousels ou d’autres '
+                                                    'réseaux. Laissez Auto ou Vidéo (MP4).'),
+                                                   ('Téléchargez le ZIP',
+                                                    'Chaque Reel public est enregistré en MP4, jusqu’à 720p sur la '
+                                                    'page gratuite.')],
+                                         'sections': [['Ce que vous obtenez',
+                                                       'Chaque Reel est enregistré en MP4, nommé d’après le compte '
+                                                       'et la légende, jusqu’à 720p sur la page gratuite. Premium '
+                                                       'permet 1080p. Pour le son seulement, choisissez Audio '
+                                                       '(MP3) à 192 kbps.',
+                                                       'Les liens vers des publications normales fonctionnent '
+                                                       'aussi : une vidéo est enregistrée comme vidéo, une photo '
+                                                       'comme image, un carrousel diapositive par diapositive. '
+                                                       'Pour les photos, voir le <a '
+                                                       'href="/instagram-photo-downloader/">téléchargeur de '
+                                                       'photos</a>.'],
+                                                      ['Ce que cette page ne fait pas',
+                                                       'Elle ne se connecte pas à Instagram. Elle ne télécharge '
+                                                       'pas les Stories ni les Highlights. Si Instagram n’affiche '
+                                                       'un Reel qu’après une connexion, cette ligne indique la '
+                                                       'raison et va dans failures.txt ; le reste du lot continue.',
+                                                       'Voir aussi : <a href="/instagram-downloader/">téléchargeur '
+                                                       'Instagram</a>, <a href="/instagram-to-mp3/">Instagram vers '
+                                                       'MP3</a>, <a href="/how-to/instagram/">guide en lot</a>.']],
+                                         'faq': [('Combien de Reels puis-je télécharger à la fois ?',
+                                                  'Jusqu’à 33 sur cette page, dans un ZIP.'),
+                                                 ('Sont-ils enregistrés en pleine qualité ?',
+                                                  'Jusqu’à 720p en MP4 sur la page gratuite. Premium sur ce site '
+                                                  'permet jusqu’à 1080p.'),
+                                                 ('Faut-il un compte Instagram ?',
+                                                  'Non. Seuls les Reels publics sont téléchargés, sans connexion.'),
+                                                 ('Puis-je n’enregistrer que le son d’un Reel ?',
+                                                  'Oui. Choisissez Audio (MP3) comme format.')],
+                                         'tool': True},
+        '/instagram-photo-downloader/': {'title': 'Télécharger des photos Instagram, carrousels inclus',
+                                         'desc': 'Téléchargez des photos Instagram publiques et chaque diapositive '
+                                                 'd’un carrousel en pleine taille. Jusqu’à 33 liens et un ZIP.',
+                                         'h1': 'Téléchargeur de photos Instagram, <span class="m">carrousels '
+                                               'inclus</span>',
+                                         'lead': 'Enregistrez les photos des publications Instagram publiques en '
+                                                 'pleine taille : une image seule ou chaque diapositive d’un '
+                                                 'carrousel, pour plusieurs publications à la fois.',
+                                         'crumb': 'Photos Instagram',
+                                         'howto': [('Copiez le lien de la publication',
+                                                    'Dans Instagram, ouvrez la publication, touchez l’avion ou les '
+                                                    'trois points, puis Copier le lien.'),
+                                                   ('Ajoutez jusqu’à 33 liens',
+                                                    'Vous pouvez mélanger photos, Reels ou d’autres réseaux. '
+                                                    'Laissez Auto ; le mode MP3 ignore les photos.'),
+                                                   ('Téléchargez le ZIP',
+                                                    'Chaque photo est enregistrée dans la plus grande taille '
+                                                    'qu’Instagram propose. Un carrousel donne un fichier par '
+                                                    'diapositive.')],
+                                         'sections': [['Ce que vous obtenez',
+                                                       'Chaque photo est enregistrée dans la plus grande taille '
+                                                       'qu’Instagram propose pour cette publication. Un carrousel '
+                                                       'à plusieurs diapositives donne un fichier par diapositive, '
+                                                       'numéroté dans l’ordre, et les diapositives vidéo sont '
+                                                       'enregistrées en MP4 à côté des photos.',
+                                                       'Seules les publications publiques peuvent être '
+                                                       'téléchargées. Cette page ne se connecte pas à Instagram. '
+                                                       'Choisissez Audio (MP3) seulement pour le son d’une vidéo ; '
+                                                       'sur un post photo, cela ignore les images.'],
+                                                      ['Ce que cette page ne fait pas',
+                                                       'Elle ne télécharge pas les Stories ni les Highlights. Elle '
+                                                       'ne transforme pas un profil en liste de toutes les photos. '
+                                                       'Si une publication est indisponible, cette ligne va dans '
+                                                       'failures.txt et le reste continue.',
+                                                       'Voir aussi : <a '
+                                                       'href="/instagram-carousel-downloader/">carrousels</a>, <a '
+                                                       'href="/instagram-reels-downloader/">Reels</a>, <a '
+                                                       'href="/how-to/instagram/">guide en lot</a>.']],
+                                         'faq': [('Chaque diapositive d’un carrousel est-elle téléchargée ?',
+                                                  'Oui. Chaque diapositive est enregistrée comme son propre '
+                                                  'fichier, numérotée dans l’ordre.'),
+                                                 ('Dans quelle taille les photos sont-elles enregistrées ?',
+                                                  'Dans la plus grande taille qu’Instagram met à disposition pour '
+                                                  'cette publication.'),
+                                                 ('Puis-je télécharger des photos d’un compte privé ?',
+                                                  'Non. Uniquement les publications que n’importe qui peut voir '
+                                                  'sans connexion.'),
+                                                 ('Dois-je utiliser Auto ou MP3 ?',
+                                                  'Auto. Le mode MP3 ignore les photos.')],
+                                         'tool': True},
+        '/instagram-carousel-downloader/': {'title': 'Télécharger un carrousel Instagram, chaque slide',
+                                            'desc': 'Téléchargez chaque diapositive d’un carrousel Instagram '
+                                                    'public, photo ou vidéo, pour plusieurs publications à la '
+                                                    'fois, dans un ZIP.',
+                                            'h1': 'Téléchargeur de carrousels Instagram pour <span '
+                                                  'class="m">chaque diapositive</span>',
+                                            'lead': 'Collez des liens de carrousels Instagram publics et '
+                                                    'enregistrez chaque diapositive comme son propre fichier, '
+                                                    'numérotée dans l’ordre, dans un ZIP. Mélangez-les à des Reels '
+                                                    'ou à d’autres réseaux.',
+                                            'crumb': 'Carrousels Instagram',
+                                            'howto': [('Copiez le lien du carrousel',
+                                                       'Ouvrez la publication publique, puis copiez le lien. Un '
+                                                       'profil ou un hashtag ne suffisent pas.'),
+                                                      ('Collez la liste',
+                                                       'Ajoutez jusqu’à 33 liens, ou mélangez-les à des Reels et à '
+                                                       'd’autres réseaux. Laissez Auto.'),
+                                                      ('Téléchargez le ZIP',
+                                                       'Chaque diapositive est enregistrée comme son propre '
+                                                       'fichier, dans l’ordre, dans un ZIP.')],
+                                            'sections': [['Un fichier par diapositive, dans l’ordre d’origine',
+                                                          'Un carrousel public est une publication avec plus d’une '
+                                                          'diapositive. Cette page les enregistre toutes : une '
+                                                          'photo reste une image, une diapositive vidéo est '
+                                                          'enregistrée en MP4. Les fichiers sont numérotés dans le '
+                                                          'même ordre que la publication.',
+                                                          'La zone du haut est le même outil de lot que le <a '
+                                                          'href="/instagram-downloader/">téléchargeur '
+                                                          'Instagram</a>. Auto est le bon choix, car Audio (MP3) '
+                                                          'ignore les photos et ferait perdre les diapositives '
+                                                          'd’image.'],
+                                                         ['Ce que cette page ne fait pas',
+                                                          'Elle ne se connecte pas. Elle ne télécharge pas les '
+                                                          'Stories ni les Highlights. Elle ne transforme pas un '
+                                                          'profil en liste de tous les carrousels : collez les '
+                                                          'publications voulues. Si un carrousel est indisponible, '
+                                                          'cette ligne va dans failures.txt et le reste continue.',
+                                                          'Voir aussi : <a '
+                                                          'href="/instagram-photo-downloader/">photos</a>, <a '
+                                                          'href="/instagram-reels-downloader/">Reels</a>, <a '
+                                                          'href="/instagram-to-mp3/">Instagram vers MP3</a>.']],
+                                            'faq': [('Chaque diapositive devient-elle un fichier ?',
+                                                     'Oui. Les photos restent des images et les diapositives vidéo '
+                                                     'deviennent des MP4, numérotées dans le même ordre.'),
+                                                    ('Puis-je mélanger carrousels et Reels dans un ZIP ?',
+                                                     'Oui. Collez-les dans la même liste, jusqu’à 33 sur la page '
+                                                     'gratuite, et laissez Auto.'),
+                                                    ('Les Stories fonctionnent-elles ?',
+                                                     'Non. Ce site ne télécharge pas les Stories ni les Highlights '
+                                                     'Instagram.'),
+                                                    ('Faut-il un compte ?',
+                                                     'Non. Seuls les carrousels publics qui s’ouvrent sans '
+                                                     'connexion sont enregistrés.')],
+                                            'tool': True},
+        '/youtube-shorts-downloader/': {'title': 'Télécharger des YouTube Shorts en lot, en vertical',
+                                        'desc': 'Téléchargez beaucoup de YouTube Shorts à la fois en MP4 vertical, '
+                                                'ou leur son en MP3. Jusqu’à 33 liens et un ZIP, sans compte.',
+                                        'h1': 'Téléchargeur de YouTube Shorts pour <span class="m">des listes '
+                                              'entières de Shorts</span>',
+                                        'lead': 'Rassemblez les Shorts dont vous avez besoin, collez tous leurs '
+                                                'liens et obtenez chaque Short en MP4 vertical dans un dossier, '
+                                                'dans un ZIP.',
+                                        'crumb': 'YouTube Shorts',
+                                        'howto': [('Copiez le lien du Short',
+                                                   'Dans YouTube, touchez Partager sur le Short, puis Copier le '
+                                                   'lien. Les liens youtube.com/shorts/… fonctionnent.'),
+                                                  ('Collez jusqu’à 33 liens',
+                                                   'Vous pouvez mélanger Shorts, vidéos horizontales ou d’autres '
+                                                   'réseaux. Laissez Auto ou Vidéo (MP4).'),
+                                                  ('Téléchargez le ZIP',
+                                                   'Chaque Short public est enregistré à la verticale, jusqu’à '
+                                                   '720×1280 sur la page gratuite.')],
+                                        'sections': [['Ce que vous obtenez',
+                                                      'Sur cette page chaque Short est un MP4 jusqu’à 720p sur le '
+                                                      'petit côté, donc un Short vertical peut faire 720×1280, ou '
+                                                      'seulement le son en MP3 à 192 kbps. Pour les vidéos '
+                                                      'ordinaires, utilisez le <a '
+                                                      'href="/youtube-downloader/">téléchargeur YouTube</a> ou la '
+                                                      'page <a href="/youtube-video-downloader/">YouTube vers '
+                                                      'MP4</a>.',
+                                                      'Les Shorts soumis à une restriction d’âge nécessitent une '
+                                                      'connexion et ne peuvent pas être téléchargés. Si YouTube '
+                                                      'demande de confirmer que vous n’êtes pas un robot, attendez '
+                                                      'un peu et réessayez cette ligne.'],
+                                                     ['Ce que cette page ne fait pas',
+                                                      'Elle ne se connecte pas à Google. Elle ne télécharge pas '
+                                                      'toute une chaîne ni toute une playlist : un lien vers un '
+                                                      'Short dans une playlist n’enregistre que ce Short. Les '
+                                                      'lignes en échec vont dans failures.txt.',
+                                                      'Voir aussi : <a href="/youtube-to-mp3/">YouTube vers '
+                                                      'MP3</a>, <a href="/how-to/youtube/">guide YouTube en '
+                                                      'lot</a>, <a href="/tiktok-downloader/">TikTok</a>.']],
+                                        'faq': [('Les Shorts sont-ils enregistrés à la verticale ?',
+                                                 'Oui, dans le même format 9:16 que sur YouTube, jusqu’à 720×1280 '
+                                                 'sur la page gratuite.'),
+                                                ('Puis-je télécharger des Shorts en MP3 ?',
+                                                 'Oui. Choisissez Audio (MP3) comme format, à 192 kbps.'),
+                                                ('Combien de Shorts à la fois ?',
+                                                 'Jusqu’à 33 sur ce site, dans un ZIP.'),
+                                                ('Et les Shorts avec restriction d’âge ?',
+                                                 'Ils ne peuvent pas être téléchargés. Ce site ne se connecte pas '
+                                                 'à Google.')],
+                                        'tool': True},
+        '/youtube-video-downloader/': {'title': 'YouTube vers MP4 : enregistrer une liste de vidéos',
+                                       'desc': 'YouTube vers MP4 pour beaucoup de liens à la fois. Le serveur '
+                                               'joint l’image et le son en un MP4, jusqu’à 720p et environ 10 '
+                                               'minutes, dans un ZIP.',
+                                       'h1': 'YouTube vers MP4',
+                                       'lead': 'Collez une liste de liens YouTube et enregistrez chaque vidéo '
+                                               'publique en un MP4, ou en MP3. Le guide principal est le <a '
+                                               'href="/youtube-downloader/">téléchargeur YouTube</a>.',
+                                       'crumb': 'YouTube vers MP4',
+                                       'howto': [('Copiez le lien de la vidéo',
+                                                  'Dans YouTube, touchez Partager, puis Copier le lien. Les liens '
+                                                  'youtu.be/… et youtube.com/watch?v=… fonctionnent.'),
+                                                 ('Collez jusqu’à 33 liens',
+                                                  'Vous pouvez les mélanger à des Shorts ou à d’autres réseaux. '
+                                                  'Auto ou Vidéo (MP4) garde l’image.'),
+                                                 ('Téléchargez le ZIP',
+                                                  'Le serveur joint l’image et le son en un MP4, jusqu’à 720p sur '
+                                                  'la page gratuite.')],
+                                       'sections': [['Ce que vous obtenez',
+                                                     'YouTube sépare souvent l’image et le son ; le serveur les '
+                                                     'joint en un MP4. Sur ce site l’image la plus haute est 720p. '
+                                                     'Les vidéos de plus d’environ 10 minutes sont refusées sur la '
+                                                     'page gratuite ; Premium permet environ 60 minutes.',
+                                                     'Un lien vers une vidéo dans une playlist n’enregistre que '
+                                                     'cette vidéo, pas toute la liste. Copiez chaque vidéo voulue, '
+                                                     'jusqu’à 33 sur la page gratuite.'],
+                                                    ['Ce que cette page ne fait pas',
+                                                     'Elle ne se connecte pas à Google. Les vidéos avec '
+                                                     'restriction d’âge, réservées aux membres ou privées ne '
+                                                     'peuvent pas être enregistrées. Cette page n’offre pas le 4K. '
+                                                     'Pour les Shorts, voir le <a '
+                                                     'href="/youtube-shorts-downloader/">téléchargeur de '
+                                                     'Shorts</a>.',
+                                                     'Voir aussi : <a href="/youtube-to-mp3/">YouTube vers '
+                                                     'MP3</a>, <a href="/how-to/youtube/">guide en lot</a>, <a '
+                                                     'href="/mp3-downloader/">MP3</a>.']],
+                                       'faq': [('Puis-je télécharger YouTube en 4K ?',
+                                                'Pas sur ce site. La vidéo s’arrête à 720p sur la page gratuite et '
+                                                'à 1080p avec Premium.'),
+                                               ('Puis-je télécharger YouTube en MP3 ?',
+                                                'Oui. Choisissez Audio (MP3) ; le débit est de 192 kbps.'),
+                                               ('Un lien de playlist télécharge-t-il toute la playlist ?',
+                                                'Un lien vers une vidéo dans une playlist n’enregistre que cette '
+                                                'vidéo.'),
+                                               ('Et les vidéos avec restriction d’âge ?',
+                                                'Elles ne peuvent pas être téléchargées. Ce site ne se connecte '
+                                                'pas à Google.')],
+                                       'tool': True}},
+ 'de': {'/instagram-reels-downloader/': {'title': 'Instagram-Reels herunterladen: viele auf einmal',
+                                         'desc': 'Laden Sie öffentliche Instagram-Reels gesammelt herunter. Bis zu '
+                                                 '33 Links, jedes Reel als MP4 in einer ZIP-Datei, ohne Anmeldung.',
+                                         'h1': 'Instagram-Reels-Downloader für <span class="m">viele Reels auf '
+                                               'einmal</span>',
+                                         'lead': 'Speichern Sie öffentliche Instagram-Reels dutzendweise. Fügen '
+                                                 'Sie die Links ein, drücken Sie Download und erhalten Sie jedes '
+                                                 'Reel als MP4 in einer ZIP-Datei.',
+                                         'crumb': 'Instagram Reels',
+                                         'howto': [('Kopieren Sie den Reel-Link',
+                                                    'Öffnen Sie in Instagram das Reel, tippen Sie auf das Flugzeug '
+                                                    'oder die drei Punkte und wählen Sie Link kopieren.'),
+                                                   ('Fügen Sie bis zu 33 Links hinzu',
+                                                    'Sie können Reels mit Fotos, Karussells oder anderen Netzen '
+                                                    'mischen. Lassen Sie Auto oder Video (MP4) an.'),
+                                                   ('Laden Sie die ZIP-Datei herunter',
+                                                    'Jedes öffentliche Reel wird als MP4 gespeichert, bis 720p auf '
+                                                    'der kostenlosen Seite.')],
+                                         'sections': [['Was Sie erhalten',
+                                                       'Jedes Reel wird als MP4 gespeichert, benannt nach Konto '
+                                                       'und Beschreibung, bis 720p auf der kostenlosen Seite. '
+                                                       'Premium erlaubt 1080p. Für nur den Ton wählen Sie Audio '
+                                                       '(MP3) mit 192 kbps.',
+                                                       'Links zu normalen Beiträgen funktionieren auch: ein Video '
+                                                       'wird als Video gespeichert, ein Foto als Bild, ein '
+                                                       'Karussell Folie für Folie. Für Fotos siehe den <a '
+                                                       'href="/instagram-photo-downloader/">Foto-Downloader</a>.'],
+                                                      ['Was diese Seite nicht tut',
+                                                       'Sie meldet sich nicht bei Instagram an. Sie lädt keine '
+                                                       'Stories und keine Highlights herunter. Wenn Instagram ein '
+                                                       'Reel nur nach der Anmeldung zeigt, steht der Grund in '
+                                                       'dieser Zeile und in failures.txt; der Rest des Stapels '
+                                                       'läuft weiter.',
+                                                       'Siehe auch: <a '
+                                                       'href="/instagram-downloader/">Instagram-Downloader</a>, <a '
+                                                       'href="/instagram-to-mp3/">Instagram zu MP3</a>, <a '
+                                                       'href="/how-to/instagram/">Sammelanleitung</a>.']],
+                                         'faq': [('Wie viele Reels kann ich auf einmal herunterladen?',
+                                                  'Bis zu 33 auf dieser Seite, in einer ZIP-Datei.'),
+                                                 ('Werden sie in voller Qualität gespeichert?',
+                                                  'Bis 720p als MP4 auf der kostenlosen Seite. Premium auf dieser '
+                                                  'Website erlaubt bis 1080p.'),
+                                                 ('Brauche ich ein Instagram-Konto?',
+                                                  'Nein. Es werden nur öffentliche Reels heruntergeladen, ohne '
+                                                  'Anmeldung.'),
+                                                 ('Kann ich nur den Ton eines Reels speichern?',
+                                                  'Ja. Wählen Sie Audio (MP3) als Format.')],
+                                         'tool': True},
+        '/instagram-photo-downloader/': {'title': 'Instagram-Fotos laden, inklusive Karussells',
+                                         'desc': 'Laden Sie öffentliche Instagram-Fotos und jede Karussell-Folie '
+                                                 'in voller Größe herunter. Bis zu 33 Links, eine ZIP-Datei.',
+                                         'h1': 'Instagram-Foto-Downloader, <span class="m">inklusive '
+                                               'Karussells</span>',
+                                         'lead': 'Speichern Sie die Fotos öffentlicher Instagram-Beiträge in '
+                                                 'voller Größe: ein einzelnes Bild oder jede Folie eines '
+                                                 'Karussells, von vielen Beiträgen auf einmal.',
+                                         'crumb': 'Instagram-Fotos',
+                                         'howto': [('Kopieren Sie den Beitragslink',
+                                                    'Öffnen Sie in Instagram den Beitrag, tippen Sie auf das '
+                                                    'Flugzeug oder die drei Punkte und wählen Sie Link kopieren.'),
+                                                   ('Fügen Sie bis zu 33 Links hinzu',
+                                                    'Sie können Fotos mit Reels oder anderen Netzen mischen. '
+                                                    'Lassen Sie Auto an; der MP3-Modus überspringt Fotos.'),
+                                                   ('Laden Sie die ZIP-Datei herunter',
+                                                    'Jedes Foto wird in der größten Größe gespeichert, die '
+                                                    'Instagram anbietet. Ein Karussell ergibt eine Datei pro '
+                                                    'Folie.')],
+                                         'sections': [['Was Sie erhalten',
+                                                       'Jedes Foto wird in der größten Größe gespeichert, die '
+                                                       'Instagram für diesen Beitrag anbietet. Ein Karussell mit '
+                                                       'mehreren Folien ergibt eine Datei pro Folie, der Reihe '
+                                                       'nach nummeriert, und Video-Folien werden als MP4 neben den '
+                                                       'Fotos gespeichert.',
+                                                       'Nur öffentliche Beiträge können heruntergeladen werden. '
+                                                       'Diese Seite meldet sich nicht bei Instagram an. Wählen Sie '
+                                                       'Audio (MP3) nur für den Ton eines Videos; bei einem '
+                                                       'Foto-Beitrag überspringt das die Bilder.'],
+                                                      ['Was diese Seite nicht tut',
+                                                       'Sie lädt keine Stories und keine Highlights herunter. Sie '
+                                                       'macht aus einem Profil keine Liste aller Fotos. Wenn ein '
+                                                       'Beitrag nicht verfügbar ist, steht die Zeile in '
+                                                       'failures.txt und der Rest läuft weiter.',
+                                                       'Siehe auch: <a '
+                                                       'href="/instagram-carousel-downloader/">Karussells</a>, <a '
+                                                       'href="/instagram-reels-downloader/">Reels</a>, <a '
+                                                       'href="/how-to/instagram/">Sammelanleitung</a>.']],
+                                         'faq': [('Wird jede Karussell-Folie heruntergeladen?',
+                                                  'Ja. Jede Folie wird als eigene Datei gespeichert, der Reihe '
+                                                  'nach nummeriert.'),
+                                                 ('In welcher Größe werden die Fotos gespeichert?',
+                                                  'In der größten Größe, die Instagram für diesen Beitrag '
+                                                  'bereitstellt.'),
+                                                 ('Kann ich Fotos eines privaten Kontos herunterladen?',
+                                                  'Nein. Nur Beiträge, die ohne Anmeldung zu sehen sind.'),
+                                                 ('Soll ich Auto oder MP3 verwenden?',
+                                                  'Auto. Der MP3-Modus überspringt Fotos.')],
+                                         'tool': True},
+        '/instagram-carousel-downloader/': {'title': 'Instagram-Karussells: jede Folie in einer ZIP',
+                                            'desc': 'Laden Sie jede Folie eines öffentlichen Instagram-Karussells '
+                                                    'herunter, Foto oder Video, von vielen Beiträgen, in einer '
+                                                    'ZIP-Datei.',
+                                            'h1': 'Instagram-Karussell-Downloader für <span class="m">jede '
+                                                  'Folie</span>',
+                                            'lead': 'Fügen Sie Links zu öffentlichen Instagram-Karussells ein und '
+                                                    'speichern Sie jede Folie als eigene Datei, der Reihe nach '
+                                                    'nummeriert, in einer ZIP-Datei. Mischen Sie sie mit Reels '
+                                                    'oder anderen Netzen.',
+                                            'crumb': 'Instagram-Karussells',
+                                            'howto': [('Kopieren Sie den Karussell-Link',
+                                                       'Öffnen Sie den öffentlichen Beitrag und kopieren Sie den '
+                                                       'Link. Ein Profil oder ein Hashtag reicht nicht.'),
+                                                      ('Fügen Sie die Liste ein',
+                                                       'Fügen Sie bis zu 33 Links hinzu oder mischen Sie sie mit '
+                                                       'Reels und anderen Netzen. Lassen Sie Auto an.'),
+                                                      ('Laden Sie die ZIP-Datei herunter',
+                                                       'Jede Folie wird als eigene Datei gespeichert, in der '
+                                                       'Reihenfolge, in einer ZIP-Datei.')],
+                                            'sections': [['Eine Datei pro Folie, in der Originalreihenfolge',
+                                                          'Ein öffentliches Karussell ist ein Beitrag mit mehr als '
+                                                          'einer Folie. Diese Seite speichert jede: ein Foto '
+                                                          'bleibt ein Bild, eine Video-Folie wird als MP4 '
+                                                          'gespeichert. Die Dateien werden in derselben '
+                                                          'Reihenfolge wie im Beitrag nummeriert.',
+                                                          'Das Feld oben ist dasselbe Sammel-Tool wie der <a '
+                                                          'href="/instagram-downloader/">Instagram-Downloader</a>. '
+                                                          'Auto ist die richtige Wahl, weil Audio (MP3) Fotos '
+                                                          'überspringt und Bildfolien verloren gehen würden.'],
+                                                         ['Was diese Seite nicht tut',
+                                                          'Sie meldet sich nicht an. Sie lädt keine Stories und '
+                                                          'keine Highlights herunter. Sie macht aus einem Profil '
+                                                          'keine Liste aller Karussells: Fügen Sie die gewünschten '
+                                                          'Beiträge ein. Wenn ein Karussell nicht verfügbar ist, '
+                                                          'steht die Zeile in failures.txt und der Rest läuft '
+                                                          'weiter.',
+                                                          'Siehe auch: <a '
+                                                          'href="/instagram-photo-downloader/">Fotos</a>, <a '
+                                                          'href="/instagram-reels-downloader/">Reels</a>, <a '
+                                                          'href="/instagram-to-mp3/">Instagram zu MP3</a>.']],
+                                            'faq': [('Wird jede Folie zur eigenen Datei?',
+                                                     'Ja. Fotos bleiben Bilder und Video-Folien werden zu MP4, in '
+                                                     'derselben Reihenfolge nummeriert.'),
+                                                    ('Kann ich Karussells mit Reels in einer ZIP-Datei mischen?',
+                                                     'Ja. Fügen Sie beide in dieselbe Liste ein, bis zu 33 auf der '
+                                                     'kostenlosen Seite, und lassen Sie Auto an.'),
+                                                    ('Funktionieren Stories?',
+                                                     'Nein. Diese Website lädt keine Instagram-Stories und keine '
+                                                     'Highlights herunter.'),
+                                                    ('Brauche ich ein Konto?',
+                                                     'Nein. Es werden nur öffentliche Karussells gespeichert, die '
+                                                     'ohne Anmeldung zu öffnen sind.')],
+                                            'tool': True},
+        '/youtube-shorts-downloader/': {'title': 'YouTube Shorts gesammelt laden, im Hochformat',
+                                        'desc': 'Laden Sie viele YouTube Shorts auf einmal als vertikale '
+                                                'MP4-Dateien oder deren Ton als MP3. Bis zu 33 Links, eine '
+                                                'ZIP-Datei, ohne Konto.',
+                                        'h1': 'YouTube-Shorts-Downloader für <span class="m">ganze Listen von '
+                                              'Shorts</span>',
+                                        'lead': 'Sammeln Sie die Shorts, die Sie brauchen, fügen Sie alle Links '
+                                                'ein und erhalten Sie jedes Short als vertikale MP4-Datei in einem '
+                                                'Ordner, in einer ZIP-Datei.',
+                                        'crumb': 'YouTube Shorts',
+                                        'howto': [('Kopieren Sie den Short-Link',
+                                                   'Tippen Sie in YouTube unter dem Short auf Teilen und dann auf '
+                                                   'Link kopieren. Links wie youtube.com/shorts/… funktionieren.'),
+                                                  ('Fügen Sie bis zu 33 Links ein',
+                                                   'Sie können Shorts mit Querformat-Videos oder anderen Netzen '
+                                                   'mischen. Lassen Sie Auto oder Video (MP4) an.'),
+                                                  ('Laden Sie die ZIP-Datei herunter',
+                                                   'Jedes öffentliche Short wird im Hochformat gespeichert, bis '
+                                                   '720×1280 auf der kostenlosen Seite.')],
+                                        'sections': [['Was Sie erhalten',
+                                                      'Auf dieser Seite ist jedes Short ein MP4 bis 720p auf der '
+                                                      'kurzen Seite, also kann ein vertikales Short 720×1280 '
+                                                      'haben, oder nur der Ton als MP3 mit 192 kbps. Für '
+                                                      'gewöhnliche Videos nutzen Sie den <a '
+                                                      'href="/youtube-downloader/">YouTube-Downloader</a> oder die '
+                                                      'Seite <a href="/youtube-video-downloader/">YouTube zu '
+                                                      'MP4</a>.',
+                                                      'Altersbeschränkte Shorts brauchen eine Anmeldung und können '
+                                                      'nicht heruntergeladen werden. Wenn YouTube bestätigt haben '
+                                                      'möchte, dass Sie kein Roboter sind, warten Sie etwas und '
+                                                      'versuchen Sie diese Zeile erneut.'],
+                                                     ['Was diese Seite nicht tut',
+                                                      'Sie meldet sich nicht bei Google an. Sie lädt nicht einen '
+                                                      'ganzen Kanal oder eine ganze Playlist herunter: ein Link zu '
+                                                      'einem Short in einer Playlist speichert nur dieses Short. '
+                                                      'Fehlgeschlagene Zeilen stehen in failures.txt.',
+                                                      'Siehe auch: <a href="/youtube-to-mp3/">YouTube zu MP3</a>, '
+                                                      '<a href="/how-to/youtube/">YouTube-Sammelanleitung</a>, <a '
+                                                      'href="/tiktok-downloader/">TikTok</a>.']],
+                                        'faq': [('Werden Shorts im Hochformat gespeichert?',
+                                                 'Ja, im selben 9:16-Format wie auf YouTube, bis 720×1280 auf der '
+                                                 'kostenlosen Seite.'),
+                                                ('Kann ich Shorts als MP3 herunterladen?',
+                                                 'Ja. Wählen Sie Audio (MP3) als Format, mit 192 kbps.'),
+                                                ('Wie viele Shorts auf einmal?',
+                                                 'Bis zu 33 auf dieser Website, in einer ZIP-Datei.'),
+                                                ('Und altersbeschränkte Shorts?',
+                                                 'Sie können nicht heruntergeladen werden. Diese Website meldet '
+                                                 'sich nicht bei Google an.')],
+                                        'tool': True},
+        '/youtube-video-downloader/': {'title': 'YouTube zu MP4: eine Liste von Videos speichern',
+                                       'desc': 'YouTube zu MP4 für viele Links auf einmal. Der Server fügt Bild '
+                                               'und Ton zu einem MP4 zusammen, bis 720p und etwa 10 Minuten, in '
+                                               'einer ZIP-Datei.',
+                                       'h1': 'YouTube zu MP4',
+                                       'lead': 'Fügen Sie eine Liste von YouTube-Links ein und speichern Sie jedes '
+                                               'öffentliche Video als ein MP4 oder als MP3. Die Hauptanleitung ist '
+                                               'der <a href="/youtube-downloader/">YouTube-Downloader</a>.',
+                                       'crumb': 'YouTube zu MP4',
+                                       'howto': [('Kopieren Sie den Video-Link',
+                                                  'Tippen Sie in YouTube auf Teilen und dann auf Link kopieren. '
+                                                  'youtu.be/… und youtube.com/watch?v=… funktionieren.'),
+                                                 ('Fügen Sie bis zu 33 Links ein',
+                                                  'Sie können sie mit Shorts oder anderen Netzen mischen. Auto '
+                                                  'oder Video (MP4) behält das Bild.'),
+                                                 ('Laden Sie die ZIP-Datei herunter',
+                                                  'Der Server fügt Bild und Ton zu einem MP4 zusammen, bis 720p '
+                                                  'auf der kostenlosen Seite.')],
+                                       'sections': [['Was Sie erhalten',
+                                                     'YouTube hält Bild und Ton oft getrennt; der Server fügt sie '
+                                                     'zu einem MP4 zusammen. Auf dieser Website ist das höchste '
+                                                     'Bild 720p. Videos länger als etwa 10 Minuten werden auf der '
+                                                     'kostenlosen Seite abgelehnt; Premium erlaubt etwa 60 '
+                                                     'Minuten.',
+                                                     'Ein Link zu einem Video in einer Playlist lädt nur dieses '
+                                                     'Video herunter, nicht die ganze Liste. Kopieren Sie jedes '
+                                                     'gewünschte Video, bis zu 33 auf der kostenlosen Seite.'],
+                                                    ['Was diese Seite nicht tut',
+                                                     'Sie meldet sich nicht bei Google an. Altersbeschränkte, '
+                                                     'mitglieder-only oder private Videos können nicht gespeichert '
+                                                     'werden. Diese Seite bietet kein 4K. Für Shorts siehe den <a '
+                                                     'href="/youtube-shorts-downloader/">Shorts-Downloader</a>.',
+                                                     'Siehe auch: <a href="/youtube-to-mp3/">YouTube zu MP3</a>, '
+                                                     '<a href="/how-to/youtube/">Sammelanleitung</a>, <a '
+                                                     'href="/mp3-downloader/">MP3</a>.']],
+                                       'faq': [('Kann ich YouTube in 4K herunterladen?',
+                                                'Nicht auf dieser Website. Das Video endet bei 720p auf der '
+                                                'kostenlosen Seite und bei 1080p mit Premium.'),
+                                               ('Kann ich YouTube als MP3 herunterladen?',
+                                                'Ja. Wählen Sie Audio (MP3); die Bitrate ist 192 kbps.'),
+                                               ('Lädt ein Playlist-Link die ganze Playlist herunter?',
+                                                'Ein Link zu einem Video in einer Playlist lädt nur dieses Video '
+                                                'herunter.'),
+                                               ('Und altersbeschränkte Videos?',
+                                                'Sie können nicht heruntergeladen werden. Diese Website meldet '
+                                                'sich nicht bei Google an.')],
+                                       'tool': True}},
+ 'it': {'/instagram-reels-downloader/': {'title': 'Scaricare Reels di Instagram: tanti insieme',
+                                         'desc': 'Scarica Reels pubblici di Instagram in blocco. Incolla fino a 33 '
+                                                 'link e salva ogni Reel come MP4 in uno ZIP, senza accedere.',
+                                         'h1': 'Downloader di Reels Instagram per <span class="m">molti Reels alla '
+                                               'volta</span>',
+                                         'lead': 'Salva Reels pubblici di Instagram a decine. Incolla i link, '
+                                                 'premi Download e ottieni ogni Reel come MP4 in uno ZIP.',
+                                         'crumb': 'Reels di Instagram',
+                                         'howto': [('Copia il link del Reel',
+                                                    'In Instagram apri il Reel, tocca l’aereo o i tre puntini e '
+                                                    'scegli Copia link.'),
+                                                   ('Aggiungi fino a 33 link',
+                                                    'Puoi mescolare Reels con foto, caroselli o altre reti. Lascia '
+                                                    'Auto o Video (MP4).'),
+                                                   ('Scarica lo ZIP',
+                                                    'Ogni Reel pubblico viene salvato come MP4, fino a 720p nella '
+                                                    'pagina gratuita.')],
+                                         'sections': [['Cosa ottieni',
+                                                       'Ogni Reel viene salvato come MP4, con un nome basato '
+                                                       'sull’account e sulla didascalia, fino a 720p nella pagina '
+                                                       'gratuita. Premium consente 1080p. Se vuoi solo l’audio, '
+                                                       'scegli Audio (MP3) a 192 kbps.',
+                                                       'I link ai post normali funzionano anch’essi: un video si '
+                                                       'salva come video, una foto come immagine e un carosello '
+                                                       'diapositiva per diapositiva. Per le foto vedi il <a '
+                                                       'href="/instagram-photo-downloader/">downloader di '
+                                                       'foto</a>.'],
+                                                      ['Cosa questa pagina non fa',
+                                                       'Non accede a Instagram. Non scarica Stories né Highlights. '
+                                                       'Se Instagram mostra un Reel solo dopo l’accesso, quella '
+                                                       'riga indica il motivo e va in failures.txt; il resto del '
+                                                       'lotto continua.',
+                                                       'Vedi anche: <a href="/instagram-downloader/">downloader di '
+                                                       'Instagram</a>, <a href="/instagram-to-mp3/">Instagram in '
+                                                       'MP3</a>, <a href="/how-to/instagram/">guida '
+                                                       'collettiva</a>.']],
+                                         'faq': [('Quanti Reels posso scaricare insieme?',
+                                                  'Fino a 33 in questa pagina, in uno ZIP.'),
+                                                 ('Sono salvati alla massima qualità?',
+                                                  'Fino a 720p come MP4 nella pagina gratuita. Premium su questo '
+                                                  'sito consente fino a 1080p.'),
+                                                 ('Serve un account Instagram?',
+                                                  'No. Si scaricano solo Reels pubblici, senza accedere.'),
+                                                 ('Posso salvare solo l’audio di un Reel?',
+                                                  'Sì. Scegli Audio (MP3) come formato.')],
+                                         'tool': True},
+        '/instagram-photo-downloader/': {'title': 'Scaricare foto di Instagram, caroselli inclusi',
+                                         'desc': 'Scarica foto pubbliche di Instagram e ogni diapositiva di un '
+                                                 'carosello a piena dimensione. Fino a 33 link e uno ZIP.',
+                                         'h1': 'Downloader di foto Instagram, <span class="m">caroselli '
+                                               'inclusi</span>',
+                                         'lead': 'Salva le foto dei post pubblici di Instagram a piena dimensione: '
+                                                 'una sola immagine o ogni diapositiva di un carosello, da molti '
+                                                 'post alla volta.',
+                                         'crumb': 'Foto di Instagram',
+                                         'howto': [('Copia il link del post',
+                                                    'In Instagram apri il post, tocca l’aereo o i tre puntini e '
+                                                    'scegli Copia link.'),
+                                                   ('Aggiungi fino a 33 link',
+                                                    'Puoi mescolare foto con Reels o altre reti. Lascia Auto; la '
+                                                    'modalità MP3 salta le foto.'),
+                                                   ('Scarica lo ZIP',
+                                                    'Ogni foto è salvata nella dimensione più grande che Instagram '
+                                                    'offre. Un carosello diventa un file per diapositiva.')],
+                                         'sections': [['Cosa ottieni',
+                                                       'Ogni foto è salvata nella dimensione più grande che '
+                                                       'Instagram offre per quel post. Un carosello con più '
+                                                       'diapositive dà un file per diapositiva, numerato in '
+                                                       'ordine, e le diapositive video sono salvate come MP4 '
+                                                       'accanto alle foto.',
+                                                       'Si possono scaricare solo i post pubblici. Questa pagina '
+                                                       'non accede a Instagram. Scegli Audio (MP3) solo per il '
+                                                       'suono di un video; su un post di foto salta le immagini.'],
+                                                      ['Cosa questa pagina non fa',
+                                                       'Non scarica Stories né Highlights. Non trasforma un '
+                                                       'profilo in un elenco di tutte le foto. Se un post non è '
+                                                       'disponibile, quella riga va in failures.txt e il resto '
+                                                       'continua.',
+                                                       'Vedi anche: <a '
+                                                       'href="/instagram-carousel-downloader/">caroselli</a>, <a '
+                                                       'href="/instagram-reels-downloader/">Reels</a>, <a '
+                                                       'href="/how-to/instagram/">guida collettiva</a>.']],
+                                         'faq': [('Ogni diapositiva di un carosello viene scaricata?',
+                                                  'Sì. Ogni diapositiva è salvata come file proprio, numerata in '
+                                                  'ordine.'),
+                                                 ('In che dimensione sono salvate le foto?',
+                                                  'Nella dimensione più grande che Instagram rende disponibile per '
+                                                  'quel post.'),
+                                                 ('Posso scaricare foto da un account privato?',
+                                                  'No. Solo i post che chiunque può vedere senza accedere.'),
+                                                 ('Devo usare Auto o MP3?',
+                                                  'Auto. La modalità MP3 salta le foto.')],
+                                         'tool': True},
+        '/instagram-carousel-downloader/': {'title': 'Scaricare caroselli Instagram: ogni diapositiva',
+                                            'desc': 'Scarica ogni diapositiva di un carosello pubblico di '
+                                                    'Instagram, foto o video, da molti post alla volta, in uno '
+                                                    'ZIP.',
+                                            'h1': 'Downloader di caroselli Instagram per <span class="m">ogni '
+                                                  'diapositiva</span>',
+                                            'lead': 'Incolla link di caroselli pubblici di Instagram e salva ogni '
+                                                    'diapositiva come file proprio, numerata in ordine, in uno '
+                                                    'ZIP. Mescolali con Reels o altre reti.',
+                                            'crumb': 'Caroselli di Instagram',
+                                            'howto': [('Copia il link del carosello',
+                                                       'Apri il post pubblico e copia il link. Un profilo o un '
+                                                       'hashtag non bastano.'),
+                                                      ('Incolla l’elenco',
+                                                       'Aggiungi fino a 33 link, o mescolali con Reels e altre '
+                                                       'reti. Lascia Auto.'),
+                                                      ('Scarica lo ZIP',
+                                                       'Ogni diapositiva è salvata come file proprio, in ordine, '
+                                                       'in uno ZIP.')],
+                                            'sections': [['Un file per diapositiva, nell’ordine originale',
+                                                          'Un carosello pubblico è un post con più di una '
+                                                          'diapositiva. Questa pagina le salva tutte: una foto '
+                                                          'resta un’immagine e una diapositiva video è salvata '
+                                                          'come MP4. I file sono numerati nello stesso ordine del '
+                                                          'post.',
+                                                          'La casella in alto è lo stesso strumento collettivo del '
+                                                          '<a href="/instagram-downloader/">downloader di '
+                                                          'Instagram</a>. Auto è la scelta giusta, perché Audio '
+                                                          '(MP3) salta le foto e perderebbe le diapositive di '
+                                                          'immagine.'],
+                                                         ['Cosa questa pagina non fa',
+                                                          'Non accede. Non scarica Stories né Highlights. Non '
+                                                          'trasforma un profilo in un elenco di tutti i caroselli: '
+                                                          'incolla i post che vuoi. Se un carosello non è '
+                                                          'disponibile, quella riga va in failures.txt e il resto '
+                                                          'continua.',
+                                                          'Vedi anche: <a '
+                                                          'href="/instagram-photo-downloader/">foto</a>, <a '
+                                                          'href="/instagram-reels-downloader/">Reels</a>, <a '
+                                                          'href="/instagram-to-mp3/">Instagram in MP3</a>.']],
+                                            'faq': [('Ogni diapositiva diventa un file?',
+                                                     'Sì. Le foto restano immagini e le diapositive video '
+                                                     'diventano MP4, numerate nello stesso ordine.'),
+                                                    ('Posso mescolare caroselli e Reels in uno ZIP?',
+                                                     'Sì. Incollali nella stessa lista, fino a 33 nella pagina '
+                                                     'gratuita, e lascia Auto.'),
+                                                    ('Le Stories funzionano?',
+                                                     'No. Questo sito non scarica Stories né Highlights di '
+                                                     'Instagram.'),
+                                                    ('Serve un account?',
+                                                     'No. Si salvano solo i caroselli pubblici che si aprono senza '
+                                                     'accedere.')],
+                                            'tool': True},
+        '/youtube-shorts-downloader/': {'title': 'Scaricare YouTube Shorts in blocco, in verticale',
+                                        'desc': 'Scarica molti YouTube Shorts insieme come MP4 verticali, o il '
+                                                'loro audio come MP3. Fino a 33 link e uno ZIP, senza account.',
+                                        'h1': 'Downloader di YouTube Shorts per <span class="m">interi elenchi di '
+                                              'Shorts</span>',
+                                        'lead': 'Raccogli gli Shorts che ti servono, incolla tutti i link e '
+                                                'ottieni ogni Short come MP4 verticale in una cartella, in uno '
+                                                'ZIP.',
+                                        'crumb': 'YouTube Shorts',
+                                        'howto': [('Copia il link dello Short',
+                                                   'Su YouTube tocca Condividi sullo Short, poi Copia link. I link '
+                                                   'youtube.com/shorts/… funzionano.'),
+                                                  ('Incolla fino a 33 link',
+                                                   'Puoi mescolare Shorts con video orizzontali o altre reti. '
+                                                   'Lascia Auto o Video (MP4).'),
+                                                  ('Scarica lo ZIP',
+                                                   'Ogni Short pubblico è salvato in verticale, fino a 720×1280 '
+                                                   'nella pagina gratuita.')],
+                                        'sections': [['Cosa ottieni',
+                                                      'In questa pagina ogni Short è un MP4 fino a 720p sul lato '
+                                                      'corto, quindi uno Short verticale può essere 720×1280, '
+                                                      'oppure solo l’audio come MP3 a 192 kbps. Per i video '
+                                                      'normali usa il <a href="/youtube-downloader/">downloader di '
+                                                      'YouTube</a> o la pagina <a '
+                                                      'href="/youtube-video-downloader/">YouTube in MP4</a>.',
+                                                      'Gli Shorts con limite di età richiedono un accesso e non si '
+                                                      'possono scaricare. Se YouTube chiede di confermare che non '
+                                                      'sei un robot, aspetta un po’ e riprova quella riga.'],
+                                                     ['Cosa questa pagina non fa',
+                                                      'Non accede a Google. Non scarica un intero canale né '
+                                                      'un’intera playlist: un link a uno Short in una playlist '
+                                                      'salva solo quello Short. Le righe non riuscite vanno in '
+                                                      'failures.txt.',
+                                                      'Vedi anche: <a href="/youtube-to-mp3/">YouTube in MP3</a>, '
+                                                      '<a href="/how-to/youtube/">guida collettiva YouTube</a>, <a '
+                                                      'href="/tiktok-downloader/">TikTok</a>.']],
+                                        'faq': [('Gli Shorts sono salvati in verticale?',
+                                                 'Sì, nella stessa forma 9:16 di YouTube, fino a 720×1280 nella '
+                                                 'pagina gratuita.'),
+                                                ('Posso scaricare gli Shorts come MP3?',
+                                                 'Sì. Scegli Audio (MP3) come formato, a 192 kbps.'),
+                                                ('Quanti Shorts alla volta?',
+                                                 'Fino a 33 su questo sito, in uno ZIP.'),
+                                                ('E gli Shorts con limite di età?',
+                                                 'Non si possono scaricare. Questo sito non accede a Google.')],
+                                        'tool': True},
+        '/youtube-video-downloader/': {'title': 'YouTube in MP4: salvare un elenco di video',
+                                       'desc': 'YouTube in MP4 per molti link insieme. Il server unisce immagine e '
+                                               'audio in un MP4, fino a 720p e circa 10 minuti, in uno ZIP.',
+                                       'h1': 'YouTube in MP4',
+                                       'lead': 'Incolla un elenco di link YouTube e salva ogni video pubblico come '
+                                               'un MP4, o come MP3. La guida principale è il <a '
+                                               'href="/youtube-downloader/">downloader di YouTube</a>.',
+                                       'crumb': 'YouTube in MP4',
+                                       'howto': [('Copia il link del video',
+                                                  'Su YouTube tocca Condividi, poi Copia link. Funzionano '
+                                                  'youtu.be/… e youtube.com/watch?v=…'),
+                                                 ('Incolla fino a 33 link',
+                                                  'Puoi mescolarli con Shorts o altre reti. Auto o Video (MP4) '
+                                                  'tiene l’immagine.'),
+                                                 ('Scarica lo ZIP',
+                                                  'Il server unisce immagine e audio in un MP4, fino a 720p nella '
+                                                  'pagina gratuita.')],
+                                       'sections': [['Cosa ottieni',
+                                                     'YouTube spesso tiene immagine e audio separati; il server li '
+                                                     'unisce in un MP4. Su questo sito l’immagine più alta è 720p. '
+                                                     'I video più lunghi di circa 10 minuti vengono rifiutati '
+                                                     'nella pagina gratuita; Premium consente circa 60 minuti.',
+                                                     'Un link a un video in una playlist scarica solo quel video, '
+                                                     'non l’intera lista. Copia ogni video che vuoi, fino a 33 '
+                                                     'nella pagina gratuita.'],
+                                                    ['Cosa questa pagina non fa',
+                                                     'Non accede a Google. I video con limite di età, solo per i '
+                                                     'membri o privati non si possono salvare. Questa pagina non '
+                                                     'offre il 4K. Per gli Shorts vedi il <a '
+                                                     'href="/youtube-shorts-downloader/">downloader di Shorts</a>.',
+                                                     'Vedi anche: <a href="/youtube-to-mp3/">YouTube in MP3</a>, '
+                                                     '<a href="/how-to/youtube/">guida collettiva</a>, <a '
+                                                     'href="/mp3-downloader/">MP3</a>.']],
+                                       'faq': [('Posso scaricare YouTube in 4K?',
+                                                'Non su questo sito. Il video si ferma a 720p nella pagina '
+                                                'gratuita e a 1080p con Premium.'),
+                                               ('Posso scaricare YouTube come MP3?',
+                                                'Sì. Scegli Audio (MP3); il bitrate è 192 kbps.'),
+                                               ('Un link di playlist scarica tutta la playlist?',
+                                                'Un link a un video in una playlist scarica solo quel video.'),
+                                               ('E i video con limite di età?',
+                                                'Non si possono scaricare. Questo sito non accede a Google.')],
+                                       'tool': True}},
+ 'id': {'/instagram-reels-downloader/': {'title': 'Unduh Reels Instagram: banyak sekaligus',
+                                         'desc': 'Unduh Reels Instagram publik sekaligus. Tempel hingga 33 tautan '
+                                                 'dan simpan setiap Reel sebagai MP4 dalam satu ZIP, tanpa masuk '
+                                                 'akun.',
+                                         'h1': 'Pengunduh Reels Instagram untuk <span class="m">banyak Reels '
+                                               'sekaligus</span>',
+                                         'lead': 'Simpan Reels Instagram publik berlusin-lusin. Tempel tautannya, '
+                                                 'tekan Unduh, dan dapatkan setiap Reel sebagai MP4 dalam satu '
+                                                 'ZIP.',
+                                         'crumb': 'Reels Instagram',
+                                         'howto': [('Salin tautan Reel',
+                                                    'Di Instagram, buka Reel, ketuk ikon pesawat atau tiga titik, '
+                                                    'lalu Salin tautan.'),
+                                                   ('Tambahkan hingga 33 tautan',
+                                                    'Anda dapat mencampur Reels dengan foto, karousel, atau '
+                                                    'jaringan lain. Biarkan Auto atau Video (MP4).'),
+                                                   ('Unduh ZIP',
+                                                    'Setiap Reel publik disimpan sebagai MP4, hingga 720p di '
+                                                    'halaman gratis.')],
+                                         'sections': [['Yang Anda dapatkan',
+                                                       'Setiap Reel disimpan sebagai MP4, diberi nama dari akun '
+                                                       'dan keterangan, hingga 720p di halaman gratis. Premium '
+                                                       'memungkinkan 1080p. Jika hanya ingin suaranya, pilih Audio '
+                                                       '(MP3) pada 192 kbps.',
+                                                       'Tautan ke pos biasa juga berlaku: video disimpan sebagai '
+                                                       'video, foto sebagai gambar, dan karousel slide demi slide. '
+                                                       'Untuk foto, lihat <a '
+                                                       'href="/instagram-photo-downloader/">pengunduh foto</a>.'],
+                                                      ['Yang tidak dilakukan halaman ini',
+                                                       'Tidak masuk ke Instagram. Tidak mengunduh Stories atau '
+                                                       'Highlights. Jika Instagram hanya menampilkan Reel setelah '
+                                                       'masuk, baris itu menampilkan alasan dan masuk ke '
+                                                       'failures.txt; sisa batch tetap berjalan.',
+                                                       'Lihat juga: <a href="/instagram-downloader/">pengunduh '
+                                                       'Instagram</a>, <a href="/instagram-to-mp3/">Instagram ke '
+                                                       'MP3</a>, <a href="/how-to/instagram/">panduan '
+                                                       'massal</a>.']],
+                                         'faq': [('Berapa banyak Reels yang dapat saya unduh sekaligus?',
+                                                  'Hingga 33 di halaman ini, dalam satu ZIP.'),
+                                                 ('Apakah disimpan dalam kualitas penuh?',
+                                                  'Hingga 720p sebagai MP4 di halaman gratis. Premium di situs ini '
+                                                  'memungkinkan hingga 1080p.'),
+                                                 ('Perlukah akun Instagram?',
+                                                  'Tidak. Hanya Reels publik yang diunduh, tanpa masuk.'),
+                                                 ('Bisakah saya hanya menyimpan suara Reel?',
+                                                  'Ya. Pilih Audio (MP3) sebagai format.')],
+                                         'tool': True},
+        '/instagram-photo-downloader/': {'title': 'Unduh foto Instagram, termasuk karousel',
+                                         'desc': 'Unduh foto Instagram publik dan setiap slide karousel dalam '
+                                                 'ukuran penuh. Hingga 33 tautan dan satu ZIP.',
+                                         'h1': 'Pengunduh foto Instagram, <span class="m">termasuk karousel</span>',
+                                         'lead': 'Simpan foto dari pos Instagram publik dalam ukuran penuh: satu '
+                                                 'gambar atau setiap slide karousel, dari banyak pos sekaligus.',
+                                         'crumb': 'Foto Instagram',
+                                         'howto': [('Salin tautan pos',
+                                                    'Di Instagram, buka pos, ketuk ikon pesawat atau tiga titik, '
+                                                    'lalu Salin tautan.'),
+                                                   ('Tambahkan hingga 33 tautan',
+                                                    'Anda dapat mencampur foto dengan Reels atau jaringan lain. '
+                                                    'Biarkan Auto; mode MP3 melewati foto.'),
+                                                   ('Unduh ZIP',
+                                                    'Setiap foto disimpan dalam ukuran terbesar yang ditawarkan '
+                                                    'Instagram. Karousel menjadi satu berkas per slide.')],
+                                         'sections': [['Yang Anda dapatkan',
+                                                       'Setiap foto disimpan dalam ukuran terbesar yang ditawarkan '
+                                                       'Instagram untuk pos itu. Karousel dengan beberapa slide '
+                                                       'memberi satu berkas per slide, bernomor urut, dan slide '
+                                                       'video disimpan sebagai MP4 di samping foto.',
+                                                       'Hanya pos publik yang dapat diunduh. Halaman ini tidak '
+                                                       'masuk ke Instagram. Pilih Audio (MP3) hanya untuk suara '
+                                                       'video; pada pos foto, itu melewati gambar.'],
+                                                      ['Yang tidak dilakukan halaman ini',
+                                                       'Tidak mengunduh Stories atau Highlights. Tidak mengubah '
+                                                       'profil menjadi daftar semua foto. Jika suatu pos tidak '
+                                                       'tersedia, baris itu masuk ke failures.txt dan sisanya '
+                                                       'tetap berjalan.',
+                                                       'Lihat juga: <a '
+                                                       'href="/instagram-carousel-downloader/">karousel</a>, <a '
+                                                       'href="/instagram-reels-downloader/">Reels</a>, <a '
+                                                       'href="/how-to/instagram/">panduan massal</a>.']],
+                                         'faq': [('Apakah setiap slide karousel diunduh?',
+                                                  'Ya. Setiap slide disimpan sebagai berkas sendiri, bernomor '
+                                                  'urut.'),
+                                                 ('Dalam ukuran berapa foto disimpan?',
+                                                  'Dalam ukuran terbesar yang disediakan Instagram untuk pos itu.'),
+                                                 ('Bisakah saya mengunduh foto dari akun pribadi?',
+                                                  'Tidak. Hanya pos yang dapat dilihat siapa pun tanpa masuk.'),
+                                                 ('Haruskah saya memakai Auto atau MP3?',
+                                                  'Auto. Mode MP3 melewati foto.')],
+                                         'tool': True},
+        '/instagram-carousel-downloader/': {'title': 'Unduh karousel Instagram: setiap slidenya',
+                                            'desc': 'Unduh setiap slide karousel Instagram publik, foto atau '
+                                                    'video, dari banyak pos sekaligus, dalam satu ZIP.',
+                                            'h1': 'Pengunduh karousel Instagram untuk <span class="m">setiap '
+                                                  'slide</span>',
+                                            'lead': 'Tempel tautan karousel Instagram publik dan simpan setiap '
+                                                    'slide sebagai berkas sendiri, bernomor urut, dalam satu ZIP. '
+                                                    'Campur dengan Reels atau jaringan lain.',
+                                            'crumb': 'Karousel Instagram',
+                                            'howto': [('Salin tautan karousel',
+                                                       'Buka pos publik lalu salin tautannya. Profil atau hashtag '
+                                                       'tidak cukup.'),
+                                                      ('Tempel daftar',
+                                                       'Tambahkan hingga 33 tautan, atau campur dengan Reels dan '
+                                                       'jaringan lain. Biarkan Auto.'),
+                                                      ('Unduh ZIP',
+                                                       'Setiap slide disimpan sebagai berkas sendiri, berurutan, '
+                                                       'dalam satu ZIP.')],
+                                            'sections': [['Satu berkas per slide, dalam urutan asli',
+                                                          'Karousel publik adalah pos dengan lebih dari satu '
+                                                          'slide. Halaman ini menyimpan semuanya: foto tetap '
+                                                          'gambar, slide video disimpan sebagai MP4. Berkas diberi '
+                                                          'nomor dalam urutan yang sama seperti di pos.',
+                                                          'Kotak di atas adalah alat massal yang sama seperti <a '
+                                                          'href="/instagram-downloader/">pengunduh Instagram</a>. '
+                                                          'Auto adalah pilihan yang tepat, karena Audio (MP3) '
+                                                          'melewati foto dan akan menghilangkan slide gambar.'],
+                                                         ['Yang tidak dilakukan halaman ini',
+                                                          'Tidak masuk akun. Tidak mengunduh Stories atau '
+                                                          'Highlights. Tidak mengubah profil menjadi daftar semua '
+                                                          'karousel: tempel pos yang Anda inginkan. Jika karousel '
+                                                          'tidak tersedia, baris itu masuk ke failures.txt dan '
+                                                          'sisanya tetap berjalan.',
+                                                          'Lihat juga: <a '
+                                                          'href="/instagram-photo-downloader/">foto</a>, <a '
+                                                          'href="/instagram-reels-downloader/">Reels</a>, <a '
+                                                          'href="/instagram-to-mp3/">Instagram ke MP3</a>.']],
+                                            'faq': [('Apakah setiap slide menjadi berkas sendiri?',
+                                                     'Ya. Foto tetap gambar dan slide video menjadi MP4, bernomor '
+                                                     'dalam urutan yang sama.'),
+                                                    ('Bisakah saya mencampur karousel dengan Reels dalam satu ZIP?',
+                                                     'Ya. Tempel keduanya dalam daftar yang sama, hingga 33 di '
+                                                     'halaman gratis, dan biarkan Auto.'),
+                                                    ('Apakah Stories berfungsi?',
+                                                     'Tidak. Situs ini tidak mengunduh Stories atau Highlights '
+                                                     'Instagram.'),
+                                                    ('Perlukah akun?',
+                                                     'Tidak. Hanya karousel publik yang terbuka tanpa masuk yang '
+                                                     'disimpan.')],
+                                            'tool': True},
+        '/youtube-shorts-downloader/': {'title': 'Unduh YouTube Shorts sekaligus, vertikal',
+                                        'desc': 'Unduh banyak YouTube Shorts sekaligus sebagai MP4 vertikal, atau '
+                                                'suaranya sebagai MP3. Hingga 33 tautan dan satu ZIP, tanpa akun.',
+                                        'h1': 'Pengunduh YouTube Shorts untuk <span class="m">seluruh daftar '
+                                              'Shorts</span>',
+                                        'lead': 'Kumpulkan Shorts yang Anda butuhkan, tempel semua tautannya, dan '
+                                                'dapatkan setiap Short sebagai MP4 vertikal dalam satu folder, '
+                                                'dalam satu ZIP.',
+                                        'crumb': 'YouTube Shorts',
+                                        'howto': [('Salin tautan Short',
+                                                   'Di YouTube, ketuk Bagikan pada Short, lalu Salin tautan. '
+                                                   'Tautan youtube.com/shorts/… berfungsi.'),
+                                                  ('Tempel hingga 33 tautan',
+                                                   'Anda dapat mencampur Shorts dengan video horizontal atau '
+                                                   'jaringan lain. Biarkan Auto atau Video (MP4).'),
+                                                  ('Unduh ZIP',
+                                                   'Setiap Short publik disimpan secara vertikal, hingga 720×1280 '
+                                                   'di halaman gratis.')],
+                                        'sections': [['Yang Anda dapatkan',
+                                                      'Di halaman ini setiap Short adalah MP4 hingga 720p pada '
+                                                      'sisi pendek, jadi Short vertikal dapat berukuran 720×1280, '
+                                                      'atau hanya suaranya sebagai MP3 192 kbps. Untuk video '
+                                                      'biasa, gunakan <a href="/youtube-downloader/">pengunduh '
+                                                      'YouTube</a> atau halaman <a '
+                                                      'href="/youtube-video-downloader/">YouTube ke MP4</a>.',
+                                                      'Shorts dengan batasan usia memerlukan login dan tidak dapat '
+                                                      'diunduh. Jika YouTube meminta konfirmasi bahwa Anda bukan '
+                                                      'bot, tunggu sebentar dan coba lagi baris itu.'],
+                                                     ['Yang tidak dilakukan halaman ini',
+                                                      'Tidak masuk ke Google. Tidak mengunduh seluruh saluran atau '
+                                                      'seluruh playlist: tautan ke Short di dalam playlist hanya '
+                                                      'menyimpan Short itu. Baris yang gagal masuk ke '
+                                                      'failures.txt.',
+                                                      'Lihat juga: <a href="/youtube-to-mp3/">YouTube ke MP3</a>, '
+                                                      '<a href="/how-to/youtube/">panduan massal YouTube</a>, <a '
+                                                      'href="/tiktok-downloader/">TikTok</a>.']],
+                                        'faq': [('Apakah Shorts disimpan secara vertikal?',
+                                                 'Ya, dalam bentuk 9:16 yang sama seperti di YouTube, hingga '
+                                                 '720×1280 di halaman gratis.'),
+                                                ('Bisakah saya mengunduh Shorts sebagai MP3?',
+                                                 'Ya. Pilih Audio (MP3) sebagai format, pada 192 kbps.'),
+                                                ('Berapa banyak Shorts sekaligus?',
+                                                 'Hingga 33 di situs ini, dalam satu ZIP.'),
+                                                ('Bagaimana dengan Shorts berbatas usia?',
+                                                 'Tidak dapat diunduh. Situs ini tidak masuk ke Google.')],
+                                        'tool': True},
+        '/youtube-video-downloader/': {'title': 'YouTube ke MP4: simpan daftar video',
+                                       'desc': 'YouTube ke MP4 untuk banyak tautan sekaligus. Server menggabungkan '
+                                               'gambar dan suara menjadi satu MP4, hingga 720p dan sekitar 10 '
+                                               'menit, dalam satu ZIP.',
+                                       'h1': 'YouTube ke MP4',
+                                       'lead': 'Tempel daftar tautan YouTube dan simpan setiap video publik '
+                                               'sebagai satu MP4, atau sebagai MP3. Panduan utamanya adalah <a '
+                                               'href="/youtube-downloader/">pengunduh YouTube</a>.',
+                                       'crumb': 'YouTube ke MP4',
+                                       'howto': [('Salin tautan video',
+                                                  'Di YouTube, ketuk Bagikan lalu Salin tautan. Tautan youtu.be/… '
+                                                  'dan youtube.com/watch?v=… berfungsi.'),
+                                                 ('Tempel hingga 33 tautan',
+                                                  'Anda dapat mencampurnya dengan Shorts atau jaringan lain. Auto '
+                                                  'atau Video (MP4) menyimpan gambar.'),
+                                                 ('Unduh ZIP',
+                                                  'Server menggabungkan gambar dan suara menjadi satu MP4, hingga '
+                                                  '720p di halaman gratis.')],
+                                       'sections': [['Yang Anda dapatkan',
+                                                     'YouTube sering memisahkan gambar dan suara; server '
+                                                     'menggabungkannya menjadi satu MP4. Di situs ini gambar '
+                                                     'tertinggi adalah 720p. Video lebih dari sekitar 10 menit '
+                                                     'ditolak di halaman gratis; Premium mengizinkan sekitar 60 '
+                                                     'menit.',
+                                                     'Tautan ke video di dalam playlist hanya mengunduh video itu, '
+                                                     'bukan seluruh daftar. Salin setiap video yang Anda inginkan, '
+                                                     'hingga 33 di halaman gratis.'],
+                                                    ['Yang tidak dilakukan halaman ini',
+                                                     'Tidak masuk ke Google. Video berbatas usia, khusus anggota, '
+                                                     'atau pribadi tidak dapat disimpan. Halaman ini tidak '
+                                                     'menawarkan 4K. Untuk Shorts, lihat <a '
+                                                     'href="/youtube-shorts-downloader/">pengunduh Shorts</a>.',
+                                                     'Lihat juga: <a href="/youtube-to-mp3/">YouTube ke MP3</a>, '
+                                                     '<a href="/how-to/youtube/">panduan massal</a>, <a '
+                                                     'href="/mp3-downloader/">MP3</a>.']],
+                                       'faq': [('Bisakah saya mengunduh YouTube dalam 4K?',
+                                                'Tidak di situs ini. Video berhenti di 720p di halaman gratis dan '
+                                                'di 1080p dengan Premium.'),
+                                               ('Bisakah saya mengunduh YouTube sebagai MP3?',
+                                                'Ya. Pilih Audio (MP3); kualitasnya 192 kbps.'),
+                                               ('Apakah tautan playlist mengunduh seluruh playlist?',
+                                                'Tautan ke satu video dalam playlist hanya mengunduh video itu.'),
+                                               ('Bagaimana dengan video berbatas usia?',
+                                                'Tidak dapat diunduh. Situs ini tidak masuk ke Google.')],
+                                       'tool': True}},
+ 'tr': {'/instagram-reels-downloader/': {'title': 'Instagram Reels indirme: birden fazla birden',
+                                         'desc': 'Herkese açık Instagram Reels videolarını toplu indirin. En fazla '
+                                                 '33 bağlantı yapıştırın ve her Reel’i MP4 olarak bir ZIP’te '
+                                                 'kaydedin, oturum açmadan.',
+                                         'h1': 'Instagram Reels indirici: <span class="m">birden fazla Reel '
+                                               'birden</span>',
+                                         'lead': 'Herkese açık Instagram Reels videolarını düzine düzine kaydedin. '
+                                                 'Bağlantıları yapıştırın, İndir’e basın ve her Reel’i MP4 olarak '
+                                                 'bir ZIP’te alın.',
+                                         'crumb': 'Instagram Reels',
+                                         'howto': [('Reel bağlantısını kopyalayın',
+                                                    'Instagram’da Reel’i açın, uçak simgesine veya üç noktaya '
+                                                    'dokunup Bağlantıyı kopyala’yı seçin.'),
+                                                   ('En fazla 33 bağlantı ekleyin',
+                                                    'Reels’i fotoğraflar, karuseller veya başka ağlarla '
+                                                    'karıştırabilirsiniz. Auto veya Video (MP4) bırakın.'),
+                                                   ('ZIP’i indirin',
+                                                    'Herkese açık her Reel MP4 olarak kaydedilir, ücretsiz sayfada '
+                                                    '720p’ye kadar.')],
+                                         'sections': [['Ne elde edersiniz',
+                                                       'Her Reel, hesap ve açıklamaya göre adlandırılmış bir MP4 '
+                                                       'olarak kaydedilir, ücretsiz sayfada 720p’ye kadar. Premium '
+                                                       '1080p’ye izin verir. Yalnızca sesi istiyorsanız 192 kbps '
+                                                       'Audio (MP3) seçin.',
+                                                       'Normal gönderi bağlantıları da çalışır: video video '
+                                                       'olarak, fotoğraf görsel olarak, karusel slayt slayt '
+                                                       'kaydedilir. Fotoğraflar için <a '
+                                                       'href="/instagram-photo-downloader/">fotoğraf '
+                                                       'indiriciye</a> bakın.'],
+                                                      ['Bu sayfanın yapmadıkları',
+                                                       'Instagram’da oturum açmaz. Stories veya Highlights '
+                                                       'indirmez. Instagram bir Reel’i yalnızca girişten sonra '
+                                                       'gösteriyorsa o satır nedeni gösterir ve failures.txt’ye '
+                                                       'yazılır; grubun gerisi devam eder.',
+                                                       'İlgili: <a href="/instagram-downloader/">Instagram '
+                                                       'indirici</a>, <a href="/instagram-to-mp3/">Instagram’dan '
+                                                       'MP3</a>, <a href="/how-to/instagram/">toplu rehber</a>.']],
+                                         'faq': [('Bir seferde kaç Reel indirebilirim?',
+                                                  'Bu sayfada en fazla 33, bir ZIP’te.'),
+                                                 ('Tam kalitede mi kaydedilir?',
+                                                  'Ücretsiz sayfada MP4 olarak 720p’ye kadar. Bu sitedeki Premium '
+                                                  '1080p’ye kadar izin verir.'),
+                                                 ('Instagram hesabı gerekir mi?',
+                                                  'Hayır. Yalnızca herkese açık Reels, oturum açmadan indirilir.'),
+                                                 ('Bir Reel’in yalnızca sesini kaydedebilir miyim?',
+                                                  'Evet. Format olarak Audio (MP3) seçin.')],
+                                         'tool': True},
+        '/instagram-photo-downloader/': {'title': 'Instagram fotoğraf indirme, karuseller dahil',
+                                         'desc': 'Herkese açık Instagram fotoğraflarını ve bir karuselın her '
+                                                 'slaydını tam boyutta indirin. 33 bağlantıya kadar, tek ZIP.',
+                                         'h1': 'Instagram fotoğraf indirici, <span class="m">karuseller '
+                                               'dahil</span>',
+                                         'lead': 'Herkese açık Instagram gönderilerindeki fotoğrafları tam boyutta '
+                                                 'kaydedin: tek bir görsel veya bir karuselın her slaydı, birçok '
+                                                 'gönderiden birden.',
+                                         'crumb': 'Instagram fotoğrafları',
+                                         'howto': [('Gönderi bağlantısını kopyalayın',
+                                                    'Instagram’da gönderiyi açın, uçak simgesine veya üç noktaya '
+                                                    'dokunup Bağlantıyı kopyala’yı seçin.'),
+                                                   ('En fazla 33 bağlantı ekleyin',
+                                                    'Fotoğrafları Reels veya başka ağlarla karıştırabilirsiniz. '
+                                                    'Auto’yu bırakın; MP3 kipi fotoğrafları atlar.'),
+                                                   ('ZIP’i indirin',
+                                                    'Her fotoğraf Instagram’ın sunduğu en büyük boyutta '
+                                                    'kaydedilir. Bir karusel, slayt başına bir dosya olur.')],
+                                         'sections': [['Ne elde edersiniz',
+                                                       'Her fotoğraf, Instagram’ın o gönderi için sunduğu en büyük '
+                                                       'boyutta kaydedilir. Birden fazla slaytı olan bir karusel, '
+                                                       'sırayla numaralanmış slayt başına bir dosya verir; video '
+                                                       'slaytları fotoğrafların yanında MP4 olarak kaydedilir.',
+                                                       'Yalnızca herkese açık gönderiler indirilebilir. Bu sayfa '
+                                                       'Instagram’da oturum açmaz. Audio (MP3) yalnızca bir '
+                                                       'videonun sesi için seçin; fotoğraf gönderisinde görselleri '
+                                                       'atlar.'],
+                                                      ['Bu sayfanın yapmadıkları',
+                                                       'Stories veya Highlights indirmez. Bir profili tüm '
+                                                       'fotoğrafların listesine çevirmez. Bir gönderi yoksa o '
+                                                       'satır failures.txt’ye yazılır ve gerisi devam eder.',
+                                                       'İlgili: <a '
+                                                       'href="/instagram-carousel-downloader/">karuseller</a>, <a '
+                                                       'href="/instagram-reels-downloader/">Reels</a>, <a '
+                                                       'href="/how-to/instagram/">toplu rehber</a>.']],
+                                         'faq': [('Bir karuselın her slaydı indirilir mi?',
+                                                  'Evet. Her slayt kendi dosyası olarak, sırayla numaralanmış '
+                                                  'şekilde kaydedilir.'),
+                                                 ('Fotoğraflar hangi boyutta kaydedilir?',
+                                                  'Instagram’ın o gönderi için sunduğu en büyük boyutta.'),
+                                                 ('Özel bir hesaptan fotoğraf indirebilir miyim?',
+                                                  'Hayır. Yalnızca oturum açmadan herkesin görebileceği '
+                                                  'gönderiler.'),
+                                                 ('Auto mu MP3 mü kullanmalıyım?',
+                                                  'Auto. MP3 kipi fotoğrafları atlar.')],
+                                         'tool': True},
+        '/instagram-carousel-downloader/': {'title': 'Instagram karusel indirme: her slayt bir dosya',
+                                            'desc': 'Herkese açık bir Instagram karuselının her slaydını, fotoğraf '
+                                                    'veya video, birçok gönderiden birden bir ZIP’te indirin.',
+                                            'h1': 'Instagram karusel indirici: <span class="m">her slayt</span>',
+                                            'lead': 'Herkese açık Instagram karusel bağlantılarını yapıştırın ve '
+                                                    'her slaydı kendi dosyası olarak, sırayla numaralanmış '
+                                                    'biçimde, bir ZIP’te kaydedin. Reels veya başka ağlarla '
+                                                    'karıştırın.',
+                                            'crumb': 'Instagram karuselleri',
+                                            'howto': [('Karusel bağlantısını kopyalayın',
+                                                       'Herkese açık gönderiyi açın ve bağlantıyı kopyalayın. Bir '
+                                                       'profil veya hashtag yetmez.'),
+                                                      ('Listeyi yapıştırın',
+                                                       'En fazla 33 bağlantı ekleyin veya bunları Reels ve başka '
+                                                       'ağlarla karıştırın. Auto’yu bırakın.'),
+                                                      ('ZIP’i indirin',
+                                                       'Her slayt kendi dosyası olarak, sırayla, bir ZIP’te '
+                                                       'kaydedilir.')],
+                                            'sections': [['Slayt başına bir dosya, özgün sırada',
+                                                          'Herkese açık bir karusel, birden fazla slaydı olan bir '
+                                                          'gönderidir. Bu sayfa hepsini kaydeder: fotoğraf görsel '
+                                                          'kalır, video slaydı MP4 olarak kaydedilir. Dosyalar '
+                                                          'gönderideki sırayla numaralanır.',
+                                                          'Üstteki kutu, <a '
+                                                          'href="/instagram-downloader/">Instagram indiriciyle</a> '
+                                                          'aynı toplu araçtır. Auto doğru seçimdir, çünkü Audio '
+                                                          '(MP3) fotoğrafları atlar ve görsel slaytları '
+                                                          'kaybettirir.'],
+                                                         ['Bu sayfanın yapmadıkları',
+                                                          'Oturum açmaz. Stories veya Highlights indirmez. Bir '
+                                                          'profili tüm karusellerin listesine çevirmez: '
+                                                          'istediğiniz gönderileri yapıştırın. Bir karusel yoksa o '
+                                                          'satır failures.txt’ye yazılır ve gerisi devam eder.',
+                                                          'İlgili: <a '
+                                                          'href="/instagram-photo-downloader/">fotoğraflar</a>, <a '
+                                                          'href="/instagram-reels-downloader/">Reels</a>, <a '
+                                                          'href="/instagram-to-mp3/">Instagram’dan MP3</a>.']],
+                                            'faq': [('Her slayt kendi dosyası mı olur?',
+                                                     'Evet. Fotoğraflar görsel kalır, video slaytları MP4 olur, '
+                                                     'aynı sırayla numaralanır.'),
+                                                    ('Karuselleri Reels ile bir ZIP’te karıştırabilir miyim?',
+                                                     'Evet. İkisini aynı listeye yapıştırın, ücretsiz sayfada en '
+                                                     'fazla 33, Auto’yu bırakın.'),
+                                                    ('Stories çalışır mı?',
+                                                     'Hayır. Bu site Instagram Stories veya Highlights indirmez.'),
+                                                    ('Hesap gerekir mi?',
+                                                     'Hayır. Yalnızca oturum açmadan açılan herkese açık '
+                                                     'karuseller kaydedilir.')],
+                                            'tool': True},
+        '/youtube-shorts-downloader/': {'title': 'YouTube Shorts toplu indirme, dikey olarak',
+                                        'desc': 'Birçok YouTube Shorts’u birden dikey MP4 olarak, veya sesini MP3 '
+                                                'olarak indirin. 33 bağlantıya kadar, tek ZIP, hesapsız.',
+                                        'h1': 'YouTube Shorts indirici: <span class="m">tüm Shorts '
+                                              'listeleri</span>',
+                                        'lead': 'İhtiyacınız olan Shorts’ları toplayın, tüm bağlantılarını '
+                                                'yapıştırın ve her Short’u dikey bir MP4 olarak bir klasörde, bir '
+                                                'ZIP’te alın.',
+                                        'crumb': 'YouTube Shorts',
+                                        'howto': [('Short bağlantısını kopyalayın',
+                                                   'YouTube’da Short’ta Paylaş’a, sonra Bağlantıyı kopyala’ya '
+                                                   'dokunun. youtube.com/shorts/… bağlantıları çalışır.'),
+                                                  ('En fazla 33 bağlantı yapıştırın',
+                                                   'Shorts’ları yatay videolar veya başka ağlarla '
+                                                   'karıştırabilirsiniz. Auto veya Video (MP4) bırakın.'),
+                                                  ('ZIP’i indirin',
+                                                   'Herkese açık her Short dikey olarak kaydedilir, ücretsiz '
+                                                   'sayfada 720×1280’e kadar.')],
+                                        'sections': [['Ne elde edersiniz',
+                                                      'Bu sayfada her Short, kısa kenarda 720p’ye kadar bir '
+                                                      'MP4’tür, yani dikey bir Short 720×1280 olabilir; veya '
+                                                      'yalnızca ses 192 kbps MP3 olur. Sıradan videolar için <a '
+                                                      'href="/youtube-downloader/">YouTube indiriciyi</a> veya <a '
+                                                      'href="/youtube-video-downloader/">YouTube’dan MP4</a> '
+                                                      'sayfasını kullanın.',
+                                                      'Yaş sınırlı Shorts bir giriş gerektirir ve indirilemez. '
+                                                      'YouTube bot olmadığınızı doğrulamanızı isterse biraz '
+                                                      'bekleyip o satırı yeniden deneyin.'],
+                                                     ['Bu sayfanın yapmadıkları',
+                                                      'Google’da oturum açmaz. Tüm bir kanalı veya tüm bir oynatma '
+                                                      'listesini indirmez: listedeki bir Short bağlantısı yalnızca '
+                                                      'o Short’u kaydeder. Başarısız satırlar failures.txt’dedir.',
+                                                      'İlgili: <a href="/youtube-to-mp3/">YouTube’dan MP3</a>, <a '
+                                                      'href="/how-to/youtube/">toplu YouTube rehberi</a>, <a '
+                                                      'href="/tiktok-downloader/">TikTok</a>.']],
+                                        'faq': [('Shorts dikey mi kaydedilir?',
+                                                 'Evet, YouTube’daki gibi 9:16 biçimde, ücretsiz sayfada '
+                                                 '720×1280’e kadar.'),
+                                                ('Shorts’ları MP3 olarak indirebilir miyim?',
+                                                 'Evet. Format olarak Audio (MP3) seçin, 192 kbps.'),
+                                                ('Bir seferde kaç Short?', 'Bu sitede en fazla 33, bir ZIP’te.'),
+                                                ('Yaş sınırlı Shorts ne olur?',
+                                                 'İndirilemez. Bu site Google’da oturum açmaz.')],
+                                        'tool': True},
+        '/youtube-video-downloader/': {'title': 'YouTube’dan MP4: bir video listesi kaydedin',
+                                       'desc': 'Birçok bağlantı için YouTube’dan MP4. Sunucu görüntü ve sesi tek '
+                                               'MP4’te birleştirir, 720p ve yaklaşık 10 dakikaya kadar, bir '
+                                               'ZIP’te.',
+                                       'h1': 'YouTube’dan MP4',
+                                       'lead': 'Bir YouTube bağlantı listesi yapıştırın ve herkese açık her '
+                                               'videoyu bir MP4 veya MP3 olarak kaydedin. Ana rehber <a '
+                                               'href="/youtube-downloader/">YouTube indiricidir</a>.',
+                                       'crumb': 'YouTube’dan MP4',
+                                       'howto': [('Video bağlantısını kopyalayın',
+                                                  'YouTube’da Paylaş’a, sonra Bağlantıyı kopyala’ya dokunun. '
+                                                  'youtu.be/… ve youtube.com/watch?v=… çalışır.'),
+                                                 ('En fazla 33 bağlantı yapıştırın',
+                                                  'Bunları Shorts veya başka ağlarla karıştırabilirsiniz. Auto '
+                                                  'veya Video (MP4) görüntüyü tutar.'),
+                                                 ('ZIP’i indirin',
+                                                  'Sunucu görüntü ve sesi tek bir MP4’te birleştirir, ücretsiz '
+                                                  'sayfada 720p’ye kadar.')],
+                                       'sections': [['Ne elde edersiniz',
+                                                     'YouTube çoğu kez görüntü ve sesi ayrı tutar; sunucu bunları '
+                                                     'tek bir MP4’te birleştirir. Bu sitede en yüksek görüntü '
+                                                     '720p’dir. Yaklaşık 10 dakikadan uzun videolar ücretsiz '
+                                                     'sayfada reddedilir; Premium yaklaşık 60 dakikaya izin verir.',
+                                                     'Bir oynatma listesindeki video bağlantısı yalnızca o videoyu '
+                                                     'indirir, listenin tamamını değil. İstediğiniz her videoyu '
+                                                     'kopyalayın, ücretsiz sayfada en fazla 33.'],
+                                                    ['Bu sayfanın yapmadıkları',
+                                                     'Google’da oturum açmaz. Yaş sınırlı, yalnızca üyelere açık '
+                                                     'veya özel videolar kaydedilemez. Bu sayfa 4K sunmaz. Shorts '
+                                                     'için <a href="/youtube-shorts-downloader/">Shorts '
+                                                     'indiriciye</a> bakın.',
+                                                     'İlgili: <a href="/youtube-to-mp3/">YouTube’dan MP3</a>, <a '
+                                                     'href="/how-to/youtube/">toplu rehber</a>, <a '
+                                                     'href="/mp3-downloader/">MP3</a>.']],
+                                       'faq': [('YouTube’u 4K olarak indirebilir miyim?',
+                                                'Bu sitede hayır. Video ücretsiz sayfada 720p’de, Premium’da '
+                                                '1080p’de durur.'),
+                                               ('YouTube’u MP3 olarak indirebilir miyim?',
+                                                'Evet. Audio (MP3) seçin; hız 192 kbps’dir.'),
+                                               ('Oynatma listesi bağlantısı tüm listeyi indirir mi?',
+                                                'Listedeki bir video bağlantısı yalnızca o videoyu indirir.'),
+                                               ('Yaş sınırlı videolar ne olur?',
+                                                'İndirilemez. Bu site Google’da oturum açmaz.')],
+                                       'tool': True}},
+ 'ru': {'/instagram-reels-downloader/': {'title': 'Скачать Reels Instagram: много сразу',
+                                         'desc': 'Скачивайте публичные Reels Instagram пакетом. Вставьте до 33 '
+                                                 'ссылок и сохраните каждый Reel как MP4 в одном ZIP, без входа.',
+                                         'h1': 'Загрузчик Reels Instagram для <span class="m">многих Reels '
+                                               'сразу</span>',
+                                         'lead': 'Сохраняйте публичные Reels Instagram десятками. Вставьте ссылки, '
+                                                 'нажмите «Скачать» и получите каждый Reel как MP4 в одном ZIP.',
+                                         'crumb': 'Reels Instagram',
+                                         'howto': [('Скопируйте ссылку на Reel',
+                                                    'В Instagram откройте Reel, нажмите на самолётик или три точки '
+                                                    'и выберите «Копировать ссылку».'),
+                                                   ('Добавьте до 33 ссылок',
+                                                    'Reels можно смешать с фото, каруселями или другими сетями. '
+                                                    'Оставьте Авто или Видео (MP4).'),
+                                                   ('Скачайте ZIP',
+                                                    'Каждый публичный Reel сохраняется как MP4, до 720p на '
+                                                    'бесплатной странице.')],
+                                         'sections': [['Что вы получаете',
+                                                       'Каждый Reel сохраняется как MP4, с именем по аккаунту и '
+                                                       'подписи, до 720p на бесплатной странице. Premium позволяет '
+                                                       '1080p. Если нужен только звук, выберите Аудио (MP3) с '
+                                                       'битрейтом 192 кбит/с.',
+                                                       'Ссылки на обычные публикации тоже подходят: видео '
+                                                       'сохраняется как видео, фото — как изображение, карусель — '
+                                                       'слайд за слайдом. Для фото см. <a '
+                                                       'href="/instagram-photo-downloader/">загрузчик фото</a>.'],
+                                                      ['Чего эта страница не делает',
+                                                       'Она не входит в Instagram. Не скачивает Stories и '
+                                                       'Highlights. Если Instagram показывает Reel только после '
+                                                       'входа, строка указывает причину и попадает в failures.txt; '
+                                                       'остальной пакет продолжается.',
+                                                       'См. также: <a href="/instagram-downloader/">загрузчик '
+                                                       'Instagram</a>, <a href="/instagram-to-mp3/">Instagram в '
+                                                       'MP3</a>, <a href="/how-to/instagram/">массовое '
+                                                       'руководство</a>.']],
+                                         'faq': [('Сколько Reels можно скачать за раз?',
+                                                  'До 33 на этой странице, в одном ZIP.'),
+                                                 ('Сохраняются ли они в полном качестве?',
+                                                  'До 720p как MP4 на бесплатной странице. Premium на этом сайте '
+                                                  'позволяет до 1080p.'),
+                                                 ('Нужен ли аккаунт Instagram?',
+                                                  'Нет. Скачиваются только публичные Reels, без входа.'),
+                                                 ('Можно ли сохранить только звук Reel?',
+                                                  'Да. Выберите формат Аудио (MP3).')],
+                                         'tool': True},
+        '/instagram-photo-downloader/': {'title': 'Скачать фото Instagram, включая карусели',
+                                         'desc': 'Скачивайте публичные фото Instagram и каждый слайд карусели в '
+                                                 'полном размере. До 33 ссылок и один ZIP.',
+                                         'h1': 'Загрузчик фото Instagram, <span class="m">включая карусели</span>',
+                                         'lead': 'Сохраняйте фото публичных публикаций Instagram в полном размере: '
+                                                 'одно изображение или каждый слайд карусели, из многих публикаций '
+                                                 'сразу.',
+                                         'crumb': 'Фото Instagram',
+                                         'howto': [('Скопируйте ссылку на публикацию',
+                                                    'В Instagram откройте публикацию, нажмите на самолётик или три '
+                                                    'точки и выберите «Копировать ссылку».'),
+                                                   ('Добавьте до 33 ссылок',
+                                                    'Фото можно смешать с Reels или другими сетями. Оставьте Авто; '
+                                                    'режим MP3 пропускает фото.'),
+                                                   ('Скачайте ZIP',
+                                                    'Каждое фото сохраняется в самом большом размере, который '
+                                                    'предлагает Instagram. Карусель даёт по файлу на слайд.')],
+                                         'sections': [['Что вы получаете',
+                                                       'Каждое фото сохраняется в самом большом размере, который '
+                                                       'Instagram отдаёт для этой публикации. Карусель с '
+                                                       'несколькими слайдами даёт по файлу на слайд, '
+                                                       'пронумерованным по порядку, а видеослайды сохраняются как '
+                                                       'MP4 рядом с фото.',
+                                                       'Скачивать можно только публичные публикации. Эта страница '
+                                                       'не входит в Instagram. Выбирайте Аудио (MP3) только для '
+                                                       'звука видео; в фотопосте это пропускает изображения.'],
+                                                      ['Чего эта страница не делает',
+                                                       'Она не скачивает Stories и Highlights. Не превращает '
+                                                       'профиль в список всех фото. Если публикация недоступна, '
+                                                       'строка попадает в failures.txt, остальные продолжаются.',
+                                                       'См. также: <a '
+                                                       'href="/instagram-carousel-downloader/">карусели</a>, <a '
+                                                       'href="/instagram-reels-downloader/">Reels</a>, <a '
+                                                       'href="/how-to/instagram/">массовое руководство</a>.']],
+                                         'faq': [('Скачивается ли каждый слайд карусели?',
+                                                  'Да. Каждый слайд сохраняется как отдельный файл, '
+                                                  'пронумерованный по порядку.'),
+                                                 ('В каком размере сохраняются фото?',
+                                                  'В самом большом размере, который Instagram отдаёт для этой '
+                                                  'публикации.'),
+                                                 ('Можно ли скачать фото с закрытого аккаунта?',
+                                                  'Нет. Только публикации, которые можно увидеть без входа.'),
+                                                 ('Что выбрать: Авто или MP3?',
+                                                  'Авто. Режим MP3 пропускает фото.')],
+                                         'tool': True},
+        '/instagram-carousel-downloader/': {'title': 'Скачать карусель Instagram: каждый слайд',
+                                            'desc': 'Скачивайте каждый слайд публичной карусели Instagram, фото '
+                                                    'или видео, из многих публикаций сразу, в одном ZIP.',
+                                            'h1': 'Загрузчик каруселей Instagram для <span class="m">каждого '
+                                                  'слайда</span>',
+                                            'lead': 'Вставьте ссылки на публичные карусели Instagram и сохраните '
+                                                    'каждый слайд как отдельный файл, пронумерованный по порядку, '
+                                                    'в одном ZIP. Их можно смешать с Reels или другими сетями.',
+                                            'crumb': 'Карусели Instagram',
+                                            'howto': [('Скопируйте ссылку на карусель',
+                                                       'Откройте публичную публикацию и скопируйте ссылку. Профиля '
+                                                       'или хештега недостаточно.'),
+                                                      ('Вставьте список',
+                                                       'Добавьте до 33 ссылок или смешайте их с Reels и другими '
+                                                       'сетями. Оставьте Авто.'),
+                                                      ('Скачайте ZIP',
+                                                       'Каждый слайд сохраняется как отдельный файл, по порядку, в '
+                                                       'одном ZIP.')],
+                                            'sections': [['По файлу на слайд, в исходном порядке',
+                                                          'Публичная карусель — это публикация с несколькими '
+                                                          'слайдами. Эта страница сохраняет все: фото остаётся '
+                                                          'изображением, видеослайд сохраняется как MP4. Файлы '
+                                                          'нумеруются в том же порядке, что и в публикации.',
+                                                          'Поле сверху — тот же пакетный инструмент, что и <a '
+                                                          'href="/instagram-downloader/">загрузчик Instagram</a>. '
+                                                          'Авто — правильный выбор, потому что Аудио (MP3) '
+                                                          'пропускает фото и потеряет слайды-изображения.'],
+                                                         ['Чего эта страница не делает',
+                                                          'Она не входит в аккаунт. Не скачивает Stories и '
+                                                          'Highlights. Не превращает профиль в список всех '
+                                                          'каруселей: вставьте нужные публикации. Если карусель '
+                                                          'недоступна, строка попадает в failures.txt, остальные '
+                                                          'продолжаются.',
+                                                          'См. также: <a '
+                                                          'href="/instagram-photo-downloader/">фото</a>, <a '
+                                                          'href="/instagram-reels-downloader/">Reels</a>, <a '
+                                                          'href="/instagram-to-mp3/">Instagram в MP3</a>.']],
+                                            'faq': [('Каждый слайд становится отдельным файлом?',
+                                                     'Да. Фото остаются изображениями, видеослайды — MP4, '
+                                                     'пронумерованные в том же порядке.'),
+                                                    ('Можно ли смешать карусели с Reels в одном ZIP?',
+                                                     'Да. Вставьте оба в один список, до 33 на бесплатной '
+                                                     'странице, и оставьте Авто.'),
+                                                    ('Работают ли Stories?',
+                                                     'Нет. Этот сайт не скачивает Stories и Highlights Instagram.'),
+                                                    ('Нужен ли аккаунт?',
+                                                     'Нет. Сохраняются только публичные карусели, которые '
+                                                     'открываются без входа.')],
+                                            'tool': True},
+        '/youtube-shorts-downloader/': {'title': 'Скачать YouTube Shorts пакетом, вертикально',
+                                        'desc': 'Скачивайте много YouTube Shorts сразу как вертикальные MP4 или их '
+                                                'звук как MP3. До 33 ссылок и один ZIP, без аккаунта.',
+                                        'h1': 'Загрузчик YouTube Shorts для <span class="m">целых списков '
+                                              'Shorts</span>',
+                                        'lead': 'Соберите нужные Shorts, вставьте все ссылки и получите каждый '
+                                                'Short как вертикальный MP4 в одной папке, в одном ZIP.',
+                                        'crumb': 'YouTube Shorts',
+                                        'howto': [('Скопируйте ссылку на Short',
+                                                   'В YouTube нажмите «Поделиться» на Short, затем «Копировать '
+                                                   'ссылку». Ссылки вида youtube.com/shorts/… работают.'),
+                                                  ('Вставьте до 33 ссылок',
+                                                   'Shorts можно смешать с горизонтальными видео или другими '
+                                                   'сетями. Оставьте Авто или Видео (MP4).'),
+                                                  ('Скачайте ZIP',
+                                                   'Каждый публичный Short сохраняется вертикально, до 720×1280 на '
+                                                   'бесплатной странице.')],
+                                        'sections': [['Что вы получаете',
+                                                      'На этой странице каждый Short — это MP4 до 720p по короткой '
+                                                      'стороне, поэтому вертикальный Short может быть 720×1280, '
+                                                      'либо только звук как MP3 с битрейтом 192 кбит/с. Для '
+                                                      'обычных видео используйте <a '
+                                                      'href="/youtube-downloader/">загрузчик YouTube</a> или '
+                                                      'страницу <a href="/youtube-video-downloader/">YouTube в '
+                                                      'MP4</a>.',
+                                                      'Shorts с возрастным ограничением требуют входа и не могут '
+                                                      'быть скачаны. Если YouTube просит подтвердить, что вы не '
+                                                      'робот, подождите немного и повторите эту строку.'],
+                                                     ['Чего эта страница не делает',
+                                                      'Она не входит в Google. Не скачивает весь канал и не всю '
+                                                      'подборку: ссылка на Short внутри плейлиста сохраняет только '
+                                                      'этот Short. Неудачные строки попадают в failures.txt.',
+                                                      'См. также: <a href="/youtube-to-mp3/">YouTube в MP3</a>, <a '
+                                                      'href="/how-to/youtube/">массовое руководство по '
+                                                      'YouTube</a>, <a href="/tiktok-downloader/">TikTok</a>.']],
+                                        'faq': [('Сохраняются ли Shorts вертикально?',
+                                                 'Да, в том же формате 9:16, что и на YouTube, до 720×1280 на '
+                                                 'бесплатной странице.'),
+                                                ('Можно ли скачать Shorts как MP3?',
+                                                 'Да. Выберите формат Аудио (MP3), битрейт 192 кбит/с.'),
+                                                ('Сколько Shorts за раз?', 'До 33 на этом сайте, в одном ZIP.'),
+                                                ('А Shorts с возрастным ограничением?',
+                                                 'Их нельзя скачать. Этот сайт не входит в Google.')],
+                                        'tool': True},
+        '/youtube-video-downloader/': {'title': 'YouTube в MP4: сохранить список видео',
+                                       'desc': 'YouTube в MP4 для многих ссылок сразу. Сервер объединяет '
+                                               'изображение и звук в один MP4, до 720p и около 10 минут, в одном '
+                                               'ZIP.',
+                                       'h1': 'YouTube в MP4',
+                                       'lead': 'Вставьте список ссылок YouTube и сохраните каждое публичное видео '
+                                               'как один MP4 или как MP3. Основное руководство — <a '
+                                               'href="/youtube-downloader/">загрузчик YouTube</a>.',
+                                       'crumb': 'YouTube в MP4',
+                                       'howto': [('Скопируйте ссылку на видео',
+                                                  'В YouTube нажмите «Поделиться», затем «Копировать ссылку». '
+                                                  'Работают youtu.be/… и youtube.com/watch?v=…'),
+                                                 ('Вставьте до 33 ссылок',
+                                                  'Их можно смешать с Shorts или другими сетями. Авто или Видео '
+                                                  '(MP4) сохраняет изображение.'),
+                                                 ('Скачайте ZIP',
+                                                  'Сервер объединяет изображение и звук в один MP4, до 720p на '
+                                                  'бесплатной странице.')],
+                                       'sections': [['Что вы получаете',
+                                                     'YouTube часто хранит изображение и звук отдельно; сервер '
+                                                     'объединяет их в один MP4. На этом сайте самое высокое '
+                                                     'изображение — 720p. Видео длиннее примерно 10 минут '
+                                                     'отклоняются на бесплатной странице; Premium позволяет около '
+                                                     '60 минут.',
+                                                     'Ссылка на видео внутри плейлиста скачивает только это видео, '
+                                                     'не весь список. Копируйте каждое нужное видео, до 33 на '
+                                                     'бесплатной странице.'],
+                                                    ['Чего эта страница не делает',
+                                                     'Она не входит в Google. Видео с возрастным ограничением, '
+                                                     'только для участников или частные сохранить нельзя. Эта '
+                                                     'страница не предлагает 4K. Для Shorts см. <a '
+                                                     'href="/youtube-shorts-downloader/">загрузчик Shorts</a>.',
+                                                     'См. также: <a href="/youtube-to-mp3/">YouTube в MP3</a>, <a '
+                                                     'href="/how-to/youtube/">массовое руководство</a>, <a '
+                                                     'href="/mp3-downloader/">MP3</a>.']],
+                                       'faq': [('Можно ли скачать YouTube в 4K?',
+                                                'На этом сайте нет. Видео останавливается на 720p на бесплатной '
+                                                'странице и на 1080p с Premium.'),
+                                               ('Можно ли скачать YouTube как MP3?',
+                                                'Да. Выберите Аудио (MP3); битрейт 192 кбит/с.'),
+                                               ('Ссылка на плейлист скачивает весь плейлист?',
+                                                'Ссылка на видео внутри плейлиста скачивает только это видео.'),
+                                               ('А видео с возрастным ограничением?',
+                                                'Их нельзя скачать. Этот сайт не входит в Google.')],
+                                       'tool': True}}}
