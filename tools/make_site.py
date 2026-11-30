@@ -186,7 +186,7 @@ TOOL_CSS = """
 .zip button{background:var(--ink);color:#fff;border:0;font-weight:650;padding:11px 18px;border-radius:10px;cursor:pointer;font-size:16px}
 .zip button:hover{background:#000}
 @media(max-width:600px){.tool button.go,.tool select{width:100%}.res .it{grid-template-columns:minmax(0,1fr) auto}}
-html.ads-fewer [data-ad="banner-rect"],html.ads-fewer [data-ad="banner-native"]{display:none !important}
+html.ads-fewer [data-ad="banner-rect"]{display:none !important}
 @media(prefers-reduced-motion:reduce){.res .bar i{transition:none}}
 """
 
@@ -209,7 +209,6 @@ TOOL = """<div class="tool" id="tool">
 <div class="ads-below">
   <div class="ad-slot" data-ad="banner-leader" hidden></div>
   <div class="ad-slot" data-ad="banner-rect" hidden></div>
-  <div class="ad-slot" data-ad="banner-native" hidden></div>
 </div>"""
 
 TOOL_JS = r"""<script>

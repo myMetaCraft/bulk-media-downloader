@@ -99,7 +99,7 @@ Stripe setup is in `docs/stripe-setup.md`. FastSpring, kept for later, is in `do
 | `YTDLP_UPDATE` | `1` | `0` skips the PyPI check. The image already installs a current yt-dlp, and the process checks again on startup and every `YTDLP_UPDATE_HOURS` (default 12, `0` disables the repeat) |
 | `BUCKET`, `ENDPOINT`, `ACCESS_KEY_ID`, `SECRET_ACCESS_KEY` | unset | optional S3-compatible bucket (Railway storage). Without it the server sends the ZIP itself |
 
-Inline advertisement slots live in `site/ads.js` and on the downloader pages only: a leaderboard (`banner-leader`, 728×90 or 320×50), a rectangle (`banner-rect`, 300×250), and a native banner (`banner-native`). Premium visitors under the monthly link cap see the leaderboard only. There is no popunder, interstitial, social bar, or other overlay. Google AdSense is not wired up.
+Inline advertisement slots live in `site/ads.js` and on the downloader pages only: a leaderboard (`banner-leader`, 728×90 or 320×50) and a rectangle (`banner-rect`, 300×250). Premium visitors under the monthly link cap see the leaderboard only. There is no native unit, popunder, interstitial, social bar, or other overlay, and banner iframes cannot open tabs or navigate the page. Google AdSense is not wired up.
 
 `GET /healthz` includes `proxy_bytes` with `in`, `out` and `requests` for each proxy that was started. Each finished job also logs `proxy job=... extract=yes|no media=yes|no bytes=...`. That byte count is what the proxy carried for the job, lookup plus any media that could not be fetched directly. The same summary is on the job status as `proxy`.
 

@@ -125,7 +125,7 @@ class ApiTest(unittest.TestCase):
             home = handle.read()
         self.assertIn('data-ad="banner-leader"', home)
         self.assertIn('data-ad="banner-rect"', home)
-        self.assertIn('data-ad="banner-native"', home)
+        self.assertNotIn('data-ad="banner-native"', home)
         self.assertNotIn('accountut.com', home)
         self.assertNotIn('bmdMaybePopunder', home)
         self.assertNotIn('bmdShowInterstitial', home)
@@ -135,9 +135,13 @@ class ApiTest(unittest.TestCase):
             script = handle.read()
         self.assertNotIn('accountut.com', script)
         self.assertNotIn('popunder', script.lower())
+        self.assertNotIn('allow-popups', script)
+        self.assertNotIn('allow-top-navigation', script)
+        self.assertNotIn('https://bellnewyork.org/21/006e9b72e5c8a4a88b8392b06ab89f00', script)
+        self.assertNotIn('banner-native', script)
         self.assertIn('https://bellnewyork.org/22/f4491afeec6ac93aa2b253fecfc5afa0', script)
         self.assertIn('https://bellnewyork.org/22/45a65db613211852d937882bdc335cce', script)
-        self.assertIn('https://bellnewyork.org/21/006e9b72e5c8a4a88b8392b06ab89f00', script)
+        self.assertIn('sandbox", "allow-scripts"', script)
 
     def test_pages_load_analytics_only_after_consent(self):
         site = os.path.join(os.path.dirname(__file__), '..', 'site')
