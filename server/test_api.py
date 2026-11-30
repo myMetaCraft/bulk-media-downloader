@@ -28,6 +28,7 @@ os.environ['PAYMENT_PROVIDER'] = 'stripe'
 import engine  # noqa: E402
 import extract  # noqa: E402
 import extractcache  # noqa: E402
+import hikerapi  # noqa: E402
 import photos  # noqa: E402
 import fastspring  # noqa: E402
 import tiers  # noqa: E402
@@ -1484,6 +1485,182 @@ class MagicLinkTest(unittest.TestCase):
                     os.environ.pop(name, None)
                 else:
                     os.environ[name] = value
+
+
+GATED = "ERROR: [Instagram] DgWHPDcgSP2: This content isn't available to everyone: It can't be seen by certain audiences."
+HIKER_VIDEO = {
+    'code': 'DgWHPDcgSP2', 'media_type': 2, 'caption_text': 'Restricted reel\nsecond line',
+    'user': {'username': 'someone'}, 'video_duration': 12.5,
+    'video_url': 'https://scontent.cdninstagram.com/o1/v/t16/f2/m86/AQOabc123.mp4?oe=7FFFFFFF&_nc_ht=x',
+    'thumbnail_url': 'https://scontent.cdninstagram.com/v/t51/thumb.jpg?oe=7FFFFFFF',
+}
+
+
+class HikerApiTest(unittest.TestCase):
+    def setUp(self):
+        self.env = os.environ.get('HIKERAPI_KEY')
+        os.environ['HIKERAPI_KEY'] = 'test-key-not-real'
+        hikerapi._cache.clear()
+        hikerapi._used.clear()
+        self.requests = []
+        self.real_request = hikerapi._request
+        self.real_choice = extract.video_choice
+        self.real_access = extract.access
+        self.answer = dict(HIKER_VIDEO)
+
+        def fake_request(url):
+            self.requests.append(url)
+            if isinstance(self.answer, Exception):
+                raise self.answer
+            return self.answer
+
+        hikerapi._request = fake_request
+        extract.access = lambda url, timeout=20: (False, True)
+        extract.plan = ORIG_PLAN
+        web.JOBS.clear()
+        web.CACHE._items.clear()
+        web.SEEN.clear()
+        self.cheap, self.res = web.CHEAP_LOCAL, web.RES_LOCAL
+        web.CHEAP_LOCAL = web.RES_LOCAL = ''
+
+    def tearDown(self):
+        hikerapi._request = self.real_request
+        extract.video_choice = self.real_choice
+        extract.access = self.real_access
+        extract.plan = server_plan
+        web.CHEAP_LOCAL, web.RES_LOCAL = self.cheap, self.res
+        if self.env is None:
+            os.environ.pop('HIKERAPI_KEY', None)
+        else:
+            os.environ['HIKERAPI_KEY'] = self.env
+
+    def _job(self, url, who, tier='free'):
+        jid = web.new_job(url, '720', who, tier=tier, over_limit_ok=True)
+        job = web.JOBS[jid]
+        return job, job['items'][0]
+
+    def test_gate_words(self):
+        self.assertTrue(extract._gated(GATED))
+        self.assertTrue(extract._gated('This video is age-restricted'))
+        self.assertTrue(extract._gated('{"gating_type": "age"}'))
+        self.assertTrue(extract._gated('require_login: true'))
+        self.assertFalse(extract._gated('Requested content is not available, rate-limit reached or login required'))
+        self.assertFalse(extract._gated('HTTP Error 400: Bad Request'))
+
+    def test_shortcode_and_expiry(self):
+        self.assertEqual(hikerapi.shortcode('https://www.instagram.com/reel/DgWHPDcgSP2/?igsh=x'), 'DgWHPDcgSP2')
+        self.assertEqual(hikerapi.shortcode('https://instagram.com/someone/p/AbCdE_123/'), 'AbCdE_123')
+        self.assertEqual(hikerapi.shortcode('https://www.instagram.com/someone/'), '')
+        now = 1_800_000_000
+        soon = dict(HIKER_VIDEO, video_url='https://x.cdninstagram.com/v.mp4?oe=%X' % (now + 600), thumbnail_url='')
+        self.assertEqual(hikerapi.ttl_for(soon, now), 540)
+        self.assertEqual(hikerapi.ttl_for({'media_type': 2, 'video_url': 'https://x/v.mp4'}, now), 3600)
+
+    def test_media_mapping_photo_video_carousel(self):
+        self.assertEqual(hikerapi.media_items(HIKER_VIDEO), [(HIKER_VIDEO['video_url'], 'mp4')])
+        photo = {'media_type': 1, 'image_versions': [
+            {'url': 'https://x.cdninstagram.com/small.jpg', 'width': 320, 'height': 320},
+            {'url': 'https://x.cdninstagram.com/big.jpg', 'width': 1080, 'height': 1350}]}
+        self.assertEqual(hikerapi.media_items(photo), [('https://x.cdninstagram.com/big.jpg', 'jpg')])
+        photo2 = {'media_type': 1, 'image_versions2': {'candidates': [{'url': 'https://x/a.jpg', 'width': 1, 'height': 1}]}}
+        self.assertEqual(hikerapi.media_items(photo2), [('https://x/a.jpg', 'jpg')])
+        carousel = {'media_type': 8, 'resources': [
+            {'media_type': 2, 'video_url': 'https://x/one.mp4', 'thumbnail_url': 'https://x/one.jpg'},
+            {'media_type': 1, 'thumbnail_url': 'https://x/two.jpg'}]}
+        self.assertEqual(hikerapi.media_items(carousel), [('https://x/one.mp4', 'mp4'), ('https://x/two.jpg', 'jpg')])
+        self.assertEqual(hikerapi.media_items(carousel, photos_too=False), [('https://x/one.mp4', 'mp4')])
+        plan = extract.hiker_plan('https://www.instagram.com/p/X1234/', True, carousel)
+        self.assertEqual([a['name'] for a in plan['assets']], ['one.mp4', 'two.jpg'])
+        self.assertEqual(plan['delivery'], 'link')
+        self.assertTrue(plan['hikerapi'])
+        with self.assertRaisesRegex(RuntimeError, 'longer than'):
+            extract.hiker_plan('https://www.instagram.com/p/X1234/', True, dict(HIKER_VIDEO, video_duration=900), 600)
+
+    def test_gated_reel_goes_straight_to_hikerapi_and_is_cached(self):
+        calls = []
+
+        def choice(url, quality, proxy=None, match_filter=None, cookies=None):
+            calls.append(cookies)
+            raise RuntimeError(GATED)
+
+        extract.video_choice = choice
+        web.COOKIES_FILE, saved = __file__, web.COOKIES_FILE
+        try:
+            job, it = self._job('https://www.instagram.com/reel/DgWHPDcgSP2/', '203.0.113.150')
+            web._run_item(job, it, 'other')
+        finally:
+            web.COOKIES_FILE = saved
+        self.assertEqual(calls, [None])  # no cookies, no proxy
+        self.assertEqual(it['state'], 'done')
+        self.assertTrue(it['hikerapi'])
+        self.assertEqual(it['title'], 'Restricted reel')
+        self.assertEqual(it['links'][0]['name'], 'AQOabc123.mp4')
+        self.assertEqual(it['links'][0]['delivery'], 'link')
+        self.assertEqual(len(self.requests), 1)
+        web.CACHE._items.clear()
+        job2, it2 = self._job('https://www.instagram.com/reel/DgWHPDcgSP2/?igsh=abc', '203.0.113.151')
+        web._run_item(job2, it2, 'other')
+        self.assertEqual(it2['state'], 'done')
+        self.assertEqual(len(self.requests), 1)
+
+    def test_public_reel_does_not_touch_hikerapi(self):
+        extract.video_choice = lambda *a, **k: ('reel', ['https://scontent.cdninstagram.com/v/pub.mp4'], False)
+        job, it = self._job('https://www.instagram.com/reel/DgXAKX0N26O/', '203.0.113.152')
+        web._run_item(job, it, 'other')
+        self.assertEqual(it['state'], 'done')
+        self.assertFalse(it.get('hikerapi'))
+        self.assertEqual(self.requests, [])
+
+    def test_free_limit_and_premium(self):
+        def choice(url, quality, proxy=None, match_filter=None, cookies=None):
+            raise RuntimeError(GATED)
+
+        extract.video_choice = choice
+        who = '203.0.113.153'
+        for n in range(5):
+            job, it = self._job(f'https://www.instagram.com/reel/Code{n}xyz/', who)
+            web._run_item(job, it, 'other')
+            self.assertEqual(it['state'], 'done')
+        job, it = self._job('https://www.instagram.com/reel/Code9xyz/', who)
+        web._run_item(job, it, 'other')
+        self.assertEqual(it['state'], 'error')
+        self.assertEqual(it['error'], hikerapi.LIMIT_MESSAGE)
+        self.assertIn('Free limit for restricted posts reached (5/hour)', it['error'])
+        self.assertEqual(len(self.requests), 5)
+        web.SEEN.clear()
+        job, it = self._job('https://www.instagram.com/reel/Code9xyz/', who, tier='premium')
+        web._run_item(job, it, 'other')
+        self.assertEqual(it['state'], 'done')
+
+    def test_hikerapi_error_or_missing_key_keeps_the_old_message(self):
+        def choice(url, quality, proxy=None, match_filter=None, cookies=None):
+            raise RuntimeError(GATED)
+
+        extract.video_choice = choice
+        self.answer = RuntimeError('boom')
+        hikerapi._request = lambda url: (_ for _ in ()).throw(hikerapi.HTTPError(url, 404, 'nf', None, None))
+        job, it = self._job('https://www.instagram.com/reel/DgWHPDcgSP2/', '203.0.113.154')
+        web._run_item(job, it, 'other')
+        self.assertEqual(it['state'], 'error')
+        self.assertIn('restricted this post', it['error'])
+        os.environ.pop('HIKERAPI_KEY', None)
+        hikerapi._request = lambda url: self.fail('no key, no request')
+        job, it = self._job('https://www.instagram.com/reel/DgWHPDcgSP3/', '203.0.113.155')
+        web._run_item(job, it, 'other')
+        self.assertEqual(it['state'], 'error')
+        self.assertIn('restricted this post', it['error'])
+
+    def test_last_resort_after_every_free_way_failed(self):
+        extract.video_choice = lambda *a, **k: (_ for _ in ()).throw(RuntimeError('Some unknown Instagram failure'))
+        job, it = self._job('https://www.instagram.com/p/LastOne1/', '203.0.113.156')
+        web._run_item(job, it, 'other')
+        self.assertEqual(it['state'], 'done')
+        self.assertEqual(len(self.requests), 1)
+        extract.video_choice = lambda *a, **k: (_ for _ in ()).throw(RuntimeError('This video is longer than 10 minutes on your plan.'))
+        job, it = self._job('https://www.instagram.com/p/LongOne1/', '203.0.113.157')
+        web._run_item(job, it, 'other')
+        self.assertEqual(it['state'], 'error')
+        self.assertEqual(len(self.requests), 1)
 
 
 if __name__ == '__main__':
