@@ -468,6 +468,7 @@ class ApiTest(unittest.TestCase):
         real_access = extract.access
         real_wait = extract.RETRY_400_SECONDS
         extract.RETRY_400_SECONDS = 0
+        extract._cookies_paused_until = 0.0
 
         def flaky(url, quality, proxy=None, match_filter=None, cookies=None):
             calls.append(cookies)
@@ -495,6 +496,7 @@ class ApiTest(unittest.TestCase):
             extract.video_choice = real_choice
             extract.access = real_access
             extract.RETRY_400_SECONDS = real_wait
+            extract._cookies_paused_until = 0.0
 
         web.CHEAP_LOCAL = ''
         web.RES_LOCAL = 'http://res.example:9'
@@ -525,6 +527,33 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(steps, [None])
         self.assertEqual(job['items'][0]['state'], 'error')
         web.CHEAP_LOCAL = ''
+
+    def test_a_refused_login_does_not_hide_the_gated_reason_and_is_paused(self):
+        gated = "ERROR: [Instagram] DgWHPDcgSP2: This content isn't available to everyone: It can't be seen by certain audiences."
+        bad = 'ERROR: [Instagram] DgWHPDcgSP2: Video info extraction failed: HTTP Error 400: Bad Request'
+        calls = []
+        real_choice = extract.video_choice
+
+        def choice(url, quality, proxy=None, match_filter=None, cookies=None):
+            calls.append(cookies)
+            raise RuntimeError(bad if cookies else gated)
+
+        extract.video_choice = choice
+        extract._cookies_paused_until = 0.0
+        try:
+            with tempfile.NamedTemporaryFile() as cookies:
+                with self.assertRaisesRegex(RuntimeError, 'certain audiences'):
+                    ORIG_PLAN('https://www.instagram.com/reel/DgWHPDcgSP2/', '720', False, None, cookies.name, None)
+                self.assertEqual(calls, [None, cookies.name])
+                self.assertTrue(extract.cookies_paused())
+                calls.clear()
+                with self.assertRaisesRegex(RuntimeError, 'certain audiences'):
+                    ORIG_PLAN('https://www.instagram.com/reel/DgWHPDcgSP2/', '720', False, None, cookies.name, None)
+                self.assertEqual(calls, [None])
+        finally:
+            extract.video_choice = real_choice
+            extract._cookies_paused_until = 0.0
+        self.assertTrue(web._blocked(gated))
 
     def test_turnstile_is_required_only_after_the_hour_limit(self):
         who = '203.0.113.82'

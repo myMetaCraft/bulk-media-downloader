@@ -136,6 +136,20 @@ def bad_request(error):
 
 
 RETRY_400_SECONDS = 2.0
+# A refused account session (Instagram answers 400 "checkpoint_required") is skipped for a while,
+# so a broken login is not hit on every link and its 400 does not hide the real reason.
+COOKIE_PAUSE_SECONDS = 1800
+_cookies_paused_until = 0.0
+
+
+def cookies_paused():
+    return time.time() < _cookies_paused_until
+
+
+def _pause_cookies():
+    global _cookies_paused_until
+    _cookies_paused_until = time.time() + COOKIE_PAUSE_SECONDS
+    print(f'instagram cookies refused with HTTP 400 (account checkpoint?); skipping them for {COOKIE_PAUSE_SECONDS // 60} min', flush=True)
 VIDEO_EXTS = ('mp4', 'm4v', 'mov', 'webm', 'mkv')
 
 
@@ -325,7 +339,7 @@ def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
             time.sleep(RETRY_400_SECONDS)
     # Anonymous first. Cookies are used only when that pass is gated or answered 400,
     # or when it returns no media (Instagram often does this instead of raising).
-    if cookies and (
+    if cookies and not cookies_paused() and (
         (video_error and (_gated(video_error) or bad_request(video_error)))
         or (not video_error and not medias and not needs_server)
     ):
@@ -333,7 +347,11 @@ def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
             title, medias, needs_server, meta = _take(video_choice(url, quality, proxy, match_filter, cookies=cookies))
             video_error = None
         except Exception as again:
-            video_error = again
+            if bad_request(again):
+                _pause_cookies()
+            # The anonymous reason (gated, blocked) is the useful one. A refused login only hides it.
+            if not (video_error and bad_request(again)):
+                video_error = again
             medias = []
             needs_server = False
     if needs_server and quality == 'audio':
