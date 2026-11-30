@@ -9,7 +9,7 @@ ALL_LANGS = (
 # PR A ships the eight wave-1 locales. PR B adds the seven new languages.
 SHIPPED_LANGS = (
     'es', 'pt', 'fr', 'de', 'it', 'id', 'tr', 'ru',
-    'hi', 'vi', 'ar', 'ja', 'ko',
+    'hi', 'vi', 'ar', 'ja', 'ko', 'pl',
 )
 
 LOCALIZED_SLUGS = (

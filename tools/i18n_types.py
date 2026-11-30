@@ -8635,4 +8635,465 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                       'faq': [('각 슬라이스가 나뉘나요?', '네. "자동"이면 공개 슬라이스마다 별도 파일입니다.'),
                                               ('스토리는요?', '지원하지 않습니다.'),
                                               ('MP3는요?', '정지 이미지는 건너뜁니다. "자동"을 쓰세요.'),
-                                              ('일반 동영상도요?', '네. 같은 ZIP에 들어갑니다.')]}}}
+                                              ('일반 동영상도요?', '네. 같은 ZIP에 들어갑니다.')]}},
+ 'pl': {'/instagram-reels-downloader/': {'title': 'Downloader Reels Instagram: pionowe filmy hurtowo',
+                                         'desc': 'Publiczne Reels z Instagrama, do 33 w ZIP-ie. Pionowo do 720p '
+                                                 '(krótszy bok). Stories odpadają. Inne krótkie filmy możesz dodać '
+                                                 'do listy.',
+                                         'h1': 'Reels Instagrama <span class="m">wielu naraz</span>',
+                                         'lead': 'Wklej publiczne Reels i zapisz je jako pionowe MP4 w ZIP-ie. '
+                                                 'Darmowy limit to krótszy bok, zostaje 720×1280. Stories i '
+                                                 'Highlights nie są obsługiwane. To samo narzędzie jest powyżej.',
+                                         'crumb': 'Reels Instagram',
+                                         'tool': True,
+                                         'howto': [('Skopiuj publiczny Reel',
+                                                    'Z udostępniania weź adres, który otworzy każdy.'),
+                                                   ('Zrób listę',
+                                                    'Do 33 pozycji. Możesz dodać YouTube Shorts albo TikToka.'),
+                                                   ('Zapisz ZIP',
+                                                    'Wybierz Auto albo Film (MP4) i naciśnij „Pobierz”.')],
+                                         'sections': [['Tylko Reels, nie Stories',
+                                                       'Chodzi o publiczne, krótkie pionowe filmy. Stories, '
+                                                       'Highlights i prywatne konta są pomijane. Strona nie loguje '
+                                                       'się do Instagrama.'],
+                                                      ['Pionowa jakość i inne krótkie filmy',
+                                                       'Darmowo do 720p, limit to krótszy bok. Premium dochodzi do '
+                                                       '1080p, gdy jest w źródle. Długość to około 10 minut za '
+                                                       'darmo i około 60 w Premium, choć Reels zwykle są krótsze. '
+                                                       'W tym samym ZIP-ie mogą być TikTok i Shorts. Sam dźwięk to '
+                                                       'Dźwięk (MP3), 192 kbps.']],
+                                         'faq': [('Czy zapiszą się też Stories?',
+                                                  'Nie. Strona się nie loguje, więc Stories i Highlights '
+                                                  'odpadają.'),
+                                                 ('Czy zostaje pionowy?',
+                                                  'Tak. Limit to krótszy bok, zostaje kształt 720×1280.'),
+                                                 ('Inne krótkie filmy?', 'Tak. Jedna lista, jeden ZIP.'),
+                                                 ('MP3?', 'Dźwięk (MP3) daje tylko dźwięk w 192 kbps.')]},
+        '/instagram-photo-downloader/': {'title': 'Downloader zdjęć Instagram: publiczne zdjęcia hurtowo',
+                                         'desc': 'Publiczne zdjęcia i karuzele z Instagrama, do 33 w ZIP-ie. '
+                                                 'Stories odpadają. Zdjęcia z Flickra albo Pinteresta możesz dodać '
+                                                 'do listy.',
+                                         'h1': 'Zdjęcia Instagrama <span class="m">wielu naraz</span>',
+                                         'lead': 'Wklej publiczne zdjęcia i karuzele i zapisz je jako pliki '
+                                                 'obrazów w ZIP-ie. Stories i Highlights odpadają. To samo '
+                                                 'narzędzie jest powyżej.',
+                                         'crumb': 'Zdjęcia Instagram',
+                                         'tool': True,
+                                         'howto': [('Skopiuj publiczne zdjęcie',
+                                                    'Z udostępniania posta weź adres otwierany bez logowania.'),
+                                                   ('Zrób listę',
+                                                    'Do 33 pozycji. Zostaw „Auto (film lub zdjęcia)”.'),
+                                                   ('Zapisz ZIP',
+                                                    'Naciśnij „Pobierz”. Każdy publiczny slajd karuzeli to osobny '
+                                                    'obraz.')],
+                                         'sections': [['Zdjęcia i slajdy, nie Stories',
+                                                       'Publiczne posty ze zdjęciami i karuzele. Stories, '
+                                                       'Highlights i prywatne treści są pomijane. Dźwięk (MP3) '
+                                                       'pomija nieruchome zdjęcia, więc przy tej liście go nie '
+                                                       'używaj.'],
+                                                      ['Zdjęcia z innych serwisów w jednym ZIP-ie',
+                                                       'Publiczne obrazy z Flickra, Pinteresta i Reddita możesz '
+                                                       'wrzucić do tego samego zadania. Downloader zdjęć '
+                                                       'Instagrama na jeden link tego nie pozwala. Zapisuj tylko '
+                                                       'to, do czego masz prawo.']],
+                                         'faq': [('Stories?', 'Nieobsługiwane.'),
+                                                 ('Karuzela?',
+                                                  'W Autcie każdy publiczny slajd to osobny plik, w tej samej '
+                                                  'kolejności.'),
+                                                 ('MP3?', 'Zdjęcia są pomijane. Zostaw Auto.'),
+                                                 ('Zdjęcia z innych serwisów?', 'Tak. Jeden ZIP.')]},
+        '/instagram-carousel-downloader/': {'title': 'Downloader karuzeli Instagram: slajd po slajdzie',
+                                            'desc': 'Publiczne karuzele Instagrama, slajd jako osobny plik, do 33 '
+                                                    'postów w jednym ZIP-ie. Prywatne karuzele i Stories odpadają.',
+                                            'h1': 'Karuzele Instagrama <span class="m">slajd po slajdzie</span>',
+                                            'lead': 'Wklej publiczne karuzele, a Auto zapisze każdy publiczny '
+                                                    'slajd jako osobny plik, w oryginalnej kolejności. Mogą być '
+                                                    'razem filmy i zdjęcia. To samo narzędzie jest powyżej.',
+                                            'crumb': 'Karuzela Instagram',
+                                            'tool': True,
+                                            'howto': [('Skopiuj link karuzeli',
+                                                       'Weź adres publicznego posta z wieloma slajdami.'),
+                                                      ('Zrób listę', 'Do 33 postów. Zostaw Auto.'),
+                                                      ('Zapisz ZIP',
+                                                       'Naciśnij „Pobierz”. Każdy publiczny slajd to osobny '
+                                                       'plik.')],
+                                            'sections': [['Slajd po slajdzie, w kolejności posta',
+                                                          'Z jednej karuzeli powstaje tyle plików, ile slajdów da '
+                                                          'się otworzyć. Prywatne karuzele i te, które w połowie '
+                                                          'wymagają logowania, są pomijane. Stories odpadają.'],
+                                                         ['Format i inne serwisy',
+                                                          'Slajd ze zdjęciem to obraz, slajd z filmem to MP4. '
+                                                          'Dźwięk (MP3) pomija nieruchome zdjęcia, więc przy '
+                                                          'karuzelach zostaw Auto. Galerie Reddita i albumy Imgura '
+                                                          'też możesz rozdzielać w tym samym ZIP-ie.']],
+                                            'faq': [('Czy kolejność zostaje?',
+                                                     'Tak. Publiczne slajdy idą w tej samej kolejności co w '
+                                                     'poście.'),
+                                                    ('Prywatna karuzela?', 'Jest pomijana. Strona się nie loguje.'),
+                                                    ('MP3?', 'Nieruchome zdjęcia wypadają, więc użyj Auta.'),
+                                                    ('Galeria Reddita też?',
+                                                     'Tak. Możesz dodać ją do tej samej listy.')]},
+        '/youtube-shorts-downloader/': {'title': 'Downloader YouTube Shorts: pionowe filmy hurtowo',
+                                        'desc': 'Publiczne YouTube Shorts, do 33 w ZIP-ie. Pionowo do 720p '
+                                                '(720×1280). Długie filmy i TikTok możesz dodać do tej samej '
+                                                'listy.',
+                                        'h1': 'YouTube Shorts <span class="m">wielu naraz</span>',
+                                        'lead': 'Wklej publiczne Shorts i zapisz je jako pionowe MP4 w ZIP-ie. '
+                                                'Darmowy limit to krótszy bok, zostaje 720×1280. Długie filmy '
+                                                'YouTube i krótkie filmy z innych serwisów mogą być na tej samej '
+                                                'liście. To samo narzędzie jest powyżej.',
+                                        'crumb': 'YouTube Shorts',
+                                        'tool': True,
+                                        'howto': [('Skopiuj link Shorts',
+                                                   'Weź youtube.com/shorts albo adres z udostępniania.'),
+                                                  ('Zrób listę',
+                                                   'Do 33 pozycji. Możesz dodać zwykłe filmy YouTube albo '
+                                                   'TikToka.'),
+                                                  ('Zapisz ZIP', 'Wybierz Auto albo MP4 i naciśnij „Pobierz”.')],
+                                        'sections': [['Zostaje pionowy, playlisty nie są przeglądane',
+                                                      'Publiczne Shorts. Ograniczenie wieku wymagające logowania '
+                                                      'Google jest pomijane. Link kanału albo playlisty nie ściąga '
+                                                      'wszystkich Shorts. Wklej każdy potrzebny film.'],
+                                                     ['Jakość i inne krótkie filmy',
+                                                      'Darmowo do 720p, limit to krótszy bok (720×1280). Premium '
+                                                      'dochodzi do 1080p, gdy jest w źródle. W tym samym ZIP-ie '
+                                                      'mogą być zwykłe poziome filmy, TikTok i Reels. Sam dźwięk '
+                                                      'to Dźwięk (MP3), 192 kbps.']],
+                                        'faq': [('Czy obraca się w poziom?',
+                                                 'Nie. Zostaje pionowy. Limit to krótszy bok.'),
+                                                ('Długi film w tym samym ZIP-ie?',
+                                                 'Tak. Dodaj go do tej samej listy.'),
+                                                ('Ograniczenie wieku?',
+                                                 'Treści wymagające logowania Google są pomijane.'),
+                                                ('Wszystkie Shorts z kanału?', 'Nie. Wklej link każdego Shorts.')]},
+        '/youtube-video-downloader/': {'title': 'Downloader filmów YouTube: zwykłe filmy hurtowo',
+                                       'desc': 'Publiczne zwykłe filmy YouTube, do 33 w ZIP-ie. Playlisty strona '
+                                               'nie przegląda. MP4 do 720p albo MP3. Shorts możesz dodać do listy.',
+                                       'h1': 'Zwykłe filmy YouTube <span class="m">wielu naraz</span>',
+                                       'lead': 'Zrób listę publicznych filmów watch albo youtu.be i zapisz MP4 '
+                                               'albo MP3 w ZIP-ie. Całej playlisty ani kanału strona nie '
+                                               'przegląda. Shorts możesz dodać do tego samego zadania. To samo '
+                                               'narzędzie jest powyżej.',
+                                       'crumb': 'Filmy YouTube',
+                                       'tool': True,
+                                       'howto': [('Skopiuj link każdego filmu',
+                                                  'Weź publiczny adres watch albo youtu.be.'),
+                                                 ('Zrób listę',
+                                                  'Do 33 pozycji. Link playlisty to tylko ten jeden film.'),
+                                                 ('Wybierz format i zapisz',
+                                                  'Auto albo MP4 to obraz, Dźwięk (MP3) to tylko dźwięk w 192 '
+                                                  'kbps.')],
+                                       'sections': [['Zwykłe filmy i playlista',
+                                                     'Głównie publiczne poziome filmy. Film z playlisty zapisuje '
+                                                     'tylko ten film. Treści dla członków, prywatne i ograniczenie '
+                                                     'wieku wymagające logowania Google są pomijane.'],
+                                                    ['Jakość, długość, dźwięk',
+                                                     'Darmowo 720p i około 10 minut, Premium 1080p i około 60 '
+                                                     'minut, gdy jest w źródle. Gdy obraz i dźwięk są osobno, '
+                                                     'składamy jeden MP4. W tym samym ZIP-ie mogą być Shorts i '
+                                                     'Vimeo.']],
+                                       'faq': [('Cała playlista?', 'Nie. Wklej link każdego potrzebnego filmu.'),
+                                               ('Shorts razem?', 'Tak. Shorts zostaje pionowy.'),
+                                               ('Darmowa długość?',
+                                                'Około 10 minut. Powyżej odrzucany jest tylko ten wiersz.'),
+                                               ('Jakość MP3?', '192 kbps.')]},
+        '/mp3-downloader/': {'title': 'Downloader MP3: dźwięk z wielu filmów naraz',
+                             'desc': 'Dźwięk z publicznych filmów YouTube, TikTok, Vimeo, Instagram i Facebook, '
+                                     '192 kbps MP3, do 33 w ZIP-ie. Nieruchome zdjęcia są pomijane.',
+                             'h1': 'MP3 z <span class="m">wielu linków naraz</span>',
+                             'lead': 'Wklej publiczne filmy, wybierz „Dźwięk (MP3)”, a publiczna ścieżka trafi do '
+                                     'ZIP-a jako MP3 192 kbps. Wiersze ze zdjęciami i slajdami są pomijane. To '
+                                     'samo narzędzie jest powyżej.',
+                             'crumb': 'Downloader MP3',
+                             'tool': True,
+                             'howto': [('Skopiuj publiczny film',
+                                        'Weź adres publicznego posta, w którym jest dźwięk.'),
+                                       ('Wybierz Dźwięk (MP3)',
+                                        'Ustaw format na „Dźwięk (MP3)”. Gdy na liście są zdjęcia, zostaw tylko '
+                                        'filmy albo użyj Auta.'),
+                                       ('Zapisz ZIP',
+                                        'Naciśnij „Pobierz”. Do archiwum trafiają udane pliki dźwięku.')],
+                             'sections': [['Tylko publiczna ścieżka 192 kbps',
+                                           'Strona bierze dźwięk, który źródło udostępnia publicznie. Nie dokłada '
+                                           'instrumentów ani nie „podbija” bitrate. Jest 192 kbps. Obraz nie '
+                                           'zostaje.'],
+                                          ['Wiele serwisów, nieruchome zdjęcia',
+                                           'Możesz mieszać YouTube, TikTok, Vimeo oraz publiczne filmy Instagrama '
+                                           'i Facebooka. Nieruchome zdjęcia, zdjęcia w karuzeli i sam tekst na '
+                                           'Reddicie w tym formacie odpadają. Długość to około 10 minut za darmo i '
+                                           'około 60 w Premium.']],
+                             'faq': [('Czy da się podnieść jakość?',
+                                      'Nie. Zapisujemy publiczną ścieżkę w 192 kbps.'),
+                                     ('Wiersze ze zdjęciami?', 'W MP3 są pomijane. Gdy są zdjęcia, użyj Auta.'),
+                                     ('Które serwisy?',
+                                      'Publiczne filmy z dźwiękiem z 12 obsługiwanych serwisów możesz mieszać.'),
+                                     ('Czy zostaje obraz?', 'Nie. Dźwięk (MP3) to tylko dźwięk.')]},
+        '/youtube-to-mp3/': {'title': 'YouTube do MP3: dźwięk z wielu filmów',
+                             'desc': 'Dźwięk z publicznych filmów i Shorts YouTube, 192 kbps MP3, do 33 w ZIP-ie. '
+                                     'Playlisty strona nie przegląda. Dźwięk z innych serwisów możesz dodać do '
+                                     'listy.',
+                             'h1': 'YouTube do MP3, <span class="m">wielu naraz</span>',
+                             'lead': 'Wklej publiczne linki YouTube, wybierz „Dźwięk (MP3)”, a publiczna ścieżka '
+                                     'trafi do ZIP-a w 192 kbps. Całej playlisty strona nie przegląda. To samo '
+                                     'narzędzie jest powyżej.',
+                             'crumb': 'YouTube do MP3',
+                             'tool': True,
+                             'howto': [('Skopiuj każdy film albo Shorts',
+                                        'Weź publiczny adres watch, youtu.be albo Shorts.'),
+                                       ('Wybierz Dźwięk (MP3)', 'Ustaw format na „Dźwięk (MP3)”. Do 33 pozycji.'),
+                                       ('Zapisz ZIP',
+                                        'Naciśnij „Pobierz”. Obraz nie zostaje, tylko pliki dźwięku.')],
+                             'sections': [['Tylko publiczna ścieżka, playlisty nie są przeglądane',
+                                           'Ograniczenie wieku wymagające logowania Google, treści dla członków i '
+                                           'prywatne filmy są pomijane. Link playlisty to tylko dźwięk tego '
+                                           'jednego filmu. Wklej każdy potrzebny tytuł.'],
+                                          ['Jakość, długość, inne serwisy',
+                                           '192 kbps. Darmowo około 10 minut, Premium około 60. Na tę samą listę '
+                                           'możesz dodać publiczne filmy TikToka albo Vimeo i zapisać sam dźwięk w '
+                                           'tym samym formacie.']],
+                             'faq': [('Cała playlista jednym MP3?', 'Nie. Wklej link każdego filmu.'),
+                                     ('Jakość?', '192 kbps. Wyżej jej nie podnosimy.'),
+                                     ('Shorts też?', 'Tak. Jeśli są publiczne, zapisuje się tylko dźwięk.'),
+                                     ('Inne serwisy w tym samym ZIP-ie?', 'Tak. Zostaw format Dźwięk (MP3).')]},
+        '/tiktok-to-mp3/': {'title': 'TikTok do MP3: dźwięk z publicznych filmów',
+                            'desc': 'Dźwięk z publicznych filmów TikToka, 192 kbps MP3, do 33 w ZIP-ie. Wiersze ze '
+                                    'slajdami są pomijane. Dźwięk z YouTube możesz dodać do listy.',
+                            'h1': 'TikTok do MP3, <span class="m">wielu naraz</span>',
+                            'lead': 'Wklej publiczne linki TikToka, wybierz „Dźwięk (MP3)”, a publiczna ścieżka '
+                                    'trafi do ZIP-a w 192 kbps. Nieruchome slajdy są pomijane. To samo narzędzie '
+                                    'jest powyżej.',
+                            'crumb': 'TikTok do MP3',
+                            'tool': True,
+                            'howto': [('Skopiuj publiczny film',
+                                       'Weź adres TikToka z dźwiękiem. Może być vm.tiktok.com.'),
+                                      ('Wybierz Dźwięk (MP3)',
+                                       'Ustaw format na „Dźwięk (MP3)”. Przy wielu slajdach lepiej sprawdzi się '
+                                       'Auto.'),
+                                      ('Zapisz ZIP',
+                                       'Naciśnij „Pobierz”. Do archiwum trafiają tylko pliki dźwięku.')],
+                            'sections': [['Tylko dźwięk filmu, slajdy są pomijane',
+                                          'Chodzi o ścieżkę publicznych filmów. Przy slajdach ze zdjęciami często '
+                                          'nie ma dźwięku do zapisania, więc ten wiersz jest pomijany. Prywatne '
+                                          'treści i Stories odpadają.'],
+                                         ['Jakość i inne serwisy',
+                                          '192 kbps. Darmowo około 10 minut, Premium około 60. W tym samym ZIP-ie '
+                                          'może być dźwięk z YouTube albo Instagrama. Znak wodny dotyczy tylko '
+                                          'zapisu obrazu.']],
+                            'faq': [('Dźwięk ze slajdów?',
+                                     'Wiele wierszy ze slajdami jest pomijanych. Jeśli chcesz też obrazy, użyj '
+                                     'Auta.'),
+                                    ('Jakość?', '192 kbps.'),
+                                    ('YouTube razem?', 'Tak. Format zostaje Dźwięk (MP3).'),
+                                    ('Stories?', 'Nieobsługiwane.')]},
+        '/vimeo-to-mp3/': {'title': 'Vimeo do MP3: dźwięk z publicznych filmów',
+                           'desc': 'Dźwięk z publicznych filmów Vimeo, 192 kbps MP3, do 33 w ZIP-ie. Filmy z '
+                                   'hasłem odpadają. Dźwięk z YouTube możesz dodać do listy.',
+                           'h1': 'Vimeo do MP3, <span class="m">wielu naraz</span>',
+                           'lead': 'Wklej publiczne linki Vimeo, wybierz „Dźwięk (MP3)”, a publiczna ścieżka trafi '
+                                   'do ZIP-a w 192 kbps. Filmy z hasłem i prywatne są pomijane. To samo narzędzie '
+                                   'jest powyżej.',
+                           'crumb': 'Vimeo do MP3',
+                           'tool': True,
+                           'howto': [('Skopiuj publiczny link vimeo.com',
+                                      'Weź adres filmu, który gra bez logowania.'),
+                                     ('Wybierz Dźwięk (MP3)', 'Ustaw format na „Dźwięk (MP3)”. Do 33 pozycji.'),
+                                     ('Zapisz ZIP', 'Naciśnij „Pobierz”. Obraz nie zostaje, tylko dźwięk.')],
+                           'sections': [['Publiczna ścieżka bez hasła',
+                                         'Strona nie loguje się do Vimeo. Filmy z hasłem, prywatne i widoczne po '
+                                         'zalogowaniu są pomijane.'],
+                                        ['Jakość, długość, inne serwisy',
+                                         '192 kbps. Darmowo około 10 minut, Premium około 60. Na tę samą listę '
+                                         'możesz dodać publiczne filmy YouTube albo Dailymotion. Jeśli autor '
+                                         'ogranicza pobieranie, powód widać w wierszu.']],
+                           'faq': [('Film z hasłem?', 'Nie. Nie ma pola na hasło.'),
+                                   ('Jakość?', '192 kbps.'),
+                                   ('YouTube razem?', 'Tak. Jeden ZIP.'),
+                                   ('Limit długości?', 'Darmowo około 10 minut, Premium około 60.')]},
+        '/instagram-to-mp3/': {'title': 'Instagram do MP3: dźwięk z Reels i filmów',
+                               'desc': 'Dźwięk z publicznych Reels i filmów Instagrama, 192 kbps MP3, do 33 w '
+                                       'ZIP-ie. Zdjęcia są pomijane. Stories odpadają.',
+                               'h1': 'Instagram do MP3, <span class="m">wielu naraz</span>',
+                               'lead': 'Wklej publiczne Reels albo filmy, wybierz „Dźwięk (MP3)”, a publiczna '
+                                       'ścieżka trafi do ZIP-a w 192 kbps. Zdjęcia i nieruchome slajdy karuzeli są '
+                                       'pomijane. Stories odpadają. To samo narzędzie jest powyżej.',
+                               'crumb': 'Instagram do MP3',
+                               'tool': True,
+                               'howto': [('Skopiuj publiczny Reel albo film',
+                                          'Weź adres publicznego posta z dźwiękiem.'),
+                                         ('Wybierz Dźwięk (MP3)',
+                                          'Ustaw format na „Dźwięk (MP3)”. Przy wielu zdjęciach lepiej sprawdzi '
+                                          'się Auto.'),
+                                         ('Zapisz ZIP', 'Naciśnij „Pobierz”. Zostają tylko pliki dźwięku.')],
+                               'sections': [['Tylko dźwięk filmu, zdjęcia i Stories odpadają',
+                                             'Publiczne Reels i posty z filmem. Posty tylko ze zdjęciami i '
+                                             'nieruchome slajdy karuzeli są pomijane. Stories, Highlights i '
+                                             'prywatne treści odpadają, bo strona się nie loguje.'],
+                                            ['Jakość i inne serwisy',
+                                             '192 kbps. Długość to około 10 minut za darmo i około 60 w Premium. W '
+                                             'tym samym ZIP-ie może być dźwięk z TikToka albo YouTube.']],
+                               'faq': [('Posty ze zdjęciami?', 'W MP3 są pomijane.'),
+                                       ('Dźwięk ze Stories?', 'Nie. Stories i Highlights nie są obsługiwane.'),
+                                       ('Jakość?', '192 kbps.'),
+                                       ('Inne serwisy?', 'Tak. Format zostaje Dźwięk (MP3).')]},
+        '/facebook-to-mp3/': {'title': 'Facebook do MP3: dźwięk z publicznych filmów',
+                              'desc': 'Dźwięk z publicznych filmów Facebooka, 192 kbps MP3, do 33 w ZIP-ie. Treści '
+                                      'prywatne i grupowe odpadają. Dźwięk z innych serwisów możesz dodać do '
+                                      'listy.',
+                              'h1': 'Facebook do MP3, <span class="m">wielu naraz</span>',
+                              'lead': 'Wklej publiczne filmy z Facebooka, wybierz „Dźwięk (MP3)”, a publiczna '
+                                      'ścieżka trafi do ZIP-a w 192 kbps. Posty tylko dla znajomych i zamknięte '
+                                      'grupy są pomijane. To samo narzędzie jest powyżej.',
+                              'crumb': 'Facebook do MP3',
+                              'tool': True,
+                              'howto': [('Skopiuj publiczny film',
+                                         'Weź facebook.com albo fb.watch otwierany bez logowania.'),
+                                        ('Wybierz Dźwięk (MP3)', 'Ustaw format na „Dźwięk (MP3)”. Do 33 pozycji.'),
+                                        ('Zapisz ZIP', 'Naciśnij „Pobierz”. Zostaje tylko plik dźwięku.')],
+                              'sections': [['Tylko dźwięk publicznych filmów',
+                                            'Chodzi o filmy, które otworzy każdy. Posty tylko ze zdjęciami są '
+                                            'pomijane. Stories, treści prywatne i grupowe odpadają. Facebook bywa '
+                                            'odrzucać adresy centrów danych; powód widać w wierszu.'],
+                                           ['Jakość i inne serwisy',
+                                            '192 kbps. Darmowo około 10 minut, Premium około 60. Na tę samą listę '
+                                            'możesz dodać publiczne filmy YouTube albo Instagrama.']],
+                              'faq': [('Prywatny film?', 'Nie. Strona się nie loguje, więc się nie otworzy.'),
+                                      ('Posty ze zdjęciami?', 'W MP3 są pomijane.'),
+                                      ('Jakość?', '192 kbps.'),
+                                      ('Inne serwisy?', 'Tak. Jeden ZIP.')]},
+        '/facebook-photo-downloader/': {'title': 'Downloader zdjęć Facebook: publiczne zdjęcia hurtowo',
+                                        'desc': 'Publiczne zdjęcia z Facebooka, do 33 w ZIP-ie. Całego albumu '
+                                                'strona nie przegląda. Treści prywatne i grupowe odpadają.',
+                                        'h1': 'Zdjęcia Facebooka <span class="m">wielu naraz</span>',
+                                        'lead': 'Wklej publiczne posty ze zdjęciami i zapisz je jako obrazy w '
+                                                'ZIP-ie. Link albumu nie otwiera całej zawartości. To samo '
+                                                'narzędzie jest powyżej.',
+                                        'crumb': 'Zdjęcia Facebook',
+                                        'tool': True,
+                                        'howto': [('Skopiuj każde publiczne zdjęcie',
+                                                   'Weź adres posta otwieranego bez logowania.'),
+                                                  ('Zrób listę', 'Do 33 pozycji. Zostaw Auto.'),
+                                                  ('Zapisz ZIP',
+                                                   'Naciśnij „Pobierz”. Każde publiczne zdjęcie to plik obrazu.')],
+                                        'sections': [['Post po poście, nie cały album',
+                                                      'Wklej każdy potrzebny post ze zdjęciem. Jeden link albumu '
+                                                      'nie ściąga całości. Treści tylko dla znajomych, zamknięte '
+                                                      'grupy i Stories są pomijane. Dźwięk (MP3) pomija nieruchome '
+                                                      'zdjęcia.'],
+                                                     ['Zdjęcia z innych serwisów',
+                                                      'Publiczne obrazy z Instagrama, Flickra i Imgura mogą być w '
+                                                      'tym samym ZIP-ie. Facebook bywa odrzucać centra danych; '
+                                                      'przeczytaj powód w nieudanym wierszu i spróbuj ponownie '
+                                                      'tylko te linki.']],
+                                        'faq': [('Cały album?', 'Nie. Wklej link każdego posta.'),
+                                                ('Czy potrzebuję konta?', 'Nie. Tylko publiczne zdjęcia.'),
+                                                ('MP3?', 'Zdjęcia są pomijane. Użyj Auta.'),
+                                                ('Inne serwisy?', 'Tak. Jeden ZIP.')]},
+        '/reddit-image-downloader/': {'title': 'Downloader obrazów Reddit: publiczne obrazy hurtowo',
+                                      'desc': 'Publiczne obrazy i galerie z Reddita, do 33 w ZIP-ie. Sam tekst nie '
+                                              'daje pliku. Obrazy z Imgura możesz dodać do tej samej listy.',
+                                      'h1': 'Obrazy Reddita <span class="m">wielu naraz</span>',
+                                      'lead': 'Wklej publiczne posty z obrazami albo galerie i zapisz obrazy w '
+                                              'ZIP-ie. Galeria daje plik na każdy publiczny slajd. Sam tekst nie '
+                                              'daje pliku. To samo narzędzie jest powyżej.',
+                                      'crumb': 'Obrazy Reddit',
+                                      'tool': True,
+                                      'howto': [('Skopiuj link posta z obrazem', 'Weź publiczny adres reddit.com.'),
+                                                ('Zrób listę', 'Do 33 pozycji. Zostaw Auto.'),
+                                                ('Zapisz ZIP',
+                                                 'Naciśnij „Pobierz”. Galeria rozdziela się na slajdy.')],
+                                      'sections': [['Tylko obrazy i galerie, nie sam tekst',
+                                                    'Chodzi o obrazy i galerie. Sam tekst albo sam link zewnętrzny '
+                                                    'trafia do failures.txt. Całej społeczności strona nie '
+                                                    'przegląda.'],
+                                                   ['Slajdy i inne serwisy',
+                                                    'W Autcie każdy publiczny obraz galerii to osobny plik, w '
+                                                    'oryginalnej kolejności. MP3 pomija nieruchome zdjęcia. Imgur '
+                                                    'i Flickr mogą być w tym samym ZIP-ie.']],
+                                      'faq': [('Post tekstowy?',
+                                               'Plik nie powstaje, wiersz trafia do failures.txt.'),
+                                              ('Czy galeria się rozdziela?',
+                                               'Tak. Każdy publiczny slajd osobno, w tej samej kolejności.'),
+                                              ('Cała społeczność?', 'Nie. Wklej link każdego posta.'),
+                                              ('Imgur razem?', 'Tak. Zostaw Auto.')]},
+        '/pinterest-video-downloader/': {'title': 'Downloader filmów Pinterest: filmy z pinów hurtowo',
+                                         'desc': 'Publiczne piny wideo Pinteresta, do 33 w ZIP-ie. Całej tablicy '
+                                                 'strona nie przegląda. Piny ze zdjęciami i inne filmy możesz '
+                                                 'dodać do listy.',
+                                         'h1': 'Filmy Pinteresta <span class="m">wielu naraz</span>',
+                                         'lead': 'Wklej publiczne piny z filmem i zapisz je jako MP4 w ZIP-ie. '
+                                                 'Tablic i profili strona nie przegląda. Gdy dodajesz piny ze '
+                                                 'zdjęciami, zostaw Auto. To samo narzędzie jest powyżej.',
+                                         'crumb': 'Filmy Pinterest',
+                                         'tool': True,
+                                         'howto': [('Skopiuj link pina z filmem',
+                                                    'Otwórz stronę publicznego pina, nie tablicy.'),
+                                                   ('Zrób listę',
+                                                    'Do 33 pozycji. Gdy są piny ze zdjęciami, zostaw Auto.'),
+                                                   ('Zapisz ZIP',
+                                                    'Naciśnij „Pobierz”. Film to MP4, pin ze zdjęciem to obraz.')],
+                                         'sections': [['Pin po pinie, nie cała tablica',
+                                                       'Wklej każdy potrzebny pin z filmem. Tablic i wyszukiwania '
+                                                       'strona nie przegląda. Piny wymagające logowania się nie '
+                                                       'otworzą. Darmowo 720p i około 10 minut.'],
+                                                      ['Dźwięk i inne serwisy',
+                                                       'Sam dźwięk to Dźwięk (MP3), 192 kbps. W tym samym ZIP-ie '
+                                                       'mogą być publiczne filmy YouTube albo TikToka. „Publiczny '
+                                                       'pin” to nie zgoda na dowolny użytek.']],
+                                         'faq': [('Cała tablica?', 'Nie. Wklej link każdego pina.'),
+                                                 ('Piny ze zdjęciami w tym samym ZIP-ie?', 'Tak, w Autcie.'),
+                                                 ('Tylko dźwięk?', 'Wybierz Dźwięk (MP3).'),
+                                                 ('Piny wymagające logowania?', 'Nie otworzą się.')]},
+        '/twitter-photo-downloader/': {'title': 'Downloader zdjęć X (Twitter): publiczne zdjęcia hurtowo',
+                                       'desc': 'Zdjęcia z publicznych postów X, do 33 w ZIP-ie. Kilka zdjęć to '
+                                               'osobne pliki. Działa x.com i twitter.com.',
+                                       'h1': 'Zdjęcia X <span class="m">wielu naraz</span>',
+                                       'lead': 'Wklej publiczne posty ze zdjęciami i zapisz je jako obrazy w '
+                                               'ZIP-ie. Przy kilku zdjęciach w jednym poście każde jest osobnym '
+                                               'plikiem. Chronione konta odpadają. To samo narzędzie jest powyżej.',
+                                       'crumb': 'Zdjęcia X',
+                                       'tool': True,
+                                       'howto': [('Skopiuj link posta ze zdjęciem',
+                                                  'Weź publiczny adres x.com albo twitter.com.'),
+                                                 ('Zrób listę', 'Do 33 pozycji. Zostaw Auto.'),
+                                                 ('Zapisz ZIP',
+                                                  'Naciśnij „Pobierz”. Każde publiczne zdjęcie to osobny plik.')],
+                                       'sections': [['Zdjęcia z postów, nie cały profil',
+                                                     'Chodzi o publiczne załączniki. Sam tekst nie daje pliku. '
+                                                     'Chronionych kont i całego profilu strona nie otwiera.'],
+                                                    ['Kilka zdjęć i inne serwisy',
+                                                     'Kilka zdjęć idzie osobno, w oryginalnej kolejności. MP3 '
+                                                     'pomija nieruchome zdjęcia. Publiczne obrazy z Instagrama '
+                                                     'albo Reddita mogą być w tym samym ZIP-ie.']],
+                                       'faq': [('x.com i twitter.com?', 'Tak, oba.'),
+                                               ('Czy kilka zdjęć się rozdziela?',
+                                                'Tak. Każde publiczne zdjęcie osobno, w tej samej kolejności.'),
+                                               ('Chronione konto?', 'Nie. Strona się nie loguje.'),
+                                               ('Cały profil?', 'Nie. Wklej link każdego posta.')]},
+        '/tiktok-photo-downloader/': {'title': 'Downloader zdjęć TikTok: slajdy hurtowo',
+                                      'desc': 'Publiczne slajdy TikToka, do 33 w ZIP-ie. Każdy publiczny slajd to '
+                                              'osobny obraz. Zwykłe filmy możesz dodać do tej samej listy.',
+                                      'h1': 'Slajdy zdjęć TikToka <span class="m">wielu naraz</span>',
+                                      'lead': 'Wklej publiczne posty ze zdjęciami, a Auto zapisze każdy publiczny '
+                                              'slajd jako obraz w ZIP-ie. Możesz dodać zwykłe filmy TikToka. To '
+                                              'samo narzędzie jest powyżej.',
+                                      'crumb': 'Zdjęcia TikTok',
+                                      'tool': True,
+                                      'howto': [('Skopiuj link posta ze slajdami',
+                                                 'Weź adres publicznego posta ze zdjęciami.'),
+                                                ('Zrób listę', 'Do 33 pozycji. Zostaw Auto.'),
+                                                ('Zapisz ZIP',
+                                                 'Naciśnij „Pobierz”. Każdy publiczny slajd to osobny obraz.')],
+                                      'sections': [['Slajd po slajdzie, nie Stories',
+                                                    'Publiczne slajdy ze zdjęciami. Każdy slajd to osobny plik. '
+                                                    'Stories nie są obsługiwane. Prywatne treści są pomijane. '
+                                                    'Dźwięk (MP3) pomija nieruchome zdjęcia, więc przy slajdach '
+                                                    'zostaw Auto.'],
+                                                   ['Mieszanie z filmami',
+                                                    'Na tę samą listę możesz dodać zwykłe filmy TikToka albo '
+                                                    'karuzele Instagrama. W Autcie film zostaje MP4, a slajd '
+                                                    'obrazem.']],
+                                      'faq': [('Czy każdy slajd jest osobno?',
+                                               'Tak. W Autcie każdy publiczny slajd to osobny plik.'),
+                                              ('Stories?', 'Nieobsługiwane.'),
+                                              ('MP3?', 'Nieruchome zdjęcia są pomijane. Użyj Auta.'),
+                                              ('Zwykłe filmy też?', 'Tak. Trafiają do tego samego ZIP-a.')]}}}

@@ -602,4 +602,141 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
                               ('연 결제는 얼마인가요?', '120 $ 매년입니다. 매월 10 $에 해당하며, 28 $를 12번 내는 336 $보다 64% 적은 금액입니다.'),
                               ('500개를 넘으면요?', '그 역월이 끝날 때까지 무료의 건수, 시간, 화질 한도가 적용됩니다. 달은 UTC로 바뀝니다.'),
                               ('Dailymotion은 1080p가 되나요?',
-                               '되지 않습니다. 로그인 없이는 원본이 288p만인 경우가 많고, Premium은 그 공개 파일 이상의 화질을 만들지 않습니다.')]}}}
+                               '되지 않습니다. 로그인 없이는 원본이 288p만인 경우가 많고, Premium은 그 공개 파일 이상의 화질을 만들지 않습니다.')]}},
+ 'pl': {'/': {'title': 'Hurtowy downloader wideo: wiele filmów naraz',
+              'desc': 'Zapisuj publiczne filmy i zdjęcia z 12 serwisów, m.in. YouTube, Instagram i TikTok. Wklej '
+                      'do 33 linków i pobierz ZIP. Konto nie jest potrzebne.',
+              'h1': 'Hurtowy downloader do zapisu wielu filmów naraz',
+              'lead': 'Bulk Media Downloader zapisuje publiczne filmy i zdjęcia. Linki z YouTube, Instagrama, '
+                      'TikToka, Facebooka, X, Pinteresta, Reddita, Vimeo, Dailymotion, Imgura, Flickra i Wikimedia '
+                      'wrzucasz do jednej listy i pobierasz ZIP w przeglądarce. Strona się nie loguje.',
+              'free_note': 'Na darmowej stronie film ma maksymalnie 720p i około 10 minut. Zdjęcia zapisują się '
+                           'jako obrazy. Premium podnosi te limity. Zobacz {pricing}.',
+              'pricing_word': 'cennik',
+              'how_h': 'Jak zapisać wiele filmów naraz',
+              'tool': True,
+              'howto': [('Skopiuj publiczny link',
+                         'Z udostępniania skopiuj adres, który otworzy każdy. Link do playlisty, tablicy albo '
+                         'profilu nie ściąga całej kolekcji.'),
+                        ('Zrób listę',
+                         'Naciśnij „+ Dodaj link” albo wklej kilka adresów w jedno pole. Na darmowej stronie jest '
+                         'maksymalnie 33 pozycje.'),
+                        ('Wybierz format i pobierz',
+                         'Zostaw „Auto (film lub zdjęcia)” albo wybierz Film (MP4) lub Dźwięk (MP3), potem '
+                         'naciśnij „Pobierz” i zapisz ZIP.')],
+              'sections': [['Różnica to hurt i wiele serwisów',
+                            'Downloader na jeden link każe wklejać, zapisywać i wracać po kolejny. Tutaj lista to '
+                            'jedno zadanie. Udane pliki MP4, MP3 i zdjęcia trafiają do jednego ZIP-a, nieudany '
+                            'wiersz zapisuje się w failures.txt, a reszta idzie do końca. Około godziny po '
+                            'przygotowaniu ZIP-a kopia na serwerze jest usuwana.'],
+                           ['Co możesz na darmowej stronie',
+                            '33 linki naraz, film do 720p (pionowy Short albo Reel ma limit na krótszym boku, '
+                            '720×1280), około 10 minut, około 120 linków na godzinę z jednego adresu. Konto nie '
+                            'jest potrzebne. Reklamy są obecnie wyłączone. Premium kosztuje 28 $ miesięcznie lub '
+                            '120 $ rocznie: 100 linków naraz, 1080p, około 60 minut, pierwszeństwo w kolejce, a '
+                            'zalogowane konto ma 500 linków w miesiącu kalendarzowym (UTC), potem do zmiany '
+                            'miesiąca obowiązują limity darmowe.'],
+                           ['Czego strona nie otworzy, bo się nie loguje',
+                            'Prywatne posty, treści tylko dla znajomych, pliki z hasłem, filmy YouTube z '
+                            'ograniczeniem wieku wymagającym logowania Google, Stories i Highlights odpadają. Link '
+                            'do playlisty, kanału, tablicy, profilu albo photostreamu nie przechodzi całej '
+                            'kolekcji. Wyjątkiem jest publiczny album Imgura: jeden plik na każde publiczne '
+                            'zdjęcie. Wikimedia to tylko bieżący plik, bez starych wersji, artykułów i całych '
+                            'kategorii.'],
+                           ['Format, jakość i dźwięk',
+                            'Auto (film lub zdjęcia) zostawia film jako MP4, a zdjęcie jako obraz. Karuzela albo '
+                            'galeria daje plik na każdy publiczny slajd. Dźwięk (MP3) wyciąga publiczną ścieżkę w '
+                            '192 kbps i pomija nieruchome zdjęcia. Przy liście z zdjęciami zostaw Auto. Możesz też '
+                            'wybrać 480p albo 360p, żeby plik był mniejszy niż darmowe 720p.']],
+              'platforms_h': 'Obsługiwane serwisy',
+              'platforms_p': 'Do tej samej listy możesz wrzucić publiczne linki z poniższych serwisów. Na stronie '
+                             'każdego downloadera jest to samo narzędzie.',
+              'plats': {'youtube': 'Filmy i Shorts jako MP4 (do 720p) albo MP3. Całej playlisty strona nie '
+                                   'przegląda.',
+                        'instagram': 'Publiczne Reels, filmy, zdjęcia i karuzele. Stories i Highlights nie są '
+                                     'obsługiwane.',
+                        'tiktok': 'Publiczne filmy i slajdy. Gdy jest plik odtwarzacza, często bez znaku wodnego.',
+                        'facebook': 'Publiczny film to jeden najlepszy plik (HD, jeśli jest). Prywatne i grupowe '
+                                    'treści odpadają.',
+                        'x': 'Filmy i zdjęcia z publicznych postów. Działa x.com i twitter.com.',
+                        'pinterest': 'Obrazy, karuzele i filmy z publicznych pinów. Całej tablicy strona nie '
+                                     'przegląda.',
+                        'reddit': 'Publiczne filmy, obrazy i galerie. Sam tekst nie daje pliku.',
+                        'vimeo': 'Publiczne filmy jako MP4 albo MP3. Filmy z hasłem odpadają.',
+                        'dailymotion': 'Publiczne filmy. Bez logowania często jest tylko 288p, a Premium ostrego '
+                                       'źródła nie wymyśla.',
+                        'wikimedia': 'Tylko bieżący plik z Commons albo Wikipedii. Stare wersje i kategorie '
+                                     'odpadają.',
+                        'imgur': 'Publiczne obrazy, filmy i albumy. Publiczny album daje plik na każde zdjęcie.',
+                        'flickr': 'Pojedyncze publiczne zdjęcia. Photostreamu ani całego albumu strona nie '
+                                  'przegląda.'},
+              'open_label': 'Otwórz',
+              'related_h': 'Powiązane strony',
+              'more_guides': 'Poradniki',
+              'faq': [('Czy potrzebuję konta?',
+                       'Na darmowej stronie nie. Logujesz się mailem z płatności tylko wtedy, gdy korzystasz z 500 '
+                       'linków Premium w miesiącu.'),
+                      ('Ile linków naraz?', 'Darmowo 33, w Premium 100.'),
+                      ('Które serwisy mogę mieszać?', 'Te 12 powyżej. Trafiają do jednego ZIP-a.'),
+                      ('A Stories albo Highlights?', 'Nie. Strona się nie loguje, więc tego nie obsługuje.'),
+                      ('Jaka jest jakość MP3?', '192 kbps z publicznej ścieżki.'),
+                      ('Czy są reklamy?', 'Obecnie wyłączone.'),
+                      ('Co z nieudanym wierszem?',
+                       'Powód widać w wierszu i w failures.txt. Udane pliki zostają w ZIP-ie, a nieudane linki '
+                       'możesz wkleić do nowej listy.'),
+                      ('Czy pliki zostają na serwerze?',
+                       'Około godziny po przygotowaniu ZIP-a kopia na serwerze jest usuwana. ZIP powstaje w '
+                       'przeglądarce.'),
+                      ('Playlista jednym linkiem?',
+                       'Nie. Wklej link każdego potrzebnego filmu. Wyjątkiem jest publiczny album Imgura.')]},
+        '/pricing/': {'title': 'Cennik: za darmo albo Premium 28 $ miesięcznie',
+                      'desc': 'Downloader jest darmowy. Premium: 28 $ miesięcznie lub 120 $ rocznie, 100 linków, '
+                              '1080p, ok. 60 min, pierwszeństwo i 500 linków w miesiącu po zalogowaniu.',
+                      'h1': 'Cennik',
+                      'crumb': 'Cennik',
+                      'lead': 'Downloader jest darmowy. Premium jest dla szybszych paczek, wyższej jakości i '
+                              'większej liczby linków w jednej liście. Cena to 28 $ miesięcznie lub 120 $ rocznie. '
+                              'Oba zalogowane plany obejmują 500 linków w miesiącu kalendarzowym (UTC), a potem do '
+                              'zmiany miesiąca obowiązują limity darmowe.',
+                      'free_h': 'Darmowe',
+                      'prem_m_h': 'Premium miesięcznie',
+                      'prem_y_h': 'Premium rocznie',
+                      'save': 'Oszczędzasz 64%',
+                      'per_month': '/ miesiąc',
+                      'per_year': '/ rok',
+                      'yearly_note': 'To 10 $ miesięcznie przy jednej płatności rocznej. 28 $ co miesiąc dałoby '
+                                     '336 $ rocznie.',
+                      'free_items': ['33 linki naraz',
+                                     'Film do 720p',
+                                     'Film około 10 minut',
+                                     'Zdjęcia i karuzele w trybie Auto',
+                                     'Bez konta'],
+                      'monthly_items': ['500 linków w miesiącu kalendarzowym',
+                                        '100 linków naraz',
+                                        'Film do 1080p',
+                                        'Film około 60 minut',
+                                        'Twoja paczka jest realizowana przed darmowymi'],
+                      'yearly_items': ['500 linków w miesiącu kalendarzowym',
+                                       '100 linków naraz, 1080p, około 60 minut',
+                                       'Twoja paczka jest realizowana przed darmowymi'],
+                      'free_cta': 'Otwórz darmowy downloader',
+                      'coming': 'Wkrótce',
+                      'already_h': 'Masz już subskrypcję?',
+                      'already_p': 'Użyj <a href="/login/">logowania</a> z mailem z płatności. Ta przeglądarka '
+                                   'utrzymuje sesję. Przyciski powyżej pokazują „Wkrótce”, dopóki serwer nie ma '
+                                   'klucza Stripe. Zobacz <a href="/refund/">zasady zwrotów</a>.',
+                      'faq': [('Czy wystarczy wersja darmowa?',
+                               'Tak. 33 linki, 720p, około 10 minut i około 120 linków na godzinę, bez konta.'),
+                              ('Co zmienia Premium?',
+                               '100 linków naraz, 1080p (gdy jest w źródle), około 60 minut, pierwszeństwo, a '
+                               'zalogowane konto ma 500 linków w miesiącu kalendarzowym (UTC). Prywatnych postów i '
+                               'Stories nie otwiera żaden plan.'),
+                              ('Ile kosztuje plan roczny?',
+                               '120 $ rocznie. To 10 $ miesięcznie, o 64% mniej niż 336 $ przy 28 $ przez 12 '
+                               'miesięcy.'),
+                              ('Co po przekroczeniu 500?',
+                               'Do końca tego miesiąca kalendarzowego (UTC) obowiązują limity darmowe co do '
+                               'liczby, czasu i jakości.'),
+                              ('Czy Dailymotion będzie w 1080p?',
+                               'Nie. Bez logowania źródło często daje tylko 288p, a Premium nie tworzy '
+                               'ostrzejszego pliku niż ten publiczny.')]}}}
