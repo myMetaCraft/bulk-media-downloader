@@ -1,3 +1,10 @@
+/* Ads are off unless window.BMD_ADS_ENABLED is true (set in config.js).
+   Keep this file so banners can be turned back on without rewriting the page. */
+if (window.BMD_ADS_ENABLED === false || window.BMD_ADS_ENABLED == null) {
+  window.bmdMountPageBanners = function () {};
+  window.bmdSetAdAudience = function () { return "off"; };
+  window.bmdPageBannerNames = function () { return []; };
+} else {
 /* Adsterra inline banners on the downloader pages only.
    Free visitors, and Premium visitors who are over the monthly link cap, see the leaderboard and rectangle.
    Premium visitors under the cap see the leaderboard only.
@@ -117,3 +124,5 @@ window.bmdMountPageBanners = function () {
       finish(null);
     });
 })();
+
+}

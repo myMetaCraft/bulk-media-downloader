@@ -125,39 +125,48 @@ class ApiTest(unittest.TestCase):
             self.assertNotIn('/ads.js', text, rel)
         with open(os.path.join(site, 'index.html'), encoding='utf-8') as handle:
             home = handle.read()
-        self.assertIn('data-ad="banner-leader"', home)
-        self.assertIn('data-ad="banner-rect"', home)
-        self.assertNotIn('data-ad="banner-native"', home)
+        self.assertNotIn('<script src="/ads.js"', home)
+        self.assertNotIn('class="ad-slot"', home)
+        self.assertNotIn('class="ad-placeholder"', home)
+        self.assertNotIn('data-ad="banner-leader"', home)
         self.assertNotIn('accountut.com', home)
+        self.assertNotIn('bellnewyork.org', home)
         self.assertNotIn('bmdMaybePopunder', home)
         self.assertNotIn('bmdShowInterstitial', home)
         self.assertNotIn('ad-interstitial', home)
         self.assertNotIn('location.href = pendingZip', home)
         with open(os.path.join(site, 'ads.js'), encoding='utf-8') as handle:
             script = handle.read()
+        self.assertIn('BMD_ADS_ENABLED', script)
         self.assertNotIn('accountut.com', script)
         self.assertNotIn('popunder', script.lower())
         self.assertNotIn('allow-popups', script)
         self.assertNotIn('allow-top-navigation', script)
         self.assertNotIn('https://bellnewyork.org/21/006e9b72e5c8a4a88b8392b06ab89f00', script)
         self.assertNotIn('banner-native', script)
+        # Banner URLs stay in the file so ads can be turned back on without a rewrite.
         self.assertIn('https://bellnewyork.org/22/f4491afeec6ac93aa2b253fecfc5afa0', script)
         self.assertIn('https://bellnewyork.org/22/45a65db613211852d937882bdc335cce', script)
         self.assertIn('sandbox", "allow-scripts"', script)
+        with open(os.path.join(site, 'config.js'), encoding='utf-8') as handle:
+            config = handle.read()
+        self.assertIn('BMD_ADS_ENABLED = false', config)
 
     def test_pages_load_analytics_only_after_consent(self):
         site = os.path.join(os.path.dirname(__file__), '..', 'site')
         for rel in ('index.html', 'privacy/index.html', '404.html', 'pricing/index.html'):
             with open(os.path.join(site, rel), encoding='utf-8') as handle:
                 text = handle.read()
-            head = text.split('</head>', 1)[0]
-            self.assertIn('G-F0VVLE71P2', head, rel)
+            head, body = text.split('</head>', 1)
+            self.assertNotIn('googletagmanager.com/gtag/js', head, rel)
+            self.assertNotIn("gtag('config'", head, rel)
+            self.assertNotIn('G-F0VVLE71P2', head, rel)
             default_at = head.find("analytics_storage: 'denied'")
-            config_at = head.find("gtag('config'")
             self.assertGreater(default_at, -1, rel)
-            self.assertLess(default_at, config_at, rel)
             for key in ('ad_storage', 'ad_user_data', 'ad_personalization'):
                 self.assertIn(f"{key}: 'denied'", head, rel)
+            self.assertIn('G-F0VVLE71P2', body, rel)
+            self.assertIn("gtag('config'", body, rel)
             self.assertIn('id="cookie-settings"', text, rel)
             self.assertIn('id="consent-yes"', text, rel)
             self.assertIn('id="consent-no"', text, rel)

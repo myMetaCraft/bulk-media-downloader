@@ -9,8 +9,8 @@ Download only content you created or have the right to save. The site does not l
 ## Free and Premium
 
 - Free: up to 33 links at once, video up to 720p, about 10 minutes per video. Photos are saved as pictures when the site provides them.
-- Premium: $28 a month or $120 a year. Up to 100 links at once, video up to 1080p, about 60 minutes, fewer ads, and that batch runs ahead of free batches.
-- Both plans include 500 links each calendar month (UTC), counted for the signed-in account. After that, downloads continue at the free limits and with full ads until the month resets.
+- Premium: $28 a month or $120 a year. Up to 100 links at once, video up to 1080p, about 60 minutes, and that batch runs ahead of free batches.
+- Both plans include 500 links each calendar month (UTC), counted for the signed-in account. After that, downloads continue at the free limits until the month resets. Ads are currently off for every visitor.
 
 ## Platforms the downloader recognizes
 
