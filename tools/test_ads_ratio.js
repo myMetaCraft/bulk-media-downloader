@@ -1,25 +1,36 @@
 const fs = require("fs");
 const vm = require("vm");
-const store = {};
-const context = {
-  window: {},
-  localStorage: {
-    getItem(k) { return Object.prototype.hasOwnProperty.call(store, k) ? store[k] : null; },
-    setItem(k, v) { store[k] = String(v); }
-  },
-  document: {
-    documentElement: { classList: { toggle() {} } },
-    getElementById() { return null; },
-    querySelector() { return null; },
-    addEventListener() {}
-  },
-  fetch() { return Promise.resolve({ json: () => Promise.resolve(null) }); },
-  Number, String, Date, Math
-};
-context.window = context;
-vm.runInNewContext(fs.readFileSync(__dirname + "/../site/ads.js", "utf8"), context);
 
-const w = context.window;
+function runAds(enabled) {
+  const store = {};
+  const context = {
+    window: { BMD_ADS_ENABLED: enabled },
+    localStorage: {
+      getItem(k) { return Object.prototype.hasOwnProperty.call(store, k) ? store[k] : null; },
+      setItem(k, v) { store[k] = String(v); }
+    },
+    document: {
+      documentElement: { classList: { toggle() {} } },
+      getElementById() { return null; },
+      querySelector() { return null; },
+      addEventListener() {}
+    },
+    fetch() { return Promise.resolve({ json: () => Promise.resolve(null) }); },
+    Number, String, Date, Math
+  };
+  context.window = Object.assign(context, context.window);
+  vm.runInNewContext(fs.readFileSync(__dirname + "/../site/ads.js", "utf8"), context);
+  return context.window;
+}
+
+const off = runAds(false);
+if (typeof off.bmdMountPageBanners !== "function") throw new Error("off mount missing");
+if (off.bmdSetAdAudience() !== "off") throw new Error("disabled setAudience should return off");
+if (off.bmdPageBannerNames().join() !== "") throw new Error("disabled banners should be empty");
+if (typeof off.bmdMaybePopunder === "function") throw new Error("popunder still defined when off");
+if (typeof off.bmdShowInterstitial === "function") throw new Error("interstitial still defined when off");
+
+const w = runAds(true);
 if (w.bmdAdAudience !== "free") throw new Error("default audience");
 if (typeof w.bmdMaybePopunder === "function") throw new Error("popunder still defined");
 if (typeof w.bmdShowInterstitial === "function") throw new Error("interstitial still defined");
@@ -46,5 +57,8 @@ if (!src.includes("banner-leader") || !src.includes("banner-rect")) {
 }
 if (!src.includes('sandbox", "allow-scripts"') && !src.includes("sandbox', 'allow-scripts'")) {
   throw new Error("banner sandbox should be allow-scripts only");
+}
+if (!src.includes("BMD_ADS_ENABLED")) {
+  throw new Error("ads.js should gate on BMD_ADS_ENABLED");
 }
 console.log("ads ratio ok");

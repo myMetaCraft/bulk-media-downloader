@@ -8,6 +8,8 @@ TODAY = datetime.date.today().isoformat()
 NAME = 'Bulk Media Downloader'
 # Change this one constant to point Google Analytics 4 at another property.
 GA_MEASUREMENT_ID = 'G-F0VVLE71P2'
+# Set True and re-run this script to show Adsterra banners again. Leave False to keep ads off.
+ADS_ENABLED = False
 
 CSS = """
 :root{--paper:#eef1f6;--card:#fff;--ink:#0e1b2e;--muted:#55657c;--line:#d5dce7;--cobalt:#2346d9;--cobalt-dark:#1a36ad;--marker:#f6d743}
@@ -23,6 +25,15 @@ a{color:var(--cobalt);text-underline-offset:3px}
 .top nav{margin-left:auto;display:flex;gap:18px;font-size:15px;flex-wrap:wrap}
 .top nav a{color:var(--muted);text-decoration:none}
 .top nav a:hover{color:var(--ink)}
+.langs{display:flex;flex-wrap:wrap;gap:4px 2px;margin:0;padding:0 0 10px;list-style:none;font-size:13px;align-items:center}
+.langs span{color:var(--muted);margin-right:6px}
+.langs a{color:var(--muted);text-decoration:none;padding:4px 7px;border-radius:8px}
+.langs a:hover{color:var(--ink)}
+.langs a[aria-current="true"]{color:var(--ink);font-weight:650;background:#fff;border:1px solid var(--line)}
+html[dir="rtl"] .top nav{margin-left:0;margin-right:auto}
+html[dir="rtl"] .langs{flex-direction:row-reverse}
+html[dir="rtl"] .langs span{margin-right:0;margin-left:6px}
+.link-icon{width:32px;height:32px;border-radius:8px}
 @media(max-width:700px){.top{flex-wrap:wrap}.top nav{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap;gap:16px;font-size:14px;white-space:nowrap;padding-bottom:4px}}
 h1,h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.15;letter-spacing:-.015em}
 h1{font-size:clamp(32px,4.4vw,46px);margin:12px 0 8px;font-weight:750;max-width:18em}
@@ -52,6 +63,11 @@ ol.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:r
 @media(max-width:780px){ol.steps{grid-template-columns:1fr}}
 ol.steps li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;counter-increment:s}
 ol.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;margin-bottom:10px}
+table.limits{width:100%;border-collapse:collapse;margin:18px 0 24px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px}
+table.limits th,table.limits td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.limits th{background:#f6f8fb;font-weight:650}
+table.limits tr:last-child td,table.limits tr:last-child th{border-bottom:0}
+table.limits caption{text-align:left;font-weight:650;margin:0 0 8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
 .card a.more{font-size:15px}
@@ -116,7 +132,7 @@ STRINGS = {
         'nav_tiktok': 'TikTok', 'nav_shorts': 'YouTube Shorts', 'nav_videos': 'YouTube videos',
         'nav_privacy': 'Privacy', 'nav_terms': 'Terms',
         'cookie_settings': 'Cookie settings',
-        'consent_text': 'Cookies for analytics and ads stay off until you press Accept. Reject leaves them off.',
+        'consent_text': 'Cookies for analytics stay off until you press Accept. Reject leaves them off.',
         'consent_yes': 'Accept', 'consent_no': 'Reject',
         'end_h_tool': 'Paste the links. Get the files.', 'end_h_plain': 'Paste the links. Get the files.',
         'end_btn': 'Open the downloader',
@@ -206,10 +222,11 @@ TOOL = """<div class="tool" id="tool">
   <div class="hint" data-i18n="hint">Up to 33 links at once. Auto saves the video, the photos, or both. When a site allows it, the file downloads in your browser; otherwise the server streams or prepares it.</div>
   <div class="res" id="res" hidden></div>
 </div>
+""" + ("""
 <div class="ads-below">
   <div class="ad-slot" data-ad="banner-leader" hidden></div>
   <div class="ad-slot" data-ad="banner-rect" hidden></div>
-</div>"""
+</div>""" if ADS_ENABLED else "")
 
 TOOL_JS = r"""<script>
 (function () {
@@ -616,9 +633,30 @@ TOOL_JS = r"""<script>
 PAGES = {}
 
 
-def page(slug, title, description, h1, body, faq=None, crumb=None, tool=False, howto=None, canonical=None):
+
+LIMITS_TABLE = """
+<table class="limits">
+  <caption>Limits on this site</caption>
+  <thead><tr><th></th><th>Free</th><th>Premium</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Links in one batch</th><td>33</td><td>100</td></tr>
+    <tr><th scope="row">Video quality</th><td>720p (720×1280 for a vertical Short; the cap is the shorter side)</td><td>1080p</td></tr>
+    <tr><th scope="row">Video length</th><td>About 10 minutes</td><td>About 60 minutes</td></tr>
+    <tr><th scope="row">Links per hour</th><td>About 120 from one address</td><td>Your batch runs ahead of free batches</td></tr>
+    <tr><th scope="row">Monthly links</th><td>No monthly cap (batch and hourly caps still apply)</td><td>500 each calendar month (UTC) for the signed-in account, then free limits until the month resets</td></tr>
+    <tr><th scope="row">Ads</th><td>Currently off</td><td>Currently off</td></tr>
+    <tr><th scope="row">Private posts, Stories, Highlights</th><td>Not supported (the site does not log in)</td><td>Not supported</td></tr>
+  </tbody>
+</table>
+"""
+
+
+def page(slug, title, description, h1, body, faq=None, crumb=None, tool=False, howto=None, canonical=None,
+         robots=None, lang='en', alternates=None, prefix='', english_slug=None):
     PAGES[slug] = dict(title=title, description=description, h1=h1, body=body, faq=faq or [], crumb=crumb, tool=tool,
-                       howto=howto, canonical=canonical)
+                       howto=howto, canonical=canonical, robots=robots, lang=lang or 'en',
+                       alternates=alternates or {}, prefix=prefix or '',
+                       english_slug=english_slug or slug)
 
 
 def esc(s):
@@ -653,14 +691,18 @@ def faq_html(faq, heading='Frequently asked questions', anchor='faq'):
     return f'<h2 id="{anchor}">{esc(heading)}</h2><div class="prose">{items}</div>'
 
 
-def i18n_script():
-    blob = json.dumps(STRINGS['en'], ensure_ascii=False, separators=(',', ':'))
+def i18n_script(lang='en'):
+    merged = dict(STRINGS['en'])
+    if lang in STRINGS:
+        merged.update(STRINGS[lang])
+    blob = json.dumps(merged, ensure_ascii=False, separators=(',', ':'))
+    lang_js = json.dumps(lang)
     return f'''<script>
 (function () {{
   var STR = {blob};
   window.bmdT = function (k) {{ return STR[k] || ''; }};
   function apply() {{
-    document.documentElement.lang = 'en';
+    document.documentElement.lang = {lang_js};
     document.querySelectorAll('[data-i18n]').forEach(function (el) {{
       var v = window.bmdT(el.getAttribute('data-i18n'));
       if (v) el.textContent = v;
@@ -681,37 +723,25 @@ def i18n_script():
 
 
 def consent_head():
-    gid = GA_MEASUREMENT_ID
-    return f"""<script>
+    """Consent defaults only. The GA library loads after Accept (see consent_banner)."""
+    return """<script>
 window.dataLayer = window.dataLayer || [];
-function gtag(){{dataLayer.push(arguments);}}
-gtag('consent', 'default', {{
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
   analytics_storage: 'denied',
   ad_storage: 'denied',
   ad_user_data: 'denied',
   ad_personalization: 'denied',
   wait_for_update: 500
-}});
-try {{
-  if (localStorage.getItem('bmd-consent') === 'granted') {{
-    gtag('consent', 'update', {{
-      analytics_storage: 'granted',
-      ad_storage: 'granted',
-      ad_user_data: 'granted',
-      ad_personalization: 'granted'
-    }});
-  }}
-}} catch (e) {{}}
-gtag('js', new Date());
-gtag('config', '{gid}');
-</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id={gid}"></script>"""
+});
+</script>"""
 
 
 def consent_banner():
-    return """<div id="consent" class="consent" hidden>
+    gid = GA_MEASUREMENT_ID
+    return f"""<div id="consent" class="consent" hidden>
   <div class="bar">
-    <p data-i18n="consent_text">Cookies for analytics and ads stay off until you press Accept. Reject leaves them off.</p>
+    <p data-i18n="consent_text">Cookies for analytics stay off until you press Accept. Reject leaves them off.</p>
     <div class="actions">
       <button type="button" class="no" id="consent-no" data-i18n="consent_no">Reject</button>
       <button type="button" class="yes" id="consent-yes" data-i18n="consent_yes">Accept</button>
@@ -719,63 +749,130 @@ def consent_banner():
   </div>
 </div>
 <script>
-(function () {
+(function () {{
   var KEY = 'bmd-consent';
+  var GID = {json.dumps(gid)};
   var bar = document.getElementById('consent');
-  function read() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
-  function save(value) { try { localStorage.setItem(KEY, value); } catch (e) {} }
-  function apply(granted) {
+  function read() {{ try {{ return localStorage.getItem(KEY) || ''; }} catch (e) {{ return ''; }} }}
+  function save(value) {{ try {{ localStorage.setItem(KEY, value); }} catch (e) {{}} }}
+  function loadGa() {{
+    if (window.__bmdGaLoaded) return;
+    window.__bmdGaLoaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GID;
+    s.onload = function () {{
+      gtag('js', new Date());
+      gtag('config', GID);
+    }};
+    document.head.appendChild(s);
+  }}
+  function apply(granted) {{
     var state = granted ? 'granted' : 'denied';
-    gtag('consent', 'update', {
+    gtag('consent', 'update', {{
       analytics_storage: state,
       ad_storage: state,
       ad_user_data: state,
       ad_personalization: state
-    });
+    }});
     save(state);
+    if (granted) loadGa();
     if (bar) bar.hidden = true;
     document.body.classList.remove('consent-open');
-  }
-  function openBar() {
+  }}
+  function openBar() {{
     if (!bar) return;
     bar.hidden = false;
     document.body.classList.add('consent-open');
-  }
-  if (!read()) openBar();
+  }}
+  if (read() === 'granted') loadGa();
+  else if (!read()) openBar();
   var yes = document.getElementById('consent-yes');
   var no = document.getElementById('consent-no');
-  if (yes) yes.addEventListener('click', function () { apply(true); });
-  if (no) no.addEventListener('click', function () { apply(false); });
+  if (yes) yes.addEventListener('click', function () {{ apply(true); }});
+  if (no) no.addEventListener('click', function () {{ apply(false); }});
   var settings = document.getElementById('cookie-settings');
   if (settings) settings.addEventListener('click', openBar);
-})();
-window.bmdTrack = function (name, params) {
+}})();
+window.bmdTrack = function (name, params) {{
   if (typeof gtag !== 'function') return;
-  var allowed = {platform: 1, quality: 1, error_type: 1, limit_type: 1, value: 1, currency: 1, transaction_id: 1};
-  var clean = {};
-  params = params || {};
-  Object.keys(allowed).forEach(function (key) {
+  var allowed = {{platform: 1, quality: 1, error_type: 1, limit_type: 1, value: 1, currency: 1, transaction_id: 1}};
+  var clean = {{}};
+  params = params || {{}};
+  Object.keys(allowed).forEach(function (key) {{
     if (params[key] == null || params[key] === '') return;
     var value = params[key];
     if (typeof value === 'string' && (value.indexOf('http') >= 0 || value.indexOf('@') >= 0 || value.indexOf('://') >= 0)) return;
     clean[key] = value;
-  });
+  }});
   gtag('event', name, clean);
-};
+}};
 </script>"""
+
+
+
+LOCALE_META = {
+    'en': {'name': 'English', 'og': 'en_US', 'dir': 'ltr'},
+    'es': {'name': 'Español', 'og': 'es_ES', 'dir': 'ltr'},
+    'pt': {'name': 'Português', 'og': 'pt_BR', 'dir': 'ltr'},
+    'id': {'name': 'Bahasa Indonesia', 'og': 'id_ID', 'dir': 'ltr'},
+    'fr': {'name': 'Français', 'og': 'fr_FR', 'dir': 'ltr'},
+    'de': {'name': 'Deutsch', 'og': 'de_DE', 'dir': 'ltr'},
+    'it': {'name': 'Italiano', 'og': 'it_IT', 'dir': 'ltr'},
+    'tr': {'name': 'Türkçe', 'og': 'tr_TR', 'dir': 'ltr'},
+    'ru': {'name': 'Русский', 'og': 'ru_RU', 'dir': 'ltr'},
+}
+
+
+def locale_url(lang, english_slug):
+    if not lang or lang == 'en':
+        return english_slug
+    return f'/{lang}/' if english_slug == '/' else f'/{lang}{english_slug}'
+
+
+def language_switcher(current_lang, english_slug, alternates):
+    items = []
+    codes = []
+    if alternates:
+        codes = [c for c in LOCALE_META if c in alternates]
+        if 'en' not in codes:
+            codes = ['en'] + codes
+    else:
+        codes = list(LOCALE_META)
+    for code in codes:
+        meta = LOCALE_META[code]
+        href = (alternates or {}).get(code) or (DOMAIN + locale_url(code, english_slug if code == 'en' or code in (alternates or {}) else '/'))
+        if href.startswith(DOMAIN):
+            path = href[len(DOMAIN):] or '/'
+        else:
+            path = href
+        current = ' aria-current="true"' if code == current_lang else ''
+        items.append(f'<li><a href="{esc(path)}" hreflang="{code}" lang="{code}"{current}>{esc(meta["name"])}</a></li>')
+    return '<ul class="langs" aria-label="Language"><span>Language</span>' + ''.join(items) + '</ul>'
 
 
 def render(slug, p):
     url = DOMAIN + slug
     canon = p.get('canonical') or url
+    lang = p.get('lang') or 'en'
+    meta = LOCALE_META.get(lang) or LOCALE_META['en']
+    prefix = p.get('prefix') or ('' if lang == 'en' else f'/{lang}')
+    home = f'{prefix}/' if prefix else '/'
+    english_slug = p.get('english_slug') or slug
+    alternates = dict(p.get('alternates') or {})
+    if 'en' not in alternates:
+        alternates['en'] = DOMAIN + (english_slug if english_slug.startswith('/') else '/' + english_slug)
+    if 'x-default' not in alternates:
+        alternates['x-default'] = alternates['en']
+    robots = p.get('robots') or 'index, follow, max-image-preview:large'
     import re
     graph = [
         {'@type': 'Organization', '@id': DOMAIN + '/#organization', 'name': NAME, 'url': DOMAIN + '/',
          'logo': {'@type': 'ImageObject', 'url': DOMAIN + '/icon-512.png'}},
-        {'@type': 'WebSite', '@id': DOMAIN + '/#website', 'name': NAME, 'url': DOMAIN + '/', 'inLanguage': 'en',
+        {'@type': 'WebSite', '@id': DOMAIN + '/#website', 'name': NAME, 'url': DOMAIN + '/', 'inLanguage': lang,
          'publisher': {'@id': DOMAIN + '/#organization'}},
         {'@type': 'WebPage', '@id': url + '#webpage', 'url': url, 'name': p['title'], 'description': p['description'],
-         'inLanguage': 'en', 'isPartOf': {'@id': DOMAIN + '/#website'}},
+         'inLanguage': lang, 'isPartOf': {'@id': DOMAIN + '/#website'}},
     ]
     if p.get('tool'):
         graph.append({'@type': 'WebApplication', '@id': DOMAIN + '/#webapp', 'name': NAME, 'url': DOMAIN + '/',
@@ -794,7 +891,7 @@ def render(slug, p):
         ('Copy the links', 'On the site the video is on, use Share and Copy link.'),
         ('Add each link', 'Press Add link for each address, or paste several links into one field and they split into rows.'),
         ('Download one ZIP', 'Choose Auto, MP4, or MP3. Your browser saves the ZIP.'),
-    ] if p.get('tool') else None)
+    ] if p.get('tool') and lang == 'en' else None)
     if steps:
         graph.append({'@type': 'HowTo', 'name': re.sub('<[^>]+>', '', p['h1'] or p['title']),
                       'totalTime': 'PT2M', 'tool': {'@type': 'HowToTool', 'name': NAME},
@@ -806,11 +903,11 @@ def render(slug, p):
             for q, a in p['faq']]})
     if p['crumb']:
         graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
-            {'@type': 'ListItem', 'position': 1, 'name': NAME, 'item': DOMAIN + '/'},
+            {'@type': 'ListItem', 'position': 1, 'name': NAME, 'item': DOMAIN + home},
             {'@type': 'ListItem', 'position': 2, 'name': p['crumb'], 'item': url}]})
-    if slug == '/pricing/':
+    if slug.endswith('/pricing/'):
         graph.append({'@type': 'Product', 'name': 'Bulk Media Downloader Premium',
-                      'description': 'Premium is for faster bulk downloads, higher quality, and more links per batch, with 50% fewer ads. $28 a month, or $120 a year.',
+                      'description': 'Premium is for faster bulk downloads, higher quality, and more links per batch. $28 a month, or $120 a year. Ads are currently off for every visitor.',
                       'offers': [
                           {'@type': 'Offer', 'name': 'Premium monthly', 'price': '28.00', 'priceCurrency': 'USD',
                            'description': 'Premium billed every month at $28. 500 links each calendar month.'},
@@ -818,28 +915,36 @@ def render(slug, p):
                            'description': 'Premium billed once a year at $120, which is $10 a month. Paying monthly would be $336, a 64% saving. 500 links each calendar month, the same as monthly.'},
                       ]})
     ld = [{'@context': 'https://schema.org', '@graph': graph}]
-    nav = ''.join(f'<a href="{s}" data-i18n="{k}">{esc(t)}</a>' for s, k, t in NAV)
-    crumbs = f'<div class="crumbs"><a href="/">{NAME}</a> / {esc(p["crumb"])}</div>' if p['crumb'] else ''
+    nav = ''.join(f'<a href="{prefix}{s}" data-i18n="{k}">{esc(t)}</a>' for s, k, t in NAV)
+    crumbs = f'<div class="crumbs"><a href="{home}">{NAME}</a> / {esc(p["crumb"])}</div>' if p['crumb'] else ''
     faq_en = faq_html(p['faq']) if p['faq'] else ''
-    # The tool stays at the top. Banner units are inside the downloader markup, under the form.
-    top = ''
+    top = language_switcher(lang, english_slug, alternates)
     mid = ''
     bottom = ''
     end_key = 'end_h_plain'
     end_fallback = 'Paste the links. Get the files.'
+    hreflang = '\n'.join(
+        f'<link rel="alternate" hreflang="{esc(code)}" href="{esc(href)}">'
+        for code, href in alternates.items()
+    )
+    dir_attr = f' dir="{meta["dir"]}"' if meta.get('dir') == 'rtl' else ''
+    ads_tag = '<script src="/ads.js"></script>' if (ADS_ENABLED and p.get('tool')) else ''
+    checkout_tag = '<script src="/checkout.js"></script>' if slug.endswith('/pricing/') or slug.endswith('/thanks/') else ''
+    pricing_href = f'{prefix}/pricing/'
+    sign_in = 'Sign in' if lang == 'en' else (STRINGS.get(lang, {}).get('nav_signin') or 'Sign in')
+    pricing_label = 'Pricing' if lang == 'en' else (STRINGS.get(lang, {}).get('nav_pricing') or 'Pricing')
     return f"""<!doctype html>
-<html lang="en">
+<html lang="{esc(lang)}"{dir_attr}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(p['title'])}</title>
 <meta name="description" content="{esc(p['description'])}">
 <link rel="canonical" href="{canon}">
-<link rel="alternate" hreflang="en" href="{canon}">
-<link rel="alternate" hreflang="x-default" href="{canon}">
-<meta name="robots" content="index, follow, max-image-preview:large">
+{hreflang}
+<meta name="robots" content="{esc(robots)}">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" content="{esc(meta['og'])}">
 <meta property="og:site_name" content="{NAME}">
 <meta property="og:title" content="{esc(p['title'])}">
 <meta property="og:description" content="{esc(p['description'])}">
@@ -851,6 +956,7 @@ def render(slug, p):
 <meta name="twitter:title" content="{esc(p['title'])}">
 <meta name="twitter:description" content="{esc(p['description'])}">
 <meta name="theme-color" content="#2346d9">
+<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 {consent_head()}
@@ -859,37 +965,39 @@ def render(slug, p):
 </head>
 <body class="{'sub' if p['crumb'] else 'home'}">
 <div class="wrap">
-<header class="top"><a class="brand" href="/"><img src="/icon-512.png" alt="" width="32" height="32">{NAME}</a><nav aria-label="Downloaders">{nav}<a href="/pricing/">Pricing</a><a href="/login/" id="nav-account">Sign in</a></nav></header>
+<header class="top"><a class="brand" href="{home}"><img src="/favicon-32.png" alt="" width="32" height="32">{NAME}</a><nav aria-label="Downloaders">{nav}<a href="{pricing_href}">{esc(pricing_label)}</a><a href="/login/" id="nav-account">{esc(sign_in)}</a></nav></header>
+{top}
 {crumbs}
 <main>
-{top}
 {p['body']}
 {mid}
 {faq_en}
 {bottom}
-<section class="end"><h2 data-i18n="{end_key}">{end_fallback}</h2><a class="btn" data-i18n="end_btn" href="/">Open the downloader</a></section>
+<section class="end"><h2 data-i18n="{end_key}">{end_fallback}</h2><a class="btn" data-i18n="end_btn" href="{home}">Open the downloader</a></section>
 </main>
 <footer>
-<nav><a href="/" data-i18n="nav_home">Home</a>{nav}<a href="/pricing/">Pricing</a><a href="/instagram-downloader/">Instagram</a><a href="/tiktok-downloader/">TikTok</a><a href="/youtube-downloader/">YouTube</a><a href="/twitter-downloader/">X</a><a href="/pinterest-downloader/">Pinterest</a><a href="/privacy/" data-i18n="nav_privacy">Privacy</a><a href="/terms/" data-i18n="nav_terms">Terms</a><a href="/refund/">Refunds</a><button type="button" class="text-link" id="cookie-settings" data-i18n="cookie_settings">Cookie settings</button></nav>
+<nav><a href="{home}" data-i18n="nav_home">Home</a>{nav}<a href="{pricing_href}">{esc(pricing_label)}</a><a href="{prefix}/instagram-downloader/">Instagram</a><a href="{prefix}/tiktok-downloader/">TikTok</a><a href="{prefix}/youtube-downloader/">YouTube</a><a href="{prefix}/twitter-downloader/">X</a><a href="/pinterest-downloader/">Pinterest</a><a href="/imgur-downloader/">Imgur</a><a href="/flickr-downloader/">Flickr</a><a href="/wikimedia-downloader/">Wikimedia</a><a href="/privacy/" data-i18n="nav_privacy">Privacy</a><a href="/terms/" data-i18n="nav_terms">Terms</a><a href="/refund/">Refunds</a><a href="/troubleshooting/">Help</a><button type="button" class="text-link" id="cookie-settings" data-i18n="cookie_settings">Cookie settings</button></nav>
 <p data-i18n="footer_note">Download only what you created or have permission to use. {NAME} is not affiliated with Instagram, Meta, TikTok, YouTube, X or Facebook; their names are used only to say which links the site reads.</p>
 </footer>
 </div>
 {consent_banner()}
 <script src="/config.js"></script>
-{('<script src="/ads.js"></script>' if p.get('tool') else '')}
+{ads_tag}
 <script src="/auth.js"></script>
-{('<script src="/checkout.js"></script>' if slug in ('/pricing/', '/thanks/') else '')}
-{i18n_script()}
+{checkout_tag}
+{i18n_script(lang)}
 {TOOL_JS if p.get('tool') else ''}
 </body>
 </html>
 """
 
 
+
+
 # ------------------------------------------------------------------ home
-def plat(name, blurb, kinds, href=None):
+def plat(name, blurb, kinds, href=None, open_label='Open'):
     badges = ''.join(f'<span class="badge {"v" if k == "Video" else "p"}">{k}</span>' for k in kinds)
-    more = f'<p><a class="more" href="{href}">Open</a></p>' if href else ''
+    more = f'<p><a class="more" href="{href}">{open_label}</a></p>' if href else ''
     return f'<div class="plat"><h3>{name}</h3><div class="badges">{badges}</div><p>{blurb}</p>{more}</div>'
 
 
@@ -907,6 +1015,10 @@ RELATED = """<h2>Downloaders for each site</h2>
 <li><a href="/reddit-downloader/">Reddit video downloader</a></li>
 <li><a href="/vimeo-downloader/">Vimeo downloader</a></li>
 <li><a href="/dailymotion-downloader/">Dailymotion downloader</a></li>
+<li><a href="/imgur-downloader/">Imgur downloader</a></li>
+<li><a href="/flickr-downloader/">Flickr downloader</a></li>
+<li><a href="/wikimedia-downloader/">Wikimedia downloader</a></li>
+<li><a href="/mp3-downloader/">MP3 downloader</a></li>
 </ul>"""
 
 page('/', 'Bulk Video Downloader: Download Multiple Videos at Once',
@@ -925,6 +1037,7 @@ page('/', 'Bulk Video Downloader: Download Multiple Videos at Once',
   <li><h3>Add each link</h3>Press Add link for the next address, up to 33. Or paste several links into one field and they split into rows.</li>
   <li><h3>Download one ZIP</h3>Leave Auto selected, or pick MP4 or MP3. Press Download. Your browser saves one ZIP.</li>
 </ol>
+{LIMITS_TABLE}
 <div class="prose">
 <h2>One ZIP, not one download per link</h2>
 <p>Most downloaders take a single address and hand you one file. This page is a bulk video downloader: the list is the job. Successful files go into one ZIP named for the batch. A link that fails is written into failures.txt inside that ZIP, and the rest of the list still finishes.</p>
@@ -949,7 +1062,9 @@ page('/', 'Bulk Video Downloader: Download Multiple Videos at Once',
 {plat('Reddit', 'Videos, images and galleries.', ['Video', 'Photo'], '/reddit-downloader/')}
 {plat('Vimeo', 'Public videos.', ['Video'], '/vimeo-downloader/')}
 {plat('Dailymotion', 'Public videos.', ['Video'], '/dailymotion-downloader/')}
-{plat('Other sites', 'Wikimedia, Imgur, Flickr, and other public links the downloader can read.', ['Video', 'Photo'])}
+{plat('Wikimedia', 'Current public files from Wikimedia Commons and Wikipedia.', ['Photo', 'Video'], '/wikimedia-downloader/')}
+{plat('Imgur', 'Public images, albums, and videos.', ['Photo', 'Video'], '/imgur-downloader/')}
+{plat('Flickr', 'Public Flickr photos.', ['Photo'], '/flickr-downloader/')}
 </div>
 __HOWTO_LINKS__
 {RELATED}
@@ -962,7 +1077,7 @@ __HOWTO_LINKS__
     ('How do I download multiple videos at once?', 'Copy a link into the first field. Press Add link for the next one, or paste several links into one field and they split into rows. Then press Download. You get one ZIP of the files that worked, plus a short report of the ones that failed.'),
     ('Do I need an extension?', 'No. The box on this page is the downloader. It works in a phone or computer browser.'),
     ('Where is the ZIP saved?', 'Your browser saves it, usually in Downloads. On an iPhone it opens through Files.'),
-    ('Which sites can I mix in one list?', 'YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, Vimeo, and Dailymotion can share one batch. Other public links that yt-dlp or gallery-dl can read are accepted too.'),
+    ('Which sites can I mix in one list?', 'YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion, Wikimedia, Imgur, and Flickr can share one batch. Other public links the downloader can read are accepted too.'),
     ('Can I download private posts?', 'No. The site never logs in, so it only saves posts anyone can open without an account. Stories are not supported.'),
     ('Why does one link fail while the others finish?', 'The post may be private, deleted, longer than the free limit, or the site may be blocking the server. The reason is written on that row and in failures.txt. The rest of the batch continues.'),
     ('Do you keep a copy of what I download?', 'Files the server has to hold are deleted about one hour after the ZIP is ready. The page does not keep an account of your downloads. See the privacy note.'),
@@ -975,6 +1090,7 @@ def platform_page(slug, crumb, title, desc, h1, lead, copy_steps, details_html, 
 <h1>{h1}</h1>
 <p class="lead">{lead}</p>
 {TOOL}
+{LIMITS_TABLE}
 <p class="small" style="margin-top:12px">On this website, up to 33 links. Video is up to 720p and about 10 minutes. Auto also saves photos where the site has them.</p>
 <h2>How to download {crumb} in bulk</h2>
 <ol class="steps">
@@ -1079,6 +1195,7 @@ def landing(slug, crumb, title, description, h1, lead, body_html, faq, howto):
 <p class="lead">{lead}</p>
 {TOOL}
 </section>
+{LIMITS_TABLE}
 <div class="prose">{body_html}
 <p>Download only what you made or have the right to save. Private posts and posts that need a login cannot be downloaded. See the <a href="/terms/">terms</a>.</p>
 {RELATED}
@@ -1087,7 +1204,7 @@ def landing(slug, crumb, title, description, h1, lead, body_html, faq, howto):
 
 
 landing('/instagram-downloader/', 'Instagram downloader',
-        'Instagram Downloader - Download Instagram Video, Photos, and Reels',
+        'Instagram Downloader: Videos, Photos, and Reels',
         'Instagram downloader for public videos, Reels, photos, and carousel posts. Paste up to 33 links and save one ZIP. No login and nothing to install.',
         'Instagram Downloader',
         'Download Instagram videos, Reels, photos, and carousel slides. Paste up to 33 public links and save one ZIP.',
@@ -1130,7 +1247,7 @@ landing('/instagram-downloader/', 'Instagram downloader',
 
 landing('/youtube-downloader/', 'YouTube downloader',
         'YouTube Video Downloader - Download YouTube Videos as MP4',
-        'YouTube video downloader for many links at once. Save YouTube to MP4 up to 720p, or to MP3, in one ZIP. No extension. About 10 minutes per video on the free page.',
+        'YouTube downloader for many links at once. Save MP4 up to 720p, or MP3, in one ZIP. No extension. About 10 minutes per video on the free page.',
         'YouTube Video Downloader',
         'Download YouTube videos as MP4 or MP3. Paste up to 33 links, including Shorts, and save one ZIP.',
         """<h2>How to download YouTube videos</h2>
@@ -1170,7 +1287,7 @@ landing('/youtube-downloader/', 'YouTube downloader',
 
 landing('/tiktok-downloader/', 'TikTok downloader',
         'TikTok Downloader - Download TikTok Video Without Watermark',
-        'TikTok video downloader for public videos. The player file is usually the MP4 without a watermark. Paste up to 33 links, or a photo slideshow, and save one ZIP.',
+        'TikTok downloader for public videos. The player file is usually MP4 without a watermark. Paste up to 33 links, or a slideshow, and save one ZIP.',
         'TikTok Video Downloader',
         'Download TikTok videos without the watermark when TikTok serves that player file. Paste up to 33 links and save one ZIP of MP4, MP3, or slideshow photos.',
         """<h2>How to download TikTok videos</h2>
@@ -1245,7 +1362,7 @@ landing('/facebook-downloader/', 'Facebook downloader',
          ('Download the ZIP', 'Public videos become MP4. Public photos stay pictures in Auto mode.')])
 
 landing('/twitter-downloader/', 'Twitter video downloader',
-        'Twitter Video Downloader - Save Public Videos and Images from X',
+        'Twitter Video Downloader for Public X Posts',
         'Twitter video downloader for public posts on X. Save the video as MP4 or the images as pictures. Paste up to 33 links and download one ZIP.',
         'Twitter Video Downloader',
         'Download public videos and images from X, formerly Twitter. Paste up to 33 post links and save one ZIP.',
@@ -1379,10 +1496,10 @@ landing('/dailymotion-downloader/', 'Dailymotion downloader',
          ('Download', 'Pick MP4 or MP3 and save one ZIP.')])
 
 page('/pricing/', 'Pricing: Free, or Premium at $28 a month or $120 a year',
-     'Free bulk video downloader, or Premium for $28 a month or $120 a year. Free is 33 links, 720p and 10 minutes. Premium is 100 links, 1080p, longer videos, and 50% fewer ads. Both plans include 500 links a month.',
+     'Free: 33 links, 720p, 10 minutes. Premium is $28 a month or $120 a year: 100 links, 1080p, 60 minutes, and 500 links a month.',
      'Pricing', f"""
 <h1>Pricing</h1>
-<p class="lead">The downloader is free. Premium is for faster bulk downloads, higher quality, and more links per batch. It is $28 a month or $120 a year, with 50% fewer ads. Both plans include 500 links each calendar month. After the limit you can download further, but with 100% ads. Stripe processes the card.</p>
+<p class="lead">The downloader is free. Premium is for faster bulk downloads, higher quality, and more links per batch. It is $28 a month or $120 a year. Both signed-in plans include 500 links each calendar month (UTC). After that limit you can still download, at the free batch size, quality, and duration, until the month resets. Ads are currently off for every visitor. Stripe processes the card.</p>
 <div class="plans">
   <div class="plan">
     <h2>Free</h2>
@@ -1392,7 +1509,7 @@ page('/pricing/', 'Pricing: Free, or Premium at $28 a month or $120 a year',
       <li>Video up to 720p</li>
       <li>Videos up to 10 minutes</li>
       <li>Photos and carousels in Auto mode</li>
-      <li>Ad slots on the page</li>
+      <li>No account required</li>
     </ul>
     <p><a class="btn" href="/">Use the free downloader</a></p>
   </div>
@@ -1404,7 +1521,6 @@ page('/pricing/', 'Pricing: Free, or Premium at $28 a month or $120 a year',
       <li>100 links at once</li>
       <li>Video up to 1080p</li>
       <li>Videos up to 60 minutes</li>
-      <li>50% fewer ads</li>
       <li>Your jobs run before free jobs</li>
     </ul>
     <p><button type="button" id="buy-monthly" disabled>Coming soon</button></p>
@@ -1416,7 +1532,6 @@ page('/pricing/', 'Pricing: Free, or Premium at $28 a month or $120 a year',
     <ul>
       <li>500 links each calendar month</li>
       <li>100 links at once, 1080p, 60 minutes</li>
-      <li>50% fewer ads</li>
       <li>Your jobs run before free jobs</li>
     </ul>
     <p><button type="button" id="buy-yearly" disabled>Coming soon</button></p>
@@ -1429,7 +1544,7 @@ page('/pricing/', 'Pricing: Free, or Premium at $28 a month or $120 a year',
 </div>
 """, crumb='Pricing', faq=[
     ('Is Premium for sale?', 'The price is $28 a month or $120 a year. The buttons say Coming soon until Stripe is configured on the server. The free downloader works without paying.'),
-    ('What does Premium change?', 'Faster bulk downloads, higher quality, and more links per batch: 100 links at once, video up to 1080p, videos up to 60 minutes, 50% fewer ads, and your batch runs ahead of free batches. Both the monthly and yearly plans include 500 links each calendar month (UTC). YouTube, Instagram, TikTok, and the other supported sites stay available. After the limit you can download further, but with 100% ads.'),
+    ('What does Premium change?', 'Faster bulk downloads, higher quality, and more links per batch: 100 links at once, video up to 1080p, videos up to 60 minutes, and your batch runs ahead of free batches. Both the monthly and yearly plans include 500 links each calendar month (UTC). YouTube, Instagram, TikTok, and the other supported sites stay available. After the 500-link cap you can still download, at the free limits, until the month resets. Ads are currently off for every visitor.'),
     ('Why is the yearly plan $120?', 'Twelve months at $28 would be $336. The yearly plan is $120, which is $10 a month and a 64% saving ($216 less).'),
     ('Who charges my card?', 'Stripe processes the card, tax, and the receipt. If the operator switches the server to FastSpring, FastSpring is the seller for that checkout instead. This site never sees the card number.'),
     ('How do I stay signed in?', 'After payment this browser is signed in automatically. On another device, open Sign in and enter the same email. The link in that email works once and expires in 15 minutes.'),
@@ -1445,7 +1560,7 @@ page('/thanks/', 'Payment received | Bulk Media Downloader',
 <div class="prose">
 <p>Premium is for faster bulk downloads, higher quality, and more links per batch. On another device, use <a href="/login/">Sign in</a> with the same email. Refunds are described in the <a href="/refund/">refund policy</a>.</p>
 </div>
-""", crumb='Thank you', faq=[
+""", crumb='Thank you', robots='noindex', faq=[
     ('Do I need to copy a code?', 'No. This browser is signed in for you. On another browser, use Sign in and the email from checkout.'),
     ('What if sign-in is not ready yet?', 'Wait a minute and reload. The payment provider notifies the server a few seconds after payment.'),
 ])
@@ -1483,7 +1598,7 @@ page('/account/', 'Account | Bulk Media Downloader',
   <p><button type="button" class="btn" id="manage-sub">Manage subscription</button></p>
   <p><button type="button" id="sign-out">Sign out</button></p>
 </div>
-""", crumb='Account')
+""", crumb='Account', robots='noindex')
 
 # ------------------------------------------------------------------ legal
 
@@ -1495,7 +1610,7 @@ page('/privacy/', 'Privacy | Bulk Media Downloader', 'What Bulk Media Downloader
 <p>When you press Download, the links you pasted are sent to our download server (hosted by Railway). The server fetches the public posts and prepares one ZIP. The files and the ZIP are deleted about one hour after the ZIP is ready. Your IP address is kept only in memory, to limit how many links one visitor can send per hour. It is not written to a database. We do not keep an account of what you downloaded, and the job disappears when the server restarts or the hour is up.</p>
 <p>If a human-check is turned on (Cloudflare Turnstile), the page loads Cloudflare's script and the server asks Cloudflare whether the check succeeded. That is off unless the operator sets it up. Turnstile uses its own cookies according to Cloudflare's policy.</p>
 <h2>This website</h2>
-<p>The pages are hosted on GitHub Pages. Marked advertisement slots are empty placeholders: no ad network is loaded today. If an ad script is added later (for example Adsterra or PropellerAds), that network can set its own cookies; the slots are labelled Advertisement. GitHub and Railway may log technical data such as IP addresses to run and protect their services.</p>
+<p>The pages are hosted on GitHub Pages. No ad network is loaded on these pages today, and no advertisement slots are shown. If ads are turned back on later (for example Adsterra banners), that network can set its own cookies after you accept, and the slots would be labelled Advertisement. GitHub and Railway may log technical data such as IP addresses to run and protect their services.</p>
 <h2>Analytics</h2>
 <p>Google Analytics 4 can run on these pages. It stays off until you press Accept on the cookie bar. Until then, analytics storage and advertising storage are denied in Google Consent Mode. Press Reject and they stay denied. Nothing is sent to Google Analytics before Accept.</p>
 <p>After you accept, Google Analytics receives the pages you open, a general location, the browser and device type, and the site that linked you here. Google processes that data for us so we can see which pages are used. Google Analytics 4 does not give us your full IP address. We do not use it to sell a profile of you.</p>
@@ -1510,7 +1625,7 @@ page('/terms/', 'Terms of use | Bulk Media Downloader', 'Terms of use: download 
 <p>{NAME} is a website. It is provided as it is, without any warranty. We are not liable for any damage from using it, as far as the law allows.</p>
 <p>You may download only content you created, or content that is freely licensed so that you have the right to save it. You must follow the terms of the sites you download from. You are responsible for what you download and what you do with it. Do not use {NAME} to infringe anyone's copyright or other rights.</p>
 <p>The website is a convenience for small batches of public links: up to 33 at once, video up to 720p, and a limit on length and size. Auto also saves photos from posts and carousels when the site provides them. A link that fails does not cancel the others. Files are deleted from the server about one hour after the ZIP is ready. We can refuse or slow a visitor who sends too many links.</p>
-<p>Premium is an optional paid subscription for faster bulk downloads, higher quality, and more links per batch. It is $28 a month or $120 a year. Stripe processes the card. If the operator switches the server to FastSpring, FastSpring sells that checkout instead. While you are signed in, and within this calendar month's 500 links (the same allowance on the monthly and yearly plans, counted in UTC), the website allows 100 links at once, up to 1080p, and about 60 minutes, shows about 50% fewer ads, and runs that batch ahead of free batches. YouTube, Instagram, TikTok, and the other supported sites stay available. After the limit you can download further, but with 100% ads, until the month resets. The subscription continues until you cancel it. Access ends when the payment provider tells us the subscription is canceled, unpaid, or refunded. The <a href="/refund/">refund policy</a> explains how to ask for a refund.</p>
+<p>Premium is an optional paid subscription for faster bulk downloads, higher quality, and more links per batch. It is $28 a month or $120 a year. Stripe processes the card. If the operator switches the server to FastSpring, FastSpring sells that checkout instead. While you are signed in, and within this calendar month's 500 links (the same allowance on the monthly and yearly plans, counted in UTC), the website allows 100 links at once, up to 1080p, and about 60 minutes, and runs that batch ahead of free batches. YouTube, Instagram, TikTok, and the other supported sites stay available. After the limit you can still download, at the free batch size, quality, and duration, until the month resets. The subscription continues until you cancel it. Access ends when the payment provider tells us the subscription is canceled, unpaid, or refunded. The <a href="/refund/">refund policy</a> explains how to ask for a refund.</p>
 <p>{NAME} is not affiliated with, endorsed by or sponsored by Instagram, Meta, TikTok, ByteDance, YouTube, Google, X, Pinterest or Reddit. Their names are trademarks of their owners and are used only to say which links the site can read.</p>
 <p>The software includes open-source components (yt-dlp, gallery-dl, FFmpeg, Deno, Python and others) under their own licenses; see NOTICE.txt.</p>
 </div>""", crumb='Terms')
@@ -1521,7 +1636,7 @@ page('/refund/', 'Refund policy | Bulk Media Downloader',
 <p>Updated {TODAY}.</p>
 <p>The free downloader costs nothing. This policy covers Premium only.</p>
 <h2>The price</h2>
-<p>Premium is for faster bulk downloads, higher quality, and more links per batch. It is $28 a month, or $120 a year. Twelve monthly payments would be $336, so the yearly plan is $10 a month and $216 less, a 64% saving. Both the monthly and yearly plans include 500 links each calendar month (UTC). After the limit you can download further, but with 100% ads, until the month resets. Stripe processes the card, the tax, and the receipt. If the operator switches the server to FastSpring, FastSpring is the seller for that checkout instead. We never see or store the card number.</p>
+<p>Premium is for faster bulk downloads, higher quality, and more links per batch. It is $28 a month, or $120 a year. Twelve monthly payments would be $336, so the yearly plan is $10 a month and $216 less, a 64% saving. Both the monthly and yearly plans include 500 links each calendar month (UTC). After the limit you can still download, at the free batch size, quality, and duration, until the month resets. Stripe processes the card, the tax, and the receipt. If the operator switches the server to FastSpring, FastSpring is the seller for that checkout instead. We never see or store the card number.</p>
 <h2>Cancel</h2>
 <p>Sign in, open Account, and choose Manage subscription. That opens the Stripe customer portal. If FastSpring is the processor, use the link in the FastSpring receipt. Canceling stops the next charge. Premium keeps working until the processor tells our server the subscription is canceled or unpaid. After that this email no longer has Premium.</p>
 <h2>Refunds</h2>
@@ -1570,21 +1685,21 @@ HOWTOS = [
      'public videos as MP4 or MP3',
      'On Dailymotion, open the video, use Share, then Copy link.',
      'The page saves the video or the audio. It does not also save a still image from the player. Age-restricted videos that need a login are skipped.'),
-    ('wikimedia', 'Wikimedia', '/',
+    ('wikimedia', 'Wikimedia', '/wikimedia-downloader/',
      'public Wikimedia files, including Commons photos',
      'On Wikimedia Commons, open the file page and copy the page link.',
      'Auto mode saves the picture when the file is an image. A video file is saved as video. Use only files you have the right to keep.'),
-    ('imgur', 'Imgur', '/',
+    ('imgur', 'Imgur', '/imgur-downloader/',
      'public Imgur images, albums, and videos',
      'On Imgur, open the image or album and copy the link from the address bar.',
      'An album becomes one file per image. A video becomes MP4 when Imgur shows it without a login.'),
-    ('flickr', 'Flickr', '/',
+    ('flickr', 'Flickr', '/flickr-downloader/',
      'public Flickr photos',
      'On Flickr, open the photo and copy the page link.',
      'Auto mode saves the picture Flickr shows to visitors who are not logged in. Private photos are skipped.'),
 ]
 
-HOWTO_LINKS = '<h2>How to download a list</h2><p>The steps are the same tool on this page. Each guide is short and names what that site can save.</p><ul class="related">' + ''.join(
+HOWTO_LINKS = '<h2>How to download a list</h2><p>The steps are the same tool on this page. Each guide covers the steps, the limits, and common errors for that site.</p><ul class="related">' + ''.join(
     f'<li><a href="/how-to/{slug}/">How to download multiple {name} {"files" if slug in ("wikimedia", "imgur", "flickr") else "videos"} at once</a></li>'
     for slug, name, *_ in HOWTOS) + '</ul><p><a href="/faq/">Read the FAQ</a>.</p>'
 
@@ -1608,7 +1723,7 @@ def _howto_pages():
 </ol>
 <div class="prose">
 <p>{esc(extra)}</p>
-<p>On the free page a batch is up to 33 links, video is up to 720p, and a video longer than about 10 minutes is refused. Premium is $28 a month or $120 a year: up to 100 links at once, up to 1080p, and about 60 minutes, within 500 links each calendar month (UTC). After that monthly limit, downloads continue at the free limits and with full ads until the month resets.</p>
+<p>On the free page a batch is up to 33 links, video is up to 720p, and a video longer than about 10 minutes is refused. Premium is $28 a month or $120 a year: up to 100 links at once, up to 1080p, and about 60 minutes, within 500 links each calendar month (UTC). After that monthly limit, downloads continue at the free limits until the month resets. Ads are currently off.</p>
 <p>Download only content you created or have the right to save. The site does not log in, so private posts are skipped.</p>
 <p>More on this site: <a href="{downloader}">{name} downloader</a>, <a href="/">bulk downloader</a>, <a href="/faq/">FAQ</a>, <a href="/pricing/">pricing</a>.</p>
 </div>"""
@@ -1623,7 +1738,7 @@ def _faq_page():
         ('Is it free?', 'Yes. The free page allows 33 links at once, video up to 720p, and about 10 minutes per video. Photos are saved as pictures when the site provides them.'),
         ('What does Premium cost?', 'Premium is $28 a month or $120 a year. Twelve months at $28 would be $336, so the yearly plan is $120.'),
         ('How many links does Premium include?', 'Both the monthly plan and the yearly plan include 500 links each calendar month, counted in UTC for the signed-in account.'),
-        ('What happens after 500 links?', 'Downloads continue. Until the month resets, the batch uses the free limits and the page shows the full set of ads.'),
+        ('What happens after 500 links?', 'Downloads continue. Until the month resets, the batch uses the free limits (33 links at once, 720p, about 10 minutes). Ads are currently off for every visitor.'),
         ('Do I need to install anything?', 'No. Open the downloader in a phone or computer browser.'),
         ('Can I download private posts?', 'No. The site does not log in. Stories and posts that only appear after a login are skipped.'),
         ('What am I allowed to download?', 'Only content you created or have the right to save. You are responsible for what you download.'),
@@ -1633,7 +1748,9 @@ def _faq_page():
         f'<li><a href="/how-to/{slug}/">How to download multiple {name} {"files" if slug in ("wikimedia", "imgur", "flickr") else "videos"} at once</a></li>'
         for slug, name, *_ in HOWTOS)
     body = f"""<h1>Frequently asked questions</h1>
-<p class="lead">Short answers about the bulk downloader. The tool is on the <a href="/">home page</a>.</p>
+<p class="lead">Short answers about the bulk downloader. The paste box below is the same tool as on the home page: add up to 33 public links and save one ZIP.</p>
+{TOOL}
+{LIMITS_TABLE}
 <div class="prose">
 <h2>Guides</h2>
 <ul>{links}</ul>
@@ -1641,7 +1758,12 @@ def _faq_page():
 </div>"""
     page('/faq/', 'FAQ | Bulk Media Downloader',
          'Answers about Bulk Media Downloader: supported sites, the free limits, Premium at $28 a month or $120 a year, and the 500 link monthly cap.',
-         'Frequently asked questions', body, faq=faq, crumb='FAQ')
+         'Frequently asked questions', body, faq=faq, crumb='FAQ', tool=True,
+         howto=[
+             ('Paste the links', 'Add public YouTube, Instagram, TikTok, or other supported links, up to 33 on the free page.'),
+             ('Choose a format', 'Leave Auto selected for a mixed list, or pick MP4 or MP3.'),
+             ('Download one ZIP', 'Press Download and keep the tab open until your browser saves the ZIP.'),
+         ])
 
 
 def _llms_text(full=False):
@@ -1657,8 +1779,8 @@ def _llms_text(full=False):
         '## Free and Premium',
         '',
         '- Free: up to 33 links at once, video up to 720p, about 10 minutes per video. Photos are saved as pictures when the site provides them.',
-        '- Premium: $28 a month or $120 a year. Up to 100 links at once, video up to 1080p, about 60 minutes, fewer ads, and that batch runs ahead of free batches.',
-        '- Both plans include 500 links each calendar month (UTC), counted for the signed-in account. After that, downloads continue at the free limits and with full ads until the month resets.',
+        '- Premium: $28 a month or $120 a year. Up to 100 links at once, video up to 1080p, about 60 minutes, and that batch runs ahead of free batches.',
+        '- Both plans include 500 links each calendar month (UTC), counted for the signed-in account. After that, downloads continue at the free limits until the month resets. Ads are currently off for every visitor.',
         '',
         '## Platforms the downloader recognizes',
         '',
@@ -1683,19 +1805,62 @@ def _llms_text(full=False):
     return '\n'.join(lines)
 
 
+def sitemap_indexable():
+    """Pages Google should see. Utility pages with noindex stay out of the sitemap."""
+    out = []
+    for slug, p in PAGES.items():
+        robots = (p.get('robots') or '')
+        if 'noindex' in robots:
+            continue
+        loc = DOMAIN + slug
+        alts = p.get('alternates') or {}
+        links = ''
+        if alts:
+            links = ''.join(
+                f'<xhtml:link rel="alternate" hreflang="{html.escape(code, quote=True)}" href="{html.escape(href, quote=True)}"/>'
+                for code, href in alts.items()
+            )
+        out.append(f'<url><loc>{loc}</loc><lastmod>{TODAY}</lastmod>{links}</url>')
+    return out
+
+
+def _check_meta_lengths():
+    errors = []
+    for slug, p in PAGES.items():
+        if 'noindex' in (p.get('robots') or ''):
+            continue
+        title, desc = p['title'], p['description']
+        if len(title) > 60:
+            errors.append(f'{slug} title {len(title)}: {title}')
+        if len(desc) > 155:
+            errors.append(f'{slug} description {len(desc)}: {desc}')
+    if errors:
+        raise SystemExit('Title/description length errors (title<=60, desc<=155):\n' + '\n'.join(errors))
+
+
 def write():
     _faq_page()
     _howto_pages()
+    import site_guides
+    site_guides.register(globals())
+    import site_locales
+    site_locales.register(globals())
     if '/' in PAGES:
         PAGES['/']['body'] = PAGES['/']['body'].replace('__HOWTO_LINKS__', HOWTO_LINKS)
+    _check_meta_lengths()
     for slug, p in PAGES.items():
         folder = os.path.join(SITE, slug.strip('/'))
         os.makedirs(folder, exist_ok=True)
         with open(os.path.join(folder, 'index.html'), 'w', encoding='utf-8') as f:
             f.write(render(slug, p))
-    urls = ''.join(f'<url><loc>{DOMAIN}{s}</loc><lastmod>{TODAY}</lastmod></url>' for s in PAGES)
+    urls = ''.join(sitemap_indexable())
     with open(os.path.join(SITE, 'sitemap.xml'), 'w') as f:
-        f.write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
+        f.write(
+            '<?xml version="1.0" encoding="UTF-8"?>'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            'xmlns:xhtml="http://www.w3.org/1999/xhtml">'
+            f'{urls}</urlset>\n'
+        )
     bots = (
         'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'ClaudeBot', 'Claude-Web',
         'anthropic-ai', 'Google-Extended', 'Applebot-Extended', 'Bingbot', 'CCBot',
