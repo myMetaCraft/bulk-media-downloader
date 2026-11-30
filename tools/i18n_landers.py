@@ -2707,4 +2707,480 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                             'नहीं। केवल वर्तमान फ़ाइल बचती है, पुराने संशोधन नहीं।'),
                                            ('लेख की लिंक?',
                                             'लेख क्रॉल नहीं होता। फ़ाइल पृष्ठ की लिंक इस्तेमाल करें।'),
-                                           ('अन्य नेटवर्क?', 'हाँ। ऑटो, एक ZIP।')]}}}
+                                           ('अन्य नेटवर्क?', 'हाँ। ऑटो, एक ZIP।')]}},
+ 'vi': {'/instagram-downloader/': {'title': 'Trình tải Instagram: video, ảnh, Reels',
+                                   'desc': 'Tải video, Reels, ảnh và carousel Instagram công khai. Dán tối đa 33 '
+                                           'liên kết và lưu một ZIP. Không đăng nhập, không cần cài gì.',
+                                   'h1': 'Trình tải Instagram cho <span class="m">nhiều liên kết một lúc</span>',
+                                   'lead': 'Tải video, Reels, ảnh và slide carousel Instagram. Dán tối đa 33 liên '
+                                           'kết công khai và lưu một ZIP.',
+                                   'crumb': 'Trình tải Instagram',
+                                   'tool': True,
+                                   'howto': [('Sao chép URL',
+                                              'Mở Instagram. Trên Reel hoặc bài, nhấn máy bay giấy hoặc ba chấm, '
+                                              'rồi Sao chép liên kết. Địa chỉ instagram.com đầy đủ và liên kết '
+                                              'ngắn đều dùng được.'),
+                                             ('Dán liên kết',
+                                              'Nhấn “Thêm liên kết” cho mỗi bài, hoặc dán nhiều liên kết vào một '
+                                              'ô. Bộ đếm dừng ở 33. Để Tự động nếu danh sách xen Reels và bài '
+                                              'ảnh.'),
+                                             ('Tải xuống',
+                                              'Nhấn Tải xuống. Reel hoặc video công khai thành MP4, tối đa 720p '
+                                              'trên trang miễn phí. Ảnh thành hình; mỗi slide carousel một tệp. '
+                                              'Rồi lưu một ZIP.')],
+                                   'sections': [['Video, ảnh, Reels và carousel',
+                                                 'Bài video công khai được lưu thành MP4. Instagram thường tách '
+                                                 'hình và tiếng; khi đó máy chủ ghép chúng thành một tệp trước khi '
+                                                 'tạo ZIP. Video dài hơn khoảng 10 phút bị từ chối trên trang miễn '
+                                                 'phí. Chỉ cần tiếng thì chọn Âm thanh (MP3).',
+                                                 'Bài ảnh công khai được lưu thành hình ở kích thước Instagram đưa '
+                                                 'cho người chưa đăng nhập. Hãy để Tự động. MP3 bỏ qua ảnh vì công '
+                                                 'việc MP3 chỉ lấy nhạc nền. Reels là video dọc ngắn và được lưu '
+                                                 'thành MP4 cùng hình dạng đó, tối đa 720p. Stories và Highlights '
+                                                 'không được hỗ trợ vì trang không đăng nhập Instagram.'],
+                                                ['Nhiều liên kết, một ZIP',
+                                                 'Công cụ Instagram một liên kết bắt bạn lặp lại cùng bước cho mọi '
+                                                 'địa chỉ. Ở đây danh sách là một việc. Bạn có thể trộn Reels với '
+                                                 'YouTube hoặc TikTok trong cùng lô, tối đa 33 trên trang miễn '
+                                                 'phí. Bài riêng tư, đã xóa hoặc sau đăng nhập hiện lý do trên '
+                                                 'dòng và vào failures.txt; phần còn lại hoàn tất.',
+                                                 'ZIP được tạo trong trình duyệt. Các tệp máy chủ phải giữ lại sẽ '
+                                                 'bị xóa khoảng một giờ sau khi sẵn sàng. Chỉ lưu những gì bạn có '
+                                                 'quyền. Xem <a href="/instagram-reels-downloader/">Reels</a>, <a '
+                                                 'href="/instagram-photo-downloader/">ảnh</a>, <a '
+                                                 'href="/how-to/instagram/">hướng dẫn Instagram hàng loạt</a>.']],
+                                   'faq': [('Tôi có cần tài khoản Instagram không?',
+                                            'Không. Chỉ những bài mở được mà không đăng nhập mới được lưu.'),
+                                           ('Còn Stories hoặc Highlights?',
+                                            'Không. Trang không đăng nhập nên chúng bị bỏ qua.'),
+                                           ('Carousel được lưu thế nào?',
+                                            'Với Tự động, mỗi slide công khai thành một tệp, theo thứ tự — ảnh là '
+                                            'hình, video là MP4.'),
+                                           ('Có trộn mạng khác được không?',
+                                            'Có. Để Tự động để ảnh vẫn là hình và video là MP4, trong một ZIP.')]},
+        '/tiktok-downloader/': {'title': 'Trình tải TikTok: video thường không logo',
+                                'desc': 'Tải video TikTok công khai. Tệp trình phát thường là MP4 không thủy ấn. '
+                                        'Dán tối đa 33 liên kết hoặc trình chiếu, lưu một ZIP.',
+                                'h1': 'Trình tải video TikTok cho <span class="m">nhiều liên kết một lúc</span>',
+                                'lead': 'Khi TikTok cung cấp tệp trình phát đó, video thường không có thủy ấn. Dán '
+                                        'tối đa 33 liên kết và lưu một ZIP gồm MP4, MP3 hoặc ảnh trình chiếu.',
+                                'crumb': 'Trình tải TikTok',
+                                'tool': True,
+                                'howto': [('Tìm video và sao chép liên kết',
+                                           'Mở TikTok, phát đúng video, chọn Chia sẻ rồi Sao chép liên kết. Liên '
+                                           'kết ngắn như vm.tiktok.com và liên kết tiktok.com đầy đủ đều dùng '
+                                           'được.'),
+                                          ('Dán liên kết',
+                                           'Trên trang này, nhấn “Thêm liên kết” cho mỗi video, hoặc dán nhiều '
+                                           'liên kết vào một ô, tối đa 33. Không cần gõ tên người dùng hay kết nối '
+                                           'tài khoản.'),
+                                          ('Lưu tệp',
+                                           'Nhấn Tải xuống. Video thành MP4, tối đa 720p trên trang miễn phí. Chỉ '
+                                           'cần tiếng thì chọn MP3. Trình chiếu ảnh được lưu thành hình khi để Tự '
+                                           'động. Rồi tải một ZIP.')],
+                                'sections': [['Không thủy ấn, khi tệp trình phát sạch',
+                                              'Trong ứng dụng TikTok, video có thể hiện logo. Tệp trình phát '
+                                              'thường là MP4 sạch. Trình tải này yêu cầu đúng tệp đó. Nó không vẽ '
+                                              'đè lên logo và không chạy bộ gỡ riêng. Nếu TikTok chỉ trả phiên bản '
+                                              'có logo, đó là tệp bạn nhận. Không có công tắc logo so với bản '
+                                              'sạch.',
+                                              'Video (MP4) giữ hình và tiếng trong một tệp. Âm thanh (MP3) chỉ giữ '
+                                              'tiếng, 192 kbps. Giới hạn miễn phí: khoảng 10 phút, video 720p. Đây '
+                                              'không phải lời hứa HD không giới hạn.'],
+                                             ['Trình chiếu ảnh và nhiều liên kết',
+                                              'Một số bài TikTok công khai là chuỗi ảnh chứ không phải video. Với '
+                                              'Tự động, mỗi slide thành một hình riêng. MP3 bỏ qua hình tĩnh, nên '
+                                              'hãy để Tự động cho trình chiếu. Stories không được hỗ trợ.',
+                                              'Công cụ chỉ dành cho TikTok bắt bạn lặp lại từng địa chỉ. Ở đây '
+                                              'danh sách thành một ZIP, và bạn có thể trộn YouTube hoặc Instagram. '
+                                              'Xem <a href="/tiktok-photo-downloader/">ảnh TikTok</a>, <a '
+                                              'href="/tiktok-to-mp3/">TikTok sang MP3</a>, <a '
+                                              'href="/how-to/tiktok/">hướng dẫn TikTok hàng loạt</a>.']],
+                                'faq': [('Thủy ấn có luôn được gỡ không?',
+                                         'Không. Trang yêu cầu tệp trình phát, thường là bản sạch. Nếu TikTok chỉ '
+                                         'đưa tệp có logo, trang lưu đúng tệp đó.'),
+                                        ('Liên kết ngắn vm.tiktok.com có dùng được không?',
+                                         'Có. Cả liên kết ngắn và đầy đủ đều được chấp nhận.'),
+                                        ('Còn trình chiếu ảnh?',
+                                         'Với Tự động, mỗi slide công khai thành một tệp riêng. Chế độ MP3 bỏ qua '
+                                         'hình.'),
+                                        ('Có trộn trang khác được không?',
+                                         'Có. Đây không phải trang chỉ dành cho TikTok; mười hai mạng có thể chung '
+                                         'một lô.')]},
+        '/youtube-downloader/': {'title': 'Trình tải YouTube: nhiều video thành MP4',
+                                 'desc': 'Tải nhiều liên kết YouTube cùng lúc. Lưu MP4 tối đa 720p, hoặc MP3, '
+                                         'trong một ZIP. Không cần tiện ích. Video khoảng 10 phút trên trang miễn '
+                                         'phí.',
+                                 'h1': 'Trình tải video YouTube cho <span class="m">cả danh sách một lúc</span>',
+                                 'lead': 'Tải video YouTube thành MP4 hoặc MP3. Dán tối đa 33 liên kết, gồm cả '
+                                         'Shorts, và lưu một ZIP.',
+                                 'crumb': 'Trình tải YouTube',
+                                 'tool': True,
+                                 'howto': [('Sao chép URL video',
+                                            'Mở video trên YouTube. Chọn Chia sẻ, rồi Sao chép liên kết. youtu.be, '
+                                            'youtube.com/watch và youtube.com/shorts đều cùng loại liên kết ở '
+                                            'đây.'),
+                                           ('Dán danh sách',
+                                            'Nhấn “Thêm liên kết” cho mỗi video, hoặc dán nhiều liên kết vào một '
+                                            'ô, tối đa 33. Liên kết tới một video trong danh sách phát chỉ lưu '
+                                            'video đó, không duyệt hết danh sách.'),
+                                           ('Chọn MP4 hoặc MP3 rồi tải',
+                                            'Để Tự động, hoặc chọn Video (MP4) hay Âm thanh (MP3). Nhấn Tải xuống. '
+                                            'Khi các dòng xong, lưu một ZIP. Không cần tiện ích trình duyệt.')],
+                                 'sections': [['YouTube sang MP4 và MP3',
+                                               'YouTube thường tách hình và tiếng thành hai luồng. Trình tải này '
+                                               'ghép chúng thành một MP4 để phát trong trình phát thông thường. '
+                                               'Trên trang miễn phí, hình dừng ở 720p. Bạn có thể chọn 480p hoặc '
+                                               '360p nếu muốn tệp nhỏ hơn. Video dài hơn khoảng 10 phút bị từ chối '
+                                               'tại đây.',
+                                               'Chỉ cần nhạc nền thì chọn Âm thanh (MP3). Máy chủ trích tiếng, 192 '
+                                               'kbps, và ZIP chứa tệp MP3. Đây không phải cửa hàng nhạc, và thẻ '
+                                               'nghệ sĩ chỉ ở mức bộ trích đã biết.'],
+                                              ['Shorts, danh sách phát và giới hạn',
+                                               'Shorts vẫn giữ dạng dọc. Dán chúng cùng video thường trong một '
+                                               'danh sách. Video giới hạn độ tuổi cần đăng nhập Google sẽ bị bỏ '
+                                               'qua — trang không bao giờ vào YouTube.',
+                                               'Một trình tải YouTube điển hình lưu một video rồi phải quay lại '
+                                               'cho video tiếp. Ở đây danh sách là một việc. TikTok hoặc Instagram '
+                                               'có thể chung ZIP. Xem <a '
+                                               'href="/youtube-shorts-downloader/">Shorts</a>, <a '
+                                               'href="/youtube-to-mp3/">YouTube sang MP3</a>, <a '
+                                               'href="/how-to/youtube/">hướng dẫn YouTube hàng loạt</a>.']],
+                                 'faq': [('Liên kết danh sách phát có tải hết video không?',
+                                          'Không. Nếu liên kết là một video trong danh sách phát, chỉ video đó '
+                                          'được lưu. Sao chép từng video bạn cần, tối đa 33 trên trang miễn phí.'),
+                                         ('Chất lượng miễn phí là gì?',
+                                          'Video tối đa 720p (cạnh ngắn 720 với Shorts; Short dọc là 720×1280). '
+                                          'Premium tối đa 1080p.'),
+                                         ('Video giới hạn độ tuổi?',
+                                          'Những video yêu cầu đăng nhập Google sẽ bị bỏ qua. Trang không đăng '
+                                          'nhập.'),
+                                         ('Có trộn mạng khác được không?', 'Có. Một danh sách, một ZIP.')]},
+        '/facebook-downloader/': {'title': 'Trình tải Facebook: video công khai',
+                                  'desc': 'Tải video và bài ảnh Facebook công khai. Dán tối đa 33 liên kết và lưu '
+                                          'một ZIP. Không phần mềm, không đăng nhập Facebook.',
+                                  'h1': 'Trình tải video Facebook cho <span class="m">bài công khai</span>',
+                                  'lead': 'Tải video Facebook công khai thành MP4, và bài ảnh công khai thành '
+                                          'hình. Dán tối đa 33 liên kết và lưu một ZIP.',
+                                  'crumb': 'Trình tải Facebook',
+                                  'tool': True,
+                                  'howto': [('Sao chép liên kết video',
+                                             'Mở video hoặc bài công khai trên Facebook. Chọn Chia sẻ, rồi Sao '
+                                             'chép liên kết (facebook.com hoặc fb.watch). Nếu Facebook chỉ hiện '
+                                             'video sau khi đăng nhập, trang này cũng không thấy được.'),
+                                            ('Dán cùng các liên kết khác',
+                                             'Nhấn “Thêm liên kết” cho mỗi bài, hoặc dán nhiều liên kết vào một ô. '
+                                             'Liên kết Facebook có thể đứng cạnh YouTube hoặc Instagram trong cùng '
+                                             'lô.'),
+                                            ('Tải một ZIP',
+                                             'Nhấn Tải xuống. Video công khai thành MP4, tối đa 720p và khoảng 10 '
+                                             'phút. Bài ảnh công khai thành hình khi để Tự động. Trình duyệt lưu '
+                                             'một ZIP.')],
+                                  'sections': [['Video và ảnh công khai',
+                                                'Bài video thành MP4. Khi Facebook tách hình và tiếng, máy chủ '
+                                                'ghép chúng thành một tệp. Từ một video mở chỉ lưu một tệp tốt '
+                                                'nhất, HD nếu có — không phải cả SD lẫn HD. Bài ảnh thành một tệp '
+                                                'mỗi hình. Reels công khai được xử lý như video.',
+                                                'Trang không bao giờ đăng nhập Facebook. Bài chỉ cho bạn bè, nhóm '
+                                                'kín và nội dung chỉ hiện sau đăng nhập bị bỏ qua. Stories không '
+                                                'được hỗ trợ.'],
+                                               ['Nhiều liên kết và giới hạn thật',
+                                                'Công cụ một liên kết bắt bạn lặp lại từng video. Ở đây danh sách '
+                                                'là một việc. Facebook thường từ chối địa chỉ trung tâm dữ liệu. '
+                                                'Đó là giới hạn thật, không phải thành công giấu. Lý do hiện trên '
+                                                'dòng; đợi rồi chỉ thử lại các liên kết thất bại đôi khi hữu ích. '
+                                                'Gửi mật khẩu sẽ không giúp — trang không hỏi và sẽ không dùng.',
+                                                'Xem <a href="/facebook-photo-downloader/">ảnh Facebook</a>, <a '
+                                                'href="/facebook-to-mp3/">Facebook sang MP3</a>, <a '
+                                                'href="/how-to/facebook/">hướng dẫn Facebook hàng loạt</a>.']],
+                                  'faq': [('Tôi có cần tài khoản Facebook không?',
+                                           'Không. Chỉ những bài mở được mà không đăng nhập mới được lưu.'),
+                                          ('Cả SD và HD của một video?',
+                                           'Không. Chỉ một tệp tốt nhất được lưu, HD nếu có.'),
+                                          ('Nhóm kín hoặc chỉ bạn bè?', 'Không. Trang không đăng nhập.'),
+                                          ('YouTube trong cùng ZIP?', 'Có. Dán cả hai và để Tự động hoặc MP4.')]},
+        '/twitter-downloader/': {'title': 'Trình tải X (Twitter): bài công khai',
+                                 'desc': 'Lưu video thành MP4 hoặc hình thành ảnh từ bài công khai trên X. Dán tối '
+                                         'đa 33 liên kết và tải một ZIP.',
+                                 'h1': 'Trình tải video X cho <span class="m">bài công khai</span>',
+                                 'lead': 'Tải video và hình công khai từ X (trước là Twitter). Dán tối đa 33 liên '
+                                         'kết bài và lưu một ZIP.',
+                                 'crumb': 'Trình tải X',
+                                 'tool': True,
+                                 'howto': [('Sao chép liên kết bài',
+                                            'Mở bài trên X. Chọn Chia sẻ, rồi Sao chép liên kết. Cả x.com và '
+                                            'twitter.com đều dùng được. Bài chỉ chữ không có gì để lưu.'),
+                                           ('Dán danh sách',
+                                            'Nhấn “Thêm liên kết” cho mỗi bài, hoặc dán nhiều liên kết vào một ô. '
+                                            'Để Tự động để giữ cả video và hình trên bài.'),
+                                           ('Tải ZIP',
+                                            'Nhấn Tải xuống. Video công khai thành MP4 tối đa 720p. Hình thành tệp '
+                                            'riêng. Trình duyệt lưu một ZIP.')],
+                                 'sections': [['Video và hình',
+                                               'Bài video thành MP4. Bài hình, và ảnh đính kèm bài, thành tệp hình '
+                                               '— nếu một bài có nhiều ảnh, mỗi ảnh một tệp, theo thứ tự. Âm thanh '
+                                               '(MP3) chỉ giữ tiếng video và bỏ hình tĩnh.',
+                                               'Trang không vào tài khoản. Hồ sơ được bảo vệ và bài chỉ hiện khi '
+                                               'đăng nhập không được lưu. Nếu trình duyệt không mở bài khi chưa có '
+                                               'tài khoản, trình tải này cũng không mở được.'],
+                                              ['Nhiều bài, một ZIP',
+                                               'Dán liên kết các chuỗi hoặc bài bạn cần, không phải cả hồ sơ. '
+                                               'Trang này không quét tài khoản. Bài thất bại được liệt kê, các bài '
+                                               'khác vẫn xong.',
+                                               'Xem <a href="/twitter-photo-downloader/">ảnh X</a>, <a '
+                                               'href="/how-to/x/">hướng dẫn X hàng loạt</a>, <a '
+                                               'href="/terms/">điều khoản</a>.']],
+                                 'faq': [('Cả x.com và twitter.com đều dùng được?',
+                                          'Có. Cả hai đều trỏ tới cùng bài công khai và được chấp nhận.'),
+                                         ('Nếu bài có nhiều hình?',
+                                          'Mỗi hình công khai thành một tệp riêng trong ZIP.'),
+                                         ('Từ tài khoản được bảo vệ?', 'Không. Trang không đăng nhập.'),
+                                         ('Có trộn Instagram hoặc Reddit?',
+                                          'Có. Để Tự động để ảnh vẫn là hình, trong một ZIP.')]},
+        '/pinterest-downloader/': {'title': 'Trình tải Pinterest: ghim, ảnh, video',
+                                   'desc': 'Tải ghim Pinterest công khai theo lô: ảnh, carousel và video. Dán tối '
+                                           'đa 33 liên kết và lưu một ZIP. Không quét bảng.',
+                                   'h1': 'Trình tải Pinterest cho <span class="m">nhiều ghim một lúc</span>',
+                                   'lead': 'Dán ghim Pinterest công khai — ảnh, carousel hoặc video — tối đa 33, '
+                                           'và lưu một ZIP. Liên kết bảng hoặc hồ sơ không tải hết các ghim.',
+                                   'crumb': 'Trình tải Pinterest',
+                                   'tool': True,
+                                   'howto': [('Sao chép liên kết từng ghim',
+                                              'Mở ghim công khai và sao chép địa chỉ của ghim, không phải bảng hay '
+                                              'hồ sơ.'),
+                                             ('Thêm tối đa 33 liên kết',
+                                              'Dán vào trình tải. Có thể thêm mạng khác. Để Tự động.'),
+                                             ('Tải ZIP',
+                                              'Nhấn Tải xuống. Mỗi ghim công khai thành tệp đúng loại: hình, slide '
+                                              'hoặc MP4.')],
+                                   'sections': [['Ghim, không phải cả bảng',
+                                                 'Trang này lưu ghim mở. Tự động giữ ảnh thành hình, video thành '
+                                                 'MP4. Âm thanh (MP3) chỉ lấy tiếng của ghim video, 192 kbps. '
+                                                 'Bảng, hồ sơ hoặc tìm kiếm không bị quét: hãy sao chép từng ghim '
+                                                 'bạn cần, tối đa 33 trên trang miễn phí.',
+                                                 'Bạn có thể trộn ghim video với Flickr hoặc YouTube trong một '
+                                                 'ZIP. “Công khai” không phải giấy phép đăng lại. Chỉ tải những gì '
+                                                 'bạn có quyền lưu.'],
+                                                ['Đăng nhập và giới hạn',
+                                                 'Trang không vào Pinterest. Nếu Pinterest yêu cầu đăng nhập để '
+                                                 'hiện ghim, trang này cũng không mở được. Dòng thất bại vào '
+                                                 'failures.txt; phần còn lại tiếp tục.',
+                                                 'Xem <a href="/pinterest-video-downloader/">video Pinterest</a>, '
+                                                 '<a href="/how-to/pinterest/">hướng dẫn Pinterest hàng '
+                                                 'loạt</a>.']],
+                                   'faq': [('Cả bảng bằng một liên kết?',
+                                            'Không. Thêm liên kết từng ghim mở, tối đa 33 trên trang miễn phí.'),
+                                           ('Cả ảnh và video?',
+                                            'Có, khi để Tự động. Ảnh vẫn là hình, video là MP4.'),
+                                           ('Chỉ lấy tiếng?',
+                                            'Có. Chọn Âm thanh (MP3); tiếng được lưu ở 192 kbps.'),
+                                           ('Vì sao ghim bị bỏ qua?',
+                                            'Ghim có thể riêng tư, đã xóa, hoặc liên kết là của bảng. Đọc dòng đó '
+                                            'và failures.txt.')]},
+        '/reddit-downloader/': {'title': 'Trình tải Reddit: video, hình, bộ sưu tập',
+                                'desc': 'Tải video, hình và slide bộ sưu tập Reddit công khai theo lô. Dán tối đa '
+                                        '33 liên kết bài và lưu một ZIP.',
+                                'h1': 'Trình tải Reddit cho <span class="m">bài và bộ sưu tập</span>',
+                                'lead': 'Lưu video, hình Reddit công khai và từng phần tử bộ sưu tập trong một '
+                                        'ZIP, tối đa 33 liên kết, không đăng nhập. Bài chỉ chữ không có tệp.',
+                                'crumb': 'Trình tải Reddit',
+                                'tool': True,
+                                'howto': [('Sao chép từng bài mở',
+                                           'Mở bài và sao chép địa chỉ reddit.com (hoặc liên kết ngắn Reddit '
+                                           'hiện).'),
+                                          ('Dán tối đa 33 liên kết',
+                                           'Có thể trộn bộ sưu tập, ảnh đơn, video và mạng khác. Để Tự động.'),
+                                          ('Tải ZIP',
+                                           'Mỗi hình công khai và mỗi slide bộ sưu tập thành một tệp riêng; video '
+                                           'thành MP4.')],
+                                'sections': [['Bài có phương tiện, không phải bài chữ',
+                                              'Trang này lưu phương tiện của bài Reddit mở. Bộ sưu tập, với Tự '
+                                              'động, thành một tệp mỗi phần tử, theo thứ tự. Bài chỉ chữ không có '
+                                              'gì để lưu; dòng đó vào failures.txt, phần còn lại hoàn tất.',
+                                              'Bạn có thể trộn hình Reddit với Imgur, Flickr hoặc YouTube, tối đa '
+                                              '33 trên trang miễn phí. Không cần tài khoản Reddit.'],
+                                             ['Trang này không làm gì',
+                                              'Trang không đăng nhập Reddit. Trang không đi hết cộng đồng và không '
+                                              'lưu bình luận. Nếu bài riêng tư, đã xóa hoặc Reddit yêu cầu đăng '
+                                              'nhập, dòng hiện lý do.',
+                                              'Xem <a href="/reddit-image-downloader/">hình Reddit</a>, <a '
+                                              'href="/how-to/reddit/">hướng dẫn Reddit hàng loạt</a>.']],
+                                'faq': [('Tôi có cần tài khoản Reddit không?',
+                                         'Không. Chỉ những bài mở được mà không đăng nhập mới được lưu.'),
+                                        ('Còn bộ sưu tập?',
+                                         'Mỗi hình hoặc video của bộ sưu tập mở thành một tệp riêng, theo thứ tự.'),
+                                        ('Nếu bài chỉ có chữ?',
+                                         'Không có gì để lưu. Dòng đó vào failures.txt; phần còn lại hoàn tất.'),
+                                        ('Có trộn Imgur hoặc YouTube?',
+                                         'Có. Để Tự động để mỗi loại tệp được lưu đúng, trong một ZIP.')]},
+        '/vimeo-downloader/': {'title': 'Trình tải Vimeo: nhiều video mở một lúc',
+                               'desc': 'Tải video Vimeo công khai theo lô. Dán tối đa 33 liên kết và lưu MP4 hoặc '
+                                       'MP3 trong một ZIP. Không gồm video có mật khẩu.',
+                               'h1': 'Trình tải Vimeo cho <span class="m">danh sách video mở</span>',
+                               'lead': 'Dán liên kết Vimeo công khai và lưu MP4, tối đa 720p trên trang miễn phí, '
+                                       'trong một ZIP. Video riêng tư hoặc có mật khẩu bị bỏ qua vì trang không '
+                                       'đăng nhập.',
+                               'crumb': 'Trình tải Vimeo',
+                               'tool': True,
+                               'howto': [('Sao chép từng liên kết Vimeo mở',
+                                          'Mở video công khai và sao chép địa chỉ vimeo.com.'),
+                                         ('Dán tối đa 33 liên kết',
+                                          'Để định dạng Tự động hoặc Video (MP4). Có thể thêm mạng khác.'),
+                                         ('Tải ZIP',
+                                          'Nhấn Tải xuống. Mỗi video mở thành MP4, trong giới hạn miễn phí.')],
+                               'sections': [['Chỉ video Vimeo mở',
+                                             'Trang này lưu video Vimeo công khai. Tự động hoặc MP4 giữ hình. Âm '
+                                             'thanh (MP3) trích tiếng ở 192 kbps. Bạn có thể trộn Vimeo với '
+                                             'YouTube trong cùng lô, tối đa 33 trên trang miễn phí.',
+                                             'Trang không vào Vimeo, nên video riêng tư hoặc có mật khẩu không '
+                                             'được lưu.'],
+                                            ['Giới hạn và lỗi',
+                                             'Video dài hơn gói của bạn (khoảng 10 phút trên trang miễn phí, '
+                                             'khoảng 60 với Premium) chỉ bị từ chối trên dòng đó. Nếu Vimeo yêu '
+                                             'cầu đăng nhập hoặc mật khẩu, dòng hiện lý do và vào failures.txt; '
+                                             'phần còn lại tiếp tục. Hãy lưu ZIP; bản sao trên máy chủ bị xóa '
+                                             'khoảng một giờ sau.',
+                                             'Xem <a href="/vimeo-to-mp3/">Vimeo sang MP3</a>, <a '
+                                             'href="/how-to/vimeo/">hướng dẫn Vimeo hàng loạt</a>.']],
+                               'faq': [('Video riêng tư hoặc có mật khẩu?',
+                                        'Không. Không có chế độ video riêng tư và cũng không đăng nhập Vimeo.'),
+                                       ('Chỉ lấy tiếng?', 'Có. Chọn Âm thanh (MP3), 192 kbps.'),
+                                       ('YouTube trong cùng ZIP?', 'Có. Dán cả hai.'),
+                                       ('Chất lượng?',
+                                        'Tối đa 720p trên trang miễn phí. Premium tối đa 1080p khi nguồn có.')]},
+        '/dailymotion-downloader/': {'title': 'Trình tải Dailymotion: video công khai',
+                                     'desc': 'Tải video Dailymotion công khai theo lô. Dán tối đa 33 liên kết và '
+                                             'lưu một ZIP. Không đăng nhập thường chỉ được 288p.',
+                                     'h1': 'Trình tải Dailymotion cho <span class="m">nhiều liên kết mở</span>',
+                                     'lead': 'Dán video Dailymotion công khai và lưu trong một ZIP, tối đa 33 liên '
+                                             'kết. Không đăng nhập, Dailymotion thường chỉ đưa 288p. Premium không '
+                                             'tạo ra nguồn sắc hơn.',
+                                     'crumb': 'Trình tải Dailymotion',
+                                     'tool': True,
+                                     'howto': [('Sao chép từng liên kết mở',
+                                                'Mở video Dailymotion công khai và sao chép địa chỉ.'),
+                                               ('Dán tối đa 33 liên kết',
+                                                'Có thể trộn mạng khác. Để Tự động hoặc MP4.'),
+                                               ('Tải ZIP', 'Nhấn Tải xuống. Tệp công khai nhận được sẽ vào ZIP.')],
+                                     'sections': [['Chất lượng mà nguồn đưa ra',
+                                                   'Không đăng nhập, Dailymotion thường chỉ đưa 288p. Trình tải '
+                                                   'này lưu đúng tệp mở đó. Trang miễn phí có thể lên 720p và '
+                                                   'Premium lên 1080p, nhưng chỉ khi nguồn có chất lượng đó. '
+                                                   'Premium không tạo ra hình sắc hơn.',
+                                                   'Âm thanh (MP3) trích tiếng mở ở 192 kbps. Video riêng tư hoặc '
+                                                   'cần đăng nhập bị bỏ qua.'],
+                                                  ['Danh sách hàng loạt, một ZIP',
+                                                   'Bạn có thể trộn Dailymotion với YouTube hoặc Vimeo, tối đa 33 '
+                                                   'trên trang miễn phí. Dòng thất bại hiện lý do; phần còn lại '
+                                                   'hoàn tất.',
+                                                   'Xem <a href="/how-to/dailymotion/">hướng dẫn Dailymotion hàng '
+                                                   'loạt</a>, <a href="/mp3-downloader/">trình tải MP3</a>.']],
+                                     'faq': [('Vì sao tôi không nhận 1080p?',
+                                              'Không đăng nhập, Dailymotion thường chỉ có 288p. Premium không tạo '
+                                              'chất lượng tốt hơn nguồn đó.'),
+                                             ('Đăng nhập có được chất lượng cao hơn?',
+                                              'Trang này không đăng nhập Dailymotion, nên bạn nhận đúng tệp công '
+                                              'khai.'),
+                                             ('Mạng khác?', 'Có. Một danh sách, một ZIP.'),
+                                             ('Chỉ lấy tiếng?', 'Chọn Âm thanh (MP3), 192 kbps.')]},
+        '/imgur-downloader/': {'title': 'Trình tải Imgur: hình và album',
+                               'desc': 'Tải hình, album và video Imgur công khai theo lô. Dán tối đa 33 liên kết. '
+                                       'Mỗi hình trong album mở thành một tệp.',
+                               'h1': 'Trình tải Imgur cho <span class="m">hình và album</span>',
+                               'lead': 'Lưu hình, video và album Imgur công khai. Mỗi hình công khai trong album '
+                                       'mở thành một tệp riêng. Tối đa 33 liên kết, một ZIP.',
+                               'crumb': 'Trình tải Imgur',
+                               'tool': True,
+                               'howto': [('Sao chép từng liên kết Imgur mở',
+                                          'Sao chép địa chỉ công khai của hình, video hoặc album.'),
+                                         ('Dán tối đa 33 liên kết',
+                                          'Album và tệp đơn, cùng mạng khác, có thể chung một danh sách. Để Tự '
+                                          'động.'),
+                                         ('Tải ZIP',
+                                          'Nhấn Tải xuống. Mỗi phần tử của album mở thành một tệp riêng, theo thứ '
+                                          'tự.')],
+                               'sections': [['Ngoại lệ album: mỗi hình một tệp',
+                                             'Với hầu hết trang, liên kết hồ sơ hoặc bảng không duyệt cả bộ sưu '
+                                             'tập. Album Imgur là ngoại lệ: một liên kết album công khai tạo một '
+                                             'tệp cho mỗi hình hoặc video mở, theo thứ tự. Hình hoặc video đơn '
+                                             'thành một tệp.',
+                                             'Bạn có thể trộn Imgur với Reddit hoặc Flickr, tối đa 33 trên trang '
+                                             'miễn phí. Trang không đăng nhập Imgur, nên mục ẩn hoặc đã xóa bị bỏ '
+                                             'qua.'],
+                                            ['Giới hạn',
+                                             'Âm thanh (MP3) bỏ qua hình tĩnh. Hãy để Tự động cho album hoặc ảnh. '
+                                             'ZIP được tạo trong trình duyệt; bản sao trên máy chủ bị xóa khoảng '
+                                             'một giờ sau.',
+                                             'Xem <a href="/how-to/imgur/">hướng dẫn Imgur hàng loạt</a>, <a '
+                                             'href="/reddit-image-downloader/">hình Reddit</a>.']],
+                               'faq': [('Một liên kết album có lấy hết hình không?',
+                                        'Có, nếu album mở được mà không đăng nhập. Mỗi hình hoặc video công khai '
+                                        'thành một tệp riêng.'),
+                                       ('Album ẩn?', 'Không. Trang không đăng nhập.'),
+                                       ('Có trộn Reddit?', 'Có. Để Tự động, một ZIP.'),
+                                       ('Chế độ MP3?', 'Hình tĩnh bị bỏ qua. Dùng Tự động cho ảnh hoặc album.')]},
+        '/flickr-downloader/': {'title': 'Trình tải Flickr: ảnh công khai',
+                                'desc': 'Tải ảnh Flickr công khai theo lô. Dán tối đa 33 liên kết và lưu hình '
+                                        'trong một ZIP. Không quét photostream hay album.',
+                                'h1': 'Trình tải Flickr cho <span class="m">ảnh mở</span>',
+                                'lead': 'Dán ảnh Flickr công khai và lưu chúng thành hình trong một ZIP, tối đa 33 '
+                                        'liên kết. Một liên kết photostream hoặc hồ sơ không lấy hết ảnh.',
+                                'crumb': 'Trình tải Flickr',
+                                'tool': True,
+                                'howto': [('Sao chép liên kết từng ảnh mở',
+                                           'Mở ảnh và sao chép địa chỉ flickr.com, không phải bộ hay hồ sơ.'),
+                                          ('Thêm tối đa 33 liên kết', 'Có thể trộn mạng khác. Để Tự động.'),
+                                          ('Tải ZIP', 'Nhấn Tải xuống. Mỗi ảnh công khai thành một tệp hình.')],
+                                'sections': [['Ảnh lẻ, không phải cả luồng',
+                                              'Trang này lưu ảnh Flickr mở. Tự động giữ hình. Photostream, album '
+                                              'hoặc hồ sơ không bị quét: hãy sao chép từng ảnh bạn cần, tối đa 33 '
+                                              'trên trang miễn phí.',
+                                              'Âm thanh (MP3) bỏ qua hình tĩnh, nên đừng chọn MP3 cho danh sách '
+                                              'ảnh. Bạn có thể trộn Flickr với Imgur hoặc Instagram.'],
+                                             ['Quyền và giới hạn',
+                                              'Trang không đăng nhập Flickr. Ảnh riêng tư, chỉ bạn bè hoặc chỉ gia '
+                                              'đình bị bỏ qua. “Công khai” không có nghĩa giấy phép cho mọi cách '
+                                              'dùng. Chỉ lưu những gì bạn có quyền.',
+                                              'Xem <a href="/how-to/flickr/">hướng dẫn Flickr hàng loạt</a>, <a '
+                                              'href="/imgur-downloader/">Imgur</a>.']],
+                                'faq': [('Cả photostream bằng một liên kết?',
+                                         'Không. Thêm liên kết từng ảnh mở, tối đa 33 trên trang miễn phí.'),
+                                        ('Tôi có cần tài khoản Flickr không?',
+                                         'Không. Chỉ những ảnh mở được mà không đăng nhập mới được lưu.'),
+                                        ('Chế độ MP3?', 'Hình tĩnh bị bỏ qua. Để Tự động cho ảnh.'),
+                                        ('Có trộn Instagram?', 'Có. Tự động, một ZIP.')]},
+        '/wikimedia-downloader/': {'title': 'Trình tải Wikimedia: tệp hiện tại',
+                                   'desc': 'Tải tệp công khai hiện tại từ Wikimedia Commons và Wikipedia theo lô. '
+                                           'Tối đa 33 liên kết. Không gồm bản cũ hay danh mục.',
+                                   'h1': 'Trình tải Wikimedia cho <span class="m">các tệp hiện tại</span>',
+                                   'lead': 'Dán tệp công khai hiện tại từ Wikimedia Commons hoặc Wikipedia và lưu '
+                                           'trong một ZIP, tối đa 33 liên kết. Trang không lấy bản cũ, bài viết '
+                                           'hay cả danh mục.',
+                                   'crumb': 'Trình tải Wikimedia',
+                                   'tool': True,
+                                   'howto': [('Sao chép liên kết trang tệp',
+                                              'Mở trang tệp hiện tại trên Commons hoặc Wikipedia và sao chép địa '
+                                              'chỉ, không phải danh mục hay bài viết.'),
+                                             ('Dán tối đa 33 liên kết', 'Có thể trộn mạng khác. Để Tự động.'),
+                                             ('Tải ZIP', 'Nhấn Tải xuống. Tệp hiện tại của mỗi liên kết vào ZIP.')],
+                                   'sections': [['Tệp hiện tại, không phải lịch sử',
+                                                 'Trang này lưu đúng tệp công khai hiện tại mà trang tệp hiện khi '
+                                                 'chưa đăng nhập. Trang không lấy bản sửa cũ, và liên kết bài viết '
+                                                 'hoặc danh mục không duyệt bộ sưu tập. Hãy dán liên kết từng tệp '
+                                                 'bạn cần, tối đa 33 trên trang miễn phí.',
+                                                 'Hình thành ảnh; khi có video, Tự động có thể giữ nó thành tệp '
+                                                 'video.'],
+                                                ['Giấy phép và giới hạn',
+                                                 'Nhiều tệp Commons dùng giấy phép tự do, nhưng hãy đọc ghi công '
+                                                 'và điều kiện kèm theo. Trang này không làm thay bạn phần giấy '
+                                                 'phép. ZIP được tạo trong trình duyệt.',
+                                                 'Xem <a href="/how-to/wikimedia/">hướng dẫn Wikimedia hàng '
+                                                 'loạt</a>, <a href="/supported-sites/">các trang được hỗ '
+                                                 'trợ</a>.']],
+                                   'faq': [('Liên kết danh mục có lấy hết tệp không?',
+                                            'Không. Thêm liên kết trang của từng tệp bạn cần.'),
+                                           ('Bản cũ?',
+                                            'Không. Chỉ tệp hiện tại được lưu, không phải các bản sửa cũ.'),
+                                           ('Liên kết bài viết?',
+                                            'Bài viết không bị quét. Hãy dùng liên kết trang tệp.'),
+                                           ('Mạng khác?', 'Có. Tự động, một ZIP.')]}}}

@@ -827,7 +827,8 @@ LOCALE_META = {
     'tr': {'name': 'Türkçe', 'og': 'tr_TR', 'dir': 'ltr'},
     'ru': {'name': 'Русский', 'og': 'ru_RU', 'dir': 'ltr'},
     'hi': {'name': 'हिन्दी', 'og': 'hi_IN', 'dir': 'ltr'},
-    # vi, ar, ja, ko, pl, nl are added once their pages exist.
+    'vi': {'name': 'Tiếng Việt', 'og': 'vi_VN', 'dir': 'ltr'},
+    # ar, ja, ko, pl, nl are added once their pages exist.
 }
 
 
