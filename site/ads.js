@@ -6,13 +6,10 @@ if (window.BMD_ADS_ENABLED === false || window.BMD_ADS_ENABLED == null) {
   window.bmdPageBannerNames = function () { return []; };
 } else {
 /* Adsterra inline banners on the downloader pages only.
-   Free visitors, and Premium visitors who are over the monthly link cap, see the leaderboard and rectangle.
-   Premium visitors under the cap see the leaderboard only.
+   Every visitor sees the same banners: the leaderboard and the rectangle.
    The native unit is not used: it could redirect the visitor or open another tab on load.
-   Banner iframes may run their own scripts, but cannot open tabs, popups, or navigate the top page.
-   If the account request fails, the visitor is treated as free. */
+   Banner iframes may run their own scripts, but cannot open tabs, popups, or navigate the top page. */
 window.BMD_ADS = {
-  premiumAdRatio: 0.5,
   banners: {
     leaderDesktop: { key: "f4491afeec6ac93aa2b253fecfc5afa0", w: 728, h: 90, src: "https://bellnewyork.org/22/f4491afeec6ac93aa2b253fecfc5afa0" },
     leaderMobile: { key: "4bfcabe2c9060d9c0291d954c5f66afb", w: 320, h: 50, src: "https://bellnewyork.org/22/4bfcabe2c9060d9c0291d954c5f66afb" },
@@ -24,21 +21,14 @@ window.BMD_ADS = {
   }
 };
 
-window.bmdAdTier = "free";
-window.bmdAdAudience = "free";
+window.bmdAdAudience = "all";
 
-window.bmdSetAdAudience = function (account) {
-  var reduced = !!(account && account.signed_in && account.premium && !account.fair_use_reached);
-  window.bmdAdAudience = reduced ? "reduced" : "free";
-  window.bmdAdTier = reduced ? "premium" : "free";
-  if (document && document.documentElement && document.documentElement.classList) {
-    document.documentElement.classList.toggle("ads-fewer", reduced);
-  }
+window.bmdSetAdAudience = function () {
+  window.bmdAdAudience = "all";
   return window.bmdAdAudience;
 };
 
 window.bmdPageBannerNames = function () {
-  if (window.bmdAdAudience === "reduced") return ["banner-leader"];
   return ["banner-leader", "banner-rect"];
 };
 
@@ -91,38 +81,11 @@ window.bmdMountPageBanners = function () {
 };
 
 (function () {
-  var PRIMARY = "https://api.bulkmediadownloader.com";
-  var FALLBACK = "https://bulk-media-downloader-production.up.railway.app";
-  var override = "";
-  if (typeof URLSearchParams !== "undefined" && typeof location !== "undefined") {
-    override = new URLSearchParams(location.search).get("api") || "";
-  }
-  var api = String(override || window.BMD_API || PRIMARY).replace(/\/$/, "");
-  var settled = false;
-  function finish(account) {
-    if (settled) return;
-    settled = true;
-    window.bmdSetAdAudience(account);
+  function mount() {
     if (document.querySelector && document.querySelector("[data-ad='banner-leader']")) window.bmdMountPageBanners();
   }
-  function read(r) { return r.json().catch(function () { return null; }); }
-  if (typeof fetch !== "function") { finish(null); return; }
-  var timer = typeof setTimeout === "function" ? setTimeout(function () { finish(null); }, 2500) : 0;
-  function stopWait() { if (typeof clearTimeout === "function") clearTimeout(timer); }
-  fetch(api + "/api/account", { credentials: "include" })
-    .then(read)
-    .then(function (account) { stopWait(); finish(account); })
-    .catch(function (e) {
-      if (!override && api !== FALLBACK && e instanceof TypeError) {
-        fetch(FALLBACK + "/api/account", { credentials: "include" })
-          .then(read)
-          .then(function (account) { stopWait(); finish(account); })
-          .catch(function () { stopWait(); finish(null); });
-        return;
-      }
-      stopWait();
-      finish(null);
-    });
+  if (document.readyState === "loading" && document.addEventListener) document.addEventListener("DOMContentLoaded", mount);
+  else mount();
 })();
 
 }

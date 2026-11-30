@@ -34,7 +34,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'YouTube no es un solo archivo. Si la dirección es un vídeo dentro de '
                                            'una lista (sigue teniendo un id watch?v=), solo se guarda ese vídeo, '
                                            'no el resto. Para bajar varios de una lista, copie cada enlace y '
-                                           'añádalo en su fila, hasta 33 en la página gratuita.',
+                                           'añádalo en su fila, hasta 33 en esta página.',
                                            'Este sitio nunca inicia sesión en Google. No se pueden guardar vídeos '
                                            'privados, solo para miembros, películas compradas ni los que piden '
                                            '«iniciar sesión para confirmar la edad». Una retransmisión en directo '
@@ -44,7 +44,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'Abra el <a href="/youtube-downloader/">descargador de YouTube</a> o la '
                                            '<a href="/">página de inicio</a>. Pegue el primer enlace en el primer '
                                            'campo. Pulse Añadir enlace por cada dirección más, o pegue un bloque '
-                                           'en un campo: se separan en filas solas. La página gratuita admite 33 '
+                                           'en un campo: se separan en filas solas. Esta página admite 33 '
                                            'filas en un lote. Luego pulse Descargar una vez y no cierre la pestaña '
                                            'hasta que el navegador guarde un ZIP.',
                                            'Esa es la idea de un descargador en lote. Una página típica de '
@@ -53,8 +53,8 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'Shorts o una mezcla de YouTube y TikTok, la lista de este sitio es el '
                                            'camino más corto.'],
                                           ['Calidad, duración y Shorts',
-                                           'En la página gratuita el vídeo llega hasta 720p. El tope es el lado más corto, así que un vídeo horizontal puede ser 1280×720 y un Short vertical 720×1280. El sitio prefiere MP4 normales cuando YouTube los ofrece.',
-                                           'Una descarga gratuita se detiene a unos 10 minutos (600 segundos). Un vídeo más largo se rechaza en esa fila; el resto de la lista termina igual. Desde una dirección puede iniciar unos 120 enlaces por hora.',
+                                           'En esta página el vídeo llega hasta 720p. El tope es el lado más corto, así que un vídeo horizontal puede ser 1280×720 y un Short vertical 720×1280. El sitio prefiere MP4 normales cuando YouTube los ofrece.',
+                                           'Una descarga se detiene a unos 10 minutos (600 segundos). Un vídeo más largo se rechaza en esa fila; el resto de la lista termina igual. Desde una dirección puede iniciar unos 120 enlaces por hora.',
                                            'Elija Auto o Vídeo (MP4) para conservar la imagen. Elija Audio (MP3) '
                                            'para quedar solo con el sonido, a 192 kbps; vea <a '
                                            'href="/youtube-to-mp3/">YouTube a MP3</a>. Auto es la opción correcta '
@@ -81,9 +81,9 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'href="/limits/">límites</a>.']],
                              'faq': [('¿Un enlace de lista de reproducción descarga todos los vídeos?',
                                       'No. Si el enlace es un vídeo dentro de una lista, solo se guarda ese vídeo. '
-                                      'Copie cada vídeo que quiera, hasta 33 en la página gratuita.'),
+                                      'Copie cada vídeo que quiera, hasta 33 en esta página.'),
                                      ('¿Los Shorts se guardan en 720p?',
-                                      'Sí, hasta 720×1280 en la página gratuita, porque el tope es el lado más corto. '),
+                                      'Sí, hasta 720×1280 en esta página, porque el tope es el lado más corto. '),
                                      ('¿Puedo mezclar enlaces de TikTok o Instagram con YouTube?',
                                       'Sí. Un lote mezclado sigue produciendo un solo ZIP.'),
                                      ('¿Por qué falló un vídeo y los demás no?',
@@ -130,7 +130,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                              'La mayoría de las herramientas de Instagram toman un solo enlace y '
                                              'le devuelven un archivo. Si quiere veinte Reels y unas fotos, '
                                              'repetiría los mismos pasos una y otra vez. Aquí el trabajo es la '
-                                             'lista: hasta 33 filas en la página gratuita, un ZIP, y las filas que '
+                                             'lista: hasta 33 filas en esta página, un ZIP, y las filas que '
                                              'fallan no cancelan el resto.'],
                                             ['Mezclar Instagram con otras redes',
                                              'En el mismo lote puede añadir vídeos de YouTube, TikTok, Facebook u '
@@ -208,7 +208,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'Instagram u otras redes al mismo ZIP. Auto deja cada tipo de archivo en '
                                           'su sitio.'],
                                          ['Límites y fallos',
-                                          'En la página gratuita: 33 enlaces, vídeo hasta 720p y unos 10 minutos. Las Stories de TikTok no están admitidas. Una fila fallida queda en failures.txt; el resto termina.',
+                                          'En esta página: 33 enlaces, vídeo hasta 720p y unos 10 minutos. Las Stories de TikTok no están admitidas. Una fila fallida queda en failures.txt; el resto termina.',
                                           'Si un vídeo no está disponible sin iniciar sesión, esa fila falla. '
                                           'Reintente solo ese enlace tras comprobarlo en una ventana privada.'],
                                          ['En el teléfono y en el ordenador',
@@ -240,7 +240,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                      'No. El sitio no inicia sesión, así que las Stories se omiten.'),
                                     ('¿Puedo pasar muchos TikToks a MP3 a la vez?',
                                      'Sí. Elija Audio (MP3); el sonido se guarda a 192 kbps, hasta 33 enlaces en '
-                                     'la página gratuita.')]},
+                                     'esta página.')]},
         '/how-to/facebook/': {'title': 'Cómo descargar muchos vídeos de Facebook a la vez',
                               'desc': 'Descargue muchos vídeos o fotos públicos de Facebook a la vez. Pegue hasta '
                                       '33 enlaces, mezcle otras redes y guarde un ZIP.',
@@ -396,7 +396,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                'sections': [['Copiar un pin público',
                                              'Abra el pin y copie el enlace de esa página. Un tablero, un perfil o '
                                              'una búsqueda no se recorre: copie cada pin que quiera, hasta 33 en '
-                                             'la página gratuita. Si Pinterest pide iniciar sesión para ver el '
+                                             'esta página. Si Pinterest pide iniciar sesión para ver el '
                                              'pin, este sitio tampoco lo abrirá.'],
                                             ['Muchos pines en un trabajo',
                                              'Abra el <a href="/pinterest-downloader/">descargador de '
@@ -431,7 +431,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                              'Pinterest</a>, <a href="/troubleshooting/">errores de '
                                              'descarga</a>.']],
                                'faq': [('¿Puedo descargar un tablero entero con un enlace?',
-                                        'No. Añada el enlace de cada pin público, hasta 33 en la página gratuita.'),
+                                        'No. Añada el enlace de cada pin público, hasta 33 en esta página.'),
                                        ('¿Están admitidos los pines de vídeo?',
                                         'Sí. Se guardan como MP4 si deja Auto, o como MP3 si elige Audio.'),
                                        ('¿Puedo mezclar enlaces de Flickr o Imgur?',
@@ -790,7 +790,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'href="/wikimedia-downloader/">Wikimedia</a>, <a '
                                           'href="/terms/">términos</a>.']],
                             'faq': [('¿Un enlace de álbum descarga todas las fotos?',
-                                     'No. Añada el enlace de cada foto pública, hasta 33 en la página gratuita.'),
+                                     'No. Añada el enlace de cada foto pública, hasta 33 en esta página.'),
                                     ('¿Valen los enlaces cortos flic.kr?',
                                      'Sí, cuando apuntan a una foto pública.'),
                                     ('¿Puedo mezclar enlaces de Instagram o YouTube?',
@@ -826,7 +826,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'não é um arquivo só. Se o endereço é um vídeo dentro de uma playlist '
                                            '(ainda tem um id watch?v=), só esse vídeo é salvo, não o resto. Para '
                                            'baixar vários de uma playlist, copie cada link e acrescente numa '
-                                           'linha, até 33 na página gratuita.',
+                                           'linha, até 33 nesta página.',
                                            'Este site nunca entra no Google. Não dá para salvar vídeos privados, '
                                            'só para membros, filmes comprados nem os que pedem “entre para '
                                            'confirmar sua idade”. Uma transmissão ao vivo que ainda não terminou, '
@@ -835,7 +835,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'Abra o <a href="/youtube-downloader/">downloader do YouTube</a> ou a '
                                            '<a href="/">página inicial</a>. Cole o primeiro link no primeiro '
                                            'campo. Toque em Adicionar link para cada endereço a mais, ou cole um '
-                                           'bloco num campo: eles se separam em linhas sozinhos. A página gratuita '
+                                           'bloco num campo: eles se separam em linhas sozinhos. Esta página '
                                            'aceita 33 linhas num lote. Depois toque em Baixar uma vez e mantenha a '
                                            'aba aberta até o navegador salvar um ZIP.',
                                            'É essa a ideia de um downloader em lote. Uma página típica de “YouTube '
@@ -844,8 +844,8 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'ou uma mistura de YouTube e TikTok, a lista neste site é o caminho '
                                            'mais curto.'],
                                           ['Qualidade, duração e Shorts',
-                                           'Na página gratuita o vídeo vai até 720p. O teto é o lado mais curto, então um vídeo horizontal pode ser 1280×720 e um Short vertical 720×1280. O site prefere MP4 comuns quando o YouTube os oferece.',
-                                           'Um download gratuito para por volta de 10 minutos (600 segundos). Um vídeo mais longo é recusado nessa linha; o resto da lista termina do mesmo jeito. De um endereço você pode iniciar cerca de 120 links por hora.',
+                                           'Nesta página o vídeo vai até 720p. O teto é o lado mais curto, então um vídeo horizontal pode ser 1280×720 e um Short vertical 720×1280. O site prefere MP4 comuns quando o YouTube os oferece.',
+                                           'Um download para por volta de 10 minutos (600 segundos). Um vídeo mais longo é recusado nessa linha; o resto da lista termina do mesmo jeito. De um endereço você pode iniciar cerca de 120 links por hora.',
                                            'Escolha Auto ou Vídeo (MP4) para guardar a imagem. Escolha Áudio (MP3) '
                                            'para ficar só com o som, a 192 kbps; veja <a '
                                            'href="/youtube-to-mp3/">YouTube para MP3</a>. Auto é a escolha certa '
@@ -872,9 +872,9 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'href="/limits/">limites</a>.']],
                              'faq': [('Um link de playlist baixa todos os vídeos?',
                                       'Não. Se o link é um vídeo dentro de uma playlist, só esse vídeo é salvo. '
-                                      'Copie cada vídeo que você quiser, até 33 na página gratuita.'),
+                                      'Copie cada vídeo que você quiser, até 33 nesta página.'),
                                      ('Os Shorts são salvos em 720p?',
-                                      'Sim, até 720×1280 na página gratuita, porque o teto é o lado mais curto. '),
+                                      'Sim, até 720×1280 nesta página, porque o teto é o lado mais curto. '),
                                      ('Posso misturar links do TikTok ou do Instagram com YouTube?',
                                       'Sim. Um lote misturado ainda produz um único ZIP.'),
                                      ('Por que um vídeo falhou e os outros não?',
@@ -919,7 +919,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                              'A maioria das ferramentas de Instagram pega um link só e devolve um '
                                              'arquivo. Se você quer vinte Reels e algumas fotos, repetiria os '
                                              'mesmos passos o tempo todo. Aqui o trabalho é a lista: até 33 linhas '
-                                             'na página gratuita, um ZIP, e as linhas que falham não cancelam o '
+                                             'nesta página, um ZIP, e as linhas que falham não cancelam o '
                                              'resto.'],
                                             ['Misturar Instagram com outras redes',
                                              'No mesmo lote você pode acrescentar vídeos do YouTube, TikTok, '
@@ -995,7 +995,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'Você pode acrescentar YouTube, Instagram ou outras redes no mesmo ZIP. '
                                           'O Auto deixa cada tipo de arquivo no lugar.'],
                                          ['Limites e falhas',
-                                          'Na página gratuita: 33 links, vídeo até 720p e cerca de 10 minutos. Stories do TikTok não são suportados. Uma linha com erro fica no failures.txt; o resto termina.',
+                                          'Nesta página: 33 links, vídeo até 720p e cerca de 10 minutos. Stories do TikTok não são suportados. Uma linha com erro fica no failures.txt; o resto termina.',
                                           'Se um vídeo não estiver disponível sem login, essa linha falha. Tente '
                                           'de novo só esse link depois de conferi-lo numa janela anônima.'],
                                          ['No telefone e no computador',
@@ -1025,8 +1025,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                     ('Posso baixar Stories do TikTok?',
                                      'Não. O site não faz login, então as Stories são puladas.'),
                                     ('Posso passar muitos TikToks para MP3 de uma vez?',
-                                     'Sim. Escolha Audio (MP3); o som é salvo a 192 kbps, até 33 links na página '
-                                     'gratuita.')]},
+                                     'Sim. Escolha Audio (MP3); o som é salvo a 192 kbps, até 33 links nesta página.')]},
         '/how-to/facebook/': {'title': 'Como baixar muitos vídeos do Facebook de uma vez',
                               'desc': 'Baixe muitos vídeos ou fotos públicos do Facebook de uma vez. Cole até 33 '
                                       'links, misture outras redes e salve um ZIP.',
@@ -1175,10 +1174,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'Deixe Auto. Toque em Baixar e mantenha a aba aberta até o navegador '
                                           'salvar o ZIP.')],
                                'sections': [['Copiar um pin público',
-                                             'Abra o pin e copie o link dessa página. Um board, um perfil ou uma '
-                                             'busca não é percorrido: copie cada pin que você quiser, até 33 na '
-                                             'página gratuita. Se o Pinterest pedir login para ver o pin, este '
-                                             'site também não o abrirá.'],
+                                             'Abra o pin e copie o link dessa página. Um board, um perfil ou uma busca não é percorrido: copie cada pin que você quiser, até 33 nesta página. Se o Pinterest pedir login para ver o pin, este site também não o abrirá.'],
                                             ['Muitos pins num trabalho',
                                              'Abra o <a href="/pinterest-downloader/">downloader do Pinterest</a> '
                                              'ou a <a href="/">página inicial</a>, cole a lista e toque em Baixar '
@@ -1208,7 +1204,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                              'Pinterest</a>, <a href="/pinterest-video-downloader/">vídeos do '
                                              'Pinterest</a>, <a href="/troubleshooting/">erros de download</a>.']],
                                'faq': [('Posso baixar um board inteiro com um link?',
-                                        'Não. Adicione o link de cada pin público, até 33 na página gratuita.'),
+                                        'Não. Adicione o link de cada pin público, até 33 nesta página.'),
                                        ('Pins de vídeo são suportados?',
                                         'Sim. São salvos como MP4 se você deixar Auto, ou como MP3 se escolher '
                                         'Audio.'),
@@ -1555,7 +1551,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'href="/wikimedia-downloader/">Wikimedia</a>, <a '
                                           'href="/terms/">termos</a>.']],
                             'faq': [('Um link de álbum baixa todas as fotos?',
-                                     'Não. Adicione o link de cada foto pública, até 33 na página gratuita.'),
+                                     'Não. Adicione o link de cada foto pública, até 33 nesta página.'),
                                     ('Os links curtos flic.kr valem?',
                                      'Sim, quando apontam para uma foto pública.'),
                                     ('Posso misturar links do Instagram ou do YouTube?',
@@ -1588,12 +1584,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'des Shorts verticaux dans la même liste. Un lien d’intégration '
                                            'youtube-nocookie.com qui pointe encore vers une vidéo publique est '
                                            'aussi accepté.',
-                                           'Un lien qui ouvre une playlist, une chaîne ou la page d’accueil '
-                                           'YouTube n’est pas un fichier unique. Si l’adresse est une vidéo dans '
-                                           'une playlist (elle a encore un identifiant watch?v=), seule cette '
-                                           'vidéo est enregistrée, pas le reste. Pour en télécharger plusieurs, '
-                                           'copiez chaque lien et ajoutez-le sur sa ligne, jusqu’à 33 sur la page '
-                                           'gratuite.',
+                                           'Un lien qui ouvre une playlist, une chaîne ou la page d’accueil YouTube n’est pas un fichier unique. Si l’adresse est une vidéo dans une playlist (elle a encore un identifiant watch?v=), seule cette vidéo est enregistrée, pas le reste. Pour en télécharger plusieurs, copiez chaque lien et ajoutez-le sur sa ligne, jusqu’à 33 sur cette page.',
                                            'Ce site ne se connecte jamais à Google. Les vidéos privées, réservées '
                                            'aux membres, les films achetés et celles qui demandent de « se '
                                            'connecter pour confirmer votre âge » ne peuvent pas être enregistrées. '
@@ -1604,7 +1595,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'la <a href="/">page d’accueil</a>. Collez le premier lien dans le '
                                            'premier champ. Appuyez sur Ajouter un lien pour chaque adresse de '
                                            'plus, ou collez un bloc dans un champ : ils se séparent tout seuls en '
-                                           'lignes. La page gratuite accepte 33 lignes dans un lot. Puis appuyez '
+                                           'lignes. Cette page accepte 33 lignes dans un lot. Puis appuyez '
                                            'une fois sur Télécharger et laissez l’onglet ouvert jusqu’à ce que le '
                                            'navigateur enregistre un ZIP.',
                                            'C’est le principe d’un téléchargeur par lots. Une page typique « '
@@ -1613,8 +1604,8 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'Shorts ou un mélange YouTube et TikTok, la liste de ce site est le '
                                            'chemin le plus court.'],
                                           ['Qualité, durée et Shorts',
-                                           'Sur la page gratuite, la vidéo s’arrête à 720p. Le plafond porte sur le petit côté, donc une vidéo horizontale peut faire 1280×720 et un Short vertical 720×1280. Le site préfère des MP4 ordinaires lorsque YouTube les propose.',
-                                           'Un téléchargement gratuit s’arrête vers 10 minutes (600 secondes). Une vidéo plus longue est refusée sur cette ligne ; le reste de la liste se termine quand même. Depuis une adresse, vous pouvez lancer environ 120 liens par heure.',
+                                           'Sur cette page, la vidéo s’arrête à 720p. Le plafond porte sur le petit côté, donc une vidéo horizontale peut faire 1280×720 et un Short vertical 720×1280. Le site préfère des MP4 ordinaires lorsque YouTube les propose.',
+                                           'Un téléchargement s’arrête vers 10 minutes (600 secondes). Une vidéo plus longue est refusée sur cette ligne ; le reste de la liste se termine quand même. Depuis une adresse, vous pouvez lancer environ 120 liens par heure.',
                                            'Choisissez Auto ou Vidéo (MP4) pour garder l’image. Choisissez Audio '
                                            '(MP3) pour ne garder que le son, à 192 kbps ; voir <a '
                                            'href="/youtube-to-mp3/">YouTube vers MP3</a>. Auto est le bon choix si '
@@ -1642,9 +1633,9 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'href="/limits/">limites</a>.']],
                              'faq': [('Un lien de playlist télécharge-t-il toutes les vidéos ?',
                                       'Non. Si le lien est une vidéo dans une playlist, seule cette vidéo est '
-                                      'enregistrée. Copiez chaque vidéo voulue, jusqu’à 33 sur la page gratuite.'),
+                                      'enregistrée. Copiez chaque vidéo voulue, jusqu’à 33 sur cette page.'),
                                      ('Les Shorts sont-ils enregistrés en 720p ?',
-                                      'Oui, jusqu’à 720×1280 sur la page gratuite, car le plafond porte sur le petit côté. '),
+                                      'Oui, jusqu’à 720×1280 sur cette page, car le plafond porte sur le petit côté. '),
                                      ('Puis-je mélanger des liens TikTok ou Instagram avec YouTube ?',
                                       'Oui. Un lot mélangé produit toujours un seul ZIP.'),
                                      ('Pourquoi une vidéo a-t-elle échoué et pas les autres ?',
@@ -1692,7 +1683,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                              'La plupart des outils Instagram prennent un seul lien et vous '
                                              'rendent un fichier. Pour vingt Reels et quelques photos, vous '
                                              'répéteriez les mêmes gestes. Ici, le travail c’est la liste : '
-                                             'jusqu’à 33 lignes sur la page gratuite, un ZIP, et les lignes en '
+                                             'jusqu’à 33 lignes sur cette page, un ZIP, et les lignes en '
                                              'échec n’annulent pas le reste.'],
                                             ['Mélanger Instagram avec d’autres réseaux',
                                              'Dans le même lot, vous pouvez ajouter des vidéos YouTube, TikTok, '
@@ -1773,7 +1764,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'YouTube, Instagram ou d’autres réseaux dans le même ZIP. Auto laisse '
                                           'chaque type de fichier à sa place.'],
                                          ['Limites et échecs',
-                                          'Sur la page gratuite : 33 liens, vidéo jusqu’en 720p et environ 10 minutes. Les Stories TikTok ne sont pas prises en charge. Une ligne en échec est écrite dans failures.txt ; le reste se termine.',
+                                          'Sur cette page : 33 liens, vidéo jusqu’en 720p et environ 10 minutes. Les Stories TikTok ne sont pas prises en charge. Une ligne en échec est écrite dans failures.txt ; le reste se termine.',
                                           'Si une vidéo n’est pas disponible sans connexion, cette ligne échoue. '
                                           'Réessayez seulement ce lien après l’avoir vérifié dans une fenêtre de '
                                           'navigation privée.'],
@@ -1807,7 +1798,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                      'Non. Le site ne se connecte pas, donc les Stories sont ignorées.'),
                                     ('Puis-je convertir plusieurs TikTok en MP3 à la fois ?',
                                      'Oui. Choisissez Audio (MP3) ; le son est enregistré à 192 kbps, jusqu’à 33 '
-                                     'liens sur la page gratuite.')]},
+                                     'liens sur cette page.')]},
         '/how-to/facebook/': {'title': 'Comment télécharger plusieurs vidéos Facebook à la fois',
                               'desc': 'Téléchargez plusieurs vidéos ou photos Facebook publiques à la fois. Collez '
                                       'jusqu’à 33 liens, mélangez d’autres réseaux et enregistrez un ZIP.',
@@ -1968,7 +1959,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                'sections': [['Copier une épingle publique',
                                              'Ouvrez l’épingle et copiez le lien de cette page. Un tableau, un '
                                              'profil ou une recherche n’est pas parcouru : copiez chaque épingle '
-                                             'voulue, jusqu’à 33 sur la page gratuite. Si Pinterest demande une '
+                                             'voulue, jusqu’à 33 sur cette page. Si Pinterest demande une '
                                              'connexion pour voir l’épingle, ce site ne l’ouvrira pas non plus.'],
                                             ['Plusieurs épingles dans un travail',
                                              'Ouvrez le <a href="/pinterest-downloader/">téléchargeur '
@@ -2005,8 +1996,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                              'Pinterest</a>, <a href="/troubleshooting/">erreurs de '
                                              'téléchargement</a>.']],
                                'faq': [('Puis-je télécharger un tableau entier avec un lien ?',
-                                        'Non. Ajoutez le lien de chaque épingle publique, jusqu’à 33 sur la page '
-                                        'gratuite.'),
+                                        'Non. Ajoutez le lien de chaque épingle publique, jusqu’à 33 sur cette page.'),
                                        ('Les épingles vidéo sont-elles prises en charge ?',
                                         'Oui. Elles sont enregistrées en MP4 si vous laissez Auto, ou en MP3 si '
                                         'vous choisissez Audio.'),
@@ -2389,8 +2379,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'href="/wikimedia-downloader/">Wikimedia</a>, <a '
                                           'href="/terms/">conditions</a>.']],
                             'faq': [('Un lien d’album télécharge-t-il toutes les photos ?',
-                                     'Non. Ajoutez le lien de chaque photo publique, jusqu’à 33 sur la page '
-                                     'gratuite.'),
+                                     'Non. Ajoutez le lien de chaque photo publique, jusqu’à 33 sur cette page.'),
                                     ('Les liens courts flic.kr fonctionnent-ils ?',
                                      'Oui, lorsqu’ils pointent vers une photo publique.'),
                                     ('Puis-je mélanger des liens Instagram ou YouTube ?',
@@ -2429,7 +2418,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'einer Playlist (sie hat weiter eine watch?v=-ID), wird nur dieses '
                                            'Video gespeichert, nicht der Rest. Für mehrere Videos aus einer '
                                            'Playlist kopieren Sie jeden Link in eine eigene Zeile, bis zu 33 auf '
-                                           'der kostenlosen Seite.',
+                                           'dieser Seite.',
                                            'Diese Seite meldet sich nie bei Google an. Private Videos, '
                                            'Mitglieder-Videos, gekaufte Filme und altersbeschränkte Videos mit '
                                            '„Anmelden, um das Alter zu bestätigen“ können nicht gespeichert '
@@ -2440,7 +2429,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'oder die <a href="/">Startseite</a>. Fügen Sie den ersten Link in das '
                                            'erste Feld ein. Tippen Sie für jede weitere Adresse auf Link '
                                            'hinzufügen, oder fügen Sie einen Block in ein Feld ein — er teilt sich '
-                                           'selbst in Zeilen. Die kostenlose Seite erlaubt 33 Zeilen in einem '
+                                           'selbst in Zeilen. Diese Seite erlaubt 33 Zeilen in einem '
                                            'Auftrag. Tippen Sie dann einmal auf Herunterladen und lassen Sie den '
                                            'Tab offen, bis der Browser eine ZIP speichert.',
                                            'Das ist der Sinn eines Sammel-Downloaders. Eine typische „YouTube zu '
@@ -2449,8 +2438,8 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'oder eine Mischung aus YouTube und TikTok ist die Liste auf dieser '
                                            'Seite der kürzere Weg.'],
                                           ['Qualität, Dauer und Shorts',
-                                           'Auf der kostenlosen Seite endet Video bei 720p. Die Kappe gilt für die kürzere Seite, daher kann ein Querformat 1280×720 und ein Hochformat-Short 720×1280 sein. Die Seite bevorzugt gewöhnliche MP4-Dateien, wenn YouTube sie anbietet.',
-                                           'Ein kostenloser Download stoppt bei etwa 10 Minuten (600 Sekunden). Ein längeres Video wird in dieser Zeile abgelehnt; der Rest der Liste wird trotzdem fertig. Von einer Adresse aus können Sie etwa 120 Links pro Stunde starten.',
+                                           'Auf dieser Seite endet Video bei 720p. Die Kappe gilt für die kürzere Seite, daher kann ein Querformat 1280×720 und ein Hochformat-Short 720×1280 sein. Die Seite bevorzugt gewöhnliche MP4-Dateien, wenn YouTube sie anbietet.',
+                                           'Ein Download stoppt bei etwa 10 Minuten (600 Sekunden). Ein längeres Video wird in dieser Zeile abgelehnt; der Rest der Liste wird trotzdem fertig. Von einer Adresse aus können Sie etwa 120 Links pro Stunde starten.',
                                            'Wählen Sie Auto oder Video (MP4), um das Bild zu behalten. Wählen Sie '
                                            'Audio (MP3), um nur den Ton zu behalten, mit 192 kbps; siehe <a '
                                            'href="/youtube-to-mp3/">YouTube zu MP3</a>. Auto ist die richtige '
@@ -2479,9 +2468,9 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                              'faq': [('Lädt ein Playlist-Link jedes Video herunter?',
                                       'Nein. Ist der Link ein Video in einer Playlist, wird nur dieses Video '
                                       'gespeichert. Kopieren Sie jedes gewünschte Video, bis zu 33 auf der '
-                                      'kostenlosen Seite.'),
+                                      'dieser Seite.'),
                                      ('Werden Shorts in 720p gespeichert?',
-                                      'Ja, bis zu 720×1280 auf der kostenlosen Seite, weil die Kappe auf der kürzeren Seite liegt. '),
+                                      'Ja, bis zu 720×1280 auf dieser Seite, weil die Kappe auf der kürzeren Seite liegt. '),
                                      ('Kann ich TikTok- oder Instagram-Links mit YouTube mischen?',
                                       'Ja. Ein gemischter Auftrag erzeugt trotzdem eine ZIP.'),
                                      ('Warum ist ein Video gescheitert, die anderen nicht?',
@@ -2533,7 +2522,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                              'Die meisten Instagram-Tools nehmen einen einzelnen Link und geben '
                                              'eine Datei zurück. Für zwanzig Reels und ein paar Fotos würden Sie '
                                              'dieselben Schritte immer wiederholen. Hier ist die Liste die '
-                                             'Aufgabe: bis zu 33 Zeilen auf der kostenlosen Seite, eine ZIP, und '
+                                             'Aufgabe: bis zu 33 Zeilen auf dieser Seite, eine ZIP, und '
                                              'fehlgeschlagene Zeilen brechen den Rest nicht ab.'],
                                             ['Instagram mit anderen Netzen mischen',
                                              'Im selben Auftrag können Sie YouTube-, TikTok-, Facebook- oder '
@@ -2616,7 +2605,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'oder andere Netze in dieselbe ZIP aufnehmen. Auto behält jeden Dateityp '
                                           'bei.'],
                                          ['Limits und Fehler',
-                                          'Auf der kostenlosen Seite: 33 Links, Video bis 720p und etwa 10 Minuten. TikTok-Stories werden nicht unterstützt. Eine fehlgeschlagene Zeile steht in failures.txt; der Rest wird fertig.',
+                                          'Auf dieser Seite: 33 Links, Video bis 720p und etwa 10 Minuten. TikTok-Stories werden nicht unterstützt. Eine fehlgeschlagene Zeile steht in failures.txt; der Rest wird fertig.',
                                           'Wenn ein Video ohne Anmeldung nicht verfügbar ist, scheitert diese '
                                           'Zeile. Versuchen Sie nur diesen Link erneut, nachdem Sie ihn in einem '
                                           'privaten Fenster geprüft haben.'],
@@ -2650,7 +2639,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                      'Nein. Die Seite meldet sich nicht an, deshalb werden Stories übersprungen.'),
                                     ('Kann ich viele TikToks auf einmal als MP3 speichern?',
                                      'Ja. Wählen Sie Audio (MP3); der Ton wird mit 192 kbps gespeichert, bis zu 33 '
-                                     'Links auf der kostenlosen Seite.')]},
+                                     'Links auf dieser Seite.')]},
         '/how-to/facebook/': {'title': 'Viele Facebook-Videos auf einmal herunterladen',
                               'desc': 'Laden Sie viele öffentliche Facebook-Videos oder Fotos auf einmal herunter. '
                                       'Bis zu 33 Links, gemischte Netze und eine ZIP.',
@@ -2814,7 +2803,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                'sections': [['Einen öffentlichen Pin kopieren',
                                              'Öffnen Sie den Pin und kopieren Sie den Link dieser Seite. Ein '
                                              'Board, ein Profil oder eine Suche wird nicht durchlaufen: Kopieren '
-                                             'Sie jeden gewünschten Pin, bis zu 33 auf der kostenlosen Seite. Wenn '
+                                             'Sie jeden gewünschten Pin, bis zu 33 auf dieser Seite. Wenn '
                                              'Pinterest eine Anmeldung verlangt, um den Pin zu sehen, öffnet diese '
                                              'Seite ihn ebenfalls nicht.'],
                                             ['Viele Pins in einem Auftrag',
@@ -2854,7 +2843,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                              'href="/troubleshooting/">Download-Fehler</a>.']],
                                'faq': [('Kann ich ein ganzes Board mit einem Link laden?',
                                         'Nein. Fügen Sie den Link jedes öffentlichen Pins hinzu, bis zu 33 auf der '
-                                        'kostenlosen Seite.'),
+                                        'dieser Seite.'),
                                        ('Werden Video-Pins unterstützt?',
                                         'Ja. Sie werden als MP4 gespeichert, wenn Sie Auto lassen, oder als MP3, '
                                         'wenn Sie Audio wählen.'),
@@ -3141,7 +3130,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'kurze flic.kr-Adressen gelten, wenn sie auf ein öffentliches Foto '
                                           'zeigen. Ein Photostream, ein Album oder ein Profil wird nicht '
                                           'durchlaufen: Kopieren Sie jedes gewünschte Foto, bis zu 33 auf der '
-                                          'kostenlosen Seite.'],
+                                          'dieser Seite.'],
                                          ['Viele Fotos in einem Auftrag',
                                           'Öffnen Sie den <a href="/flickr-downloader/">Flickr-Downloader</a> oder '
                                           'die <a href="/">Startseite</a>, fügen Sie die Liste ein und tippen Sie '
@@ -3288,7 +3277,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'singolo file. Se l’indirizzo è un video dentro una playlist (ha ancora '
                                            'un ID watch?v=), viene salvato solo quel video, non il resto. Per più '
                                            'video di una playlist copia ogni link in una riga a sé, fino a 33 '
-                                           'nella versione gratuita.',
+                                           'su questo sito.',
                                            'Il sito non accede mai a Google. Video privati, per i membri, film '
                                            'acquistati e video con limite di età che chiedono “Accedi per '
                                            'confermare la tua età” non si possono salvare. Una diretta non ancora '
@@ -3297,15 +3286,15 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'Apri il <a href="/youtube-downloader/">downloader di YouTube</a> o la '
                                            '<a href="/">home</a>. Incolla il primo link nel primo campo. Tocca '
                                            'Aggiungi link per ogni indirizzo in più, oppure incolla un blocco in '
-                                           'un campo: si divide da solo in righe. La versione gratuita permette 33 '
+                                           'un campo: si divide da solo in righe. Questo sito permette 33 '
                                            'righe in un lavoro. Poi tocca una volta Scarica e lascia la scheda '
                                            'aperta finché il browser non salva lo ZIP.',
                                            'È questo il senso di un downloader in blocco. Una tipica pagina '
                                            '“YouTube in MP4” prende un indirizzo, restituisce un file e ti fa '
                                            'ricominciare da capo per il successivo.'],
                                           ['Qualità, durata e Shorts',
-                                           'Nella versione gratuita il video arriva fino a 720p. Il limite vale per il lato più corto, quindi un video orizzontale può essere 1280×720 e uno Short verticale 720×1280. Il sito preferisce normali file MP4 quando YouTube li offre.',
-                                           'Un download gratuito si ferma a circa 10 minuti (600 secondi). Un video più lungo viene rifiutato in quella riga; il resto dell’elenco finisce lo stesso. Da un indirizzo puoi avviare circa 120 link all’ora. '],
+                                           'Su questo sito il video arriva fino a 720p. Il limite vale per il lato più corto, quindi un video orizzontale può essere 1280×720 e uno Short verticale 720×1280. Il sito preferisce normali file MP4 quando YouTube li offre.',
+                                           'Un download si ferma a circa 10 minuti (600 secondi). Un video più lungo viene rifiutato in quella riga; il resto dell’elenco finisce lo stesso. Da un indirizzo puoi avviare circa 120 link all’ora. '],
                                           ['Mescolare YouTube con altre reti',
                                            'Puoi combinare link di YouTube nello stesso lavoro con Reel pubblici '
                                            'di Instagram, video di TikTok, Facebook, post di X, clip di Reddit, '
@@ -3327,9 +3316,9 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'href="/limits/">limiti</a>.']],
                              'faq': [('Un link di playlist scarica tutti i video?',
                                       'No. Se il link è un video in una playlist, viene salvato solo quel video. '
-                                      'Copia ogni video che vuoi, fino a 33 nella versione gratuita.'),
+                                      'Copia ogni video che vuoi, fino a 33 su questo sito.'),
                                      ('Gli Shorts vengono salvati in 720p?',
-                                      'Sì, fino a 720×1280 nella versione gratuita, perché il limite vale per il lato più corto. '),
+                                      'Sì, fino a 720×1280 su questo sito, perché il limite vale per il lato più corto. '),
                                      ('Posso mescolare link di TikTok o Instagram con YouTube?',
                                       'Sì. Un lavoro misto produce comunque un solo ZIP.'),
                                      ('Perché un video è fallito e gli altri no?',
@@ -3375,7 +3364,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                              'La maggior parte degli strumenti per Instagram prende un solo link e '
                                              'restituisce un file. Per venti Reel e qualche foto ripeteresti '
                                              'sempre gli stessi passi. Qui il lavoro è l’elenco: fino a 33 righe '
-                                             'nella versione gratuita, un solo ZIP, e le righe fallite non '
+                                             'su questo sito, un solo ZIP, e le righe fallite non '
                                              'interrompono il resto.'],
                                             ['Mescolare Instagram con altre reti',
                                              'Nello stesso lavoro puoi aggiungere video di YouTube, TikTok, '
@@ -3451,7 +3440,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'in MP3</a>. Puoi aggiungere YouTube, Instagram o altre reti nello '
                                           'stesso ZIP. Auto mantiene ogni tipo di file.'],
                                          ['Limiti ed errori',
-                                          'Nella versione gratuita: 33 link, video fino a 720p e circa 10 minuti. Le Storie di TikTok non sono supportate. Una riga fallita finisce in failures.txt; il resto viene completato. Se un video non è disponibile senza accesso, quella riga fallisce. Riprova solo quel link dopo averlo controllato in una finestra privata.'],
+                                          'Su questo sito: 33 link, video fino a 720p e circa 10 minuti. Le Storie di TikTok non sono supportate. Una riga fallita finisce in failures.txt; il resto viene completato. Se un video non è disponibile senza accesso, quella riga fallisce. Riprova solo quel link dopo averlo controllato in una finestra privata.'],
                                          ['Sul telefono e sul computer',
                                           'Sul telefono usa Condividi e Copia link. Sul computer copia l’indirizzo '
                                           'di tiktok.com. Non serve nessuna estensione. Lascia la scheda aperta '
@@ -3480,7 +3469,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                      'No. Il sito non accede, quindi le Storie vengono saltate.'),
                                     ('Posso salvare tanti TikTok in MP3 in una volta?',
                                      'Sì. Scegli Audio (MP3); l’audio viene salvato a 192 kbps, fino a 33 link '
-                                     'nella versione gratuita.')]},
+                                     'su questo sito.')]},
         '/how-to/facebook/': {'title': 'Scaricare molti video di Facebook in una volta',
                               'desc': 'Scarica molti video o foto pubblici di Facebook in una volta. Fino a 33 '
                                       'link, reti miste e un solo ZIP.',
@@ -3632,7 +3621,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                'sections': [['Copiare un Pin pubblico',
                                              'Apri il Pin e copia il link di quella pagina. Una bacheca, un '
                                              'profilo o una ricerca non vengono esplorati: copia ogni Pin che '
-                                             'vuoi, fino a 33 nella versione gratuita. Se Pinterest chiede di '
+                                             'vuoi, fino a 33 su questo sito. Se Pinterest chiede di '
                                              'accedere per vedere il Pin, nemmeno questo sito lo apre.'],
                                             ['Tanti Pin in un solo lavoro',
                                              'Apri il <a href="/pinterest-downloader/">downloader di Pinterest</a> '
@@ -3664,8 +3653,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                              'Pinterest</a>, <a href="/pinterest-video-downloader/">video di '
                                              'Pinterest</a>, <a href="/troubleshooting/">errori di download</a>.']],
                                'faq': [('Posso scaricare un’intera bacheca con un link?',
-                                        'No. Aggiungi il link di ogni Pin pubblico, fino a 33 nella versione '
-                                        'gratuita.'),
+                                        'No. Aggiungi il link di ogni Pin pubblico, fino a 33 su questo sito.'),
                                        ('I Pin video sono supportati?',
                                         'Sì. Vengono salvati come MP4 se lasci Auto, o come MP3 se scegli Audio.'),
                                        ('Posso mescolare link di Flickr o Imgur?',
@@ -3928,7 +3916,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'Apri la pagina della foto e copia il link. Valgono gli indirizzi '
                                           'flickr.com e i link brevi flic.kr, se puntano a una foto pubblica. Un '
                                           'photostream, un album o un profilo non viene esplorato: copia ogni foto '
-                                          'che vuoi, fino a 33 nella versione gratuita.'],
+                                          'che vuoi, fino a 33 su questo sito.'],
                                          ['Tante foto in un solo lavoro',
                                           'Apri il <a href="/flickr-downloader/">downloader di Flickr</a> o la <a '
                                           'href="/">home</a>, incolla l’elenco e tocca una volta Scarica. Auto '
@@ -4066,7 +4054,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'berkas. Jika alamatnya adalah video di dalam playlist (masih punya ID '
                                            'watch?v=), hanya video itu yang disimpan, bukan sisanya. Untuk '
                                            'beberapa video dari satu playlist, salin setiap tautan ke baris '
-                                           'sendiri, hingga 33 di versi gratis.',
+                                           'sendiri, hingga 33 di situs ini.',
                                            'Situs ini tidak pernah masuk ke Google. Video pribadi, video anggota, '
                                            'film yang dibeli, dan video batasan usia yang meminta “Masuk untuk '
                                            'mengonfirmasi usia” tidak bisa disimpan. Siaran langsung yang belum '
@@ -4075,15 +4063,15 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'Buka <a href="/youtube-downloader/">pengunduh YouTube</a> atau <a '
                                            'href="/">beranda</a>. Tempel tautan pertama di kolom pertama. Ketuk '
                                            'Tambah tautan untuk setiap alamat berikutnya, atau tempel satu blok ke '
-                                           'satu kolom — blok itu membagi diri menjadi baris. Versi gratis '
+                                           'satu kolom — blok itu membagi diri menjadi baris. Situs ini '
                                            'memungkinkan 33 baris dalam satu pekerjaan. Lalu ketuk Unduh sekali '
                                            'dan biarkan tab terbuka sampai peramban menyimpan ZIP.',
                                            'Itulah arti pengunduh massal. Halaman “YouTube ke MP4” yang biasa '
                                            'menerima satu alamat, memberi satu berkas, lalu meminta Anda mulai '
                                            'lagi dari awal.'],
                                           ['Kualitas, durasi, dan Shorts',
-                                           'Di versi gratis, video berhenti di 720p. Batas berlaku pada sisi yang lebih pendek, jadi video horizontal bisa 1280×720 dan Short vertikal 720×1280. Situs ini lebih memilih berkas MP4 biasa jika YouTube menyediakannya.',
-                                           'Unduhan gratis berhenti sekitar 10 menit (600 detik). Video yang lebih panjang ditolak di baris itu; sisa daftar tetap selesai. Dari satu alamat Anda dapat memulai sekitar 120 tautan per jam. '],
+                                           'Di situs ini, video berhenti di 720p. Batas berlaku pada sisi yang lebih pendek, jadi video horizontal bisa 1280×720 dan Short vertikal 720×1280. Situs ini lebih memilih berkas MP4 biasa jika YouTube menyediakannya.',
+                                           'Unduhan berhenti sekitar 10 menit (600 detik). Video yang lebih panjang ditolak di baris itu; sisa daftar tetap selesai. Dari satu alamat Anda dapat memulai sekitar 120 tautan per jam. '],
                                           ['Mencampur YouTube dengan jaringan lain',
                                            'Anda dapat menggabungkan tautan YouTube dalam pekerjaan yang sama '
                                            'dengan Reel Instagram publik, video TikTok, Facebook, kiriman X, klip '
@@ -4104,11 +4092,9 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'href="/troubleshooting/">kesalahan unduhan</a>, <a '
                                            'href="/limits/">batas</a>.']],
                              'faq': [('Apakah tautan playlist mengunduh setiap video?',
-                                      'Tidak. Jika tautannya adalah video dalam playlist, hanya video itu yang '
-                                      'disimpan. Salin setiap video yang Anda inginkan, hingga 33 di versi '
-                                      'gratis.'),
+                                      'Tidak. Jika tautannya adalah video dalam playlist, hanya video itu yang disimpan. Salin setiap video yang Anda inginkan, hingga 33 di situs ini.'),
                                      ('Apakah Shorts disimpan dalam 720p?',
-                                      'Ya, hingga 720×1280 di versi gratis, karena batas ada di sisi yang lebih pendek. '),
+                                      'Ya, hingga 720×1280 di situs ini, karena batas ada di sisi yang lebih pendek. '),
                                      ('Bolehkah saya mencampur tautan TikTok atau Instagram dengan YouTube?',
                                       'Ya. Pekerjaan campuran tetap menghasilkan satu ZIP.'),
                                      ('Mengapa satu video gagal, yang lain tidak?',
@@ -4153,7 +4139,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                              'Sebagian besar alat Instagram menerima satu tautan dan mengembalikan '
                                              'satu berkas. Untuk dua puluh Reel dan beberapa foto, Anda akan '
                                              'mengulang langkah yang sama. Di sini tugasnya adalah daftar: hingga '
-                                             '33 baris di versi gratis, satu ZIP, dan baris yang gagal tidak '
+                                             '33 baris di situs ini, satu ZIP, dan baris yang gagal tidak '
                                              'membatalkan sisanya.'],
                                             ['Mencampur Instagram dengan jaringan lain',
                                              'Dalam pekerjaan yang sama Anda dapat menambahkan video YouTube, '
@@ -4229,7 +4215,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'YouTube, Instagram, atau jaringan lain ke ZIP yang sama. Otomatis '
                                           'mempertahankan setiap jenis berkas.'],
                                          ['Batas dan kesalahan',
-                                          'Di versi gratis: 33 tautan, video hingga 720p, dan sekitar 10 menit. Stories TikTok tidak didukung. Baris yang gagal masuk ke failures.txt; sisanya selesai. Jika video tidak tersedia tanpa masuk, baris itu gagal. Coba lagi hanya tautan itu setelah memeriksanya di jendela pribadi.'],
+                                          'Di situs ini: 33 tautan, video hingga 720p, dan sekitar 10 menit. Stories TikTok tidak didukung. Baris yang gagal masuk ke failures.txt; sisanya selesai. Jika video tidak tersedia tanpa masuk, baris itu gagal. Coba lagi hanya tautan itu setelah memeriksanya di jendela pribadi.'],
                                          ['Di telepon dan di komputer',
                                           'Di telepon, gunakan Bagikan dan Salin tautan. Di komputer, salin alamat '
                                           'tiktok.com. Tidak perlu ekstensi. Biarkan tab terbuka sampai peramban '
@@ -4258,7 +4244,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                      'Tidak. Situs ini tidak masuk, jadi Stories dilewati.'),
                                     ('Bisakah saya menyimpan banyak TikTok sebagai MP3 sekaligus?',
                                      'Ya. Pilih Audio (MP3); suara disimpan pada 192 kbps, hingga 33 tautan di '
-                                     'versi gratis.')]},
+                                     'situs ini.')]},
         '/how-to/facebook/': {'title': 'Mengunduh banyak video Facebook sekaligus',
                               'desc': 'Unduh banyak video atau foto Facebook publik sekaligus. Hingga 33 tautan, '
                                       'jaringan campuran, dan satu ZIP.',
@@ -4414,7 +4400,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                'sections': [['Menyalin Pin publik',
                                              'Buka Pin dan salin tautan halaman itu. Papan, profil, atau pencarian '
                                              'tidak ditelusuri: salin setiap Pin yang Anda inginkan, hingga 33 di '
-                                             'versi gratis. Jika Pinterest meminta masuk untuk melihat Pin, situs '
+                                             'situs ini. Jika Pinterest meminta masuk untuk melihat Pin, situs '
                                              'ini juga tidak membukanya.'],
                                             ['Banyak Pin dalam satu pekerjaan',
                                              'Buka <a href="/pinterest-downloader/">pengunduh Pinterest</a> atau '
@@ -4446,7 +4432,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                              'Pinterest</a>, <a href="/pinterest-video-downloader/">video '
                                              'Pinterest</a>, <a href="/troubleshooting/">kesalahan unduhan</a>.']],
                                'faq': [('Bisakah saya mengunduh seluruh papan dengan satu tautan?',
-                                        'Tidak. Tambahkan tautan setiap Pin publik, hingga 33 di versi gratis.'),
+                                        'Tidak. Tambahkan tautan setiap Pin publik, hingga 33 di situs ini.'),
                                        ('Apakah Pin video didukung?',
                                         'Ya. Pin itu disimpan sebagai MP4 jika Anda membiarkan Otomatis, atau '
                                         'sebagai MP3 jika Anda memilih Audio.'),
@@ -4708,7 +4694,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'Buka halaman foto dan salin tautannya. Alamat flickr.com dan tautan '
                                           'singkat flic.kr berlaku jika mengarah ke foto publik. Photostream, '
                                           'album, atau profil tidak ditelusuri: salin setiap foto yang Anda '
-                                          'inginkan, hingga 33 di versi gratis.'],
+                                          'inginkan, hingga 33 di situs ini.'],
                                          ['Banyak foto dalam satu pekerjaan',
                                           'Buka <a href="/flickr-downloader/">pengunduh Flickr</a> atau <a '
                                           'href="/">beranda</a>, tempel daftar, dan ketuk Unduh sekali. Otomatis '
@@ -4843,7 +4829,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'tek bir dosya değildir. Adres bir oynatma listesindeki bir videoysa '
                                            '(hâlâ watch?v= kimliği varsa), yalnızca o video kaydedilir, geri '
                                            'kalanı değil. Bir listeden birden çok video için her bağlantıyı ayrı '
-                                           'bir satıra kopyalayın; ücretsiz sürümde 33’e kadar.',
+                                           'bir satıra kopyalayın; bu sitede 33’e kadar.',
                                            'Bu site Google’a asla giriş yapmaz. Özel videolar, üyelere özel '
                                            'videolar, satın alınan filmler ve “Yaşınızı onaylamak için oturum '
                                            'açın” isteyen yaş sınırlı videolar kaydedilemez. Henüz bitmemiş bir '
@@ -4853,15 +4839,15 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            '<a href="/youtube-downloader/">YouTube indiricisini</a> veya <a '
                                            'href="/">ana sayfayı</a> açın. İlk bağlantıyı ilk alana yapıştırın. '
                                            'Her yeni adres için Bağlantı ekle’ye dokunun ya da bir bloğu tek alana '
-                                           'yapıştırın; kendiliğinden satırlara bölünür. Ücretsiz sürüm bir işte '
+                                           'yapıştırın; kendiliğinden satırlara bölünür. Bu site bir işte '
                                            '33 satıra izin verir. Ardından bir kez İndir’e dokunun ve tarayıcı '
                                            'ZIP’i kaydedene kadar sekmeyi açık tutun.',
                                            'Toplu indiricinin anlamı budur. Sıradan bir “YouTube’dan MP4’e” '
                                            'sayfası tek adres alır, tek dosya verir ve bir sonraki için baştan '
                                            'başlamanızı ister.'],
                                           ['Kalite, süre ve Shorts',
-                                           'Ücretsiz sürümde video 720p’de durur. Sınır kısa kenara uygulanır; bu yüzden yatay bir video 1280×720, dikey bir Short ise 720×1280 olabilir. Site, YouTube sunduğunda olağan MP4 dosyalarını tercih eder.',
-                                           'Ücretsiz bir indirme yaklaşık 10 dakikada (600 saniye) durur. Daha uzun bir video o satırda reddedilir; listenin geri kalanı yine tamamlanır. Bir adresten saatte yaklaşık 120 bağlantı başlatabilirsiniz. '],
+                                           'Bu sitede video 720p’de durur. Sınır kısa kenara uygulanır; bu yüzden yatay bir video 1280×720, dikey bir Short ise 720×1280 olabilir. Site, YouTube sunduğunda olağan MP4 dosyalarını tercih eder.',
+                                           'Bir indirme yaklaşık 10 dakikada (600 saniye) durur. Daha uzun bir video o satırda reddedilir; listenin geri kalanı yine tamamlanır. Bir adresten saatte yaklaşık 120 bağlantı başlatabilirsiniz. '],
                                           ['YouTube’u diğer ağlarla karıştırma',
                                            'YouTube bağlantılarını aynı işte herkese açık Instagram Reels, TikTok '
                                            'videoları, Facebook, X gönderileri, Reddit klipleri, Vimeo, '
@@ -4878,9 +4864,9 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'href="/limits/">sınırlar</a>.']],
                              'faq': [('Oynatma listesi bağlantısı her videoyu indirir mi?',
                                       'Hayır. Bağlantı listedeki bir videoysa yalnızca o video kaydedilir. '
-                                      'İstediğiniz her videoyu kopyalayın; ücretsiz sürümde 33’e kadar.'),
+                                      'İstediğiniz her videoyu kopyalayın; bu sitede 33’e kadar.'),
                                      ('Shorts 720p olarak mı kaydedilir?',
-                                      'Evet, ücretsiz sürümde 720×1280’e kadar, çünkü sınır kısa kenardadır. '),
+                                      'Evet, bu sitede 720×1280’e kadar, çünkü sınır kısa kenardadır. '),
                                      ('TikTok veya Instagram bağlantılarını YouTube ile karıştırabilir miyim?',
                                       'Evet. Karışık bir iş yine tek bir ZIP üretir.'),
                                      ('Neden bir video başarısız oldu da diğerleri olmadı?',
@@ -4926,7 +4912,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                             ['Instagram’da liste neden önemli',
                                              'Çoğu Instagram aracı tek bir bağlantı alır ve tek dosya verir. Yirmi '
                                              'Reels ve birkaç fotoğraf için aynı adımları sürekli tekrarlarsınız. '
-                                             'Burada iş listenin kendisidir: ücretsiz sürümde 33 satıra kadar, tek '
+                                             'Burada iş listenin kendisidir: bu sitede 33 satıra kadar, tek '
                                              'ZIP ve başarısız satırlar geri kalanı durdurmaz.'],
                                             ['Instagram’ı diğer ağlarla karıştırma',
                                              'Aynı işe YouTube, TikTok, Facebook veya desteklenen diğer ağlardan '
@@ -5001,7 +4987,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'Instagram veya diğer ağları ekleyebilirsiniz. Otomatik her dosya türünü '
                                           'korur.'],
                                          ['Sınırlar ve hatalar',
-                                          'Ücretsiz sürümde: 33 bağlantı, 720p’ye kadar video ve yaklaşık 10 dakika. TikTok Hikâyeleri desteklenmez. Başarısız bir satır failures.txt’ye yazılır; geri kalanı tamamlanır. Bir video oturum açmadan erişilemiyorsa o satır başarısız olur. Bağlantıyı gizli pencerede kontrol ettikten sonra yalnızca onu yeniden deneyin.'],
+                                          'Bu sitede: 33 bağlantı, 720p’ye kadar video ve yaklaşık 10 dakika. TikTok Hikâyeleri desteklenmez. Başarısız bir satır failures.txt’ye yazılır; geri kalanı tamamlanır. Bir video oturum açmadan erişilemiyorsa o satır başarısız olur. Bağlantıyı gizli pencerede kontrol ettikten sonra yalnızca onu yeniden deneyin.'],
                                          ['Telefonda ve bilgisayarda',
                                           'Telefonda Paylaş ve Bağlantıyı kopyala’yı kullanın. Bilgisayarda '
                                           'tiktok.com adresini kopyalayın. Uzantı gerekmez. Tarayıcı ZIP’i '
@@ -5029,7 +5015,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                     ('TikTok Hikâyelerini indirebilir miyim?',
                                      'Hayır. Site oturum açmaz, bu yüzden Hikâyeler atlanır.'),
                                     ('Çok sayıda TikTok’u aynı anda MP3 olarak kaydedebilir miyim?',
-                                     'Evet. Ses (MP3) seçin; ses 192 kbps ile kaydedilir, ücretsiz sürümde 33 '
+                                     'Evet. Ses (MP3) seçin; ses 192 kbps ile kaydedilir, bu sitede 33 '
                                      'bağlantıya kadar.')]},
         '/how-to/facebook/': {'title': 'Birçok Facebook videosunu aynı anda indirme',
                               'desc': 'Herkese açık birçok Facebook videosunu veya fotoğrafını aynı anda indirin. '
@@ -5185,7 +5171,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'sekmeyi açık tutun.')],
                                'sections': [['Herkese açık Pin’i kopyalama',
                                              'Pin’i açın ve o sayfanın bağlantısını kopyalayın. Pano, profil veya '
-                                             'arama taranmaz: istediğiniz her Pin’i kopyalayın; ücretsiz sürümde '
+                                             'arama taranmaz: istediğiniz her Pin’i kopyalayın; bu sitede '
                                              '33’e kadar. Pinterest Pin’i görmek için oturum açmanızı istiyorsa bu '
                                              'site de açmaz.'],
                                             ['Tek işte birçok Pin',
@@ -5218,7 +5204,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                              'indirici</a>, <a href="/pinterest-video-downloader/">Pinterest '
                                              'videoları</a>, <a href="/troubleshooting/">indirme hataları</a>.']],
                                'faq': [('Tek bağlantıyla bütün bir panoyu indirebilir miyim?',
-                                        'Hayır. Her herkese açık Pin’in bağlantısını ekleyin; ücretsiz sürümde '
+                                        'Hayır. Her herkese açık Pin’in bağlantısını ekleyin; bu sitede '
                                         '33’e kadar.'),
                                        ('Video Pin’leri destekleniyor mu?',
                                         'Evet. Otomatik’te bırakırsanız MP4, Ses seçerseniz MP3 olarak '
@@ -5481,7 +5467,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'Fotoğraf sayfasını açın ve bağlantıyı kopyalayın. flickr.com adresleri '
                                           've kısa flic.kr bağlantıları herkese açık bir fotoğrafı gösteriyorsa '
                                           'geçerlidir. Photostream, albüm veya profil taranmaz: istediğiniz her '
-                                          'fotoğrafı kopyalayın; ücretsiz sürümde 33’e kadar.'],
+                                          'fotoğrafı kopyalayın; bu sitede 33’e kadar.'],
                                          ['Tek işte birçok fotoğraf',
                                           '<a href="/flickr-downloader/">Flickr indiricisini</a> veya <a '
                                           'href="/">ana sayfayı</a> açın, listeyi yapıştırın ve bir kez İndir’e '
@@ -5615,7 +5601,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'один файл. Если адрес — видео внутри плейлиста (у него по-прежнему '
                                            'есть идентификатор watch?v=), сохраняется только это видео, а не '
                                            'остальные. Для нескольких видео из плейлиста скопируйте каждую ссылку '
-                                           'в отдельную строку, до 33 в бесплатной версии.',
+                                           'в отдельную строку, до 33 на этом сайте.',
                                            'Сайт никогда не входит в Google. Закрытые видео, видео для участников, '
                                            'купленные фильмы и видео с возрастным ограничением, где просят '
                                            '«Войдите, чтобы подтвердить возраст», сохранить нельзя. Незавершённая '
@@ -5625,15 +5611,15 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'Откройте <a href="/youtube-downloader/">загрузчик YouTube</a> или <a '
                                            'href="/">главную</a>. Вставьте первую ссылку в первое поле. Нажимайте '
                                            'Добавить ссылку для каждого следующего адреса или вставьте блок в одно '
-                                           'поле — он сам разделится на строки. Бесплатная версия допускает 33 '
+                                           'поле — он сам разделится на строки. Этот сайт допускает 33 '
                                            'строки в одном задании. Затем один раз нажмите Скачать и оставьте '
                                            'вкладку открытой, пока браузер не сохранит ZIP.',
                                            'В этом смысл пакетного загрузчика. Обычная страница «YouTube в MP4» '
                                            'принимает один адрес, отдаёт один файл и заставляет вас начинать '
                                            'заново.'],
                                           ['Качество, длительность и Shorts',
-                                           'В бесплатной версии видео останавливается на 720p. Ограничение действует по короткой стороне, поэтому горизонтальное видео может быть 1280×720, а вертикальный Short — 720×1280. Сайт предпочитает обычные файлы MP4, когда YouTube их предлагает.',
-                                           'Бесплатная загрузка останавливается примерно на 10 минутах (600 секунд). Более длинное видео отклоняется в этой строке; остальной список всё равно завершается. С одного адреса можно запускать около 120 ссылок в час. '],
+                                           'На этом сайте видео останавливается на 720p. Ограничение действует по короткой стороне, поэтому горизонтальное видео может быть 1280×720, а вертикальный Short — 720×1280. Сайт предпочитает обычные файлы MP4, когда YouTube их предлагает.',
+                                           'Загрузка останавливается примерно на 10 минутах (600 секунд). Более длинное видео отклоняется в этой строке; остальной список всё равно завершается. С одного адреса можно запускать около 120 ссылок в час. '],
                                           ['Смешивать YouTube с другими сетями',
                                            'Вы можете сочетать ссылки YouTube в одном задании с открытыми Reels '
                                            'Instagram, видео TikTok, Facebook, записями X, роликами Reddit, Vimeo, '
@@ -5655,9 +5641,9 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'href="/limits/">лимиты</a>.']],
                              'faq': [('Ссылка на плейлист скачивает все видео?',
                                       'Нет. Если ссылка — видео в плейлисте, сохраняется только оно. Скопируйте '
-                                      'каждое нужное видео, до 33 в бесплатной версии.'),
+                                      'каждое нужное видео, до 33 на этом сайте.'),
                                      ('Shorts сохраняются в 720p?',
-                                      'Да, до 720×1280 в бесплатной версии, потому что ограничение на короткой стороне. '),
+                                      'Да, до 720×1280 на этом сайте, потому что ограничение на короткой стороне. '),
                                      ('Можно ли смешивать ссылки TikTok или Instagram с YouTube?',
                                       'Да. Смешанное задание всё равно даёт один ZIP.'),
                                      ('Почему одно видео не удалось, а другие — да?',
@@ -5701,10 +5687,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                              'или <a href="/">главную</a>, вставьте ссылки и один раз нажмите '
                                              'Скачать.'],
                                             ['Почему список важен в Instagram',
-                                             'Большинство инструментов Instagram принимают одну ссылку и отдают '
-                                             'один файл. Для двадцати Reels и нескольких фото вы бы повторяли одни '
-                                             'и те же шаги. Здесь работа — это список: до 33 строк в бесплатной '
-                                             'версии, один ZIP, и неудачные строки не прерывают остальные.'],
+                                             'Большинство инструментов Instagram принимают одну ссылку и отдают один файл. Для двадцати Reels и нескольких фото вы бы повторяли одни и те же шаги. Здесь работа — это список: до 33 строк на этом сайте, один ZIP, и неудачные строки не прерывают остальные.'],
                                             ['Смешивать Instagram с другими сетями',
                                              'В том же задании можно добавить видео YouTube, TikTok, Facebook или '
                                              'других поддерживаемых сетей. Авто сохраняет каждый тип файла. Такой '
@@ -5778,7 +5761,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'MP3</a>. Вы можете добавить YouTube, Instagram или другие сети в тот же '
                                           'ZIP. Авто сохраняет каждый тип файла.'],
                                          ['Лимиты и ошибки',
-                                          'В бесплатной версии: 33 ссылки, видео до 720p и около 10 минут. Stories TikTok не поддерживаются. Неудачная строка попадает в failures.txt; остальное завершается. Если видео недоступно без входа, эта строка не удаётся. Повторите только эту ссылку, проверив её в окне инкогнито.'],
+                                          'На этом сайте: 33 ссылки, видео до 720p и около 10 минут. Stories TikTok не поддерживаются. Неудачная строка попадает в failures.txt; остальное завершается. Если видео недоступно без входа, эта строка не удаётся. Повторите только эту ссылку, проверив её в окне инкогнито.'],
                                          ['На телефоне и на компьютере',
                                           'На телефоне используйте Поделиться и Скопировать ссылку. На компьютере '
                                           'скопируйте адрес tiktok.com. Расширение не нужно. Оставьте вкладку '
@@ -5807,7 +5790,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                      'Нет. Сайт не входит в аккаунт, поэтому Stories пропускаются.'),
                                     ('Можно ли сразу сохранить много TikTok как MP3?',
                                      'Да. Выберите Аудио (MP3); звук сохраняется с 192 кбит/с, до 33 ссылок в '
-                                     'бесплатной версии.')]},
+                                     'этого сайта.')]},
         '/how-to/facebook/': {'title': 'Скачать много видео с Facebook сразу',
                               'desc': 'Скачайте много открытых видео или фото Facebook сразу. До 33 ссылок, разные '
                                       'сети и один ZIP.',
@@ -5959,10 +5942,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'Оставьте Авто. Нажмите Скачать и оставьте вкладку открытой, пока '
                                           'браузер не сохранит ZIP.')],
                                'sections': [['Как скопировать открытый пин',
-                                             'Откройте пин и скопируйте ссылку этой страницы. Доска, профиль или '
-                                             'поиск не обходятся: скопируйте каждый нужный пин, до 33 в бесплатной '
-                                             'версии. Если Pinterest просит войти, чтобы показать пин, этот сайт '
-                                             'тоже его не откроет.'],
+                                             'Откройте пин и скопируйте ссылку этой страницы. Доска, профиль или поиск не обходятся: скопируйте каждый нужный пин, до 33 на этом сайте. Если Pinterest просит войти, чтобы показать пин, этот сайт тоже его не откроет.'],
                                             ['Много пинов в одном задании',
                                              'Откройте <a href="/pinterest-downloader/">загрузчик Pinterest</a> '
                                              'или <a href="/">главную</a>, вставьте список и один раз нажмите '
@@ -5993,7 +5973,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                              '<a href="/pinterest-video-downloader/">видео Pinterest</a>, <a '
                                              'href="/troubleshooting/">ошибки загрузки</a>.']],
                                'faq': [('Можно ли скачать целую доску одной ссылкой?',
-                                        'Нет. Добавьте ссылку каждого открытого пина, до 33 в бесплатной версии.'),
+                                        'Нет. Добавьте ссылку каждого открытого пина, до 33 на этом сайте.'),
                                        ('Видеопины поддерживаются?',
                                         'Да. Они сохраняются как MP4, если вы оставляете Авто, или как MP3, если '
                                         'выбираете Аудио.'),
@@ -6251,7 +6231,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'Откройте страницу фото и скопируйте ссылку. Адреса flickr.com и '
                                           'короткие ссылки flic.kr подходят, если ведут на открытое фото. '
                                           'Фотопоток, альбом или профиль не обходятся: скопируйте каждое нужное '
-                                          'фото, до 33 в бесплатной версии.'],
+                                          'фото, до 33 на этом сайте.'],
                                          ['Много фото в одном задании',
                                           'Откройте <a href="/flickr-downloader/">загрузчик Flickr</a> или <a '
                                           'href="/">главную</a>, вставьте список и один раз нажмите Скачать. Авто '
@@ -6361,7 +6341,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                      'चिपकाएँ, अन्य नेटवर्क मिलाएँ, एक ZIP सहेजें।',
                              'h1': 'YouTube के कई वीडियो एक साथ कैसे डाउनलोड करें',
                              'lead': 'यह पेज YouTube का बल्क डाउनलोडर है: सार्वजनिक वीडियो या Shorts की सूची '
-                                     'चिपकाएँ, मुफ़्त पेज पर 33 तक, और एक ZIP सहेजें। उसी सूची में अन्य नेटवर्क भी '
+                                     'चिपकाएँ, इस पेज पर 33 तक, और एक ZIP सहेजें। उसी सूची में अन्य नेटवर्क भी '
                                      'आ सकते हैं। ऊपर वही टूल है।',
                              'crumb': 'YouTube',
                              'tool': True,
@@ -6386,7 +6366,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'लौटना पड़ता है। यहाँ सूची एक काम है। सफल MP4 या MP3 एक ZIP में जाते '
                                            'हैं। असफल पंक्ति failures.txt में लिखी जाती है, बाकी पूरा होता है।'],
                                           ['गुणवत्ता, अवधि और Shorts',
-                                           'मुफ़्त पेज पर चित्र 720p तक है। Shorts ऊर्ध्वाधर रहते हैं; सीमा छोटी भुजा पर है (720×1280)। छोटी फ़ाइल के लिए 480p या 360p चुन सकते हैं। YouTube अक्सर चित्र और ध्वनि अलग रखता है; यह टूल उन्हें एक MP4 में जोड़ता है।'],
+                                           'इस पेज पर चित्र 720p तक है। Shorts ऊर्ध्वाधर रहते हैं; सीमा छोटी भुजा पर है (720×1280)। छोटी फ़ाइल के लिए 480p या 360p चुन सकते हैं। YouTube अक्सर चित्र और ध्वनि अलग रखता है; यह टूल उन्हें एक MP4 में जोड़ता है।'],
                                           ['YouTube को अन्य नेटवर्क के साथ',
                                            'TikTok, Instagram या Vimeo उसी बैच में बैठ सकते हैं। यही अंतर एक-साइट '
                                            'कनवर्टर से है। मिश्रित फ़ोटो हों तो ऑटो रखें; MP3 चित्र छोड़ देगा।'],
@@ -6398,7 +6378,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'href="/youtube-to-mp3/">YouTube से MP3</a>, <a '
                                            'href="/troubleshooting/">त्रुटियाँ</a>।']],
                              'faq': [('प्लेलिस्ट एक लिंक से?',
-                                      'नहीं। हर चाहिए वीडियो की लिंक चिपकाएँ, मुफ़्त पेज पर 33 तक।'),
+                                      'नहीं। हर चाहिए वीडियो की लिंक चिपकाएँ, इस पेज पर 33 तक।'),
                                      ('Shorts और लंबे वीडियो एक ZIP में?', 'हाँ। Shorts ऊर्ध्वाधर रहते हैं।'),
                                      ('आयु-सीमित वीडियो?', 'जो Google लॉग इन माँगते हैं, वे छूट जाते हैं।'),
                                      ('MP3 गुणवत्ता?', '192 kbps, खुली ट्रैक से।')]},
@@ -6406,7 +6386,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                'desc': 'कई सार्वजनिक Instagram Reels, फ़ोटो और कैरसेल एक साथ डाउनलोड करें। 33 लिंक '
                                        'तक चिपकाएँ, अन्य नेटवर्क मिलाएँ, एक ZIP सहेजें।',
                                'h1': 'Instagram से कई पोस्ट एक साथ कैसे डाउनलोड करें',
-                               'lead': 'सार्वजनिक Reels, वीडियो, फ़ोटो और कैरसेल की सूची चिपकाएँ, मुफ़्त पेज पर 33 '
+                               'lead': 'सार्वजनिक Reels, वीडियो, फ़ोटो और कैरसेल की सूची चिपकाएँ, इस पेज पर 33 '
                                        'तक, और एक ZIP सहेजें। Stories और हाइलाइट्स नहीं मिलते, क्योंकि साइट लॉग इन '
                                        'नहीं करती। ऊपर वही टूल है।',
                                'crumb': 'Instagram',
@@ -6427,7 +6407,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                              'फ़ाइल, क्रम में। MP3 केवल वीडियो की ध्वनि निकालता है और चित्र छोड़ '
                                              'देता है, इसलिए मिश्रित सूची पर ऑटो रखें।'],
                                             ['गुणवत्ता और अवधि',
-                                             'मुफ़्त पेज पर वीडियो 720p और लगभग 10 मिनट तक। खड़े Reel की सीमा छोटी भुजा पर है। '],
+                                             'इस पेज पर वीडियो 720p और लगभग 10 मिनट तक। खड़े Reel की सीमा छोटी भुजा पर है। '],
                                             ['Instagram को अन्य नेटवर्क के साथ',
                                              'YouTube Shorts या TikTok उसी ZIP में आ सकते हैं। एक-लिंक वाला '
                                              'Instagram टूल हर पते पर दोहराव करता है; यहाँ सूची एक काम है।'],
@@ -6475,7 +6455,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'kbps।'],
                                          ['कई लिंक, कई नेटवर्क',
                                           'केवल-TikTok साइट हर पते पर दोहराव करती है। यहाँ 33 लिंक एक ZIP हैं, और '
-                                          'Instagram या YouTube मिला सकते हैं। मुफ़्त सीमाएँ: 720p, लगभग 10 मिनट, '
+                                          'Instagram या YouTube मिला सकते हैं। सीमाएँ: 720p, लगभग 10 मिनट, '
                                           'घंटे में लगभग 120 लिंक।'],
                                          ['जब कोई पंक्ति असफल हो',
                                           'पोस्ट निजी या हटाई हो सकती है, या TikTok अस्थायी रूप से रोक सकता है। '
@@ -6515,7 +6495,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            ['एक फ़ाइल, सबसे अच्छी गुणवत्ता',
                                             'खुले वीडियो से एक फ़ाइल बचती है — सबसे अच्छी, HD अगर मौजूद हो — SD और '
                                             'HD दोनों नहीं। जब Facebook चित्र और ध्वनि अलग रखता है, सर्वर उन्हें '
-                                            'एक MP4 में जोड़ता है। मुफ़्त पेज 720p और लगभग 10 मिनट तक सीमित है।'],
+                                            'एक MP4 में जोड़ता है। यह पेज 720p और लगभग 10 मिनट तक सीमित है।'],
                                            ['फ़ोटो पोस्ट',
                                             'ऑटो पर फ़ोटो चित्र बनती हैं। पूरा एल्बम एक लिंक से नहीं घूमता; हर '
                                             'चाहिए पोस्ट कॉपी करें। MP3 चित्र छोड़ देता है।'],
@@ -6554,11 +6534,11 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                      'में सहेजने को कुछ नहीं होता; वह पंक्ति failures.txt में जाती है। सुरक्षित '
                                      'प्रोफ़ाइल और लॉग इन वाली पोस्ट छूटती हैं।'],
                                     ['वीडियो और कई छवियाँ',
-                                     'वीडियो मुफ़्त पेज पर 720p तक MP4 बनते हैं। पोस्ट से जुड़े चित्र अलग फ़ाइलें '
+                                     'वीडियो इस पेज पर 720p तक MP4 बनते हैं। पोस्ट से जुड़े चित्र अलग फ़ाइलें '
                                      'बनते हैं, क्रम में। MP3 स्थिर चित्र छोड़ देता है।'],
                                     ['थ्रेड या प्रोफ़ाइल क्रॉल नहीं',
                                      'जो पोस्ट चाहिए उनकी लिंक चिपकाएँ। यह पेज खाता या पूरी थ्रेड एक लिंक से नहीं '
-                                     'घूमता। मुफ़्त पेज पर 33 लिंक तक।'],
+                                     'घूमता। इस पेज पर 33 लिंक तक।'],
                                     ['अन्य नेटवर्क के साथ',
                                      'X पोस्ट Instagram या Reddit के साथ एक ZIP में आ सकती हैं। एक-लिंक वाला '
                                      'Twitter टूल यह मिश्रण नहीं देता।'],
@@ -6590,12 +6570,10 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                              'होते। अगर Pinterest पिन दिखाने के लिए लॉग इन माँगे, यह साइट भी उसे '
                                              'नहीं खोलेगी।'],
                                             ['फ़ोटो, कैरसेल और वीडियो',
-                                             'ऑटो प्रकार के अनुसार फ़ाइल रखता है। वीडियो पिन MP4 बनते हैं, मुफ़्त '
-                                             'पर 720p तक। केवल ध्वनि हो तो MP3, 192 kbps। कैरसेल स्लाइड अलग '
-                                             'फ़ाइलें बन सकती हैं।'],
+                                             'ऑटो प्रकार के अनुसार फ़ाइल रखता है। वीडियो पिन MP4 बनते हैं, इस पेज पर 720p तक। केवल ध्वनि हो तो MP3, 192 kbps। कैरसेल स्लाइड अलग फ़ाइलें बन सकती हैं।'],
                                             ['कई पिन, एक ZIP',
                                              'एक-लिंक वाला Pinterest टूल हर पिन पर दोहराव करता है। यहाँ सूची एक '
-                                             'काम है, मुफ़्त पेज पर 33 तक।'],
+                                             'काम है, इस पेज पर 33 तक।'],
                                             ['अन्य नेटवर्क',
                                              'पिन को Flickr, Instagram या YouTube के साथ मिला सकते हैं। यही बल्क '
                                              'और बहु-साइट फ़ायदा है।'],
@@ -6633,7 +6611,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'स्थिर छवियाँ छोड़ देता है, इसलिए गैलरी पर ऑटो रखें।'],
                                          ['समुदाय क्रॉल नहीं',
                                           'यह पेज पूरे सबरेडिट या प्रोफ़ाइल को एक लिंक से नहीं घूमता, और '
-                                          'टिप्पणियाँ नहीं सहेजता। हर चाहिए पोस्ट कॉपी करें, मुफ़्त पेज पर 33 तक।'],
+                                          'टिप्पणियाँ नहीं सहेजता। हर चाहिए पोस्ट कॉपी करें, इस पेज पर 33 तक।'],
                                          ['अन्य नेटवर्क',
                                           'Reddit लिंक Imgur, Flickr या YouTube के साथ एक ZIP में आ सकती हैं। '
                                           'एक-लिंक वाला Reddit टूल यह मिश्रण नहीं देता।'],
@@ -6666,7 +6644,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                          'सार्वजनिक वीडियो चलते हैं। पासवर्ड, निजी, या लॉग इन वाले वीडियो नहीं। '
                                          'साइट Vimeo में प्रवेश नहीं करती।'],
                                         ['गुणवत्ता और अवधि',
-                                         'मुफ़्त पेज 720p और लगभग 10 मिनट तक। सीमा से लंबा वीडियो केवल उसी पंक्ति में अस्वीकृत होता है।'],
+                                         'यह पेज 720p और लगभग 10 मिनट तक। सीमा से लंबा वीडियो केवल उसी पंक्ति में अस्वीकृत होता है।'],
                                         ['MP3',
                                          'ऑडियो (MP3) खुली ट्रैक 192 kbps पर निकालता है और चित्र छोड़ देता है। '
                                          'फ्रेम निर्यात नहीं है।'],
@@ -6684,7 +6662,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                            'faq': [('पासवर्ड वाला वीडियो?', 'नहीं। लॉग इन या पासवर्ड मोड नहीं है।'),
                                    ('MP3 गुणवत्ता?', '192 kbps।'),
                                    ('YouTube साथ में?', 'हाँ। एक सूची, एक ZIP।'),
-                                   ('मुफ़्त पर कितनी देर?', 'लगभग 10 मिनट प्रति वीडियो। ')]},
+                                   ('कितनी देर?', 'लगभग 10 मिनट प्रति वीडियो। ')]},
         '/how-to/dailymotion/': {'title': 'Dailymotion के कई वीडियो एक साथ कैसे डाउनलोड करें',
                                  'desc': 'कई सार्वजनिक Dailymotion वीडियो एक साथ डाउनलोड करें। 33 लिंक तक चिपकाएँ। '
                                          'बिना लॉग इन अक्सर गुणवत्ता 288p रहती है।',
@@ -6705,7 +6683,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                                'ऑडियो (MP3) ध्वनि 192 kbps पर निकालता है।'],
                                               ['अन्य नेटवर्क',
                                                'Dailymotion को YouTube या Vimeo के साथ एक ZIP में मिला सकते हैं, '
-                                               'मुफ़्त पेज पर 33 तक।'],
+                                               'इस पेज पर 33 तक।'],
                                               ['जब कोई पंक्ति असफल हो',
                                                'वीडियो निजी, हटाया, या सीमा से लंबा हो सकता है। कारण पंक्ति पर है। '
                                                'देखें <a href="/dailymotion-downloader/">Dailymotion डाउनलोडर</a>, '
@@ -6739,7 +6717,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                          'ऑटो प्रकार के अनुसार फ़ाइल रखता है। MP3 स्थिर छवियाँ छोड़ देता है, इसलिए '
                                          'एल्बम पर ऑटो रखें।'],
                                         ['कई लिंक, एक ZIP',
-                                         'कई एल्बम और अकेली फ़ाइलें एक काम में आ सकती हैं, मुफ़्त पेज पर 33 लिंक '
+                                         'कई एल्बम और अकेली फ़ाइलें एक काम में आ सकती हैं, इस पेज पर 33 लिंक '
                                          'तक।'],
                                         ['अन्य नेटवर्क',
                                          'Imgur को Reddit या Flickr के साथ मिला सकते हैं। यही बल्क फ़ायदा है।'],
@@ -6833,7 +6811,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                      'kết, trộn mạng khác, lưu một ZIP.',
                              'h1': 'Cách tải nhiều video YouTube cùng lúc',
                              'lead': 'Trang này là trình tải YouTube hàng loạt: dán danh sách video hoặc Shorts '
-                                     'công khai, tối đa 33 trên trang miễn phí, và lưu một ZIP. Cùng danh sách có '
+                                     'công khai, tối đa 33 trên trang này, và lưu một ZIP. Cùng danh sách có '
                                      'thể gồm mạng khác. Công cụ giống hệt ở trên.',
                              'crumb': 'YouTube',
                              'tool': True,
@@ -6859,7 +6837,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'thành công vào một ZIP. Dòng thất bại được ghi vào failures.txt, phần '
                                            'còn lại hoàn tất.'],
                                           ['Chất lượng, thời lượng và Shorts',
-                                           'Trên trang miễn phí, hình tối đa 720p. Shorts vẫn giữ dạng dọc; giới hạn là cạnh ngắn hơn (720×1280). Video dài hơn khoảng 10 phút bị từ chối khi miễn phí. Bạn có thể chọn 480p hoặc 360p cho tệp nhỏ hơn. YouTube thường tách hình và tiếng; công cụ này ghép chúng thành một MP4.'],
+                                           'Trên trang này, hình tối đa 720p. Shorts vẫn giữ dạng dọc; giới hạn là cạnh ngắn hơn (720×1280). Video dài hơn khoảng 10 phút bị từ chối. Bạn có thể chọn 480p hoặc 360p cho tệp nhỏ hơn. YouTube thường tách hình và tiếng; công cụ này ghép chúng thành một MP4.'],
                                           ['YouTube cùng mạng khác',
                                            'TikTok, Instagram hoặc Vimeo có thể chung lô. Đó là điểm khác với bộ '
                                            'chuyển một trang. Nếu có ảnh xen kẽ, hãy để Tự động; MP3 sẽ bỏ qua '
@@ -6867,7 +6845,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           ['Khi một dòng YouTube thất bại',
                                            'Video có thể riêng tư, đã xóa, giới hạn độ tuổi, hoặc dài hơn giới hạn. Lý do hiện trên dòng. Chỉ dán lại các liên kết đó vào danh sách mới. Xem <a href="/youtube-downloader/">trình tải YouTube</a>, <a href="/youtube-shorts-downloader/">Shorts</a>, <a href="/youtube-to-mp3/">YouTube sang MP3</a>, <a href="/troubleshooting/">lỗi</a>.']],
                              'faq': [('Cả danh sách phát bằng một liên kết?',
-                                      'Không. Dán liên kết từng video bạn cần, tối đa 33 trên trang miễn phí.'),
+                                      'Không. Dán liên kết từng video bạn cần, tối đa 33 trên trang này.'),
                                      ('Shorts và video dài trong một ZIP?', 'Có. Shorts vẫn giữ dạng dọc.'),
                                      ('Video giới hạn độ tuổi?', 'Những video yêu cầu đăng nhập Google bị bỏ qua.'),
                                      ('Chất lượng MP3?', '192 kbps, từ kênh mở.')]},
@@ -6876,7 +6854,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                        '33 liên kết, trộn mạng khác, lưu một ZIP.',
                                'h1': 'Cách tải nhiều bài Instagram cùng lúc',
                                'lead': 'Dán danh sách Reels, video, ảnh và carousel công khai, tối đa 33 trên '
-                                       'trang miễn phí, và lưu một ZIP. Stories và Highlights không có vì trang '
+                                       'trang này, và lưu một ZIP. Stories và Highlights không có vì trang '
                                        'không đăng nhập. Công cụ giống hệt ở trên.',
                                'crumb': 'Instagram',
                                'tool': True,
@@ -6897,7 +6875,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                              'riêng, theo thứ tự. MP3 chỉ trích tiếng video và bỏ hình, nên hãy để '
                                              'Tự động với danh sách hỗn hợp.'],
                                             ['Chất lượng và thời lượng',
-                                             'Trên trang miễn phí, video tối đa 720p và khoảng 10 phút. Giới hạn Reel dọc là cạnh ngắn hơn. '],
+                                             'Trên trang này, video tối đa 720p và khoảng 10 phút. Giới hạn Reel dọc là cạnh ngắn hơn. '],
                                             ['Instagram cùng mạng khác',
                                              'YouTube Shorts hoặc TikTok có thể chung ZIP. Công cụ Instagram một '
                                              'liên kết bắt bạn lặp lại từng địa chỉ; ở đây danh sách là một việc.'],
@@ -6944,9 +6922,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'để Tự động cho trình chiếu. Chỉ cần tiếng thì chọn Âm thanh (MP3), 192 '
                                           'kbps.'],
                                          ['Nhiều liên kết, nhiều mạng',
-                                          'Trang chỉ dành cho TikTok bắt bạn lặp lại từng địa chỉ. Ở đây 33 liên '
-                                          'kết thành một ZIP, và bạn có thể trộn Instagram hoặc YouTube. Giới hạn '
-                                          'miễn phí: 720p, khoảng 10 phút, khoảng 120 liên kết mỗi giờ.'],
+                                          'Trang chỉ dành cho TikTok bắt bạn lặp lại từng địa chỉ. Ở đây 33 liên kết thành một ZIP, và bạn có thể trộn Instagram hoặc YouTube. Giới hạn: 720p, khoảng 10 phút, khoảng 120 liên kết mỗi giờ.'],
                                          ['Khi một dòng thất bại',
                                           'Bài có thể riêng tư hoặc đã xóa, hoặc TikTok tạm thời chặn. Lý do nằm '
                                           'trên dòng và trong failures.txt. Xem <a '
@@ -6986,7 +6962,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            ['Một tệp, chất lượng tốt nhất',
                                             'Từ video mở chỉ lưu một tệp — tốt nhất, HD nếu có — không phải cả SD '
                                             'lẫn HD. Khi Facebook tách hình và tiếng, máy chủ ghép chúng thành một '
-                                            'MP4. Trang miễn phí giới hạn 720p và khoảng 10 phút.'],
+                                            'MP4. Trang này giới hạn 720p và khoảng 10 phút.'],
                                            ['Bài ảnh',
                                             'Với Tự động, ảnh thành hình. Cả album không bị quét từ một liên kết; '
                                             'hãy sao chép từng bài bạn cần. MP3 bỏ qua hình.'],
@@ -7024,11 +7000,11 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                      'không có gì để lưu; dòng đó vào failures.txt. Hồ sơ được bảo vệ và bài chỉ '
                                      'hiện khi đăng nhập bị bỏ qua.'],
                                     ['Video và nhiều hình',
-                                     'Video thành MP4 tối đa 720p trên trang miễn phí. Ảnh đính kèm bài thành tệp '
+                                     'Video thành MP4 tối đa 720p trên trang này. Ảnh đính kèm bài thành tệp '
                                      'riêng, theo thứ tự. MP3 bỏ qua hình tĩnh.'],
                                     ['Không quét chuỗi hay hồ sơ',
                                      'Hãy dán liên kết các bài bạn cần. Trang này không quét tài khoản hoặc cả '
-                                     'chuỗi từ một liên kết. Tối đa 33 liên kết trên trang miễn phí.'],
+                                     'chuỗi từ một liên kết. Tối đa 33 liên kết trên trang này.'],
                                     ['Cùng mạng khác',
                                      'Bài X có thể chung ZIP với Instagram hoặc Reddit. Công cụ Twitter một liên '
                                      'kết không cho phép trộn như vậy.'],
@@ -7063,12 +7039,10 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                              'bị quét. Nếu Pinterest yêu cầu đăng nhập để hiện ghim, trang này '
                                              'cũng không mở được.'],
                                             ['Ảnh, carousel và video',
-                                             'Tự động giữ tệp đúng loại. Ghim video thành MP4, tối đa 720p khi '
-                                             'miễn phí. Chỉ cần tiếng thì chọn MP3, 192 kbps. Slide carousel có '
-                                             'thể thành tệp riêng.'],
+                                             'Tự động giữ tệp đúng loại. Ghim video thành MP4, tối đa 720p. Chỉ cần tiếng thì chọn MP3, 192 kbps. Slide carousel có thể thành tệp riêng.'],
                                             ['Nhiều ghim, một ZIP',
                                              'Công cụ Pinterest một liên kết bắt bạn lặp lại từng ghim. Ở đây danh '
-                                             'sách là một việc, tối đa 33 trên trang miễn phí.'],
+                                             'sách là một việc, tối đa 33 trên trang này.'],
                                             ['Mạng khác',
                                              'Bạn có thể trộn ghim với Flickr, Instagram hoặc YouTube. Đó là lợi '
                                              'thế hàng loạt và nhiều trang.'],
@@ -7104,9 +7078,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'Bộ sưu tập mở, với Tự động, tạo một tệp cho mỗi hình hoặc video, theo '
                                           'thứ tự. MP3 bỏ qua hình tĩnh, nên hãy để Tự động cho bộ sưu tập.'],
                                          ['Không quét cộng đồng',
-                                          'Trang này không đi hết subreddit hoặc hồ sơ từ một liên kết, và không '
-                                          'lưu bình luận. Hãy sao chép từng bài bạn cần, tối đa 33 trên trang miễn '
-                                          'phí.'],
+                                          'Trang này không đi hết subreddit hoặc hồ sơ từ một liên kết, và không lưu bình luận. Hãy sao chép từng bài bạn cần, tối đa 33 trên trang này.'],
                                          ['Mạng khác',
                                           'Liên kết Reddit có thể chung ZIP với Imgur, Flickr hoặc YouTube. Công '
                                           'cụ Reddit một liên kết không cho phép trộn như vậy.'],
@@ -7138,7 +7110,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                          'Video công khai dùng được. Video có mật khẩu, riêng tư, hoặc cần đăng '
                                          'nhập thì không. Trang không vào Vimeo.'],
                                         ['Chất lượng và thời lượng',
-                                         'Trang miễn phí tối đa 720p và khoảng 10 phút. Video dài hơn giới hạn chỉ bị từ chối trên dòng đó.'],
+                                         'Trang này tối đa 720p và khoảng 10 phút. Video dài hơn giới hạn chỉ bị từ chối trên dòng đó.'],
                                         ['MP3',
                                          'Âm thanh (MP3) trích kênh mở ở 192 kbps và bỏ hình. Không xuất khung '
                                          'hình.'],
@@ -7155,7 +7127,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                            'faq': [('Video có mật khẩu?', 'Không. Không có chế độ mật khẩu hay đăng nhập.'),
                                    ('Chất lượng MP3?', '192 kbps.'),
                                    ('YouTube cùng lúc?', 'Có. Một danh sách, một ZIP.'),
-                                   ('Bao lâu khi miễn phí?', 'Khoảng 10 phút mỗi video. ')]},
+                                   ('Bao lâu?', 'Khoảng 10 phút mỗi video. ')]},
         '/how-to/dailymotion/': {'title': 'Cách tải nhiều video Dailymotion cùng lúc',
                                  'desc': 'Tải nhiều video Dailymotion công khai cùng lúc. Dán tối đa 33 liên kết. '
                                          'Không đăng nhập, chất lượng thường chỉ 288p.',
@@ -7176,7 +7148,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                                'Âm thanh (MP3) trích tiếng ở 192 kbps.'],
                                               ['Mạng khác',
                                                'Bạn có thể trộn Dailymotion với YouTube hoặc Vimeo trong một ZIP, '
-                                               'tối đa 33 trên trang miễn phí.'],
+                                               'tối đa 33 trên trang này.'],
                                               ['Khi một dòng thất bại',
                                                'Video có thể riêng tư, đã xóa, hoặc dài hơn giới hạn. Lý do nằm '
                                                'trên dòng. Xem <a href="/dailymotion-downloader/">trình tải '
@@ -7215,7 +7187,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                          'album.'],
                                         ['Nhiều liên kết, một ZIP',
                                          'Nhiều album và tệp đơn có thể chung một việc, tối đa 33 liên kết trên '
-                                         'trang miễn phí.'],
+                                         'trang này.'],
                                         ['Mạng khác',
                                          'Bạn có thể trộn Imgur với Reddit hoặc Flickr. Đó là lợi thế hàng loạt.'],
                                         ['Khi một dòng thất bại',
@@ -7310,7 +7282,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                      'واخلط شبكات أخرى واحفظ ZIP.',
                              'h1': 'كيف تنزّل عدة فيديوهات YouTube دفعة واحدة',
                              'lead': 'هذه الصفحة منزّل YouTube جماعي: الصق قائمة فيديوهات أو Shorts عامة، حتى 33 '
-                                     'في الصفحة المجانية، واحفظ ZIP. يمكن أن تضم القائمة شبكات أخرى. الأداة نفسها '
+                                     'في هذه الصفحة، واحفظ ZIP. يمكن أن تضم القائمة شبكات أخرى. الأداة نفسها '
                                      'في الأعلى.',
                              'crumb': 'YouTube',
                              'tool': True,
@@ -7334,7 +7306,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'القائمة مهمة واحدة. تدخل ملفات MP4 أو MP3 الناجحة ZIPًا واحدًا. يُكتب '
                                            'الصف الفاشل في failures.txt وتكتمل البقية.'],
                                           ['الجودة والمدة وShorts',
-                                           'في الصفحة المجانية تتوقف الصورة عند 720p. تبقى Shorts عمودية؛ الحد هو الضلع الأقصر (720×1280). يمكنك اختيار 480p أو 360p لملف أصغر. كثيرًا ما يفصل YouTube الصورة عن الصوت؛ تدمجهما هذه الأداة في MP4 واحد.'],
+                                           'في هذه الصفحة تتوقف الصورة عند 720p. تبقى Shorts عمودية؛ الحد هو الضلع الأقصر (720×1280). يمكنك اختيار 480p أو 360p لملف أصغر. كثيرًا ما يفصل YouTube الصورة عن الصوت؛ تدمجهما هذه الأداة في MP4 واحد.'],
                                           ['YouTube مع شبكات أخرى',
                                            'يمكن أن يشترك TikTok أو Instagram أو Vimeo في الدفعة. هذا الفرق عن '
                                            'محوّل موقع واحد. إذا وُجدت صور فاترك «تلقائي»؛ سيتجاوز MP3 الصور.'],
@@ -7346,7 +7318,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'href="/youtube-to-mp3/">YouTube إلى MP3</a> و<a '
                                            'href="/troubleshooting/">الأخطاء</a>.']],
                              'faq': [('قائمة التشغيل برابط واحد؟',
-                                      'لا. الصق رابط كل فيديو تحتاجه، حتى 33 في الصفحة المجانية.'),
+                                      'لا. الصق رابط كل فيديو تحتاجه، حتى 33 في هذه الصفحة.'),
                                      ('Shorts وفيديوهات طويلة في ZIP واحد؟', 'نعم. تبقى Shorts عمودية.'),
                                      ('فيديوهات مقيدة العمر؟', 'تُتخطى تلك التي تتطلب تسجيل دخول Google.'),
                                      ('جودة MP3؟', '192 kbps من المسار المفتوح.')]},
@@ -7354,7 +7326,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                'desc': 'نزّل عدة Reels وصور وcarousel عامة من Instagram دفعة واحدة. الصق حتى 33 '
                                        'رابطًا واخلط شبكات أخرى واحفظ ZIP.',
                                'h1': 'كيف تنزّل عدة منشورات Instagram دفعة واحدة',
-                               'lead': 'الصق قائمة Reels وفيديو وصور وcarousel عامة، حتى 33 في الصفحة المجانية، '
+                               'lead': 'الصق قائمة Reels وفيديو وصور وcarousel عامة، حتى 33 في هذه الصفحة، '
                                        'واحفظ ZIP. لا Stories ولا Highlights لأن الموقع لا يسجّل الدخول. الأداة '
                                        'نفسها في الأعلى.',
                                'crumb': 'Instagram',
@@ -7375,7 +7347,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                              'منفصلًا بالترتيب. يستخرج MP3 صوت الفيديو فقط ويتجاوز الصور، لذا اترك '
                                              '«تلقائي» للقائمة المختلطة.'],
                                             ['الجودة والمدة',
-                                             'في الصفحة المجانية الفيديو حتى 720p ونحو 10 دقائق. حد الـ Reel العمودي هو الضلع الأقصر. '],
+                                             'في هذه الصفحة الفيديو حتى 720p ونحو 10 دقائق. حد الـ Reel العمودي هو الضلع الأقصر. '],
                                             ['Instagram مع شبكات أخرى',
                                              'يمكن أن تشترك YouTube Shorts أو TikTok في ZIP. تجبرك أداة Instagram '
                                              'برابط واحد على التكرار لكل عنوان؛ هنا القائمة مهمة واحدة.'],
@@ -7418,7 +7390,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'الثابتة؛ اترك «تلقائي» للعروض. للصوت فقط اختر صوت (MP3)، 192 kbps.'],
                                          ['عدة روابط وشبكات عدة',
                                           'موقع TikTok فقط يجبرك على التكرار لكل عنوان. هنا 33 رابطًا تصبح ZIPًا '
-                                          'واحدًا، ويمكنك خلط Instagram أو YouTube. الحدود المجانية: 720p ونحو 10 '
+                                          'واحدًا، ويمكنك خلط Instagram أو YouTube. الحدود: 720p ونحو 10 '
                                           'دقائق ونحو 120 رابطًا في الساعة.'],
                                          ['عندما يفشل صف',
                                           'قد يكون المنشور خاصًا أو محذوفًا، أو قد يحجب TikTok مؤقتًا. السبب في '
@@ -7453,7 +7425,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            ['ملف واحد بأفضل جودة',
                                             'من فيديو مفتوح يُحفظ ملف واحد — الأفضل، بدقة HD إن وُجدت — لا '
                                             'النسختان معًا. عندما يفصل Facebook الصورة عن الصوت يدمجهما الخادم في '
-                                            'MP4 واحد. تحد الصفحة المجانية بـ 720p ونحو 10 دقائق.'],
+                                            'MP4 واحد. تحد هذه الصفحة بـ 720p ونحو 10 دقائق.'],
                                            ['منشورات الصور',
                                             'مع «تلقائي» تصبح الصور صورًا. لا زحف إلى ألبوم كامل من رابط واحد؛ '
                                             'انسخ كل منشور تحتاجه. يتجاوز MP3 الصور.'],
@@ -7490,11 +7462,11 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                      'شيء فيه يُحفظ؛ يدخل ذلك الصف failures.txt. تُتخطى الملفات الشخصية المحمية '
                                      'والمنشورات التي تظهر بعد تسجيل الدخول.'],
                                     ['فيديو وصور عدة',
-                                     'تصبح الفيديوهات MP4 حتى 720p في الصفحة المجانية. تصبح الصور المرفقة ملفات '
+                                     'تصبح الفيديوهات MP4 حتى 720p في هذه الصفحة. تصبح الصور المرفقة ملفات '
                                      'منفصلة بالترتيب. يتجاوز MP3 الصور الثابتة.'],
                                     ['لا زحف إلى سلسلة أو ملف شخصي',
                                      'الصق روابط المنشورات التي تحتاجها. هذه الصفحة لا تزحف إلى الحساب أو السلسلة '
-                                     'كلها من رابط واحد. حتى 33 رابطًا في الصفحة المجانية.'],
+                                     'كلها من رابط واحد. حتى 33 رابطًا في هذه الصفحة.'],
                                     ['مع شبكات أخرى',
                                      'يمكن أن تشترك منشورات X مع Instagram أو Reddit في ZIP. أداة Twitter برابط '
                                      'واحد لا تسمح بهذا الخلط.'],
@@ -7524,12 +7496,10 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                              'البحث. إذا طلب Pinterest تسجيل الدخول لإظهار الدبوس فلن تفتحه هذه '
                                              'الصفحة أيضًا.'],
                                             ['صور وcarousel وفيديو',
-                                             'يبقي «تلقائي» الملف حسب النوع. تصبح دبابيس الفيديو MP4 حتى 720p '
-                                             'مجانًا. للصوت فقط اختر MP3، 192 kbps. قد تصبح شرائح الـ carousel '
-                                             'ملفات منفصلة.'],
+                                             'يبقي «تلقائي» الملف حسب النوع. تصبح دبابيس الفيديو MP4 حتى 720p. للصوت فقط اختر MP3، 192 kbps. قد تصبح شرائح الـ carousel ملفات منفصلة.'],
                                             ['عدة دبابيس، ZIP واحد',
                                              'أداة Pinterest برابط واحد تجبرك على التكرار لكل دبوس. هنا القائمة '
-                                             'مهمة واحدة، حتى 33 في الصفحة المجانية.'],
+                                             'مهمة واحدة، حتى 33 في هذه الصفحة.'],
                                             ['شبكات أخرى',
                                              'يمكنك خلط الدبابيس مع Flickr أو Instagram أو YouTube. هذه ميزة الجمع '
                                              'وتعدد المواقع.'],
@@ -7567,7 +7537,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'يتجاوز MP3 الصور الثابتة، لذا اترك «تلقائي» للمعارض.'],
                                          ['لا زحف إلى المجتمع',
                                           'هذه الصفحة لا تمرّ على المجتمع الفرعي أو الملف الشخصي من رابط واحد، ولا '
-                                          'تحفظ التعليقات. انسخ كل منشور تحتاجه، حتى 33 في الصفحة المجانية.'],
+                                          'تحفظ التعليقات. انسخ كل منشور تحتاجه، حتى 33 في هذه الصفحة.'],
                                          ['شبكات أخرى',
                                           'يمكن أن تشترك روابط Reddit مع Imgur أو Flickr أو YouTube في ZIP. أداة '
                                           'Reddit برابط واحد لا تسمح بهذا الخلط.'],
@@ -7597,7 +7567,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                          'تعمل الفيديوهات العامة. لا تعمل فيديوهات كلمة المرور أو الخاصة أو التي '
                                          'تتطلب تسجيل الدخول. الموقع لا يدخل Vimeo.'],
                                         ['الجودة والمدة',
-                                         'الصفحة المجانية حتى 720p ونحو 10 دقائق. يُرفض الفيديو الأطول من خطتك في ذلك الصف فقط.'],
+                                         'هذه الصفحة حتى 720p ونحو 10 دقائق. يُرفض الفيديو الأطول من خطتك في ذلك الصف فقط.'],
                                         ['MP3',
                                          'يستخرج صوت (MP3) المسار المفتوح بمعدل 192 kbps ويتجاوز الصورة. لا تصدير '
                                          'للإطار.'],
@@ -7614,7 +7584,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                            'faq': [('فيديو بكلمة مرور؟', 'لا. لا يوجد وضع لكلمة المرور أو تسجيل الدخول.'),
                                    ('جودة MP3؟', '192 kbps.'),
                                    ('YouTube معه؟', 'نعم. قائمة واحدة وملف ZIP واحد.'),
-                                   ('كم المدة مجانًا؟', 'نحو 10 دقائق لكل فيديو. ')]},
+                                   ('كم المدة؟', 'نحو 10 دقائق لكل فيديو. ')]},
         '/how-to/dailymotion/': {'title': 'كيف تنزّل عدة فيديوهات Dailymotion دفعة واحدة',
                                  'desc': 'نزّل عدة فيديوهات Dailymotion عامة دفعة واحدة. الصق حتى 33 رابطًا. بلا '
                                          'تسجيل دخول غالبًا ما تكون الجودة 288p.',
@@ -7634,7 +7604,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                                'يستخرج صوت (MP3) الصوت بمعدل 192 kbps.'],
                                               ['شبكات أخرى',
                                                'يمكنك خلط Dailymotion مع YouTube أو Vimeo في ZIP واحد، حتى 33 في '
-                                               'الصفحة المجانية.'],
+                                               'هذه الصفحة.'],
                                               ['عندما يفشل صف',
                                                'قد يكون الفيديو خاصًا أو محذوفًا أو أطول من الحد. السبب في الصف. '
                                                'انظر <a href="/dailymotion-downloader/">منزّل Dailymotion</a> و<a '
@@ -7667,7 +7637,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                          '«تلقائي» للألبومات.'],
                                         ['عدة روابط، ZIP واحد',
                                          'يمكن أن تشترك عدة ألبومات وملفات مفردة في مهمة واحدة، حتى 33 رابطًا في '
-                                         'الصفحة المجانية.'],
+                                         'هذه الصفحة.'],
                                         ['شبكات أخرى', 'يمكنك خلط Imgur مع Reddit أو Flickr. هذه ميزة الجمع.'],
                                         ['عندما يفشل صف',
                                          'قد يكون الألبوم مخفيًا أو محذوفًا أو خاصًا. السبب في الصف. انظر <a '
@@ -7753,7 +7723,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
  'ja': {'/how-to/youtube/': {'title': '複数のYouTube動画をまとめて保存する方法',
                              'desc': '公開のYouTube動画やShortsを、最大33件まとめてZIPに。再生リスト全体はたどりません。他のサイトのリンクも同じリストに入れられます。',
                              'h1': '複数のYouTube動画をまとめて保存する方法',
-                             'lead': 'このページは一括のYouTubeダウンローダーです。公開の動画やShortsを、無料では最大33件貼り、ZIPで保存します。リストには他のサイトも入れられます。上の同じツールです。',
+                             'lead': 'このページは一括のYouTubeダウンローダーです。公開の動画やShortsを、ここでは最大33件貼り、ZIPで保存します。リストには他のサイトも入れられます。上の同じツールです。',
                              'crumb': 'YouTube',
                              'tool': True,
                              'howto': [('各動画のリンクをコピーする', '共有からコピーします。youtu.be、watch、Shortsは、ここでは同じ種類です。'),
@@ -7764,7 +7734,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           ['1件ずつ繰り返さない',
                                            '通常の変換サイトは、1本を保存して次へ戻ります。ここではリストが1つの作業です。成功したMP4やMP3は1つのZIPに入り、失敗はfailures.txtに書かれ、残りは続きます。'],
                                           ['画質、長さ、Shorts',
-                                           '無料は720pまで。Shortsは縦のまま、上限は短い辺（720×1280）です。480pや360pで小さくもできます。映像と音声が分かれていれば、1つのMP4にまとめます。'],
+                                           '画質は720pまで。Shortsは縦のまま、上限は短い辺（720×1280）です。480pや360pで小さくもできます。映像と音声が分かれていれば、1つのMP4にまとめます。'],
                                           ['他のサイトと同じリスト',
                                            'TikTok、Instagram、Vimeoを同じZIPに入れられます。写真が混ざるときは自動のままにしてください。MP3は写真をスキップします。'],
                                           ['YouTubeの行が失敗したとき',
@@ -7773,14 +7743,14 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'href="/youtube-shorts-downloader/">Shorts</a>、<a '
                                            'href="/youtube-to-mp3/">YouTubeをMP3に</a>、<a '
                                            'href="/troubleshooting/">トラブルシューティング</a>もご覧ください。']],
-                             'faq': [('再生リストは1本のリンクで？', 'いいえ。必要な各動画のリンクを貼ってください。無料は最大33件です。'),
+                             'faq': [('再生リストは1本のリンクで？', 'いいえ。必要な各動画のリンクを貼ってください。最大33件です。'),
                                      ('Shortsと長い動画を同じZIPに？', 'はい。Shortsは縦のままです。'),
                                      ('年齢制限のある動画は？', 'Googleログインが必要なものはスキップされます。'),
                                      ('MP3の音質は？', '公開トラックから192 kbpsです。')]},
         '/how-to/instagram/': {'title': '複数のInstagram投稿をまとめて保存する方法',
                                'desc': '公開のReels、写真、カルーセルを、最大33件まとめてZIPに。Storiesとハイライトは非対応。他のサイトのリンクも同じリストに入れられます。',
                                'h1': '複数のInstagram投稿をまとめて保存する方法',
-                               'lead': '公開のReels、動画、写真、カルーセルを、無料では最大33件貼り、ZIPで保存します。Storiesとハイライトは、ログインしないため対象外です。上の同じツールです。',
+                               'lead': '公開のReels、動画、写真、カルーセルを、ここでは最大33件貼り、ZIPで保存します。Storiesとハイライトは、ログインしないため対象外です。上の同じツールです。',
                                'crumb': 'Instagram',
                                'tool': True,
                                'howto': [('公開投稿をコピーする', '紙飛行機のアイコンや「リンクをコピー」から、誰でも開けるアドレスを取ります。'),
@@ -7791,7 +7761,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                             ['Reels、写真、カルーセルを1つの作業に',
                                              '自動は種類に合わせてファイルを分けます。カルーセルは公開スライスごとに、元の順です。音声（MP3）は動画の音だけを取り、写真はスキップするので、混在リストでは自動のままにしてください。'],
                                             ['画質と長さ',
-                                             '無料は動画720p・約10分、縦型Reelは短い辺が上限です。'],
+                                             '上限は動画720p・約10分、縦型Reelは短い辺が上限です。'],
                                             ['他のサイトと同じZIP',
                                              'YouTube ShortsやTikTokを同じ書庫に入れられます。1件ずつのInstagramツールでは、この混ぜ方はできません。'],
                                             ['Instagramの行が止まったとき',
@@ -7824,7 +7794,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           '自動なら、公開スライドは1枚ずつファイルになります。MP3は静止画をスキップするので、スライドでは自動のままにしてください。音だけなら音声（MP3）、192 '
                                           'kbpsです。'],
                                          ['複数リンクと複数サイト',
-                                          'TikTok専用のサイトでは、1本ずつ繰り返すことになります。ここでは33件が1つのZIPになり、InstagramやYouTubeも混ぜられます。無料は720p、約10分、1時間あたり約120件です。'],
+                                          'TikTok専用のサイトでは、1本ずつ繰り返すことになります。ここでは33件が1つのZIPになり、InstagramやYouTubeも混ぜられます。上限は720p、約10分、1時間あたり約120件です。'],
                                          ['行が失敗したとき',
                                           '非公開、削除済み、または一時的な制限が原因です。理由は行とfailures.txtに出ます。<a '
                                           'href="/tiktok-downloader/">TikTokダウンローダー</a>、<a '
@@ -7849,7 +7819,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                               'sections': [['どのFacebookリンクが使えるか',
                                             '誰でも開ける動画や写真が対象です。公開のReelsは動画として扱います。友だち限定、閉じたグループ、ログイン後だけ見えるものはスキップされます。Storiesは非対応です。'],
                                            ['最良の1本だけ',
-                                            '公開動画からは1ファイルだけ、最良の画質（HDがあればHD）で保存します。SDとHDの両方ではありません。映像と音声が分かれていれば、サーバーが1つのMP4にまとめます。無料は720p・約10分です。'],
+                                            '公開動画からは1ファイルだけ、最良の画質（HDがあればHD）で保存します。SDとHDの両方ではありません。映像と音声が分かれていれば、サーバーが1つのMP4にまとめます。上限は720p・約10分です。'],
                                            ['写真投稿', '自動なら写真は画像になります。アルバム1本では全体をたどりません。MP3は写真をスキップします。'],
                                            ['データセンターのアドレス',
                                             'Facebookはデータセンターのアドレスを拒むことが多く、これは実際の制限です。理由は行に出ます。待ってから失敗分だけをやり直すと、通ることがあります。パスワードでは解けません。'],
@@ -7875,9 +7845,9 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                  ('ZIPを保存する', '「ダウンロード」を押します。複数枚の写真は、1枚ずつファイルになります。')],
                        'sections': [['どのXリンクが使えるか',
                                      '公開投稿のx.comとtwitter.comを受け付けます。テキストだけの投稿には保存するファイルがなく、その行はfailures.txtに入ります。保護されたアカウントや、ログイン後だけ見える投稿はスキップされます。'],
-                                    ['動画と複数の写真', '動画は無料では720pまでのMP4になります。添付写真は並びのまま別ファイルです。MP3は静止画をスキップします。'],
+                                    ['動画と複数の写真', '動画はここでは720pまでのMP4になります。添付写真は並びのまま別ファイルです。MP3は静止画をスキップします。'],
                                     ['スレッドやプロフィールはたどらない',
-                                     '必要な投稿のリンクを貼ってください。アカウントやスレッド全体は、リンク1本では取りません。無料は最大33件です。'],
+                                     '必要な投稿のリンクを貼ってください。アカウントやスレッド全体は、リンク1本では取りません。最大33件です。'],
                                     ['他のサイトと同じZIP',
                                      'Xの投稿をInstagramやRedditと同じ書庫に入れられます。1件ずつのTwitterツールでは、この混ぜ方はできません。'],
                                     ['行が失敗したとき',
@@ -7901,10 +7871,10 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                'sections': [['ピン単位で、ボード単位ではない',
                                              '必要な各ピンのアドレスをコピーしてください。ボード、プロフィール、検索結果はたどりません。Pinterestがログインを求めるピンは、ここでも開きません。'],
                                             ['画像、カルーセル、動画',
-                                             '自動は種類に合わせて保存します。動画ピンは無料では720pまでのMP4です。音だけなら音声（MP3）、192 '
+                                             '自動は種類に合わせて保存します。動画ピンはここでは720pまでのMP4です。音だけなら音声（MP3）、192 '
                                              'kbpsです。カルーセルはスライスごとにファイルになることがあります。'],
                                             ['複数のピン、1つのZIP',
-                                             '1件ずつのPinterestツールでは、ピンごとに繰り返します。ここではリストが1つの作業で、無料は最大33件です。'],
+                                             '1件ずつのPinterestツールでは、ピンごとに繰り返します。ここではリストが1つの作業で、最大33件です。'],
                                             ['他のサイト',
                                              'ピンをFlickr、Instagram、YouTubeと同じZIPに入れられます。これが、一括と複数サイトの違いです。'],
                                             ['権利',
@@ -7933,7 +7903,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                          ['ギャラリーはスライスごと',
                                           '自動なら、公開ギャラリーは画像や動画ごとに、元の順でファイルになります。MP3は静止画をスキップするので、ギャラリーでは自動のままにしてください。'],
                                          ['コミュニティはたどらない',
-                                          'このページは、サブレディットやプロフィールをリンク1本ではたどらず、コメントも保存しません。必要な各投稿を、無料では最大33件貼ってください。'],
+                                          'このページは、サブレディットやプロフィールをリンク1本ではたどらず、コメントも保存しません。必要な各投稿を、ここでは最大33件貼ってください。'],
                                          ['他のサイト',
                                           'RedditのリンクをImgur、Flickr、YouTubeと同じZIPに入れられます。1件ずつのRedditツールでは、この混ぜ方はできません。'],
                                          ['行が失敗したとき',
@@ -7982,7 +7952,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                                'ログインなしのDailymotionは、288pだけのことが多いです。このツールはその公開ファイルを保存します。'],
                                               ['公開動画だけ', 'このサイトはDailymotionにログインしません。非公開やログインが必要な動画はスキップされます。'],
                                               ['長さとMP3', '音声（MP3）は192 kbpsです。'],
-                                              ['他のサイト', 'DailymotionをYouTubeやVimeoと同じZIPに入れられます。無料は最大33件です。'],
+                                              ['他のサイト', 'DailymotionをYouTubeやVimeoと同じZIPに入れられます。最大33件です。'],
                                               ['行が失敗したとき',
                                                '非公開、削除、長さ超過が原因です。理由は行に出ます。<a '
                                                'href="/dailymotion-downloader/">Dailymotionダウンローダー</a>、<a '
@@ -8005,7 +7975,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                            'sections': [['アルバムの例外',
                                          '多くのサイトでは、プロフィールやボードを1本のリンクではたどりません。公開のImgurアルバムは違います。公開アルバムのリンクは、公開されている画像や動画ごとにファイルを作ります。単体の画像や動画は1ファイルです。非表示や削除済みはスキップされます。'],
                                         ['画像と動画', '自動は種類に合わせます。MP3は静止画をスキップするので、アルバムでは自動のままにしてください。'],
-                                        ['複数のリンク、1つのZIP', '複数のアルバムと単体ファイルを、無料では最大33件の同じ作業に入れられます。'],
+                                        ['複数のリンク、1つのZIP', '複数のアルバムと単体ファイルを、ここでは最大33件の同じ作業に入れられます。'],
                                         ['他のサイト', 'ImgurをRedditやFlickrと同じZIPに入れられます。これが、一括の違いです。'],
                                         ['行が失敗したとき',
                                          '非表示、削除、非公開が原因です。理由は行に出ます。<a '
@@ -8073,7 +8043,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                              'desc': '공개 YouTube 동영상이나 Shorts를 최대 33개까지 ZIP으로 저장하세요. 재생목록 전체는 따라가지 않습니다. 다른 사이트 '
                                      '링크도 같은 목록에 넣을 수 있습니다.',
                              'h1': '여러 YouTube 동영상을 한 번에 저장하는 방법',
-                             'lead': '이 페이지는 일괄 YouTube 다운로더입니다. 공개 동영상이나 Shorts를 무료에서는 최대 33개 붙여넣고 ZIP으로 저장합니다. '
+                             'lead': '이 페이지는 일괄 YouTube 다운로더입니다. 공개 동영상이나 Shorts를 여기서는 최대 33개 붙여넣고 ZIP으로 저장합니다. '
                                      '목록에는 다른 사이트도 넣을 수 있습니다. 위의 같은 도구입니다.',
                              'crumb': 'YouTube',
                              'tool': True,
@@ -8089,7 +8059,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            '일반 변환 사이트는 한 편을 저장한 뒤 다음으로 돌아갑니다. 여기서는 목록이 하나의 작업입니다. 성공한 MP4나 MP3는 '
                                            '하나의 ZIP에 들어가고, 실패는 failures.txt에 적히며 나머지는 이어집니다.'],
                                           ['화질, 길이, Shorts',
-                                           '무료는 720p까지입니다. Shorts는 세로를 유지하며 한도는 짧은 변(720×1280)입니다. 480p나 360p로 작게 만들 수도 있습니다. 영상과 소리가 나뉘어 있으면 하나의 MP4로 합칩니다.'],
+                                           '화질은 720p까지입니다. Shorts는 세로를 유지하며 한도는 짧은 변(720×1280)입니다. 480p나 360p로 작게 만들 수도 있습니다. 영상과 소리가 나뉘어 있으면 하나의 MP4로 합칩니다.'],
                                           ['다른 사이트와 같은 목록',
                                            'TikTok, Instagram, Vimeo를 같은 ZIP에 넣을 수 있습니다. 사진이 섞이면 자동을 유지하세요. MP3는 '
                                            '사진을 건너뜁니다.'],
@@ -8099,7 +8069,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'href="/youtube-shorts-downloader/">Shorts</a>, <a '
                                            'href="/youtube-to-mp3/">YouTube를 MP3로</a>, <a '
                                            'href="/troubleshooting/">문제 해결</a>도 보세요.']],
-                             'faq': [('재생목록을 링크 하나로요?', '아니요. 필요한 각 동영상 링크를 붙여넣으세요. 무료는 최대 33개입니다.'),
+                             'faq': [('재생목록을 링크 하나로요?', '아니요. 필요한 각 동영상 링크를 붙여넣으세요. 최대 33개입니다.'),
                                      ('Shorts와 긴 영상을 같은 ZIP에?', '네. Shorts는 세로를 유지합니다.'),
                                      ('연령 제한 영상은요?', 'Google 로그인이 필요한 것은 건너뜁니다.'),
                                      ('MP3 음질은요?', '공개 트랙에서 192 kbps입니다.')]},
@@ -8107,7 +8077,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                'desc': '공개 Reels, 사진, 캐러셀을 최대 33개까지 ZIP으로 저장하세요. 스토리와 하이라이트는 지원하지 않습니다. 다른 사이트 링크도 '
                                        '같은 목록에 넣을 수 있습니다.',
                                'h1': '여러 Instagram 게시물을 한 번에 저장하는 방법',
-                               'lead': '공개 Reels, 동영상, 사진, 캐러셀을 무료에서는 최대 33개 붙여넣고 ZIP으로 저장합니다. 스토리와 하이라이트는 로그인하지 '
+                               'lead': '공개 Reels, 동영상, 사진, 캐러셀을 여기서는 최대 33개 붙여넣고 ZIP으로 저장합니다. 스토리와 하이라이트는 로그인하지 '
                                        '않으므로 대상이 아닙니다. 위의 같은 도구입니다.',
                                'crumb': 'Instagram',
                                'tool': True,
@@ -8122,7 +8092,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                              '자동은 종류에 맞게 파일을 나눕니다. 캐러셀은 공개 슬라이스마다 원래 순서입니다. 오디오(MP3)는 동영상의 소리만 '
                                              '가져오고 사진은 건너뛰므로, 섞인 목록에서는 자동을 유지하세요.'],
                                             ['화질과 길이',
-                                             '무료는 동영상 720p·약 10분, 세로 Reel은 짧은 변이 한도입니다. '],
+                                             '한도는 동영상 720p·약 10분, 세로 Reel은 짧은 변이 한도입니다. '],
                                             ['다른 사이트와 같은 ZIP',
                                              'YouTube Shorts나 TikTok을 같은 보관 파일에 넣을 수 있습니다. 한 건씩 다루는 Instagram '
                                              '도구에서는 이렇게 섞을 수 없습니다.'],
@@ -8161,7 +8131,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           '오디오(MP3), 192 kbps입니다.'],
                                          ['여러 링크와 여러 사이트',
                                           'TikTok 전용 사이트에서는 한 편씩 반복하게 됩니다. 여기서는 33개가 하나의 ZIP이 되고, Instagram이나 '
-                                          'YouTube도 섞을 수 있습니다. 무료는 720p, 약 10분, 시간당 약 120개입니다.'],
+                                          'YouTube도 섞을 수 있습니다. 한도는 720p, 약 10분, 시간당 약 120개입니다.'],
                                          ['행이 실패했을 때',
                                           '비공개, 삭제됨, 또는 잠시 제한이 원인입니다. 이유는 행과 failures.txt에 나옵니다. <a '
                                           'href="/tiktok-downloader/">TikTok 다운로더</a>, <a '
@@ -8190,7 +8160,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                             '보이는 것은 건너뜁니다. 스토리는 지원하지 않습니다.'],
                                            ['가장 좋은 하나만',
                                             '공개 동영상에서는 파일 하나만, 가장 좋은 화질(HD가 있으면 HD)로 저장합니다. SD와 HD 둘 다가 아닙니다. 영상과 '
-                                            '소리가 나뉘어 있으면 서버가 하나의 MP4로 합칩니다. 무료는 720p·약 10분입니다.'],
+                                            '소리가 나뉘어 있으면 서버가 하나의 MP4로 합칩니다. 한도는 720p·약 10분입니다.'],
                                            ['사진 게시물',
                                             '자동이면 사진은 이미지가 됩니다. 앨범 하나만으로는 전체를 따라가지 않습니다. MP3는 사진을 건너뜁니다.'],
                                            ['데이터 센터 주소',
@@ -8222,9 +8192,9 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                      '공개 게시물의 x.com과 twitter.com을 받습니다. 텍스트만 있는 게시물에는 저장할 파일이 없고, 그 행은 '
                                      'failures.txt에 들어갑니다. 보호된 계정이나 로그인 후에만 보이는 게시물은 건너뜁니다.'],
                                     ['동영상과 여러 장의 사진',
-                                     '동영상은 무료에서 720p까지의 MP4가 됩니다. 첨부 사진은 순서대로 별도 파일입니다. MP3는 정지 이미지를 건너뜁니다.'],
+                                     '동영상은 여기서 720p까지의 MP4가 됩니다. 첨부 사진은 순서대로 별도 파일입니다. MP3는 정지 이미지를 건너뜁니다.'],
                                     ['스레드나 프로필은 따라가지 않음',
-                                     '필요한 게시물 링크를 붙여넣으세요. 계정이나 스레드 전체는 링크 하나만으로 가져오지 않습니다. 무료는 최대 33개입니다.'],
+                                     '필요한 게시물 링크를 붙여넣으세요. 계정이나 스레드 전체는 링크 하나만으로 가져오지 않습니다. 최대 33개입니다.'],
                                     ['다른 사이트와 같은 ZIP',
                                      'X 게시물을 Instagram이나 Reddit과 같은 보관 파일에 넣을 수 있습니다. 한 건씩 다루는 Twitter 도구에서는 이렇게 '
                                      '섞을 수 없습니다.'],
@@ -8251,10 +8221,10 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                              '필요한 각 핀 주소를 복사하세요. 보드, 프로필, 검색 결과는 따라가지 않습니다. Pinterest가 로그인을 요구하는 '
                                              '핀은 여기에서도 열리지 않습니다.'],
                                             ['이미지, 캐러셀, 동영상',
-                                             '자동은 종류에 맞게 저장합니다. 동영상 핀은 무료에서 720p까지의 MP4입니다. 소리만이면 오디오(MP3), 192 '
+                                             '자동은 종류에 맞게 저장합니다. 동영상 핀은 여기서 720p까지의 MP4입니다. 소리만이면 오디오(MP3), 192 '
                                              'kbps입니다. 캐러셀은 슬라이스마다 파일이 될 수 있습니다.'],
                                             ['여러 핀, 하나의 ZIP',
-                                             '한 건씩 다루는 Pinterest 도구에서는 핀마다 반복합니다. 여기서는 목록이 하나의 작업이며, 무료는 최대 '
+                                             '한 건씩 다루는 Pinterest 도구에서는 핀마다 반복합니다. 여기서는 목록이 하나의 작업이며, 최대 '
                                              '33개입니다.'],
                                             ['다른 사이트',
                                              '핀을 Flickr, Instagram, YouTube와 같은 ZIP에 넣을 수 있습니다. 이것이 일괄과 여러 사이트의 '
@@ -8288,7 +8258,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           '자동이면 공개 갤러리는 이미지 또는 동영상마다 원래 순서로 파일이 됩니다. MP3는 정지 이미지를 건너뛰므로 갤러리에서는 자동을 '
                                           '유지하세요.'],
                                          ['커뮤니티는 따라가지 않음',
-                                          '이 페이지는 서브레딧이나 프로필을 링크 하나만으로 따라가지 않으며, 댓글도 저장하지 않습니다. 필요한 각 게시물을 무료에서는 '
+                                          '이 페이지는 서브레딧이나 프로필을 링크 하나만으로 따라가지 않으며, 댓글도 저장하지 않습니다. 필요한 각 게시물을 여기서는 '
                                           '최대 33개 붙여넣으세요.'],
                                          ['다른 사이트',
                                           'Reddit 링크를 Imgur, Flickr, YouTube와 같은 ZIP에 넣을 수 있습니다. 한 건씩 다루는 Reddit '
@@ -8331,7 +8301,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                            'faq': [('비밀번호가 걸린 영상은요?', '아니요. 비밀번호나 로그인 입력란은 없습니다.'),
                                    ('MP3 음질은요?', '192 kbps입니다.'),
                                    ('YouTube도 함께요?', '네. 목록은 하나, ZIP도 하나입니다.'),
-                                   ('무료 길이는요?', '한 편당 약 10분입니다. ')]},
+                                   ('길이는요?', '한 편당 약 10분입니다. ')]},
         '/how-to/dailymotion/': {'title': '여러 Dailymotion 동영상을 한 번에 저장하는 방법',
                                  'desc': '공개 Dailymotion 동영상을 최대 33개까지 ZIP으로 저장하세요. ',
                                  'h1': '여러 Dailymotion 동영상을 한 번에 저장하는 방법',
@@ -8347,7 +8317,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                                '이 사이트는 Dailymotion에 로그인하지 않습니다. 비공개나 로그인이 필요한 영상은 건너뜁니다.'],
                                               ['길이와 MP3', '오디오(MP3)는 192 kbps입니다.'],
                                               ['다른 사이트',
-                                               'Dailymotion을 YouTube나 Vimeo와 같은 ZIP에 넣을 수 있습니다. 무료는 최대 33개입니다.'],
+                                               'Dailymotion을 YouTube나 Vimeo와 같은 ZIP에 넣을 수 있습니다. 최대 33개입니다.'],
                                               ['행이 실패했을 때',
                                                '비공개, 삭제, 길이 초과가 원인입니다. 이유는 행에 나옵니다. <a '
                                                'href="/dailymotion-downloader/">Dailymotion 다운로더</a>, <a '
@@ -8372,7 +8342,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                          '많은 사이트에서는 프로필이나 보드를 링크 하나만으로 따라가지 않습니다. 공개 Imgur 앨범은 다릅니다. 공개 앨범 링크는 공개된 '
                                          '이미지나 동영상마다 파일을 만듭니다. 단품 이미지나 동영상은 파일 하나입니다. 숨겨지거나 삭제된 것은 건너뜁니다.'],
                                         ['이미지와 동영상', '자동은 종류에 맞춥니다. MP3는 정지 이미지를 건너뛰므로 앨범에서는 자동을 유지하세요.'],
-                                        ['여러 링크, 하나의 ZIP', '여러 앨범과 단품 파일을 무료에서는 최대 33개의 같은 작업에 넣을 수 있습니다.'],
+                                        ['여러 링크, 하나의 ZIP', '여러 앨범과 단품 파일을 여기서는 최대 33개의 같은 작업에 넣을 수 있습니다.'],
                                         ['다른 사이트', 'Imgur를 Reddit이나 Flickr와 같은 ZIP에 넣을 수 있습니다. 이것이 일괄의 차이입니다.'],
                                         ['행이 실패했을 때',
                                          '숨김, 삭제, 비공개가 원인입니다. 이유는 행에 나옵니다. <a href="/imgur-downloader/">Imgur '
@@ -8448,7 +8418,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                      'przegląda. Inne serwisy możesz dodać do tej samej listy.',
                              'h1': 'Jak zapisać wiele filmów YouTube naraz',
                              'lead': 'Ta strona to hurtowy downloader YouTube. Publiczne filmy i Shorts wklejasz '
-                                     'darmowo do 33 i zapisujesz ZIP. Na listę możesz dodać też inne serwisy. To '
+                                     'do 33 i zapisujesz ZIP. Na listę możesz dodać też inne serwisy. To '
                                      'samo narzędzie jest powyżej.',
                              'crumb': 'YouTube',
                              'tool': True,
@@ -8470,7 +8440,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'lista to jedno zadanie. Udane MP4 i MP3 trafiają do jednego ZIP-a, '
                                            'porażki do failures.txt, reszta idzie dalej.'],
                                           ['Jakość, długość, Shorts',
-                                           'Darmowo do 720p. Shorts zostaje pionowy, limit to krótszy bok (720×1280). Możesz też wybrać 480p albo 360p. Gdy obraz i dźwięk są osobno, składamy jeden MP4.'],
+                                           'Do 720p. Shorts zostaje pionowy, limit to krótszy bok (720×1280). Możesz też wybrać 480p albo 360p. Gdy obraz i dźwięk są osobno, składamy jeden MP4.'],
                                           ['Inne serwisy na tej samej liście',
                                            'TikTok, Instagram i Vimeo mogą być w tym samym ZIP-ie. Gdy są zdjęcia, '
                                            'zostaw Auto. MP3 pomija zdjęcia.'],
@@ -8482,7 +8452,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'href="/youtube-to-mp3/">YouTube do MP3</a> i <a '
                                            'href="/troubleshooting/">rozwiązywanie problemów</a>.']],
                              'faq': [('Playlista jednym linkiem?',
-                                      'Nie. Wklej link każdego filmu. Darmowo do 33 pozycji.'),
+                                      'Nie. Wklej link każdego filmu. Do 33 pozycji.'),
                                      ('Shorts i długi film w jednym ZIP-ie?', 'Tak. Shorts zostaje pionowy.'),
                                      ('Filmy z ograniczeniem wieku?',
                                       'Te, które wymagają logowania Google, są pomijane.'),
@@ -8491,7 +8461,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                'desc': 'Publiczne Reels, zdjęcia i karuzele, do 33 w ZIP-ie. Stories i Highlights '
                                        'odpadają. Inne serwisy możesz dodać do listy.',
                                'h1': 'Jak zapisać wiele postów Instagrama naraz',
-                               'lead': 'Publiczne Reels, filmy, zdjęcia i karuzele wklejasz darmowo do 33 i '
+                               'lead': 'Publiczne Reels, filmy, zdjęcia i karuzele wklejasz do 33 i '
                                        'zapisujesz ZIP. Stories i Highlights odpadają, bo strona się nie loguje. '
                                        'To samo narzędzie jest powyżej.',
                                'crumb': 'Instagram',
@@ -8511,7 +8481,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                              'w oryginalnej kolejności. Dźwięk (MP3) bierze tylko dźwięk filmu i '
                                              'pomija zdjęcia, więc przy mieszance zostaw Auto.'],
                                             ['Jakość i długość',
-                                             'Darmowo film ma 720p i około 10 minut, pionowy Reel ma limit na krótszym boku. '],
+                                             'Film ma 720p i około 10 minut, pionowy Reel ma limit na krótszym boku. '],
                                             ['Inne serwisy w tym samym ZIP-ie',
                                              'YouTube Shorts i TikTok mogą być w tym samym archiwum. Downloader '
                                              'Instagrama na jeden link tego nie pozwala.'],
@@ -8557,7 +8527,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'Dźwięk (MP3), 192 kbps.'],
                                          ['Wiele linków i wiele serwisów',
                                           'Na stronie tylko do TikToka zapisujesz film po filmie. Tutaj 33 pozycje '
-                                          'dają jeden ZIP, a Instagram i YouTube możesz dodać. Darmowo 720p, około '
+                                          'dają jeden ZIP, a Instagram i YouTube możesz dodać. Limit 720p, około '
                                           '10 minut, około 120 linków na godzinę.'],
                                          ['Gdy wiersz się nie uda',
                                           'Przyczyną bywa treść prywatna, usunięta albo krótki limit. Powód widać '
@@ -8597,7 +8567,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            ['Tylko jeden najlepszy plik',
                                             'Z publicznego filmu zapisujemy jeden plik, w najlepszej jakości (HD, '
                                             'jeśli jest), nie SD i HD naraz. Gdy obraz i dźwięk są osobno, serwer '
-                                            'składa jeden MP4. Darmowo 720p i około 10 minut.'],
+                                            'składa jeden MP4. Limit 720p i około 10 minut.'],
                                            ['Posty ze zdjęciami',
                                             'W Autcie zdjęcie zostaje obrazem. Jeden link albumu nie otwiera '
                                             'całości. MP3 pomija zdjęcia.'],
@@ -8637,11 +8607,11 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                      'pliku, ten wiersz trafia do failures.txt. Chronione konta i posty widoczne '
                                      'po zalogowaniu są pomijane.'],
                                     ['Film i kilka zdjęć',
-                                     'Film darmowo to MP4 do 720p. Załączone zdjęcia idą osobno, w tej samej '
+                                     'Film to MP4 do 720p. Załączone zdjęcia idą osobno, w tej samej '
                                      'kolejności. MP3 pomija nieruchome zdjęcia.'],
                                     ['Wątku i profilu strona nie przegląda',
                                      'Wklej linki potrzebnych postów. Konta ani całego wątku jeden link nie '
-                                     'otwiera. Darmowo do 33 pozycji.'],
+                                     'otwiera. Do 33 pozycji.'],
                                     ['Inne serwisy w tym samym ZIP-ie',
                                      'Posty X mogą być razem z Instagramem albo Redditem. Narzędzie Twittera na '
                                      'jeden link tego mieszania nie daje.'],
@@ -8676,12 +8646,12 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                              'wyszukiwania strona nie przegląda. Pina, który Pinterest pokazuje '
                                              'dopiero po zalogowaniu, tu też nie otworzysz.'],
                                             ['Obrazy, karuzele, filmy',
-                                             'Auto zapisuje według rodzaju. Film darmowo to MP4 do 720p. Sam '
+                                             'Auto zapisuje według rodzaju. Film to MP4 do 720p. Sam '
                                              'dźwięk to Dźwięk (MP3), 192 kbps. Karuzela bywa rozdzielana na '
                                              'slajdy.'],
                                             ['Wiele pinów, jeden ZIP',
                                              'Narzędzie Pinteresta na jeden link każe powtarzać pin po pinie. '
-                                             'Tutaj lista to jedno zadanie, darmowo do 33 pozycji.'],
+                                             'Tutaj lista to jedno zadanie, do 33 pozycji.'],
                                             ['Inne serwisy',
                                              'Piny mogą być razem z Flickrem, Instagramem i YouTube. To jest '
                                              'różnica hurtu i wielu serwisów.'],
@@ -8722,7 +8692,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'galeriach zostaw Auto.'],
                                          ['Społeczności strona nie przegląda',
                                           'Ta strona nie otwiera subreddita ani profilu jednym linkiem i nie '
-                                          'zapisuje komentarzy. Wklej każdy potrzebny post, darmowo do 33 '
+                                          'zapisuje komentarzy. Wklej każdy potrzebny post, do 33 '
                                           'pozycji.'],
                                          ['Inne serwisy',
                                           'Linki Reddita mogą być razem z Imgurem, Flickrem i YouTube. Narzędzie '
@@ -8775,7 +8745,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                            'faq': [('Film z hasłem?', 'Nie. Nie ma pola na hasło ani logowanie.'),
                                    ('Jakość MP3?', '192 kbps.'),
                                    ('YouTube razem?', 'Tak. Jedna lista, jeden ZIP.'),
-                                   ('Darmowa długość?', 'Około 10 minut na film. ')]},
+                                   ('Długość?', 'Około 10 minut na film. ')]},
         '/how-to/dailymotion/': {'title': 'Jak zapisać wiele filmów Dailymotion naraz',
                                  'desc': 'Publiczne filmy Dailymotion, do 33 w ZIP-ie. ',
                                  'h1': 'Jak zapisać wiele filmów Dailymotion naraz',
@@ -8796,7 +8766,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                                'Dźwięk (MP3) to 192 kbps.'],
                                               ['Inne serwisy',
                                                'Dailymotion może być razem z YouTube albo Vimeo w jednym ZIP-ie. '
-                                               'Darmowo do 33 pozycji.'],
+                                               'Do 33 pozycji.'],
                                               ['Gdy wiersz się nie uda',
                                                'Przyczyną bywa treść prywatna, usunięcie albo długość. Powód widać '
                                                'w wierszu. Zobacz też <a '
@@ -8836,7 +8806,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                          'zostaw Auto.'],
                                         ['Wiele linków, jeden ZIP',
                                          'Kilka albumów i pojedynczych plików możesz wrzucić do jednego zadania, '
-                                         'darmowo do 33 linków.'],
+                                         'do 33 linków.'],
                                         ['Inne serwisy',
                                          'Imgur może być razem z Redditem albo Flickrem w jednym ZIP-ie. To jest '
                                          'różnica hurtu.'],
@@ -8938,16 +8908,14 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                              'desc': 'Openbare YouTube-video’s en Shorts, tot 33 in een ZIP. Een afspeellijst '
                                      'loopt de site niet af. Andere sites kun je aan dezelfde lijst toevoegen.',
                              'h1': 'Zo sla je meerdere YouTube-video’s tegelijk op',
-                             'lead': 'Dit is de bulk-downloader voor YouTube. Openbare video’s en Shorts plak je '
-                                     'gratis tot 33 en je slaat één ZIP op. Andere sites mogen in dezelfde lijst. '
-                                     'Hetzelfde hulpmiddel staat hierboven.',
+                             'lead': 'Dit is de bulk-downloader voor YouTube. Openbare video’s en Shorts plak je tot 33 en je slaat één ZIP op. Andere sites mogen in dezelfde lijst. Hetzelfde hulpmiddel staat hierboven.',
                              'crumb': 'YouTube',
                              'tool': True,
                              'howto': [('Kopieer de videolink',
                                         'Kopieer het adres van een openbare video of Short. Een afspeellijst of '
                                         'kanaal vervangt die losse links niet.'),
                                        ('Maak een lijst',
-                                        'Tot 33 links op de gratis site. Instagram, TikTok of andere sites mogen '
+                                        'Tot 33 links op deze site. Instagram, TikTok of andere sites mogen '
                                         'ernaast.'),
                                        ('Kies het formaat en bewaar de ZIP',
                                         'Auto of Video (MP4) voor beeld, Audio (MP3) voor 192 kbps, daarna '
@@ -9001,7 +8969,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                              '192 kbps van een openbaar videospoor en slaat stilstaande beelden '
                                              'over.'],
                                             ['Limieten',
-                                             'Gratis 33 links, 720p en ongeveer 10 minuten. Advertenties staan momenteel uit. '],
+                                             '33 links, 720p en ongeveer 10 minuten. Advertenties staan momenteel uit. '],
                                             ['Als iets mislukt',
                                              'Vaak is de post privé of verwijderd. Zie <a '
                                              'href="/instagram-downloader/">Instagram-downloader</a> en <a '
@@ -9036,7 +9004,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'Een profiel- of collectielink haalt niet alle posts op. Plak elke link '
                                           'apart.'],
                                          ['Limieten',
-                                          'Gratis 720p, ongeveer 10 minuten, 33 links. Privévideo’s vallen af '
+                                          '720p, ongeveer 10 minuten, 33 links. Privévideo’s vallen af '
                                           'omdat de site niet inlogt.'],
                                          ['Mislukte rijen',
                                           'De reden staat in de rij en in failures.txt. Zie de <a '
@@ -9058,7 +9026,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                               'howto': [('Kopieer een openbare link',
                                          'Video of foto die zonder account zichtbaar is.'),
                                         ('Zet de links in de lijst',
-                                         'Tot 33 op de gratis site, eventueel naast andere netwerken.'),
+                                         'Tot 33 op deze site, eventueel naast andere netwerken.'),
                                         ('Download met Auto',
                                          'Druk op “Downloaden”. Kies MP3 alleen als je het geluid van een video '
                                          'wilt.')],
@@ -9125,7 +9093,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                'howto': [('Kopieer de pinlink',
                                           'Het adres van de pin zelf, niet het bord of profiel.'),
                                          ('Zet pins in de lijst',
-                                          'Tot 33 op de gratis site, eventueel gemengd met andere sites.'),
+                                          'Tot 33 op deze site, eventueel gemengd met andere sites.'),
                                          ('Download met Auto',
                                           'Druk op “Downloaden” en bewaar de ZIP in de browser.')],
                                'sections': [['Pins, geen hele borden',
@@ -9138,7 +9106,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                              'Laat Auto aan bij gemengde pins. Audio (MP3) is alleen zinvol bij '
                                              'een pin met een openbaar geluidsspoor.'],
                                             ['Limieten en mixen',
-                                             'Gratis 33 links. YouTube of Instagram mag in dezelfde lijst; alles '
+                                             '33 links. YouTube of Instagram mag in dezelfde lijst; alles '
                                              'wat lukt, komt in één ZIP.'],
                                             ['Als een pin faalt',
                                              'De pin kan privé, verwijderd of onbereikbaar zijn. Zie de <a '
@@ -9199,7 +9167,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                          'Auto of Video (MP4) bewaart het beeld. Audio (MP3) is 192 kbps van het '
                                          'openbare spoor.'],
                                         ['Limieten',
-                                         'Gratis 720p en ongeveer 10 minuten. '],
+                                         '720p en ongeveer 10 minuten. '],
                                         ['Geen kanaal-crawl',
                                          'Een kanaallink opent niet alle video’s. Plak elke video apart.'],
                                         ['Als het mislukt',

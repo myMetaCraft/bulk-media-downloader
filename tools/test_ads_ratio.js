@@ -31,22 +31,13 @@ if (typeof off.bmdMaybePopunder === "function") throw new Error("popunder still 
 if (typeof off.bmdShowInterstitial === "function") throw new Error("interstitial still defined when off");
 
 const w = runAds(true);
-if (w.bmdAdAudience !== "free") throw new Error("default audience");
+if (w.bmdAdAudience !== "all") throw new Error("default audience");
 if (typeof w.bmdMaybePopunder === "function") throw new Error("popunder still defined");
 if (typeof w.bmdShowInterstitial === "function") throw new Error("interstitial still defined");
-
 w.bmdSetAdAudience(null);
-if (w.bmdAdAudience !== "free") throw new Error("failed lookup is free");
-w.bmdSetAdAudience({ signed_in: false });
-if (w.bmdPageBannerNames().join() !== "banner-leader,banner-rect") throw new Error("free banners");
-
-w.bmdSetAdAudience({ signed_in: true, premium: true, fair_use_reached: true });
-if (w.bmdAdAudience !== "free") throw new Error("over cap is full ads");
-if (w.bmdPageBannerNames().join() !== "banner-leader,banner-rect") throw new Error("over cap keeps banners");
-
-w.bmdSetAdAudience({ signed_in: true, premium: true, fair_use_reached: false });
-if (w.bmdAdAudience !== "reduced") throw new Error("under cap is reduced");
-if (w.bmdPageBannerNames().join() !== "banner-leader") throw new Error("under cap one banner");
+if (w.bmdPageBannerNames().join() !== "banner-leader,banner-rect") throw new Error("banners");
+w.bmdSetAdAudience({ signed_in: true });
+if (w.bmdPageBannerNames().join() !== "banner-leader,banner-rect") throw new Error("same banners for everyone");
 
 const src = fs.readFileSync(__dirname + "/../site/ads.js", "utf8");
 if (/popunder|accountut\.com|interstitial|social-bar|pla3\.com|banner-native|nativeSrc|allow-popups|allow-top-navigation|006e9b72e5c8a4a88b8392b06ab89f00/i.test(src)) {
@@ -57,6 +48,9 @@ if (!src.includes("banner-leader") || !src.includes("banner-rect")) {
 }
 if (!src.includes('sandbox", "allow-scripts"') && !src.includes("sandbox', 'allow-scripts'")) {
   throw new Error("banner sandbox should be allow-scripts only");
+}
+if (/premium/i.test(src)) {
+  throw new Error("ads.js should not mention Premium");
 }
 if (!src.includes("BMD_ADS_ENABLED")) {
   throw new Error("ads.js should gate on BMD_ADS_ENABLED");
