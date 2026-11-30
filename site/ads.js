@@ -1,11 +1,11 @@
 /* Adsterra inline banners on the downloader pages only.
-   Free visitors, and Premium visitors who are over the monthly link cap, see every banner.
+   Free visitors, and Premium visitors who are over the monthly link cap, see the leaderboard and rectangle.
    Premium visitors under the cap see the leaderboard only.
+   The native unit is not used: it could redirect the visitor or open another tab on load.
+   Banner iframes may run their own scripts, but cannot open tabs, popups, or navigate the top page.
    If the account request fails, the visitor is treated as free. */
 window.BMD_ADS = {
   premiumAdRatio: 0.5,
-  nativeSrc: "https://bellnewyork.org/21/006e9b72e5c8a4a88b8392b06ab89f00",
-  nativeId: "container-006e9b72e5c8a4a88b8392b06ab89f00",
   banners: {
     leaderDesktop: { key: "f4491afeec6ac93aa2b253fecfc5afa0", w: 728, h: 90, src: "https://bellnewyork.org/22/f4491afeec6ac93aa2b253fecfc5afa0" },
     leaderMobile: { key: "4bfcabe2c9060d9c0291d954c5f66afb", w: 320, h: 50, src: "https://bellnewyork.org/22/4bfcabe2c9060d9c0291d954c5f66afb" },
@@ -13,8 +13,7 @@ window.BMD_ADS = {
   },
   slots: {
     "banner-leader": { enabled: true, html: "" },
-    "banner-rect": { enabled: true, html: "" },
-    "banner-native": { enabled: true, html: "" }
+    "banner-rect": { enabled: true, html: "" }
   }
 };
 
@@ -33,7 +32,7 @@ window.bmdSetAdAudience = function (account) {
 
 window.bmdPageBannerNames = function () {
   if (window.bmdAdAudience === "reduced") return ["banner-leader"];
-  return ["banner-leader", "banner-rect", "banner-native"];
+  return ["banner-leader", "banner-rect"];
 };
 
 function bmdLeaderSpec() {
@@ -58,7 +57,9 @@ window.bmdBannerFrame = function (spec) {
   frame.setAttribute("scrolling", "no");
   frame.style.border = "0";
   frame.style.maxWidth = "100%";
-  frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox");
+  /* Scripts may run inside the frame. Same-origin is omitted so the frame cannot
+     break out of the sandbox. Popups and top-level navigation are not allowed. */
+  frame.setAttribute("sandbox", "allow-scripts");
   frame.srcdoc = bmdBannerDocument(spec);
   return frame;
 };
@@ -73,25 +74,12 @@ function bmdFill(el, node) {
 window.bmdMountPageBanners = function () {
   if (!document || !document.querySelector) return;
   var names = window.bmdPageBannerNames();
-  ["banner-leader", "banner-rect", "banner-native"].forEach(function (name) {
+  ["banner-leader", "banner-rect"].forEach(function (name) {
     var el = document.querySelector('[data-ad="' + name + '"]');
     if (!el) return;
     if (names.indexOf(name) < 0) { el.hidden = true; el.textContent = ""; return; }
     if (name === "banner-leader") bmdFill(el, window.bmdBannerFrame(bmdLeaderSpec()));
-    else if (name === "banner-rect") bmdFill(el, window.bmdBannerFrame(window.BMD_ADS.banners.rect));
-    else {
-      el.hidden = false;
-      el.textContent = "";
-      var script = document.createElement("script");
-      script.async = true;
-      script.setAttribute("fetchpriority", "high");
-      script.setAttribute("data-cfasync", "false");
-      script.src = window.BMD_ADS.nativeSrc;
-      var box = document.createElement("div");
-      box.id = window.BMD_ADS.nativeId;
-      el.appendChild(script);
-      el.appendChild(box);
-    }
+    else bmdFill(el, window.bmdBannerFrame(window.BMD_ADS.banners.rect));
   });
 };
 
