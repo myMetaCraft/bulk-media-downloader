@@ -101,7 +101,15 @@ def platform(url):
 def friendly(msg):
     """yt-dlp's error -> one sentence a person understands."""
     msg = ANSI_RE.sub('', str(msg or '')).replace('ERROR: ', '').strip()
-    m = msg.lower().replace('\u2019', "'").replace('\u2018', "'")
+    m = msg.lower().replace('’', "'").replace('‘', "'")
+    first = msg.splitlines()[0] if msg else 'Unknown error'
+    # Our own RuntimeError sentences are already written for a person. Keep them.
+    if first.startswith('This ') and 'ERROR:' not in first and not first.startswith('This content '):
+        if 'free size limit' in m or 'reached the free' in m:
+            if 'batch' in m or '1 gb' in m:
+                return 'This batch reached the free 1 GB size limit. Split the links into a smaller job.'
+            return first[:220]
+        return first[:220]
     if 'rate-limit' in m or 'rate limit' in m or 'too many requests' in m or ' 429' in m:
         return 'The site is limiting downloads right now. Wait a few minutes and retry this link.'
     if 'sign in to confirm' in m and 'bot' in m:
@@ -111,6 +119,8 @@ def friendly(msg):
     if ('certain audiences' in m or "isn't available to everyone" in m or 'not available to everyone' in m
             or 'empty media response' in m):
         return 'Instagram blocked or restricted this post. Try again later, or use a public post that opens without logging in.'
+    if ' 401' in m or m.startswith('401') or 'unauthorized' in m or 'password-protected' in m or 'password protected' in m:
+        return 'This video is private or password-protected. Only public videos can be downloaded.'
     if 'private' in m or 'registered users' in m or 'logged-in' in m or 'logged in' in m or 'login required' in m or 'log in' in m or 'login' in m or 'cookies' in m:
         return 'This post is private or needs a login. Only public posts can be downloaded.'
     if 'unsupported url' in m:
@@ -121,9 +131,10 @@ def friendly(msg):
         return 'Nothing to download was found in this post.'
     if 'timed out' in m or 'connection' in m or 'network' in m or 'getaddrinfo' in m:
         return 'The connection failed. Check your internet and retry this link.'
-    if 'max-filesize' in m or 'max filesize' in m or 'larger than max' in m:
+    if 'max-filesize' in m or 'max filesize' in m or 'larger than max' in m or 'free size limit' in m or 'reached the free' in m:
+        if 'batch' in m or '1 gb' in m:
+            return 'This batch reached the free 1 GB size limit. Split the links into a smaller job.'
         return 'This file is larger than the free size limit.'
-    first = msg.splitlines()[0] if msg else 'Unknown error'
     return re.sub(r'^\[[^\]]+\]\s*[\w-]+:\s*', '', first)[:220]
 
 

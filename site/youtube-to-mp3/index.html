@@ -513,15 +513,15 @@ window.bmdTrack = function (name, params) {
     return out;
   }
   function zipStore(files) {
-    var parts = [], central = [], offset = 0, enc = new TextEncoder();
+    var parts = [], central = [], offset = 0, enc = new TextEncoder(), utf8 = 0x0800;
     files.forEach(function (file) {
       var name = enc.encode(file.name), crc = crc32(file.data), local = [
-        le(0x04034b50, 4), le(20, 2), le(0, 2), le(0, 2), le(0, 2), le(0, 2),
+        le(0x04034b50, 4), le(20, 2), le(utf8, 2), le(0, 2), le(0, 2), le(0, 2),
         le(crc, 4), le(file.data.length, 4), le(file.data.length, 4), le(name.length, 2), le(0, 2), name
       ];
       var localSize = local.reduce(function (sum, part) { return sum + part.length; }, 0);
       parts.push.apply(parts, local); parts.push(file.data);
-      central.push(le(0x02014b50, 4), le(20, 2), le(20, 2), le(0, 2), le(0, 2), le(0, 2), le(0, 2),
+      central.push(le(0x02014b50, 4), le(20, 2), le(20, 2), le(utf8, 2), le(0, 2), le(0, 2), le(0, 2),
         le(crc, 4), le(file.data.length, 4), le(file.data.length, 4), le(name.length, 2), le(0, 2), le(0, 2),
         le(0, 2), le(0, 2), le(0, 4), le(offset, 4), name);
       offset += localSize + file.data.length;
@@ -531,46 +531,109 @@ window.bmdTrack = function (name, params) {
     parts.push(le(0x06054b50, 4), le(0, 2), le(0, 2), le(files.length, 2), le(files.length, 2), le(cdSize, 4), le(offset, 4), le(0, 2));
     return new Blob(parts, {type: 'application/zip'});
   }
+  function zipName(name) {
+    var clean = String(name || 'file').replace(/[\\/:*?"<>|\u0000-\u001f]/g, '_').replace(/^\.+/, '_');
+    if (!clean || clean === '.' || clean === '..') clean = 'file';
+    return clean.slice(0, 180);
+  }
   function uniqueName(name, used) {
+    name = zipName(name);
     var next = name, k = 2;
     while (used[next]) { var dot = name.lastIndexOf('.'); next = (dot > 0 ? name.slice(0, dot) + ' (' + k + ')' + name.slice(dot) : name + ' (' + k + ')'); k++; }
     used[next] = 1;
     return next;
   }
+  function looksLikeUrl(s) { return /^https?:\/\//i.test(String(s || '').trim()); }
+  function fileLabel(name, url) {
+    var n = String(name || '').trim();
+    if (n && !looksLikeUrl(n)) return n;
+    try {
+      var path = decodeURIComponent((new URL(url || n, location.href)).pathname.split('/').pop() || '');
+      if (path && !looksLikeUrl(path)) return path.slice(0, 80);
+    } catch (e) {}
+    return 'Download';
+  }
+  function itemTitle(item) {
+    var title = String(item.title || '').trim();
+    if (title && !looksLikeUrl(title)) return title;
+    if (item.links && item.links[0]) {
+      var n = fileLabel(item.links[0].name, item.links[0].url);
+      if (n && n !== 'Download') return n;
+    }
+    try {
+      var u = new URL(item.url, location.href);
+      var parts = u.pathname.split('/').filter(Boolean);
+      var last = decodeURIComponent(parts[parts.length - 1] || '').replace(/[_-]+/g, ' ');
+      if (last && !/^https?:/i.test(last)) return last.slice(0, 140);
+      return u.hostname.replace(/^www\./, '');
+    } catch (e) { return item.url || ''; }
+  }
   function pathText(kind) { return t('path_' + kind) || ''; }
-  function fetchBytes(link) {
-    return fetch(full(link.url), {mode: 'cors'}).then(function (r) {
+  function zipFetchUrl(item, link, index) {
+    if ((link.delivery || item.delivery) === 'link') {
+      return full('/tunnel/' + job.id + '/' + item.n + '/' + index);
+    }
+    return full(link.url);
+  }
+  function fetchBytes(url) {
+    return fetch(url, {mode: 'cors'}).then(function (r) {
       if (!r.ok) throw new Error('http ' + r.status);
       return r.arrayBuffer();
     }).then(function (buf) { return new Uint8Array(buf); });
   }
+  function zipProgress(done, total, bytes) {
+    var mb = (bytes / 1048576).toFixed(1).replace(/\.0$/, '');
+    $('err').textContent = t('building') + ' ' + done + '/' + total + ' · ' + mb + ' MB';
+  }
+  function runPool(tasks, limit) {
+    var i = 0, active = 0;
+    return new Promise(function (resolve) {
+      function next() {
+        if (i >= tasks.length && active === 0) { resolve(); return; }
+        while (active < limit && i < tasks.length) {
+          active++;
+          Promise.resolve().then(tasks[i++]).then(function () { active--; next(); }, function () { active--; next(); });
+        }
+      }
+      next();
+    });
+  }
   function buildClientZip() {
     $('err').textContent = t('building');
-    var used = {}, files = [], failures = [], chain = Promise.resolve();
+    var used = {}, files = [], failures = [], tasks = [];
     job.items.forEach(function (item) {
       if (!item.links || !item.links.length) {
         if (item.error) failures.push(item.url + '\n  ' + item.error);
         return;
       }
       item.links.forEach(function (link, index) {
-        if ((link.delivery || item.delivery) === 'link') return;
-        chain = chain.then(function () {
-          return fetchBytes(link).catch(function () {
-            if ((link.delivery || item.delivery) !== 'direct') throw new Error(t('zip_fail'));
-            return call('/api/jobs/' + job.id + '/fallback', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({n: item.n, i: index})})
-              .then(function (updated) {
-                job = updated;
-                var again = job.items[item.n].links[index];
-                item.delivery = job.items[item.n].delivery;
-                return fetchBytes(again);
-              });
-          }).then(function (data) { files.push({name: uniqueName(link.name || 'file', used), data: data}); });
+        tasks.push(function () {
+          var url = zipFetchUrl(item, link, index);
+          return fetchBytes(url).catch(function () {
+            if ((link.delivery || item.delivery) === 'direct') {
+              return call('/api/jobs/' + job.id + '/fallback', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({n: item.n, i: index})})
+                .then(function (updated) {
+                  job = updated;
+                  var again = job.items[item.n].links[index];
+                  item.delivery = job.items[item.n].delivery;
+                  return fetchBytes(full(again.url));
+                });
+            }
+            throw new Error('pack');
+          }).then(function (data) {
+            files.push({name: uniqueName(link.name || 'file', used), data: data});
+            zipProgress(files.length, tasks.length, files.reduce(function (sum, f) { return sum + f.data.length; }, 0));
+          }).catch(function () {
+            failures.push((item.url || '') + '\n  ' + (link.name || url));
+            zipProgress(files.length + failures.length, tasks.length, files.reduce(function (sum, f) { return sum + f.data.length; }, 0));
+          });
         });
       });
     });
-    chain.then(function () {
+    zipProgress(0, tasks.length, 0);
+    runPool(tasks, 4).then(function () {
       if (!files.length) { $('err').textContent = t('nothing'); return; }
-      if (failures.length) files.push({name: 'failures.txt', data: new TextEncoder().encode('Bulk Media Downloader\nThese links could not be downloaded.\n\n' + failures.join('\n\n') + '\n')});
+      if (failures.length) files.push({name: 'failures.txt', data: new TextEncoder().encode('Bulk Media Downloader\nThese links could not be packed into the ZIP.\n\n' + failures.join('\n\n') + '\n')});
       var blob = zipStore(files), a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = 'Bulk Media Downloader.zip';
@@ -600,7 +663,7 @@ window.bmdTrack = function (name, params) {
       var st = normState(i.state);
       var row = el('div', 'it'), what = el('div');
       row.append(el('span', 'src', pname(i.platform)));
-      what.append(el('div', 't', i.title || i.url));
+      what.append(el('div', 't', itemTitle(i)));
       if (st === 'downloading' || st === 'extracting') { var bar = el('div', 'bar'), fill = el('i'); fill.style.width = Math.max(4, i.percent || 8) + '%'; bar.append(fill); what.append(bar); }
       if (i.error) what.append(el('div', 'e', i.error));
       if (i.links && i.links.length) {
@@ -608,9 +671,9 @@ window.bmdTrack = function (name, params) {
         i.links.forEach(function (link) {
           var a = document.createElement('a');
           a.href = full(link.url);
-          a.textContent = link.name || 'Download';
+          a.textContent = fileLabel(link.name, link.url);
           if ((link.delivery || i.delivery) === 'link') {
-            a.setAttribute('download', link.name || 'download');
+            a.setAttribute('download', zipName(link.name || 'download'));
             a.rel = 'noopener';
           }
           files.appendChild(a);
