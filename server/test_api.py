@@ -154,7 +154,7 @@ class ApiTest(unittest.TestCase):
 
     def test_pages_load_analytics_only_after_consent(self):
         site = os.path.join(os.path.dirname(__file__), '..', 'site')
-        for rel in ('index.html', 'privacy/index.html', '404.html', 'pricing/index.html'):
+        for rel in ('index.html', 'privacy/index.html', '404.html', 'faq/index.html'):
             with open(os.path.join(site, rel), encoding='utf-8') as handle:
                 text = handle.read()
             head, body = text.split('</head>', 1)
@@ -183,15 +183,8 @@ class ApiTest(unittest.TestCase):
         self.assertIn("indexOf('http')", home)
         self.assertIn("indexOf('@')", home)
         self.assertNotIn('gtag(\'event\', name, params)', home)
-        with open(os.path.join(site, 'checkout.js'), encoding='utf-8') as handle:
-            checkout = handle.read()
-        self.assertIn('premium_view', checkout)
-        start = checkout.find('bmdTrack("purchase"')
-        purchase = checkout[start:start + 250]
-        self.assertIn('transaction_id', purchase)
-        self.assertIn('currency: "USD"', purchase)
-        self.assertNotIn('email', purchase)
-        self.assertNotIn('http', purchase)
+        self.assertFalse(os.path.exists(os.path.join(site, 'checkout.js')))
+        self.assertNotIn('checkout.js', home)
 
     def test_paste_click_reads_the_clipboard_without_an_overlay(self):
         site = os.path.join(os.path.dirname(__file__), '..', 'site')
@@ -218,9 +211,8 @@ class ApiTest(unittest.TestCase):
         self.assertIn('Sitemap: https://bulkmediadownloader.com/sitemap.xml', robots)
         llms = open(os.path.join(site, 'llms.txt'), encoding='utf-8').read()
         self.assertIn('# Bulk Media Downloader', llms)
-        self.assertIn('$28', llms)
-        self.assertIn('$120', llms)
-        self.assertIn('500 links', llms)
+        for word in ('$28', '$120', 'Premium', '500 links', 'pricing'):
+            self.assertNotIn(word, llms)
         for name in ('YouTube', 'Instagram', 'TikTok', 'Facebook', 'Pinterest', 'Reddit', 'Vimeo', 'Dailymotion', 'Wikimedia', 'Imgur', 'Flickr'):
             self.assertIn(name, llms)
         self.assertTrue(os.path.isfile(os.path.join(site, 'llms-full.txt')))
@@ -228,8 +220,14 @@ class ApiTest(unittest.TestCase):
         self.assertIn('<sitemapindex', index)
         self.assertIn('https://bulkmediadownloader.com/sitemap-en.xml', index)
         sitemap = open(os.path.join(site, 'sitemap-en.xml'), encoding='utf-8').read()
-        for path in ('/faq/', '/how-to/tiktok/', '/how-to/instagram/', '/how-to/youtube/', '/pricing/'):
+        for path in ('/faq/', '/how-to/tiktok/', '/how-to/instagram/', '/how-to/youtube/', '/limits/'):
             self.assertIn('https://bulkmediadownloader.com' + path, sitemap)
+        for path in ('/pricing/', '/thanks/', '/login/', '/account/', '/refund/'):
+            self.assertNotIn('https://bulkmediadownloader.com' + path + '<', sitemap)
+        retired = open(os.path.join(site, 'pricing', 'index.html'), encoding='utf-8').read()
+        self.assertIn('noindex', retired)
+        self.assertIn('http-equiv="refresh"', retired)
+        self.assertNotIn('Premium', retired)
         home = open(os.path.join(site, 'index.html'), encoding='utf-8').read()
         raw = home.split('<script type="application/ld+json">', 1)[1].split('</script>', 1)[0]
         graph = json.loads(raw)[0]['@graph']
@@ -241,8 +239,7 @@ class ApiTest(unittest.TestCase):
         offers = next(node['offers'] for node in graph if node.get('@type') == 'WebApplication')
         prices = {offer['name']: offer['price'] for offer in offers}
         self.assertEqual(prices['Free'], '0')
-        self.assertEqual(prices['Premium monthly'], tiers.PREMIUM['price_monthly'] + '.00')
-        self.assertEqual(prices['Premium yearly'], tiers.PREMIUM['price_yearly'] + '.00')
+        self.assertEqual(list(prices), ['Free'])
         faq = open(os.path.join(site, 'faq', 'index.html'), encoding='utf-8').read()
         faq_graph = json.loads(faq.split('<script type="application/ld+json">', 1)[1].split('</script>', 1)[0])[0]['@graph']
         self.assertIn('FAQPage', {node.get('@type') for node in faq_graph})
@@ -1442,8 +1439,10 @@ class MagicLinkTest(unittest.TestCase):
             code, cfg = call(month_cookie, 'GET', '/api/config')
             self.assertEqual(code, 200)
             self.assertEqual(cfg['tier'], 'premium')
-            self.assertEqual(cfg['plans']['premium']['price_monthly'], '28')
-            self.assertEqual(cfg['plans']['premium']['price_yearly'], '120')
+            self.assertNotIn('premium', cfg['plans'])
+            self.assertFalse(cfg['premium_sales'])
+            code, sold = call(month_cookie, 'POST', '/api/checkout', {'plan': 'monthly'})
+            self.assertEqual(code, 410, sold)
             code, created = call(month_cookie, 'POST', '/api/jobs', {'text': 'https://www.youtube.com/watch?v=stillpremium'})
             self.assertEqual(code, 200, created)
             self.assertEqual(web.JOBS[created['id']]['tier'], 'premium')

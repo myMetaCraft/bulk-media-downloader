@@ -1,16 +1,16 @@
 # Bulk Media Downloader
 
-> Paste public links in the browser and download the videos and photos as one ZIP. Free, or Premium at $28 a month or $120 a year.
+> Paste public links in the browser and download the videos and photos as one ZIP. Free, with no account.
 
 Bulk Media Downloader is a website at https://bulkmediadownloader.com. There is nothing to install. You paste links from social sites. The server reads the public file address. Your browser saves one ZIP.
 
 Download only content you created or have the right to save. The site does not log in, so private posts and Stories are skipped.
 
-## Free and Premium
+## Limits
 
-- Free: up to 33 links at once, video up to 720p, about 10 minutes per video. Photos are saved as pictures when the site provides them.
-- Premium: $28 a month or $120 a year. Up to 100 links at once, video up to 1080p, about 60 minutes, and that batch runs ahead of free batches.
-- Both plans include 500 links each calendar month (UTC), counted for the signed-in account. After that, downloads continue at the free limits until the month resets. Ads are currently off for every visitor.
+- Up to 33 links at once, about 120 links per hour from one address, about 1 GB per batch.
+- Video up to 720p, about 10 minutes per video. Photos are saved as pictures when the site provides them.
+- Nothing is sold and there is no account. Ads are currently off for every visitor.
 
 ## Platforms the downloader recognizes
 
@@ -42,7 +42,7 @@ Download only content you created or have the right to save. The site does not l
 ## Pages
 
 - [Downloader](https://bulkmediadownloader.com/): paste the links and save one ZIP.
-- [Pricing](https://bulkmediadownloader.com/pricing/): Free, Premium monthly at $28, Premium yearly at $120.
+- [Limits](https://bulkmediadownloader.com/limits/): links per batch and per hour, quality, and length.
 - [FAQ](https://bulkmediadownloader.com/faq/): short answers.
 - [Terms](https://bulkmediadownloader.com/terms/): download only what you have the right to save.
 - [How to download multiple YouTube videos at once](https://bulkmediadownloader.com/how-to/youtube/).

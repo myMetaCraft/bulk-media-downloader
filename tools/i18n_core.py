@@ -6,8 +6,7 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
               'h1': 'बल्क वीडियो डाउनलोडर',
               'lead': 'एक साथ कई वीडियो डाउनलोड करें। 33 सार्वजनिक लिंक तक जोड़ें, या एक फ़ील्ड में पूरी सूची '
                       'चिपकाएँ, और अपने डिवाइस पर एक ZIP सहेजें। न खाता चाहिए, न एक्सटेंशन।',
-              'free_note': 'इस मुफ़्त पेज पर वीडियो 720p तक और लगभग 10 मिनट तक। फ़ोटो चित्र के रूप में सहेजते हैं। '
-                           'प्रीमियम ये सीमाएँ बढ़ाता है। देखें {pricing}।',
+              'free_note': 'इस मुफ़्त पेज पर वीडियो 720p तक और लगभग 10 मिनट तक। फ़ोटो चित्र के रूप में सहेजते हैं। ',
               'pricing_word': 'कीमतें',
               'how_h': 'कई वीडियो एक साथ कैसे डाउनलोड करें',
               'howto': [('लिंक कॉपी करें',
@@ -89,70 +88,14 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
                        'केवल तभी, जब आपके पास अधिकार हों। अपनी फ़ाइलें सहेजें, या वे फ़ाइलें जिनका लाइसेंस आपको '
                        'रखने देता है। आप जो डाउनलोड करते हैं उसके ज़िम्मेदार आप हैं।')],
               'tool': True},
-        '/pricing/': {'title': 'कीमतें: मुफ़्त, या प्रीमियम 28 $ प्रति माह',
-                      'desc': 'मुफ़्त: 33 लिंक, 720p, 10 मिनट। प्रीमियम 28 $ प्रति माह या 120 $ प्रति वर्ष: 100 '
-                              'लिंक, 1080p, 60 मिनट और महीने में 500 लिंक।',
-                      'h1': 'कीमतें',
-                      'crumb': 'कीमतें',
-                      'lead': 'डाउनलोडर मुफ़्त है। प्रीमियम तेज़ बल्क डाउनलोड, बेहतर गुणवत्ता और हर बैच में अधिक '
-                              'लिंक के लिए है। यह 28 $ प्रति माह या 120 $ प्रति वर्ष है। साइन-इन दोनों योजनाओं में '
-                              'प्रत्येक कैलेंडर माह (UTC) में 500 लिंक शामिल हैं। उस सीमा के बाद भी आप डाउनलोड कर '
-                              'सकते हैं, मुफ़्त बैच आकार, गुणवत्ता और अवधि पर, जब तक महीना रीसेट न हो। इस समय हर '
-                              'आगंतुक के लिए विज्ञापन बंद हैं। कार्ड Stripe संभालता है।',
-                      'free_h': 'मुफ़्त',
-                      'prem_m_h': 'प्रीमियम मासिक',
-                      'prem_y_h': 'प्रीमियम वार्षिक',
-                      'save': '64% बचत',
-                      'per_month': '/ माह',
-                      'per_year': '/ वर्ष',
-                      'yearly_note': '10 $ प्रति माह, वर्ष में एक बार बिल। हर महीने 28 $ देने पर 336 $ हो जाते।',
-                      'free_items': ['एक साथ 33 लिंक',
-                                     'वीडियो 720p तक',
-                                     'वीडियो लगभग 10 मिनट तक',
-                                     'ऑटो मोड में फ़ोटो और कैरसेल',
-                                     'खाता ज़रूरी नहीं'],
-                      'monthly_items': ['प्रत्येक कैलेंडर माह में 500 लिंक',
-                                        'एक साथ 100 लिंक',
-                                        'वीडियो 1080p तक',
-                                        'वीडियो लगभग 60 मिनट तक',
-                                        'आपके काम मुफ़्त कामों से पहले चलते हैं'],
-                      'yearly_items': ['प्रत्येक कैलेंडर माह में 500 लिंक',
-                                       'एक साथ 100 लिंक, 1080p, 60 मिनट',
-                                       'आपके काम मुफ़्त कामों से पहले चलते हैं'],
-                      'free_cta': 'मुफ़्त डाउनलोडर खोलें',
-                      'coming': 'जल्द आ रहा है',
-                      'already_h': 'पहले से सदस्य हैं?',
-                      'already_p': 'चेकआउट वाले ईमेल से <a href="/login/">साइन इन</a> करें। यह ब्राउज़र आपको '
-                                   'साइन-इन रखता है। ऊपर के बटन “जल्द आ रहा है” कहते हैं जब तक सर्वर पर Stripe '
-                                   'सीक्रेट सेट न हो। देखें <a href="/refund/">रिफ़ंड नीति</a>।',
-                      'faq': [('क्या प्रीमियम बिक रहा है?',
-                               'कीमत 28 $ प्रति माह या 120 $ प्रति वर्ष है। बटन “जल्द आ रहा है” कहते हैं जब तक '
-                               'सर्वर पर Stripe सेट न हो। मुफ़्त डाउनलोडर बिना भुगतान चलता है।'),
-                              ('प्रीमियम क्या बदलता है?',
-                               'तेज़ बल्क डाउनलोड, बेहतर गुणवत्ता और हर बैच में अधिक लिंक: एक साथ 100 लिंक, वीडियो '
-                               '1080p तक, वीडियो लगभग 60 मिनट तक, और आपका बैच मुफ़्त बैचों से पहले चलता है। मासिक '
-                               'और वार्षिक दोनों योजनाओं में प्रत्येक कैलेंडर माह (UTC) में 500 लिंक हैं। YouTube, '
-                               'Instagram, TikTok और अन्य समर्थित साइटें उपलब्ध रहती हैं। 500 की सीमा के बाद भी आप '
-                               'मुफ़्त सीमाओं पर डाउनलोड कर सकते हैं, जब तक महीना रीसेट न हो। इस समय हर आगंतुक के '
-                               'लिए विज्ञापन बंद हैं।'),
-                              ('वार्षिक योजना 120 $ क्यों है?',
-                               'बारह महीने 28 $ पर 336 $ होते। वार्षिक योजना 120 $ है, यानी 10 $ प्रति माह और 64% '
-                               'बचत (216 $ कम)।'),
-                              ('मेरे कार्ड से शुल्क कौन लेता है?',
-                               'Stripe कार्ड, कर और रसीद संभालता है। अगर संचालक सर्वर को FastSpring पर स्विच करे, '
-                               'तो उस चेकआउट का विक्रेता FastSpring होता है। यह साइट कार्ड नंबर कभी नहीं देखती।'),
-                              ('साइन-इन कैसे बनाए रखें?',
-                               'भुगतान के बाद यह ब्राउज़र अपने आप साइन-इन हो जाता है। दूसरे डिवाइस पर साइन इन '
-                               'खोलें और वही ईमेल लिखें। उस ईमेल का लिंक एक बार चलता है और 15 मिनट में समाप्त हो '
-                               'जाता है।')]}},
+        },
  'vi': {'/': {'title': 'Trình tải video hàng loạt: nhiều video một lúc',
               'desc': 'Tải nhiều video cùng lúc. Dán tối đa 33 liên kết YouTube, Instagram, TikTok, Facebook hoặc '
                       'X và lưu một ZIP. Không cần tài khoản.',
               'h1': 'Trình tải video hàng loạt',
               'lead': 'Tải nhiều video cùng lúc. Thêm tối đa 33 liên kết công khai, hoặc dán cả danh sách vào một '
                       'ô, rồi lưu một ZIP trên thiết bị. Không cần tài khoản hay tiện ích.',
-              'free_note': 'Trên trang miễn phí: video tối đa 720p và khoảng 10 phút. Ảnh được lưu dưới dạng hình. '
-                           'Premium nâng các giới hạn đó. Xem {pricing}.',
+              'free_note': 'Trên trang miễn phí: video tối đa 720p và khoảng 10 phút. Ảnh được lưu dưới dạng hình. ',
               'pricing_word': 'bảng giá',
               'how_h': 'Cách tải nhiều video cùng lúc',
               'howto': [('Sao chép liên kết',
@@ -237,72 +180,14 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
                        'Chỉ khi bạn có quyền. Hãy lưu tệp của chính bạn, hoặc tệp được cấp phép để bạn giữ. Bạn '
                        'chịu trách nhiệm về những gì mình tải.')],
               'tool': True},
-        '/pricing/': {'title': 'Giá: miễn phí, hoặc Premium 28 $ mỗi tháng',
-                      'desc': 'Miễn phí: 33 liên kết, 720p, 10 phút. Premium là 28 $ mỗi tháng hoặc 120 $ mỗi năm: '
-                              '100 liên kết, 1080p, 60 phút và 500 liên kết mỗi tháng.',
-                      'h1': 'Giá',
-                      'crumb': 'Giá',
-                      'lead': 'Trình tải là miễn phí. Premium dành cho tải hàng loạt nhanh hơn, chất lượng cao hơn '
-                              'và nhiều liên kết hơn mỗi lô. Giá là 28 $ mỗi tháng hoặc 120 $ mỗi năm. Cả hai gói '
-                              'đã đăng nhập gồm 500 liên kết mỗi tháng lịch (UTC). Sau giới hạn đó bạn vẫn tải '
-                              'được, với kích thước lô, chất lượng và thời lượng miễn phí, cho đến khi tháng đặt '
-                              'lại. Quảng cáo hiện đang tắt với mọi khách. Stripe xử lý thẻ.',
-                      'free_h': 'Miễn phí',
-                      'prem_m_h': 'Premium hàng tháng',
-                      'prem_y_h': 'Premium hàng năm',
-                      'save': 'Tiết kiệm 64%',
-                      'per_month': '/ tháng',
-                      'per_year': '/ năm',
-                      'yearly_note': '10 $ mỗi tháng, thanh toán một lần mỗi năm. Trả 28 $ mỗi tháng sẽ là 336 $.',
-                      'free_items': ['33 liên kết cùng lúc',
-                                     'Video tối đa 720p',
-                                     'Video khoảng 10 phút',
-                                     'Ảnh và carousel ở chế độ Tự động',
-                                     'Không cần tài khoản'],
-                      'monthly_items': ['500 liên kết mỗi tháng lịch',
-                                        '100 liên kết cùng lúc',
-                                        'Video tối đa 1080p',
-                                        'Video khoảng 60 phút',
-                                        'Công việc của bạn chạy trước các lô miễn phí'],
-                      'yearly_items': ['500 liên kết mỗi tháng lịch',
-                                       '100 liên kết cùng lúc, 1080p, 60 phút',
-                                       'Công việc của bạn chạy trước các lô miễn phí'],
-                      'free_cta': 'Mở trình tải miễn phí',
-                      'coming': 'Sắp ra mắt',
-                      'already_h': 'Đã đăng ký?',
-                      'already_p': 'Dùng <a href="/login/">Đăng nhập</a> với email lúc thanh toán. Trình duyệt này '
-                                   'giữ bạn đăng nhập. Các nút phía trên ghi Sắp ra mắt cho đến khi máy chủ có '
-                                   'khóa Stripe. Xem <a href="/refund/">chính sách hoàn tiền</a>.',
-                      'faq': [('Premium đã bán chưa?',
-                               'Giá là 28 $ mỗi tháng hoặc 120 $ mỗi năm. Các nút ghi Sắp ra mắt cho đến khi '
-                               'Stripe được cấu hình trên máy chủ. Trình tải miễn phí hoạt động mà không cần trả '
-                               'tiền.'),
-                              ('Premium thay đổi gì?',
-                               'Tải hàng loạt nhanh hơn, chất lượng cao hơn và nhiều liên kết hơn mỗi lô: 100 liên '
-                               'kết cùng lúc, video tối đa 1080p, video khoảng 60 phút, và lô của bạn chạy trước '
-                               'các lô miễn phí. Cả gói tháng và năm đều gồm 500 liên kết mỗi tháng lịch (UTC). '
-                               'YouTube, Instagram, TikTok và các trang được hỗ trợ khác vẫn dùng được. Sau trần '
-                               '500 liên kết bạn vẫn tải được, với giới hạn miễn phí, cho đến khi tháng đặt lại. '
-                               'Quảng cáo hiện đang tắt với mọi khách.'),
-                              ('Vì sao gói năm là 120 $?',
-                               'Mười hai tháng ở mức 28 $ sẽ là 336 $. Gói năm là 120 $, tức 10 $ mỗi tháng và '
-                               'tiết kiệm 64% (ít hơn 216 $).'),
-                              ('Ai trừ tiền thẻ của tôi?',
-                               'Stripe xử lý thẻ, thuế và biên lai. Nếu bên vận hành chuyển máy chủ sang '
-                               'FastSpring, FastSpring là người bán cho lần thanh toán đó. Trang này không bao giờ '
-                               'thấy số thẻ.'),
-                              ('Làm sao để giữ đăng nhập?',
-                               'Sau khi thanh toán, trình duyệt này tự đăng nhập. Trên thiết bị khác, mở Đăng nhập '
-                               'và nhập cùng email. Liên kết trong email đó dùng một lần và hết hạn sau 15 '
-                               'phút.')]}},
+        },
  'ar': {'/': {'title': 'منزّل فيديو جماعي: عدة فيديوهات دفعة واحدة',
               'desc': 'نزّل عدة فيديوهات دفعة واحدة. الصق حتى 33 رابطًا من YouTube أو Instagram أو TikTok أو '
                       'Facebook أو X واحفظ ملف ZIP. بلا حساب.',
               'h1': 'منزّل الفيديو الجماعي',
               'lead': 'نزّل عدة فيديوهات دفعة واحدة. أضف حتى 33 رابطًا عامًا، أو الصق القائمة كلها في حقل واحد، ثم '
                       'احفظ ملف ZIP على جهازك. بلا حساب وبلا إضافة.',
-              'free_note': 'في الصفحة المجانية: الفيديو حتى 720p ونحو 10 دقائق. تُحفظ الصور كصور. ترفع خطة Premium '
-                           'هذه الحدود. انظر {pricing}.',
+              'free_note': 'في الصفحة المجانية: الفيديو حتى 720p ونحو 10 دقائق. تُحفظ الصور كصور. ',
               'pricing_word': 'الأسعار',
               'how_h': 'كيف تنزّل عدة فيديوهات دفعة واحدة',
               'howto': [('انسخ الروابط',
@@ -378,66 +263,13 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
                       ('هل هذا قانوني؟',
                        'فقط إذا كان لك الحق. احفظ ملفاتك أو الملفات المرخّصة لك بحفظها. أنت مسؤول عما تنزّله.')],
               'tool': True},
-        '/pricing/': {'title': 'الأسعار: مجاني أو Premium بـ 28 $ شهريًا',
-                      'desc': 'مجاني: 33 رابطًا و720p و10 دقائق. Premium بـ 28 $ شهريًا أو 120 $ سنويًا: 100 رابط '
-                              'و1080p و60 دقيقة و500 رابط في الشهر.',
-                      'h1': 'الأسعار',
-                      'crumb': 'الأسعار',
-                      'lead': 'أداة التنزيل مجانية. خطة Premium للتنزيل الجماعي الأسرع والجودة الأعلى والمزيد من '
-                              'الروابط في كل دفعة. السعر 28 $ شهريًا أو 120 $ سنويًا. تشمل كلتا الخطتين المسجّل '
-                              'دخولهما 500 رابط في كل شهر ميلادي (UTC). بعد ذلك الحد ما زلت تستطيع التنزيل بحجم '
-                              'الدفعة والجودة والمدة المجانية إلى أن يُعاد تعيين الشهر. الإعلانات متوقفة حاليًا '
-                              'لكل زائر. تعالج Stripe البطاقة.',
-                      'free_h': 'مجاني',
-                      'prem_m_h': 'Premium الشهري',
-                      'prem_y_h': 'Premium السنوي',
-                      'save': 'وفّر 64%',
-                      'per_month': '/ شهر',
-                      'per_year': '/ سنة',
-                      'yearly_note': '10 $ شهريًا، تُدفع مرة واحدة في السنة. دفع 28 $ كل شهر سيبلغ 336 $.',
-                      'free_items': ['33 رابطًا دفعة واحدة',
-                                     'فيديو حتى 720p',
-                                     'فيديوهات نحو 10 دقائق',
-                                     'صور وcarousel في وضع تلقائي',
-                                     'لا يلزم حساب'],
-                      'monthly_items': ['500 رابط في كل شهر ميلادي',
-                                        '100 رابط دفعة واحدة',
-                                        'فيديو حتى 1080p',
-                                        'فيديوهات نحو 60 دقيقة',
-                                        'مهامك تُنفَّذ قبل الدفعات المجانية'],
-                      'yearly_items': ['500 رابط في كل شهر ميلادي',
-                                       '100 رابط دفعة واحدة و1080p و60 دقيقة',
-                                       'مهامك تُنفَّذ قبل الدفعات المجانية'],
-                      'free_cta': 'افتح الأداة المجانية',
-                      'coming': 'قريبًا',
-                      'already_h': 'هل أنت مشترك أصلًا؟',
-                      'already_p': 'استخدم <a href="/login/">تسجيل الدخول</a> بالبريد من عملية الدفع. يُبقيك هذا '
-                                   'المتصفح مسجّل الدخول. تقول الأزرار أعلاه «قريبًا» إلى أن يُضبط سر Stripe على '
-                                   'الخادم. انظر <a href="/refund/">سياسة الاسترداد</a>.',
-                      'faq': [('هل تُباع خطة Premium؟',
-                               'السعر 28 $ شهريًا أو 120 $ سنويًا. تقول الأزرار «قريبًا» إلى أن تُضبط Stripe على '
-                               'الخادم. تعمل الأداة المجانية بلا دفع.'),
-                              ('ماذا تغيّر Premium؟',
-                               'تنزيل جماعي أسرع وجودة أعلى والمزيد من الروابط في كل دفعة: 100 رابط دفعة واحدة، '
-                               'فيديو حتى 1080p، فيديوهات نحو 60 دقيقة، ودفعتك تسبق الدفعات المجانية. تشمل الخطتان '
-                               'الشهرية والسنوية 500 رابط في كل شهر ميلادي (UTC). تبقى YouTube وInstagram وTikTok '
-                               'والمواقع المدعومة الأخرى متاحة. بعد سقف الـ 500 رابط ما زلت تستطيع التنزيل بالحدود '
-                               'المجانية إلى أن يُعاد تعيين الشهر. الإعلانات متوقفة حاليًا لكل زائر.'),
-                              ('لماذا الخطة السنوية 120 $؟',
-                               'اثنا عشر شهرًا بـ 28 $ تبلغ 336 $. الخطة السنوية 120 $، أي 10 $ شهريًا وتوفير 64% '
-                               '(أقل بـ 216 $).'),
-                              ('من يخصم من بطاقتي؟',
-                               'تعالج Stripe البطاقة والضريبة والإيصال. إذا حوّل المشغّل الخادم إلى FastSpring، '
-                               'يكون FastSpring البائع لتلك العملية. لا يرى هذا الموقع رقم البطاقة أبدًا.'),
-                              ('كيف أبقي تسجيل الدخول؟',
-                               'بعد الدفع يُسجَّل دخول هذا المتصفح تلقائيًا. على جهاز آخر افتح تسجيل الدخول وأدخل '
-                               'البريد نفسه. يعمل رابط ذلك البريد مرة واحدة وينتهي بعد 15 دقيقة.')]}},
+        },
  'ja': {'/': {'title': '一括動画ダウンローダー：一度に複数の動画',
               'desc': 'YouTube、Instagram、TikTokなど12のサイトから、公開の動画と写真をまとめて保存。最大33件のリンクを貼り、ZIPで受け取れます。アカウントは不要です。',
               'h1': '一度に複数の動画を保存する一括ダウンローダー',
               'lead': 'Bulk Media '
                       'Downloaderは、公開されている動画と写真をまとめて保存するサイトです。YouTube、Instagram、TikTok、Facebook、X、Pinterest、Reddit、Vimeo、Dailymotion、Imgur、Flickr、Wikimediaのリンクを同じリストに入れ、ブラウザでZIPを受け取れます。ログインはしません。',
-              'free_note': '無料ページでは、動画は最大720p、長さは約10分です。写真は画像として保存されます。Premiumはその上限を上げます。{pricing}をご覧ください。',
+              'free_note': '無料ページでは、動画は最大720p、長さは約10分です。写真は画像として保存されます。',
               'pricing_word': '料金',
               'how_h': '複数の動画をまとめて保存する方法',
               'tool': True,
@@ -447,9 +279,7 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
               'sections': [['一括と複数サイトが違いです',
                             '1件ずつのダウンローダーは、リンクを貼っては保存、を繰り返します。ここではリストが1つの作業です。成功したMP4やMP3、写真は1つのZIPに入り、失敗した行はfailures.txtに書かれ、残りは最後まで進みます。ZIPの準備ができた約1時間後に、サーバー上のコピーは削除されます。'],
                            ['無料ページでできること',
-                            '一度に33件、動画は最大720p（縦型のShortやReelは短い辺が上限で、720×1280のまま）、長さは約10分、1つのアドレスから1時間あたり約120件です。アカウントは不要です。広告は現在オフです。Premiumは28 '
-                            '$ 毎月、または 120 $ '
-                            '毎年で、一度に100件、1080p、約60分、優先処理、サインインしたアカウントは暦月（UTC）ごとに500件、その後は月が変わるまで無料の制限です。'],
+                            '一度に33件、動画は最大720p（縦型のShortやReelは短い辺が上限で、720×1280のまま）、長さは約10分、1つのアドレスから1時間あたり約120件です。アカウントは不要です。広告は現在オフです。'],
                            ['ログインしないため、届かないもの',
                             '非公開投稿、友だち限定、パスワード付き、Googleログインが必要な年齢制限のYouTube、Stories、ハイライトは対象外です。再生リストやチャンネル、ボード、プロフィール、フォトストリームのリンクは、コレクション全体をたどりません。例外は公開のImgurアルバムで、公開画像ごとに1ファイルになります。Wikimediaは現在のファイルだけで、古い版や記事、カテゴリ全体は対象外です。'],
                            ['形式、画質、音声',
@@ -465,15 +295,15 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
                         'pinterest': '公開ピンの画像、カルーセル、動画。ボード全体はたどりません。',
                         'reddit': '公開の動画、画像、ギャラリー。テキストだけの投稿にはファイルがありません。',
                         'vimeo': '公開動画のMP4またはMP3。パスワード付きは対象外です。',
-                        'dailymotion': '公開動画。ログインなしでは288pだけのことが多く、Premiumでもそれ以上は作れません。',
+                        'dailymotion': '公開動画。',
                         'wikimedia': 'CommonsやWikipediaの現在のファイルだけ。古い版やカテゴリは対象外です。',
                         'imgur': '公開の画像、動画、アルバム。アルバムの公開画像は1枚ずつファイルになります。',
                         'flickr': '公開の個別写真。フォトストリームやアルバム全体はたどりません。'},
               'open_label': '開く',
               'related_h': '関連ページ',
               'more_guides': 'ガイド',
-              'faq': [('アカウントは必要ですか？', '無料ページでは不要です。Premiumの月間500件を使うときだけ、支払い時のメールでサインインします。'),
-                      ('一度に何件までですか？', '無料は33件、Premiumは100件です。'),
+              'faq': [('アカウントは必要ですか？', '無料ページでは不要です。'),
+                      ('一度に何件までですか？', '一度に33件までです。'),
                       ('どのサイトを混ぜられますか？', '上の12サイトです。同じZIPに入ります。'),
                       ('Storiesやハイライトは？', 'いいえ。このサイトはログインしないため、対象外です。'),
                       ('MP3の音質は？', '公開トラックから192 kbpsです。'),
@@ -481,35 +311,7 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
                       ('失敗した行はどうなりますか？', '理由が行とfailures.txtに出ます。成功分はZIPに残り、失敗分だけを新しいリストに貼れます。'),
                       ('サーバーにファイルは残りますか？', 'ZIPの準備ができた約1時間後に、サーバー上のコピーは削除されます。ZIPはブラウザで作ります。'),
                       ('再生リストを1本のリンクで？', 'いいえ。必要な各動画のリンクを貼ってください。Imgurの公開アルバムだけが例外です。')]},
-        '/pricing/': {'title': '料金：無料、または Premium 28 $ 毎月',
-                      'desc': 'ダウンローダーは無料です。Premiumは28 $ 毎月、または 120 $ 毎年。一度に100件、1080p、約60分、優先処理。サインインで暦月500件。',
-                      'h1': '料金',
-                      'crumb': '料金',
-                      'lead': 'ダウンローダーは無料です。Premiumは、より速い一括処理、より高い画質、1回のリストでより多くのリンク向けです。料金は28 $ 毎月、または 120 $ '
-                              '毎年です。サインインした両方のプランに、暦月（UTC）あたり500件のリンクが含まれ、その後は月が変わるまで無料の制限です。',
-                      'free_h': '無料',
-                      'prem_m_h': 'Premium 毎月',
-                      'prem_y_h': 'Premium 毎年',
-                      'save': '64%お得',
-                      'per_month': '/ 月',
-                      'per_year': '/ 年',
-                      'yearly_note': '10 $ 毎月相当、年に一度の支払いです。毎月28 $だと年336 $になります。',
-                      'free_items': ['一度に33件のリンク', '動画は最大720p', '動画は約10分', '自動モードの写真とカルーセル', 'アカウント不要'],
-                      'monthly_items': ['暦月あたり500件のリンク', '一度に100件のリンク', '動画は最大1080p', '動画は約60分', '無料の処理より先に進みます'],
-                      'yearly_items': ['暦月あたり500件のリンク', '一度に100件、1080p、約60分', '無料の処理より先に進みます'],
-                      'free_cta': '無料のダウンローダーを開く',
-                      'coming': '近日公開',
-                      'already_h': 'すでに登録済みですか？',
-                      'already_p': '支払い時のメールで<a '
-                                   'href="/login/">サインイン</a>してください。このブラウザがログインを保持します。上のボタンは、サーバーにStripeの鍵が設定されるまで「近日公開」と表示されます。<a '
-                                   'href="/refund/">返金ポリシー</a>をご覧ください。',
-                      'faq': [('無料だけでも使えますか？', 'はい。一度に33件、720p、約10分、1時間あたり約120件まで、アカウントなしで使えます。'),
-                              ('Premiumで何が変わりますか？',
-                               '一度に100件、1080p（元のファイルにあれば）、約60分、優先処理、サインインしたアカウントは暦月（UTC）500件です。非公開投稿やStoriesは、どちらでも開きません。'),
-                              ('年払いはいくらですか？', '120 $ 毎年です。これは10 $ 毎月相当で、28 $ を12回払う336 $より64%少ない金額です。'),
-                              ('500件を超えると？', 'その暦月が終わるまで、無料の件数・時間・画質の制限になります。月はUTCで変わります。'),
-                              ('Dailymotionは1080pになりますか？',
-                               'なりません。ログインなしでは元が288pだけのことが多く、Premiumはその公開ファイル以上の画質は作りません。')]}},
+        },
  'ko': {'/': {'title': '일괄 동영상 다운로더: 여러 영상을 한 번에',
               'desc': 'YouTube, Instagram, TikTok 등 12개 사이트에서 공개 동영상과 사진을 한 번에 저장하세요. 링크 최대 33개를 붙여넣고 ZIP으로 받습니다. '
                       '계정은 필요 없습니다.',
@@ -517,8 +319,7 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
               'lead': 'Bulk Media Downloader는 공개된 동영상과 사진을 모아서 저장하는 사이트입니다. YouTube, Instagram, TikTok, Facebook, '
                       'X, Pinterest, Reddit, Vimeo, Dailymotion, Imgur, Flickr, Wikimedia 링크를 같은 목록에 넣고, 브라우저에서 '
                       'ZIP을 받습니다. 로그인은 하지 않습니다.',
-              'free_note': '무료 페이지에서는 동영상이 최대 720p, 길이는 약 10분입니다. 사진은 이미지로 저장됩니다. Premium은 그 한도를 올립니다. {pricing}를 '
-                           '보세요.',
+              'free_note': '무료 페이지에서는 동영상이 최대 720p, 길이는 약 10분입니다. 사진은 이미지로 저장됩니다. ',
               'pricing_word': '요금',
               'how_h': '여러 동영상을 한 번에 저장하는 방법',
               'tool': True,
@@ -532,9 +333,7 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
                             '하나의 ZIP에 들어가고, 실패한 행은 failures.txt에 적히며 나머지는 끝까지 진행됩니다. ZIP이 준비된 뒤 약 1시간이 지나면 서버의 '
                             '복사본은 삭제됩니다.'],
                            ['무료 페이지에서 할 수 있는 일',
-                            '한 번에 33개, 동영상은 최대 720p(세로 Short나 Reel은 짧은 변이 한도이며 720×1280을 유지), 길이는 약 10분, 한 주소에서 '
-                            '시간당 약 120개입니다. 계정은 필요 없습니다. 광고는 현재 꺼져 있습니다. Premium은 28 $ 매월 또는 120 $ 매년이며, 한 번에 '
-                            '100개, 1080p, 약 60분, 우선 처리, 로그인한 계정은 역월(UTC)마다 500개, 이후에는 달이 바뀔 때까지 무료 한도입니다.'],
+                            '한 번에 33개, 동영상은 최대 720p(세로 Short나 Reel은 짧은 변이 한도이며 720×1280을 유지), 길이는 약 10분, 한 주소에서 시간당 약 120개입니다. 계정은 필요 없습니다. 광고는 현재 꺼져 있습니다. '],
                            ['로그인하지 않으므로 가져올 수 없는 것',
                             '비공개 게시물, 친구만 볼 수 있는 글, 비밀번호가 걸린 영상, Google 로그인이 필요한 연령 제한 YouTube, 스토리, 하이라이트는 대상이 '
                             '아닙니다. 재생목록, 채널, 보드, 프로필, 포토스트림 링크는 모음 전체를 따라가지 않습니다. 예외는 공개 Imgur 앨범으로, 공개 이미지마다 파일 '
@@ -553,15 +352,15 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
                         'pinterest': '공개 핀의 이미지, 캐러셀, 동영상. 보드 전체는 따라가지 않습니다.',
                         'reddit': '공개 동영상, 이미지, 갤러리. 텍스트만 있는 게시물에는 파일이 없습니다.',
                         'vimeo': '공개 동영상의 MP4 또는 MP3. 비밀번호가 걸린 영상은 대상이 아닙니다.',
-                        'dailymotion': '공개 동영상. 로그인 없이는 288p만 나오는 경우가 많고, Premium도 그 이상은 만들지 않습니다.',
+                        'dailymotion': '공개 동영상. ',
                         'wikimedia': 'Commons나 Wikipedia의 현재 파일만. 이전 판이나 분류는 대상이 아닙니다.',
                         'imgur': '공개 이미지, 동영상, 앨범. 앨범의 공개 이미지는 장마다 파일이 됩니다.',
                         'flickr': '공개된 개별 사진. 포토스트림이나 앨범 전체는 따라가지 않습니다.'},
               'open_label': '열기',
               'related_h': '관련 페이지',
               'more_guides': '가이드',
-              'faq': [('계정이 필요하나요?', '무료 페이지에서는 필요 없습니다. Premium의 월 500개를 쓸 때만, 결제 당시 이메일로 로그인합니다.'),
-                      ('한 번에 몇 개까지인가요?', '무료는 33개, Premium은 100개입니다.'),
+              'faq': [('계정이 필요하나요?', '무료 페이지에서는 필요 없습니다. '),
+                      ('한 번에 몇 개까지인가요?', '한 번에 33개까지입니다.'),
                       ('어떤 사이트를 섞을 수 있나요?', '위의 12개 사이트입니다. 같은 ZIP에 들어갑니다.'),
                       ('스토리나 하이라이트는요?', '아니요. 이 사이트는 로그인하지 않으므로 대상이 아닙니다.'),
                       ('MP3 음질은요?', '공개 트랙에서 192 kbps입니다.'),
@@ -569,40 +368,7 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
                       ('실패한 행은 어떻게 되나요?', '이유가 행과 failures.txt에 나옵니다. 성공한 파일은 ZIP에 남고, 실패한 링크만 새 목록에 붙여넣을 수 있습니다.'),
                       ('서버에 파일이 남나요?', 'ZIP이 준비된 뒤 약 1시간이 지나면 서버의 복사본은 삭제됩니다. ZIP은 브라우저에서 만듭니다.'),
                       ('재생목록을 링크 하나로요?', '아니요. 필요한 각 동영상의 링크를 붙여넣으세요. 공개 Imgur 앨범만 예외입니다.')]},
-        '/pricing/': {'title': '요금: 무료, 또는 Premium 28 $ 매월',
-                      'desc': '다운로더는 무료입니다. Premium은 28 $ 매월 또는 120 $ 매년. 한 번에 100개, 1080p, 약 60분, 우선 처리. 로그인하면 역월 '
-                              '500개입니다.',
-                      'h1': '요금',
-                      'crumb': '요금',
-                      'lead': '다운로더는 무료입니다. Premium은 더 빠른 일괄 처리, 더 높은 화질, 한 목록에 더 많은 링크를 위한 요금제입니다. 요금은 28 $ 매월 또는 '
-                              '120 $ 매년입니다. 로그인한 두 요금제 모두 역월(UTC)마다 500개 링크가 포함되며, 이후에는 달이 바뀔 때까지 무료 한도입니다.',
-                      'free_h': '무료',
-                      'prem_m_h': 'Premium 매월',
-                      'prem_y_h': 'Premium 매년',
-                      'save': '64% 할인',
-                      'per_month': '/ 월',
-                      'per_year': '/ 년',
-                      'yearly_note': '매월 10 $에 해당하며, 1년에 한 번 결제합니다. 매월 28 $이면 연 336 $입니다.',
-                      'free_items': ['한 번에 링크 33개', '동영상 최대 720p', '동영상 약 10분', '자동 모드의 사진과 캐러셀', '계정 불필요'],
-                      'monthly_items': ['역월마다 링크 500개',
-                                        '한 번에 링크 100개',
-                                        '동영상 최대 1080p',
-                                        '동영상 약 60분',
-                                        '무료 작업보다 먼저 처리됩니다'],
-                      'yearly_items': ['역월마다 링크 500개', '한 번에 100개, 1080p, 약 60분', '무료 작업보다 먼저 처리됩니다'],
-                      'free_cta': '무료 다운로더 열기',
-                      'coming': '곧 제공',
-                      'already_h': '이미 구독 중인가요?',
-                      'already_p': '결제 당시 이메일로 <a href="/login/">로그인</a>하세요. 이 브라우저가 로그인을 유지합니다. 위의 버튼은 서버에 Stripe '
-                                   '키가 설정될 때까지 "곧 제공"으로 표시됩니다. <a href="/refund/">환불 정책</a>을 보세요.',
-                      'faq': [('무료만으로도 쓸 수 있나요?', '네. 한 번에 33개, 720p, 약 10분, 시간당 약 120개까지 계정 없이 쓸 수 있습니다.'),
-                              ('Premium에서 무엇이 달라지나요?',
-                               '한 번에 100개, 1080p(원본에 있으면), 약 60분, 우선 처리, 로그인한 계정은 역월(UTC) 500개입니다. 비공개 게시물이나 스토리는 '
-                               '어느 요금제에서도 열리지 않습니다.'),
-                              ('연 결제는 얼마인가요?', '120 $ 매년입니다. 매월 10 $에 해당하며, 28 $를 12번 내는 336 $보다 64% 적은 금액입니다.'),
-                              ('500개를 넘으면요?', '그 역월이 끝날 때까지 무료의 건수, 시간, 화질 한도가 적용됩니다. 달은 UTC로 바뀝니다.'),
-                              ('Dailymotion은 1080p가 되나요?',
-                               '되지 않습니다. 로그인 없이는 원본이 288p만인 경우가 많고, Premium은 그 공개 파일 이상의 화질을 만들지 않습니다.')]}},
+        },
  'pl': {'/': {'title': 'Hurtowy downloader wideo: wiele filmów naraz',
               'desc': 'Zapisuj publiczne filmy i zdjęcia z 12 serwisów, m.in. YouTube, Instagram i TikTok. Wklej '
                       'do 33 linków i pobierz ZIP. Konto nie jest potrzebne.',
@@ -610,8 +376,7 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
               'lead': 'Bulk Media Downloader zapisuje publiczne filmy i zdjęcia. Linki z YouTube, Instagrama, '
                       'TikToka, Facebooka, X, Pinteresta, Reddita, Vimeo, Dailymotion, Imgura, Flickra i Wikimedia '
                       'wrzucasz do jednej listy i pobierasz ZIP w przeglądarce. Strona się nie loguje.',
-              'free_note': 'Na darmowej stronie film ma maksymalnie 720p i około 10 minut. Zdjęcia zapisują się '
-                           'jako obrazy. Premium podnosi te limity. Zobacz {pricing}.',
+              'free_note': 'Na darmowej stronie film ma maksymalnie 720p i około 10 minut. Zdjęcia zapisują się jako obrazy. ',
               'pricing_word': 'cennik',
               'how_h': 'Jak zapisać wiele filmów naraz',
               'tool': True,
@@ -630,12 +395,7 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
                             'wiersz zapisuje się w failures.txt, a reszta idzie do końca. Około godziny po '
                             'przygotowaniu ZIP-a kopia na serwerze jest usuwana.'],
                            ['Co możesz na darmowej stronie',
-                            '33 linki naraz, film do 720p (pionowy Short albo Reel ma limit na krótszym boku, '
-                            '720×1280), około 10 minut, około 120 linków na godzinę z jednego adresu. Konto nie '
-                            'jest potrzebne. Reklamy są obecnie wyłączone. Premium kosztuje 28 $ miesięcznie lub '
-                            '120 $ rocznie: 100 linków naraz, 1080p, około 60 minut, pierwszeństwo w kolejce, a '
-                            'zalogowane konto ma 500 linków w miesiącu kalendarzowym (UTC), potem do zmiany '
-                            'miesiąca obowiązują limity darmowe.'],
+                            '33 linki naraz, film do 720p (pionowy Short albo Reel ma limit na krótszym boku, 720×1280), około 10 minut, około 120 linków na godzinę z jednego adresu. Konto nie jest potrzebne. Reklamy są obecnie wyłączone. '],
                            ['Czego strona nie otworzy, bo się nie loguje',
                             'Prywatne posty, treści tylko dla znajomych, pliki z hasłem, filmy YouTube z '
                             'ograniczeniem wieku wymagającym logowania Google, Stories i Highlights odpadają. Link '
@@ -663,8 +423,7 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
                                      'przegląda.',
                         'reddit': 'Publiczne filmy, obrazy i galerie. Sam tekst nie daje pliku.',
                         'vimeo': 'Publiczne filmy jako MP4 albo MP3. Filmy z hasłem odpadają.',
-                        'dailymotion': 'Publiczne filmy. Bez logowania często jest tylko 288p, a Premium ostrego '
-                                       'źródła nie wymyśla.',
+                        'dailymotion': 'Publiczne filmy. ',
                         'wikimedia': 'Tylko bieżący plik z Commons albo Wikipedii. Stare wersje i kategorie '
                                      'odpadają.',
                         'imgur': 'Publiczne obrazy, filmy i albumy. Publiczny album daje plik na każde zdjęcie.',
@@ -674,9 +433,8 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
               'related_h': 'Powiązane strony',
               'more_guides': 'Poradniki',
               'faq': [('Czy potrzebuję konta?',
-                       'Na darmowej stronie nie. Logujesz się mailem z płatności tylko wtedy, gdy korzystasz z 500 '
-                       'linków Premium w miesiącu.'),
-                      ('Ile linków naraz?', 'Darmowo 33, w Premium 100.'),
+                       'Na darmowej stronie nie. '),
+                      ('Ile linków naraz?', 'Do 33 naraz.'),
                       ('Które serwisy mogę mieszać?', 'Te 12 powyżej. Trafiają do jednego ZIP-a.'),
                       ('A Stories albo Highlights?', 'Nie. Strona się nie loguje, więc tego nie obsługuje.'),
                       ('Jaka jest jakość MP3?', '192 kbps z publicznej ścieżki.'),
@@ -689,57 +447,7 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
                        'przeglądarce.'),
                       ('Playlista jednym linkiem?',
                        'Nie. Wklej link każdego potrzebnego filmu. Wyjątkiem jest publiczny album Imgura.')]},
-        '/pricing/': {'title': 'Cennik: za darmo albo Premium 28 $ miesięcznie',
-                      'desc': 'Downloader jest darmowy. Premium: 28 $ miesięcznie lub 120 $ rocznie, 100 linków, '
-                              '1080p, ok. 60 min, pierwszeństwo i 500 linków w miesiącu po zalogowaniu.',
-                      'h1': 'Cennik',
-                      'crumb': 'Cennik',
-                      'lead': 'Downloader jest darmowy. Premium jest dla szybszych paczek, wyższej jakości i '
-                              'większej liczby linków w jednej liście. Cena to 28 $ miesięcznie lub 120 $ rocznie. '
-                              'Oba zalogowane plany obejmują 500 linków w miesiącu kalendarzowym (UTC), a potem do '
-                              'zmiany miesiąca obowiązują limity darmowe.',
-                      'free_h': 'Darmowe',
-                      'prem_m_h': 'Premium miesięcznie',
-                      'prem_y_h': 'Premium rocznie',
-                      'save': 'Oszczędzasz 64%',
-                      'per_month': '/ miesiąc',
-                      'per_year': '/ rok',
-                      'yearly_note': 'To 10 $ miesięcznie przy jednej płatności rocznej. 28 $ co miesiąc dałoby '
-                                     '336 $ rocznie.',
-                      'free_items': ['33 linki naraz',
-                                     'Film do 720p',
-                                     'Film około 10 minut',
-                                     'Zdjęcia i karuzele w trybie Auto',
-                                     'Bez konta'],
-                      'monthly_items': ['500 linków w miesiącu kalendarzowym',
-                                        '100 linków naraz',
-                                        'Film do 1080p',
-                                        'Film około 60 minut',
-                                        'Twoja paczka jest realizowana przed darmowymi'],
-                      'yearly_items': ['500 linków w miesiącu kalendarzowym',
-                                       '100 linków naraz, 1080p, około 60 minut',
-                                       'Twoja paczka jest realizowana przed darmowymi'],
-                      'free_cta': 'Otwórz darmowy downloader',
-                      'coming': 'Wkrótce',
-                      'already_h': 'Masz już subskrypcję?',
-                      'already_p': 'Użyj <a href="/login/">logowania</a> z mailem z płatności. Ta przeglądarka '
-                                   'utrzymuje sesję. Przyciski powyżej pokazują „Wkrótce”, dopóki serwer nie ma '
-                                   'klucza Stripe. Zobacz <a href="/refund/">zasady zwrotów</a>.',
-                      'faq': [('Czy wystarczy wersja darmowa?',
-                               'Tak. 33 linki, 720p, około 10 minut i około 120 linków na godzinę, bez konta.'),
-                              ('Co zmienia Premium?',
-                               '100 linków naraz, 1080p (gdy jest w źródle), około 60 minut, pierwszeństwo, a '
-                               'zalogowane konto ma 500 linków w miesiącu kalendarzowym (UTC). Prywatnych postów i '
-                               'Stories nie otwiera żaden plan.'),
-                              ('Ile kosztuje plan roczny?',
-                               '120 $ rocznie. To 10 $ miesięcznie, o 64% mniej niż 336 $ przy 28 $ przez 12 '
-                               'miesięcy.'),
-                              ('Co po przekroczeniu 500?',
-                               'Do końca tego miesiąca kalendarzowego (UTC) obowiązują limity darmowe co do '
-                               'liczby, czasu i jakości.'),
-                              ('Czy Dailymotion będzie w 1080p?',
-                               'Nie. Bez logowania źródło często daje tylko 288p, a Premium nie tworzy '
-                               'ostrzejszego pliku niż ten publiczny.')]}},
+        },
  'nl': {'/': {'title': 'Bulk-downloader voor meerdere video’s tegelijk',
               'desc': 'Bewaar openbare video’s en foto’s van 12 sites, zoals YouTube, Instagram en TikTok. Plak '
                       'tot 33 links en download een ZIP. Een account is niet nodig.',
@@ -747,8 +455,7 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
               'lead': 'Bulk Media Downloader slaat openbare video’s en foto’s op. Links van YouTube, Instagram, '
                       'TikTok, Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion, Imgur, Flickr en Wikimedia plak '
                       'je in één lijst en je downloadt de ZIP in de browser. De site logt niet in.',
-              'free_note': 'Op de gratis site is een video maximaal 720p en ongeveer 10 minuten. Foto’s worden als '
-                           'afbeelding opgeslagen. Premium verhoogt die limieten. Zie {pricing}.',
+              'free_note': 'Op de gratis site is een video maximaal 720p en ongeveer 10 minuten. Foto’s worden als afbeelding opgeslagen. ',
               'pricing_word': 'prijzen',
               'how_h': 'Zo sla je meerdere video’s tegelijk op',
               'tool': True,
@@ -767,12 +474,7 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
                             'één ZIP, een mislukte rij gaat naar failures.txt, en de rest loopt gewoon door. '
                             'Ongeveer een uur nadat de ZIP klaar is, wordt de kopie op de server verwijderd.'],
                            ['Wat je op de gratis site kunt',
-                            '33 links tegelijk, een video tot 720p (bij een verticale Short of Reel geldt de '
-                            'limiet op de korte zijde, 720×1280), ongeveer 10 minuten, en ongeveer 120 links per '
-                            'uur vanaf één adres. Een account is niet nodig. Advertenties staan momenteel uit. '
-                            'Premium kost 28 $ per maand of 120 $ per jaar: 100 links tegelijk, 1080p, ongeveer 60 '
-                            'minuten, voorrang in de wachtrij, en een aangemeld account heeft 500 links per '
-                            'kalendermaand (UTC); daarna gelden tot de maandwissel de gratis limieten.'],
+                            '33 links tegelijk, een video tot 720p (bij een verticale Short of Reel geldt de limiet op de korte zijde, 720×1280), ongeveer 10 minuten, en ongeveer 120 links per uur vanaf één adres. Een account is niet nodig. Advertenties staan momenteel uit. '],
                            ['Wat de site niet opent, omdat ze niet inlogt',
                             'Privéberichten, content alleen voor vrienden, bestanden met een wachtwoord, '
                             'YouTube-video’s met een leeftijdsbeperking die een Google-aanmelding vragen, Stories '
@@ -799,8 +501,7 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
                         'reddit': 'Openbare video’s, afbeeldingen en galerijen. Alleen tekst levert geen bestand '
                                   'op.',
                         'vimeo': 'Openbare video’s als MP4 of MP3. Video’s met een wachtwoord vallen af.',
-                        'dailymotion': 'Openbare video’s. Zonder aanmelding is het vaak alleen 288p, en Premium '
-                                       'verzint geen scherpere bron.',
+                        'dailymotion': 'Openbare video’s. ',
                         'wikimedia': 'Alleen het huidige bestand van Commons of Wikipedia. Oude versies en '
                                      'categorieën vallen af.',
                         'imgur': 'Openbare afbeeldingen, video’s en albums. Een openbaar album geeft een bestand '
@@ -813,9 +514,8 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
               'related_h': 'Gerelateerde pagina’s',
               'more_guides': 'Handleidingen',
               'faq': [('Heb ik een account nodig?',
-                       'Op de gratis site niet. Je meldt je alleen aan met het e-mailadres van je betaling als je '
-                       'de 500 Premium-links per maand gebruikt.'),
-                      ('Hoeveel links tegelijk?', 'Gratis 33, bij Premium 100.'),
+                       'Op de gratis site niet. '),
+                      ('Hoeveel links tegelijk?', 'Maximaal 33 tegelijk.'),
                       ('Welke sites kan ik mengen?', 'De 12 hierboven. Ze komen in één ZIP.'),
                       ('En Stories of Highlights?', 'Nee. De site logt niet in, dus die ondersteunt ze niet.'),
                       ('Wat is de MP3-kwaliteit?', '192 kbps van het openbare spoor.'),
@@ -829,56 +529,4 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
                       ('Een afspeellijst met één link?',
                        'Nee. Plak de link van elke video die je nodig hebt. De uitzondering is een openbaar '
                        'Imgur-album.')]},
-        '/pricing/': {'title': 'Prijzen: gratis of Premium 28 $ per maand',
-                      'desc': 'De downloader is gratis. Premium: 28 $ per maand of 120 $ per jaar, 100 links, '
-                              '1080p, ca. 60 min, voorrang en 500 links per maand na aanmelden.',
-                      'h1': 'Prijzen',
-                      'crumb': 'Prijzen',
-                      'lead': 'De downloader is gratis. Premium is bedoeld voor snellere batches, hogere kwaliteit '
-                              'en meer links in één lijst. De prijs is 28 $ per maand of 120 $ per jaar. Beide '
-                              'aangemelde plannen omvatten 500 links per kalendermaand (UTC); daarna gelden tot de '
-                              'maandwissel de gratis limieten.',
-                      'free_h': 'Gratis',
-                      'prem_m_h': 'Premium per maand',
-                      'prem_y_h': 'Premium per jaar',
-                      'save': 'Je bespaart 64%',
-                      'per_month': '/ maand',
-                      'per_year': '/ jaar',
-                      'yearly_note': 'Dat is 10 $ per maand bij één jaarlijkse betaling. 28 $ elke maand zou 336 $ '
-                                     'per jaar zijn.',
-                      'free_items': ['33 links tegelijk',
-                                     'Video tot 720p',
-                                     'Video ongeveer 10 minuten',
-                                     'Foto’s en carrousels in Auto',
-                                     'Geen account nodig'],
-                      'monthly_items': ['500 links per kalendermaand',
-                                        '100 links tegelijk',
-                                        'Video tot 1080p',
-                                        'Video ongeveer 60 minuten',
-                                        'Jouw batch gaat voor op gratis batches'],
-                      'yearly_items': ['500 links per kalendermaand',
-                                       '100 links tegelijk, 1080p, ongeveer 60 minuten',
-                                       'Jouw batch gaat voor op gratis batches'],
-                      'free_cta': 'Open de gratis downloader',
-                      'coming': 'Binnenkort',
-                      'already_h': 'Heb je al een abonnement?',
-                      'already_p': 'Gebruik <a href="/login/">aanmelden</a> met het e-mailadres van je betaling. '
-                                   'Deze browser houdt de sessie bij. De knoppen hierboven tonen “Binnenkort” tot '
-                                   'de server een Stripe-sleutel heeft. Zie de <a '
-                                   'href="/refund/">terugbetalingsvoorwaarden</a>.',
-                      'faq': [('Is de gratis versie genoeg?',
-                               'Ja. 33 links, 720p, ongeveer 10 minuten en ongeveer 120 links per uur, zonder '
-                               'account.'),
-                              ('Wat verandert Premium?',
-                               '100 links tegelijk, 1080p (als de bron dat heeft), ongeveer 60 minuten, voorrang, '
-                               'en een aangemeld account heeft 500 links per kalendermaand (UTC). Privéberichten '
-                               'en Stories opent geen enkel plan.'),
-                              ('Wat kost het jaarplan?',
-                               '120 $ per jaar. Dat is 10 $ per maand, 64% minder dan 336 $ bij 28 $ gedurende 12 '
-                               'maanden.'),
-                              ('Wat gebeurt er na 500 links?',
-                               'Tot het einde van die kalendermaand (UTC) gelden de gratis limieten voor aantal, '
-                               'duur en kwaliteit.'),
-                              ('Wordt Dailymotion dan 1080p?',
-                               'Nee. Zonder aanmelding geeft de bron vaak alleen 288p, en Premium maakt geen '
-                               'scherper bestand dan dat openbare bestand.')]}}}
+        }}

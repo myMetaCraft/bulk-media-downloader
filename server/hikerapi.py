@@ -16,7 +16,7 @@ TIMEOUT = 15
 CACHE_SECONDS = 3600
 FREE_PER_HOUR = int(os.environ.get('HIKERAPI_FREE_PER_HOUR') or 5)
 LIMIT_MESSAGE = ('This Instagram post is age-restricted. Free limit for restricted posts reached '
-                 f'({FREE_PER_HOUR}/hour) - try later or upgrade to Premium.')
+                 f'({FREE_PER_HOUR}/hour) - please try again later.')
 SHORTCODE_RE = re.compile(r'instagram\.com/(?:[\w.]+/)?(?:p|reel|reels|tv)/([A-Za-z0-9_-]{5,})', re.I)
 
 _lock = threading.Lock()

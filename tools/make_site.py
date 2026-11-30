@@ -36,7 +36,7 @@ html[dir="rtl"] .langs span{margin-right:0;margin-left:6px}
 html[dir="rtl"]{text-align:right}
 html[dir="rtl"] table.limits th,html[dir="rtl"] table.limits td{text-align:right}
 html[dir="rtl"] ol.steps,html[dir="rtl"] .prose,html[dir="rtl"] .lead,html[dir="rtl"] .hero,html[dir="rtl"] .crumbs,html[dir="rtl"] footer,html[dir="rtl"] .end,html[dir="rtl"] .note,html[dir="rtl"] .small,html[dir="rtl"] .faq,html[dir="rtl"] caption{text-align:right}
-html[dir="rtl"] .plans,html[dir="rtl"] .platforms,html[dir="rtl"] ul.related,html[dir="rtl"] footer nav{direction:rtl}
+html[dir="rtl"] .platforms,html[dir="rtl"] ul.related,html[dir="rtl"] footer nav{direction:rtl}
 html[dir="rtl"] .tool input,html[dir="rtl"] .tool textarea,html[dir="rtl"] .tool select{text-align:right}
 .link-icon{width:32px;height:32px;border-radius:8px}
 @media(max-width:700px){.top{flex-wrap:wrap}.top nav{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap;gap:16px;font-size:14px;white-space:nowrap;padding-bottom:4px}}
@@ -114,14 +114,6 @@ body.consent-open{padding-bottom:8.5rem}
 .badge.p{background:#fff4c8;color:#6a4e00}
 .plat p{margin:8px 0 0;color:var(--muted);font-size:14px}
 .ad-slot .ad-placeholder{padding:28px 12px}
-.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:20px 0 28px}
-.plan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
-.plan h2{margin:0 0 8px;font-size:28px}
-.plan.featured{border-color:var(--cobalt);box-shadow:0 0 0 1px var(--cobalt)}
-.plan .price{font:750 36px/1 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;margin:8px 0}
-.plan button[disabled]{background:#9aa7bd;color:#fff;border:0;border-radius:12px;padding:12px 18px;font:650 16px/1 system-ui,sans-serif;width:100%}
-.plan .btn, .plan button.btn{display:block;width:100%;text-align:center;border:0;cursor:pointer}
-.save{display:inline-block;background:#e7f6ee;color:#0d6b3d;font-size:13px;font-weight:700;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
 html.no-ads .ad-slot{display:none !important}
 .ad-slot[hidden]{display:none !important}
 """
@@ -147,7 +139,7 @@ STRINGS = {
         'links_ph': 'https://www.youtube.com/watch?v=...\nhttps://www.instagram.com/p/...\nhttps://www.pinterest.com/pin/...',
         'fmt_label': 'Format', 'q_label': 'Quality', 'fmt_auto': 'Auto (video or photos)', 'fmt_mp4': 'Video (MP4)', 'fmt_mp3': 'Audio (MP3)',
         'q1080': 'Up to 1080p', 'q720': 'Up to 720p', 'q480': 'Up to 480p', 'q360': 'Up to 360p',
-        'yt_hd_note': 'YouTube above {n}p is for Premium.',
+        'yt_hd_note': 'YouTube is saved up to {n}p.',
         'hint': 'Start with one link. Add link makes another row, up to 33. Pasting several links into one field splits them into rows. Auto saves the video, the photos, or both.',
         'path_direct': 'your browser', 'path_link': 'direct link', 'path_tunnel': 'streamed', 'path_server': 'server', 'path_mixed': 'browser + server',
         'building': 'Building the ZIP in your browser…', 'zip_fail': 'The ZIP could not be built in the browser. Try again.',
@@ -221,7 +213,7 @@ TOOL = """<div class="tool" id="tool">
     <select id="quality" data-i18n-label="q_label" aria-label="Quality"><option value="720" data-i18n="q720">Up to 720p</option><option value="480" data-i18n="q480">Up to 480p</option><option value="360" data-i18n="q360">Up to 360p</option></select>
     <button class="go" id="go" type="button" disabled data-i18n="download">Download</button>
   </div>
-  <p class="hint" id="yt-cap">YouTube above 720p is for Premium.</p>
+  <p class="hint" id="yt-cap">YouTube is saved up to 720p.</p>
   <div id="turnstile" hidden></div>
   <div class="err" id="err" role="alert"></div>
   <div class="hint" data-i18n="hint">Up to 33 links at once. Auto saves the video, the photos, or both. When a site allows it, the file downloads in your browser; otherwise the server streams or prepares it.</div>
@@ -525,7 +517,7 @@ TOOL_JS = r"""<script>
     var m = String(message || '').toLowerCase();
     if (/longer than|too long|duration/.test(m)) return 'duration';
     if (/larger than|size limit|too (big|large)|\bmb\b/.test(m)) return 'size';
-    if (/taller|height|above \d+p|\b720p\b|\b1080p\b/.test(m) && /free|premium|plan|cap|stop/.test(m)) return 'height';
+    if (/taller|height|above \d+p|\b720p\b|\b1080p\b/.test(m) && /free|cap|stop|limit/.test(m)) return 'height';
     return '';
   }
   function errorType(message) {
@@ -622,7 +614,7 @@ TOOL_JS = r"""<script>
     if (cfg.turnstile_site_key) turnstileKey = cfg.turnstile_site_key;
     if ($('yt-cap')) {
       var cap = cfg.youtube_free_max_height || 720;
-      $('yt-cap').textContent = (t('yt_hd_note') || 'YouTube above {n}p is for Premium.').replace('{n}', cap);
+      $('yt-cap').textContent = (t('yt_hd_note') || 'YouTube is saved up to {n}p.').replace('{n}', cap);
     }
     if (window.bmdApplyAdTier) window.bmdApplyAdTier(cfg.tier);
     if (cfg.max_duration_seconds) window.BMD_MAX_DURATION = cfg.max_duration_seconds;
@@ -642,15 +634,15 @@ PAGES = {}
 LIMITS_TABLE = """
 <table class="limits">
   <caption>Limits on this site</caption>
-  <thead><tr><th></th><th>Free</th><th>Premium</th></tr></thead>
+  <thead><tr><th>Limit</th><th>This site</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Links in one batch</th><td>33</td><td>100</td></tr>
-    <tr><th scope="row">Video quality</th><td>720p (720×1280 for a vertical Short; the cap is the shorter side)</td><td>1080p</td></tr>
-    <tr><th scope="row">Video length</th><td>About 10 minutes</td><td>About 60 minutes</td></tr>
-    <tr><th scope="row">Links per hour</th><td>About 120 from one address</td><td>Your batch runs ahead of free batches</td></tr>
-    <tr><th scope="row">Monthly links</th><td>No monthly cap (batch and hourly caps still apply)</td><td>500 each calendar month (UTC) for the signed-in account, then free limits until the month resets</td></tr>
-    <tr><th scope="row">Ads</th><td>Currently off</td><td>Currently off</td></tr>
-    <tr><th scope="row">Private posts, Stories, Highlights</th><td>Not supported (the site does not log in)</td><td>Not supported</td></tr>
+    <tr><th scope="row">Links in one batch</th><td>33</td></tr>
+    <tr><th scope="row">Links per hour</th><td>About 120 from one address</td></tr>
+    <tr><th scope="row">Size of one batch</th><td>About 1 GB</td></tr>
+    <tr><th scope="row">Video quality</th><td>720p (720×1280 for a vertical Short; the cap is the shorter side)</td></tr>
+    <tr><th scope="row">Video length</th><td>About 10 minutes</td></tr>
+    <tr><th scope="row">Ads</th><td>Currently off</td></tr>
+    <tr><th scope="row">Private posts, Stories, Highlights</th><td>Not supported (the site does not log in)</td></tr>
   </tbody>
 </table>
 """
@@ -896,10 +888,6 @@ def render(slug, p):
                       'offers': [
                           {'@type': 'Offer', 'name': 'Free', 'price': '0', 'priceCurrency': 'USD',
                            'description': 'Up to 33 links at once, video up to 720p, about 10 minutes.'},
-                          {'@type': 'Offer', 'name': 'Premium monthly', 'price': '28.00', 'priceCurrency': 'USD',
-                           'description': '$28 a month. 500 links each calendar month, up to 100 at once, up to 1080p.'},
-                          {'@type': 'Offer', 'name': 'Premium yearly', 'price': '120.00', 'priceCurrency': 'USD',
-                           'description': '$120 a year. Same 500 links each calendar month as the monthly plan.'},
                       ],
                       'description': 'Paste public links and download the videos and photos as one ZIP.'})
     steps = p.get('howto') or ([
@@ -920,15 +908,6 @@ def render(slug, p):
         graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': NAME, 'item': DOMAIN + home},
             {'@type': 'ListItem', 'position': 2, 'name': p['crumb'], 'item': url}]})
-    if slug.endswith('/pricing/'):
-        graph.append({'@type': 'Product', 'name': 'Bulk Media Downloader Premium',
-                      'description': 'Premium is for faster bulk downloads, higher quality, and more links per batch. $28 a month, or $120 a year. Ads are currently off for every visitor.',
-                      'offers': [
-                          {'@type': 'Offer', 'name': 'Premium monthly', 'price': '28.00', 'priceCurrency': 'USD',
-                           'description': 'Premium billed every month at $28. 500 links each calendar month.'},
-                          {'@type': 'Offer', 'name': 'Premium yearly', 'price': '120.00', 'priceCurrency': 'USD',
-                           'description': 'Premium billed once a year at $120, which is $10 a month. Paying monthly would be $336, a 64% saving. 500 links each calendar month, the same as monthly.'},
-                      ]})
     ld = [{'@context': 'https://schema.org', '@graph': graph}]
     nav = ''.join(f'<a href="{prefix}{s}" data-i18n="{k}">{esc(t)}</a>' for s, k, t in NAV)
     crumbs = f'<div class="crumbs"><a href="{home}">{NAME}</a> / {esc(p["crumb"])}</div>' if p['crumb'] else ''
@@ -944,14 +923,10 @@ def render(slug, p):
     )
     dir_attr = f' dir="{meta["dir"]}"' if meta.get('dir') == 'rtl' else ''
     ads_tag = '<script src="/ads.js"></script>' if (ADS_ENABLED and p.get('tool')) else ''
-    checkout_tag = '<script src="/checkout.js"></script>' if slug.endswith('/pricing/') or slug.endswith('/thanks/') else ''
     def loc_href(slug):
         candidate = f'{prefix}{slug}' if prefix else slug
         return candidate if candidate in PAGES else slug
-    pricing_href = loc_href('/pricing/')
     footer_note = (STRINGS.get(lang) or STRINGS['en']).get('footer_note') or STRINGS['en']['footer_note']
-    sign_in = 'Sign in' if lang == 'en' else (STRINGS.get(lang, {}).get('nav_signin') or 'Sign in')
-    pricing_label = 'Pricing' if lang == 'en' else (STRINGS.get(lang, {}).get('nav_pricing') or 'Pricing')
     return f"""<!doctype html>
 <html lang="{esc(lang)}"{dir_attr}>
 <head>
@@ -984,7 +959,7 @@ def render(slug, p):
 </head>
 <body class="{'sub' if p['crumb'] else 'home'}">
 <div class="wrap">
-<header class="top"><a class="brand" href="{home}"><img src="/favicon-32.png" alt="" width="32" height="32">{NAME}</a><nav aria-label="Downloaders">{nav}<a href="{pricing_href}">{esc(pricing_label)}</a><a href="/login/" id="nav-account">{esc(sign_in)}</a></nav></header>
+<header class="top"><a class="brand" href="{home}"><img src="/favicon-32.png" alt="" width="32" height="32">{NAME}</a><nav aria-label="Downloaders">{nav}</nav></header>
 {top}
 {crumbs}
 <main>
@@ -995,15 +970,13 @@ def render(slug, p):
 <section class="end"><h2 data-i18n="{end_key}">{end_fallback}</h2><a class="btn" data-i18n="end_btn" href="{home}">Open the downloader</a></section>
 </main>
 <footer>
-<nav><a href="{home}" data-i18n="nav_home">Home</a>{nav}<a href="{pricing_href}">{esc(pricing_label)}</a><a href="{loc_href('/instagram-downloader/')}">Instagram</a><a href="{loc_href('/tiktok-downloader/')}">TikTok</a><a href="{loc_href('/youtube-downloader/')}">YouTube</a><a href="{loc_href('/twitter-downloader/')}">X</a><a href="{loc_href('/pinterest-downloader/')}">Pinterest</a><a href="{loc_href('/imgur-downloader/')}">Imgur</a><a href="{loc_href('/flickr-downloader/')}">Flickr</a><a href="{loc_href('/wikimedia-downloader/')}">Wikimedia</a><a href="/privacy/" data-i18n="nav_privacy">Privacy</a><a href="/terms/" data-i18n="nav_terms">Terms</a><a href="/refund/">Refunds</a><a href="{loc_href('/troubleshooting/')}">Help</a><button type="button" class="text-link" id="cookie-settings" data-i18n="cookie_settings">Cookie settings</button></nav>
+<nav><a href="{home}" data-i18n="nav_home">Home</a>{nav}<a href="{loc_href('/instagram-downloader/')}">Instagram</a><a href="{loc_href('/tiktok-downloader/')}">TikTok</a><a href="{loc_href('/youtube-downloader/')}">YouTube</a><a href="{loc_href('/twitter-downloader/')}">X</a><a href="{loc_href('/pinterest-downloader/')}">Pinterest</a><a href="{loc_href('/imgur-downloader/')}">Imgur</a><a href="{loc_href('/flickr-downloader/')}">Flickr</a><a href="{loc_href('/wikimedia-downloader/')}">Wikimedia</a><a href="/privacy/" data-i18n="nav_privacy">Privacy</a><a href="/terms/" data-i18n="nav_terms">Terms</a><a href="{loc_href('/troubleshooting/')}">Help</a><button type="button" class="text-link" id="cookie-settings" data-i18n="cookie_settings">Cookie settings</button></nav>
 <p data-i18n="footer_note">{esc(footer_note)}</p>
 </footer>
 </div>
 {consent_banner()}
 <script src="/config.js"></script>
 {ads_tag}
-<script src="/auth.js"></script>
-{checkout_tag}
 {i18n_script(lang)}
 {TOOL_JS if p.get('tool') else ''}
 </body>
@@ -1048,7 +1021,7 @@ page('/', 'Bulk Video Downloader: Download Multiple Videos at Once',
   <p class="lead">Download multiple videos at once. Add up to 33 public links, or paste a list into one field, and save one ZIP on your device. No account and no extension.</p>
   {TOOL}
 </section>
-<p class="small">Free on this page: video up to 720p and about 10 minutes. Photos are saved as pictures. Premium raises those limits. See <a href="/pricing/">pricing</a>.</p>
+<p class="small">Free on this page: video up to 720p and about 10 minutes. Photos are saved as pictures. See the <a href="/limits/">limits</a>.</p>
 
 <h2>How to download multiple videos at once</h2>
 <ol class="steps">
@@ -1137,7 +1110,7 @@ platform_page('/instagram-reels-downloader/', 'Instagram Reels',
 <li>If Instagram shows a reel only to logged-in users, that row shows the reason, and the rest of the batch goes on.</li>
 <li>If Instagram starts limiting downloads, wait a few minutes and press Retry on the reels that failed.</li></ul>""",
               [('How many reels can I download at once?', 'Up to 33 on this page, in one ZIP.'),
-               ('Are the reels saved in full quality?', 'Up to 720p as MP4 on the free page. Premium on this site allows up to 1080p.'),
+               ('Are the reels saved in full quality?', 'Up to 720p as MP4.'),
                ('Do I need an Instagram account?', 'No. Only public reels are downloaded, without logging in.'),
                ('Can I save only the sound of a reel?', 'Yes. Choose Audio (MP3) as the format.')])
 
@@ -1514,113 +1487,6 @@ landing('/dailymotion-downloader/', 'Dailymotion downloader',
          ('Paste up to 33 links', 'One per line.'),
          ('Download', 'Pick MP4 or MP3 and save one ZIP.')])
 
-page('/pricing/', 'Pricing: Free, or Premium at $28 a month or $120 a year',
-     'Free: 33 links, 720p, 10 minutes. Premium is $28 a month or $120 a year: 100 links, 1080p, 60 minutes, and 500 links a month.',
-     'Pricing', f"""
-<h1>Pricing</h1>
-<p class="lead">The downloader is free. Premium is for faster bulk downloads, higher quality, and more links per batch. It is $28 a month or $120 a year. Both signed-in plans include 500 links each calendar month (UTC). After that limit you can still download, at the free batch size, quality, and duration, until the month resets. Ads are currently off for every visitor. Stripe processes the card.</p>
-<div class="plans">
-  <div class="plan">
-    <h2>Free</h2>
-    <p class="price">$0</p>
-    <ul>
-      <li>33 links at once</li>
-      <li>Video up to 720p</li>
-      <li>Videos up to 10 minutes</li>
-      <li>Photos and carousels in Auto mode</li>
-      <li>No account required</li>
-    </ul>
-    <p><a class="btn" href="/">Use the free downloader</a></p>
-  </div>
-  <div class="plan">
-    <h2>Premium monthly</h2>
-    <p class="price">$28<span class="small"> / month</span></p>
-    <ul>
-      <li>500 links each calendar month</li>
-      <li>100 links at once</li>
-      <li>Video up to 1080p</li>
-      <li>Videos up to 60 minutes</li>
-      <li>Your jobs run before free jobs</li>
-    </ul>
-    <p><button type="button" id="buy-monthly" disabled>Coming soon</button></p>
-  </div>
-  <div class="plan featured">
-    <h2>Premium yearly <span class="save">Save 64%</span></h2>
-    <p class="price">$120<span class="small"> / year</span></p>
-    <p class="small">$10 a month, billed once a year. Paying $28 each month would be $336.</p>
-    <ul>
-      <li>500 links each calendar month</li>
-      <li>100 links at once, 1080p, 60 minutes</li>
-      <li>Your jobs run before free jobs</li>
-    </ul>
-    <p><button type="button" id="buy-yearly" disabled>Coming soon</button></p>
-  </div>
-</div>
-<div class="prose">
-<h2>Already subscribed?</h2>
-<p>Use <a href="/login/">Sign in</a> with the email from checkout. This browser keeps you signed in. The buttons above say Coming soon until the server has a Stripe secret configured. See the <a href="/refund/">refund policy</a>.</p>
-<p id="license-note" class="small" role="status"></p>
-</div>
-""", crumb='Pricing', faq=[
-    ('Is Premium for sale?', 'The price is $28 a month or $120 a year. The buttons say Coming soon until Stripe is configured on the server. The free downloader works without paying.'),
-    ('What does Premium change?', 'Faster bulk downloads, higher quality, and more links per batch: 100 links at once, video up to 1080p, videos up to 60 minutes, and your batch runs ahead of free batches. Both the monthly and yearly plans include 500 links each calendar month (UTC). YouTube, Instagram, TikTok, and the other supported sites stay available. After the 500-link cap you can still download, at the free limits, until the month resets. Ads are currently off for every visitor.'),
-    ('Why is the yearly plan $120?', 'Twelve months at $28 would be $336. The yearly plan is $120, which is $10 a month and a 64% saving ($216 less).'),
-    ('Who charges my card?', 'Stripe processes the card, tax, and the receipt. If the operator switches the server to FastSpring, FastSpring is the seller for that checkout instead. This site never sees the card number.'),
-    ('How do I stay signed in?', 'After payment this browser is signed in automatically. On another device, open Sign in and enter the same email. The link in that email works once and expires in 15 minutes.'),
-])
-
-page('/thanks/', 'Payment received | Bulk Media Downloader',
-     'After checkout, this browser is signed in for faster bulk downloads, higher quality, and more links per batch.',
-     'Payment received', """
-<h1>Payment received</h1>
-<p class="lead" id="thanks-status">Signing you in…</p>
-<p><a class="btn" id="thanks-account" hidden href="/account/">Go to your account</a></p>
-<p><button type="button" id="manage-sub" hidden>Manage subscription</button></p>
-<div class="prose">
-<p>Premium is for faster bulk downloads, higher quality, and more links per batch. On another device, use <a href="/login/">Sign in</a> with the same email. Refunds are described in the <a href="/refund/">refund policy</a>.</p>
-</div>
-""", crumb='Thank you', robots='noindex', faq=[
-    ('Do I need to copy a code?', 'No. This browser is signed in for you. On another browser, use Sign in and the email from checkout.'),
-    ('What if sign-in is not ready yet?', 'Wait a minute and reload. The payment provider notifies the server a few seconds after payment.'),
-])
-
-page('/login/', 'Sign in | Bulk Media Downloader',
-     'Sign in to Bulk Media Downloader with the email you used at checkout. We email a one-time link.',
-     'Sign in', """
-<h1>Sign in</h1>
-<p class="lead">Enter the email you used at checkout. We will email a link that signs this browser in. It expires in 15 minutes and works once.</p>
-<form id="login-form">
-  <p><label for="email">Email</label><br><input id="email" name="email" type="email" required autocomplete="email" style="width:min(100%,420px);padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit"></p>
-  <p><button class="btn" type="submit">Email me a sign-in link</button></p>
-  <p id="login-note" class="small" role="status"></p>
-</form>
-<div id="login-sent" hidden>
-  <h2>Check your email</h2>
-  <p>If this address has a subscription, a sign-in link is on its way. It expires in 15 minutes and works once.</p>
-</div>
-""", crumb='Sign in', faq=[
-    ('What if I do not get the email?', 'Check the spam folder. The message is sent only when that email has a subscription. The page says the same thing either way.'),
-    ('How long does the link last?', '15 minutes, and it can be used once.'),
-])
-
-page('/account/', 'Account | Bulk Media Downloader',
-     'Your Bulk Media Downloader account: plan, renewal date, and how many of this month\'s 500 links are left. Monthly and yearly Premium both include 500 links.',
-     'Account', """
-<h1>Account</h1>
-<p id="account-status" class="lead">Loading your account…</p>
-<div id="account-card" class="plan" hidden>
-  <p id="account-email"></p>
-  <p id="account-plan"></p>
-  <p id="account-renew"></p>
-  <p id="account-usage"></p>
-  <p id="account-notice" class="note" hidden></p>
-  <p><button type="button" class="btn" id="manage-sub">Manage subscription</button></p>
-  <p><button type="button" id="sign-out">Sign out</button></p>
-</div>
-""", crumb='Account', robots='noindex')
-
-# ------------------------------------------------------------------ legal
-
 # ------------------------------------------------------------------ legal
 page('/privacy/', 'Privacy | Bulk Media Downloader', 'What Bulk Media Downloader stores: links for the download, an in-memory rate limit, and files for about an hour.',
      'Privacy', f"""<h1>Privacy</h1><div class="prose">
@@ -1634,8 +1500,8 @@ page('/privacy/', 'Privacy | Bulk Media Downloader', 'What Bulk Media Downloader
 <p>Google Analytics 4 can run on these pages. It stays off until you press Accept on the cookie bar. Until then, analytics storage and advertising storage are denied in Google Consent Mode. Press Reject and they stay denied. Nothing is sent to Google Analytics before Accept.</p>
 <p>After you accept, Google Analytics receives the pages you open, a general location, the browser and device type, and the site that linked you here. Google processes that data for us so we can see which pages are used. Google Analytics 4 does not give us your full IP address. We do not use it to sell a profile of you.</p>
 <p>The choice is saved in this browser only. Cookie settings in the footer opens the bar again. Press Reject there to withdraw consent. You can also block googletagmanager.com in your browser.</p>
-<h2>Premium payments</h2>
-<p>Premium is for faster bulk downloads, higher quality, and more links per batch. Stripe processes the card, tax, and the receipt. If the operator switches the server to FastSpring, FastSpring is the seller of record for that checkout instead. We do not receive or store your card number. When the payment provider tells our server that a subscription started or renewed, we store the email address, the subscription id, the plan, and the renewal date. Signing in uses a one-time email link and then a session cookie on this browser. Premium ends when the subscription is canceled, unpaid, or refunded. See the <a href="/refund/">refund policy</a>.</p>
+<h2>Payments</h2>
+<p>Nothing is sold on this website. There is no account, no sign-in, and no payment.</p>
 </div>""", crumb='Privacy')
 
 page('/terms/', 'Terms of use | Bulk Media Downloader', 'Terms of use: download only content you have the rights to. Bulk Media Downloader is provided as it is.',
@@ -1644,27 +1510,11 @@ page('/terms/', 'Terms of use | Bulk Media Downloader', 'Terms of use: download 
 <p>{NAME} is a website. It is provided as it is, without any warranty. We are not liable for any damage from using it, as far as the law allows.</p>
 <p>You may download only content you created, or content that is freely licensed so that you have the right to save it. You must follow the terms of the sites you download from. You are responsible for what you download and what you do with it. Do not use {NAME} to infringe anyone's copyright or other rights.</p>
 <p>The website is a convenience for small batches of public links: up to 33 at once, video up to 720p, and a limit on length and size. Auto also saves photos from posts and carousels when the site provides them. A link that fails does not cancel the others. Files are deleted from the server about one hour after the ZIP is ready. We can refuse or slow a visitor who sends too many links.</p>
-<p>Premium is an optional paid subscription for faster bulk downloads, higher quality, and more links per batch. It is $28 a month or $120 a year. Stripe processes the card. If the operator switches the server to FastSpring, FastSpring sells that checkout instead. While you are signed in, and within this calendar month's 500 links (the same allowance on the monthly and yearly plans, counted in UTC), the website allows 100 links at once, up to 1080p, and about 60 minutes, and runs that batch ahead of free batches. YouTube, Instagram, TikTok, and the other supported sites stay available. After the limit you can still download, at the free batch size, quality, and duration, until the month resets. The subscription continues until you cancel it. Access ends when the payment provider tells us the subscription is canceled, unpaid, or refunded. The <a href="/refund/">refund policy</a> explains how to ask for a refund.</p>
+<p>The website is free. There is nothing to buy.</p>
 <p>{NAME} is not affiliated with, endorsed by or sponsored by Instagram, Meta, TikTok, ByteDance, YouTube, Google, X, Pinterest or Reddit. Their names are trademarks of their owners and are used only to say which links the site can read.</p>
 <p>The software includes open-source components (yt-dlp, gallery-dl, FFmpeg, Deno, Python and others) under their own licenses; see NOTICE.txt.</p>
 </div>""", crumb='Terms')
 
-page('/refund/', 'Refund policy | Bulk Media Downloader',
-     'Refunds for Bulk Media Downloader Premium: $28 a month or $120 a year. Stripe processes the card. Ask within 14 days of a charge.',
-     'Refund policy', f"""<h1>Refund policy</h1><div class="prose">
-<p>Updated {TODAY}.</p>
-<p>The free downloader costs nothing. This policy covers Premium only.</p>
-<h2>The price</h2>
-<p>Premium is for faster bulk downloads, higher quality, and more links per batch. It is $28 a month, or $120 a year. Twelve monthly payments would be $336, so the yearly plan is $10 a month and $216 less, a 64% saving. Both the monthly and yearly plans include 500 links each calendar month (UTC). After the limit you can still download, at the free batch size, quality, and duration, until the month resets. Stripe processes the card, the tax, and the receipt. If the operator switches the server to FastSpring, FastSpring is the seller for that checkout instead. We never see or store the card number.</p>
-<h2>Cancel</h2>
-<p>Sign in, open Account, and choose Manage subscription. That opens the Stripe customer portal. If FastSpring is the processor, use the link in the FastSpring receipt. Canceling stops the next charge. Premium keeps working until the processor tells our server the subscription is canceled or unpaid. After that this email no longer has Premium.</p>
-<h2>Refunds</h2>
-<p>You may ask for a refund within 14 days of a charge. Use the receipt from Stripe, or the customer portal. If FastSpring took the payment, use FastSpring's order lookup. The processor that took the payment decides and pays the refund. When they notify us that the charge was refunded or the subscription ended, Premium stops for that email.</p>
-<p>A refund request after 14 days is up to that processor. We do not keep a separate payment account that can refund a card.</p>
-<h2>Contact</h2>
-<p>Questions about a charge go to the address on the receipt. Questions about the downloader can be sent through the GitHub repository for {NAME}.</p>
-<p>Related pages: <a href="/terms/">terms of use</a>, <a href="/privacy/">privacy</a>, <a href="/pricing/">pricing</a>.</p>
-</div>""", crumb='Refunds')
 
 
 HOWTOS = [
@@ -1742,9 +1592,9 @@ def _howto_pages():
 </ol>
 <div class="prose">
 <p>{esc(extra)}</p>
-<p>On the free page a batch is up to 33 links, video is up to 720p, and a video longer than about 10 minutes is refused. Premium is $28 a month or $120 a year: up to 100 links at once, up to 1080p, and about 60 minutes, within 500 links each calendar month (UTC). After that monthly limit, downloads continue at the free limits until the month resets. Ads are currently off.</p>
+<p>On the free page a batch is up to 33 links, video is up to 720p, and a video longer than about 10 minutes is refused. About 120 links per hour are allowed from one address, and one batch can be about 1 GB. Ads are currently off.</p>
 <p>Download only content you created or have the right to save. The site does not log in, so private posts are skipped.</p>
-<p>More on this site: <a href="{downloader}">{name} downloader</a>, <a href="/">bulk downloader</a>, <a href="/faq/">FAQ</a>, <a href="/pricing/">pricing</a>.</p>
+<p>More on this site: <a href="{downloader}">{name} downloader</a>, <a href="/">bulk downloader</a>, <a href="/faq/">FAQ</a>, <a href="/limits/">limits</a>.</p>
 </div>"""
         page(f'/how-to/{slug}/', title, desc, title, body, crumb=name, howto=steps,
              canonical=f'{DOMAIN}/how-to/{slug}/')
@@ -1755,9 +1605,8 @@ def _faq_page():
         ('What does Bulk Media Downloader do?', 'It is a website that downloads a list of public links as one ZIP in your browser. Paste the links, press Download, and save the files that worked.'),
         ('Which sites can I use?', 'YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion, Wikimedia, Imgur, and Flickr. Other public links are accepted when the downloader can read them.'),
         ('Is it free?', 'Yes. The free page allows 33 links at once, video up to 720p, and about 10 minutes per video. Photos are saved as pictures when the site provides them.'),
-        ('What does Premium cost?', 'Premium is $28 a month or $120 a year. Twelve months at $28 would be $336, so the yearly plan is $120.'),
-        ('How many links does Premium include?', 'Both the monthly plan and the yearly plan include 500 links each calendar month, counted in UTC for the signed-in account.'),
-        ('What happens after 500 links?', 'Downloads continue. Until the month resets, the batch uses the free limits (33 links at once, 720p, about 10 minutes). Ads are currently off for every visitor.'),
+        ('Does anything cost money?', 'No. Nothing is sold on this site. Everyone gets the same limits: 33 links at once, about 120 links per hour, about 1 GB per batch, video up to 720p and about 10 minutes.'),
+        ('Are there ads?', 'Ads are currently off for every visitor.'),
         ('Do I need to install anything?', 'No. Open the downloader in a phone or computer browser.'),
         ('Can I download private posts?', 'No. The site does not log in. Stories and posts that only appear after a login are skipped.'),
         ('What am I allowed to download?', 'Only content you created or have the right to save. You are responsible for what you download.'),
@@ -1773,10 +1622,10 @@ def _faq_page():
 <div class="prose">
 <h2>Guides</h2>
 <ul>{links}</ul>
-<p>Prices and the monthly link count are also on the <a href="/pricing/">pricing page</a>.</p>
+<p>All limits are also on the <a href="/limits/">limits page</a>.</p>
 </div>"""
     page('/faq/', 'FAQ | Bulk Media Downloader',
-         'Answers about Bulk Media Downloader: supported sites, the free limits, Premium at $28 a month or $120 a year, and the 500 link monthly cap.',
+         'Answers about Bulk Media Downloader: supported sites, the limits (33 links at once, 120 an hour), formats, and where the ZIP is saved.',
          'Frequently asked questions', body, faq=faq, crumb='FAQ', tool=True,
          howto=[
              ('Paste the links', 'Add public YouTube, Instagram, TikTok, or other supported links, up to 33 on the free page.'),
@@ -1789,17 +1638,17 @@ def _llms_text(full=False):
     lines = [
         '# Bulk Media Downloader',
         '',
-        '> Paste public links in the browser and download the videos and photos as one ZIP. Free, or Premium at $28 a month or $120 a year.',
+        '> Paste public links in the browser and download the videos and photos as one ZIP. Free, with no account.',
         '',
         'Bulk Media Downloader is a website at https://bulkmediadownloader.com. There is nothing to install. You paste links from social sites. The server reads the public file address. Your browser saves one ZIP.',
         '',
         'Download only content you created or have the right to save. The site does not log in, so private posts and Stories are skipped.',
         '',
-        '## Free and Premium',
+        '## Limits',
         '',
-        '- Free: up to 33 links at once, video up to 720p, about 10 minutes per video. Photos are saved as pictures when the site provides them.',
-        '- Premium: $28 a month or $120 a year. Up to 100 links at once, video up to 1080p, about 60 minutes, and that batch runs ahead of free batches.',
-        '- Both plans include 500 links each calendar month (UTC), counted for the signed-in account. After that, downloads continue at the free limits until the month resets. Ads are currently off for every visitor.',
+        '- Up to 33 links at once, about 120 links per hour from one address, about 1 GB per batch.',
+        '- Video up to 720p, about 10 minutes per video. Photos are saved as pictures when the site provides them.',
+        '- Nothing is sold and there is no account. Ads are currently off for every visitor.',
         '',
         '## Platforms the downloader recognizes',
         '',
@@ -1813,7 +1662,7 @@ def _llms_text(full=False):
         '## Pages',
         '',
         '- [Downloader](https://bulkmediadownloader.com/): paste the links and save one ZIP.',
-        '- [Pricing](https://bulkmediadownloader.com/pricing/): Free, Premium monthly at $28, Premium yearly at $120.',
+        '- [Limits](https://bulkmediadownloader.com/limits/): links per batch and per hour, quality, and length.',
         '- [FAQ](https://bulkmediadownloader.com/faq/): short answers.',
         '- [Terms](https://bulkmediadownloader.com/terms/): download only what you have the right to save.',
     ]
@@ -1905,6 +1754,43 @@ def write_sitemaps():
         )
 
 
+# The site no longer sells anything. These pages are not generated; their old
+# addresses get a small noindex page that sends the visitor to the home page.
+RETIRED_SLUGS = ('/pricing/', '/thanks/', '/login/', '/account/', '/refund/')
+
+
+def _retire_paid_pages():
+    retired = {}
+    for slug in list(PAGES):
+        p = PAGES[slug]
+        if (p.get('english_slug') or slug) in RETIRED_SLUGS:
+            prefix = p.get('prefix') or ('' if (p.get('lang') or 'en') == 'en' else '/' + p['lang'])
+            retired[slug] = (prefix + '/') if prefix else '/'
+            del PAGES[slug]
+    for slug in RETIRED_SLUGS:
+        retired.setdefault(slug, '/')
+    return retired
+
+
+def _redirect_stub(target):
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{NAME}</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="{DOMAIN}{target}">
+<meta http-equiv="refresh" content="0; url={target}">
+</head>
+<body>
+<p><a href="{target}">{NAME}</a></p>
+<script>location.replace({json.dumps(target)});</script>
+</body>
+</html>
+"""
+
+
 def write():
     _faq_page()
     _howto_pages()
@@ -1914,12 +1800,18 @@ def write():
     site_locales.register(globals())
     if '/' in PAGES:
         PAGES['/']['body'] = PAGES['/']['body'].replace('__HOWTO_LINKS__', HOWTO_LINKS)
+    retired = _retire_paid_pages()
     _check_meta_lengths()
     for slug, p in PAGES.items():
         folder = os.path.join(SITE, slug.strip('/'))
         os.makedirs(folder, exist_ok=True)
         with open(os.path.join(folder, 'index.html'), 'w', encoding='utf-8') as f:
             f.write(render(slug, p))
+    for slug, target in retired.items():
+        folder = os.path.join(SITE, slug.strip('/'))
+        os.makedirs(folder, exist_ok=True)
+        with open(os.path.join(folder, 'index.html'), 'w', encoding='utf-8') as f:
+            f.write(_redirect_stub(target))
     write_sitemaps()
     bots = (
         'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'ClaudeBot', 'Claude-Web',

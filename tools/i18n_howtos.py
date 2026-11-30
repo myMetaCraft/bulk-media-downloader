@@ -53,17 +53,8 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'Shorts o una mezcla de YouTube y TikTok, la lista de este sitio es el '
                                            'camino más corto.'],
                                           ['Calidad, duración y Shorts',
-                                           'En la página gratuita el vídeo llega hasta 720p. El tope es el lado '
-                                           'más corto, así que un vídeo horizontal puede ser 1280×720 y un Short '
-                                           'vertical 720×1280. Premium permite hasta 1080p. El sitio prefiere MP4 '
-                                           'normales cuando YouTube los ofrece.',
-                                           'Una descarga gratuita se detiene a unos 10 minutos (600 segundos). '
-                                           'Premium permite unos 60 minutos. Un vídeo más largo se rechaza en esa '
-                                           'fila; el resto de la lista termina igual. Desde una dirección puede '
-                                           'iniciar unos 120 enlaces por hora. Premium con sesión (y el tope '
-                                           'mensual con sesión en general) incluye 500 enlaces cada mes natural, '
-                                           'contados en UTC. Tras ese tope, las descargas siguen con los límites '
-                                           'gratuitos hasta que el mes se reinicie.',
+                                           'En la página gratuita el vídeo llega hasta 720p. El tope es el lado más corto, así que un vídeo horizontal puede ser 1280×720 y un Short vertical 720×1280. El sitio prefiere MP4 normales cuando YouTube los ofrece.',
+                                           'Una descarga gratuita se detiene a unos 10 minutos (600 segundos). Un vídeo más largo se rechaza en esa fila; el resto de la lista termina igual. Desde una dirección puede iniciar unos 120 enlaces por hora.',
                                            'Elija Auto o Vídeo (MP4) para conservar la imagen. Elija Audio (MP3) '
                                            'para quedar solo con el sonido, a 192 kbps; vea <a '
                                            'href="/youtube-to-mp3/">YouTube a MP3</a>. Auto es la opción correcta '
@@ -80,7 +71,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           ['Cuando falla una fila de YouTube',
                                            'Lea el mensaje de esa fila. También se copia en failures.txt dentro '
                                            'del ZIP. Casos habituales: el vídeo es privado o con restricción de '
-                                           'edad; es más largo que su plan; YouTube pide confirmar que no es un '
+                                           'edad; es más largo que el límite; YouTube pide confirmar que no es un '
                                            'robot (espere y reintente ese enlace); o no se encontró nada público '
                                            '(reintente una vez: a veces hay un fallo breve). Una fila fallida no '
                                            'cancela los demás enlaces.',
@@ -92,14 +83,11 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                       'No. Si el enlace es un vídeo dentro de una lista, solo se guarda ese vídeo. '
                                       'Copie cada vídeo que quiera, hasta 33 en la página gratuita.'),
                                      ('¿Los Shorts se guardan en 720p?',
-                                      'Sí, hasta 720×1280 en la página gratuita, porque el tope es el lado más '
-                                      'corto. Premium permite hasta 1080p.'),
+                                      'Sí, hasta 720×1280 en la página gratuita, porque el tope es el lado más corto. '),
                                      ('¿Puedo mezclar enlaces de TikTok o Instagram con YouTube?',
                                       'Sí. Un lote mezclado sigue produciendo un solo ZIP.'),
                                      ('¿Por qué falló un vídeo y los demás no?',
-                                      'Cada enlace se trata por separado. Lea esa fila y failures.txt. Las causas '
-                                      'habituales son un vídeo privado, con restricción de edad o más largo que el '
-                                      'plan.')]},
+                                      'Cada enlace se trata por separado. Lea esa fila y failures.txt. Las causas habituales son un vídeo privado, con restricción de edad o más largo que el límite.')]},
         '/how-to/instagram/': {'title': 'Cómo descargar muchos vídeos de Instagram a la vez',
                                'desc': 'Descargue muchos Reels, publicaciones y carruseles públicos de Instagram a '
                                        'la vez. Hasta 33 enlaces, otras redes mezcladas y un ZIP.',
@@ -220,11 +208,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'Instagram u otras redes al mismo ZIP. Auto deja cada tipo de archivo en '
                                           'su sitio.'],
                                          ['Límites y fallos',
-                                          'En la página gratuita: 33 enlaces, vídeo hasta 720p y unos 10 minutos. '
-                                          'Premium (28 $ al mes o 120 $ al año) permite 100 enlaces, 1080p y unos '
-                                          '60 minutos, con 500 enlaces cada mes natural en la cuenta con sesión. '
-                                          'Las Stories de TikTok no están admitidas. Una fila fallida queda en '
-                                          'failures.txt; el resto termina.',
+                                          'En la página gratuita: 33 enlaces, vídeo hasta 720p y unos 10 minutos. Las Stories de TikTok no están admitidas. Una fila fallida queda en failures.txt; el resto termina.',
                                           'Si un vídeo no está disponible sin iniciar sesión, esa fila falla. '
                                           'Reintente solo ese enlace tras comprobarlo en una ventana privada.'],
                                          ['En el teléfono y en el ordenador',
@@ -295,12 +279,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                             'cada post. Aquí monta la lista una vez, mezcla redes si quiere, y '
                                             'obtiene un ZIP. Las filas que fallan se anotan; el resto termina.'],
                                            ['Límites y fallos habituales',
-                                            'Valen los límites de este sitio: 33 enlaces y 720p en la página '
-                                            'gratuita, 100 y 1080p con Premium, unos 10 o 60 minutos, unos 120 '
-                                            'enlaces por hora, y 500 al mes en la cuenta con sesión. Una fila de '
-                                            'Facebook suele fallar porque el post es solo para amigos, está en un '
-                                            'grupo cerrado o pide inicio de sesión. Compruébelo en una ventana '
-                                            'privada antes de reintentar.'],
+                                            'Una fila de Facebook suele fallar porque el post es solo para amigos, está en un grupo cerrado o pide inicio de sesión. Compruébelo en una ventana privada antes de reintentar.'],
                                            ['En el teléfono y en el ordenador',
                                             'En la app use Compartir y Copiar enlace. En el ordenador copie la '
                                             'barra de direcciones. No instale ninguna extensión. Mantenga la '
@@ -365,10 +344,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                      'archivo. Un hilo o un perfil no se recorre entero: copie cada estado que '
                                      'quiera.'],
                                     ['Mezclar redes y límites',
-                                     'Puede añadir TikTok, YouTube u otras redes al mismo lote. Valen los límites '
-                                     'de este sitio (33 o 100 enlaces, 720p o 1080p, unos 10 o 60 minutos, 500 al '
-                                     'mes con sesión). Auto deja los vídeos como MP4 y las fotos como imágenes. '
-                                     'Audio (MP3) omite las fotos.'],
+                                     'Puede añadir TikTok, YouTube u otras redes al mismo lote. Valen los límites de este sitio. Auto deja los vídeos como MP4 y las fotos como imágenes. Audio (MP3) omite las fotos.'],
                                     ['En el teléfono y en el ordenador',
                                      'En el teléfono use Compartir y Copiar enlace. En el ordenador copie la barra '
                                      'de direcciones. No hace falta extensión. Mantenga la pestaña abierta hasta '
@@ -553,10 +529,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                          'sonido a 192 kbps. Puede añadir YouTube u otras redes al mismo ZIP. Esta '
                                          'página no exporta una imagen fija de un vídeo de Vimeo.'],
                                         ['Límites',
-                                         'Valen los límites de este sitio: 33 o 100 enlaces, 720p o 1080p, unos 10 '
-                                         'o 60 minutos, 500 al mes con sesión. La calidad es la del archivo '
-                                         'público que Vimeo ofrece sin iniciar sesión. Premium no inventa una '
-                                         'resolución que esa página no muestre.'],
+                                         'La calidad es la del archivo público que Vimeo ofrece sin iniciar sesión. '],
                                         ['En el teléfono y en el ordenador',
                                          'Copie el enlace del vídeo público y péguelo aquí. No hace falta '
                                          'extensión. Mantenga la pestaña abierta hasta que el navegador guarde el '
@@ -583,16 +556,12 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                    ('¿Hay exportación de imagen fija?',
                                     'No. Esta página guarda el vídeo como MP4 o solo el sonido como MP3.'),
                                    ('¿Qué calidad obtengo?',
-                                    'La del archivo público que Vimeo ofrece sin iniciar sesión, hasta 720p en la '
-                                    'página gratuita o 1080p con Premium.')]},
+                                    'La del archivo público que Vimeo ofrece sin iniciar sesión, hasta 720p.')]},
         '/how-to/dailymotion/': {'title': 'Cómo descargar muchos vídeos de Dailymotion a la vez',
                                  'desc': 'Descargue muchos vídeos públicos de Dailymotion a la vez. Hasta 33 '
                                          'enlaces y un ZIP. Sin iniciar sesión, la calidad suele ser 288p.',
                                  'h1': 'Cómo descargar muchos vídeos de Dailymotion a la vez',
-                                 'lead': 'Esta página guarda vídeos públicos de Dailymotion en lote: hasta 33 '
-                                         'enlaces y un ZIP. Sin iniciar sesión, el archivo público suele ser de '
-                                         '288p. Premium no sube esa calidad de origen. Puede mezclar YouTube en el '
-                                         'mismo lote si quiere archivos más nítidos junto a esos clips.',
+                                 'lead': 'Esta página guarda vídeos públicos de Dailymotion en lote: hasta 33 enlaces y un ZIP. Sin iniciar sesión, el archivo público suele ser de 288p. Puede mezclar YouTube en el mismo lote si quiere archivos más nítidos junto a esos clips.',
                                  'crumb': 'Dailymotion',
                                  'tool': True,
                                  'howto': [('Copie cada enlace público',
@@ -609,14 +578,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                                'enlaces cortos dai.ly cuando apuntan a un vídeo público. Si '
                                                'Dailymotion pide iniciar sesión, este sitio tampoco lo abrirá.'],
                                               ['Descarga en lote, con una nota honesta sobre la calidad',
-                                               'Abra el <a href="/dailymotion-downloader/">descargador de '
-                                               'Dailymotion</a> o la <a href="/">página de inicio</a>, pegue la '
-                                               'lista y pulse Descargar una vez. El archivo público, sin iniciar '
-                                               'sesión en Dailymotion, suele ser solo 288p. Eso es un límite de '
-                                               'esa red, no un interruptor que falte en Premium. Si necesita más '
-                                               'nitidez, añada al mismo ZIP enlaces de YouTube u otras redes que '
-                                               'sí ofrezcan 720p o 1080p; esos archivos no harán más nítido el '
-                                               'clip de Dailymotion.'],
+                                               'Abra el <a href="/dailymotion-downloader/">descargador de Dailymotion</a> o la <a href="/">página de inicio</a>, pegue la lista y pulse Descargar una vez. El archivo público, sin iniciar sesión en Dailymotion, suele ser solo 288p. Si necesita más nitidez, añada al mismo ZIP enlaces de YouTube u otras redes que sí ofrezcan 720p o 1080p; esos archivos no harán más nítido el clip de Dailymotion.'],
                                               ['Límites y fallos',
                                                'Valen los límites de este sitio en número de enlaces y duración. '
                                                'Una fila suele fallar porque el vídeo se ha quitado, es privado o '
@@ -630,9 +592,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                                'vídeos de YouTube en 720p, en un solo ZIP, para no repetir la '
                                                'descarga uno a uno.'],
                                               ['Lo que no debe esperar',
-                                               'Esta página no inicia sesión en Dailymotion y no convierte un '
-                                               'archivo de 288p en 720p o 1080p. Premium no inventa una calidad de '
-                                               'origen que esa red no ofrezca al público.'],
+                                               'Esta página no inicia sesión en Dailymotion y no convierte un archivo de 288p en 720p o 1080p. '],
                                               ['Cuándo saltarse Dailymotion',
                                                'Si le hace falta un archivo nítido y Dailymotion solo ofrece 288p '
                                                'sin iniciar sesión, use otra fuente pública del mismo contenido '
@@ -649,9 +609,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                  'faq': [('¿Por qué el archivo es de 288p?',
                                           'Sin iniciar sesión en Dailymotion, el archivo público suele ser de '
                                           '288p. Es un límite de esa red.'),
-                                         ('¿Premium corrige la calidad de Dailymotion?',
-                                          'No. Premium no inventa una resolución más nítida si Dailymotion no la '
-                                          'ofrece al público.'),
+                                         
                                          ('¿Puedo mezclar enlaces de YouTube para más calidad?',
                                           'Sí, en el mismo ZIP. Los vídeos de YouTube pueden ir en 720p o 1080p; '
                                           'eso no mejora el archivo de Dailymotion.'),
@@ -810,11 +768,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'sesión. Puede añadir Instagram o YouTube al mismo ZIP; Auto deja las '
                                           'fotos como imágenes y los vídeos como MP4.'],
                                          ['Límites y derechos',
-                                          'Valen los límites de este sitio. Las fotos se guardan en el tamaño '
-                                          'público que Flickr ofrece sin iniciar sesión. Premium no inventa un '
-                                          'original más grande si Flickr no lo mostró. Una foto pública sigue '
-                                          'siendo de su autor: «pública» no es permiso para republicarla. Vea los '
-                                          '<a href="/terms/">términos</a>.'],
+                                          'Valen los límites de este sitio. Las fotos se guardan en el tamaño público que Flickr ofrece sin iniciar sesión. Una foto pública sigue siendo de su autor: «pública» no es permiso para republicarla. Vea los <a href="/terms/">términos</a>.'],
                                          ['En el teléfono y en el ordenador',
                                           'Copie el enlace de la foto pública, también un flic.kr, y péguelo aquí. '
                                           'Mantenga la pestaña abierta hasta que se guarde el ZIP.'],
@@ -890,17 +844,8 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'ou uma mistura de YouTube e TikTok, a lista neste site é o caminho '
                                            'mais curto.'],
                                           ['Qualidade, duração e Shorts',
-                                           'Na página gratuita o vídeo vai até 720p. O teto é o lado mais curto, '
-                                           'então um vídeo horizontal pode ser 1280×720 e um Short vertical '
-                                           '720×1280. O Premium permite até 1080p. O site prefere MP4 comuns '
-                                           'quando o YouTube os oferece.',
-                                           'Um download gratuito para por volta de 10 minutos (600 segundos). O '
-                                           'Premium permite cerca de 60 minutos. Um vídeo mais longo é recusado '
-                                           'nessa linha; o resto da lista termina do mesmo jeito. De um endereço '
-                                           'você pode iniciar cerca de 120 links por hora. O Premium com login (e '
-                                           'o teto mensal com login em geral) inclui 500 links em cada mês civil, '
-                                           'contados em UTC. Depois desse teto, os downloads seguem nos limites '
-                                           'gratuitos até o mês reiniciar.',
+                                           'Na página gratuita o vídeo vai até 720p. O teto é o lado mais curto, então um vídeo horizontal pode ser 1280×720 e um Short vertical 720×1280. O site prefere MP4 comuns quando o YouTube os oferece.',
+                                           'Um download gratuito para por volta de 10 minutos (600 segundos). Um vídeo mais longo é recusado nessa linha; o resto da lista termina do mesmo jeito. De um endereço você pode iniciar cerca de 120 links por hora.',
                                            'Escolha Auto ou Vídeo (MP4) para guardar a imagem. Escolha Áudio (MP3) '
                                            'para ficar só com o som, a 192 kbps; veja <a '
                                            'href="/youtube-to-mp3/">YouTube para MP3</a>. Auto é a escolha certa '
@@ -917,7 +862,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           ['Quando uma linha do YouTube falha',
                                            'Leia a mensagem dessa linha. Ela também é copiada para o failures.txt '
                                            'dentro do ZIP. Casos comuns: o vídeo é privado ou com restrição de '
-                                           'idade; é mais longo que o seu plano; o YouTube pede para confirmar que '
+                                           'idade; é mais longo que o limite; o YouTube pede para confirmar que '
                                            'você não é um robô (espere e tente de novo esse link); ou nada público '
                                            'foi encontrado (tente uma vez: às vezes há uma falha curta). Uma linha '
                                            'com erro não cancela os outros links.',
@@ -929,14 +874,11 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                       'Não. Se o link é um vídeo dentro de uma playlist, só esse vídeo é salvo. '
                                       'Copie cada vídeo que você quiser, até 33 na página gratuita.'),
                                      ('Os Shorts são salvos em 720p?',
-                                      'Sim, até 720×1280 na página gratuita, porque o teto é o lado mais curto. O '
-                                      'Premium permite até 1080p.'),
+                                      'Sim, até 720×1280 na página gratuita, porque o teto é o lado mais curto. '),
                                      ('Posso misturar links do TikTok ou do Instagram com YouTube?',
                                       'Sim. Um lote misturado ainda produz um único ZIP.'),
                                      ('Por que um vídeo falhou e os outros não?',
-                                      'Cada link é tratado sozinho. Leia essa linha e o failures.txt. As causas '
-                                      'comuns são um vídeo privado, com restrição de idade ou mais longo que o '
-                                      'plano.')]},
+                                      'Cada link é tratado sozinho. Leia essa linha e o failures.txt. As causas comuns são um vídeo privado, com restrição de idade ou mais longo que o limite.')]},
         '/how-to/instagram/': {'title': 'Como baixar muitos vídeos do Instagram de uma vez',
                                'desc': 'Baixe muitos Reels, posts e carrosséis públicos do Instagram de uma vez. '
                                        'Até 33 links, outras redes misturadas e um ZIP.',
@@ -1053,11 +995,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'Você pode acrescentar YouTube, Instagram ou outras redes no mesmo ZIP. '
                                           'O Auto deixa cada tipo de arquivo no lugar.'],
                                          ['Limites e falhas',
-                                          'Na página gratuita: 33 links, vídeo até 720p e cerca de 10 minutos. O '
-                                          'Premium (US$ 28 por mês ou US$ 120 por ano) permite 100 links, 1080p e '
-                                          'cerca de 60 minutos, com 500 links em cada mês civil na conta com '
-                                          'login. Stories do TikTok não são suportados. Uma linha com erro fica no '
-                                          'failures.txt; o resto termina.',
+                                          'Na página gratuita: 33 links, vídeo até 720p e cerca de 10 minutos. Stories do TikTok não são suportados. Uma linha com erro fica no failures.txt; o resto termina.',
                                           'Se um vídeo não estiver disponível sem login, essa linha falha. Tente '
                                           'de novo só esse link depois de conferi-lo numa janela anônima.'],
                                          ['No telefone e no computador',
@@ -1126,11 +1064,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                             'post. Aqui você monta a lista uma vez, mistura redes se quiser e '
                                             'recebe um ZIP. As linhas que falham são anotadas; o resto termina.'],
                                            ['Limites e falhas comuns',
-                                            'Valem os limites deste site: 33 links e 720p na página gratuita, 100 '
-                                            'e 1080p com Premium, cerca de 10 ou 60 minutos, cerca de 120 links '
-                                            'por hora, e 500 por mês na conta com login. Uma linha do Facebook '
-                                            'costuma falhar porque o post é só para amigos, está num grupo fechado '
-                                            'ou pede login. Confira numa janela anônima antes de tentar de novo.'],
+                                            'Uma linha do Facebook costuma falhar porque o post é só para amigos, está num grupo fechado ou pede login. Confira numa janela anônima antes de tentar de novo.'],
                                            ['No telefone e no computador',
                                             'No app use Compartilhar e Copiar link. No computador copie a barra de '
                                             'endereços. Não instale extensão. Mantenha a aba aberta até o ZIP ser '
@@ -1193,10 +1127,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                      'Um fio ou um perfil não é percorrido inteiro: copie cada status que você '
                                      'quiser.'],
                                     ['Misturar redes e limites',
-                                     'Você pode acrescentar TikTok, YouTube ou outras redes no mesmo lote. Valem '
-                                     'os limites deste site (33 ou 100 links, 720p ou 1080p, cerca de 10 ou 60 '
-                                     'minutos, 500 por mês com login). O Auto deixa os vídeos como MP4 e as fotos '
-                                     'como imagens. Audio (MP3) pula as fotos.'],
+                                     'Você pode acrescentar TikTok, YouTube ou outras redes no mesmo lote. Valem os limites deste site. O Auto deixa os vídeos como MP4 e as fotos como imagens. Audio (MP3) pula as fotos.'],
                                     ['No telefone e no computador',
                                      'No telefone use Compartilhar e Copiar link. No computador copie a barra de '
                                      'endereços. Não é preciso extensão. Mantenha a aba aberta até o ZIP ser '
@@ -1372,10 +1303,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                          '192 kbps. Você pode acrescentar YouTube ou outras redes no mesmo ZIP. '
                                          'Esta página não exporta uma imagem fixa de um vídeo do Vimeo.'],
                                         ['Limites',
-                                         'Valem os limites deste site: 33 ou 100 links, 720p ou 1080p, cerca de 10 '
-                                         'ou 60 minutos, 500 por mês com login. A qualidade é a do arquivo público '
-                                         'que o Vimeo oferece sem login. O Premium não inventa uma resolução que '
-                                         'essa página não mostre.'],
+                                         'A qualidade é a do arquivo público que o Vimeo oferece sem login. '],
                                         ['No telefone e no computador',
                                          'Copie o link do vídeo público e cole aqui. Não é preciso extensão. '
                                          'Mantenha a aba aberta até o navegador salvar o ZIP.'],
@@ -1400,16 +1328,12 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                    ('Há exportação de imagem fixa?',
                                     'Não. Esta página guarda o vídeo como MP4 ou só o som como MP3.'),
                                    ('Que qualidade eu obtenho?',
-                                    'A do arquivo público que o Vimeo oferece sem login, até 720p na página '
-                                    'gratuita ou 1080p com Premium.')]},
+                                    'A do arquivo público que o Vimeo oferece sem login, até 720p.')]},
         '/how-to/dailymotion/': {'title': 'Como baixar muitos vídeos do Dailymotion de uma vez',
                                  'desc': 'Baixe muitos vídeos públicos do Dailymotion de uma vez. Até 33 links e '
                                          'um ZIP. Sem login, a qualidade costuma ser 288p.',
                                  'h1': 'Como baixar muitos vídeos do Dailymotion de uma vez',
-                                 'lead': 'Esta página guarda vídeos públicos do Dailymotion em lote: até 33 links '
-                                         'e um ZIP. Sem login, o arquivo público costuma ser 288p. O Premium não '
-                                         'sobe essa qualidade de origem. Você pode misturar YouTube no mesmo lote '
-                                         'se quiser arquivos mais nítidos junto desses clipes.',
+                                 'lead': 'Esta página guarda vídeos públicos do Dailymotion em lote: até 33 links e um ZIP. Sem login, o arquivo público costuma ser 288p. Você pode misturar YouTube no mesmo lote se quiser arquivos mais nítidos junto desses clipes.',
                                  'crumb': 'Dailymotion',
                                  'tool': True,
                                  'howto': [('Copie cada link público',
@@ -1426,14 +1350,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                                'curtos dai.ly quando apontam para um vídeo público. Se o '
                                                'Dailymotion pedir login, este site também não o abrirá.'],
                                               ['Download em lote, com uma nota honesta sobre a qualidade',
-                                               'Abra o <a href="/dailymotion-downloader/">downloader do '
-                                               'Dailymotion</a> ou a <a href="/">página inicial</a>, cole a lista '
-                                               'e toque em Baixar uma vez. O arquivo público, sem login no '
-                                               'Dailymotion, costuma ser só 288p. Isso é um limite dessa rede, não '
-                                               'um ajuste que falte no Premium. Se você precisa de mais nitidez, '
-                                               'acrescente no mesmo ZIP links do YouTube ou de outras redes que '
-                                               'ofereçam 720p ou 1080p; esses arquivos não deixam o clipe do '
-                                               'Dailymotion mais nítido.'],
+                                               'Abra o <a href="/dailymotion-downloader/">downloader do Dailymotion</a> ou a <a href="/">página inicial</a>, cole a lista e toque em Baixar uma vez. O arquivo público, sem login no Dailymotion, costuma ser só 288p. Se você precisa de mais nitidez, acrescente no mesmo ZIP links do YouTube ou de outras redes que ofereçam 720p ou 1080p; esses arquivos não deixam o clipe do Dailymotion mais nítido.'],
                                               ['Limites e falhas',
                                                'Valem os limites deste site no número de links e na duração. Uma '
                                                'linha costuma falhar porque o vídeo foi tirado do ar, é privado ou '
@@ -1447,9 +1364,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                                'dez vídeos do YouTube em 720p, num único ZIP, para não repetir o '
                                                'download um a um.'],
                                               ['O que você não deve esperar',
-                                               'Esta página não entra no Dailymotion e não transforma um arquivo '
-                                               'de 288p em 720p ou 1080p. O Premium não inventa uma qualidade de '
-                                               'origem que essa rede não ofereça ao público.'],
+                                               'Esta página não entra no Dailymotion e não transforma um arquivo de 288p em 720p ou 1080p. '],
                                               ['Quando pular o Dailymotion',
                                                'Se você precisa de um arquivo nítido e o Dailymotion só oferece '
                                                '288p sem login, use outra fonte pública do mesmo conteúdo quando '
@@ -1465,9 +1380,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                  'faq': [('Por que o arquivo é 288p?',
                                           'Sem login no Dailymotion, o arquivo público costuma ser 288p. É um '
                                           'limite dessa rede.'),
-                                         ('O Premium corrige a qualidade do Dailymotion?',
-                                          'Não. O Premium não inventa uma resolução mais nítida se o Dailymotion '
-                                          'não a oferece ao público.'),
+                                         
                                          ('Posso misturar links do YouTube para mais qualidade?',
                                           'Sim, no mesmo ZIP. Os vídeos do YouTube podem ir em 720p ou 1080p; isso '
                                           'não melhora o arquivo do Dailymotion.'),
@@ -1620,11 +1533,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'login. Você pode acrescentar Instagram ou YouTube no mesmo ZIP; o Auto '
                                           'deixa as fotos como imagens e os vídeos como MP4.'],
                                          ['Limites e direitos',
-                                          'Valem os limites deste site. As fotos são salvas no tamanho público que '
-                                          'o Flickr oferece sem login. O Premium não inventa um original maior se '
-                                          'o Flickr não o mostrou. Uma foto pública continua sendo do autor: '
-                                          '“pública” não é permissão para republicá-la. Veja os <a '
-                                          'href="/terms/">termos</a>.'],
+                                          'Valem os limites deste site. As fotos são salvas no tamanho público que o Flickr oferece sem login. Uma foto pública continua sendo do autor: “pública” não é permissão para republicá-la. Veja os <a href="/terms/">termos</a>.'],
                                          ['No telefone e no computador',
                                           'Copie o link da foto pública, inclusive um flic.kr, e cole aqui. '
                                           'Mantenha a aba aberta até o ZIP ser salvo.'],
@@ -1704,18 +1613,8 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'Shorts ou un mélange YouTube et TikTok, la liste de ce site est le '
                                            'chemin le plus court.'],
                                           ['Qualité, durée et Shorts',
-                                           'Sur la page gratuite, la vidéo s’arrête à 720p. Le plafond porte sur '
-                                           'le petit côté, donc une vidéo horizontale peut faire 1280×720 et un '
-                                           'Short vertical 720×1280. Premium permet jusqu’en 1080p. Le site '
-                                           'préfère des MP4 ordinaires lorsque YouTube les propose.',
-                                           'Un téléchargement gratuit s’arrête vers 10 minutes (600 secondes). '
-                                           'Premium permet environ 60 minutes. Une vidéo plus longue est refusée '
-                                           'sur cette ligne ; le reste de la liste se termine quand même. Depuis '
-                                           'une adresse, vous pouvez lancer environ 120 liens par heure. Premium '
-                                           'avec connexion (et le plafond mensuel avec connexion en général) '
-                                           'inclut 500 liens par mois civil, comptés en UTC. Après ce plafond, les '
-                                           'téléchargements continuent aux limites gratuites jusqu’au changement '
-                                           'de mois.',
+                                           'Sur la page gratuite, la vidéo s’arrête à 720p. Le plafond porte sur le petit côté, donc une vidéo horizontale peut faire 1280×720 et un Short vertical 720×1280. Le site préfère des MP4 ordinaires lorsque YouTube les propose.',
+                                           'Un téléchargement gratuit s’arrête vers 10 minutes (600 secondes). Une vidéo plus longue est refusée sur cette ligne ; le reste de la liste se termine quand même. Depuis une adresse, vous pouvez lancer environ 120 liens par heure.',
                                            'Choisissez Auto ou Vidéo (MP4) pour garder l’image. Choisissez Audio '
                                            '(MP3) pour ne garder que le son, à 192 kbps ; voir <a '
                                            'href="/youtube-to-mp3/">YouTube vers MP3</a>. Auto est le bon choix si '
@@ -1732,7 +1631,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           ['Quand une ligne YouTube échoue',
                                            'Lisez le message de cette ligne. Il est aussi copié dans failures.txt, '
                                            'à l’intérieur du ZIP. Cas fréquents : la vidéo est privée ou à '
-                                           'restriction d’âge ; elle dépasse votre formule ; YouTube demande de '
+                                           'restriction d’âge ; elle dépasse la limite ; YouTube demande de '
                                            'confirmer que vous n’êtes pas un robot (attendez et réessayez ce lien) '
                                            '; ou rien de public n’a été trouvé (réessayez une fois : un court '
                                            'incident peut arriver). Une ligne en échec n’annule pas les autres '
@@ -1745,14 +1644,11 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                       'Non. Si le lien est une vidéo dans une playlist, seule cette vidéo est '
                                       'enregistrée. Copiez chaque vidéo voulue, jusqu’à 33 sur la page gratuite.'),
                                      ('Les Shorts sont-ils enregistrés en 720p ?',
-                                      'Oui, jusqu’à 720×1280 sur la page gratuite, car le plafond porte sur le '
-                                      'petit côté. Premium permet jusqu’en 1080p.'),
+                                      'Oui, jusqu’à 720×1280 sur la page gratuite, car le plafond porte sur le petit côté. '),
                                      ('Puis-je mélanger des liens TikTok ou Instagram avec YouTube ?',
                                       'Oui. Un lot mélangé produit toujours un seul ZIP.'),
                                      ('Pourquoi une vidéo a-t-elle échoué et pas les autres ?',
-                                      'Chaque lien est traité à part. Lisez cette ligne et failures.txt. Les '
-                                      'causes habituelles sont une vidéo privée, à restriction d’âge ou plus '
-                                      'longue que la formule.')]},
+                                      'Chaque lien est traité à part. Lisez cette ligne et failures.txt. Les causes habituelles sont une vidéo privée, à restriction d’âge ou plus longue que la limite.')]},
         '/how-to/instagram/': {'title': 'Comment télécharger plusieurs vidéos Instagram à la fois',
                                'desc': 'Téléchargez plusieurs Reels, publications et carrousels Instagram publics '
                                        'à la fois. Jusqu’à 33 liens, d’autres réseaux et un ZIP.',
@@ -1877,11 +1773,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'YouTube, Instagram ou d’autres réseaux dans le même ZIP. Auto laisse '
                                           'chaque type de fichier à sa place.'],
                                          ['Limites et échecs',
-                                          'Sur la page gratuite : 33 liens, vidéo jusqu’en 720p et environ 10 '
-                                          'minutes. Premium (28 $ par mois ou 120 $ par an) permet 100 liens, la '
-                                          '1080p et environ 60 minutes, avec 500 liens par mois civil pour le '
-                                          'compte connecté. Les Stories TikTok ne sont pas prises en charge. Une '
-                                          'ligne en échec est écrite dans failures.txt ; le reste se termine.',
+                                          'Sur la page gratuite : 33 liens, vidéo jusqu’en 720p et environ 10 minutes. Les Stories TikTok ne sont pas prises en charge. Une ligne en échec est écrite dans failures.txt ; le reste se termine.',
                                           'Si une vidéo n’est pas disponible sans connexion, cette ligne échoue. '
                                           'Réessayez seulement ce lien après l’avoir vérifié dans une fenêtre de '
                                           'navigation privée.'],
@@ -1955,12 +1847,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                             'réseaux si vous voulez, et vous obtenez un ZIP. Les lignes en échec '
                                             'sont notées ; le reste se termine.'],
                                            ['Limites et échecs fréquents',
-                                            'Les limites de ce site s’appliquent : 33 liens et 720p sur la page '
-                                            'gratuite, 100 et 1080p avec Premium, environ 10 ou 60 minutes, '
-                                            'environ 120 liens par heure, et 500 par mois pour le compte connecté. '
-                                            'Une ligne Facebook échoue souvent parce que le post est réservé aux '
-                                            'amis, se trouve dans un groupe fermé ou demande une connexion. '
-                                            'Vérifiez-le dans une fenêtre privée avant de réessayer.'],
+                                            'Une ligne Facebook échoue souvent parce que le post est réservé aux amis, se trouve dans un groupe fermé ou demande une connexion. Vérifiez-le dans une fenêtre privée avant de réessayer.'],
                                            ['Sur le téléphone et sur l’ordinateur',
                                             'Dans l’application, utilisez Partager et Copier le lien. Sur '
                                             'l’ordinateur, copiez la barre d’adresse. N’ajoutez pas d’extension. '
@@ -2028,10 +1915,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                      'comme son propre fichier. Un fil ou un profil n’est pas parcouru en entier : '
                                      'copiez chaque statut voulu.'],
                                     ['Mélanger les réseaux et les limites',
-                                     'Vous pouvez ajouter TikTok, YouTube ou d’autres réseaux dans le même lot. '
-                                     'Les limites de ce site s’appliquent (33 ou 100 liens, 720p ou 1080p, environ '
-                                     '10 ou 60 minutes, 500 par mois avec connexion). Auto laisse les vidéos en '
-                                     'MP4 et les photos en images. Audio (MP3) ignore les photos.'],
+                                     'Vous pouvez ajouter TikTok, YouTube ou d’autres réseaux dans le même lot. Les limites de ce site s’appliquent. Auto laisse les vidéos en MP4 et les photos en images. Audio (MP3) ignore les photos.'],
                                     ['Sur le téléphone et sur l’ordinateur',
                                      'Sur le téléphone, utilisez Partager et Copier le lien. Sur l’ordinateur, '
                                      'copiez la barre d’adresse. Aucune extension n’est nécessaire. Laissez '
@@ -2229,10 +2113,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                          'réseaux dans le même ZIP. Cette page n’exporte pas une image fixe d’une '
                                          'vidéo Vimeo.'],
                                         ['Limites',
-                                         'Les limites de ce site s’appliquent : 33 ou 100 liens, 720p ou 1080p, '
-                                         'environ 10 ou 60 minutes, 500 par mois avec connexion. La qualité est '
-                                         'celle du fichier public que Vimeo offre sans connexion. Premium '
-                                         'n’invente pas une résolution que cette page n’affiche pas.'],
+                                         'La qualité est celle du fichier public que Vimeo offre sans connexion. '],
                                         ['Sur le téléphone et sur l’ordinateur',
                                          'Copiez le lien de la vidéo publique et collez-le ici. Aucune extension '
                                          'n’est nécessaire. Laissez l’onglet ouvert jusqu’à ce que le navigateur '
@@ -2260,17 +2141,12 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                    ('Y a-t-il une exportation d’image fixe ?',
                                     'Non. Cette page enregistre la vidéo en MP4 ou seulement le son en MP3.'),
                                    ('Quelle qualité est-ce que j’obtiens ?',
-                                    'Celle du fichier public que Vimeo offre sans connexion, jusqu’en 720p sur la '
-                                    'page gratuite ou 1080p avec Premium.')]},
+                                    'Celle du fichier public que Vimeo offre sans connexion, jusqu’en 720p.')]},
         '/how-to/dailymotion/': {'title': 'Télécharger plusieurs vidéos Dailymotion à la fois',
                                  'desc': 'Téléchargez plusieurs vidéos Dailymotion publiques à la fois. Jusqu’à 33 '
                                          'liens et un ZIP. Sans connexion, la qualité est souvent de 288p.',
                                  'h1': 'Comment télécharger plusieurs vidéos Dailymotion à la fois',
-                                 'lead': 'Cette page enregistre des vidéos Dailymotion publiques par lots : '
-                                         'jusqu’à 33 liens et un ZIP. Sans connexion, le fichier public est '
-                                         'souvent en 288p. Premium n’élève pas cette qualité d’origine. Vous '
-                                         'pouvez mélanger YouTube dans le même lot si vous voulez des fichiers '
-                                         'plus nets à côté de ces extraits.',
+                                 'lead': 'Cette page enregistre des vidéos Dailymotion publiques par lots : jusqu’à 33 liens et un ZIP. Sans connexion, le fichier public est souvent en 288p. Vous pouvez mélanger YouTube dans le même lot si vous voulez des fichiers plus nets à côté de ces extraits.',
                                  'crumb': 'Dailymotion',
                                  'tool': True,
                                  'howto': [('Copiez chaque lien public',
@@ -2288,14 +2164,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                                'publique. Si Dailymotion demande une connexion, ce site ne '
                                                'l’ouvrira pas non plus.'],
                                               ['Téléchargement par lots, avec une note honnête sur la qualité',
-                                               'Ouvrez le <a href="/dailymotion-downloader/">téléchargeur '
-                                               'Dailymotion</a> ou la <a href="/">page d’accueil</a>, collez la '
-                                               'liste et appuyez une fois sur Télécharger. Le fichier public, sans '
-                                               'connexion à Dailymotion, est souvent seulement en 288p. C’est une '
-                                               'limite de ce réseau, pas un réglage manquant de Premium. Si vous '
-                                               'avez besoin de plus de netteté, ajoutez dans le même ZIP des liens '
-                                               'YouTube ou d’autres réseaux qui offrent du 720p ou du 1080p ; ces '
-                                               'fichiers ne rendront pas l’extrait Dailymotion plus net.'],
+                                               'Ouvrez le <a href="/dailymotion-downloader/">téléchargeur Dailymotion</a> ou la <a href="/">page d’accueil</a>, collez la liste et appuyez une fois sur Télécharger. Le fichier public, sans connexion à Dailymotion, est souvent seulement en 288p. Si vous avez besoin de plus de netteté, ajoutez dans le même ZIP des liens YouTube ou d’autres réseaux qui offrent du 720p ou du 1080p ; ces fichiers ne rendront pas l’extrait Dailymotion plus net.'],
                                               ['Limites et échecs',
                                                'Les limites de ce site s’appliquent pour le nombre de liens et la '
                                                'durée. Une ligne échoue souvent parce que la vidéo a été retirée, '
@@ -2310,9 +2179,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                                'et dix vidéos YouTube en 720p, dans un seul ZIP, pour ne pas '
                                                'répéter le téléchargement un par un.'],
                                               ['Ce qu’il ne faut pas attendre',
-                                               'Cette page ne se connecte pas à Dailymotion et ne transforme pas '
-                                               'un fichier 288p en 720p ou 1080p. Premium n’invente pas une '
-                                               'qualité d’origine que ce réseau n’offre pas au public.'],
+                                               'Cette page ne se connecte pas à Dailymotion et ne transforme pas un fichier 288p en 720p ou 1080p. '],
                                               ['Quand ignorer Dailymotion',
                                                'S’il vous faut un fichier net et que Dailymotion n’offre que du '
                                                '288p sans connexion, utilisez une autre source publique du même '
@@ -2329,9 +2196,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                  'faq': [('Pourquoi le fichier est-il en 288p ?',
                                           'Sans connexion à Dailymotion, le fichier public est souvent en 288p. '
                                           'C’est une limite de ce réseau.'),
-                                         ('Premium corrige-t-il la qualité Dailymotion ?',
-                                          'Non. Premium n’invente pas une résolution plus nette si Dailymotion ne '
-                                          'l’offre pas au public.'),
+                                         
                                          ('Puis-je mélanger des liens YouTube pour plus de qualité ?',
                                           'Oui, dans le même ZIP. Les vidéos YouTube peuvent être en 720p ou 1080p '
                                           '; cela n’améliore pas le fichier Dailymotion.'),
@@ -2501,12 +2366,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'visiteur non connecté. Vous pouvez ajouter Instagram ou YouTube dans le '
                                           'même ZIP ; Auto laisse les photos comme images et les vidéos en MP4.'],
                                          ['Limites et droits',
-                                          'Les limites de ce site s’appliquent. Les photos sont enregistrées dans '
-                                          'la taille publique que Flickr offre sans connexion. Premium n’invente '
-                                          'pas un original plus grand si Flickr ne l’a pas montré. Une photo '
-                                          'publique appartient toujours à son auteur : « public » n’est pas une '
-                                          'autorisation de republication. Voir les <a '
-                                          'href="/terms/">conditions</a>.'],
+                                          'Les limites de ce site s’appliquent. Les photos sont enregistrées dans la taille publique que Flickr offre sans connexion. Une photo publique appartient toujours à son auteur : « public » n’est pas une autorisation de republication. Voir les <a href="/terms/">conditions</a>.'],
                                          ['Sur le téléphone et sur l’ordinateur',
                                           'Copiez le lien de la photo publique, y compris un flic.kr, et collez-le '
                                           'ici. Laissez l’onglet ouvert jusqu’à l’enregistrement du ZIP.'],
@@ -2589,17 +2449,8 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'oder eine Mischung aus YouTube und TikTok ist die Liste auf dieser '
                                            'Seite der kürzere Weg.'],
                                           ['Qualität, Dauer und Shorts',
-                                           'Auf der kostenlosen Seite endet Video bei 720p. Die Kappe gilt für die '
-                                           'kürzere Seite, daher kann ein Querformat 1280×720 und ein '
-                                           'Hochformat-Short 720×1280 sein. Premium erlaubt bis 1080p. Die Seite '
-                                           'bevorzugt gewöhnliche MP4-Dateien, wenn YouTube sie anbietet.',
-                                           'Ein kostenloser Download stoppt bei etwa 10 Minuten (600 Sekunden). '
-                                           'Premium erlaubt etwa 60 Minuten. Ein längeres Video wird in dieser '
-                                           'Zeile abgelehnt; der Rest der Liste wird trotzdem fertig. Von einer '
-                                           'Adresse aus können Sie etwa 120 Links pro Stunde starten. Premium mit '
-                                           'Anmeldung (und die monatliche Kappe mit Anmeldung generell) umfasst '
-                                           '500 Links je Kalendermonat, gezählt in UTC. Nach dieser Kappe laufen '
-                                           'Downloads zu den kostenlosen Limits weiter, bis der Monat neu beginnt.',
+                                           'Auf der kostenlosen Seite endet Video bei 720p. Die Kappe gilt für die kürzere Seite, daher kann ein Querformat 1280×720 und ein Hochformat-Short 720×1280 sein. Die Seite bevorzugt gewöhnliche MP4-Dateien, wenn YouTube sie anbietet.',
+                                           'Ein kostenloser Download stoppt bei etwa 10 Minuten (600 Sekunden). Ein längeres Video wird in dieser Zeile abgelehnt; der Rest der Liste wird trotzdem fertig. Von einer Adresse aus können Sie etwa 120 Links pro Stunde starten.',
                                            'Wählen Sie Auto oder Video (MP4), um das Bild zu behalten. Wählen Sie '
                                            'Audio (MP3), um nur den Ton zu behalten, mit 192 kbps; siehe <a '
                                            'href="/youtube-to-mp3/">YouTube zu MP3</a>. Auto ist die richtige '
@@ -2616,7 +2467,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           ['Wenn eine YouTube-Zeile scheitert',
                                            'Lesen Sie die Meldung in dieser Zeile. Sie wird auch in failures.txt '
                                            'in der ZIP kopiert. Häufige Fälle: Das Video ist privat oder '
-                                           'altersbeschränkt; es ist länger als Ihr Tarif; YouTube bittet zu '
+                                           'altersbeschränkt; es ist länger als das Limit; YouTube bittet zu '
                                            'bestätigen, dass Sie kein Bot sind (warten und den Link erneut '
                                            'versuchen); oder es wurde nichts Öffentliches gefunden (einmal erneut '
                                            'versuchen — eine kurze Störung kommt vor). Eine fehlgeschlagene Zeile '
@@ -2630,8 +2481,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                       'gespeichert. Kopieren Sie jedes gewünschte Video, bis zu 33 auf der '
                                       'kostenlosen Seite.'),
                                      ('Werden Shorts in 720p gespeichert?',
-                                      'Ja, bis zu 720×1280 auf der kostenlosen Seite, weil die Kappe auf der '
-                                      'kürzeren Seite liegt. Premium erlaubt bis 1080p.'),
+                                      'Ja, bis zu 720×1280 auf der kostenlosen Seite, weil die Kappe auf der kürzeren Seite liegt. '),
                                      ('Kann ich TikTok- oder Instagram-Links mit YouTube mischen?',
                                       'Ja. Ein gemischter Auftrag erzeugt trotzdem eine ZIP.'),
                                      ('Warum ist ein Video gescheitert, die anderen nicht?',
@@ -2766,11 +2616,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'oder andere Netze in dieselbe ZIP aufnehmen. Auto behält jeden Dateityp '
                                           'bei.'],
                                          ['Limits und Fehler',
-                                          'Auf der kostenlosen Seite: 33 Links, Video bis 720p und etwa 10 '
-                                          'Minuten. Premium (28 $ im Monat oder 120 $ im Jahr) erlaubt 100 Links, '
-                                          '1080p und etwa 60 Minuten, mit 500 Links je Kalendermonat für das '
-                                          'angemeldete Konto. TikTok-Stories werden nicht unterstützt. Eine '
-                                          'fehlgeschlagene Zeile steht in failures.txt; der Rest wird fertig.',
+                                          'Auf der kostenlosen Seite: 33 Links, Video bis 720p und etwa 10 Minuten. TikTok-Stories werden nicht unterstützt. Eine fehlgeschlagene Zeile steht in failures.txt; der Rest wird fertig.',
                                           'Wenn ein Video ohne Anmeldung nicht verfügbar ist, scheitert diese '
                                           'Zeile. Versuchen Sie nur diesen Link erneut, nachdem Sie ihn in einem '
                                           'privaten Fenster geprüft haben.'],
@@ -2846,13 +2692,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                             'wenn Sie wollen, und erhalten eine ZIP. Fehlgeschlagene Zeilen werden '
                                             'vermerkt; der Rest wird fertig.'],
                                            ['Limits und typische Fehler',
-                                            'Es gelten die Limits dieser Seite: 33 Links und 720p auf der '
-                                            'kostenlosen Seite, 100 und 1080p mit Premium, etwa 10 oder 60 '
-                                            'Minuten, etwa 120 Links pro Stunde, und 500 im Monat für das '
-                                            'angemeldete Konto. Eine Facebook-Zeile scheitert oft, weil der '
-                                            'Beitrag nur für Freunde ist, in einer geschlossenen Gruppe liegt oder '
-                                            'eine Anmeldung verlangt. Prüfen Sie das in einem privaten Fenster, '
-                                            'bevor Sie es erneut versuchen.'],
+                                            'Eine Facebook-Zeile scheitert oft, weil der Beitrag nur für Freunde ist, in einer geschlossenen Gruppe liegt oder eine Anmeldung verlangt. Prüfen Sie das in einem privaten Fenster, bevor Sie es erneut versuchen.'],
                                            ['Am Telefon und am Computer',
                                             'In der App nutzen Sie Teilen und Link kopieren. Am Computer kopieren '
                                             'Sie die Adressleiste. Installieren Sie keine Erweiterung. Lassen Sie '
@@ -2921,10 +2761,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                      'eigene Datei gespeichert. Ein Thread oder ein Profil wird nicht vollständig '
                                      'durchlaufen: Kopieren Sie jeden gewünschten Status.'],
                                     ['Netze mischen und Limits',
-                                     'Sie können TikTok, YouTube oder andere Netze im selben Auftrag hinzufügen. '
-                                     'Es gelten die Limits dieser Seite (33 oder 100 Links, 720p oder 1080p, etwa '
-                                     '10 oder 60 Minuten, 500 im Monat mit Anmeldung). Auto lässt Videos als MP4 '
-                                     'und Fotos als Bilder. Audio (MP3) überspringt Fotos.'],
+                                     'Sie können TikTok, YouTube oder andere Netze im selben Auftrag hinzufügen. Es gelten die Limits dieser Seite. Auto lässt Videos als MP4 und Fotos als Bilder. Audio (MP3) überspringt Fotos.'],
                                     ['Am Telefon und am Computer',
                                      'Am Telefon nutzen Sie Teilen und Link kopieren. Am Computer kopieren Sie die '
                                      'Adressleiste. Es ist keine Erweiterung nötig. Lassen Sie den Tab offen, bis '
@@ -3123,10 +2960,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                          'andere Netze in dieselbe ZIP aufnehmen. Diese Seite exportiert kein '
                                          'Standbild aus einem Vimeo-Video.'],
                                         ['Limits',
-                                         'Es gelten die Limits dieser Seite: 33 oder 100 Links, 720p oder 1080p, '
-                                         'etwa 10 oder 60 Minuten, 500 im Monat mit Anmeldung. Die Qualität '
-                                         'entspricht der öffentlichen Datei, die Vimeo ohne Anmeldung anbietet. '
-                                         'Premium erfindet keine Auflösung, die diese Seite nicht zeigt.'],
+                                         'Die Qualität entspricht der öffentlichen Datei, die Vimeo ohne Anmeldung anbietet. '],
                                         ['Am Telefon und am Computer',
                                          'Kopieren Sie den Link des öffentlichen Videos und fügen Sie ihn hier '
                                          'ein. Es ist keine Erweiterung nötig. Lassen Sie den Tab offen, bis der '
@@ -3154,17 +2988,12 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                    ('Gibt es einen Standbild-Export?',
                                     'Nein. Diese Seite speichert das Video als MP4 oder nur den Ton als MP3.'),
                                    ('Welche Qualität bekomme ich?',
-                                    'Die der öffentlichen Datei, die Vimeo ohne Anmeldung anbietet, bis 720p auf '
-                                    'der kostenlosen Seite oder 1080p mit Premium.')]},
+                                    'Die der öffentlichen Datei, die Vimeo ohne Anmeldung anbietet, bis 720p.')]},
         '/how-to/dailymotion/': {'title': 'Viele Dailymotion-Videos auf einmal herunterladen',
                                  'desc': 'Laden Sie viele öffentliche Dailymotion-Videos auf einmal herunter. Bis '
                                          'zu 33 Links und eine ZIP. Ohne Anmeldung oft nur 288p.',
                                  'h1': 'Viele Dailymotion-Videos auf einmal herunterladen',
-                                 'lead': 'Diese Seite speichert öffentliche Dailymotion-Videos in einem Auftrag: '
-                                         'bis zu 33 Links und eine ZIP. Ohne Anmeldung ist die öffentliche Datei '
-                                         'oft nur 288p. Premium hebt diese Ausgangsqualität nicht an. YouTube darf '
-                                         'im selben Auftrag stehen, wenn Sie neben diesen Clips schärfere Dateien '
-                                         'wollen.',
+                                 'lead': 'Diese Seite speichert öffentliche Dailymotion-Videos in einem Auftrag: bis zu 33 Links und eine ZIP. Ohne Anmeldung ist die öffentliche Datei oft nur 288p. YouTube darf im selben Auftrag stehen, wenn Sie neben diesen Clips schärfere Dateien wollen.',
                                  'crumb': 'Dailymotion',
                                  'tool': True,
                                  'howto': [('Jeden öffentlichen Link kopieren',
@@ -3182,15 +3011,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                                'zeigen. Wenn Dailymotion eine Anmeldung verlangt, öffnet diese '
                                                'Seite das Video ebenfalls nicht.'],
                                               ['Sammeldownload mit ehrlichem Hinweis zur Qualität',
-                                               'Öffnen Sie den <a '
-                                               'href="/dailymotion-downloader/">Dailymotion-Downloader</a> oder '
-                                               'die <a href="/">Startseite</a>, fügen Sie die Liste ein und tippen '
-                                               'Sie einmal auf Herunterladen. Die öffentliche Datei ohne '
-                                               'Dailymotion-Anmeldung ist oft nur 288p. Das ist ein Limit dieses '
-                                               'Netzes, kein fehlender Premium-Schalter. Wenn Sie mehr Schärfe '
-                                               'brauchen, nehmen Sie YouTube- oder andere Links mit 720p oder '
-                                               '1080p in dieselbe ZIP auf; diese Dateien machen den '
-                                               'Dailymotion-Clip nicht schärfer.'],
+                                               'Öffnen Sie den <a href="/dailymotion-downloader/">Dailymotion-Downloader</a> oder die <a href="/">Startseite</a>, fügen Sie die Liste ein und tippen Sie einmal auf Herunterladen. Die öffentliche Datei ohne Dailymotion-Anmeldung ist oft nur 288p. Wenn Sie mehr Schärfe brauchen, nehmen Sie YouTube- oder andere Links mit 720p oder 1080p in dieselbe ZIP auf; diese Dateien machen den Dailymotion-Clip nicht schärfer.'],
                                               ['Limits und Fehler',
                                                'Es gelten die Limits dieser Seite für Linkanzahl und Dauer. Eine '
                                                'Zeile scheitert oft, weil das Video entfernt wurde, privat ist '
@@ -3205,10 +3026,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                                'und zehn YouTube-Videos in 720p, in einer einzigen ZIP, damit Sie '
                                                'nicht jeden Download einzeln wiederholen.'],
                                               ['Was Sie nicht erwarten sollten',
-                                               'Diese Seite meldet sich nicht bei Dailymotion an und macht aus '
-                                               'einer 288p-Datei keine 720p- oder 1080p-Datei. Premium erfindet '
-                                               'keine Ausgangsqualität, die dieses Netz der Öffentlichkeit nicht '
-                                               'anbietet.'],
+                                               'Diese Seite meldet sich nicht bei Dailymotion an und macht aus einer 288p-Datei keine 720p- oder 1080p-Datei. '],
                                               ['Wann Sie Dailymotion auslassen sollten',
                                                'Wenn Sie eine scharfe Datei brauchen und Dailymotion ohne '
                                                'Anmeldung nur 288p anbietet, nutzen Sie eine andere öffentliche '
@@ -3227,9 +3045,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                  'faq': [('Warum ist die Datei 288p?',
                                           'Ohne Dailymotion-Anmeldung ist die öffentliche Datei oft 288p. Das ist '
                                           'ein Limit dieses Netzes.'),
-                                         ('Behebt Premium die Dailymotion-Qualität?',
-                                          'Nein. Premium erfindet keine schärfere Auflösung, wenn Dailymotion sie '
-                                          'der Öffentlichkeit nicht anbietet.'),
+                                         
                                          ('Kann ich YouTube-Links für mehr Qualität mischen?',
                                           'Ja, in derselben ZIP. YouTube-Videos können in 720p oder 1080p kommen; '
                                           'das verbessert die Dailymotion-Datei nicht.'),
@@ -3411,10 +3227,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                              'lesen, bevor Sie die Datei verwenden. Siehe auch die <a '
                                              'href="/terms/">Nutzungsbedingungen</a>.'],
                                             ['Limits',
-                                             'Es gelten die Limits dieser Seite: 33 oder 100 Links, Größe und '
-                                             'Dauer, 500 im Monat mit Anmeldung. Eine Zeile scheitert oft, weil '
-                                             'der Link zu einem Artikel oder einer Kategorie statt zur Dateiseite '
-                                             'führte.'],
+                                             'Eine Zeile scheitert oft, weil der Link zu einem Artikel oder einer Kategorie statt zur Dateiseite führte.'],
                                             ['Am Telefon und am Computer',
                                              'Kopieren Sie den Link der Dateiseite und fügen Sie ihn hier ein. Es '
                                              'ist keine Erweiterung nötig. Lassen Sie den Tab offen, bis die ZIP '
@@ -3491,16 +3304,8 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            '“YouTube in MP4” prende un indirizzo, restituisce un file e ti fa '
                                            'ricominciare da capo per il successivo.'],
                                           ['Qualità, durata e Shorts',
-                                           'Nella versione gratuita il video arriva fino a 720p. Il limite vale '
-                                           'per il lato più corto, quindi un video orizzontale può essere 1280×720 '
-                                           'e uno Short verticale 720×1280. Premium permette fino a 1080p. Il sito '
-                                           'preferisce normali file MP4 quando YouTube li offre.',
-                                           'Un download gratuito si ferma a circa 10 minuti (600 secondi). Premium '
-                                           'permette circa 60 minuti. Un video più lungo viene rifiutato in quella '
-                                           'riga; il resto dell’elenco finisce lo stesso. Da un indirizzo puoi '
-                                           'avviare circa 120 link all’ora. Premium costa 28 $ al mese o 120 $ '
-                                           'all’anno e include 100 link per lavoro e 500 link al mese di '
-                                           'calendario per l’account connesso.'],
+                                           'Nella versione gratuita il video arriva fino a 720p. Il limite vale per il lato più corto, quindi un video orizzontale può essere 1280×720 e uno Short verticale 720×1280. Il sito preferisce normali file MP4 quando YouTube li offre.',
+                                           'Un download gratuito si ferma a circa 10 minuti (600 secondi). Un video più lungo viene rifiutato in quella riga; il resto dell’elenco finisce lo stesso. Da un indirizzo puoi avviare circa 120 link all’ora. '],
                                           ['Mescolare YouTube con altre reti',
                                            'Puoi combinare link di YouTube nello stesso lavoro con Reel pubblici '
                                            'di Instagram, video di TikTok, Facebook, post di X, clip di Reddit, '
@@ -3512,7 +3317,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           ['Se una riga di YouTube fallisce',
                                            'Leggi il messaggio in quella riga. Viene copiato anche in failures.txt '
                                            'dentro lo ZIP. Casi comuni: il video è privato o con limite di età; è '
-                                           'più lungo del tuo piano; YouTube chiede di confermare che non sei un '
+                                           'più lungo del limite; YouTube chiede di confermare che non sei un '
                                            'bot (aspetta e riprova il link); oppure non è stato trovato nulla di '
                                            'pubblico (riprova una volta: un breve disturbo capita). Una riga '
                                            'fallita non interrompe gli altri link.',
@@ -3524,8 +3329,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                       'No. Se il link è un video in una playlist, viene salvato solo quel video. '
                                       'Copia ogni video che vuoi, fino a 33 nella versione gratuita.'),
                                      ('Gli Shorts vengono salvati in 720p?',
-                                      'Sì, fino a 720×1280 nella versione gratuita, perché il limite vale per il '
-                                      'lato più corto. Premium permette fino a 1080p.'),
+                                      'Sì, fino a 720×1280 nella versione gratuita, perché il limite vale per il lato più corto. '),
                                      ('Posso mescolare link di TikTok o Instagram con YouTube?',
                                       'Sì. Un lavoro misto produce comunque un solo ZIP.'),
                                      ('Perché un video è fallito e gli altri no?',
@@ -3647,13 +3451,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'in MP3</a>. Puoi aggiungere YouTube, Instagram o altre reti nello '
                                           'stesso ZIP. Auto mantiene ogni tipo di file.'],
                                          ['Limiti ed errori',
-                                          'Nella versione gratuita: 33 link, video fino a 720p e circa 10 minuti. '
-                                          'Premium (28 $ al mese o 120 $ all’anno) permette 100 link, 1080p e '
-                                          'circa 60 minuti, con 500 link al mese di calendario per l’account '
-                                          'connesso. Le Storie di TikTok non sono supportate. Una riga fallita '
-                                          'finisce in failures.txt; il resto viene completato. Se un video non è '
-                                          'disponibile senza accesso, quella riga fallisce. Riprova solo quel link '
-                                          'dopo averlo controllato in una finestra privata.'],
+                                          'Nella versione gratuita: 33 link, video fino a 720p e circa 10 minuti. Le Storie di TikTok non sono supportate. Una riga fallita finisce in failures.txt; il resto viene completato. Se un video non è disponibile senza accesso, quella riga fallisce. Riprova solo quel link dopo averlo controllato in una finestra privata.'],
                                          ['Sul telefono e sul computer',
                                           'Sul telefono usa Condividi e Copia link. Sul computer copia l’indirizzo '
                                           'di tiktok.com. Non serve nessuna estensione. Lascia la scheda aperta '
@@ -3722,12 +3520,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                             'vuoi e ricevi un solo ZIP. Le righe fallite vengono segnalate; il '
                                             'resto viene completato.'],
                                            ['Limiti ed errori tipici',
-                                            'Valgono i limiti del sito: 33 link e 720p nella versione gratuita, '
-                                            '100 e 1080p con Premium, circa 10 o 60 minuti, circa 120 link all’ora '
-                                            'e 500 al mese per l’account connesso. Una riga di Facebook fallisce '
-                                            'spesso perché il post è solo per amici, sta in un gruppo chiuso o '
-                                            'richiede l’accesso. Controllalo in una finestra privata prima di '
-                                            'riprovare.'],
+                                            'Una riga di Facebook fallisce spesso perché il post è solo per amici, sta in un gruppo chiuso o richiede l’accesso. Controllalo in una finestra privata prima di riprovare.'],
                                            ['Sul telefono e sul computer',
                                             'Nell’app usa Condividi e Copia link. Sul computer copia la barra '
                                             'degli indirizzi. Non installare estensioni. Lascia la scheda aperta '
@@ -3789,10 +3582,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                      'post ha più immagini, ognuna viene salvata come file a sé. Un thread o un '
                                      'profilo non viene esplorato per intero: copia ogni stato che vuoi.'],
                                     ['Mescolare le reti e limiti',
-                                     'Puoi aggiungere TikTok, YouTube o altre reti nello stesso lavoro. Valgono i '
-                                     'limiti del sito (33 o 100 link, 720p o 1080p, circa 10 o 60 minuti, 500 al '
-                                     'mese con accesso). Auto lascia i video come MP4 e le foto come immagini. '
-                                     'Audio (MP3) salta le foto.'],
+                                     'Puoi aggiungere TikTok, YouTube o altre reti nello stesso lavoro. Valgono i limiti del sito. Auto lascia i video come MP4 e le foto come immagini. Audio (MP3) salta le foto.'],
                                     ['Sul telefono e sul computer',
                                      'Sul telefono usa Condividi e Copia link. Sul computer copia la barra degli '
                                      'indirizzi. Non serve nessuna estensione. Lascia la scheda aperta finché lo '
@@ -3971,10 +3761,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                          '192 kbps. Puoi aggiungere YouTube o altre reti nello stesso ZIP. Il sito '
                                          'non esporta fotogrammi fissi da un video di Vimeo.'],
                                         ['Limiti',
-                                         'Valgono i limiti del sito: 33 o 100 link, 720p o 1080p, circa 10 o 60 '
-                                         'minuti, 500 al mese con accesso. La qualità è quella del file pubblico '
-                                         'che Vimeo offre senza accesso. Premium non inventa una risoluzione che '
-                                         'questa pagina non mostra.'],
+                                         'La qualità è quella del file pubblico che Vimeo offre senza accesso. '],
                                         ['Sul telefono e sul computer',
                                          'Copia il link del video pubblico e incollalo qui. Non serve nessuna '
                                          'estensione. Lascia la scheda aperta finché il browser non salva lo ZIP.'],
@@ -3999,16 +3786,12 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                    ('Si possono esportare fotogrammi fissi?',
                                     'No. Il sito salva il video come MP4 o solo l’audio come MP3.'),
                                    ('Che qualità ottengo?',
-                                    'Quella del file pubblico che Vimeo offre senza accesso, fino a 720p nella '
-                                    'versione gratuita o 1080p con Premium.')]},
+                                    'Quella del file pubblico che Vimeo offre senza accesso, fino a 720p.')]},
         '/how-to/dailymotion/': {'title': 'Scaricare molti video di Dailymotion in una volta',
                                  'desc': 'Scarica molti video pubblici di Dailymotion in una volta. Fino a 33 link '
                                          'e un solo ZIP. Senza accesso spesso solo 288p.',
                                  'h1': 'Scaricare molti video di Dailymotion in una volta',
-                                 'lead': 'Questo sito salva video pubblici di Dailymotion in un solo lavoro: fino '
-                                         'a 33 link e un solo ZIP. Senza accesso il file pubblico è spesso solo '
-                                         '288p. Premium non alza questa qualità di partenza. YouTube può stare '
-                                         'nello stesso lavoro se accanto a questi clip vuoi file più nitidi.',
+                                 'lead': 'Questo sito salva video pubblici di Dailymotion in un solo lavoro: fino a 33 link e un solo ZIP. Senza accesso il file pubblico è spesso solo 288p. YouTube può stare nello stesso lavoro se accanto a questi clip vuoi file più nitidi.',
                                  'crumb': 'Dailymotion',
                                  'tool': True,
                                  'howto': [('Copia ogni link pubblico',
@@ -4025,13 +3808,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                                'link brevi dai.ly, se puntano a un video pubblico. Se Dailymotion '
                                                'chiede di accedere, nemmeno questo sito può aprire il video.'],
                                               ['Download in blocco, con un avviso onesto sulla qualità',
-                                               'Apri il <a href="/dailymotion-downloader/">downloader di '
-                                               'Dailymotion</a> o la <a href="/">home</a>, incolla l’elenco e '
-                                               'tocca una volta Scarica. Il file pubblico senza accesso a '
-                                               'Dailymotion è spesso solo 288p. È un limite di questa rete, non un '
-                                               'interruttore Premium mancante. Se ti serve più nitidezza, metti '
-                                               'nello stesso ZIP link di YouTube o di altre reti a 720p o 1080p; '
-                                               'quei file non rendono più nitido il clip di Dailymotion.'],
+                                               'Apri il <a href="/dailymotion-downloader/">downloader di Dailymotion</a> o la <a href="/">home</a>, incolla l’elenco e tocca una volta Scarica. Il file pubblico senza accesso a Dailymotion è spesso solo 288p. Se ti serve più nitidezza, metti nello stesso ZIP link di YouTube o di altre reti a 720p o 1080p; quei file non rendono più nitido il clip di Dailymotion.'],
                                               ['Limiti ed errori',
                                                'Valgono i limiti del sito per numero di link e durata. Una riga '
                                                'fallisce spesso perché il video è stato rimosso, è privato o '
@@ -4045,9 +3822,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                                'dieci video di YouTube in 720p, in un solo ZIP, così non ripeti '
                                                'ogni download uno per uno.'],
                                               ['Cosa non aspettarti',
-                                               'Il sito non accede a Dailymotion e non trasforma un file 288p in '
-                                               '720p o 1080p. Premium non inventa una qualità di partenza che '
-                                               'questa rete non offre al pubblico.'],
+                                               'Il sito non accede a Dailymotion e non trasforma un file 288p in 720p o 1080p. '],
                                               ['Quando conviene lasciare da parte Dailymotion',
                                                'Se ti serve un file nitido e Dailymotion senza accesso offre solo '
                                                '288p, usa un’altra fonte pubblica dello stesso contenuto, se '
@@ -4064,9 +3839,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                  'faq': [('Perché il file è 288p?',
                                           'Senza accesso a Dailymotion il file pubblico è spesso 288p. È un limite '
                                           'di questa rete.'),
-                                         ('Premium migliora la qualità di Dailymotion?',
-                                          'No. Premium non inventa una risoluzione più nitida se Dailymotion non '
-                                          'la offre al pubblico.'),
+                                         
                                          ('Posso mescolare link di YouTube per più qualità?',
                                           'Sì, nello stesso ZIP. I video di YouTube possono arrivare in 720p o '
                                           '1080p; questo non migliora il file di Dailymotion.'),
@@ -4233,9 +4006,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                              'leggere le condizioni sulla pagina del file prima di usarlo. Vedi '
                                              'anche i <a href="/terms/">termini</a>.'],
                                             ['Limiti',
-                                             'Valgono i limiti del sito: 33 o 100 link, dimensione e durata, 500 '
-                                             'al mese con accesso. Una riga fallisce spesso perché il link portava '
-                                             'a un articolo o a una categoria invece che alla pagina del file.'],
+                                             'Una riga fallisce spesso perché il link portava a un articolo o a una categoria invece che alla pagina del file.'],
                                             ['Sul telefono e sul computer',
                                              'Copia il link della pagina del file e incollalo qui. Non serve '
                                              'nessuna estensione. Lascia la scheda aperta finché lo ZIP non è '
@@ -4311,16 +4082,8 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'menerima satu alamat, memberi satu berkas, lalu meminta Anda mulai '
                                            'lagi dari awal.'],
                                           ['Kualitas, durasi, dan Shorts',
-                                           'Di versi gratis, video berhenti di 720p. Batas berlaku pada sisi yang '
-                                           'lebih pendek, jadi video horizontal bisa 1280×720 dan Short vertikal '
-                                           '720×1280. Premium memungkinkan hingga 1080p. Situs ini lebih memilih '
-                                           'berkas MP4 biasa jika YouTube menyediakannya.',
-                                           'Unduhan gratis berhenti sekitar 10 menit (600 detik). Premium '
-                                           'memungkinkan sekitar 60 menit. Video yang lebih panjang ditolak di '
-                                           'baris itu; sisa daftar tetap selesai. Dari satu alamat Anda dapat '
-                                           'memulai sekitar 120 tautan per jam. Premium berharga US$28 per bulan '
-                                           'atau US$120 per tahun dan mencakup 100 tautan per pekerjaan serta 500 '
-                                           'tautan per bulan kalender untuk akun yang masuk.'],
+                                           'Di versi gratis, video berhenti di 720p. Batas berlaku pada sisi yang lebih pendek, jadi video horizontal bisa 1280×720 dan Short vertikal 720×1280. Situs ini lebih memilih berkas MP4 biasa jika YouTube menyediakannya.',
+                                           'Unduhan gratis berhenti sekitar 10 menit (600 detik). Video yang lebih panjang ditolak di baris itu; sisa daftar tetap selesai. Dari satu alamat Anda dapat memulai sekitar 120 tautan per jam. '],
                                           ['Mencampur YouTube dengan jaringan lain',
                                            'Anda dapat menggabungkan tautan YouTube dalam pekerjaan yang sama '
                                            'dengan Reel Instagram publik, video TikTok, Facebook, kiriman X, klip '
@@ -4332,7 +4095,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           ['Jika satu baris YouTube gagal',
                                            'Baca pesan di baris itu. Pesan itu juga disalin ke failures.txt di '
                                            'dalam ZIP. Kasus umum: video bersifat pribadi atau dibatasi usia; '
-                                           'lebih panjang dari paket Anda; YouTube meminta konfirmasi bahwa Anda '
+                                           'lebih panjang dari batas; YouTube meminta konfirmasi bahwa Anda '
                                            'bukan bot (tunggu lalu coba tautan itu lagi); atau tidak ada berkas '
                                            'publik yang ditemukan (coba sekali lagi — gangguan singkat bisa '
                                            'terjadi). Baris yang gagal tidak membatalkan tautan lain.',
@@ -4345,8 +4108,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                       'disimpan. Salin setiap video yang Anda inginkan, hingga 33 di versi '
                                       'gratis.'),
                                      ('Apakah Shorts disimpan dalam 720p?',
-                                      'Ya, hingga 720×1280 di versi gratis, karena batas ada di sisi yang lebih '
-                                      'pendek. Premium memungkinkan hingga 1080p.'),
+                                      'Ya, hingga 720×1280 di versi gratis, karena batas ada di sisi yang lebih pendek. '),
                                      ('Bolehkah saya mencampur tautan TikTok atau Instagram dengan YouTube?',
                                       'Ya. Pekerjaan campuran tetap menghasilkan satu ZIP.'),
                                      ('Mengapa satu video gagal, yang lain tidak?',
@@ -4467,13 +4229,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'YouTube, Instagram, atau jaringan lain ke ZIP yang sama. Otomatis '
                                           'mempertahankan setiap jenis berkas.'],
                                          ['Batas dan kesalahan',
-                                          'Di versi gratis: 33 tautan, video hingga 720p, dan sekitar 10 menit. '
-                                          'Premium (US$28 per bulan atau US$120 per tahun) memungkinkan 100 '
-                                          'tautan, 1080p, dan sekitar 60 menit, dengan 500 tautan per bulan '
-                                          'kalender untuk akun yang masuk. Stories TikTok tidak didukung. Baris '
-                                          'yang gagal masuk ke failures.txt; sisanya selesai. Jika video tidak '
-                                          'tersedia tanpa masuk, baris itu gagal. Coba lagi hanya tautan itu '
-                                          'setelah memeriksanya di jendela pribadi.'],
+                                          'Di versi gratis: 33 tautan, video hingga 720p, dan sekitar 10 menit. Stories TikTok tidak didukung. Baris yang gagal masuk ke failures.txt; sisanya selesai. Jika video tidak tersedia tanpa masuk, baris itu gagal. Coba lagi hanya tautan itu setelah memeriksanya di jendela pribadi.'],
                                          ['Di telepon dan di komputer',
                                           'Di telepon, gunakan Bagikan dan Salin tautan. Di komputer, salin alamat '
                                           'tiktok.com. Tidak perlu ekstensi. Biarkan tab terbuka sampai peramban '
@@ -4542,12 +4298,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                             'jaringan jika ingin, dan menerima satu ZIP. Baris yang gagal dicatat; '
                                             'sisanya selesai.'],
                                            ['Batas dan kesalahan umum',
-                                            'Berlaku batas situs ini: 33 tautan dan 720p di versi gratis, 100 dan '
-                                            '1080p dengan Premium, sekitar 10 atau 60 menit, sekitar 120 tautan '
-                                            'per jam, dan 500 per bulan untuk akun yang masuk. Baris Facebook '
-                                            'sering gagal karena kiriman hanya untuk teman, ada di grup tertutup, '
-                                            'atau meminta masuk. Periksa itu di jendela pribadi sebelum mencoba '
-                                            'lagi.'],
+                                            'Baris Facebook sering gagal karena kiriman hanya untuk teman, ada di grup tertutup, atau meminta masuk. Periksa itu di jendela pribadi sebelum mencoba lagi.'],
                                            ['Di telepon dan di komputer',
                                             'Di aplikasi, gunakan Bagikan dan Salin tautan. Di komputer, salin '
                                             'bilah alamat. Jangan memasang ekstensi. Biarkan tab terbuka sampai '
@@ -4612,10 +4363,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                      'berkas sendiri. Utas atau profil tidak ditelusuri seluruhnya: salin setiap '
                                      'status yang Anda inginkan.'],
                                     ['Mencampur jaringan dan batas',
-                                     'Anda dapat menambahkan TikTok, YouTube, atau jaringan lain dalam pekerjaan '
-                                     'yang sama. Berlaku batas situs ini (33 atau 100 tautan, 720p atau 1080p, '
-                                     'sekitar 10 atau 60 menit, 500 per bulan dengan masuk). Otomatis merapikan '
-                                     'video sebagai MP4 dan foto sebagai gambar. Audio (MP3) melewati foto.'],
+                                     'Anda dapat menambahkan TikTok, YouTube, atau jaringan lain dalam pekerjaan yang sama. Berlaku batas situs ini. Otomatis merapikan video sebagai MP4 dan foto sebagai gambar. Audio (MP3) melewati foto.'],
                                     ['Di telepon dan di komputer',
                                      'Di telepon, gunakan Bagikan dan Salin tautan. Di komputer, salin bilah '
                                      'alamat. Tidak perlu ekstensi. Biarkan tab terbuka sampai ZIP tersimpan; di '
@@ -4794,10 +4542,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                          'jaringan lain ke ZIP yang sama. Situs ini tidak mengekspor gambar diam '
                                          'dari video Vimeo.'],
                                         ['Batas',
-                                         'Berlaku batas situs ini: 33 atau 100 tautan, 720p atau 1080p, sekitar 10 '
-                                         'atau 60 menit, 500 per bulan dengan masuk. Kualitasnya adalah berkas '
-                                         'publik yang Vimeo tawarkan tanpa masuk. Premium tidak menciptakan '
-                                         'resolusi yang halaman ini tidak tampilkan.'],
+                                         'Kualitasnya adalah berkas publik yang Vimeo tawarkan tanpa masuk. '],
                                         ['Di telepon dan di komputer',
                                          'Salin tautan video publik dan tempel di sini. Tidak perlu ekstensi. '
                                          'Biarkan tab terbuka sampai peramban menyimpan ZIP.'],
@@ -4823,17 +4568,12 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                     'Tidak. Situs ini menyimpan video sebagai MP4 atau hanya suaranya sebagai '
                                     'MP3.'),
                                    ('Kualitas apa yang saya dapatkan?',
-                                    'Kualitas berkas publik yang Vimeo tawarkan tanpa masuk, hingga 720p di versi '
-                                    'gratis atau 1080p dengan Premium.')]},
+                                    'Kualitas berkas publik yang Vimeo tawarkan tanpa masuk, hingga 720p.')]},
         '/how-to/dailymotion/': {'title': 'Mengunduh banyak video Dailymotion sekaligus',
                                  'desc': 'Unduh banyak video Dailymotion publik sekaligus. Hingga 33 tautan dan '
                                          'satu ZIP. Tanpa masuk sering hanya 288p.',
                                  'h1': 'Mengunduh banyak video Dailymotion sekaligus',
-                                 'lead': 'Situs ini menyimpan video Dailymotion publik dalam satu pekerjaan: '
-                                         'hingga 33 tautan dan satu ZIP. Tanpa masuk, berkas publik sering hanya '
-                                         '288p. Premium tidak menaikkan kualitas sumber itu. YouTube boleh ada '
-                                         'dalam pekerjaan yang sama jika di samping klip ini Anda ingin berkas '
-                                         'yang lebih tajam.',
+                                 'lead': 'Situs ini menyimpan video Dailymotion publik dalam satu pekerjaan: hingga 33 tautan dan satu ZIP. Tanpa masuk, berkas publik sering hanya 288p. YouTube boleh ada dalam pekerjaan yang sama jika di samping klip ini Anda ingin berkas yang lebih tajam.',
                                  'crumb': 'Dailymotion',
                                  'tool': True,
                                  'howto': [('Salin setiap tautan publik',
@@ -4849,13 +4589,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                                'berlaku jika mengarah ke video publik. Jika Dailymotion meminta '
                                                'masuk, situs ini juga tidak dapat membuka video itu.'],
                                               ['Unduhan massal, dengan catatan jujur tentang kualitas',
-                                               'Buka <a href="/dailymotion-downloader/">pengunduh Dailymotion</a> '
-                                               'atau <a href="/">beranda</a>, tempel daftar, dan ketuk Unduh '
-                                               'sekali. Berkas publik tanpa masuk ke Dailymotion sering hanya '
-                                               '288p. Itu adalah batas jaringan ini, bukan sakelar Premium yang '
-                                               'hilang. Jika Anda butuh ketajaman lebih, masukkan tautan YouTube '
-                                               'atau jaringan lain pada 720p atau 1080p ke ZIP yang sama; berkas '
-                                               'itu tidak membuat klip Dailymotion menjadi lebih tajam.'],
+                                               'Buka <a href="/dailymotion-downloader/">pengunduh Dailymotion</a> atau <a href="/">beranda</a>, tempel daftar, dan ketuk Unduh sekali. Berkas publik tanpa masuk ke Dailymotion sering hanya 288p. Jika Anda butuh ketajaman lebih, masukkan tautan YouTube atau jaringan lain pada 720p atau 1080p ke ZIP yang sama; berkas itu tidak membuat klip Dailymotion menjadi lebih tajam.'],
                                               ['Batas dan kesalahan',
                                                'Berlaku batas situs ini untuk jumlah tautan dan durasi. Baris '
                                                'sering gagal karena video telah dihapus, bersifat pribadi, atau '
@@ -4869,9 +4603,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                                'sepuluh video YouTube dalam 720p, dalam satu ZIP, sehingga Anda '
                                                'tidak mengulang setiap unduhan satu per satu.'],
                                               ['Yang tidak perlu diharapkan',
-                                               'Situs ini tidak masuk ke Dailymotion dan tidak mengubah berkas '
-                                               '288p menjadi 720p atau 1080p. Premium tidak menciptakan kualitas '
-                                               'sumber yang jaringan ini tidak tawarkan ke publik.'],
+                                               'Situs ini tidak masuk ke Dailymotion dan tidak mengubah berkas 288p menjadi 720p atau 1080p. '],
                                               ['Kapan sebaiknya melewati Dailymotion',
                                                'Jika Anda butuh berkas tajam dan Dailymotion tanpa masuk hanya '
                                                'menawarkan 288p, gunakan sumber publik lain dari konten yang sama '
@@ -4887,9 +4619,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                  'faq': [('Mengapa berkasnya 288p?',
                                           'Tanpa masuk ke Dailymotion, berkas publik sering 288p. Itu adalah batas '
                                           'jaringan ini.'),
-                                         ('Apakah Premium memperbaiki kualitas Dailymotion?',
-                                          'Tidak. Premium tidak menciptakan resolusi yang lebih tajam jika '
-                                          'Dailymotion tidak menawarkannya ke publik.'),
+                                         
                                          ('Bolehkah saya mencampur tautan YouTube untuk kualitas lebih?',
                                           'Ya, dalam ZIP yang sama. Video YouTube dapat tiba dalam 720p atau '
                                           '1080p; itu tidak memperbaiki berkas Dailymotion.'),
@@ -5055,9 +4785,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                              'jawab membaca syarat di halaman berkas sebelum menggunakannya. Lihat '
                                              'juga <a href="/terms/">ketentuan</a>.'],
                                             ['Batas',
-                                             'Berlaku batas situs ini: 33 atau 100 tautan, ukuran dan durasi, 500 '
-                                             'per bulan dengan masuk. Baris sering gagal karena tautannya mengarah '
-                                             'ke artikel atau kategori, bukan ke halaman berkas.'],
+                                             'Baris sering gagal karena tautannya mengarah ke artikel atau kategori, bukan ke halaman berkas.'],
                                             ['Di telepon dan di komputer',
                                              'Salin tautan halaman berkas dan tempel di sini. Tidak perlu '
                                              'ekstensi. Biarkan tab terbuka sampai ZIP tersimpan.'],
@@ -5132,16 +4860,8 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'sayfası tek adres alır, tek dosya verir ve bir sonraki için baştan '
                                            'başlamanızı ister.'],
                                           ['Kalite, süre ve Shorts',
-                                           'Ücretsiz sürümde video 720p’de durur. Sınır kısa kenara uygulanır; bu '
-                                           'yüzden yatay bir video 1280×720, dikey bir Short ise 720×1280 '
-                                           'olabilir. Premium 1080p’ye kadar izin verir. Site, YouTube sunduğunda '
-                                           'olağan MP4 dosyalarını tercih eder.',
-                                           'Ücretsiz bir indirme yaklaşık 10 dakikada (600 saniye) durur. Premium '
-                                           'yaklaşık 60 dakikaya izin verir. Daha uzun bir video o satırda '
-                                           'reddedilir; listenin geri kalanı yine tamamlanır. Bir adresten saatte '
-                                           'yaklaşık 120 bağlantı başlatabilirsiniz. Premium ayda 28 $ veya yılda '
-                                           '120 $’dır; iş başına 100 bağlantı ve giriş yapmış hesap için takvim '
-                                           'ayı başına 500 bağlantı içerir.'],
+                                           'Ücretsiz sürümde video 720p’de durur. Sınır kısa kenara uygulanır; bu yüzden yatay bir video 1280×720, dikey bir Short ise 720×1280 olabilir. Site, YouTube sunduğunda olağan MP4 dosyalarını tercih eder.',
+                                           'Ücretsiz bir indirme yaklaşık 10 dakikada (600 saniye) durur. Daha uzun bir video o satırda reddedilir; listenin geri kalanı yine tamamlanır. Bir adresten saatte yaklaşık 120 bağlantı başlatabilirsiniz. '],
                                           ['YouTube’u diğer ağlarla karıştırma',
                                            'YouTube bağlantılarını aynı işte herkese açık Instagram Reels, TikTok '
                                            'videoları, Facebook, X gönderileri, Reddit klipleri, Vimeo, '
@@ -5151,12 +4871,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'ZIP gelir. Bu karışık ZIP, yalnızca YouTube veya yalnızca TikTok '
                                            'aracından temel farktır.'],
                                           ['Bir YouTube satırı başarısız olursa',
-                                           'O satırdaki mesajı okuyun. Mesaj ZIP içindeki failures.txt dosyasına '
-                                           'da kopyalanır. Sık durumlar: video özel veya yaş sınırlı; planınızdan '
-                                           'uzun; YouTube bot olmadığınızı doğrulamanızı istiyor (bekleyin ve '
-                                           'bağlantıyı yeniden deneyin); ya da herkese açık bir şey bulunamadı '
-                                           '(bir kez yeniden deneyin, kısa bir aksaklık olabilir). Başarısız bir '
-                                           'satır diğer bağlantıları durdurmaz.',
+                                           'O satırdaki mesajı okuyun. Mesaj ZIP içindeki failures.txt dosyasına da kopyalanır. Sık durumlar: video özel veya yaş sınırlı; sınırdan uzun; YouTube bot olmadığınızı doğrulamanızı istiyor (bekleyin ve bağlantıyı yeniden deneyin); ya da herkese açık bir şey bulunamadı (bir kez yeniden deneyin, kısa bir aksaklık olabilir). Başarısız bir satır diğer bağlantıları durdurmaz.',
                                            'Ayrıca bakın: <a href="/youtube-downloader/">YouTube indirici</a>, <a '
                                            'href="/youtube-shorts-downloader/">Shorts</a>, <a '
                                            'href="/troubleshooting/">indirme hataları</a>, <a '
@@ -5165,8 +4880,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                       'Hayır. Bağlantı listedeki bir videoysa yalnızca o video kaydedilir. '
                                       'İstediğiniz her videoyu kopyalayın; ücretsiz sürümde 33’e kadar.'),
                                      ('Shorts 720p olarak mı kaydedilir?',
-                                      'Evet, ücretsiz sürümde 720×1280’e kadar, çünkü sınır kısa kenardadır. '
-                                      'Premium 1080p’ye kadar izin verir.'),
+                                      'Evet, ücretsiz sürümde 720×1280’e kadar, çünkü sınır kısa kenardadır. '),
                                      ('TikTok veya Instagram bağlantılarını YouTube ile karıştırabilir miyim?',
                                       'Evet. Karışık bir iş yine tek bir ZIP üretir.'),
                                      ('Neden bir video başarısız oldu da diğerleri olmadı?',
@@ -5287,13 +5001,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'Instagram veya diğer ağları ekleyebilirsiniz. Otomatik her dosya türünü '
                                           'korur.'],
                                          ['Sınırlar ve hatalar',
-                                          'Ücretsiz sürümde: 33 bağlantı, 720p’ye kadar video ve yaklaşık 10 '
-                                          'dakika. Premium (ayda 28 $ veya yılda 120 $) 100 bağlantı, 1080p ve '
-                                          'yaklaşık 60 dakikaya izin verir; giriş yapmış hesap için takvim ayı '
-                                          'başına 500 bağlantı. TikTok Hikâyeleri desteklenmez. Başarısız bir '
-                                          'satır failures.txt’ye yazılır; geri kalanı tamamlanır. Bir video oturum '
-                                          'açmadan erişilemiyorsa o satır başarısız olur. Bağlantıyı gizli '
-                                          'pencerede kontrol ettikten sonra yalnızca onu yeniden deneyin.'],
+                                          'Ücretsiz sürümde: 33 bağlantı, 720p’ye kadar video ve yaklaşık 10 dakika. TikTok Hikâyeleri desteklenmez. Başarısız bir satır failures.txt’ye yazılır; geri kalanı tamamlanır. Bir video oturum açmadan erişilemiyorsa o satır başarısız olur. Bağlantıyı gizli pencerede kontrol ettikten sonra yalnızca onu yeniden deneyin.'],
                                          ['Telefonda ve bilgisayarda',
                                           'Telefonda Paylaş ve Bağlantıyı kopyala’yı kullanın. Bilgisayarda '
                                           'tiktok.com adresini kopyalayın. Uzantı gerekmez. Tarayıcı ZIP’i '
@@ -5362,12 +5070,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                             'ZIP alırsınız. Başarısız satırlar not edilir; geri kalanı '
                                             'tamamlanır.'],
                                            ['Sınırlar ve sık hatalar',
-                                            'Sitenin sınırları geçerlidir: ücretsiz sürümde 33 bağlantı ve 720p, '
-                                            'Premium ile 100 ve 1080p, yaklaşık 10 veya 60 dakika, saatte yaklaşık '
-                                            '120 bağlantı ve giriş yapmış hesap için ayda 500. Facebook satırı '
-                                            'çoğu zaman gönderi yalnızca arkadaşlara açık olduğu, kapalı bir '
-                                            'grupta bulunduğu veya oturum açma istediği için başarısız olur. '
-                                            'Yeniden denemeden önce gizli pencerede kontrol edin.'],
+                                            'Facebook satırı çoğu zaman gönderi yalnızca arkadaşlara açık olduğu, kapalı bir grupta bulunduğu veya oturum açma istediği için başarısız olur. Yeniden denemeden önce gizli pencerede kontrol edin.'],
                                            ['Telefonda ve bilgisayarda',
                                             'Uygulamada Paylaş ve Bağlantıyı kopyala’yı kullanın. Bilgisayarda '
                                             'adres çubuğunu kopyalayın. Uzantı kurmayın. ZIP kaydedilene kadar '
@@ -5432,10 +5135,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                      'Bir zincir veya profil baştan sona taranmaz: istediğiniz her durumu '
                                      'kopyalayın.'],
                                     ['Ağları karıştırma ve sınırlar',
-                                     'Aynı işe TikTok, YouTube veya diğer ağları ekleyebilirsiniz. Sitenin '
-                                     'sınırları geçerlidir (33 veya 100 bağlantı, 720p veya 1080p, yaklaşık 10 '
-                                     'veya 60 dakika, giriş yapınca ayda 500). Otomatik videoları MP4, '
-                                     'fotoğrafları görsel olarak bırakır. Ses (MP3) fotoğrafları atlar.'],
+                                     'Aynı işe TikTok, YouTube veya diğer ağları ekleyebilirsiniz. Sitenin sınırları geçerlidir. Otomatik videoları MP4, fotoğrafları görsel olarak bırakır. Ses (MP3) fotoğrafları atlar.'],
                                     ['Telefonda ve bilgisayarda',
                                      'Telefonda Paylaş ve Bağlantıyı kopyala’yı kullanın. Bilgisayarda adres '
                                      'çubuğunu kopyalayın. Uzantı gerekmez. ZIP kaydedilene kadar sekmeyi açık '
@@ -5616,10 +5316,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                          'ekleyebilirsiniz. Bu site bir Vimeo videosundan durağan kare dışa '
                                          'aktarmaz.'],
                                         ['Sınırlar',
-                                         'Sitenin sınırları geçerlidir: 33 veya 100 bağlantı, 720p veya 1080p, '
-                                         'yaklaşık 10 veya 60 dakika, giriş yapınca ayda 500. Kalite, Vimeo’nun '
-                                         'oturum açmadan sunduğu herkese açık dosyanınkidir. Premium bu sayfanın '
-                                         'göstermediği bir çözünürlüğü icat etmez.'],
+                                         'Kalite, Vimeo’nun oturum açmadan sunduğu herkese açık dosyanınkidir. '],
                                         ['Telefonda ve bilgisayarda',
                                          'Herkese açık videonun bağlantısını kopyalayın ve buraya yapıştırın. '
                                          'Uzantı gerekmez. Tarayıcı ZIP’i kaydedene kadar sekmeyi açık tutun.'],
@@ -5644,17 +5341,12 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                    ('Durağan kare dışa aktarımı var mı?',
                                     'Hayır. Site videoyu MP4 veya yalnızca sesi MP3 olarak kaydeder.'),
                                    ('Hangi kaliteyi alırım?',
-                                    'Vimeo’nun oturum açmadan sunduğu herkese açık dosyanın kalitesini; ücretsiz '
-                                    'sürümde 720p’ye, Premium ile 1080p’ye kadar.')]},
+                                    'Vimeo’nun oturum açmadan sunduğu herkese açık dosyanın kalitesini.')]},
         '/how-to/dailymotion/': {'title': 'Birçok Dailymotion videosunu aynı anda indirme',
                                  'desc': 'Herkese açık birçok Dailymotion videosunu aynı anda indirin. 33 '
                                          'bağlantıya kadar ve tek ZIP. Oturum açmadan çoğu zaman 288p.',
                                  'h1': 'Birçok Dailymotion videosunu aynı anda indirme',
-                                 'lead': 'Bu site herkese açık Dailymotion videolarını tek işte kaydeder: 33 '
-                                         'bağlantıya kadar ve tek ZIP. Oturum açmadan herkese açık dosya çoğu '
-                                         'zaman yalnızca 288p’dir. Premium bu kaynak kaliteyi yükseltmez. Bu '
-                                         'kliplerin yanında daha net dosyalar istiyorsanız YouTube aynı işte '
-                                         'olabilir.',
+                                 'lead': 'Bu site herkese açık Dailymotion videolarını tek işte kaydeder: 33 bağlantıya kadar ve tek ZIP. Oturum açmadan herkese açık dosya çoğu zaman yalnızca 288p’dir. Bu kliplerin yanında daha net dosyalar istiyorsanız YouTube aynı işte olabilir.',
                                  'crumb': 'Dailymotion',
                                  'tool': True,
                                  'howto': [('Her herkese açık bağlantıyı kopyalayın',
@@ -5671,13 +5363,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                                'bağlantıları da herkese açık bir videoyu gösteriyorsa geçerlidir. '
                                                'Dailymotion oturum açmanızı istiyorsa bu site de videoyu açamaz.'],
                                               ['Kalite hakkında dürüst bir notla toplu indirme',
-                                               '<a href="/dailymotion-downloader/">Dailymotion indiricisini</a> '
-                                               'veya <a href="/">ana sayfayı</a> açın, listeyi yapıştırın ve bir '
-                                               'kez İndir’e dokunun. Dailymotion’a oturum açmadan herkese açık '
-                                               'dosya çoğu zaman yalnızca 288p’dir. Bu, bu ağın sınırıdır; eksik '
-                                               'bir Premium anahtarı değildir. Daha fazla netlik gerekiyorsa aynı '
-                                               'ZIP’e 720p veya 1080p YouTube ya da başka ağ bağlantıları ekleyin; '
-                                               'bu dosyalar Dailymotion klibini netleştirmez.'],
+                                               '<a href="/dailymotion-downloader/">Dailymotion indiricisini</a> veya <a href="/">ana sayfayı</a> açın, listeyi yapıştırın ve bir kez İndir’e dokunun. Dailymotion’a oturum açmadan herkese açık dosya çoğu zaman yalnızca 288p’dir. Bu, bu ağın sınırıdır. Daha fazla netlik gerekiyorsa aynı ZIP’e 720p veya 1080p YouTube ya da başka ağ bağlantıları ekleyin; bu dosyalar Dailymotion klibini netleştirmez.'],
                                               ['Sınırlar ve hatalar',
                                                'Bağlantı sayısı ve süre için sitenin sınırları geçerlidir. Bir '
                                                'satır çoğu zaman video kaldırıldığı, gizli olduğu veya Dailymotion '
@@ -5691,9 +5377,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                                'on YouTube videosu, tek ZIP’te; böylece her indirmeyi tek tek '
                                                'tekrarlamazsınız.'],
                                               ['Neler beklememelisiniz',
-                                               'Bu site Dailymotion’a oturum açmaz ve 288p bir dosyayı 720p veya '
-                                               '1080p’ye çevirmez. Premium, bu ağın herkese sunmadığı bir kaynak '
-                                               'kaliteyi icat etmez.'],
+                                               'Bu site Dailymotion’a oturum açmaz ve 288p bir dosyayı 720p veya 1080p’ye çevirmez. '],
                                               ['Dailymotion’ı ne zaman dışarıda bırakmalı',
                                                'Net bir dosyaya ihtiyacınız varsa ve Dailymotion oturum açmadan '
                                                'yalnızca 288p sunuyorsa, varsa aynı içeriğin başka bir herkese '
@@ -5709,9 +5393,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                  'faq': [('Dosya neden 288p?',
                                           'Dailymotion’a oturum açmadan herkese açık dosya çoğu zaman 288p’dir. '
                                           'Bu, bu ağın sınırıdır.'),
-                                         ('Premium Dailymotion kalitesini düzeltir mi?',
-                                          'Hayır. Dailymotion herkese sunmuyorsa Premium daha net bir çözünürlük '
-                                          'icat etmez.'),
+                                         
                                          ('Daha fazla kalite için YouTube bağlantıları karıştırabilir miyim?',
                                           'Evet, aynı ZIP’te. YouTube videoları 720p veya 1080p gelebilir; bu '
                                           'Dailymotion dosyasını iyileştirmez.'),
@@ -5876,9 +5558,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                              'kullanmadan önce dosya sayfasındaki koşulları okumak sizin '
                                              'sorumluluğunuzdadır. Ayrıca bakın: <a href="/terms/">koşullar</a>.'],
                                             ['Sınırlar',
-                                             'Sitenin sınırları geçerlidir: 33 veya 100 bağlantı, boyut ve süre, '
-                                             'giriş yapınca ayda 500. Bir satır çoğu zaman bağlantı dosya sayfası '
-                                             'yerine bir maddeye veya kategoriye gittiği için başarısız olur.'],
+                                             'Bir satır çoğu zaman bağlantı dosya sayfası yerine bir maddeye veya kategoriye gittiği için başarısız olur.'],
                                             ['Telefonda ve bilgisayarda',
                                              'Dosya sayfasının bağlantısını kopyalayın ve buraya yapıştırın. '
                                              'Uzantı gerekmez. ZIP kaydedilene kadar sekmeyi açık tutun.'],
@@ -5952,16 +5632,8 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'принимает один адрес, отдаёт один файл и заставляет вас начинать '
                                            'заново.'],
                                           ['Качество, длительность и Shorts',
-                                           'В бесплатной версии видео останавливается на 720p. Ограничение '
-                                           'действует по короткой стороне, поэтому горизонтальное видео может быть '
-                                           '1280×720, а вертикальный Short — 720×1280. Premium допускает до 1080p. '
-                                           'Сайт предпочитает обычные файлы MP4, когда YouTube их предлагает.',
-                                           'Бесплатная загрузка останавливается примерно на 10 минутах (600 '
-                                           'секунд). Premium допускает около 60 минут. Более длинное видео '
-                                           'отклоняется в этой строке; остальной список всё равно завершается. С '
-                                           'одного адреса можно запускать около 120 ссылок в час. Premium стоит 28 '
-                                           '$ в месяц или 120 $ в год и включает 100 ссылок в задании и 500 ссылок '
-                                           'в календарный месяц для вошедшего аккаунта.'],
+                                           'В бесплатной версии видео останавливается на 720p. Ограничение действует по короткой стороне, поэтому горизонтальное видео может быть 1280×720, а вертикальный Short — 720×1280. Сайт предпочитает обычные файлы MP4, когда YouTube их предлагает.',
+                                           'Бесплатная загрузка останавливается примерно на 10 минутах (600 секунд). Более длинное видео отклоняется в этой строке; остальной список всё равно завершается. С одного адреса можно запускать около 120 ссылок в час. '],
                                           ['Смешивать YouTube с другими сетями',
                                            'Вы можете сочетать ссылки YouTube в одном задании с открытыми Reels '
                                            'Instagram, видео TikTok, Facebook, записями X, роликами Reddit, Vimeo, '
@@ -5973,7 +5645,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           ['Если строка YouTube не удалась',
                                            'Прочитайте сообщение в этой строке. Оно также копируется в '
                                            'failures.txt внутри ZIP. Частые случаи: видео закрытое или с '
-                                           'возрастным ограничением; оно длиннее вашего тарифа; YouTube просит '
+                                           'возрастным ограничением; оно длиннее лимита; YouTube просит '
                                            'подтвердить, что вы не бот (подождите и повторите ссылку); или '
                                            'открытого файла не найдено (попробуйте ещё раз — короткий сбой '
                                            'бывает). Неудачная строка не прерывает остальные ссылки.',
@@ -5985,8 +5657,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                       'Нет. Если ссылка — видео в плейлисте, сохраняется только оно. Скопируйте '
                                       'каждое нужное видео, до 33 в бесплатной версии.'),
                                      ('Shorts сохраняются в 720p?',
-                                      'Да, до 720×1280 в бесплатной версии, потому что ограничение на короткой '
-                                      'стороне. Premium допускает до 1080p.'),
+                                      'Да, до 720×1280 в бесплатной версии, потому что ограничение на короткой стороне. '),
                                      ('Можно ли смешивать ссылки TikTok или Instagram с YouTube?',
                                       'Да. Смешанное задание всё равно даёт один ZIP.'),
                                      ('Почему одно видео не удалось, а другие — да?',
@@ -6107,13 +5778,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'MP3</a>. Вы можете добавить YouTube, Instagram или другие сети в тот же '
                                           'ZIP. Авто сохраняет каждый тип файла.'],
                                          ['Лимиты и ошибки',
-                                          'В бесплатной версии: 33 ссылки, видео до 720p и около 10 минут. Premium '
-                                          '(28 $ в месяц или 120 $ в год) допускает 100 ссылок, 1080p и около 60 '
-                                          'минут, с 500 ссылками в календарный месяц для вошедшего аккаунта. '
-                                          'Stories TikTok не поддерживаются. Неудачная строка попадает в '
-                                          'failures.txt; остальное завершается. Если видео недоступно без входа, '
-                                          'эта строка не удаётся. Повторите только эту ссылку, проверив её в окне '
-                                          'инкогнито.'],
+                                          'В бесплатной версии: 33 ссылки, видео до 720p и около 10 минут. Stories TikTok не поддерживаются. Неудачная строка попадает в failures.txt; остальное завершается. Если видео недоступно без входа, эта строка не удаётся. Повторите только эту ссылку, проверив её в окне инкогнито.'],
                                          ['На телефоне и на компьютере',
                                           'На телефоне используйте Поделиться и Скопировать ссылку. На компьютере '
                                           'скопируйте адрес tiktok.com. Расширение не нужно. Оставьте вкладку '
@@ -6182,11 +5847,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                             'желании смешиваете сети и получаете один ZIP. Неудачные строки '
                                             'отмечаются; остальное завершается.'],
                                            ['Лимиты и типичные ошибки',
-                                            'Действуют лимиты сайта: 33 ссылки и 720p в бесплатной версии, 100 и '
-                                            '1080p с Premium, около 10 или 60 минут, около 120 ссылок в час и 500 '
-                                            'в месяц для вошедшего аккаунта. Строка Facebook часто не удаётся, '
-                                            'потому что публикация только для друзей, в закрытой группе или '
-                                            'требует входа. Проверьте это в окне инкогнито, прежде чем повторять.'],
+                                            'Строка Facebook часто не удаётся, потому что публикация только для друзей, в закрытой группе или требует входа. Проверьте это в окне инкогнито, прежде чем повторять.'],
                                            ['На телефоне и на компьютере',
                                             'В приложении используйте Поделиться и Скопировать ссылку. На '
                                             'компьютере скопируйте адресную строку. Не устанавливайте расширение. '
@@ -6249,10 +5910,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                      'в записи несколько изображений, каждое сохраняется отдельным файлом. Цепочка '
                                      'или профиль целиком не обходятся: скопируйте каждую нужную запись.'],
                                     ['Смешение сетей и лимиты',
-                                     'Вы можете добавить TikTok, YouTube или другие сети в то же задание. '
-                                     'Действуют лимиты сайта (33 или 100 ссылок, 720p или 1080p, около 10 или 60 '
-                                     'минут, 500 в месяц при входе). Авто оставляет видео как MP4, а фото как '
-                                     'изображения. Аудио (MP3) пропускает фото.'],
+                                     'Вы можете добавить TikTok, YouTube или другие сети в то же задание. Действуют лимиты сайта. Авто оставляет видео как MP4, а фото как изображения. Аудио (MP3) пропускает фото.'],
                                     ['На телефоне и на компьютере',
                                      'На телефоне используйте Поделиться и Скопировать ссылку. На компьютере '
                                      'скопируйте адресную строку. Расширение не нужно. Оставьте вкладку открытой, '
@@ -6429,10 +6087,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                          'звук с 192 кбит/с. Вы можете добавить YouTube или другие сети в тот же '
                                          'ZIP. Сайт не экспортирует кадр из видео Vimeo.'],
                                         ['Лимиты',
-                                         'Действуют лимиты сайта: 33 или 100 ссылок, 720p или 1080p, около 10 или '
-                                         '60 минут, 500 в месяц при входе. Качество — это качество открытого '
-                                         'файла, который Vimeo предлагает без входа. Premium не придумывает '
-                                         'разрешение, которое эта страница не показывает.'],
+                                         'Качество — это качество открытого файла, который Vimeo предлагает без входа. '],
                                         ['На телефоне и на компьютере',
                                          'Скопируйте ссылку открытого видео и вставьте её сюда. Расширение не '
                                          'нужно. Оставьте вкладку открытой, пока браузер не сохранит ZIP.'],
@@ -6456,16 +6111,12 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                    ('Есть ли экспорт кадра?',
                                     'Нет. Сайт сохраняет видео как MP4 или только звук как MP3.'),
                                    ('Какое качество я получу?',
-                                    'Качество открытого файла, который Vimeo предлагает без входа, до 720p в '
-                                    'бесплатной версии или 1080p с Premium.')]},
+                                    'Качество открытого файла, который Vimeo предлагает без входа, до 720p.')]},
         '/how-to/dailymotion/': {'title': 'Скачать много видео с Dailymotion сразу',
                                  'desc': 'Скачайте много открытых видео Dailymotion сразу. До 33 ссылок и один '
                                          'ZIP. Без входа часто только 288p.',
                                  'h1': 'Скачать много видео с Dailymotion сразу',
-                                 'lead': 'Этот сайт сохраняет открытые видео Dailymotion в одном задании: до 33 '
-                                         'ссылок и один ZIP. Без входа открытый файл часто только 288p. Premium не '
-                                         'повышает это исходное качество. YouTube может быть в том же задании, '
-                                         'если рядом с этими роликами нужны более чёткие файлы.',
+                                 'lead': 'Этот сайт сохраняет открытые видео Dailymotion в одном задании: до 33 ссылок и один ZIP. Без входа открытый файл часто только 288p. YouTube может быть в том же задании, если рядом с этими роликами нужны более чёткие файлы.',
                                  'crumb': 'Dailymotion',
                                  'tool': True,
                                  'howto': [('Скопируйте каждую открытую ссылку',
@@ -6482,13 +6133,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                                'dai.ly тоже подходят, если ведут на открытое видео. Если '
                                                'Dailymotion просит войти, этот сайт тоже не сможет открыть видео.'],
                                               ['Пакетная загрузка с честным замечанием о качестве',
-                                               'Откройте <a href="/dailymotion-downloader/">загрузчик '
-                                               'Dailymotion</a> или <a href="/">главную</a>, вставьте список и '
-                                               'один раз нажмите Скачать. Открытый файл без входа в Dailymotion '
-                                               'часто только 288p. Это ограничение этой сети, а не отсутствующий '
-                                               'переключатель Premium. Если нужна большая чёткость, добавьте в тот '
-                                               'же ZIP ссылки YouTube или других сетей в 720p или 1080p; эти файлы '
-                                               'не сделают ролик Dailymotion чётче.'],
+                                               'Откройте <a href="/dailymotion-downloader/">загрузчик Dailymotion</a> или <a href="/">главную</a>, вставьте список и один раз нажмите Скачать. Открытый файл без входа в Dailymotion часто только 288p. Если нужна большая чёткость, добавьте в тот же ZIP ссылки YouTube или других сетей в 720p или 1080p; эти файлы не сделают ролик Dailymotion чётче.'],
                                               ['Лимиты и ошибки',
                                                'Действуют лимиты сайта по числу ссылок и длительности. Строка '
                                                'часто не удаётся, потому что видео удалено, закрыто или '
@@ -6502,9 +6147,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                                'и десять видео YouTube в 720p, в одном ZIP, чтобы не повторять '
                                                'каждую загрузку по отдельности.'],
                                               ['Чего не стоит ждать',
-                                               'Сайт не входит в Dailymotion и не превращает файл 288p в 720p или '
-                                               '1080p. Premium не придумывает исходное качество, которое эта сеть '
-                                               'не предлагает публично.'],
+                                               'Сайт не входит в Dailymotion и не превращает файл 288p в 720p или 1080p. '],
                                               ['Когда лучше обойтись без Dailymotion',
                                                'Если нужен чёткий файл, а Dailymotion без входа даёт только 288p, '
                                                'используйте другой открытый источник того же содержимого, если он '
@@ -6520,9 +6163,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                  'faq': [('Почему файл 288p?',
                                           'Без входа в Dailymotion открытый файл часто 288p. Это ограничение этой '
                                           'сети.'),
-                                         ('Исправляет ли Premium качество Dailymotion?',
-                                          'Нет. Premium не придумывает более чёткое разрешение, если Dailymotion '
-                                          'не предлагает его публично.'),
+                                         
                                          ('Можно ли смешивать ссылки YouTube ради качества?',
                                           'Да, в том же ZIP. Видео YouTube могут прийти в 720p или 1080p; это не '
                                           'улучшает файл Dailymotion.'),
@@ -6688,9 +6329,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                              'перед использованием — ваша ответственность. См. также <a '
                                              'href="/terms/">условия</a>.'],
                                             ['Лимиты',
-                                             'Действуют лимиты сайта: 33 или 100 ссылок, размер и длительность, '
-                                             '500 в месяц при входе. Строка часто не удаётся, потому что ссылка '
-                                             'вела на статью или категорию, а не на страницу файла.'],
+                                             'Строка часто не удаётся, потому что ссылка вела на статью или категорию, а не на страницу файла.'],
                                             ['На телефоне и на компьютере',
                                              'Скопируйте ссылку страницы файла и вставьте её сюда. Расширение не '
                                              'нужно. Оставьте вкладку открытой, пока ZIP не сохранится.'],
@@ -6747,16 +6386,12 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'लौटना पड़ता है। यहाँ सूची एक काम है। सफल MP4 या MP3 एक ZIP में जाते '
                                            'हैं। असफल पंक्ति failures.txt में लिखी जाती है, बाकी पूरा होता है।'],
                                           ['गुणवत्ता, अवधि और Shorts',
-                                           'मुफ़्त पेज पर चित्र 720p तक है। Shorts ऊर्ध्वाधर रहते हैं; सीमा छोटी '
-                                           'भुजा पर है (720×1280)। प्रीमियम 1080p तक जाता है जब स्रोत में हो। लगभग '
-                                           '10 मिनट से लंबे वीडियो मुफ़्त पर अस्वीकृत होते हैं; प्रीमियम लगभग 60 '
-                                           'मिनट देता है। छोटी फ़ाइल के लिए 480p या 360p चुन सकते हैं। YouTube '
-                                           'अक्सर चित्र और ध्वनि अलग रखता है; यह टूल उन्हें एक MP4 में जोड़ता है।'],
+                                           'मुफ़्त पेज पर चित्र 720p तक है। Shorts ऊर्ध्वाधर रहते हैं; सीमा छोटी भुजा पर है (720×1280)। छोटी फ़ाइल के लिए 480p या 360p चुन सकते हैं। YouTube अक्सर चित्र और ध्वनि अलग रखता है; यह टूल उन्हें एक MP4 में जोड़ता है।'],
                                           ['YouTube को अन्य नेटवर्क के साथ',
                                            'TikTok, Instagram या Vimeo उसी बैच में बैठ सकते हैं। यही अंतर एक-साइट '
                                            'कनवर्टर से है। मिश्रित फ़ोटो हों तो ऑटो रखें; MP3 चित्र छोड़ देगा।'],
                                           ['जब कोई YouTube पंक्ति असफल हो',
-                                           'वीडियो निजी, हटाया हुआ, आयु-सीमित, या आपके प्लान से लंबा हो सकता है। '
+                                           'वीडियो निजी, हटाया हुआ, आयु-सीमित, या सीमा से लंबा हो सकता है। '
                                            'कारण पंक्ति पर दिखता है। केवल वे लिंक नई सूची में दोहराएँ। देखें <a '
                                            'href="/youtube-downloader/">YouTube डाउनलोडर</a>, <a '
                                            'href="/youtube-shorts-downloader/">Shorts</a>, <a '
@@ -6792,9 +6427,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                              'फ़ाइल, क्रम में। MP3 केवल वीडियो की ध्वनि निकालता है और चित्र छोड़ '
                                              'देता है, इसलिए मिश्रित सूची पर ऑटो रखें।'],
                                             ['गुणवत्ता और अवधि',
-                                             'मुफ़्त पेज पर वीडियो 720p और लगभग 10 मिनट तक। खड़े Reel की सीमा छोटी '
-                                             'भुजा पर है। प्रीमियम 1080p और लगभग 60 मिनट तक बढ़ाता है, निजी पोस्ट '
-                                             'नहीं खोलता।'],
+                                             'मुफ़्त पेज पर वीडियो 720p और लगभग 10 मिनट तक। खड़े Reel की सीमा छोटी भुजा पर है। '],
                                             ['Instagram को अन्य नेटवर्क के साथ',
                                              'YouTube Shorts या TikTok उसी ZIP में आ सकते हैं। एक-लिंक वाला '
                                              'Instagram टूल हर पते पर दोहराव करता है; यहाँ सूची एक काम है।'],
@@ -7033,9 +6666,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                          'सार्वजनिक वीडियो चलते हैं। पासवर्ड, निजी, या लॉग इन वाले वीडियो नहीं। '
                                          'साइट Vimeo में प्रवेश नहीं करती।'],
                                         ['गुणवत्ता और अवधि',
-                                         'मुफ़्त पेज 720p और लगभग 10 मिनट तक। प्रीमियम 1080p और लगभग 60 मिनट तक, '
-                                         'जब स्रोत में हो। आपके प्लान से लंबा वीडियो केवल उसी पंक्ति में अस्वीकृत '
-                                         'होता है।'],
+                                         'मुफ़्त पेज 720p और लगभग 10 मिनट तक। सीमा से लंबा वीडियो केवल उसी पंक्ति में अस्वीकृत होता है।'],
                                         ['MP3',
                                          'ऑडियो (MP3) खुली ट्रैक 192 kbps पर निकालता है और चित्र छोड़ देता है। '
                                          'फ्रेम निर्यात नहीं है।'],
@@ -7053,14 +6684,12 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                            'faq': [('पासवर्ड वाला वीडियो?', 'नहीं। लॉग इन या पासवर्ड मोड नहीं है।'),
                                    ('MP3 गुणवत्ता?', '192 kbps।'),
                                    ('YouTube साथ में?', 'हाँ। एक सूची, एक ZIP।'),
-                                   ('मुफ़्त पर कितनी देर?', 'लगभग 10 मिनट प्रति वीडियो। प्रीमियम लगभग 60।')]},
+                                   ('मुफ़्त पर कितनी देर?', 'लगभग 10 मिनट प्रति वीडियो। ')]},
         '/how-to/dailymotion/': {'title': 'Dailymotion के कई वीडियो एक साथ कैसे डाउनलोड करें',
                                  'desc': 'कई सार्वजनिक Dailymotion वीडियो एक साथ डाउनलोड करें। 33 लिंक तक चिपकाएँ। '
                                          'बिना लॉग इन अक्सर गुणवत्ता 288p रहती है।',
                                  'h1': 'Dailymotion के कई वीडियो एक साथ कैसे डाउनलोड करें',
-                                 'lead': 'खुले Dailymotion वीडियो की सूची चिपकाएँ और एक ZIP सहेजें। बिना लॉग इन '
-                                         'स्रोत अक्सर 288p देता है। प्रीमियम उस सार्वजनिक फ़ाइल से तेज़ चित्र नहीं '
-                                         'गढ़ता। ऊपर वही टूल है।',
+                                 'lead': 'खुले Dailymotion वीडियो की सूची चिपकाएँ और एक ZIP सहेजें। बिना लॉग इन स्रोत अक्सर 288p देता है। ऊपर वही टूल है।',
                                  'crumb': 'Dailymotion',
                                  'tool': True,
                                  'howto': [('खुली लिंक कॉपी करें', 'जो वीडियो बिना खाते चलता है, उसका पता लें।'),
@@ -7068,16 +6697,12 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            ('ZIP सहेजें',
                                             'डाउनलोड दबाएँ। जो सार्वजनिक फ़ाइल मिलती है वही ZIP में जाती है।')],
                                  'sections': [['जो गुणवत्ता स्रोत देता है',
-                                               'लॉग इन के बिना Dailymotion अक्सर 288p देता है। यह डाउनलोडर वही '
-                                               'खुली फ़ाइल सहेजता है। मुफ़्त पेज 720p तक और प्रीमियम 1080p तक जा '
-                                               'सकता है, लेकिन केवल जब स्रोत में वह गुणवत्ता हो। प्रीमियम तेज़ '
-                                               'पिक्चर नहीं बनाता।'],
+                                               'लॉग इन के बिना Dailymotion अक्सर 288p देता है। यह डाउनलोडर वही खुली फ़ाइल सहेजता है। '],
                                               ['खुले वीडियो ही',
                                                'साइट Dailymotion में प्रवेश नहीं करती। निजी या लॉग इन वाले वीडियो '
                                                'छूटते हैं।'],
                                               ['अवधि और MP3',
-                                               'मुफ़्त पर लगभग 10 मिनट, प्रीमियम पर लगभग 60। ऑडियो (MP3) ध्वनि 192 '
-                                               'kbps पर निकालता है।'],
+                                               'ऑडियो (MP3) ध्वनि 192 kbps पर निकालता है।'],
                                               ['अन्य नेटवर्क',
                                                'Dailymotion को YouTube या Vimeo के साथ एक ZIP में मिला सकते हैं, '
                                                'मुफ़्त पेज पर 33 तक।'],
@@ -7090,8 +6715,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                                'केवल वही सहेजें जिसका अधिकार हो। सार्वजनिक स्ट्रीम अपने आप डाउनलोड '
                                                'लाइसेंस नहीं है।']],
                                  'faq': [('1080p क्यों नहीं मिला?',
-                                          'बिना लॉग इन अक्सर 288p ही उपलब्ध होता है। प्रीमियम बेहतर स्रोत नहीं '
-                                          'गढ़ता।'),
+                                          'बिना लॉग इन अक्सर 288p ही उपलब्ध होता है। '),
                                          ('लॉग इन से बेहतर गुणवत्ता?', 'यह साइट लॉग इन नहीं करती।'),
                                          ('अन्य नेटवर्क?', 'हाँ। एक ZIP।'),
                                          ('MP3?', 'ऑडियो (MP3) चुनें, 192 kbps।')]},
@@ -7235,22 +6859,13 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'thành công vào một ZIP. Dòng thất bại được ghi vào failures.txt, phần '
                                            'còn lại hoàn tất.'],
                                           ['Chất lượng, thời lượng và Shorts',
-                                           'Trên trang miễn phí, hình tối đa 720p. Shorts vẫn giữ dạng dọc; giới '
-                                           'hạn là cạnh ngắn hơn (720×1280). Premium lên 1080p khi nguồn có. Video '
-                                           'dài hơn khoảng 10 phút bị từ chối khi miễn phí; Premium cho khoảng 60 '
-                                           'phút. Bạn có thể chọn 480p hoặc 360p cho tệp nhỏ hơn. YouTube thường '
-                                           'tách hình và tiếng; công cụ này ghép chúng thành một MP4.'],
+                                           'Trên trang miễn phí, hình tối đa 720p. Shorts vẫn giữ dạng dọc; giới hạn là cạnh ngắn hơn (720×1280). Video dài hơn khoảng 10 phút bị từ chối khi miễn phí. Bạn có thể chọn 480p hoặc 360p cho tệp nhỏ hơn. YouTube thường tách hình và tiếng; công cụ này ghép chúng thành một MP4.'],
                                           ['YouTube cùng mạng khác',
                                            'TikTok, Instagram hoặc Vimeo có thể chung lô. Đó là điểm khác với bộ '
                                            'chuyển một trang. Nếu có ảnh xen kẽ, hãy để Tự động; MP3 sẽ bỏ qua '
                                            'hình.'],
                                           ['Khi một dòng YouTube thất bại',
-                                           'Video có thể riêng tư, đã xóa, giới hạn độ tuổi, hoặc dài hơn gói của '
-                                           'bạn. Lý do hiện trên dòng. Chỉ dán lại các liên kết đó vào danh sách '
-                                           'mới. Xem <a href="/youtube-downloader/">trình tải YouTube</a>, <a '
-                                           'href="/youtube-shorts-downloader/">Shorts</a>, <a '
-                                           'href="/youtube-to-mp3/">YouTube sang MP3</a>, <a '
-                                           'href="/troubleshooting/">lỗi</a>.']],
+                                           'Video có thể riêng tư, đã xóa, giới hạn độ tuổi, hoặc dài hơn giới hạn. Lý do hiện trên dòng. Chỉ dán lại các liên kết đó vào danh sách mới. Xem <a href="/youtube-downloader/">trình tải YouTube</a>, <a href="/youtube-shorts-downloader/">Shorts</a>, <a href="/youtube-to-mp3/">YouTube sang MP3</a>, <a href="/troubleshooting/">lỗi</a>.']],
                              'faq': [('Cả danh sách phát bằng một liên kết?',
                                       'Không. Dán liên kết từng video bạn cần, tối đa 33 trên trang miễn phí.'),
                                      ('Shorts và video dài trong một ZIP?', 'Có. Shorts vẫn giữ dạng dọc.'),
@@ -7282,9 +6897,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                              'riêng, theo thứ tự. MP3 chỉ trích tiếng video và bỏ hình, nên hãy để '
                                              'Tự động với danh sách hỗn hợp.'],
                                             ['Chất lượng và thời lượng',
-                                             'Trên trang miễn phí, video tối đa 720p và khoảng 10 phút. Giới hạn '
-                                             'Reel dọc là cạnh ngắn hơn. Premium nâng lên 1080p và khoảng 60 phút, '
-                                             'nhưng không mở bài riêng tư.'],
+                                             'Trên trang miễn phí, video tối đa 720p và khoảng 10 phút. Giới hạn Reel dọc là cạnh ngắn hơn. '],
                                             ['Instagram cùng mạng khác',
                                              'YouTube Shorts hoặc TikTok có thể chung ZIP. Công cụ Instagram một '
                                              'liên kết bắt bạn lặp lại từng địa chỉ; ở đây danh sách là một việc.'],
@@ -7525,9 +7138,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                          'Video công khai dùng được. Video có mật khẩu, riêng tư, hoặc cần đăng '
                                          'nhập thì không. Trang không vào Vimeo.'],
                                         ['Chất lượng và thời lượng',
-                                         'Trang miễn phí tối đa 720p và khoảng 10 phút. Premium tối đa 1080p và '
-                                         'khoảng 60 phút, khi nguồn có. Video dài hơn gói của bạn chỉ bị từ chối '
-                                         'trên dòng đó.'],
+                                         'Trang miễn phí tối đa 720p và khoảng 10 phút. Video dài hơn giới hạn chỉ bị từ chối trên dòng đó.'],
                                         ['MP3',
                                          'Âm thanh (MP3) trích kênh mở ở 192 kbps và bỏ hình. Không xuất khung '
                                          'hình.'],
@@ -7544,14 +7155,12 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                            'faq': [('Video có mật khẩu?', 'Không. Không có chế độ mật khẩu hay đăng nhập.'),
                                    ('Chất lượng MP3?', '192 kbps.'),
                                    ('YouTube cùng lúc?', 'Có. Một danh sách, một ZIP.'),
-                                   ('Bao lâu khi miễn phí?', 'Khoảng 10 phút mỗi video. Premium khoảng 60.')]},
+                                   ('Bao lâu khi miễn phí?', 'Khoảng 10 phút mỗi video. ')]},
         '/how-to/dailymotion/': {'title': 'Cách tải nhiều video Dailymotion cùng lúc',
                                  'desc': 'Tải nhiều video Dailymotion công khai cùng lúc. Dán tối đa 33 liên kết. '
                                          'Không đăng nhập, chất lượng thường chỉ 288p.',
                                  'h1': 'Cách tải nhiều video Dailymotion cùng lúc',
-                                 'lead': 'Dán danh sách video Dailymotion mở và lưu một ZIP. Không đăng nhập, '
-                                         'nguồn thường chỉ đưa 288p. Premium không tạo ra hình sắc hơn từ tệp công '
-                                         'khai đó. Công cụ giống hệt ở trên.',
+                                 'lead': 'Dán danh sách video Dailymotion mở và lưu một ZIP. Không đăng nhập, nguồn thường chỉ đưa 288p. Công cụ giống hệt ở trên.',
                                  'crumb': 'Dailymotion',
                                  'tool': True,
                                  'howto': [('Sao chép liên kết mở',
@@ -7559,16 +7168,12 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            ('Lập danh sách', 'Thêm tối đa 33, gồm mạng khác.'),
                                            ('Lưu ZIP', 'Nhấn Tải xuống. Tệp công khai nhận được sẽ vào ZIP.')],
                                  'sections': [['Chất lượng mà nguồn đưa ra',
-                                               'Không đăng nhập, Dailymotion thường chỉ đưa 288p. Trình tải này '
-                                               'lưu đúng tệp mở đó. Trang miễn phí có thể lên 720p và Premium lên '
-                                               '1080p, nhưng chỉ khi nguồn có chất lượng đó. Premium không tạo ra '
-                                               'hình sắc hơn.'],
+                                               'Không đăng nhập, Dailymotion thường chỉ đưa 288p. Trình tải này lưu đúng tệp mở đó. '],
                                               ['Chỉ video mở',
                                                'Trang không vào Dailymotion. Video riêng tư hoặc cần đăng nhập bị '
                                                'bỏ qua.'],
                                               ['Thời lượng và MP3',
-                                               'Khoảng 10 phút khi miễn phí, khoảng 60 với Premium. Âm thanh (MP3) '
-                                               'trích tiếng ở 192 kbps.'],
+                                               'Âm thanh (MP3) trích tiếng ở 192 kbps.'],
                                               ['Mạng khác',
                                                'Bạn có thể trộn Dailymotion với YouTube hoặc Vimeo trong một ZIP, '
                                                'tối đa 33 trên trang miễn phí.'],
@@ -7581,8 +7186,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                                'Chỉ lưu những gì bạn có quyền. Luồng công khai không tự thành giấy '
                                                'phép tải xuống.']],
                                  'faq': [('Vì sao không có 1080p?',
-                                          'Không đăng nhập thường chỉ có 288p. Premium không tạo ra nguồn tốt '
-                                          'hơn.'),
+                                          'Không đăng nhập thường chỉ có 288p. '),
                                          ('Đăng nhập có được chất lượng cao hơn?', 'Trang này không đăng nhập.'),
                                          ('Mạng khác?', 'Có. Một ZIP.'),
                                          ('MP3?', 'Chọn Âm thanh (MP3), 192 kbps.')]},
@@ -7730,11 +7334,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'القائمة مهمة واحدة. تدخل ملفات MP4 أو MP3 الناجحة ZIPًا واحدًا. يُكتب '
                                            'الصف الفاشل في failures.txt وتكتمل البقية.'],
                                           ['الجودة والمدة وShorts',
-                                           'في الصفحة المجانية تتوقف الصورة عند 720p. تبقى Shorts عمودية؛ الحد هو '
-                                           'الضلع الأقصر (720×1280). تصل Premium إلى 1080p عندما يتوفر في المصدر. '
-                                           'تُرفض الفيديوهات الأطول من نحو 10 دقائق مجانًا؛ تعطي Premium نحو 60 '
-                                           'دقيقة. يمكنك اختيار 480p أو 360p لملف أصغر. كثيرًا ما يفصل YouTube '
-                                           'الصورة عن الصوت؛ تدمجهما هذه الأداة في MP4 واحد.'],
+                                           'في الصفحة المجانية تتوقف الصورة عند 720p. تبقى Shorts عمودية؛ الحد هو الضلع الأقصر (720×1280). يمكنك اختيار 480p أو 360p لملف أصغر. كثيرًا ما يفصل YouTube الصورة عن الصوت؛ تدمجهما هذه الأداة في MP4 واحد.'],
                                           ['YouTube مع شبكات أخرى',
                                            'يمكن أن يشترك TikTok أو Instagram أو Vimeo في الدفعة. هذا الفرق عن '
                                            'محوّل موقع واحد. إذا وُجدت صور فاترك «تلقائي»؛ سيتجاوز MP3 الصور.'],
@@ -7775,9 +7375,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                              'منفصلًا بالترتيب. يستخرج MP3 صوت الفيديو فقط ويتجاوز الصور، لذا اترك '
                                              '«تلقائي» للقائمة المختلطة.'],
                                             ['الجودة والمدة',
-                                             'في الصفحة المجانية الفيديو حتى 720p ونحو 10 دقائق. حد الـ Reel '
-                                             'العمودي هو الضلع الأقصر. ترفع Premium إلى 1080p ونحو 60 دقيقة، لكنها '
-                                             'لا تفتح منشورات خاصة.'],
+                                             'في الصفحة المجانية الفيديو حتى 720p ونحو 10 دقائق. حد الـ Reel العمودي هو الضلع الأقصر. '],
                                             ['Instagram مع شبكات أخرى',
                                              'يمكن أن تشترك YouTube Shorts أو TikTok في ZIP. تجبرك أداة Instagram '
                                              'برابط واحد على التكرار لكل عنوان؛ هنا القائمة مهمة واحدة.'],
@@ -7999,8 +7597,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                          'تعمل الفيديوهات العامة. لا تعمل فيديوهات كلمة المرور أو الخاصة أو التي '
                                          'تتطلب تسجيل الدخول. الموقع لا يدخل Vimeo.'],
                                         ['الجودة والمدة',
-                                         'الصفحة المجانية حتى 720p ونحو 10 دقائق. Premium حتى 1080p ونحو 60 دقيقة '
-                                         'عندما يتوفر في المصدر. يُرفض الفيديو الأطول من خطتك في ذلك الصف فقط.'],
+                                         'الصفحة المجانية حتى 720p ونحو 10 دقائق. يُرفض الفيديو الأطول من خطتك في ذلك الصف فقط.'],
                                         ['MP3',
                                          'يستخرج صوت (MP3) المسار المفتوح بمعدل 192 kbps ويتجاوز الصورة. لا تصدير '
                                          'للإطار.'],
@@ -8017,30 +7614,24 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                            'faq': [('فيديو بكلمة مرور؟', 'لا. لا يوجد وضع لكلمة المرور أو تسجيل الدخول.'),
                                    ('جودة MP3؟', '192 kbps.'),
                                    ('YouTube معه؟', 'نعم. قائمة واحدة وملف ZIP واحد.'),
-                                   ('كم المدة مجانًا؟', 'نحو 10 دقائق لكل فيديو. Premium نحو 60.')]},
+                                   ('كم المدة مجانًا؟', 'نحو 10 دقائق لكل فيديو. ')]},
         '/how-to/dailymotion/': {'title': 'كيف تنزّل عدة فيديوهات Dailymotion دفعة واحدة',
                                  'desc': 'نزّل عدة فيديوهات Dailymotion عامة دفعة واحدة. الصق حتى 33 رابطًا. بلا '
                                          'تسجيل دخول غالبًا ما تكون الجودة 288p.',
                                  'h1': 'كيف تنزّل عدة فيديوهات Dailymotion دفعة واحدة',
-                                 'lead': 'الصق قائمة فيديوهات Dailymotion مفتوحة واحفظ ZIP. بلا تسجيل دخول غالبًا '
-                                         'ما يقدّم المصدر 288p فقط. لا تخترع Premium صورة أحدّ من ذلك الملف العام. '
-                                         'الأداة نفسها في الأعلى.',
+                                 'lead': 'الصق قائمة فيديوهات Dailymotion مفتوحة واحفظ ZIP. بلا تسجيل دخول غالبًا ما يقدّم المصدر 288p فقط. الأداة نفسها في الأعلى.',
                                  'crumb': 'Dailymotion',
                                  'tool': True,
                                  'howto': [('انسخ رابطًا مفتوحًا', 'خذ عنوان فيديو يعمل بلا حساب.'),
                                            ('أنشئ قائمة', 'أضف حتى 33، بما فيها شبكات أخرى.'),
                                            ('احفظ ZIP', 'اضغط تنزيل. يدخل الملف العام الذي يُحصل عليه إلى ZIP.')],
                                  'sections': [['الجودة التي يقدّمها المصدر',
-                                               'بلا تسجيل دخول غالبًا ما يقدّم Dailymotion 288p فقط. تحفظ هذه '
-                                               'الأداة ذلك الملف المفتوح. يمكن أن تصل الصفحة المجانية إلى 720p '
-                                               'وPremium إلى 1080p، لكن فقط عندما تتوفر تلك الجودة في المصدر. لا '
-                                               'تصنع Premium صورة أحدّ.'],
+                                               'بلا تسجيل دخول غالبًا ما يقدّم Dailymotion 288p فقط. تحفظ هذه الأداة ذلك الملف المفتوح. '],
                                               ['فيديوهات مفتوحة فقط',
                                                'الموقع لا يدخل Dailymotion. تُتخطى الفيديوهات الخاصة أو التي تتطلب '
                                                'تسجيل الدخول.'],
                                               ['المدة وMP3',
-                                               'نحو 10 دقائق مجانًا ونحو 60 مع Premium. يستخرج صوت (MP3) الصوت '
-                                               'بمعدل 192 kbps.'],
+                                               'يستخرج صوت (MP3) الصوت بمعدل 192 kbps.'],
                                               ['شبكات أخرى',
                                                'يمكنك خلط Dailymotion مع YouTube أو Vimeo في ZIP واحد، حتى 33 في '
                                                'الصفحة المجانية.'],
@@ -8051,7 +7642,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                                'href="/troubleshooting/">الأخطاء</a>.'],
                                               ['الحقوق', 'احفظ فقط ما يحق لك. البث العام ليس ترخيص تنزيل بذاته.']],
                                  'faq': [('لماذا لا توجد 1080p؟',
-                                          'بلا تسجيل دخول غالبًا ما يتوفر 288p فقط. لا تخترع Premium مصدرًا أفضل.'),
+                                          'بلا تسجيل دخول غالبًا ما يتوفر 288p فقط. '),
                                          ('هل يعطي تسجيل الدخول جودة أعلى؟', 'هذا الموقع لا يسجّل الدخول.'),
                                          ('شبكات أخرى؟', 'نعم. ZIP واحد.'),
                                          ('MP3؟', 'اختر صوت (MP3)، 192 kbps.')]},
@@ -8173,7 +7764,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           ['1件ずつ繰り返さない',
                                            '通常の変換サイトは、1本を保存して次へ戻ります。ここではリストが1つの作業です。成功したMP4やMP3は1つのZIPに入り、失敗はfailures.txtに書かれ、残りは続きます。'],
                                           ['画質、長さ、Shorts',
-                                           '無料は720pまで。Shortsは縦のまま、上限は短い辺（720×1280）です。Premiumは元にあれば1080pまでです。無料は約10分、Premiumは約60分を超えると、その行だけが拒否されます。480pや360pで小さくもできます。映像と音声が分かれていれば、1つのMP4にまとめます。'],
+                                           '無料は720pまで。Shortsは縦のまま、上限は短い辺（720×1280）です。480pや360pで小さくもできます。映像と音声が分かれていれば、1つのMP4にまとめます。'],
                                           ['他のサイトと同じリスト',
                                            'TikTok、Instagram、Vimeoを同じZIPに入れられます。写真が混ざるときは自動のままにしてください。MP3は写真をスキップします。'],
                                           ['YouTubeの行が失敗したとき',
@@ -8200,7 +7791,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                             ['Reels、写真、カルーセルを1つの作業に',
                                              '自動は種類に合わせてファイルを分けます。カルーセルは公開スライスごとに、元の順です。音声（MP3）は動画の音だけを取り、写真はスキップするので、混在リストでは自動のままにしてください。'],
                                             ['画質と長さ',
-                                             '無料は動画720p・約10分、縦型Reelは短い辺が上限です。Premiumは元にあれば1080p・約60分までですが、非公開はどちらでも開きません。'],
+                                             '無料は動画720p・約10分、縦型Reelは短い辺が上限です。'],
                                             ['他のサイトと同じZIP',
                                              'YouTube ShortsやTikTokを同じ書庫に入れられます。1件ずつのInstagramツールでは、この混ぜ方はできません。'],
                                             ['Instagramの行が止まったとき',
@@ -8365,7 +7956,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                      ('リストを作る', '最大33件。YouTubeも同じ作業に入れられます。'),
                                      ('ZIPを保存する', '自動またはMP4は映像、音声（MP3）は192 kbpsの音だけです。')],
                            'sections': [['公開のVimeoだけ', '公開動画が対象です。パスワード付き、非公開、ログインが必要なものは開きません。このサイトはVimeoに入りません。'],
-                                        ['画質と長さ', '無料は720p・約10分、Premiumは元にあれば1080p・約60分です。制限を超える長さは、その行だけが拒否されます。'],
+                                        ['画質と長さ', '制限を超える長さは、その行だけが拒否されます。'],
                                         ['MP3', '音声（MP3）は公開トラックを192 kbpsで取り、映像は残しません。フレームの書き出しはありません。'],
                                         ['他のサイト', 'VimeoとYouTubeを同じZIPに入れられます。1件ずつのVimeoツールでは、このリストは作れません。'],
                                         ['行が失敗したとき',
@@ -8377,20 +7968,20 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                            'faq': [('パスワード付きの動画は？', 'いいえ。パスワードやログインの入力欄はありません。'),
                                    ('MP3の音質は？', '192 kbpsです。'),
                                    ('YouTubeも一緒に？', 'はい。リストは1つ、ZIPも1つです。'),
-                                   ('無料の長さは？', '1本あたり約10分です。Premiumは約60分です。')]},
+                                   ('無料の長さは？', '1本あたり約10分です。')]},
         '/how-to/dailymotion/': {'title': '複数のDailymotion動画をまとめて保存する方法',
-                                 'desc': '公開のDailymotion動画を最大33件まとめてZIPに。ログインなしでは288pだけのことが多く、Premiumでもそれ以上の画質は作りません。',
+                                 'desc': '公開のDailymotion動画を最大33件まとめてZIPに。',
                                  'h1': '複数のDailymotion動画をまとめて保存する方法',
-                                 'lead': '公開のDailymotion動画のリストを貼り、ZIPで保存します。ログインなしでは、元が288pだけのことが多いです。Premiumは、その公開ファイルよりシャープな映像は作りません。上の同じツールです。',
+                                 'lead': '公開のDailymotion動画のリストを貼り、ZIPで保存します。ログインなしでは、元が288pだけのことが多いです。上の同じツールです。',
                                  'crumb': 'Dailymotion',
                                  'tool': True,
                                  'howto': [('公開リンクをコピーする', 'アカウントなしで開く動画のアドレスを取ります。'),
                                            ('リストを作る', '最大33件。他のサイトも入れられます。'),
                                            ('ZIPを保存する', '「ダウンロード」を押します。取れた公開ファイルがZIPに入ります。')],
                                  'sections': [['元が出す画質だけ',
-                                               'ログインなしのDailymotionは、288pだけのことが多いです。このツールはその公開ファイルを保存します。無料は720p、Premiumは1080pまで上がれますが、元にその画質があるときに限ります。Premiumがより良いソースを作ることはありません。'],
+                                               'ログインなしのDailymotionは、288pだけのことが多いです。このツールはその公開ファイルを保存します。'],
                                               ['公開動画だけ', 'このサイトはDailymotionにログインしません。非公開やログインが必要な動画はスキップされます。'],
-                                              ['長さとMP3', '無料は約10分、Premiumは約60分です。音声（MP3）は192 kbpsです。'],
+                                              ['長さとMP3', '音声（MP3）は192 kbpsです。'],
                                               ['他のサイト', 'DailymotionをYouTubeやVimeoと同じZIPに入れられます。無料は最大33件です。'],
                                               ['行が失敗したとき',
                                                '非公開、削除、長さ超過が原因です。理由は行に出ます。<a '
@@ -8398,7 +7989,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                                'href="/mp3-downloader/">MP3</a>、<a '
                                                'href="/troubleshooting/">トラブルシューティング</a>もご覧ください。'],
                                               ['権利', '権利があるものだけ保存してください。公開されていることは、保存の許諾そのものではありません。']],
-                                 'faq': [('なぜ1080pがないのですか？', 'ログインなしでは288pだけのことが多いです。Premiumは、より良いソースを作りません。'),
+                                 'faq': [('なぜ1080pがないのですか？', 'ログインなしでは288pだけのことが多いです。'),
                                          ('ログインすれば画質は上がりますか？', 'このサイトはログインしません。'),
                                          ('他のサイトも？', 'はい。ZIPは1つです。'),
                                          ('MP3は？', '音声（MP3）を選んでください。192 kbpsです。')]},
@@ -8498,9 +8089,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            '일반 변환 사이트는 한 편을 저장한 뒤 다음으로 돌아갑니다. 여기서는 목록이 하나의 작업입니다. 성공한 MP4나 MP3는 '
                                            '하나의 ZIP에 들어가고, 실패는 failures.txt에 적히며 나머지는 이어집니다.'],
                                           ['화질, 길이, Shorts',
-                                           '무료는 720p까지입니다. Shorts는 세로를 유지하며 한도는 짧은 변(720×1280)입니다. Premium은 원본이 '
-                                           '있으면 1080p까지입니다. 무료는 약 10분, Premium은 약 60분을 넘으면 그 행만 거절됩니다. 480p나 360p로 '
-                                           '작게 만들 수도 있습니다. 영상과 소리가 나뉘어 있으면 하나의 MP4로 합칩니다.'],
+                                           '무료는 720p까지입니다. Shorts는 세로를 유지하며 한도는 짧은 변(720×1280)입니다. 480p나 360p로 작게 만들 수도 있습니다. 영상과 소리가 나뉘어 있으면 하나의 MP4로 합칩니다.'],
                                           ['다른 사이트와 같은 목록',
                                            'TikTok, Instagram, Vimeo를 같은 ZIP에 넣을 수 있습니다. 사진이 섞이면 자동을 유지하세요. MP3는 '
                                            '사진을 건너뜁니다.'],
@@ -8533,8 +8122,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                              '자동은 종류에 맞게 파일을 나눕니다. 캐러셀은 공개 슬라이스마다 원래 순서입니다. 오디오(MP3)는 동영상의 소리만 '
                                              '가져오고 사진은 건너뛰므로, 섞인 목록에서는 자동을 유지하세요.'],
                                             ['화질과 길이',
-                                             '무료는 동영상 720p·약 10분, 세로 Reel은 짧은 변이 한도입니다. Premium은 원본이 있으면 1080p·약 '
-                                             '60분까지지만, 비공개는 어느 쪽에서도 열리지 않습니다.'],
+                                             '무료는 동영상 720p·약 10분, 세로 Reel은 짧은 변이 한도입니다. '],
                                             ['다른 사이트와 같은 ZIP',
                                              'YouTube Shorts나 TikTok을 같은 보관 파일에 넣을 수 있습니다. 한 건씩 다루는 Instagram '
                                              '도구에서는 이렇게 섞을 수 없습니다.'],
@@ -8730,7 +8318,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                          '공개 동영상이 대상입니다. 비밀번호가 걸린 영상, 비공개, 로그인이 필요한 것은 열리지 않습니다. 이 사이트는 Vimeo에 '
                                          '들어가지 않습니다.'],
                                         ['화질과 길이',
-                                         '무료는 720p·약 10분, Premium은 원본이 있으면 1080p·약 60분입니다. 한도를 넘는 길이는 그 행만 거절됩니다.'],
+                                         '한도를 넘는 길이는 그 행만 거절됩니다.'],
                                         ['MP3', '오디오(MP3)는 공개 트랙을 192 kbps로 꺼내며 영상은 남기지 않습니다. 프레임 내보내기는 없습니다.'],
                                         ['다른 사이트',
                                          'Vimeo와 YouTube를 같은 ZIP에 넣을 수 있습니다. 한 건씩 다루는 Vimeo 도구에서는 이 목록을 만들 수 '
@@ -8743,25 +8331,21 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                            'faq': [('비밀번호가 걸린 영상은요?', '아니요. 비밀번호나 로그인 입력란은 없습니다.'),
                                    ('MP3 음질은요?', '192 kbps입니다.'),
                                    ('YouTube도 함께요?', '네. 목록은 하나, ZIP도 하나입니다.'),
-                                   ('무료 길이는요?', '한 편당 약 10분입니다. Premium은 약 60분입니다.')]},
+                                   ('무료 길이는요?', '한 편당 약 10분입니다. ')]},
         '/how-to/dailymotion/': {'title': '여러 Dailymotion 동영상을 한 번에 저장하는 방법',
-                                 'desc': '공개 Dailymotion 동영상을 최대 33개까지 ZIP으로 저장하세요. 로그인 없이는 288p만 나오는 경우가 많고, '
-                                         'Premium도 그 이상의 화질은 만들지 않습니다.',
+                                 'desc': '공개 Dailymotion 동영상을 최대 33개까지 ZIP으로 저장하세요. ',
                                  'h1': '여러 Dailymotion 동영상을 한 번에 저장하는 방법',
-                                 'lead': '공개 Dailymotion 동영상 목록을 붙여넣고 ZIP으로 저장합니다. 로그인 없이는 원본이 288p만인 경우가 많습니다. '
-                                         'Premium은 그 공개 파일보다 선명한 영상을 만들지 않습니다. 위의 같은 도구입니다.',
+                                 'lead': '공개 Dailymotion 동영상 목록을 붙여넣고 ZIP으로 저장합니다. 로그인 없이는 원본이 288p만인 경우가 많습니다. 위의 같은 도구입니다.',
                                  'crumb': 'Dailymotion',
                                  'tool': True,
                                  'howto': [('공개 링크를 복사하세요', '계정 없이 열리는 동영상 주소를 가져옵니다.'),
                                            ('목록을 만드세요', '최대 33개. 다른 사이트도 넣을 수 있습니다.'),
                                            ('ZIP을 저장하세요', '"다운로드"를 누릅니다. 받은 공개 파일이 ZIP에 들어갑니다.')],
                                  'sections': [['원본이 주는 화질만',
-                                               '로그인 없는 Dailymotion은 288p만인 경우가 많습니다. 이 도구는 그 공개 파일을 저장합니다. 무료는 '
-                                               '720p, Premium은 1080p까지 올라갈 수 있지만, 원본에 그 화질이 있을 때만입니다. Premium이 더 '
-                                               '좋은 소스를 만들지는 않습니다.'],
+                                               '로그인 없는 Dailymotion은 288p만인 경우가 많습니다. 이 도구는 그 공개 파일을 저장합니다. '],
                                               ['공개 동영상만',
                                                '이 사이트는 Dailymotion에 로그인하지 않습니다. 비공개나 로그인이 필요한 영상은 건너뜁니다.'],
-                                              ['길이와 MP3', '무료는 약 10분, Premium은 약 60분입니다. 오디오(MP3)는 192 kbps입니다.'],
+                                              ['길이와 MP3', '오디오(MP3)는 192 kbps입니다.'],
                                               ['다른 사이트',
                                                'Dailymotion을 YouTube나 Vimeo와 같은 ZIP에 넣을 수 있습니다. 무료는 최대 33개입니다.'],
                                               ['행이 실패했을 때',
@@ -8770,7 +8354,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                                'href="/mp3-downloader/">MP3</a>, <a href="/troubleshooting/">문제 '
                                                '해결</a>도 보세요.'],
                                               ['권리', '권리가 있는 것만 저장하세요. 공개되어 있다는 것은 저장 허락 그 자체가 아닙니다.']],
-                                 'faq': [('왜 1080p가 없나요?', '로그인 없이는 288p만인 경우가 많습니다. Premium은 더 좋은 소스를 만들지 않습니다.'),
+                                 'faq': [('왜 1080p가 없나요?', '로그인 없이는 288p만인 경우가 많습니다. '),
                                          ('로그인하면 화질이 올라가나요?', '이 사이트는 로그인하지 않습니다.'),
                                          ('다른 사이트도요?', '네. ZIP은 하나입니다.'),
                                          ('MP3는요?', '오디오(MP3)를 선택하세요. 192 kbps입니다.')]},
@@ -8886,11 +8470,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'lista to jedno zadanie. Udane MP4 i MP3 trafiają do jednego ZIP-a, '
                                            'porażki do failures.txt, reszta idzie dalej.'],
                                           ['Jakość, długość, Shorts',
-                                           'Darmowo do 720p. Shorts zostaje pionowy, limit to krótszy bok '
-                                           '(720×1280). Premium dochodzi do 1080p, gdy jest w źródle. Powyżej '
-                                           'około 10 minut za darmo albo około 60 w Premium odrzucany jest tylko '
-                                           'ten wiersz. Możesz też wybrać 480p albo 360p. Gdy obraz i dźwięk są '
-                                           'osobno, składamy jeden MP4.'],
+                                           'Darmowo do 720p. Shorts zostaje pionowy, limit to krótszy bok (720×1280). Możesz też wybrać 480p albo 360p. Gdy obraz i dźwięk są osobno, składamy jeden MP4.'],
                                           ['Inne serwisy na tej samej liście',
                                            'TikTok, Instagram i Vimeo mogą być w tym samym ZIP-ie. Gdy są zdjęcia, '
                                            'zostaw Auto. MP3 pomija zdjęcia.'],
@@ -8931,9 +8511,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                              'w oryginalnej kolejności. Dźwięk (MP3) bierze tylko dźwięk filmu i '
                                              'pomija zdjęcia, więc przy mieszance zostaw Auto.'],
                                             ['Jakość i długość',
-                                             'Darmowo film ma 720p i około 10 minut, pionowy Reel ma limit na '
-                                             'krótszym boku. Premium dochodzi do 1080p i około 60 minut, gdy jest '
-                                             'w źródle, ale prywatnych postów nie otworzy żaden plan.'],
+                                             'Darmowo film ma 720p i około 10 minut, pionowy Reel ma limit na krótszym boku. '],
                                             ['Inne serwisy w tym samym ZIP-ie',
                                              'YouTube Shorts i TikTok mogą być w tym samym archiwum. Downloader '
                                              'Instagrama na jeden link tego nie pozwala.'],
@@ -9179,8 +8757,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                          'Publiczne filmy. Filmy z hasłem, prywatne i wymagające logowania się nie '
                                          'otworzą. Strona nie wchodzi do Vimeo.'],
                                         ['Jakość i długość',
-                                         'Darmowo 720p i około 10 minut, Premium 1080p i około 60 minut, gdy jest '
-                                         'w źródle. Dłuższy film odrzuca tylko ten wiersz.'],
+                                         'Dłuższy film odrzuca tylko ten wiersz.'],
                                         ['MP3',
                                          'Dźwięk (MP3) wyciąga publiczną ścieżkę w 192 kbps i nie zostawia obrazu. '
                                          'Klatek nie eksportujemy.'],
@@ -9198,14 +8775,11 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                            'faq': [('Film z hasłem?', 'Nie. Nie ma pola na hasło ani logowanie.'),
                                    ('Jakość MP3?', '192 kbps.'),
                                    ('YouTube razem?', 'Tak. Jedna lista, jeden ZIP.'),
-                                   ('Darmowa długość?', 'Około 10 minut na film. Premium około 60.')]},
+                                   ('Darmowa długość?', 'Około 10 minut na film. ')]},
         '/how-to/dailymotion/': {'title': 'Jak zapisać wiele filmów Dailymotion naraz',
-                                 'desc': 'Publiczne filmy Dailymotion, do 33 w ZIP-ie. Bez logowania często jest '
-                                         'tylko 288p, a Premium ostrego źródła nie wymyśla.',
+                                 'desc': 'Publiczne filmy Dailymotion, do 33 w ZIP-ie. ',
                                  'h1': 'Jak zapisać wiele filmów Dailymotion naraz',
-                                 'lead': 'Wklej listę publicznych filmów Dailymotion i zapisz ZIP. Bez logowania '
-                                         'źródło często daje tylko 288p. Premium nie zrobi ostrego obrazu ponad '
-                                         'ten publiczny plik. To samo narzędzie jest powyżej.',
+                                 'lead': 'Wklej listę publicznych filmów Dailymotion i zapisz ZIP. Bez logowania źródło często daje tylko 288p. To samo narzędzie jest powyżej.',
                                  'crumb': 'Dailymotion',
                                  'tool': True,
                                  'howto': [('Skopiuj publiczny link',
@@ -9214,16 +8788,12 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            ('Zapisz ZIP',
                                             'Naciśnij „Pobierz”. Do ZIP-a trafia otrzymany publiczny plik.')],
                                  'sections': [['Tylko jakość ze źródła',
-                                               'Bez logowania Dailymotion często daje tylko 288p. To narzędzie '
-                                               'zapisuje ten publiczny plik. Darmowo można dojść do 720p, w '
-                                               'Premium do 1080p, ale tylko gdy taka jakość jest w źródle. Premium '
-                                               'lepszego źródła nie tworzy.'],
+                                               'Bez logowania Dailymotion często daje tylko 288p. To narzędzie zapisuje ten publiczny plik. '],
                                               ['Tylko publiczne filmy',
                                                'Strona nie loguje się do Dailymotion. Prywatne i wymagające '
                                                'logowania filmy są pomijane.'],
                                               ['Długość i MP3',
-                                               'Darmowo około 10 minut, Premium około 60. Dźwięk (MP3) to 192 '
-                                               'kbps.'],
+                                               'Dźwięk (MP3) to 192 kbps.'],
                                               ['Inne serwisy',
                                                'Dailymotion może być razem z YouTube albo Vimeo w jednym ZIP-ie. '
                                                'Darmowo do 33 pozycji.'],
@@ -9237,8 +8807,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                                'Zapisuj tylko to, do czego masz prawo. Publiczny dostęp to nie '
                                                'zgoda na zapis sama w sobie.']],
                                  'faq': [('Dlaczego nie ma 1080p?',
-                                          'Bez logowania często jest tylko 288p. Premium lepszego źródła nie '
-                                          'tworzy.'),
+                                          'Bez logowania często jest tylko 288p. '),
                                          ('Czy logowanie podniesie jakość?', 'Ta strona się nie loguje.'),
                                          ('Inne serwisy?', 'Tak. Jeden ZIP.'),
                                          ('MP3?', 'Wybierz Dźwięk (MP3), 192 kbps.')]},
@@ -9387,10 +8956,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'De site loopt een afspeellijst of kanaal niet als collectie af. Plak '
                                            'elke video of Short die je nodig hebt. Shorts vallen onder dezelfde '
                                            '720p-limiet op de korte zijde: verticaal tot 720×1280.'],
-                                          ['Gratis en Premium',
-                                           'Gratis ongeveer 10 minuten en 720p. Premium (28 $ per maand of 120 $ '
-                                           'per jaar) gaat naar ongeveer 60 minuten en 1080p als de bron dat '
-                                           'heeft, plus 100 links per taak.'],
+                                          
                                           ['Wat wordt overgeslagen',
                                            'Privévideo’s, betaalde content en items met een leeftijdsbeperking die '
                                            'een Google-aanmelding vragen, gaan niet mee. De reden staat in de '
@@ -9435,8 +9001,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                              '192 kbps van een openbaar videospoor en slaat stilstaande beelden '
                                              'over.'],
                                             ['Limieten',
-                                             'Gratis 33 links, 720p en ongeveer 10 minuten. Advertenties staan '
-                                             'momenteel uit. Premium verhoogt aantal, kwaliteit en duur.'],
+                                             'Gratis 33 links, 720p en ongeveer 10 minuten. Advertenties staan momenteel uit. '],
                                             ['Als iets mislukt',
                                              'Vaak is de post privé of verwijderd. Zie <a '
                                              'href="/instagram-downloader/">Instagram-downloader</a> en <a '
@@ -9634,8 +9199,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                          'Auto of Video (MP4) bewaart het beeld. Audio (MP3) is 192 kbps van het '
                                          'openbare spoor.'],
                                         ['Limieten',
-                                         'Gratis 720p en ongeveer 10 minuten. Premium kan 1080p geven als de bron '
-                                         'dat heeft, en ongeveer 60 minuten.'],
+                                         'Gratis 720p en ongeveer 10 minuten. '],
                                         ['Geen kanaal-crawl',
                                          'Een kanaallink opent niet alle video’s. Plak elke video apart.'],
                                         ['Als het mislukt',
@@ -9646,12 +9210,9 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                    ('Een heel kanaal?', 'Nee.'),
                                    ('Andere sites ernaast?', 'Ja.')]},
         '/how-to/dailymotion/': {'title': 'Zo sla je meerdere Dailymotion-video’s tegelijk op',
-                                 'desc': 'Openbare Dailymotion-video’s, tot 33 in een ZIP. Zonder aanmelding vaak '
-                                         'alleen 288p; Premium verzint geen scherpere bron.',
+                                 'desc': 'Openbare Dailymotion-video’s, tot 33 in een ZIP. Zonder aanmelding vaak alleen 288p.',
                                  'h1': 'Zo sla je meerdere Dailymotion-video’s tegelijk op',
-                                 'lead': 'Plak openbare Dailymotion-video’s en sla ze op in één ZIP. Zonder '
-                                         'aanmelding geeft de bron vaak alleen 288p, en Premium maakt daar geen '
-                                         '1080p van. Hetzelfde hulpmiddel staat hierboven.',
+                                 'lead': 'Plak openbare Dailymotion-video’s en sla ze op in één ZIP. Hetzelfde hulpmiddel staat hierboven.',
                                  'crumb': 'Dailymotion',
                                  'tool': True,
                                  'howto': [('Kopieer de openbare videolink',
@@ -9659,9 +9220,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            ('Maak een lijst', 'Tot 33 links, eventueel met andere netwerken.'),
                                            ('Download MP4 of MP3', 'Druk op “Downloaden” en bewaar de ZIP.')],
                                  'sections': [['Kwaliteit volgt de bron',
-                                               'Zonder aanmelding is Dailymotion vaak 288p. Premium verhoogt de '
-                                               'sitelimiet naar 1080p, maar verzint geen extra scherpte als de '
-                                               'openbare bron 288p blijft.'],
+                                               'Zonder aanmelding is Dailymotion vaak 288p. '],
                                               ['Alleen openbare video’s',
                                                'Privévideo’s of items die een Dailymotion-account nodig hebben, '
                                                'vallen af. De site logt niet in.'],
@@ -9675,8 +9234,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                                'Zie failures.txt en de <a '
                                                'href="/dailymotion-downloader/">Dailymotion-downloader</a> of <a '
                                                'href="/limits/">limieten</a>.']],
-                                 'faq': [('Krijg ik 1080p met Premium?',
-                                          'Alleen als de openbare bron dat al heeft. Vaak is het 288p.'),
+                                 'faq': [
                                          ('Ook MP3?', 'Ja.'),
                                          ('Een heel kanaal?', 'Nee. Elke video apart.'),
                                          ('Andere sites?', 'Ja.')]},
