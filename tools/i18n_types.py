@@ -9096,4 +9096,499 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                'Tak. W Autcie każdy publiczny slajd to osobny plik.'),
                                               ('Stories?', 'Nieobsługiwane.'),
                                               ('MP3?', 'Nieruchome zdjęcia są pomijane. Użyj Auta.'),
-                                              ('Zwykłe filmy też?', 'Tak. Trafiają do tego samego ZIP-a.')]}}}
+                                              ('Zwykłe filmy też?', 'Tak. Trafiają do tego samego ZIP-a.')]}},
+ 'nl': {'/instagram-reels-downloader/': {'title': 'Instagram Reels-downloader: meerdere Reels tegelijk',
+                                         'desc': 'Openbare Instagram Reels, tot 33 in een ZIP als MP4 of MP3. '
+                                                 'Stories en Highlights vallen af. Andere sites kun je aan '
+                                                 'dezelfde lijst toevoegen.',
+                                         'h1': 'Reels-downloader voor <span class="m">meerdere links '
+                                               'tegelijk</span>',
+                                         'lead': 'Plak openbare Instagram Reels en sla ze op in één ZIP. De site '
+                                                 'logt niet in, dus Stories, Highlights en privé-Reels vallen af. '
+                                                 'Hetzelfde hulpmiddel staat hierboven.',
+                                         'crumb': 'Instagram Reels-downloader',
+                                         'tool': True,
+                                         'howto': [('Kopieer de Reel-link',
+                                                    'Kopieer het adres van een openbare Reel, niet het profiel.'),
+                                                   ('Zet de links in de lijst',
+                                                    'Tot 33 op de gratis site. Foto’s of andere sites mogen '
+                                                    'ernaast; laat Auto dan aan.'),
+                                                   ('Download de ZIP',
+                                                    'Laat Auto of Video (MP4) staan, of kies Audio (MP3), en druk '
+                                                    'op “Downloaden”.')],
+                                         'sections': [['Alleen openbare Reels',
+                                                       'Een Reel die zonder account zichtbaar is, kan als MP4 in '
+                                                       'de ZIP komen. Stories en Highlights worden niet '
+                                                       'ondersteund. Een profiellink haalt niet alle Reels op: '
+                                                       'plak elke Reel apart.'],
+                                                      ['Kwaliteit en audio',
+                                                       'Gratis tot 720p op de korte zijde en ongeveer 10 minuten. '
+                                                       'Audio (MP3) haalt het openbare spoor als 192 kbps. Als de '
+                                                       'lijst ook foto’s bevat, laat je Auto aan, anders worden '
+                                                       'die rijen bij MP3 overgeslagen.']],
+                                         'faq': [('Ook Stories?',
+                                                  'Nee. Alleen openbare Reels en andere ondersteunde openbare '
+                                                  'media in de lijst.'),
+                                                 ('Een heel profiel?',
+                                                  'Nee. Elke Reel heeft een eigen link nodig.'),
+                                                 ('MP3 van een Reel?', 'Ja, kies Audio (MP3) voor 192 kbps.'),
+                                                 ('Andere netwerken ernaast?', 'Ja. Eén ZIP.')]},
+        '/instagram-photo-downloader/': {'title': 'Instagram-fotodownloader: meerdere foto’s tegelijk',
+                                         'desc': 'Openbare Instagram-foto’s en carrousels, tot 33 in een ZIP. '
+                                                 'Stories en Highlights vallen af. Laat Auto aan; MP3 slaat '
+                                                 'stilstaande beelden over.',
+                                         'h1': 'Instagram-fotodownloader voor <span class="m">meerdere foto’s '
+                                               'tegelijk</span>',
+                                         'lead': 'Plak openbare Instagram-foto’s of carrousels en sla de beelden '
+                                                 'op in één ZIP. Stories en Highlights vallen af. Laat “Auto '
+                                                 '(video of foto’s)” aan. Hetzelfde hulpmiddel staat hierboven.',
+                                         'crumb': 'Instagram-fotodownloader',
+                                         'tool': True,
+                                         'howto': [('Kopieer de fotolink',
+                                                    'Kopieer het adres van een openbare foto of carrousel.'),
+                                                   ('Maak een lijst',
+                                                    'Tot 33 items. Reels of andere sites mogen in dezelfde lijst.'),
+                                                   ('Laat Auto aan en download',
+                                                    'Kies geen Audio (MP3): stilstaande foto’s worden dan '
+                                                    'overgeslagen. Druk op “Downloaden”.')],
+                                         'sections': [['Foto’s en carrousels, geen Stories',
+                                                       'Een openbare foto wordt een afbeelding. Een carrousel '
+                                                       'geeft een bestand per openbare dia. Stories en Highlights '
+                                                       'opent de site niet, omdat ze niet inlogt. Privé-accounts '
+                                                       'vallen af.'],
+                                                      ['Waarom Auto en niet MP3',
+                                                       'Audio (MP3) is bedoeld voor een openbaar geluidsspoor van '
+                                                       'een video. Stilstaande foto’s en dia’s worden in die modus '
+                                                       'overgeslagen. Laat Auto staan als de lijst foto’s bevat.']],
+                                         'faq': [('Werken Stories?', 'Nee.'),
+                                                 ('Carrousel: hoeveel bestanden?', 'Eén per openbare dia.'),
+                                                 ('Mag ik Reels in dezelfde lijst zetten?', 'Ja, met Auto aan.'),
+                                                 ('MP3 van een foto?',
+                                                  'Nee. Een stilstaand beeld heeft geen geluidsspoor.')]},
+        '/instagram-carousel-downloader/': {'title': 'Instagram-carrouseldownloader: elke dia apart',
+                                            'desc': 'Openbare Instagram-carrousels, één bestand per openbare dia, '
+                                                    'tot 33 posts in een ZIP. Stories vallen af. Laat Auto aan.',
+                                            'h1': 'Carrouseldownloader voor <span class="m">meerdere posts '
+                                                  'tegelijk</span>',
+                                            'lead': 'Plak openbare Instagram-carrousels; elke openbare dia wordt '
+                                                    'een eigen bestand in de ZIP. Stories en Highlights vallen af. '
+                                                    'Hetzelfde hulpmiddel staat hierboven.',
+                                            'crumb': 'Instagram-carrouseldownloader',
+                                            'tool': True,
+                                            'howto': [('Kopieer de carrousellink',
+                                                       'Kopieer het adres van de openbare carrouselpost, niet het '
+                                                       'profiel.'),
+                                                      ('Zet meerdere carrousels in de lijst',
+                                                       'Tot 33 posts op de gratis site. Elke post kan meerdere '
+                                                       'bestanden geven.'),
+                                                      ('Download met Auto',
+                                                       'Laat “Auto (video of foto’s)” staan en druk op '
+                                                       '“Downloaden”.')],
+                                            'sections': [['Eén bestand per openbare dia',
+                                                          'De site splitst een openbare carrousel in aparte '
+                                                          'bestanden, foto of video, afhankelijk van de dia. '
+                                                          'Verborgen of verwijderde dia’s komen niet mee. Een '
+                                                          'profiel wordt niet als album afgelopen.'],
+                                                         ['Bulk van meerdere carrousels',
+                                                          'Elke carrouselpost telt als één link in de limiet van '
+                                                          '33, ook als die post meerdere bestanden oplevert. Je '
+                                                          'kunt losse foto’s of Reels in dezelfde lijst zetten. '
+                                                          'Laat Auto aan.']],
+                                            'faq': [('Telt elke dia als een link?',
+                                                     'Nee. De post telt als één link; de dia’s worden extra '
+                                                     'bestanden in de ZIP.'),
+                                                    ('Stories?', 'Nee.'),
+                                                    ('Gemengde foto en video in één carrousel?',
+                                                     'Ja, Auto bewaart elk openbaar item in het juiste formaat.'),
+                                                    ('Andere sites ernaast?', 'Ja.')]},
+        '/youtube-shorts-downloader/': {'title': 'YouTube Shorts-downloader: meerdere Shorts tegelijk',
+                                        'desc': 'Openbare YouTube Shorts, tot 33 in een ZIP. Gratis tot 720p op de '
+                                                'korte zijde (720×1280). Een afspeellijst loopt de site niet af.',
+                                        'h1': 'Shorts-downloader voor <span class="m">meerdere links '
+                                              'tegelijk</span>',
+                                        'lead': 'Plak openbare YouTube Shorts en sla ze op als MP4 of MP3 in één '
+                                                'ZIP. De gratis 720p-limiet geldt op de korte zijde, dus 720×1280 '
+                                                'voor een verticale Short. Hetzelfde hulpmiddel staat hierboven.',
+                                        'crumb': 'YouTube Shorts-downloader',
+                                        'tool': True,
+                                        'howto': [('Kopieer de Short-link',
+                                                   'Kopieer het adres van de Short zelf, niet alleen de '
+                                                   'afspeellijst of het kanaal.'),
+                                                  ('Maak een lijst',
+                                                   'Tot 33 Shorts, eventueel naast gewone YouTube-video’s of '
+                                                   'andere sites.'),
+                                                  ('Download MP4 of MP3',
+                                                   'Laat Auto of Video (MP4) staan, of kies Audio (MP3), en druk '
+                                                   'op “Downloaden”.')],
+                                        'sections': [['720p op de korte zijde',
+                                                      'Bij een verticale Short is de gratis limiet 720×1280: de '
+                                                      'limiet zit op de korte zijde, niet op 720p in de hoogte. '
+                                                      'Premium kan 1080p geven als de bron dat heeft. '
+                                                      'Leeftijdsbeperkte Shorts die een Google-aanmelding vragen, '
+                                                      'worden overgeslagen.'],
+                                                     ['Geen hele Shorts-afspeellijst',
+                                                      'Een playlist- of kanaallink opent niet alle Shorts. Plak '
+                                                      'elke Short die je nodig hebt. Geslaagde bestanden komen in '
+                                                      'één ZIP; mislukte rijen staan in failures.txt.']],
+                                        'faq': [('Is 720p dan 720 breed of hoog?',
+                                                 'De limiet is de korte zijde. Verticaal is dat 720×1280.'),
+                                                ('Eén afspeellijst voor alle Shorts?',
+                                                 'Nee. Elke Short heeft een eigen link nodig.'),
+                                                ('Ook MP3?', 'Ja, 192 kbps van het openbare spoor.'),
+                                                ('Gewone video’s ernaast?', 'Ja.')]},
+        '/youtube-video-downloader/': {'title': 'YouTube-videodownloader: lange video’s in bulk',
+                                       'desc': 'Openbare YouTube-video’s, tot 33 in een ZIP als MP4 of MP3. Gratis '
+                                               'tot 720p en ongeveer 10 minuten. Een playlistlink opent niet '
+                                               'alles.',
+                                       'h1': 'YouTube-videodownloader voor <span class="m">meerdere links '
+                                             'tegelijk</span>',
+                                       'lead': 'Plak openbare YouTube-video’s en sla ze op als MP4 of als MP3 van '
+                                               '192 kbps. Een afspeellijst of kanaal wordt niet als collectie '
+                                               'afgelopen. Hetzelfde hulpmiddel staat hierboven.',
+                                       'crumb': 'YouTube-videodownloader',
+                                       'tool': True,
+                                       'howto': [('Kopieer de videolink',
+                                                  'Kopieer het adres van de openbare video, niet alleen de '
+                                                  'afspeellijst.'),
+                                                 ('Zet tot 33 links in de lijst',
+                                                  'Shorts of andere sites mogen in dezelfde lijst.'),
+                                                 ('Kies het formaat en download',
+                                                  'Auto of Video (MP4) voor het beeld, Audio (MP3) voor alleen '
+                                                  'geluid, daarna “Downloaden”.')],
+                                       'sections': [['Lange video’s en de tijdslimiet',
+                                                     'Op de gratis site is een video ongeveer 10 minuten. Een '
+                                                     'langere openbare video kan in die modus mislukken of niet '
+                                                     'volledig binnenkomen; Premium verhoogt dat tot ongeveer 60 '
+                                                     'minuten. Kwaliteit is gratis tot 720p, Premium tot 1080p als '
+                                                     'de bron dat heeft.'],
+                                                    ['Geen playlist-crawl, wel mixen',
+                                                     'Plak elke video apart. Je kunt Shorts, TikTok of Instagram '
+                                                     'in dezelfde lijst zetten. Video’s met een leeftijdsbeperking '
+                                                     'die een Google-aanmelding vragen, worden overgeslagen.']],
+                                       'faq': [('Werkt een video van 20 minuten gratis?',
+                                                'De gratis limiet is ongeveer 10 minuten. Daarvoor is Premium '
+                                                'bedoeld (ongeveer 60 minuten).'),
+                                               ('Playlist in één keer?', 'Nee. Elke video apart plakken.'),
+                                               ('1080p?', 'Bij Premium, als de bron 1080p heeft.'),
+                                               ('Shorts in dezelfde ZIP?', 'Ja.')]},
+        '/mp3-downloader/': {'title': 'MP3-downloader: audio van meerdere video’s tegelijk',
+                             'desc': 'Audio van openbare video’s op YouTube, TikTok, Vimeo, Instagram en Facebook, '
+                                     '192 kbps MP3, tot 33 in een ZIP. Stilstaande foto’s worden overgeslagen.',
+                             'h1': 'MP3 uit <span class="m">meerdere links tegelijk</span>',
+                             'lead': 'Plak openbare video’s, kies “Audio (MP3)”, en het openbare spoor komt als '
+                                     'MP3 van 192 kbps in de ZIP. Rijen met foto’s en stilstaande dia’s worden '
+                                     'overgeslagen. Hetzelfde hulpmiddel staat hierboven.',
+                             'crumb': 'MP3-downloader',
+                             'tool': True,
+                             'howto': [('Plak openbare videolinks',
+                                        'YouTube, TikTok, Vimeo, Instagram, Facebook en andere ondersteunde '
+                                        'videosites. Foto’s in deze modus overslaan.'),
+                                       ('Kies Audio (MP3)',
+                                        'Niet Auto, tenzij je ook beelden wilt bewaren. MP3 is 192 kbps van het '
+                                        'openbare spoor.'),
+                                       ('Download de ZIP',
+                                        'Druk op “Downloaden”. Geslaagde audiobestanden komen in één archief.')],
+                             'sections': [['192 kbps van het openbare spoor',
+                                           'De site maakt geen hogere bitrate dan 192 kbps en verzint geen spoor '
+                                           'dat niet openbaar is. Privévideo’s, wachtwoordvideo’s en '
+                                           'leeftijdsbeperkte YouTube-items die een Google-aanmelding vragen, '
+                                           'vallen af.'],
+                                          ['Foto’s worden overgeslagen',
+                                           'Een stilstaande foto, een fotodia of een carrousel zonder geluid '
+                                           'levert in de MP3-modus geen bestand op. Zet die items in een aparte '
+                                           'lijst met Auto, of laat video’s en foto’s niet door elkaar lopen in '
+                                           'deze modus.']],
+                             'faq': [('Is het altijd 192 kbps?', 'Ja, van het openbare spoor, niet hoger.'),
+                                     ('Werkt een foto in deze modus?', 'Nee. Die rij wordt overgeslagen.'),
+                                     ['Welke sites?',
+                                      'Onder andere YouTube, TikTok, Vimeo, Instagram en Facebook, als de video '
+                                      'openbaar is.'],
+                                     ('Hoeveel links?',
+                                      'Gratis 33, Premium 100, met de gewone tijds- en uurlimieten.')]},
+        '/youtube-to-mp3/': {'title': 'YouTube naar MP3: meerdere video’s tegelijk',
+                             'desc': 'Openbare YouTube-video’s en Shorts naar MP3 van 192 kbps, tot 33 in een ZIP. '
+                                     'Afspeellijsten en leeftijdsbeperkte items die inloggen vragen, vallen af.',
+                             'h1': 'YouTube naar MP3 voor <span class="m">meerdere links tegelijk</span>',
+                             'lead': 'Plak openbare YouTube-video’s of Shorts, kies “Audio (MP3)” en sla 192 '
+                                     'kbps-bestanden op in één ZIP. Een afspeellijst wordt niet als collectie '
+                                     'afgelopen. Hetzelfde hulpmiddel staat hierboven.',
+                             'crumb': 'YouTube naar MP3',
+                             'tool': True,
+                             'howto': [('Kopieer openbare YouTube-links',
+                                        'Video’s of Shorts, elk als eigen link. Geen playlistlink voor de hele '
+                                        'set.'),
+                                       ('Kies Audio (MP3)',
+                                        'Het openbare spoor wordt 192 kbps. Beeld wordt niet bewaard in deze '
+                                        'modus.'),
+                                       ('Download de ZIP',
+                                        'Druk op “Downloaden” en bewaar het archief in de browser.')],
+                             'sections': [['Alleen het openbare spoor',
+                                           'Er komt geen hogere bitrate dan 192 kbps, en geen spoor uit een privé- '
+                                           'of leeftijdsbeperkte video die een Google-aanmelding vraagt. Die rijen '
+                                           'worden overgeslagen.'],
+                                          ['Tijdslimiet en mixen',
+                                           'Gratis ongeveer 10 minuten per video, Premium ongeveer 60. Je kunt '
+                                           'TikTok of Vimeo in dezelfde MP3-lijst zetten. Wil je ook het beeld, '
+                                           'gebruik dan Auto of Video (MP4) in een aparte taak.']],
+                             'faq': [('Ook Shorts naar MP3?', 'Ja, als ze openbaar zijn.'),
+                                     ('Playlist in één keer?', 'Nee. Elke video apart.'),
+                                     ('Hogere bitrate dan 192?', 'Nee.'),
+                                     ('Blijft de video ook bewaard?',
+                                      'Niet in de MP3-modus. Gebruik Auto of MP4 als je het beeld wilt.')]},
+        '/tiktok-to-mp3/': {'title': 'TikTok naar MP3: geluid van meerdere video’s',
+                            'desc': 'Openbaar TikTok-geluid als MP3 van 192 kbps, tot 33 in een ZIP. Stilstaande '
+                                    'fotodia’s worden overgeslagen. Andere videosites kun je mengen.',
+                            'h1': 'TikTok naar MP3 voor <span class="m">meerdere links tegelijk</span>',
+                            'lead': 'Plak openbare TikTok-video’s, kies “Audio (MP3)” en sla het openbare spoor op '
+                                    'als 192 kbps. Fotodia’s zonder geluidsspoor worden overgeslagen. Hetzelfde '
+                                    'hulpmiddel staat hierboven.',
+                            'crumb': 'TikTok naar MP3',
+                            'tool': True,
+                            'howto': [('Kopieer openbare TikTok-videolinks',
+                                       'Gebruik video’s, niet alleen fotoposts, als je MP3 wilt.'),
+                                      ('Kies Audio (MP3)',
+                                       'Niet Auto, tenzij je ook beelden wilt. MP3 is 192 kbps.'),
+                                      ('Download de ZIP',
+                                       'Druk op “Downloaden”. Mislukte rijen, zoals dia’s zonder spoor, staan in '
+                                       'failures.txt.')],
+                            'sections': [['Geluid, geen watermerkvraag',
+                                          'Deze pagina haalt het openbare audiospoor. Of de bijbehorende video een '
+                                          'watermerk zou hebben, is hier niet aan de orde: je bewaart alleen de '
+                                          'MP3 van 192 kbps.'],
+                                         ['Fotodia’s overslaan',
+                                          'Een TikTok met alleen stilstaande beelden levert in deze modus meestal '
+                                          'geen bestand op. Gebruik de gewone TikTok-downloader met Auto als je de '
+                                          'dia’s wilt. Andere videosites mogen in dezelfde MP3-lijst.']],
+                            'faq': [('Werkt een fotodia naar MP3?', 'Meestal niet. Daar is Auto voor bedoeld.'),
+                                    ('192 kbps?', 'Ja, niet hoger.'),
+                                    ('YouTube ernaast in dezelfde MP3-lijst?',
+                                     'Ja, als die video’s openbaar zijn.'),
+                                    ('Een heel profiel?', 'Nee. Elke video apart plakken.')]},
+        '/vimeo-to-mp3/': {'title': 'Vimeo naar MP3: meerdere video’s tegelijk',
+                           'desc': 'Openbare Vimeo-video’s naar MP3 van 192 kbps, tot 33 in een ZIP. Video’s met '
+                                   'een wachtwoord vallen af. Andere videosites kun je toevoegen.',
+                           'h1': 'Vimeo naar MP3 voor <span class="m">meerdere links tegelijk</span>',
+                           'lead': 'Plak openbare Vimeo-video’s, kies “Audio (MP3)” en sla 192 kbps-bestanden op. '
+                                   'Video’s met een wachtwoord vallen af, omdat de site niet inlogt. Hetzelfde '
+                                   'hulpmiddel staat hierboven.',
+                           'crumb': 'Vimeo naar MP3',
+                           'tool': True,
+                           'howto': [('Kopieer een openbare Vimeo-link',
+                                      'Alleen video’s die zonder wachtwoord zichtbaar zijn.'),
+                                     ('Kies Audio (MP3)', 'Het openbare spoor wordt 192 kbps.'),
+                                     ('Download de ZIP', 'Tot 33 links op de gratis site, daarna “Downloaden”.')],
+                           'sections': [['Geen wachtwoord, geen privé',
+                                         'De site vult geen wachtwoord in en logt niet in. Die rijen mislukken met '
+                                         'een reden in de lijst. Openbare video’s kunnen als MP3, binnen de gewone '
+                                         'tijds- en kwaliteitslimieten voor de duur van de bron.'],
+                                        ['Zelfde hulpmiddel, andere modus',
+                                         'Wil je het beeld bewaren, gebruik dan Auto of Video (MP4). In de '
+                                         'MP3-modus komt alleen het geluid. YouTube of TikTok mag in dezelfde '
+                                         'audio-lijst.']],
+                           'faq': [('Video met wachtwoord?', 'Nee.'),
+                                   ('Ook het beeld?', 'Niet in deze modus. Gebruik Auto of MP4.'),
+                                   ('Bitrate?', '192 kbps.'),
+                                   ('Andere sites?', 'Ja, als het openbare video’s zijn.')]},
+        '/instagram-to-mp3/': {'title': 'Instagram naar MP3: Reels en video’s als audio',
+                               'desc': 'Openbare Instagram Reels en video’s naar MP3 van 192 kbps, tot 33 in een '
+                                       'ZIP. Foto’s en Stories vallen af. Andere videosites kun je mengen.',
+                               'h1': 'Instagram naar MP3 voor <span class="m">meerdere links tegelijk</span>',
+                               'lead': 'Plak openbare Reels of Instagram-video’s, kies “Audio (MP3)” en sla het '
+                                       'openbare spoor op als 192 kbps. Stilstaande foto’s en Stories vallen af. '
+                                       'Hetzelfde hulpmiddel staat hierboven.',
+                               'crumb': 'Instagram naar MP3',
+                               'tool': True,
+                               'howto': [('Kopieer openbare Reel- of videolinks',
+                                          'Geen fotoposts of Stories als je MP3 wilt.'),
+                                         ('Kies Audio (MP3)', '192 kbps van het openbare spoor.'),
+                                         ('Download de ZIP',
+                                          'Druk op “Downloaden”. Foto-rijen worden overgeslagen.')],
+                               'sections': [['Alleen video met een openbaar spoor',
+                                             'Reels en videoposts die zonder account hoorbaar zijn, kunnen MP3 '
+                                             'worden. Foto’s, carrousels zonder geluid, Stories en Highlights '
+                                             'leveren in deze modus geen bestand op.'],
+                                            ['Mixen en limieten',
+                                             'Je kunt YouTube of TikTok in dezelfde MP3-lijst zetten. Gratis 33 '
+                                             'links en ongeveer 10 minuten. Wil je de Reel als video bewaren, '
+                                             'gebruik dan Auto of Video (MP4).']],
+                               'faq': [('Werkt een foto naar MP3?', 'Nee.'),
+                                       ('Stories?', 'Nee. Geen enkel plan opent ze.'),
+                                       ('Reels wel?', 'Ja, als ze openbaar zijn.'),
+                                       ('Bitrate?', '192 kbps.')]},
+        '/facebook-to-mp3/': {'title': 'Facebook naar MP3: geluid van openbare video’s',
+                              'desc': 'Openbare Facebook-video’s naar MP3 van 192 kbps, tot 33 in een ZIP. Privé- '
+                                      'en groepsberichten vallen af. Foto’s worden overgeslagen.',
+                              'h1': 'Facebook naar MP3 voor <span class="m">meerdere links tegelijk</span>',
+                              'lead': 'Plak openbare Facebook-video’s, kies “Audio (MP3)” en sla 192 kbps op in '
+                                      'één ZIP. Privé- of groepsberichten die een aanmelding vragen, vallen af. '
+                                      'Hetzelfde hulpmiddel staat hierboven.',
+                              'crumb': 'Facebook naar MP3',
+                              'tool': True,
+                              'howto': [('Kopieer een openbare videolink',
+                                         'Alleen video’s die zonder account zichtbaar zijn.'),
+                                        ('Kies Audio (MP3)',
+                                         'Het openbare spoor wordt 192 kbps. Foto’s sla je in deze modus over.'),
+                                        ('Download de ZIP', 'Tot 33 links, daarna “Downloaden”.')],
+                              'sections': [['Openbare video’s, geen groeps-login',
+                                            'De site logt niet in op Facebook. Een video die alleen voor vrienden '
+                                            'of in een gesloten groep staat, valt af. Openbare video’s kunnen als '
+                                            'MP3, binnen de gewone duurlimiet.'],
+                                           ['Eén spoor, geen dubbele video',
+                                            'In deze modus komt alleen het geluid, niet het HD- of SD-beeld. Wil '
+                                            'je het beeld (één best bestand, HD als het er is), gebruik dan Auto '
+                                            'of Video (MP4) op de Facebook-downloader.']],
+                              'faq': [('Ook privévideo’s?', 'Nee.'),
+                                      ('Foto naar MP3?', 'Nee, die rij wordt overgeslagen.'),
+                                      ('Bitrate?', '192 kbps.'),
+                                      ['Wil ik ook het beeld?', 'Gebruik Auto of Video (MP4), niet deze modus.']]},
+        '/facebook-photo-downloader/': {'title': 'Facebook-fotodownloader: openbare foto’s in bulk',
+                                        'desc': 'Openbare Facebook-foto’s, tot 33 in een ZIP. Privé- en '
+                                                'groepsberichten vallen af. Laat Auto aan; MP3 slaat stilstaande '
+                                                'foto’s over.',
+                                        'h1': 'Facebook-fotodownloader voor <span class="m">meerdere foto’s '
+                                              'tegelijk</span>',
+                                        'lead': 'Plak openbare Facebook-foto’s en sla ze op in één ZIP. De site '
+                                                'logt niet in, dus privé-albums en veel groepsfoto’s vallen af. '
+                                                'Laat Auto aan. Hetzelfde hulpmiddel staat hierboven.',
+                                        'crumb': 'Facebook-fotodownloader',
+                                        'tool': True,
+                                        'howto': [('Kopieer de openbare fotolink',
+                                                   'Het adres van de foto die zonder account zichtbaar is.'),
+                                                  ('Maak een lijst',
+                                                   'Tot 33 items, eventueel naast openbare video’s met Auto aan.'),
+                                                  ('Download met Auto',
+                                                   'Kies geen Audio (MP3). Druk op “Downloaden”.')],
+                                        'sections': [['Alleen openbare foto’s',
+                                                      'Foto’s die iedereen kan openen, worden afbeeldingen in de '
+                                                      'ZIP. Albums of profielen worden niet als collectie '
+                                                      'afgelopen: plak elke foto apart. Stories vallen af.'],
+                                                     ['Video’s ernaast: één best bestand',
+                                                      'Zet je een openbare Facebook-video in dezelfde Auto-lijst, '
+                                                      'dan komt er één best bestand, HD als dat publiek '
+                                                      'beschikbaar is, niet apart SD en HD. MP3 is voor deze '
+                                                      'fotopagina de verkeerde modus.']],
+                                        'faq': [('Een heel album in één link?', 'Nee. Elke foto apart plakken.'),
+                                                ('Groepsfoto’s?',
+                                                 'Alleen als de link zonder aanmelding openbaar is.'),
+                                                ('MP3?', 'Niet voor stilstaande foto’s. Laat Auto aan.'),
+                                                ('Video’s in dezelfde lijst?',
+                                                 'Ja, met Auto. Eén best videobestand per post.')]},
+        '/reddit-image-downloader/': {'title': 'Reddit-beelddownloader: foto’s en galerijen in bulk',
+                                      'desc': 'Openbare Reddit-afbeeldingen en galerijen, tot 33 in een ZIP. '
+                                              'Alleen tekst levert geen bestand op. Laat Auto aan.',
+                                      'h1': 'Reddit-beelddownloader voor <span class="m">meerdere posts '
+                                            'tegelijk</span>',
+                                      'lead': 'Plak openbare Reddit-posts met afbeeldingen of galerijen en sla de '
+                                              'beelden op in één ZIP. Een tekstpost zonder media geeft geen '
+                                              'bestand. Hetzelfde hulpmiddel staat hierboven.',
+                                      'crumb': 'Reddit-beelddownloader',
+                                      'tool': True,
+                                      'howto': [('Kopieer de postlink met beeld',
+                                                 'Een openbare post met foto of galerij, niet alleen tekst.'),
+                                                ('Zet de links in de lijst',
+                                                 'Tot 33 posts. Een galerij kan meerdere bestanden geven.'),
+                                                ('Laat Auto aan en download',
+                                                 'Druk op “Downloaden”. Tekstposts mislukken bewust.')],
+                                      'sections': [['Afbeeldingen en galerijen',
+                                                    'Een enkele openbare afbeelding wordt één bestand. Een galerij '
+                                                    'geeft een bestand per openbaar beeld. Video’s in dezelfde '
+                                                    'Auto-lijst kunnen als video binnenkomen; voor alleen geluid '
+                                                    'is er de MP3-modus op video’s.'],
+                                                   ['Geen subreddit-crawl',
+                                                    'Een link naar de start van een subreddit haalt niet alle '
+                                                    'posts op. Plak elke post apart. Privé of geblokkeerde content '
+                                                    'die een account nodig heeft, valt af.']],
+                                      'faq': [('Werkt een tekstpost?', 'Nee.'),
+                                              ('Galerij: meerdere bestanden?', 'Ja, één per openbaar beeld.'),
+                                              ('Een hele subreddit?', 'Nee.'),
+                                              ('Video’s ernaast?', 'Ja, met Auto aan.')]},
+        '/pinterest-video-downloader/': {'title': 'Pinterest-videodownloader: pins met video in bulk',
+                                         'desc': 'Openbare Pinterest-pins met video, tot 33 in een ZIP. Een heel '
+                                                 'bord loopt de site niet af. Stilstaande pins laat je in Auto '
+                                                 'staan.',
+                                         'h1': 'Pinterest-videodownloader voor <span class="m">meerdere pins '
+                                               'tegelijk</span>',
+                                         'lead': 'Plak openbare Pinterest-pins met video en sla ze op in één ZIP. '
+                                                 'Een bordlink opent niet alle pins. Hetzelfde hulpmiddel staat '
+                                                 'hierboven.',
+                                         'crumb': 'Pinterest-videodownloader',
+                                         'tool': True,
+                                         'howto': [('Kopieer de pin met video',
+                                                    'Het adres van de openbare pin zelf, niet het bord.'),
+                                                   ('Maak een lijst', 'Tot 33 pins, eventueel naast andere sites.'),
+                                                   ('Kies Auto of Video (MP4)',
+                                                    'Of Audio (MP3) voor alleen het spoor. Daarna “Downloaden”.')],
+                                         'sections': [['Video-pins, geen bord als collectie',
+                                                       'Alleen de pin die je plakt, wordt geopend. Een bord, '
+                                                       'profiel of zoekpagina loopt de site niet af. Als de pin '
+                                                       'geen openbare video heeft maar alleen een stilstaand '
+                                                       'beeld, bewaart Auto de afbeelding in plaats van een MP4.'],
+                                                      ['MP4 of MP3',
+                                                       'Video (MP4) of Auto bewaart de bewegende pin als video '
+                                                       'wanneer die openbaar is. Audio (MP3) haalt 192 kbps van '
+                                                       'het openbare spoor en slaat stilstaande pins over. Gratis '
+                                                       'tot 720p en ongeveer 10 minuten.']],
+                                         'faq': [('Eén bordlink voor alle video’s?', 'Nee. Elke pin apart.'),
+                                                 ('En een gewone fotopin?',
+                                                  'In Auto wordt dat een afbeelding, geen video.'),
+                                                 ('MP3?', 'Ja, als de pin een openbaar geluidsspoor heeft.'),
+                                                 ('Andere sites ernaast?', 'Ja.')]},
+        '/twitter-photo-downloader/': {'title': 'X-fotodownloader: foto’s uit openbare posts',
+                                       'desc': 'Foto’s uit openbare posts op X, tot 33 in een ZIP. x.com en '
+                                               'twitter.com werken. Een profiel loopt de site niet af. Laat Auto '
+                                               'aan.',
+                                       'h1': 'X-fotodownloader voor <span class="m">meerdere posts tegelijk</span>',
+                                       'lead': 'Plak openbare posts van X met foto’s en sla de beelden op in één '
+                                               'ZIP. x.com en twitter.com werken allebei. Een profiellink haalt '
+                                               'niet alle foto’s op. Hetzelfde hulpmiddel staat hierboven.',
+                                       'crumb': 'X-fotodownloader',
+                                       'tool': True,
+                                       'howto': [('Kopieer de post met foto',
+                                                  'Van x.com of twitter.com, een openbare post.'),
+                                                 ('Zet de links in de lijst',
+                                                  'Tot 33 posts. Meerdere beelden in één post worden aparte '
+                                                  'bestanden.'),
+                                                 ('Laat Auto aan en download',
+                                                  'Kies geen Audio (MP3) voor stilstaande foto’s. Druk op '
+                                                  '“Downloaden”.')],
+                                       'sections': [['Meerdere beelden in één post',
+                                                     'Als een openbare post meerdere foto’s heeft, geeft Auto een '
+                                                     'bestand per openbaar beeld. Alleen tekst levert niets op. '
+                                                     'Beschermde accounts vallen af, omdat de site niet inlogt.'],
+                                                    ['Foto’s en video’s in dezelfde lijst',
+                                                     'Een post met video kan in Auto als MP4 binnenkomen. Voor '
+                                                     'alleen geluid kies je Audio (MP3) in een lijst zonder '
+                                                     'stilstaande foto’s. Een heel profiel wordt niet afgelopen.']],
+                                       'faq': [('Werkt twitter.com?', 'Ja, naast x.com.'),
+                                               ('Meerdere foto’s in één post?',
+                                                'Ja, één bestand per openbaar beeld.'),
+                                               ('Een heel profiel?', 'Nee.'),
+                                               ('MP3 van een foto?', 'Nee. Laat Auto aan.')]},
+        '/tiktok-photo-downloader/': {'title': 'TikTok-fotodownloader: dia’s uit openbare posts',
+                                      'desc': 'Openbare TikTok-fotodia’s, tot 33 posts in een ZIP, één bestand per '
+                                              'openbare dia. Laat Auto aan; MP3 slaat stilstaande beelden over.',
+                                      'h1': 'TikTok-fotodownloader voor <span class="m">meerdere posts '
+                                            'tegelijk</span>',
+                                      'lead': 'Plak openbare TikTok-fotoposts; elke openbare dia wordt een bestand '
+                                              'in de ZIP. Laat Auto aan. Hetzelfde hulpmiddel staat hierboven.',
+                                      'crumb': 'TikTok-fotodownloader',
+                                      'tool': True,
+                                      'howto': [('Kopieer de fotopostlink',
+                                                 'Een openbare TikTok met dia’s, niet per se een gewone video.'),
+                                                ('Maak een lijst',
+                                                 'Tot 33 posts. Elke post kan meerdere beelden geven.'),
+                                                ('Download met Auto', 'Niet Audio (MP3). Druk op “Downloaden”.')],
+                                      'sections': [['Eén bestand per openbare dia',
+                                                    'Auto bewaart elk openbaar beeld uit de fotopost. Een gewone '
+                                                    'TikTok-video in dezelfde lijst kan als MP4 binnenkomen, vaak '
+                                                    'zonder watermerk als er een afspeelbestand is, maar dat is '
+                                                    'geen garantie.'],
+                                                   ['Waarom geen MP3 op deze pagina',
+                                                    'Stilstaande dia’s hebben meestal geen bruikbaar spoor in de '
+                                                    'MP3-modus en worden overgeslagen. Wil je geluid van een '
+                                                    'TikTok-video, gebruik dan TikTok naar MP3 of kies Audio (MP3) '
+                                                    'in een lijst met alleen video’s.']],
+                                      'faq': [('Hoeveel bestanden per post?', 'Eén per openbare dia.'),
+                                              ('MP3 van dia’s?', 'Meestal niet. Laat Auto aan.'),
+                                              ('Video’s in dezelfde lijst?', 'Ja, met Auto.'),
+                                              ('Een heel profiel?', 'Nee. Elke post apart.')]}}}

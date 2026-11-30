@@ -9364,4 +9364,432 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                         'Nie. Potrzebny jest link każdej strony pliku.'),
                                        ('Stara wersja?', 'Nie. Tylko bieżący plik.'),
                                        ('Link artykułu?', 'Treści artykułu strona nie przegląda.'),
-                                       ('Inne serwisy?', 'Tak. Zostaw Auto, jeden ZIP.')]}}}
+                                       ('Inne serwisy?', 'Tak. Zostaw Auto, jeden ZIP.')]}},
+ 'nl': {'/how-to/youtube/': {'title': 'Zo sla je meerdere YouTube-video’s tegelijk op',
+                             'desc': 'Openbare YouTube-video’s en Shorts, tot 33 in een ZIP. Een afspeellijst '
+                                     'loopt de site niet af. Andere sites kun je aan dezelfde lijst toevoegen.',
+                             'h1': 'Zo sla je meerdere YouTube-video’s tegelijk op',
+                             'lead': 'Dit is de bulk-downloader voor YouTube. Openbare video’s en Shorts plak je '
+                                     'gratis tot 33 en je slaat één ZIP op. Andere sites mogen in dezelfde lijst. '
+                                     'Hetzelfde hulpmiddel staat hierboven.',
+                             'crumb': 'YouTube',
+                             'tool': True,
+                             'howto': [('Kopieer de videolink',
+                                        'Kopieer het adres van een openbare video of Short. Een afspeellijst of '
+                                        'kanaal vervangt die losse links niet.'),
+                                       ('Maak een lijst',
+                                        'Tot 33 links op de gratis site. Instagram, TikTok of andere sites mogen '
+                                        'ernaast.'),
+                                       ('Kies het formaat en bewaar de ZIP',
+                                        'Auto of Video (MP4) voor beeld, Audio (MP3) voor 192 kbps, daarna '
+                                        '“Downloaden”.')],
+                             'sections': [['Elke video een eigen link',
+                                           'De site loopt een afspeellijst of kanaal niet als collectie af. Plak '
+                                           'elke video of Short die je nodig hebt. Shorts vallen onder dezelfde '
+                                           '720p-limiet op de korte zijde: verticaal tot 720×1280.'],
+                                          ['Gratis en Premium',
+                                           'Gratis ongeveer 10 minuten en 720p. Premium (28 $ per maand of 120 $ '
+                                           'per jaar) gaat naar ongeveer 60 minuten en 1080p als de bron dat '
+                                           'heeft, plus 100 links per taak.'],
+                                          ['Wat wordt overgeslagen',
+                                           'Privévideo’s, betaalde content en items met een leeftijdsbeperking die '
+                                           'een Google-aanmelding vragen, gaan niet mee. De reden staat in de '
+                                           'rij.'],
+                                          ['De ZIP in de browser',
+                                           'Geslaagde bestanden komen in één archief, samen met andere netwerken '
+                                           'uit dezelfde lijst. Ongeveer een uur later wordt de serverkopie '
+                                           'verwijderd.'],
+                                          ['Als een rij mislukt',
+                                           'Kijk in failures.txt en plak alleen die links opnieuw als ze openbaar '
+                                           'zijn. Zie ook de <a href="/youtube-downloader/">YouTube-downloader</a> '
+                                           'en <a href="/troubleshooting/">problemen oplossen</a>.']],
+                             'faq': [('Opent één playlist alle video’s?', 'Nee. Elke video apart plakken.'),
+                                     ('Ook Shorts?', 'Ja. De 720p-limiet geldt op de korte zijde.'),
+                                     ('Leeftijdsbeperking?',
+                                      'Als Google-aanmelding nodig is, wordt de rij overgeslagen.'),
+                                     ('Andere sites in dezelfde ZIP?', 'Ja.')]},
+        '/how-to/instagram/': {'title': 'Zo sla je meerdere Instagram-posts tegelijk op',
+                               'desc': 'Openbare Reels, video’s, foto’s en carrousels, tot 33 in een ZIP. Stories '
+                                       'en Highlights vallen af. Andere sites kun je toevoegen.',
+                               'h1': 'Zo sla je meerdere Instagram-posts tegelijk op',
+                               'lead': 'Plak openbare Instagram-links en sla Reels, foto’s of carrousels op in één '
+                                       'ZIP. De site logt niet in, dus Stories en Highlights vallen af. Hetzelfde '
+                                       'hulpmiddel staat hierboven.',
+                               'crumb': 'Instagram',
+                               'tool': True,
+                               'howto': [('Kopieer een openbare postlink',
+                                          'Reel, video, foto of carrousel. Een profiel haalt niet alle posts op.'),
+                                         ('Zet tot 33 links in de lijst',
+                                          'Gebruik “+ Link toevoegen” of plak meerdere adressen in één veld.'),
+                                         ('Laat Auto aan en download',
+                                          'Kies Audio (MP3) alleen voor videogeluid. Druk op “Downloaden”.')],
+                               'sections': [['Wat wel en niet binnenkomt',
+                                             'Openbare Reels, video’s, foto’s en carrousels. Een carrousel geeft '
+                                             'een bestand per openbare dia. Stories, Highlights, privé-accounts en '
+                                             'content alleen voor volgers vallen af.'],
+                                            ['Profiel is geen collectie',
+                                             'Een profiellink opent niet alle posts. Plak elke post die je nodig '
+                                             'hebt. Andere netwerken mogen in dezelfde lijst.'],
+                                            ['Formaat',
+                                             'Auto past zich aan: MP4 voor video, afbeelding voor foto’s. MP3 is '
+                                             '192 kbps van een openbaar videospoor en slaat stilstaande beelden '
+                                             'over.'],
+                                            ['Limieten',
+                                             'Gratis 33 links, 720p en ongeveer 10 minuten. Advertenties staan '
+                                             'momenteel uit. Premium verhoogt aantal, kwaliteit en duur.'],
+                                            ['Als iets mislukt',
+                                             'Vaak is de post privé of verwijderd. Zie <a '
+                                             'href="/instagram-downloader/">Instagram-downloader</a> en <a '
+                                             'href="/troubleshooting/">problemen oplossen</a>.']],
+                               'faq': [('Stories of Highlights?', 'Nee.'),
+                                       ('Een heel profiel?', 'Nee. Elke post apart.'),
+                                       ('Carrousel?', 'Eén bestand per openbare dia.'),
+                                       ('Andere sites ernaast?', 'Ja, één ZIP.')]},
+        '/how-to/tiktok/': {'title': 'Zo sla je meerdere TikTok-video’s tegelijk op',
+                            'desc': 'Openbare TikTok-video’s en dia’s, tot 33 in een ZIP. Als er een '
+                                    'afspeelbestand is, vaak zonder watermerk. Andere sites kun je mengen.',
+                            'h1': 'Zo sla je meerdere TikTok-video’s tegelijk op',
+                            'lead': 'Plak openbare TikTok-video’s of fotodia’s, tot 33, en sla één ZIP op. Als '
+                                    'TikTok een afspeelbestand geeft, zit er vaak geen watermerk op. Hetzelfde '
+                                    'hulpmiddel staat hierboven.',
+                            'crumb': 'TikTok',
+                            'tool': True,
+                            'howto': [('Kopieer de openbare TikTok-link',
+                                       'Video of fotopost, niet het hele profiel.'),
+                                      ('Maak een lijst',
+                                       'Tot 33 items, eventueel gemengd met YouTube of Instagram.'),
+                                      ('Download de ZIP',
+                                       'Laat Auto staan, of kies MP4 of MP3, en druk op “Downloaden”.')],
+                            'sections': [['Watermerk is vaak weg, niet altijd',
+                                          'Als er een afspeelbestand is, komt de video vaak zonder watermerk '
+                                          'binnen. Als alleen een versie mét watermerk publiek beschikbaar is, kan '
+                                          'dat alsnog het bestand zijn.'],
+                                         ['Video’s en dia’s',
+                                          'Video’s worden MP4. Fotoposts geven een afbeelding per openbare dia. '
+                                          'MP3 haalt 192 kbps en slaat stilstaande dia’s over.'],
+                                         ['Geen profiel-crawl',
+                                          'Een profiel- of collectielink haalt niet alle posts op. Plak elke link '
+                                          'apart.'],
+                                         ['Limieten',
+                                          'Gratis 720p, ongeveer 10 minuten, 33 links. Privévideo’s vallen af '
+                                          'omdat de site niet inlogt.'],
+                                         ['Mislukte rijen',
+                                          'De reden staat in de rij en in failures.txt. Zie de <a '
+                                          'href="/tiktok-downloader/">TikTok-downloader</a>.']],
+                            'faq': [('Altijd zonder watermerk?',
+                                     'Vaak wel als er een afspeelbestand is, maar het is geen garantie.'),
+                                    ('Fotodia’s?', 'Ja, in Auto.'),
+                                    ('Een heel profiel?', 'Nee.'),
+                                    ('Andere sites?', 'Ja.')]},
+        '/how-to/facebook/': {'title': 'Zo sla je meerdere Facebook-video’s tegelijk op',
+                              'desc': 'Openbare Facebook-video’s: één best bestand (HD als het er is), tot 33 in '
+                                      'een ZIP. Privé- en groepsberichten vallen af.',
+                              'h1': 'Zo sla je meerdere Facebook-video’s tegelijk op',
+                              'lead': 'Plak openbare Facebook-video’s of foto’s en sla één ZIP op. Bij een video '
+                                      'bewaart de site één best bestand, HD als dat publiek beschikbaar is. '
+                                      'Hetzelfde hulpmiddel staat hierboven.',
+                              'crumb': 'Facebook',
+                              'tool': True,
+                              'howto': [('Kopieer een openbare link',
+                                         'Video of foto die zonder account zichtbaar is.'),
+                                        ('Zet de links in de lijst',
+                                         'Tot 33 op de gratis site, eventueel naast andere netwerken.'),
+                                        ('Download met Auto',
+                                         'Druk op “Downloaden”. Kies MP3 alleen als je het geluid van een video '
+                                         'wilt.')],
+                              'sections': [['Eén best bestand, geen SD plus HD',
+                                            'Van een openbare Facebook-video komt één bestand: de beste publieke '
+                                            'versie. Je krijgt niet twee kwaliteiten van dezelfde post.'],
+                                           ['Wat afvalt',
+                                            'Privéberichten, content alleen voor vrienden, veel groepsberichten en '
+                                            'Stories of Highlights. De site logt niet in.'],
+                                           ['Foto’s in dezelfde lijst',
+                                            'Openbare foto’s worden afbeeldingen. Laat Auto aan als de lijst '
+                                            'beelden bevat.'],
+                                           ['Bulk en de ZIP',
+                                            'Geslaagde items van Facebook en andere sites komen in één archief. De '
+                                            'ZIP ontstaat in de browser.'],
+                                           ['Als de rij faalt',
+                                            'Controleer of de link in een privévenster zonder account opent. Zie '
+                                            'de <a href="/facebook-downloader/">Facebook-downloader</a> en <a '
+                                            'href="/troubleshooting/">problemen oplossen</a>.']],
+                              'faq': [('Krijg ik SD en HD allebei?', 'Nee. Eén best bestand.'),
+                                      ('Groepsvideo’s?', 'Alleen als de link zonder aanmelding openbaar is.'),
+                                      ('Stories?', 'Nee.'),
+                                      ('Andere sites ernaast?', 'Ja.')]},
+        '/how-to/x/': {'title': 'Zo sla je meerdere posts van X tegelijk op',
+                       'desc': 'Video’s en foto’s uit openbare posts op X, tot 33 in een ZIP. x.com en twitter.com '
+                               'werken. Een profiel loopt de site niet af.',
+                       'h1': 'Zo sla je meerdere posts van X tegelijk op',
+                       'lead': 'Plak openbare posts van X met video of foto, van x.com of twitter.com, en sla één '
+                               'ZIP op. Een profiel wordt niet als collectie afgelopen. Hetzelfde hulpmiddel staat '
+                               'hierboven.',
+                       'crumb': 'X',
+                       'tool': True,
+                       'howto': [('Kopieer de postlink',
+                                  'Het adres van een openbare post, vanaf x.com of twitter.com.'),
+                                 ('Maak een lijst', 'Tot 33 posts. Andere sites mogen ernaast.'),
+                                 ('Bewaar de ZIP', 'Laat Auto staan en druk op “Downloaden”.')],
+                       'sections': [['Beide domeinen',
+                                     'x.com en twitter.com werken voor openbare posts. Beschermde accounts vallen '
+                                     'af, omdat de site niet inlogt.'],
+                                    ['Meerdere beelden in één post',
+                                     'Auto geeft een bestand per openbaar beeld. Een video wordt MP4. Alleen tekst '
+                                     'levert geen bestand op.'],
+                                    ['Geen profiel-crawl',
+                                     'Plak elke post apart. Een profiel- of zoeklink vervangt dat niet.'],
+                                    ['MP3 optioneel',
+                                     'Audio (MP3) is 192 kbps van een openbaar videospoor. Bij een lijst met '
+                                     'foto’s laat je Auto aan.'],
+                                    ['Mislukte rijen',
+                                     'Vaak is de post beschermd of zonder media. Zie de <a '
+                                     'href="/twitter-downloader/">X-downloader</a>.']],
+                       'faq': [('Werkt twitter.com nog?', 'Ja.'),
+                               ('Een heel profiel?', 'Nee.'),
+                               ('Alleen tekst?', 'Dan komt er geen mediabestand.'),
+                               ('Andere sites?', 'Ja, één ZIP.')]},
+        '/how-to/pinterest/': {'title': 'Zo sla je meerdere Pinterest-pins tegelijk op',
+                               'desc': 'Openbare Pinterest-pins (afbeeldingen, carrousels, video’s), tot 33 in een '
+                                       'ZIP. Een heel bord loopt de site niet af.',
+                               'h1': 'Zo sla je meerdere Pinterest-pins tegelijk op',
+                               'lead': 'Plak openbare pins en sla afbeeldingen, carrousels of video’s op in één '
+                                       'ZIP. Een bordlink opent niet alle pins. Hetzelfde hulpmiddel staat '
+                                       'hierboven.',
+                               'crumb': 'Pinterest',
+                               'tool': True,
+                               'howto': [('Kopieer de pinlink',
+                                          'Het adres van de pin zelf, niet het bord of profiel.'),
+                                         ('Zet pins in de lijst',
+                                          'Tot 33 op de gratis site, eventueel gemengd met andere sites.'),
+                                         ('Download met Auto',
+                                          'Druk op “Downloaden” en bewaar de ZIP in de browser.')],
+                               'sections': [['Pins, geen hele borden',
+                                             'Elke pin heeft een eigen link nodig. Een bord, profiel of sectie '
+                                             'wordt niet als collectie afgelopen.'],
+                                            ['Beeld, carrousel of video',
+                                             'Een stilstaande pin wordt een afbeelding. Een carrousel geeft een '
+                                             'bestand per openbare dia. Een video-pin kan als MP4 binnenkomen.'],
+                                            ['Formaatkeuze',
+                                             'Laat Auto aan bij gemengde pins. Audio (MP3) is alleen zinvol bij '
+                                             'een pin met een openbaar geluidsspoor.'],
+                                            ['Limieten en mixen',
+                                             'Gratis 33 links. YouTube of Instagram mag in dezelfde lijst; alles '
+                                             'wat lukt, komt in één ZIP.'],
+                                            ['Als een pin faalt',
+                                             'De pin kan privé, verwijderd of onbereikbaar zijn. Zie de <a '
+                                             'href="/pinterest-downloader/">Pinterest-downloader</a> en <a '
+                                             'href="/troubleshooting/">problemen oplossen</a>.']],
+                               'faq': [('Eén bordlink voor alles?', 'Nee. Elke pin apart.'),
+                                       ('Ook video-pins?', 'Ja, in Auto.'),
+                                       ('Carrousel?', 'Eén bestand per openbare dia.'),
+                                       ('Andere sites ernaast?', 'Ja.')]},
+        '/how-to/reddit/': {'title': 'Zo sla je meerdere Reddit-posts tegelijk op',
+                            'desc': 'Openbare Reddit-video’s, afbeeldingen en galerijen, tot 33 in een ZIP. Alleen '
+                                    'tekst levert geen bestand op.',
+                            'h1': 'Zo sla je meerdere Reddit-posts tegelijk op',
+                            'lead': 'Plak openbare Reddit-posts met video, afbeelding of galerij en sla één ZIP '
+                                    'op. Een post met alleen tekst geeft geen bestand. Hetzelfde hulpmiddel staat '
+                                    'hierboven.',
+                            'crumb': 'Reddit',
+                            'tool': True,
+                            'howto': [('Kopieer de postlink met media',
+                                       'Niet de startpagina van de subreddit, maar de post zelf.'),
+                                      ('Maak een lijst', 'Tot 33 posts, eventueel naast andere netwerken.'),
+                                      ('Laat Auto aan en download', 'Tekstposts zonder media mislukken bewust.')],
+                            'sections': [['Media ja, platte tekst nee',
+                                          'Video’s, afbeeldingen en galerijen worden bestanden. Alleen tekst of '
+                                          'een link zonder openbaar mediabestand levert niets op.'],
+                                         ['Galerijen',
+                                          'Een openbare galerij geeft een bestand per openbaar beeld. De post telt '
+                                          'als één link in de limiet van 33.'],
+                                         ['Geen subreddit als collectie',
+                                          'Een link naar een subreddit haalt niet alle posts op. Plak elke post '
+                                          'apart.'],
+                                         ['Wat afvalt',
+                                          'Privé of afgeschermde posts die een account nodig hebben. De site logt '
+                                          'niet in.'],
+                                         ['Mislukte rijen',
+                                          'Kijk in failures.txt. Zie de <a '
+                                          'href="/reddit-downloader/">Reddit-downloader</a>.']],
+                            'faq': [('Werkt een tekstpost?', 'Nee.'),
+                                    ('Een hele subreddit?', 'Nee.'),
+                                    ('Galerij: meerdere bestanden?', 'Ja, één per openbaar beeld.'),
+                                    ('Andere sites?', 'Ja.')]},
+        '/how-to/vimeo/': {'title': 'Zo sla je meerdere Vimeo-video’s tegelijk op',
+                           'desc': 'Openbare Vimeo-video’s, tot 33, als MP4 of MP3 in een ZIP. Video’s met een '
+                                   'wachtwoord vallen af. Andere sites kun je toevoegen.',
+                           'h1': 'Zo sla je meerdere Vimeo-video’s tegelijk op',
+                           'lead': 'Plak openbare Vimeo-video’s en sla ze op als MP4 of als MP3 van 192 kbps. '
+                                   'Video’s met een wachtwoord vallen af. Hetzelfde hulpmiddel staat hierboven.',
+                           'crumb': 'Vimeo',
+                           'tool': True,
+                           'howto': [('Kopieer de openbare Vimeo-link',
+                                      'Alleen video’s die zonder wachtwoord zichtbaar zijn.'),
+                                     ('Zet tot 33 links in de lijst', 'Andere sites mogen ernaast.'),
+                                     ('Kies MP4 of MP3', 'Daarna “Downloaden” en de ZIP in de browser bewaren.')],
+                           'sections': [['Geen wachtwoordveld',
+                                         'De site logt niet in en vult geen wachtwoord in. Privé- of teamvideo’s '
+                                         'vallen af.'],
+                                        ['MP4 of MP3',
+                                         'Auto of Video (MP4) bewaart het beeld. Audio (MP3) is 192 kbps van het '
+                                         'openbare spoor.'],
+                                        ['Limieten',
+                                         'Gratis 720p en ongeveer 10 minuten. Premium kan 1080p geven als de bron '
+                                         'dat heeft, en ongeveer 60 minuten.'],
+                                        ['Geen kanaal-crawl',
+                                         'Een kanaallink opent niet alle video’s. Plak elke video apart.'],
+                                        ['Als het mislukt',
+                                         'Vaak zit er een wachtwoord op of is de video privé. Zie de <a '
+                                         'href="/vimeo-downloader/">Vimeo-downloader</a>.']],
+                           'faq': [('Video met wachtwoord?', 'Nee.'),
+                                   ('Ook MP3?', 'Ja, 192 kbps.'),
+                                   ('Een heel kanaal?', 'Nee.'),
+                                   ('Andere sites ernaast?', 'Ja.')]},
+        '/how-to/dailymotion/': {'title': 'Zo sla je meerdere Dailymotion-video’s tegelijk op',
+                                 'desc': 'Openbare Dailymotion-video’s, tot 33 in een ZIP. Zonder aanmelding vaak '
+                                         'alleen 288p; Premium verzint geen scherpere bron.',
+                                 'h1': 'Zo sla je meerdere Dailymotion-video’s tegelijk op',
+                                 'lead': 'Plak openbare Dailymotion-video’s en sla ze op in één ZIP. Zonder '
+                                         'aanmelding geeft de bron vaak alleen 288p, en Premium maakt daar geen '
+                                         '1080p van. Hetzelfde hulpmiddel staat hierboven.',
+                                 'crumb': 'Dailymotion',
+                                 'tool': True,
+                                 'howto': [('Kopieer de openbare videolink',
+                                            'Een video die zonder account zichtbaar is.'),
+                                           ('Maak een lijst', 'Tot 33 links, eventueel met andere netwerken.'),
+                                           ('Download MP4 of MP3', 'Druk op “Downloaden” en bewaar de ZIP.')],
+                                 'sections': [['Kwaliteit volgt de bron',
+                                               'Zonder aanmelding is Dailymotion vaak 288p. Premium verhoogt de '
+                                               'sitelimiet naar 1080p, maar verzint geen extra scherpte als de '
+                                               'openbare bron 288p blijft.'],
+                                              ['Alleen openbare video’s',
+                                               'Privévideo’s of items die een Dailymotion-account nodig hebben, '
+                                               'vallen af. De site logt niet in.'],
+                                              ['MP3',
+                                               'Audio (MP3) haalt 192 kbps van het openbare spoor. Het beeld wordt '
+                                               'in die modus niet bewaard.'],
+                                              ['Bulk in één ZIP',
+                                               'Geslaagde Dailymotion-bestanden kunnen naast YouTube of andere '
+                                               'sites in hetzelfde archief.'],
+                                              ['Mislukte rijen',
+                                               'Zie failures.txt en de <a '
+                                               'href="/dailymotion-downloader/">Dailymotion-downloader</a> of <a '
+                                               'href="/limits/">limieten</a>.']],
+                                 'faq': [('Krijg ik 1080p met Premium?',
+                                          'Alleen als de openbare bron dat al heeft. Vaak is het 288p.'),
+                                         ('Ook MP3?', 'Ja.'),
+                                         ('Een heel kanaal?', 'Nee. Elke video apart.'),
+                                         ('Andere sites?', 'Ja.')]},
+        '/how-to/imgur/': {'title': 'Zo sla je meerdere Imgur-beelden tegelijk op',
+                           'desc': 'Openbare Imgur-beelden, video’s en albums, tot 33 in een ZIP. Een openbaar '
+                                   'album is de uitzondering: één bestand per openbare foto.',
+                           'h1': 'Zo sla je meerdere Imgur-beelden tegelijk op',
+                           'lead': 'Plak openbare Imgur-beelden, video’s of albums en sla één ZIP op. Een openbaar '
+                                   'album geeft één bestand per openbare afbeelding. Hetzelfde hulpmiddel staat '
+                                   'hierboven.',
+                           'crumb': 'Imgur',
+                           'tool': True,
+                           'howto': [('Kopieer de Imgur-link',
+                                      'Een openbaar beeld, een video of een openbaar album.'),
+                                     ('Zet de links in de lijst', 'Tot 33 links. Andere sites mogen ernaast.'),
+                                     ('Download met Auto',
+                                      'Bij een album komen de openbare beelden als aparte bestanden in de ZIP.')],
+                           'sections': [['De album-uitzondering',
+                                         'Playlists, borden, profielen en fotostreams loopt deze site niet af. Een '
+                                         'openbaar Imgur-album wel: één bestand per openbare afbeelding. Verborgen '
+                                         'items in het album vallen af.'],
+                                        ['Losse beelden en video’s',
+                                         'Een enkele openbare afbeelding wordt één bestand. Een openbare video kan '
+                                         'als video binnenkomen. Laat Auto aan bij beelden.'],
+                                        ['Wat de limiet telt',
+                                         'Elke geplakte link telt als één item in de 33, ook als een album '
+                                         'meerdere bestanden geeft.'],
+                                        ['Rechten',
+                                         'Niet elk Imgur-beeld is vrij herbruikbaar. Controleer de bron en de '
+                                         'voorwaarden voordat je een bestand verder gebruikt.'],
+                                        ['Als het mislukt',
+                                         'Het album kan privé of verwijderd zijn. Zie de <a '
+                                         'href="/imgur-downloader/">Imgur-downloader</a>.']],
+                           'faq': [('Geeft een album meerdere bestanden?', 'Ja, één per openbare afbeelding.'),
+                                   ('Verborgen albums?', 'Nee. Alleen wat zonder aanmelding openbaar is.'),
+                                   ('Telt een album als één link?',
+                                    'Ja, één link in de limiet, meerdere bestanden in de ZIP.'),
+                                   ('Andere sites ernaast?', 'Ja.')]},
+        '/how-to/flickr/': {'title': 'Zo sla je meerdere Flickr-foto’s tegelijk op',
+                            'desc': 'Openbare Flickr-foto’s, tot 33 in een ZIP. Een fotostream of album opent één '
+                                    'link niet. Andere sites kun je toevoegen.',
+                            'h1': 'Zo sla je meerdere Flickr-foto’s tegelijk op',
+                            'lead': 'Plak links van losse openbare Flickr-foto’s en sla ze op in één ZIP. Een '
+                                    'fotostream, album of profiel loopt de site niet af. Hetzelfde hulpmiddel '
+                                    'staat hierboven.',
+                            'crumb': 'Flickr',
+                            'tool': True,
+                            'howto': [('Kopieer de fotopagina',
+                                       'Het adres van één openbare foto, niet de fotostream.'),
+                                      ('Maak een lijst van losse foto’s',
+                                       'Tot 33 links, eventueel gemengd met Wikimedia of Instagram.'),
+                                      ('Laat Auto aan en download',
+                                       'Druk op “Downloaden” en bewaar de afbeeldingen.')],
+                            'sections': [['Eén foto per link',
+                                          'De site opent het huidige openbare beeldbestand van die pagina. Een '
+                                          'fotostream, album of profiel wordt niet als collectie afgelopen.'],
+                                         ['Alleen openbaar',
+                                          'Privéfoto’s en cirkels die een Flickr-account vragen, vallen af. De '
+                                          'site logt niet in.'],
+                                         ['Licentie',
+                                          'Veel Flickr-foto’s hebben een eigen licentie, soms met naamsvermelding '
+                                          'of share-alike. Deze site lost die voorwaarden niet voor je op. Lees ze '
+                                          'op de fotopagina.'],
+                                         ['Bulk in één ZIP',
+                                          'Geslaagde foto’s komen in hetzelfde archief als andere sites uit de '
+                                          'lijst. De ZIP ontstaat in de browser.'],
+                                         ['Mislukte rijen',
+                                          'Zie failures.txt en de <a '
+                                          'href="/flickr-downloader/">Flickr-downloader</a>.']],
+                            'faq': [('Opent een album alle foto’s?', 'Nee. Elke fotopagina apart plakken.'),
+                                    ('En de fotostream?', 'Die wordt niet als collectie afgelopen.'),
+                                    ('Licentie geregeld?', 'Nee. Die lees je op de fotopagina.'),
+                                    ('Andere sites ernaast?', 'Ja.')]},
+        '/how-to/wikimedia/': {'title': 'Zo sla je meerdere Wikimedia-bestanden tegelijk op',
+                               'desc': 'Huidige openbare bestanden van Wikimedia Commons of Wikipedia, tot 33 in '
+                                       'een ZIP. Oude versies, artikelen en categorieën vallen af.',
+                               'h1': 'Zo sla je meerdere Wikimedia-bestanden tegelijk op',
+                               'lead': 'Plak links van huidige bestandspagina’s op Commons of Wikipedia en sla een '
+                                       'ZIP op. Oude versies, artikelen en hele categorieën worden niet opgehaald. '
+                                       'Hetzelfde hulpmiddel staat hierboven.',
+                               'crumb': 'Wikimedia',
+                               'tool': True,
+                               'howto': [('Kopieer de huidige bestandslink',
+                                          'De bestandspagina op Commons of Wikipedia, niet een categorie of '
+                                          'artikel.'),
+                                         ('Zet tot 33 bestandslinks in de lijst', 'Laat Auto staan.'),
+                                         ('Download de ZIP',
+                                          'Van elke link komt het huidige bestand in het archief.')],
+                               'sections': [['Alleen het huidige bestand',
+                                             'We bewaren wat de bestandspagina zonder aanmelding toont. Oude '
+                                             'revisies komen niet mee. Een artikel- of categorielink opent niet de '
+                                             'hele inhoud.'],
+                                            ['Afbeeldingen en video’s',
+                                             'De meeste Commons-bestanden zijn afbeeldingen. Als het een video is, '
+                                             'kan Auto een videobestand bewaren.'],
+                                            ['Meerdere bestanden, één ZIP',
+                                             '33 items zijn één taak. Andere sites kun je aan dezelfde lijst '
+                                             'toevoegen.'],
+                                            ['Licentie en vermelding',
+                                             'Veel bestanden hebben een vrije licentie, maar vaak met '
+                                             'naamsvermelding, share-alike of andere eisen. Deze site regelt de '
+                                             'licentie niet voor je. Lees die op de bestandspagina voordat je het '
+                                             'bestand gebruikt.'],
+                                            ['Als de rij mislukt',
+                                             'Het kan een artikellink, een categorie of een verwijderd bestand '
+                                             'zijn. Zie de <a '
+                                             'href="/wikimedia-downloader/">Wikimedia-downloader</a>, <a '
+                                             'href="/supported-sites/">ondersteunde sites</a> en <a '
+                                             'href="/troubleshooting/">problemen oplossen</a>.'],
+                                            ['Rechten',
+                                             'Ook een vrije licentie heeft voorwaarden. Lees ze voordat je het '
+                                             'bestand gebruikt.']],
+                               'faq': [('Geeft een categorie alle bestanden?', 'Nee. Elke bestandspagina apart.'),
+                                       ('Een oude versie?', 'Nee. Alleen het huidige bestand.'),
+                                       ('Een artikellink?', 'De artikeltekst loopt de site niet af.'),
+                                       ('Andere sites?', 'Ja. Laat Auto aan, één ZIP.')]}}}
