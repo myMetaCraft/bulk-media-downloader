@@ -1,17 +1,9 @@
-/* Adsterra on the downloader pages only.
-   Free visitors, and Premium visitors who are over the monthly link cap, see every unit.
-   Premium visitors under the cap see one leaderboard, a popunder at most every 48 hours,
-   the add-link overlay on every second new field, and the paste overlay on every second Paste click.
-   The popunder script is not requested until Download is clicked.
-   The add-link overlay is not shown until Add link is clicked.
-   The paste overlay is the same closable interstitial, shown only after the clipboard read has been started.
-   If Add link and Paste both ask while the overlay is already open, it stays one overlay.
+/* Adsterra inline banners on the downloader pages only.
+   Free visitors, and Premium visitors who are over the monthly link cap, see every banner.
+   Premium visitors under the cap see the leaderboard only.
    If the account request fails, the visitor is treated as free. */
 window.BMD_ADS = {
   premiumAdRatio: 0.5,
-  popunderHoursFree: 24,
-  popunderHoursPremium: 48,
-  popunderSrc: "https://accountut.com/1/f5c8e8b11980c347a9c91dcd1104da3d",
   nativeSrc: "https://bellnewyork.org/21/006e9b72e5c8a4a88b8392b06ab89f00",
   nativeId: "container-006e9b72e5c8a4a88b8392b06ab89f00",
   banners: {
@@ -22,15 +14,12 @@ window.BMD_ADS = {
   slots: {
     "banner-leader": { enabled: true, html: "" },
     "banner-rect": { enabled: true, html: "" },
-    "banner-native": { enabled: true, html: "" },
-    "interstitial": { enabled: true, html: "" },
-    "popunder": { enabled: true, html: "" }
+    "banner-native": { enabled: true, html: "" }
   }
 };
 
 window.bmdAdTier = "free";
 window.bmdAdAudience = "free";
-window.bmdPopunderLoaded = false;
 
 window.bmdSetAdAudience = function (account) {
   var reduced = !!(account && account.signed_in && account.premium && !account.fair_use_reached);
@@ -45,31 +34,6 @@ window.bmdSetAdAudience = function (account) {
 window.bmdPageBannerNames = function () {
   if (window.bmdAdAudience === "reduced") return ["banner-leader"];
   return ["banner-leader", "banner-rect", "banner-native"];
-};
-
-window.bmdPopunderHours = function () {
-  return window.bmdAdAudience === "reduced" ? 48 : 24;
-};
-
-window.bmdPopunderAllowed = function (now) {
-  now = now || Date.now();
-  var last = 0;
-  try { last = Number(localStorage.getItem("bmd-popunder-at") || 0); } catch (e) {}
-  return !last || (now - last) >= window.bmdPopunderHours() * 3600000;
-};
-
-window.bmdMarkPopunder = function (now) {
-  try { localStorage.setItem("bmd-popunder-at", String(now || Date.now())); } catch (e) {}
-};
-
-window.bmdInterstitialAllowed = function (kind) {
-  if (window.bmdAdAudience !== "reduced") return true;
-  var key = kind === "paste" ? "bmd-paste-ads" : "bmd-add-field-ads";
-  var n = 0;
-  try { n = Number(localStorage.getItem(key) || 0); } catch (e) {}
-  n += 1;
-  try { localStorage.setItem(key, String(n)); } catch (e) {}
-  return n % 2 === 0;
 };
 
 function bmdLeaderSpec() {
@@ -130,52 +94,6 @@ window.bmdMountPageBanners = function () {
     }
   });
 };
-
-window.bmdMaybePopunder = function (now) {
-  if (!window.bmdPopunderAllowed(now)) return false;
-  window.bmdMarkPopunder(now);
-  if (window.bmdPopunderLoaded) return true;
-  window.bmdPopunderLoaded = true;
-  if (!document || !document.createElement || !document.body) return true;
-  var script = document.createElement("script");
-  script.setAttribute("data-cfasync", "false");
-  script.src = window.BMD_ADS.popunderSrc;
-  document.body.appendChild(script);
-  return true;
-};
-
-window.bmdCloseInterstitial = function () {
-  var gate = document.getElementById ? document.getElementById("gate") : null;
-  if (gate) gate.hidden = true;
-  var slot = document.getElementById ? document.getElementById("gate-slot") : null;
-  if (slot) slot.textContent = "";
-};
-
-window.bmdShowInterstitial = function (kind) {
-  var allowed = window.bmdInterstitialAllowed(kind);
-  var gate = document.getElementById ? document.getElementById("gate") : null;
-  var slot = document.getElementById ? document.getElementById("gate-slot") : null;
-  if (gate && gate.hidden === false) return false;
-  if (!allowed) return false;
-  if (!gate || !slot || !document.createElement) return false;
-  slot.textContent = "";
-  slot.appendChild(window.bmdBannerFrame(window.BMD_ADS.banners.rect));
-  gate.hidden = false;
-  var close = document.getElementById("gate-x");
-  if (close && close.focus) close.focus();
-  return true;
-};
-
-(function () {
-  if (!document || !document.getElementById) return;
-  var gate = document.getElementById("gate");
-  var close = document.getElementById("gate-x");
-  if (close) close.addEventListener("click", function () { window.bmdCloseInterstitial(); });
-  if (gate && gate.addEventListener) gate.addEventListener("click", function (e) { if (e.target === gate) window.bmdCloseInterstitial(); });
-  if (document.addEventListener) document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") window.bmdCloseInterstitial();
-  });
-})();
 
 (function () {
   var PRIMARY = "https://api.bulkmediadownloader.com";
