@@ -7,6 +7,8 @@ def register(ctx):
     TOOL = ctx['TOOL']
     _add_landers(page, platform_page, TOOL)
     LIMITS_TABLE = ctx.get('LIMITS_TABLE') or ''
+    import site_types
+    site_types.register(page, TOOL, LIMITS_TABLE)
     _add_guides(page, TOOL, LIMITS_TABLE)
     _rewrite_howtos(ctx)
 

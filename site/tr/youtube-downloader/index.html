@@ -64,8 +64,13 @@ a{color:var(--cobalt);text-underline-offset:3px}
 .langs a:hover{color:var(--ink)}
 .langs a[aria-current="true"]{color:var(--ink);font-weight:650;background:#fff;border:1px solid var(--line)}
 html[dir="rtl"] .top nav{margin-left:0;margin-right:auto}
-html[dir="rtl"] .langs{flex-direction:row-reverse}
+html[dir="rtl"] .langs{flex-direction:row;direction:rtl}
 html[dir="rtl"] .langs span{margin-right:0;margin-left:6px}
+html[dir="rtl"]{text-align:right}
+html[dir="rtl"] table.limits th,html[dir="rtl"] table.limits td{text-align:right}
+html[dir="rtl"] ol.steps,html[dir="rtl"] .prose,html[dir="rtl"] .lead,html[dir="rtl"] .hero,html[dir="rtl"] .crumbs,html[dir="rtl"] footer,html[dir="rtl"] .end,html[dir="rtl"] .note,html[dir="rtl"] .small,html[dir="rtl"] .faq,html[dir="rtl"] caption{text-align:right}
+html[dir="rtl"] .plans,html[dir="rtl"] .platforms,html[dir="rtl"] ul.related,html[dir="rtl"] footer nav{direction:rtl}
+html[dir="rtl"] .tool input,html[dir="rtl"] .tool textarea,html[dir="rtl"] .tool select{text-align:right}
 .link-icon{width:32px;height:32px;border-radius:8px}
 @media(max-width:700px){.top{flex-wrap:wrap}.top nav{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap;gap:16px;font-size:14px;white-space:nowrap;padding-bottom:4px}}
 h1,h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.15;letter-spacing:-.015em}
@@ -249,7 +254,7 @@ html.ads-fewer [data-ad="banner-rect"]{display:none !important}
 <p>Tipik bir YouTube-MP4 dönüştürücü bir adres alır ve sizi yeniden başlatır. Bu sayfa bir liste alır: başarılı dosyalar bir ZIP’e, başarısız olanlar failures.txt’ye gider. Bir satır hiçbir şey bulunamadığını söylerse yalnızca o bağlantıyı yeniden deneyin; kısa bir imza veya ağ aksaklığı olabilir.</p>
 <p>Yalnızca saklama hakkınız olan dosyaları indirin. <a href="/terms/">Şartlara</a> bakın.</p>
 
-<h2>Siteye göre indiriciler</h2><ul class="related"><li><a href="/tr/youtube-downloader/">YouTube</a></li><li><a href="/tr/instagram-downloader/">Instagram</a></li><li><a href="/tr/tiktok-downloader/">TikTok</a></li><li><a href="/tr/facebook-downloader/">Facebook</a></li><li><a href="/tr/twitter-downloader/">X</a></li><li><a href="/pinterest-downloader/">Pinterest</a></li><li><a href="/mp3-downloader/">MP3</a></li><li><a href="/how-to/youtube/">Diğer sayfalar İngilizce</a></li></ul>
+<h2>Siteye göre indiriciler</h2><ul class="related"><li><a href="/tr/youtube-downloader/">YouTube</a></li><li><a href="/tr/instagram-downloader/">Instagram</a></li><li><a href="/tr/tiktok-downloader/">TikTok</a></li><li><a href="/tr/facebook-downloader/">Facebook</a></li><li><a href="/tr/twitter-downloader/">X</a></li><li><a href="/tr/pinterest-downloader/">Pinterest</a></li><li><a href="/tr/reddit-downloader/">Reddit</a></li><li><a href="/tr/vimeo-downloader/">Vimeo</a></li><li><a href="/tr/dailymotion-downloader/">Dailymotion</a></li><li><a href="/tr/wikimedia-downloader/">Wikimedia</a></li><li><a href="/tr/imgur-downloader/">Imgur</a></li><li><a href="/tr/flickr-downloader/">Flickr</a></li><li><a href="/mp3-downloader/">MP3</a></li><li><a href="/how-to/youtube/">Daha fazla rehber</a></li></ul>
 </div>
 
 
@@ -258,8 +263,8 @@ html.ads-fewer [data-ad="banner-rect"]{display:none !important}
 <section class="end"><h2 data-i18n="end_h_plain">Paste the links. Get the files.</h2><a class="btn" data-i18n="end_btn" href="/tr/">Open the downloader</a></section>
 </main>
 <footer>
-<nav><a href="/tr/" data-i18n="nav_home">Home</a><a href="/tr/youtube-downloader/" data-i18n="nav_yt">YouTube</a><a href="/tr/instagram-downloader/" data-i18n="nav_ig">Instagram</a><a href="/tr/tiktok-downloader/" data-i18n="nav_tt">TikTok</a><a href="/tr/facebook-downloader/" data-i18n="nav_fb">Facebook</a><a href="/tr/pricing/">Fiyatlar</a><a href="/tr/instagram-downloader/">Instagram</a><a href="/tr/tiktok-downloader/">TikTok</a><a href="/tr/youtube-downloader/">YouTube</a><a href="/tr/twitter-downloader/">X</a><a href="/pinterest-downloader/">Pinterest</a><a href="/imgur-downloader/">Imgur</a><a href="/flickr-downloader/">Flickr</a><a href="/wikimedia-downloader/">Wikimedia</a><a href="/privacy/" data-i18n="nav_privacy">Privacy</a><a href="/terms/" data-i18n="nav_terms">Terms</a><a href="/refund/">Refunds</a><a href="/troubleshooting/">Help</a><button type="button" class="text-link" id="cookie-settings" data-i18n="cookie_settings">Cookie settings</button></nav>
-<p data-i18n="footer_note">Download only what you created or have permission to use. Bulk Media Downloader is not affiliated with Instagram, Meta, TikTok, YouTube, X or Facebook; their names are used only to say which links the site reads.</p>
+<nav><a href="/tr/" data-i18n="nav_home">Home</a><a href="/tr/youtube-downloader/" data-i18n="nav_yt">YouTube</a><a href="/tr/instagram-downloader/" data-i18n="nav_ig">Instagram</a><a href="/tr/tiktok-downloader/" data-i18n="nav_tt">TikTok</a><a href="/tr/facebook-downloader/" data-i18n="nav_fb">Facebook</a><a href="/tr/pricing/">Fiyatlar</a><a href="/tr/instagram-downloader/">Instagram</a><a href="/tr/tiktok-downloader/">TikTok</a><a href="/tr/youtube-downloader/">YouTube</a><a href="/tr/twitter-downloader/">X</a><a href="/tr/pinterest-downloader/">Pinterest</a><a href="/tr/imgur-downloader/">Imgur</a><a href="/tr/flickr-downloader/">Flickr</a><a href="/tr/wikimedia-downloader/">Wikimedia</a><a href="/privacy/" data-i18n="nav_privacy">Privacy</a><a href="/terms/" data-i18n="nav_terms">Terms</a><a href="/refund/">Refunds</a><a href="/troubleshooting/">Help</a><button type="button" class="text-link" id="cookie-settings" data-i18n="cookie_settings">Cookie settings</button></nav>
+<p data-i18n="footer_note">Yalnızca sizin oluşturduğunuz veya kullanma hakkınız olan dosyaları indirin. Bulk Media Downloader; Instagram, Meta, TikTok, YouTube, X, Facebook, Pinterest veya Reddit ile bağlantılı değildir; bu adlar yalnızca sitenin hangi bağlantıları okuduğunu belirtir.</p>
 </footer>
 </div>
 <div id="consent" class="consent" hidden>

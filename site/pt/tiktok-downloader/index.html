@@ -64,8 +64,13 @@ a{color:var(--cobalt);text-underline-offset:3px}
 .langs a:hover{color:var(--ink)}
 .langs a[aria-current="true"]{color:var(--ink);font-weight:650;background:#fff;border:1px solid var(--line)}
 html[dir="rtl"] .top nav{margin-left:0;margin-right:auto}
-html[dir="rtl"] .langs{flex-direction:row-reverse}
+html[dir="rtl"] .langs{flex-direction:row;direction:rtl}
 html[dir="rtl"] .langs span{margin-right:0;margin-left:6px}
+html[dir="rtl"]{text-align:right}
+html[dir="rtl"] table.limits th,html[dir="rtl"] table.limits td{text-align:right}
+html[dir="rtl"] ol.steps,html[dir="rtl"] .prose,html[dir="rtl"] .lead,html[dir="rtl"] .hero,html[dir="rtl"] .crumbs,html[dir="rtl"] footer,html[dir="rtl"] .end,html[dir="rtl"] .note,html[dir="rtl"] .small,html[dir="rtl"] .faq,html[dir="rtl"] caption{text-align:right}
+html[dir="rtl"] .plans,html[dir="rtl"] .platforms,html[dir="rtl"] ul.related,html[dir="rtl"] footer nav{direction:rtl}
+html[dir="rtl"] .tool input,html[dir="rtl"] .tool textarea,html[dir="rtl"] .tool select{text-align:right}
 .link-icon{width:32px;height:32px;border-radius:8px}
 @media(max-width:700px){.top{flex-wrap:wrap}.top nav{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap;gap:16px;font-size:14px;white-space:nowrap;padding-bottom:4px}}
 h1,h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.15;letter-spacing:-.015em}
@@ -248,7 +253,7 @@ html.ads-fewer [data-ad="banner-rect"]{display:none !important}
 <h2>O que esta página não faz</h2>
 <p>Não inicia sessão, não baixa Stories e não abre contas privadas. Se um vídeo foi apagado ou ficou privado, a linha mostra o motivo e o resto do lote segue. Baixe apenas o que você tem o direito de guardar. Veja os <a href="/terms/">termos</a>.</p>
 
-<h2>Downloaders por site</h2><ul class="related"><li><a href="/pt/youtube-downloader/">YouTube</a></li><li><a href="/pt/instagram-downloader/">Instagram</a></li><li><a href="/pt/tiktok-downloader/">TikTok</a></li><li><a href="/pt/facebook-downloader/">Facebook</a></li><li><a href="/pt/twitter-downloader/">X</a></li><li><a href="/pinterest-downloader/">Pinterest</a></li><li><a href="/mp3-downloader/">MP3</a></li><li><a href="/how-to/youtube/">Mais páginas em inglês</a></li></ul>
+<h2>Downloaders por site</h2><ul class="related"><li><a href="/pt/youtube-downloader/">YouTube</a></li><li><a href="/pt/instagram-downloader/">Instagram</a></li><li><a href="/pt/tiktok-downloader/">TikTok</a></li><li><a href="/pt/facebook-downloader/">Facebook</a></li><li><a href="/pt/twitter-downloader/">X</a></li><li><a href="/pt/pinterest-downloader/">Pinterest</a></li><li><a href="/pt/reddit-downloader/">Reddit</a></li><li><a href="/pt/vimeo-downloader/">Vimeo</a></li><li><a href="/pt/dailymotion-downloader/">Dailymotion</a></li><li><a href="/pt/wikimedia-downloader/">Wikimedia</a></li><li><a href="/pt/imgur-downloader/">Imgur</a></li><li><a href="/pt/flickr-downloader/">Flickr</a></li><li><a href="/mp3-downloader/">MP3</a></li><li><a href="/how-to/youtube/">Mais guias</a></li></ul>
 </div>
 
 
@@ -257,8 +262,8 @@ html.ads-fewer [data-ad="banner-rect"]{display:none !important}
 <section class="end"><h2 data-i18n="end_h_plain">Paste the links. Get the files.</h2><a class="btn" data-i18n="end_btn" href="/pt/">Open the downloader</a></section>
 </main>
 <footer>
-<nav><a href="/pt/" data-i18n="nav_home">Home</a><a href="/pt/youtube-downloader/" data-i18n="nav_yt">YouTube</a><a href="/pt/instagram-downloader/" data-i18n="nav_ig">Instagram</a><a href="/pt/tiktok-downloader/" data-i18n="nav_tt">TikTok</a><a href="/pt/facebook-downloader/" data-i18n="nav_fb">Facebook</a><a href="/pt/pricing/">Preços</a><a href="/pt/instagram-downloader/">Instagram</a><a href="/pt/tiktok-downloader/">TikTok</a><a href="/pt/youtube-downloader/">YouTube</a><a href="/pt/twitter-downloader/">X</a><a href="/pinterest-downloader/">Pinterest</a><a href="/imgur-downloader/">Imgur</a><a href="/flickr-downloader/">Flickr</a><a href="/wikimedia-downloader/">Wikimedia</a><a href="/privacy/" data-i18n="nav_privacy">Privacy</a><a href="/terms/" data-i18n="nav_terms">Terms</a><a href="/refund/">Refunds</a><a href="/troubleshooting/">Help</a><button type="button" class="text-link" id="cookie-settings" data-i18n="cookie_settings">Cookie settings</button></nav>
-<p data-i18n="footer_note">Download only what you created or have permission to use. Bulk Media Downloader is not affiliated with Instagram, Meta, TikTok, YouTube, X or Facebook; their names are used only to say which links the site reads.</p>
+<nav><a href="/pt/" data-i18n="nav_home">Home</a><a href="/pt/youtube-downloader/" data-i18n="nav_yt">YouTube</a><a href="/pt/instagram-downloader/" data-i18n="nav_ig">Instagram</a><a href="/pt/tiktok-downloader/" data-i18n="nav_tt">TikTok</a><a href="/pt/facebook-downloader/" data-i18n="nav_fb">Facebook</a><a href="/pt/pricing/">Preços</a><a href="/pt/instagram-downloader/">Instagram</a><a href="/pt/tiktok-downloader/">TikTok</a><a href="/pt/youtube-downloader/">YouTube</a><a href="/pt/twitter-downloader/">X</a><a href="/pt/pinterest-downloader/">Pinterest</a><a href="/pt/imgur-downloader/">Imgur</a><a href="/pt/flickr-downloader/">Flickr</a><a href="/pt/wikimedia-downloader/">Wikimedia</a><a href="/privacy/" data-i18n="nav_privacy">Privacy</a><a href="/terms/" data-i18n="nav_terms">Terms</a><a href="/refund/">Refunds</a><a href="/troubleshooting/">Help</a><button type="button" class="text-link" id="cookie-settings" data-i18n="cookie_settings">Cookie settings</button></nav>
+<p data-i18n="footer_note">Baixe apenas o que você criou ou tem permissão para usar. O Bulk Media Downloader não é afiliado ao Instagram, Meta, TikTok, YouTube, X, Facebook, Pinterest ou Reddit; os nomes só indicam quais links o site lê.</p>
 </footer>
 </div>
 <div id="consent" class="consent" hidden>
