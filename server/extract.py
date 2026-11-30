@@ -12,7 +12,7 @@ Extraction itself runs from this machine's address, so a site can still block it
 The caller retries that lookup through a proxy only after a block. The proxy is
 not used for the media bytes when the CDN address works on its own.
 """
-import os, subprocess, sys
+import os, subprocess, sys, time
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
@@ -127,6 +127,24 @@ def _gated(error):
     text = str(error or '').lower().replace('\u2019', "'").replace('\u2018', "'")
     return ('certain audiences' in text or "isn't available to everyone" in text
             or 'not available to everyone' in text or 'empty media response' in text)
+
+
+def bad_request(error):
+    """Instagram answers a flagged lookup with a bare HTTP 400. It often passes on a retry or another address."""
+    text = str(error or '').lower()
+    return 'http error 400' in text or '400: bad request' in text
+
+
+RETRY_400_SECONDS = 2.0
+VIDEO_EXTS = ('mp4', 'm4v', 'mov', 'webm', 'mkv')
+
+
+def _still(info):
+    """True for a picture-only result. A chosen mp4 with unknown codecs is still a video."""
+    if str(info.get('ext') or '').lower() in VIDEO_EXTS and _http_url(info):
+        return False
+    return (info.get('vcodec') in ('png', 'webp', 'gif', 'mjpeg', 'none', None)
+            and (info.get('duration') or 0) < 1 and info.get('acodec') in (None, 'none', ''))
 
 
 def _http_url(entry):
@@ -250,8 +268,7 @@ def video_choice(url, quality, proxy=None, match_filter=None, cookies=None):
         requested = [entry for entry in (info.get('requested_formats') or []) if entry]
         if len(requested) > 1 or quality == 'audio':
             return title, [], True, _choice_meta(info, requested or [info])
-        if (info.get('vcodec') in ('png', 'webp', 'gif', 'mjpeg', 'none', None)
-                and (info.get('duration') or 0) < 1 and info.get('acodec') in (None, 'none', '')):
+        if _still(info):
             return title, [], False, _choice_meta(info, [])
         record = _media_record(ydl, info)
         if not record and item['platform'] == 'instagram':
@@ -293,16 +310,23 @@ def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
             return result[0], result[1], result[2], result[3] or {}
         return result[0], result[1], result[2], {}
 
-    try:
-        title, medias, needs_server, meta = _take(video_choice(url, quality, proxy, match_filter, cookies=None))
-    except Exception as error:
-        video_error = error
-        needs_server = False
-        medias = []
-    # Anonymous first. Cookies are used only when that pass is gated, or when it
-    # returns no media (Instagram often does this instead of raising).
+    for attempt in range(2):
+        try:
+            title, medias, needs_server, meta = _take(video_choice(url, quality, proxy, match_filter, cookies=None))
+            video_error = None
+            break
+        except Exception as error:
+            video_error = error
+            needs_server = False
+            medias = []
+            # One short anonymous retry for Instagram's bare 400 before the account is used.
+            if attempt or not bad_request(error):
+                break
+            time.sleep(RETRY_400_SECONDS)
+    # Anonymous first. Cookies are used only when that pass is gated or answered 400,
+    # or when it returns no media (Instagram often does this instead of raising).
     if cookies and (
-        (video_error and _gated(video_error))
+        (video_error and (_gated(video_error) or bad_request(video_error)))
         or (not video_error and not medias and not needs_server)
     ):
         try:
