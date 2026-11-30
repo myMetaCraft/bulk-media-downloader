@@ -4265,4 +4265,824 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                         'del file.'),
                                        ('Posso mescolare link di Flickr o Imgur?',
                                         'Sì. Lascia Auto, così ogni tipo di file resta corretto, in un solo '
+                                        'ZIP.')]}},
+ 'id': {'/how-to/youtube/': {'title': 'Mengunduh banyak video YouTube sekaligus',
+                             'desc': 'Unduh banyak video atau Shorts YouTube publik sekaligus. Hingga 33 tautan, '
+                                     'jaringan campuran, dan satu ZIP.',
+                             'h1': 'Mengunduh banyak video YouTube sekaligus',
+                             'lead': 'Situs ini adalah pengunduh massal untuk YouTube: Anda menempelkan daftar '
+                                     'video atau Shorts publik, hingga 33 tautan, dan menyimpan satu ZIP. '
+                                     'Instagram, TikTok, atau jaringan lain boleh ada dalam pekerjaan yang sama. '
+                                     'Ini bukan konverter satu tautan dan bukan situs khusus TikTok.',
+                             'crumb': 'YouTube',
+                             'tool': True,
+                             'howto': [('Salin setiap tautan YouTube',
+                                        'Salin alamat watch, youtu.be, atau Shorts untuk setiap video publik. '
+                                        'Tautan playlist hanya menyimpan video itu.'),
+                                       ('Susun daftar',
+                                        'Tempel hingga 33 tautan di pengunduh YouTube atau di beranda. Jaringan '
+                                        'lain yang didukung boleh disertakan.'),
+                                       ('Unduh satu ZIP',
+                                        'Pilih Otomatis, MP4, atau MP3. Ketuk Unduh dan biarkan tab terbuka sampai '
+                                        'peramban menyimpan ZIP.')],
+                             'sections': [['Tautan YouTube mana yang boleh Anda tempel',
+                                           'Salin tautan ke video publik. Yang berfungsi adalah '
+                                           'youtube.com/watch?v=…, bentuk singkat youtu.be/…, dan '
+                                           'youtube.com/shorts/…. Video horizontal biasa dan Shorts vertikal boleh '
+                                           'ada dalam daftar yang sama. Tautan sisipan youtube-nocookie.com yang '
+                                           'mengarah ke video publik juga diterima.',
+                                           'Tautan yang membuka playlist, saluran, atau beranda YouTube bukan satu '
+                                           'berkas. Jika alamatnya adalah video di dalam playlist (masih punya ID '
+                                           'watch?v=), hanya video itu yang disimpan, bukan sisanya. Untuk '
+                                           'beberapa video dari satu playlist, salin setiap tautan ke baris '
+                                           'sendiri, hingga 33 di versi gratis.',
+                                           'Situs ini tidak pernah masuk ke Google. Video pribadi, video anggota, '
+                                           'film yang dibeli, dan video batasan usia yang meminta “Masuk untuk '
+                                           'mengonfirmasi usia” tidak bisa disimpan. Siaran langsung yang belum '
+                                           'selesai atau video yang dihapus pengunggah gagal hanya di baris itu.'],
+                                          ['Susun daftar, jangan mengulang unduhan',
+                                           'Buka <a href="/youtube-downloader/">pengunduh YouTube</a> atau <a '
+                                           'href="/">beranda</a>. Tempel tautan pertama di kolom pertama. Ketuk '
+                                           'Tambah tautan untuk setiap alamat berikutnya, atau tempel satu blok ke '
+                                           'satu kolom — blok itu membagi diri menjadi baris. Versi gratis '
+                                           'memungkinkan 33 baris dalam satu pekerjaan. Lalu ketuk Unduh sekali '
+                                           'dan biarkan tab terbuka sampai peramban menyimpan ZIP.',
+                                           'Itulah arti pengunduh massal. Halaman “YouTube ke MP4” yang biasa '
+                                           'menerima satu alamat, memberi satu berkas, lalu meminta Anda mulai '
+                                           'lagi dari awal.'],
+                                          ['Kualitas, durasi, dan Shorts',
+                                           'Di versi gratis, video berhenti di 720p. Batas berlaku pada sisi yang '
+                                           'lebih pendek, jadi video horizontal bisa 1280×720 dan Short vertikal '
+                                           '720×1280. Premium memungkinkan hingga 1080p. Situs ini lebih memilih '
+                                           'berkas MP4 biasa jika YouTube menyediakannya.',
+                                           'Unduhan gratis berhenti sekitar 10 menit (600 detik). Premium '
+                                           'memungkinkan sekitar 60 menit. Video yang lebih panjang ditolak di '
+                                           'baris itu; sisa daftar tetap selesai. Dari satu alamat Anda dapat '
+                                           'memulai sekitar 120 tautan per jam. Premium berharga US$28 per bulan '
+                                           'atau US$120 per tahun dan mencakup 100 tautan per pekerjaan serta 500 '
+                                           'tautan per bulan kalender untuk akun yang masuk.'],
+                                          ['Mencampur YouTube dengan jaringan lain',
+                                           'Anda dapat menggabungkan tautan YouTube dalam pekerjaan yang sama '
+                                           'dengan Reel Instagram publik, video TikTok, Facebook, kiriman X, klip '
+                                           'Reddit, Vimeo, Dailymotion, atau gambar dari Imgur, Flickr, atau '
+                                           'Wikimedia. Otomatis merapikan setiap item ke format yang masuk akal: '
+                                           'YouTube sebagai MP4, foto sebagai gambar. ZIP tetap tiba di peramban. '
+                                           'ZIP campuran ini adalah perbedaan utama dibanding alat khusus YouTube '
+                                           'atau khusus TikTok.'],
+                                          ['Jika satu baris YouTube gagal',
+                                           'Baca pesan di baris itu. Pesan itu juga disalin ke failures.txt di '
+                                           'dalam ZIP. Kasus umum: video bersifat pribadi atau dibatasi usia; '
+                                           'lebih panjang dari paket Anda; YouTube meminta konfirmasi bahwa Anda '
+                                           'bukan bot (tunggu lalu coba tautan itu lagi); atau tidak ada berkas '
+                                           'publik yang ditemukan (coba sekali lagi — gangguan singkat bisa '
+                                           'terjadi). Baris yang gagal tidak membatalkan tautan lain.',
+                                           'Lihat juga: <a href="/youtube-downloader/">pengunduh YouTube</a>, <a '
+                                           'href="/youtube-shorts-downloader/">Shorts</a>, <a '
+                                           'href="/troubleshooting/">kesalahan unduhan</a>, <a '
+                                           'href="/limits/">batas</a>.']],
+                             'faq': [('Apakah tautan playlist mengunduh setiap video?',
+                                      'Tidak. Jika tautannya adalah video dalam playlist, hanya video itu yang '
+                                      'disimpan. Salin setiap video yang Anda inginkan, hingga 33 di versi '
+                                      'gratis.'),
+                                     ('Apakah Shorts disimpan dalam 720p?',
+                                      'Ya, hingga 720×1280 di versi gratis, karena batas ada di sisi yang lebih '
+                                      'pendek. Premium memungkinkan hingga 1080p.'),
+                                     ('Bolehkah saya mencampur tautan TikTok atau Instagram dengan YouTube?',
+                                      'Ya. Pekerjaan campuran tetap menghasilkan satu ZIP.'),
+                                     ('Mengapa satu video gagal, yang lain tidak?',
+                                      'Setiap tautan ditangani sendiri. Baca baris itu dan failures.txt. Penyebab '
+                                      'umum adalah video pribadi, dibatasi usia, atau terlalu panjang.')]},
+        '/how-to/instagram/': {'title': 'Mengunduh banyak Reel Instagram sekaligus',
+                               'desc': 'Unduh banyak Reel, video, foto, dan karousel Instagram publik sekaligus. '
+                                       'Hingga 33 tautan, jaringan campuran, dan satu ZIP.',
+                               'h1': 'Mengunduh banyak Reel Instagram sekaligus',
+                               'lead': 'Situs ini menyimpan Reel, video, foto, dan karousel Instagram publik dalam '
+                                       'satu pekerjaan: hingga 33 tautan dan satu ZIP. YouTube, TikTok, atau '
+                                       'jaringan lain boleh ada dalam daftar yang sama. Situs ini tidak masuk, '
+                                       'jadi Stories, Sorotan, atau akun pribadi tidak diunduh.',
+                               'crumb': 'Instagram',
+                               'tool': True,
+                               'howto': [('Salin setiap kiriman publik',
+                                          'Di aplikasi, ketuk pesawat kertas atau tiga titik, lalu pilih Salin '
+                                          'tautan. Di komputer, salin alamat instagram.com.'),
+                                         ('Susun daftar',
+                                          'Tempel hingga 33 tautan di pengunduh Instagram atau di beranda. '
+                                          'Jaringan lain boleh disertakan.'),
+                                         ('Unduh satu ZIP',
+                                          'Biarkan Otomatis. Ketuk Unduh dan biarkan tab terbuka sampai peramban '
+                                          'menyimpan ZIP.')],
+                               'sections': [['Tautan Instagram mana yang berfungsi',
+                                             'Salin tautan ke kiriman atau Reel publik. Alamat instagram.com '
+                                             'lengkap dan tautan singkat dari menu Bagikan berlaku. Profil, tagar, '
+                                             'atau tab tanda bukan berkas: situs ini tidak menelusuri akun untuk '
+                                             'menyusun daftar bagi Anda.',
+                                             'Karousel disimpan sebagai satu berkas per slide, berurutan. Slide '
+                                             'video disimpan sebagai MP4 di samping foto. Stories dan Sorotan '
+                                             'tidak didukung, karena situs ini tidak masuk ke Instagram.'],
+                                            ['Reel, foto, dan karousel dalam satu daftar',
+                                             'Anda dapat mencampur Reel, kiriman video, foto, dan karousel dalam '
+                                             'pekerjaan yang sama. Otomatis merapikan Reel dan video sebagai MP4 '
+                                             'serta foto sebagai gambar. Jika Anda memilih Audio (MP3), suara '
+                                             'video diekstrak pada 192 kbps dan foto dilewati; gunakan Otomatis '
+                                             'jika daftar juga berisi gambar.',
+                                             'Buka <a href="/instagram-downloader/">pengunduh Instagram</a> atau '
+                                             '<a href="/">beranda</a>, tempel tautan, dan ketuk Unduh sekali.'],
+                                            ['Mengapa daftar penting di Instagram',
+                                             'Sebagian besar alat Instagram menerima satu tautan dan mengembalikan '
+                                             'satu berkas. Untuk dua puluh Reel dan beberapa foto, Anda akan '
+                                             'mengulang langkah yang sama. Di sini tugasnya adalah daftar: hingga '
+                                             '33 baris di versi gratis, satu ZIP, dan baris yang gagal tidak '
+                                             'membatalkan sisanya.'],
+                                            ['Mencampur Instagram dengan jaringan lain',
+                                             'Dalam pekerjaan yang sama Anda dapat menambahkan video YouTube, '
+                                             'TikTok, Facebook, atau jaringan lain yang didukung. Otomatis '
+                                             'mempertahankan setiap jenis berkas. ZIP campuran seperti itu tidak '
+                                             'bisa diberikan pengunduh khusus Instagram.'],
+                                            ['Di telepon dan di komputer',
+                                             'Di aplikasi, buka kiriman publik, ketuk pesawat kertas atau tiga '
+                                             'titik, dan pilih Salin tautan. Di komputer, buka kiriman di '
+                                             'instagram.com dan salin bilah alamat. Jika Instagram meminta masuk '
+                                             'sebelum menampilkannya, situs ini juga tidak dapat membuka kiriman '
+                                             'itu: periksa tautan di jendela pribadi tanpa akun.'],
+                                            ['Pekerjaan campuran yang realistis',
+                                             'Contoh: sepuluh Reel, lima karousel, beberapa Shorts YouTube, dan '
+                                             'dua TikTok, hingga 33 secara keseluruhan. Otomatis menyimpan setiap '
+                                             'Reel sebagai MP4, setiap slide karousel sebagai berkas, dan video '
+                                             'jaringan lain sebagai video. Jika Instagram memperlambat beberapa '
+                                             'baris, coba lagi hanya baris itu, bukan seluruh daftar.'],
+                                            ['Yang tidak perlu diharapkan',
+                                             'Situs ini tidak masuk, tidak mengunduh Stories atau Sorotan, dan '
+                                             'tidak mengubah profil menjadi daftar semua kiriman. Jika Instagram '
+                                             'memperlambat permintaan (“Situs sedang membatasi unduhan saat ini”), '
+                                             'tunggu beberapa menit dan coba lagi hanya baris yang gagal; jangan '
+                                             'kirim ulang seluruh pekerjaan, atau Anda juga akan mencapai batas '
+                                             'per jam.',
+                                             'Lihat juga: <a href="/instagram-downloader/">pengunduh '
+                                             'Instagram</a>, <a href="/instagram-reels-downloader/">Reel</a>, <a '
+                                             'href="/troubleshooting/">kesalahan unduhan</a>.']],
+                               'faq': [('Bisakah saya mengunduh Stories atau Sorotan?',
+                                        'Tidak. Situs ini tidak masuk ke Instagram, jadi keduanya dilewati.'),
+                                       ('Mengapa Instagram gagal setelah beberapa Reel?',
+                                        'Instagram kadang memperlambat alamat pusat data. Tunggu beberapa menit '
+                                        'dan coba lagi hanya baris yang gagal.'),
+                                       ('Apakah karousel didukung?',
+                                        'Ya. Setiap slide disimpan sebagai berkas sendiri, berurutan.'),
+                                       ('Bolehkah saya mencampur tautan YouTube dengan Reel?',
+                                        'Ya. Pekerjaan campuran didukung dan tetap menghasilkan satu ZIP.')]},
+        '/how-to/tiktok/': {'title': 'Mengunduh banyak video TikTok sekaligus',
+                            'desc': 'Unduh banyak video TikTok publik sekaligus, hingga 33 tautan dan satu ZIP. '
+                                    'Tanpa tanda air jika TikTok menyediakan berkas itu.',
+                            'h1': 'Mengunduh banyak video TikTok sekaligus',
+                            'lead': 'Situs ini menyimpan banyak video TikTok publik sekaligus, hingga 33 tautan, '
+                                    'dalam satu ZIP. Berkas biasanya tiba tanpa tanda air jika TikTok menyediakan '
+                                    'versi itu. YouTube atau Instagram boleh ada dalam pekerjaan yang sama. Ini '
+                                    'bukan situs khusus TikTok.',
+                            'crumb': 'TikTok',
+                            'tool': True,
+                            'howto': [('Salin setiap video publik',
+                                       'Di aplikasi, ketuk Bagikan lalu Salin tautan. Tautan singkat vm.tiktok.com '
+                                       'juga berlaku.'),
+                                      ('Susun daftar',
+                                       'Tempel hingga 33 tautan di pengunduh TikTok atau di beranda. Jaringan lain '
+                                       'boleh disertakan.'),
+                                      ('Unduh satu ZIP',
+                                       'Pilih Otomatis atau MP3. Ketuk Unduh dan biarkan tab terbuka sampai '
+                                       'peramban menyimpan ZIP.')],
+                            'sections': [['Menyalin tautan TikTok publik',
+                                          'Di aplikasi, buka video publik, ketuk Bagikan, lalu Salin tautan. '
+                                          'Tautan singkat vm.tiktok.com dari menu itu berlaku. Di komputer, buka '
+                                          'video di tiktok.com dan salin bilah alamat. Jika TikTok meminta masuk '
+                                          'sebelum pemutaran, pengunduh ini juga tidak dapat membukanya.'],
+                                         ['Banyak TikTok, satu ketukan Unduh',
+                                          'Buka <a href="/tiktok-downloader/">pengunduh TikTok</a> atau <a '
+                                          'href="/">beranda</a>, tempel hingga 33 tautan, dan ketuk Unduh sekali. '
+                                          'Situs khusus TikTok akan membuat Anda mengulang langkah yang sama untuk '
+                                          'setiap alamat. Di sini tugasnya adalah daftar, dan baris yang gagal '
+                                          'tidak membatalkan sisanya.'],
+                                         ['Foto, MP3, dan pekerjaan campuran',
+                                          'Tayangan slide foto publik disimpan sebagai gambar, satu berkas per '
+                                          'slide, jika Anda membiarkan Otomatis. Audio (MP3) mengekstrak suara '
+                                          'video pada 192 kbps dan melewati foto; lihat juga <a '
+                                          'href="/tiktok-to-mp3/">TikTok ke MP3</a>. Anda dapat menambahkan '
+                                          'YouTube, Instagram, atau jaringan lain ke ZIP yang sama. Otomatis '
+                                          'mempertahankan setiap jenis berkas.'],
+                                         ['Batas dan kesalahan',
+                                          'Di versi gratis: 33 tautan, video hingga 720p, dan sekitar 10 menit. '
+                                          'Premium (US$28 per bulan atau US$120 per tahun) memungkinkan 100 '
+                                          'tautan, 1080p, dan sekitar 60 menit, dengan 500 tautan per bulan '
+                                          'kalender untuk akun yang masuk. Stories TikTok tidak didukung. Baris '
+                                          'yang gagal masuk ke failures.txt; sisanya selesai. Jika video tidak '
+                                          'tersedia tanpa masuk, baris itu gagal. Coba lagi hanya tautan itu '
+                                          'setelah memeriksanya di jendela pribadi.'],
+                                         ['Di telepon dan di komputer',
+                                          'Di telepon, gunakan Bagikan dan Salin tautan. Di komputer, salin alamat '
+                                          'tiktok.com. Tidak perlu ekstensi. Biarkan tab terbuka sampai peramban '
+                                          'menyimpan ZIP; di iPhone, lihat di File.'],
+                                         ['Pekerjaan campuran yang realistis',
+                                          'Contoh: lima belas TikTok, lima Reel, dan beberapa Shorts, hingga 33 '
+                                          'secara keseluruhan. Otomatis menyimpan setiap video sebagai MP4 dan '
+                                          'tayangan slide foto sebagai gambar. ZIP tiba di peramban; jika TikTok '
+                                          'melewati satu baris, coba lagi hanya baris itu.'],
+                                         ['Yang tidak perlu diharapkan',
+                                          'Situs ini bukan situs khusus TikTok dan tidak masuk, jadi tidak membuka '
+                                          'video pribadi atau Stories. Tanda air hilang jika TikTok menyediakan '
+                                          'berkas tanpa tanda air; kami tidak dapat menjamin itu untuk setiap '
+                                          'video. Unduh hanya apa yang boleh Anda simpan.',
+                                          'Lihat juga: <a href="/tiktok-downloader/">pengunduh TikTok</a>, <a '
+                                          'href="/tiktok-to-mp3/">TikTok ke MP3</a>, <a '
+                                          'href="/compare-downloaders/">bandingkan pengunduh</a>, <a '
+                                          'href="/troubleshooting/">kesalahan unduhan</a>.']],
+                            'faq': [('Apakah ini situs khusus TikTok?',
+                                     'Tidak. TikTok adalah salah satu dari dua belas jaringan yang '
+                                     'didokumentasikan, dan Anda dapat mencampurnya dalam satu pekerjaan.'),
+                                    ('Apakah tanda air dihapus?',
+                                     'Biasanya ya, jika TikTok menyediakan berkas itu tanpa tanda air. Hal ini '
+                                     'tidak dijamin untuk setiap video.'),
+                                    ('Bisakah saya mengunduh Stories TikTok?',
+                                     'Tidak. Situs ini tidak masuk, jadi Stories dilewati.'),
+                                    ('Bisakah saya menyimpan banyak TikTok sebagai MP3 sekaligus?',
+                                     'Ya. Pilih Audio (MP3); suara disimpan pada 192 kbps, hingga 33 tautan di '
+                                     'versi gratis.')]},
+        '/how-to/facebook/': {'title': 'Mengunduh banyak video Facebook sekaligus',
+                              'desc': 'Unduh banyak video atau foto Facebook publik sekaligus. Hingga 33 tautan, '
+                                      'jaringan campuran, dan satu ZIP.',
+                              'h1': 'Mengunduh banyak video Facebook sekaligus',
+                              'lead': 'Situs ini menyimpan video dan foto Facebook publik dalam satu pekerjaan: '
+                                      'hingga 33 tautan dan satu ZIP. Untuk setiap video hanya satu berkas yang '
+                                      'disimpan, dalam HD jika Facebook menyediakannya. Instagram atau YouTube '
+                                      'boleh ada dalam daftar yang sama. Situs ini tidak masuk.',
+                              'crumb': 'Facebook',
+                              'tool': True,
+                              'howto': [('Salin setiap kiriman publik',
+                                         'Buka kiriman publik dan salin tautannya (Bagikan dan Salin tautan, atau '
+                                         'bilah alamat: facebook.com atau fb.watch).'),
+                                        ('Tambahkan hingga 33 tautan',
+                                         'Tempel di pengunduh Facebook atau di beranda. Jaringan lain boleh '
+                                         'disertakan.'),
+                                        ('Unduh satu ZIP',
+                                         'Biarkan Otomatis. Ketuk Unduh dan biarkan tab terbuka sampai peramban '
+                                         'menyimpan ZIP.')],
+                              'sections': [['Menyalin tautan Facebook publik',
+                                            'Buka video atau foto publik dan salin tautannya. Alamat facebook.com '
+                                            'dan tautan singkat fb.watch berlaku. Periksa tautan di jendela '
+                                            'pribadi: jika Facebook meminta masuk, situs ini juga tidak dapat '
+                                            'membukanya. Kiriman hanya untuk teman atau di grup tertutup '
+                                            'dilewati.'],
+                                           ['Satu berkas per video, dalam satu pekerjaan',
+                                            'Untuk setiap video publik hanya satu berkas yang disimpan: yang '
+                                            'terbaik yang Facebook tawarkan ke publik, dalam HD jika ada. Anda '
+                                            'tidak menerima salinan SD dan HD dari video yang sama. Foto publik '
+                                            'disimpan sebagai gambar jika Anda membiarkan Otomatis.',
+                                            'Buka <a href="/facebook-downloader/">pengunduh Facebook</a> atau <a '
+                                            'href="/">beranda</a>, tempel hingga 33 tautan, dan ketuk Unduh '
+                                            'sekali.'],
+                                           ['Mengapa daftar masuk akal',
+                                            'Alat satu tautan akan membuat Anda mengulang langkah yang sama untuk '
+                                            'setiap kiriman. Di sini Anda menyusun daftar sekali, mencampur '
+                                            'jaringan jika ingin, dan menerima satu ZIP. Baris yang gagal dicatat; '
+                                            'sisanya selesai.'],
+                                           ['Batas dan kesalahan umum',
+                                            'Berlaku batas situs ini: 33 tautan dan 720p di versi gratis, 100 dan '
+                                            '1080p dengan Premium, sekitar 10 atau 60 menit, sekitar 120 tautan '
+                                            'per jam, dan 500 per bulan untuk akun yang masuk. Baris Facebook '
+                                            'sering gagal karena kiriman hanya untuk teman, ada di grup tertutup, '
+                                            'atau meminta masuk. Periksa itu di jendela pribadi sebelum mencoba '
+                                            'lagi.'],
+                                           ['Di telepon dan di komputer',
+                                            'Di aplikasi, gunakan Bagikan dan Salin tautan. Di komputer, salin '
+                                            'bilah alamat. Jangan memasang ekstensi. Biarkan tab terbuka sampai '
+                                            'ZIP tersimpan.'],
+                                           ['Pekerjaan campuran yang realistis',
+                                            'Contoh: delapan video Facebook publik, beberapa foto, beberapa Reel, '
+                                            'dan dua video YouTube. Otomatis merapikan setiap video sebagai satu '
+                                            'MP4 (berkas publik terbaik) dan foto sebagai gambar, dalam satu ZIP.'],
+                                           ['Yang tidak perlu diharapkan',
+                                            'Situs ini tidak masuk ke Facebook, tidak membuka kiriman hanya untuk '
+                                            'teman atau grup, dan tidak menyerahkan berkas SD dan HD dari video '
+                                            'yang sama. Profil pribadi dilewati. Unduh hanya apa yang boleh Anda '
+                                            'simpan.'],
+                                           ['Jika satu baris gagal, dan apa isi ZIP',
+                                            'Jika kiriman publik tetapi tetap gagal, tunggu beberapa menit dan '
+                                            'coba lagi hanya alamat itu; sisanya mungkin sudah ada di ZIP pertama. '
+                                            'failures.txt mencantumkan alamat yang tidak berhasil.',
+                                            'ZIP berisi satu MP4 per video publik (berkas terbaik, HD jika ada) '
+                                            'dan satu gambar per foto publik. Salinan kedua yang lebih buruk, '
+                                            'komentar, dan profil orang itu tidak disertakan.',
+                                            'Lihat juga: <a href="/facebook-downloader/">pengunduh Facebook</a>, '
+                                            '<a href="/facebook-photo-downloader/">foto Facebook</a>, <a '
+                                            'href="/troubleshooting/">kesalahan unduhan</a>, <a '
+                                            'href="/limits/">batas</a>.']],
+                              'faq': [('Apakah saya mendapat SD dan HD bersama?',
+                                       'Tidak. Hanya berkas publik terbaik yang disimpan, dalam HD jika Facebook '
+                                       'menyediakannya.'),
+                                      ('Bisakah saya mengunduh video pribadi?',
+                                       'Tidak. Situs ini tidak masuk ke Facebook.'),
+                                      ('Bolehkah saya mencampur tautan Instagram atau YouTube?',
+                                       'Ya. Pekerjaan campuran didukung dan tetap menghasilkan satu ZIP.'),
+                                      ('Bagaimana dengan foto Facebook?',
+                                       'Kiriman foto publik disimpan sebagai gambar jika Anda membiarkan '
+                                       'Otomatis.')]},
+        '/how-to/x/': {'title': 'Mengunduh banyak video X sekaligus',
+                       'desc': 'Unduh banyak video dan gambar X (Twitter) publik sekaligus. Hingga 33 tautan, '
+                               'jaringan campuran, dan satu ZIP.',
+                       'h1': 'Mengunduh banyak video X sekaligus',
+                       'lead': 'Situs ini menyimpan video dan gambar X (Twitter) publik dalam satu pekerjaan: '
+                               'hingga 33 tautan dan satu ZIP. Alamat x.com dan twitter.com berlaku. TikTok atau '
+                               'YouTube boleh ada dalam daftar yang sama. Situs ini tidak masuk.',
+                       'crumb': 'X',
+                       'tool': True,
+                       'howto': [('Salin setiap status publik',
+                                  'Di aplikasi, ketuk Bagikan lalu Salin tautan, atau salin alamat x.com atau '
+                                  'twitter.com.'),
+                                 ('Susun daftar',
+                                  'Tempel hingga 33 tautan di pengunduh X atau di beranda. Jaringan lain boleh '
+                                  'disertakan.'),
+                                 ('Unduh satu ZIP',
+                                  'Biarkan Otomatis. Ketuk Unduh dan biarkan tab terbuka sampai peramban menyimpan '
+                                  'ZIP.')],
+                       'sections': [['Menyalin kiriman publik',
+                                     'Di aplikasi X, buka kiriman publik, ketuk Bagikan, lalu Salin tautan. Di '
+                                     'komputer, salin alamat status di x.com atau twitter.com. Kedua domain '
+                                     'berlaku. Jika peramban tanpa masuk tidak dapat membuka kiriman, pengunduh '
+                                     'ini juga tidak dapat membukanya.'],
+                                    ['Daftar kiriman, satu ZIP',
+                                     'Buka <a href="/twitter-downloader/">pengunduh X</a> atau <a '
+                                     'href="/">beranda</a>, tambahkan hingga 33 tautan, dan ketuk Unduh sekali. '
+                                     'Jika satu kiriman punya beberapa gambar, masing-masing disimpan sebagai '
+                                     'berkas sendiri. Utas atau profil tidak ditelusuri seluruhnya: salin setiap '
+                                     'status yang Anda inginkan.'],
+                                    ['Mencampur jaringan dan batas',
+                                     'Anda dapat menambahkan TikTok, YouTube, atau jaringan lain dalam pekerjaan '
+                                     'yang sama. Berlaku batas situs ini (33 atau 100 tautan, 720p atau 1080p, '
+                                     'sekitar 10 atau 60 menit, 500 per bulan dengan masuk). Otomatis merapikan '
+                                     'video sebagai MP4 dan foto sebagai gambar. Audio (MP3) melewati foto.'],
+                                    ['Di telepon dan di komputer',
+                                     'Di telepon, gunakan Bagikan dan Salin tautan. Di komputer, salin bilah '
+                                     'alamat. Tidak perlu ekstensi. Biarkan tab terbuka sampai ZIP tersimpan; di '
+                                     'iPhone, lihat di File.'],
+                                    ['Pekerjaan campuran yang realistis',
+                                     'Contoh: sepuluh status X dengan video atau foto, beberapa TikTok, dan dua '
+                                     'video YouTube. Otomatis menyimpan setiap berkas dalam format yang sesuai, '
+                                     'dalam satu ZIP.'],
+                                    ['Yang tidak perlu diharapkan',
+                                     'Situs ini tidak masuk, tidak membuka akun terlindungi, dan tidak mengunduh '
+                                     'profil atau seluruh utas dari satu tautan. Unduh hanya apa yang boleh Anda '
+                                     'simpan.'],
+                                    ['Jika satu baris gagal, dan apa isi ZIP',
+                                     'Baris X sering gagal karena kiriman berasal dari akun terlindungi, telah '
+                                     'dihapus, atau meminta masuk. Periksa itu di jendela pribadi. failures.txt '
+                                     'mencantumkan alamat yang tidak berhasil. ZIP berisi video dan gambar publik, '
+                                     'bukan komentar dan bukan profil.',
+                                     'Lihat juga: <a href="/twitter-downloader/">pengunduh X</a>, <a '
+                                     'href="/twitter-photo-downloader/">foto X</a>, <a '
+                                     'href="/troubleshooting/">kesalahan unduhan</a>.']],
+                       'faq': [('Apakah tautan x.com dan twitter.com berlaku?',
+                                'Ya. Keduanya mengarah ke kiriman publik yang sama dan diterima.'),
+                               ('Bisakah saya mengunduh dari akun terlindungi?',
+                                'Tidak. Situs ini tidak masuk, jadi hanya kiriman yang terbuka tanpa akun yang '
+                                'disimpan.'),
+                               ('Bolehkah saya mencampur TikTok atau YouTube dalam ZIP yang sama?',
+                                'Ya. Pekerjaan campuran didukung dan tetap menghasilkan satu ZIP.'),
+                               ('Bagaimana jika satu kiriman punya beberapa gambar?',
+                                'Setiap gambar publik disimpan sebagai berkas sendiri di dalam ZIP.')]},
+        '/how-to/pinterest/': {'title': 'Mengunduh banyak Pin Pinterest sekaligus',
+                               'desc': 'Unduh banyak Pin Pinterest publik sekaligus: foto, karousel, atau video, '
+                                       'hingga 33 tautan, jaringan campuran, satu ZIP.',
+                               'h1': 'Mengunduh banyak Pin Pinterest sekaligus',
+                               'lead': 'Situs ini menyimpan Pin Pinterest publik dalam satu pekerjaan: satu '
+                                       'gambar, slide karousel, atau video, hingga 33 tautan dan satu ZIP. Tautan '
+                                       'papan atau profil tidak mengunduh semua Pin. Flickr atau Imgur boleh ada '
+                                       'dalam daftar yang sama.',
+                               'crumb': 'Pinterest',
+                               'tool': True,
+                               'howto': [('Salin tautan setiap Pin',
+                                          'Buka Pin publik dan salin alamatnya, bukan tautan papan atau profil.'),
+                                         ('Tambahkan hingga 33 tautan',
+                                          'Tempel di pengunduh Pinterest atau di beranda. Jaringan lain boleh '
+                                          'disertakan.'),
+                                         ('Unduh satu ZIP',
+                                          'Biarkan Otomatis. Ketuk Unduh dan biarkan tab terbuka sampai peramban '
+                                          'menyimpan ZIP.')],
+                               'sections': [['Menyalin Pin publik',
+                                             'Buka Pin dan salin tautan halaman itu. Papan, profil, atau pencarian '
+                                             'tidak ditelusuri: salin setiap Pin yang Anda inginkan, hingga 33 di '
+                                             'versi gratis. Jika Pinterest meminta masuk untuk melihat Pin, situs '
+                                             'ini juga tidak membukanya.'],
+                                            ['Banyak Pin dalam satu pekerjaan',
+                                             'Buka <a href="/pinterest-downloader/">pengunduh Pinterest</a> atau '
+                                             '<a href="/">beranda</a>, tempel daftar, dan ketuk Unduh sekali. Pin '
+                                             'foto disimpan sebagai gambar, karousel sebagai satu berkas per '
+                                             'slide, dan Pin video sebagai MP4, jika Anda membiarkan Otomatis.'],
+                                            ['Batas dan hak',
+                                             'Berlaku batas situs ini. Pin publik tetap milik penciptanya: '
+                                             '“publik” bukan izin untuk menerbitkan ulang. Unduh hanya apa yang '
+                                             'boleh Anda simpan. Lihat juga <a href="/terms/">ketentuan</a>.'],
+                                            ['Di telepon dan di komputer',
+                                             'Di aplikasi, buka Pin dan gunakan Bagikan atau salin tautannya. Di '
+                                             'komputer, salin bilah alamat pinterest.com. Biarkan tab terbuka '
+                                             'sampai ZIP tersimpan.'],
+                                            ['Pekerjaan campuran yang realistis',
+                                             'Contoh: dua belas Pin foto, beberapa Pin video, tiga foto Flickr, '
+                                             'dan dua gambar Imgur. Otomatis merapikan setiap berkas dalam '
+                                             'jenisnya, dalam satu ZIP.'],
+                                            ['Yang tidak perlu diharapkan',
+                                             'Situs ini tidak masuk, tidak mengunduh seluruh papan dengan satu '
+                                             'tautan, dan tidak memberi Anda hak penggunaan yang belum Anda '
+                                             'miliki.'],
+                                            ['Jika satu baris gagal, dan apa isi ZIP',
+                                             'Pin sering dilewati karena bersifat pribadi, telah dihapus, atau '
+                                             'tautannya mengarah ke papan, bukan ke Pin. Pecah papan itu menjadi '
+                                             'satu tautan per Pin. failures.txt mencantumkan apa yang tidak '
+                                             'berhasil. ZIP berisi berkas Pin publik, bukan seluruh papan.',
+                                             'Lihat juga: <a href="/pinterest-downloader/">pengunduh '
+                                             'Pinterest</a>, <a href="/pinterest-video-downloader/">video '
+                                             'Pinterest</a>, <a href="/troubleshooting/">kesalahan unduhan</a>.']],
+                               'faq': [('Bisakah saya mengunduh seluruh papan dengan satu tautan?',
+                                        'Tidak. Tambahkan tautan setiap Pin publik, hingga 33 di versi gratis.'),
+                                       ('Apakah Pin video didukung?',
+                                        'Ya. Pin itu disimpan sebagai MP4 jika Anda membiarkan Otomatis, atau '
+                                        'sebagai MP3 jika Anda memilih Audio.'),
+                                       ('Bolehkah saya mencampur tautan Flickr atau Imgur?',
+                                        'Ya. Biarkan Otomatis agar foto tetap gambar dan video tetap MP4.'),
+                                       ('Mengapa satu Pin dilewati?',
+                                        'Pin itu mungkin pribadi atau sudah dihapus, atau tautannya mengarah ke '
+                                        'papan. Baca baris itu dan failures.txt.')]},
+        '/how-to/reddit/': {'title': 'Mengunduh banyak video Reddit sekaligus',
+                            'desc': 'Unduh banyak video, gambar, dan galeri Reddit publik sekaligus, tanpa masuk, '
+                                    'hingga 33 tautan dan satu ZIP.',
+                            'h1': 'Mengunduh banyak video Reddit sekaligus',
+                            'lead': 'Situs ini menyimpan video, gambar, dan galeri Reddit publik dalam satu '
+                                    'pekerjaan, tanpa masuk: hingga 33 tautan dan satu ZIP. Kiriman hanya teks '
+                                    'tidak punya berkas. YouTube atau Imgur boleh ada dalam daftar yang sama.',
+                            'crumb': 'Reddit',
+                            'tool': True,
+                            'howto': [('Salin setiap kiriman publik',
+                                       'Buka kiriman publik dan salin alamat reddit.com (atau tautan singkat yang '
+                                       'ditampilkan Reddit).'),
+                                      ('Susun daftar',
+                                       'Tempel hingga 33 tautan di pengunduh Reddit atau di beranda. Jaringan lain '
+                                       'boleh disertakan.'),
+                                      ('Unduh satu ZIP',
+                                       'Biarkan Otomatis. Ketuk Unduh dan biarkan tab terbuka sampai peramban '
+                                       'menyimpan ZIP.')],
+                            'sections': [['Menyalin kiriman publik',
+                                          'Buka kiriman dan salin tautannya. Alamat reddit.com dan, jika mengarah '
+                                          'ke kiriman publik, tautan video v.redd.it berlaku. Subreddit atau '
+                                          'beranda bukan berkas: salin setiap kiriman yang Anda inginkan. Akun '
+                                          'Reddit tidak diperlukan.'],
+                                         ['Video, galeri, dan satu daftar',
+                                          'Buka <a href="/reddit-downloader/">pengunduh Reddit</a> atau <a '
+                                          'href="/">beranda</a>, tempel hingga 33 tautan, dan ketuk Unduh sekali. '
+                                          'Video disimpan sebagai MP4, gambar sebagai foto, dan galeri sebagai '
+                                          'satu berkas per item, jika Anda membiarkan Otomatis. Kiriman hanya teks '
+                                          'tidak menghasilkan berkas, dan baris itu masuk ke failures.txt.'],
+                                         ['Batas dan kesalahan',
+                                          'Berlaku batas situs ini. Baris sering gagal karena kiriman berasal dari '
+                                          'subreddit pribadi, telah dihapus, hanya teks, atau Reddit meminta '
+                                          'masuk. Periksa itu di jendela pribadi. Sisa pekerjaan tetap selesai.'],
+                                         ['Di telepon dan di komputer',
+                                          'Di aplikasi, gunakan Bagikan dan Salin tautan. Di komputer, salin bilah '
+                                          'alamat. Biarkan tab terbuka sampai ZIP tersimpan.'],
+                                         ['Pekerjaan campuran yang realistis',
+                                          'Contoh: sepuluh video Reddit, dua galeri, beberapa video YouTube, dan '
+                                          'tiga gambar Imgur. Otomatis mempertahankan setiap jenis, dalam satu '
+                                          'ZIP.'],
+                                         ['Yang tidak perlu diharapkan',
+                                          'Situs ini tidak masuk ke Reddit, tidak menelusuri seluruh subreddit, '
+                                          'dan tidak menyimpan komentar. Unduh hanya apa yang boleh Anda simpan.'],
+                                         ['Jika satu baris gagal, dan apa isi ZIP',
+                                          'Coba lagi hanya alamat di failures.txt. ZIP berisi video, gambar, dan '
+                                          'slide galeri publik, bukan utas komentar.',
+                                          'Lihat juga: <a href="/reddit-downloader/">pengunduh Reddit</a>, <a '
+                                          'href="/reddit-image-downloader/">gambar Reddit</a>, <a '
+                                          'href="/troubleshooting/">kesalahan unduhan</a>.']],
+                            'faq': [('Apakah saya perlu akun Reddit?',
+                                     'Tidak. Hanya kiriman yang terbuka tanpa masuk yang disimpan.'),
+                                    ('Bagaimana dengan kiriman galeri?',
+                                     'Setiap gambar atau video dalam galeri publik disimpan sebagai berkas '
+                                     'sendiri.'),
+                                    ('Bolehkah saya mencampur tautan YouTube atau Imgur?',
+                                     'Ya. Biarkan Otomatis agar setiap jenis berkas tetap benar, dalam satu ZIP.'),
+                                    ('Bagaimana jika kirimannya hanya teks?',
+                                     'Maka tidak ada berkas untuk disimpan. Baris itu masuk ke failures.txt; '
+                                     'sisanya selesai.')]},
+        '/how-to/vimeo/': {'title': 'Mengunduh banyak video Vimeo sekaligus',
+                           'desc': 'Unduh banyak video Vimeo publik sekaligus sebagai MP4 atau MP3. Hingga 33 '
+                                   'tautan, jaringan campuran, dan satu ZIP.',
+                           'h1': 'Mengunduh banyak video Vimeo sekaligus',
+                           'lead': 'Situs ini menyimpan video Vimeo publik dalam satu pekerjaan, sebagai MP4 atau '
+                                   'MP3: hingga 33 tautan dan satu ZIP. Video pribadi atau dilindungi kata sandi '
+                                   'dilewati, karena situs ini tidak masuk. YouTube boleh ada dalam daftar yang '
+                                   'sama.',
+                           'crumb': 'Vimeo',
+                           'tool': True,
+                           'howto': [('Salin setiap tautan Vimeo publik',
+                                      'Buka video publik dan salin alamat vimeo.com.'),
+                                     ('Tambahkan hingga 33 tautan',
+                                      'Tempel di pengunduh Vimeo atau di beranda. Jaringan lain boleh disertakan.'),
+                                     ('Unduh satu ZIP',
+                                      'Pilih Otomatis, MP4, atau MP3. Ketuk Unduh dan biarkan tab terbuka.')],
+                           'sections': [['Menyalin tautan Vimeo publik',
+                                         'Buka video di vimeo.com dan salin bilah alamat. Jika Vimeo meminta masuk '
+                                         'atau kata sandi, situs ini tidak dapat membuka video itu. Saluran atau '
+                                         'showreel tidak ditelusuri: salin setiap video yang Anda inginkan.'],
+                                        ['Daftar video Vimeo dan daftar campuran',
+                                         'Buka <a href="/vimeo-downloader/">pengunduh Vimeo</a> atau <a '
+                                         'href="/">beranda</a>, tempel hingga 33 tautan, dan ketuk Unduh sekali. '
+                                         'Otomatis atau Video (MP4) mempertahankan gambar; Audio (MP3) hanya '
+                                         'menyimpan suara pada 192 kbps. Anda dapat menambahkan YouTube atau '
+                                         'jaringan lain ke ZIP yang sama. Situs ini tidak mengekspor gambar diam '
+                                         'dari video Vimeo.'],
+                                        ['Batas',
+                                         'Berlaku batas situs ini: 33 atau 100 tautan, 720p atau 1080p, sekitar 10 '
+                                         'atau 60 menit, 500 per bulan dengan masuk. Kualitasnya adalah berkas '
+                                         'publik yang Vimeo tawarkan tanpa masuk. Premium tidak menciptakan '
+                                         'resolusi yang halaman ini tidak tampilkan.'],
+                                        ['Di telepon dan di komputer',
+                                         'Salin tautan video publik dan tempel di sini. Tidak perlu ekstensi. '
+                                         'Biarkan tab terbuka sampai peramban menyimpan ZIP.'],
+                                        ['Pekerjaan campuran yang realistis',
+                                         'Contoh: enam video Vimeo publik dan beberapa tautan YouTube dalam folder '
+                                         'yang sama. Otomatis menyimpan keduanya sebagai MP4 dalam satu ZIP.'],
+                                        ['Yang tidak perlu diharapkan',
+                                         'Situs ini tidak membuka video pribadi atau dilindungi kata sandi dan '
+                                         'tidak masuk ke Vimeo. Unduh hanya apa yang boleh Anda simpan.'],
+                                        ['Jika satu baris gagal, dan apa isi ZIP',
+                                         'Baris Vimeo sering gagal karena video bersifat pribadi, punya kata '
+                                         'sandi, atau telah dihapus. failures.txt mencantumkan alamat itu. ZIP '
+                                         'berisi berkas MP4 (atau MP3) publik, bukan komentar dan bukan halaman '
+                                         'saluran.',
+                                         'Lihat juga: <a href="/vimeo-downloader/">pengunduh Vimeo</a>, <a '
+                                         'href="/vimeo-to-mp3/">Vimeo ke MP3</a>, <a '
+                                         'href="/troubleshooting/">kesalahan unduhan</a>.']],
+                           'faq': [('Bisakah saya mengunduh video Vimeo pribadi atau berkatasandi?',
+                                    'Tidak. Situs ini tidak masuk dan tidak meminta kata sandi.'),
+                                   ('Bolehkah saya mencampur tautan YouTube?',
+                                    'Ya. Pekerjaan campuran didukung dan tetap menghasilkan satu ZIP.'),
+                                   ('Apakah ada ekspor gambar diam?',
+                                    'Tidak. Situs ini menyimpan video sebagai MP4 atau hanya suaranya sebagai '
+                                    'MP3.'),
+                                   ('Kualitas apa yang saya dapatkan?',
+                                    'Kualitas berkas publik yang Vimeo tawarkan tanpa masuk, hingga 720p di versi '
+                                    'gratis atau 1080p dengan Premium.')]},
+        '/how-to/dailymotion/': {'title': 'Mengunduh banyak video Dailymotion sekaligus',
+                                 'desc': 'Unduh banyak video Dailymotion publik sekaligus. Hingga 33 tautan dan '
+                                         'satu ZIP. Tanpa masuk sering hanya 288p.',
+                                 'h1': 'Mengunduh banyak video Dailymotion sekaligus',
+                                 'lead': 'Situs ini menyimpan video Dailymotion publik dalam satu pekerjaan: '
+                                         'hingga 33 tautan dan satu ZIP. Tanpa masuk, berkas publik sering hanya '
+                                         '288p. Premium tidak menaikkan kualitas sumber itu. YouTube boleh ada '
+                                         'dalam pekerjaan yang sama jika di samping klip ini Anda ingin berkas '
+                                         'yang lebih tajam.',
+                                 'crumb': 'Dailymotion',
+                                 'tool': True,
+                                 'howto': [('Salin setiap tautan publik',
+                                            'Buka video publik dan salin alamat dailymotion.com atau tautan '
+                                            'singkat dai.ly.'),
+                                           ('Susun daftar',
+                                            'Tempel hingga 33 tautan di pengunduh Dailymotion atau di beranda. '
+                                            'Jaringan lain boleh disertakan.'),
+                                           ('Unduh satu ZIP',
+                                            'Ketuk Unduh dan biarkan tab terbuka sampai peramban menyimpan ZIP.')],
+                                 'sections': [['Menyalin tautan Dailymotion publik',
+                                               'Buka video dan salin bilah alamat. Tautan singkat dai.ly juga '
+                                               'berlaku jika mengarah ke video publik. Jika Dailymotion meminta '
+                                               'masuk, situs ini juga tidak dapat membuka video itu.'],
+                                              ['Unduhan massal, dengan catatan jujur tentang kualitas',
+                                               'Buka <a href="/dailymotion-downloader/">pengunduh Dailymotion</a> '
+                                               'atau <a href="/">beranda</a>, tempel daftar, dan ketuk Unduh '
+                                               'sekali. Berkas publik tanpa masuk ke Dailymotion sering hanya '
+                                               '288p. Itu adalah batas jaringan ini, bukan sakelar Premium yang '
+                                               'hilang. Jika Anda butuh ketajaman lebih, masukkan tautan YouTube '
+                                               'atau jaringan lain pada 720p atau 1080p ke ZIP yang sama; berkas '
+                                               'itu tidak membuat klip Dailymotion menjadi lebih tajam.'],
+                                              ['Batas dan kesalahan',
+                                               'Berlaku batas situs ini untuk jumlah tautan dan durasi. Baris '
+                                               'sering gagal karena video telah dihapus, bersifat pribadi, atau '
+                                               'Dailymotion memperlambat permintaan. Coba lagi hanya alamat itu. '
+                                               'Sisanya selesai.'],
+                                              ['Di telepon dan di komputer',
+                                               'Salin tautan publik dan tempel di sini. Tidak perlu ekstensi. '
+                                               'Biarkan tab terbuka sampai ZIP tersimpan.'],
+                                              ['Pekerjaan campuran yang realistis',
+                                               'Contoh: lima klip Dailymotion yang Anda terima dalam 288p dan '
+                                               'sepuluh video YouTube dalam 720p, dalam satu ZIP, sehingga Anda '
+                                               'tidak mengulang setiap unduhan satu per satu.'],
+                                              ['Yang tidak perlu diharapkan',
+                                               'Situs ini tidak masuk ke Dailymotion dan tidak mengubah berkas '
+                                               '288p menjadi 720p atau 1080p. Premium tidak menciptakan kualitas '
+                                               'sumber yang jaringan ini tidak tawarkan ke publik.'],
+                                              ['Kapan sebaiknya melewati Dailymotion',
+                                               'Jika Anda butuh berkas tajam dan Dailymotion tanpa masuk hanya '
+                                               'menawarkan 288p, gunakan sumber publik lain dari konten yang sama '
+                                               'jika ada, atau terima resolusi itu. Mencampur jaringan dalam '
+                                               'pekerjaan tidak mengubah berkas Dailymotion; itu hanya menambahkan '
+                                               'tautan lain ke ZIP yang sama.'],
+                                              ['Jika satu baris gagal, dan apa isi ZIP',
+                                               'failures.txt mencantumkan alamat yang tidak berhasil. ZIP berisi '
+                                               'berkas MP4 publik (sering dalam 288p) dari baris yang selesai.',
+                                               'Lihat juga: <a href="/dailymotion-downloader/">pengunduh '
+                                               'Dailymotion</a>, <a href="/limits/">batas</a>, <a '
+                                               'href="/troubleshooting/">kesalahan unduhan</a>.']],
+                                 'faq': [('Mengapa berkasnya 288p?',
+                                          'Tanpa masuk ke Dailymotion, berkas publik sering 288p. Itu adalah batas '
+                                          'jaringan ini.'),
+                                         ('Apakah Premium memperbaiki kualitas Dailymotion?',
+                                          'Tidak. Premium tidak menciptakan resolusi yang lebih tajam jika '
+                                          'Dailymotion tidak menawarkannya ke publik.'),
+                                         ('Bolehkah saya mencampur tautan YouTube untuk kualitas lebih?',
+                                          'Ya, dalam ZIP yang sama. Video YouTube dapat tiba dalam 720p atau '
+                                          '1080p; itu tidak memperbaiki berkas Dailymotion.'),
+                                         ('Apakah tautan singkat dai.ly didukung?',
+                                          'Ya, jika mengarah ke video publik.')]},
+        '/how-to/imgur/': {'title': 'Mengunduh banyak gambar Imgur sekaligus',
+                           'desc': 'Unduh banyak gambar dan album Imgur publik sekaligus: satu berkas per gambar, '
+                                   'hingga 33 tautan dan satu ZIP.',
+                           'h1': 'Mengunduh banyak gambar Imgur sekaligus',
+                           'lead': 'Situs ini menyimpan gambar Imgur publik dalam satu pekerjaan: hingga 33 tautan '
+                                   'dan satu ZIP. Dalam album publik, setiap gambar disimpan sebagai berkas '
+                                   'sendiri. Akun Imgur tidak diperlukan. Flickr atau Reddit boleh ada dalam '
+                                   'daftar yang sama.',
+                           'crumb': 'Imgur',
+                           'tool': True,
+                           'howto': [('Salin setiap tautan publik',
+                                      'Salin alamat gambar atau album publik di imgur.com.'),
+                                     ('Susun daftar',
+                                      'Tempel hingga 33 tautan di pengunduh Imgur atau di beranda. Jaringan lain '
+                                      'boleh disertakan.'),
+                                     ('Unduh satu ZIP',
+                                      'Biarkan Otomatis. Ketuk Unduh dan biarkan tab terbuka sampai peramban '
+                                      'menyimpan ZIP.')],
+                           'sections': [['Menyalin tautan Imgur publik',
+                                         'Buka gambar atau album publik dan salin alamatnya. Gambar tunggal dan '
+                                         'album berlaku. Dalam album, setiap berkas publik disimpan (satu per '
+                                         'gambar), selama jumlah berkas dalam pekerjaan tidak melebihi batas '
+                                         'situs. Akun tidak diperlukan.'],
+                                        ['Banyak gambar dalam satu pekerjaan',
+                                         'Buka <a href="/imgur-downloader/">pengunduh Imgur</a> atau <a '
+                                         'href="/">beranda</a>, tempel daftar, dan ketuk Unduh sekali. Otomatis '
+                                         'merapikan gambar sebagai gambar. Video, jika album memuatnya, disimpan '
+                                         'sebagai MP4. Anda dapat menambahkan Flickr, Reddit, atau halaman foto '
+                                         'lain ke ZIP yang sama.'],
+                                        ['Batas dan kesalahan umum',
+                                         'Berlaku batas situs ini. Jika Imgur memperlambat permintaan, tunggu '
+                                         'beberapa menit dan coba lagi hanya alamat yang gagal; sisanya mungkin '
+                                         'sudah ada di ZIP pertama. Album pribadi atau yang dihapus dilewati.'],
+                                        ['Di telepon dan di komputer',
+                                         'Salin tautan halaman publik dan tempel di sini. Tidak perlu ekstensi. '
+                                         'Biarkan tab terbuka sampai ZIP tersimpan.'],
+                                        ['Pekerjaan campuran yang realistis',
+                                         'Contoh: tiga album Imgur, beberapa gambar tunggal, foto Flickr, dan '
+                                         'galeri Reddit. Otomatis merapikan setiap jaringan dalam formatnya, dalam '
+                                         'satu ZIP.'],
+                                        ['Yang tidak perlu diharapkan',
+                                         'Situs ini tidak masuk ke Imgur dan tidak membuka album pribadi. '
+                                         'Menyimpan gambar publik tidak memberi Anda hak untuk menerbitkannya '
+                                         'ulang. Unduh hanya apa yang boleh Anda simpan.'],
+                                        ['Jika satu baris gagal, dan apa isi ZIP',
+                                         'failures.txt mencantumkan alamat yang tidak berhasil. ZIP berisi satu '
+                                         'berkas per gambar publik (dan per video publik, jika ada). Komentar dan '
+                                         'halaman profil tidak disertakan.',
+                                         'Lihat juga: <a href="/imgur-downloader/">pengunduh Imgur</a>, <a '
+                                         'href="/troubleshooting/">kesalahan unduhan</a>, <a '
+                                         'href="/limits/">batas</a>.']],
+                           'faq': [('Bagaimana dengan tautan album?',
+                                    'Setiap gambar publik dalam album disimpan sebagai berkas sendiri di dalam '
+                                    'ZIP.'),
+                                   ('Apakah saya perlu akun Imgur?',
+                                    'Tidak. Hanya gambar dan album yang terbuka tanpa masuk yang disimpan.'),
+                                   ('Apa yang harus dilakukan jika Imgur memperlambat permintaan?',
+                                    'Tunggu beberapa menit dan coba lagi hanya alamat di failures.txt.'),
+                                   ('Bolehkah saya mencampur Flickr atau Reddit?',
+                                    'Ya. Biarkan Otomatis agar foto tetap gambar, dalam satu ZIP.')]},
+        '/how-to/flickr/': {'title': 'Mengunduh banyak foto Flickr sekaligus',
+                            'desc': 'Unduh banyak foto Flickr publik sekaligus. Hingga 33 tautan, jaringan '
+                                    'campuran, dan satu ZIP. Tautan singkat flic.kr berlaku.',
+                            'h1': 'Mengunduh banyak foto Flickr sekaligus',
+                            'lead': 'Situs ini menyimpan foto Flickr publik dalam satu pekerjaan: hingga 33 tautan '
+                                    'dan satu ZIP. Alamat singkat flic.kr berlaku. Tautan photostream atau album '
+                                    'tidak mengunduh semua foto. Ukuran yang disimpan adalah yang Flickr tampilkan '
+                                    'kepada pengunjung yang tidak masuk.',
+                            'crumb': 'Flickr',
+                            'tool': True,
+                            'howto': [('Salin tautan setiap foto publik',
+                                       'Buka foto publik dan salin alamat flickr.com atau flic.kr, bukan '
+                                       'photostream atau album.'),
+                                      ('Tambahkan hingga 33 tautan',
+                                       'Tempel di pengunduh Flickr atau di beranda. Jaringan lain boleh '
+                                       'disertakan.'),
+                                      ('Unduh satu ZIP',
+                                       'Biarkan Otomatis. Ketuk Unduh dan biarkan tab terbuka sampai peramban '
+                                       'menyimpan ZIP.')],
+                            'sections': [['Menyalin tautan Flickr publik',
+                                          'Buka halaman foto dan salin tautannya. Alamat flickr.com dan tautan '
+                                          'singkat flic.kr berlaku jika mengarah ke foto publik. Photostream, '
+                                          'album, atau profil tidak ditelusuri: salin setiap foto yang Anda '
+                                          'inginkan, hingga 33 di versi gratis.'],
+                                         ['Banyak foto dalam satu pekerjaan',
+                                          'Buka <a href="/flickr-downloader/">pengunduh Flickr</a> atau <a '
+                                          'href="/">beranda</a>, tempel daftar, dan ketuk Unduh sekali. Otomatis '
+                                          'menyimpan setiap foto publik sebagai gambar. Ukuran adalah yang Flickr '
+                                          'tawarkan kepada pengunjung yang tidak masuk; situs ini tidak meminta '
+                                          'berkas lebih besar yang hanya terlihat setelah masuk. Imgur atau '
+                                          'Pinterest boleh ada dalam ZIP yang sama.'],
+                                         ['Lisensi dan batas',
+                                          '“Publik” tidak berarti Anda boleh menerbitkan ulang foto itu. '
+                                          'Lisensinya ada di halaman Flickr, dan Anda tetap bertanggung jawab. '
+                                          'Berlaku batas situs ini. Unduh hanya apa yang boleh Anda simpan dan '
+                                          'periksa ketentuan Flickr serta situs ini.'],
+                                         ['Di telepon dan di komputer',
+                                          'Salin tautan foto publik dan tempel di sini. Tidak perlu ekstensi. '
+                                          'Biarkan tab terbuka sampai ZIP tersimpan.'],
+                                         ['Pekerjaan campuran yang realistis',
+                                          'Contoh: lima belas foto Flickr publik, beberapa gambar Imgur, dan tiga '
+                                          'Pin Pinterest. Otomatis merapikan masing-masing sebagai gambar, dalam '
+                                          'satu ZIP.'],
+                                         ['Yang tidak perlu diharapkan',
+                                          'Situs ini tidak masuk ke Flickr, tidak mengunduh photostream dengan '
+                                          'satu tautan, dan tidak memberi Anda hak penggunaan yang belum Anda '
+                                          'miliki.'],
+                                         ['Jika satu baris gagal, dan apa isi ZIP',
+                                          'Foto sering dilewati karena bersifat pribadi, punya pembatasan, atau '
+                                          'tautannya mengarah ke album, bukan ke foto. failures.txt mencantumkan '
+                                          'alamat itu. ZIP berisi gambar publik, bukan album dan bukan halaman '
+                                          'profil.',
+                                          'Lihat juga: <a href="/flickr-downloader/">pengunduh Flickr</a>, <a '
+                                          'href="/troubleshooting/">kesalahan unduhan</a>, <a '
+                                          'href="/terms/">ketentuan</a>.']],
+                            'faq': [('Bisakah saya mengunduh seluruh album dengan satu tautan?',
+                                     'Tidak. Tambahkan tautan setiap foto publik. Photostream atau album tidak '
+                                     'ditelusuri.'),
+                                    ('Apakah tautan singkat flic.kr berlaku?', 'Ya, jika mengarah ke foto publik.'),
+                                    ('Ukuran apa yang disimpan?',
+                                     'Ukuran yang Flickr tawarkan kepada pengunjung yang tidak masuk.'),
+                                    ('Bolehkah saya menerbitkan ulang foto itu?',
+                                     'Tidak selalu. Publik tidak berarti Anda punya haknya. Periksa lisensi di '
+                                     'Flickr.')]},
+        '/how-to/wikimedia/': {'title': 'Mengunduh beberapa berkas Wikimedia sekaligus',
+                               'desc': 'Unduh versi terkini beberapa berkas Wikimedia publik sekaligus: hingga 33 '
+                                       'tautan dan satu ZIP. Tanpa revisi lama.',
+                               'h1': 'Mengunduh beberapa berkas Wikimedia sekaligus',
+                               'lead': 'Situs ini menyimpan versi terkini berkas publik Wikimedia Commons dalam '
+                                       'satu pekerjaan: hingga 33 tautan dan satu ZIP. Hanya halaman berkas yang '
+                                       'disimpan, bukan artikel, kategori, atau arsip. Revisi lama tidak '
+                                       'disertakan. Anda tetap bertanggung jawab atas lisensi.',
+                               'crumb': 'Wikimedia',
+                               'tool': True,
+                               'howto': [('Salin tautan setiap halaman berkas',
+                                          'Buka halaman berkas di Wikimedia Commons (File:…), bukan artikel dan '
+                                          'bukan /archive/.'),
+                                         ('Susun daftar',
+                                          'Tempel hingga 33 tautan di pengunduh Wikimedia atau di beranda. '
+                                          'Jaringan lain boleh disertakan.'),
+                                         ('Unduh satu ZIP',
+                                          'Ketuk Unduh dan biarkan tab terbuka sampai peramban menyimpan ZIP.')],
+                               'sections': [['Menyalin tautan berkas Wikimedia',
+                                             'Buka halaman berkas (URL biasanya berisi File: atau Berkas:) dan '
+                                             'salin alamat itu. Artikel Wikipedia, kategori, atau tautan ke '
+                                             '/archive/ bukan berkas untuk disimpan. Hanya versi terkini yang '
+                                             'disimpan, bukan revisi lama berkas itu.'],
+                                            ['Banyak berkas dalam satu pekerjaan',
+                                             'Buka <a href="/wikimedia-downloader/">pengunduh Wikimedia</a> atau '
+                                             '<a href="/">beranda</a>, tempel daftar, dan ketuk Unduh sekali. '
+                                             'Otomatis mempertahankan jenis berkas terkini: gambar, audio, atau '
+                                             'video. Anda dapat menambahkan Flickr atau Imgur ke ZIP yang sama '
+                                             'jika mengumpulkan berkas dari beberapa sumber publik.'],
+                                            ['Lisensi dan tanggung jawab',
+                                             'Banyak berkas Wikimedia berada di bawah lisensi bebas, tetapi '
+                                             'syaratnya tidak semua sama, dan beberapa berkas punya pembatasan. '
+                                             'Situs ini tidak memeriksa lisensi untuk Anda. Anda tetap bertanggung '
+                                             'jawab membaca syarat di halaman berkas sebelum menggunakannya. Lihat '
+                                             'juga <a href="/terms/">ketentuan</a>.'],
+                                            ['Batas',
+                                             'Berlaku batas situs ini: 33 atau 100 tautan, ukuran dan durasi, 500 '
+                                             'per bulan dengan masuk. Baris sering gagal karena tautannya mengarah '
+                                             'ke artikel atau kategori, bukan ke halaman berkas.'],
+                                            ['Di telepon dan di komputer',
+                                             'Salin tautan halaman berkas dan tempel di sini. Tidak perlu '
+                                             'ekstensi. Biarkan tab terbuka sampai ZIP tersimpan.'],
+                                            ['Pekerjaan campuran yang realistis',
+                                             'Contoh: sepuluh berkas Wikimedia terkini, beberapa foto Flickr, dan '
+                                             'dua gambar Imgur, dalam satu ZIP, untuk dikumpulkan sebelum Anda '
+                                             'memeriksa lisensi.'],
+                                            ['Yang tidak perlu diharapkan',
+                                             'Situs ini tidak menyimpan artikel Wikipedia, tidak menelusuri '
+                                             'kategori, tidak menyerahkan revisi lama, dan tidak menggantikan '
+                                             'pemeriksaan lisensi Anda.'],
+                                            ['Jika satu baris gagal, dan apa isi ZIP',
+                                             'failures.txt mencantumkan alamat yang tidak berhasil. ZIP hanya '
+                                             'berisi versi terkini setiap berkas publik, bukan riwayat revisi.',
+                                             'Lihat juga: <a href="/wikimedia-downloader/">pengunduh '
+                                             'Wikimedia</a>, <a href="/troubleshooting/">kesalahan unduhan</a>, <a '
+                                             'href="/limits/">batas</a>.']],
+                               'faq': [('Apakah revisi lama disimpan?',
+                                        'Tidak. Hanya versi terkini berkas yang disimpan.'),
+                                       ('Bisakah saya mengunduh artikel Wikipedia atau kategori?',
+                                        'Tidak. Salin tautan halaman berkas, bukan tautan artikel, kategori, atau '
+                                        'arsip.'),
+                                       ('Apakah situs ini memeriksa lisensi untuk saya?',
+                                        'Tidak. Anda tetap bertanggung jawab membaca syarat di setiap halaman '
+                                        'berkas.'),
+                                       ('Bolehkah saya mencampur tautan Flickr atau Imgur?',
+                                        'Ya. Biarkan Otomatis agar setiap jenis berkas tetap benar, dalam satu '
                                         'ZIP.')]}}}
