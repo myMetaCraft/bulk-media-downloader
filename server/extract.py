@@ -17,6 +17,7 @@ from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 
+import hikerapi
 import photos
 
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
@@ -123,10 +124,44 @@ def image_urls(url, proxy=None, cookies=None, limit=40):
     return [line.strip() for line in (result.stdout or '').splitlines() if line.startswith('http')][:limit]
 
 
+GATE_WORDS = (
+    'certain audiences', "isn't available to everyone", 'not available to everyone', 'empty media response',
+    'age-restricted', 'age restricted', 'confirm your age', 'gating_type', 'require_login', 'login_required',
+    'login required', 'restricted video',
+)
+
+
 def _gated(error):
+    """True when Instagram hides the post behind an age or login gate, not when it limits this address."""
     text = str(error or '').lower().replace('\u2019', "'").replace('\u2018', "'")
-    return ('certain audiences' in text or "isn't available to everyone" in text
-            or 'not available to everyone' in text or 'empty media response' in text)
+    # yt-dlp's generic "...rate-limit reached or login required" is usually a block of this address.
+    if 'rate-limit reached or login required' in text:
+        text = text.replace('rate-limit reached or login required', '')
+    return any(word in text for word in GATE_WORDS)
+
+
+def hiker_plan(url, photos_too, data, max_duration=0):
+    """A HikerAPI answer -> the same plan shape as plan(). Raises when it holds nothing to save."""
+    length = hikerapi.duration(data)
+    if max_duration and length > max_duration:
+        mins = max(1, int(max_duration) // 60)
+        raise RuntimeError(f'This video is longer than {mins} minutes on your plan.')
+    assets = []
+    for index, (media, ext) in enumerate(hikerapi.media_items(data, photos_too), 1):
+        assets.append({'name': _name_from_url(media, index, ext), 'upstream': media, 'size': 0,
+                       'format_id': 'hikerapi'})
+    if not assets:
+        raise RuntimeError('Nothing to download was found in this post.')
+    seen = {}
+    for asset in assets:
+        host = _host(asset['upstream'])
+        if host not in seen:
+            seen[host] = _delivery_for(asset['upstream'])
+        asset['delivery'] = seen[host]
+    kinds = {asset['delivery'] for asset in assets}
+    delivery = next(iter(kinds)) if len(kinds) == 1 else 'mixed'
+    return {'title': hikerapi.title_for(data), 'delivery': delivery, 'assets': assets, 'reason': '',
+            'duration': length, 'bytes': 0, 'hikerapi': True}
 
 
 def bad_request(error):
@@ -339,7 +374,9 @@ def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
             time.sleep(RETRY_400_SECONDS)
     # Anonymous first. Cookies are used only when that pass is gated or answered 400,
     # or when it returns no media (Instagram often does this instead of raising).
-    if cookies and not cookies_paused() and (
+    # An age or login gate goes straight to HikerAPI when it is set up; the locked account would only add a 400.
+    hiker_next = bool(video_error and _gated(video_error) and hikerapi.enabled() and hikerapi.shortcode(url))
+    if cookies and not cookies_paused() and not hiker_next and (
         (video_error and (_gated(video_error) or bad_request(video_error)))
         or (not video_error and not medias and not needs_server)
     ):

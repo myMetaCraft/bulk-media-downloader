@@ -19,6 +19,7 @@ from urllib.parse import urlparse, quote
 import engine
 import extract
 import extractcache
+import hikerapi
 import photos
 import proxycount
 import auth
@@ -233,7 +234,7 @@ def new_job(text, quality, who, photos=False, tier='free', over_limit_ok=False):
         jid = uuid.uuid4().hex[:16]
         folder = os.path.join(WORK, jid)
         os.makedirs(folder, exist_ok=True)
-        job = {'id': jid, 'created': now, 'expires': now + KEEP, 'quality': quality, 'photos': bool(photos),
+        job = {'id': jid, 'who': who, 'created': now, 'expires': now + KEEP, 'quality': quality, 'photos': bool(photos),
                'tier': limits['name'], 'limits': limits, 'folder': folder,
                'done': False, 'zip': None, 'zip_error': None, 'bytes': 0,
                'items': [{'n': i, 'url': u, 'platform': engine.platform(u), 'state': 'queued', 'percent': 0,
@@ -513,6 +514,40 @@ def _publish_assets(job, it):
         it['links'].append({'name': asset['name'], 'size': asset.get('size') or 0, 'url': url, 'delivery': asset.get('delivery')})
 
 
+HIKER_SKIP_WORDS = ('longer than', 'live stream', 'larger than', 'unsupported url', 'no links found')
+
+
+def _hiker_eligible(job, it):
+    return ((it.get('platform') or '').lower() == 'instagram' and hikerapi.enabled()
+            and quality_for(job, it) != 'audio' and bool(hikerapi.shortcode(it['url'])) and not it.get('hiker_tried'))
+
+
+def _try_hiker(job, it, sub, filt, limits):
+    """Resolve the item through HikerAPI. True when it is done. Raises hikerapi.LimitReached."""
+    it['hiker_tried'] = True
+    try:
+        data = hikerapi.lookup(it['url'], job.get('who') or '?', job.get('tier') == 'premium')
+        chosen = extract.hiker_plan(it['url'], job.get('photos'), data, limits['max_duration'])
+    except hikerapi.LimitReached:
+        raise
+    except Exception as error:
+        print('hikerapi failed for', it['url'], '->', str(error)[:200], flush=True)
+        return False
+    key = extractcache.cache_key(it['url'], quality_for(job, it), job.get('photos'), limits['max_duration'])
+    CACHE.put(key, chosen, extractcache.ttl_for(chosen, min(EXTRACT_CACHE_SECONDS, hikerapi.CACHE_SECONDS)))
+    it['hikerapi'] = True
+    it['files'] = []
+    if chosen.get('title'):
+        it['title'] = chosen['title']
+    it['delivery'] = chosen['delivery']
+    it['assets'] = chosen.get('assets') or []
+    if not it['assets']:
+        return False
+    _publish_assets(job, it)
+    it['state'], it['percent'], it['error'] = 'done', 100, ''
+    return True
+
+
 def _run_item(job, it, kind):
     it['state'], it['error'] = 'extracting', ''
     sub = os.path.join(job['folder'], f"{it['n'] + 1:02d}")
@@ -558,6 +593,15 @@ def _run_item(job, it, kind):
     except Exception as e:
         msg = engine.friendly(e)
         raw = str(e)
+        # Age or login gate: HikerAPI right away (it is billed, so only here and as a last resort).
+        if _hiker_eligible(job, it) and extract._gated(raw):
+            try:
+                if _try_hiker(job, it, sub, filt, limits):
+                    return
+            except hikerapi.LimitReached as limit:
+                it['state'], it['error'], it['files'], it['assets'] = 'error', str(limit), [], []
+                print('failed:', it['url'], '-> hikerapi free limit', flush=True)
+                return
         # Instagram's bare 400 is a refusal of this address, so it takes the same proxy path as a block.
         refused = _blocked(raw) or _blocked(msg) or (
             (it.get('platform') or '').lower() == 'instagram' and extract.bad_request(raw))
@@ -583,6 +627,13 @@ def _run_item(job, it, kind):
             with WAKE:
                 WAKE.notify_all()
             return
+        # Last resort for an Instagram post after every free way failed.
+        if _hiker_eligible(job, it) and not any(w in msg.lower() for w in HIKER_SKIP_WORDS):
+            try:
+                if _try_hiker(job, it, sub, filt, limits):
+                    return
+            except hikerapi.LimitReached as limit:
+                msg = str(limit)
         it['state'], it['error'], it['files'] = 'error', msg, []
         print('failed:', it['url'], '->', raw[:300], flush=True)
 
@@ -923,7 +974,8 @@ class H(BaseHTTPRequestHandler):
                 __version__ = '?'
             return self.send_json(200, {'ok': True, 'yt_dlp': __version__, 'deno': bool(engine._tool('deno')),
                                         'bucket': bool(_s3), 'jobs': len(JOBS),
-                                        'proxy_bytes': {name: counter.snapshot() for name, counter in COUNTERS.items()}})
+                                        'proxy_bytes': {name: counter.snapshot() for name, counter in COUNTERS.items()},
+                                        'hikerapi': dict(hikerapi.calls, enabled=hikerapi.enabled())})
         if path == '/api/config':
             return self.send_json(200, config_public(self._limits()))
         if path == '/api/account':
