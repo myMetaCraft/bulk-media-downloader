@@ -829,7 +829,8 @@ LOCALE_META = {
     'hi': {'name': 'हिन्दी', 'og': 'hi_IN', 'dir': 'ltr'},
     'vi': {'name': 'Tiếng Việt', 'og': 'vi_VN', 'dir': 'ltr'},
     'ar': {'name': 'العربية', 'og': 'ar_001', 'dir': 'rtl'},
-    # ja, ko, pl, nl are added once their pages exist.
+    'ja': {'name': '日本語', 'og': 'ja_JP', 'dir': 'ltr'},
+    # ko, pl, nl are added once their pages exist.
 }
 
 
