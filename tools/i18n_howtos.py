@@ -3445,4 +3445,824 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                         'Dateiseite zu lesen.'),
                                        ('Kann ich Flickr- oder Imgur-Links mischen?',
                                         'Ja. Lassen Sie Auto, damit jeder Dateityp erhalten bleibt, in einer '
+                                        'ZIP.')]}},
+ 'it': {'/how-to/youtube/': {'title': 'Scaricare molti video di YouTube in una volta',
+                             'desc': 'Scarica molti video o Shorts pubblici di YouTube in una volta. Fino a 33 '
+                                     'link, reti miste e un solo ZIP.',
+                             'h1': 'Scaricare molti video di YouTube in una volta',
+                             'lead': 'Questo sito è un downloader in blocco per YouTube: incolli un elenco di '
+                                     'video o Shorts pubblici, fino a 33 link, e salvi un solo ZIP. Instagram, '
+                                     'TikTok o altre reti possono stare nello stesso lavoro. Non è un convertitore '
+                                     'da un link alla volta e non è un sito solo per TikTok.',
+                             'crumb': 'YouTube',
+                             'tool': True,
+                             'howto': [('Copia ogni link di YouTube',
+                                        'Copia un indirizzo watch, youtu.be o Shorts per ogni video pubblico. Un '
+                                        'link di playlist salva solo quel video.'),
+                                       ('Crea l’elenco',
+                                        'Incolla fino a 33 link nel downloader di YouTube o nella home. Possono '
+                                        'esserci anche altre reti supportate.'),
+                                       ('Scarica un solo ZIP',
+                                        'Scegli Auto, MP4 o MP3. Tocca Scarica e lascia la scheda aperta finché il '
+                                        'browser non salva lo ZIP.')],
+                             'sections': [['Quali link di YouTube puoi incollare',
+                                           'Copia il link di un video pubblico. Funzionano youtube.com/watch?v=…, '
+                                           'la forma breve youtu.be/… e youtube.com/shorts/…. Video orizzontali '
+                                           'normali e Shorts verticali possono stare nello stesso elenco. Viene '
+                                           'accettato anche un link di incorporamento youtube-nocookie.com che '
+                                           'punta a un video pubblico.',
+                                           'Un link che apre una playlist, un canale o la home di YouTube non è un '
+                                           'singolo file. Se l’indirizzo è un video dentro una playlist (ha ancora '
+                                           'un ID watch?v=), viene salvato solo quel video, non il resto. Per più '
+                                           'video di una playlist copia ogni link in una riga a sé, fino a 33 '
+                                           'nella versione gratuita.',
+                                           'Il sito non accede mai a Google. Video privati, per i membri, film '
+                                           'acquistati e video con limite di età che chiedono “Accedi per '
+                                           'confermare la tua età” non si possono salvare. Una diretta non ancora '
+                                           'finita o un video rimosso dall’autore fallisce solo in quella riga.'],
+                                          ['Crea un elenco invece di ripetere un download',
+                                           'Apri il <a href="/youtube-downloader/">downloader di YouTube</a> o la '
+                                           '<a href="/">home</a>. Incolla il primo link nel primo campo. Tocca '
+                                           'Aggiungi link per ogni indirizzo in più, oppure incolla un blocco in '
+                                           'un campo: si divide da solo in righe. La versione gratuita permette 33 '
+                                           'righe in un lavoro. Poi tocca una volta Scarica e lascia la scheda '
+                                           'aperta finché il browser non salva lo ZIP.',
+                                           'È questo il senso di un downloader in blocco. Una tipica pagina '
+                                           '“YouTube in MP4” prende un indirizzo, restituisce un file e ti fa '
+                                           'ricominciare da capo per il successivo.'],
+                                          ['Qualità, durata e Shorts',
+                                           'Nella versione gratuita il video arriva fino a 720p. Il limite vale '
+                                           'per il lato più corto, quindi un video orizzontale può essere 1280×720 '
+                                           'e uno Short verticale 720×1280. Premium permette fino a 1080p. Il sito '
+                                           'preferisce normali file MP4 quando YouTube li offre.',
+                                           'Un download gratuito si ferma a circa 10 minuti (600 secondi). Premium '
+                                           'permette circa 60 minuti. Un video più lungo viene rifiutato in quella '
+                                           'riga; il resto dell’elenco finisce lo stesso. Da un indirizzo puoi '
+                                           'avviare circa 120 link all’ora. Premium costa 28 $ al mese o 120 $ '
+                                           'all’anno e include 100 link per lavoro e 500 link al mese di '
+                                           'calendario per l’account connesso.'],
+                                          ['Mescolare YouTube con altre reti',
+                                           'Puoi combinare link di YouTube nello stesso lavoro con Reel pubblici '
+                                           'di Instagram, video di TikTok, Facebook, post di X, clip di Reddit, '
+                                           'Vimeo, Dailymotion o immagini da Imgur, Flickr o Wikimedia. Auto '
+                                           'lascia ogni elemento in un formato sensato: YouTube come MP4, foto '
+                                           'come immagini. Al browser arriva comunque un solo ZIP. Questo ZIP '
+                                           'misto è la differenza principale rispetto a uno strumento solo per '
+                                           'YouTube o solo per TikTok.'],
+                                          ['Se una riga di YouTube fallisce',
+                                           'Leggi il messaggio in quella riga. Viene copiato anche in failures.txt '
+                                           'dentro lo ZIP. Casi comuni: il video è privato o con limite di età; è '
+                                           'più lungo del tuo piano; YouTube chiede di confermare che non sei un '
+                                           'bot (aspetta e riprova il link); oppure non è stato trovato nulla di '
+                                           'pubblico (riprova una volta: un breve disturbo capita). Una riga '
+                                           'fallita non interrompe gli altri link.',
+                                           'Vedi anche: <a href="/youtube-downloader/">downloader di YouTube</a>, '
+                                           '<a href="/youtube-shorts-downloader/">Shorts</a>, <a '
+                                           'href="/troubleshooting/">errori di download</a>, <a '
+                                           'href="/limits/">limiti</a>.']],
+                             'faq': [('Un link di playlist scarica tutti i video?',
+                                      'No. Se il link è un video in una playlist, viene salvato solo quel video. '
+                                      'Copia ogni video che vuoi, fino a 33 nella versione gratuita.'),
+                                     ('Gli Shorts vengono salvati in 720p?',
+                                      'Sì, fino a 720×1280 nella versione gratuita, perché il limite vale per il '
+                                      'lato più corto. Premium permette fino a 1080p.'),
+                                     ('Posso mescolare link di TikTok o Instagram con YouTube?',
+                                      'Sì. Un lavoro misto produce comunque un solo ZIP.'),
+                                     ('Perché un video è fallito e gli altri no?',
+                                      'Ogni link viene gestito da solo. Leggi quella riga e failures.txt. Le cause '
+                                      'comuni sono un video privato, con limite di età o troppo lungo.')]},
+        '/how-to/instagram/': {'title': 'Scaricare molti Reel di Instagram in una volta',
+                               'desc': 'Scarica molti Reel, video, foto e caroselli pubblici di Instagram in una '
+                                       'volta. Fino a 33 link, reti miste e un solo ZIP.',
+                               'h1': 'Scaricare molti Reel di Instagram in una volta',
+                               'lead': 'Questo sito salva Reel, video, foto e caroselli pubblici di Instagram in '
+                                       'un solo lavoro: fino a 33 link e un solo ZIP. YouTube, TikTok o altre reti '
+                                       'possono stare nello stesso elenco. Il sito non accede a Instagram, quindi '
+                                       'non scarica Storie, Storie in evidenza né account privati.',
+                               'crumb': 'Instagram',
+                               'tool': True,
+                               'howto': [('Copia ogni post pubblico',
+                                          'Nell’app tocca l’aeroplanino o i tre puntini e scegli Copia link. Sul '
+                                          'computer copia l’indirizzo di instagram.com.'),
+                                         ('Crea l’elenco',
+                                          'Incolla fino a 33 link nel downloader di Instagram o nella home. '
+                                          'Possono esserci anche altre reti.'),
+                                         ('Scarica un solo ZIP',
+                                          'Lascia Auto. Tocca Scarica e lascia la scheda aperta finché il browser '
+                                          'non salva lo ZIP.')],
+                               'sections': [['Quali link di Instagram funzionano',
+                                             'Copia il link di un post o Reel pubblico. Valgono gli indirizzi '
+                                             'completi di instagram.com e i link brevi del menu Condividi. Un '
+                                             'profilo, un hashtag o la scheda dei tag non è un file: il sito non '
+                                             'esplora un account per creare l’elenco al posto tuo.',
+                                             'Un carosello viene salvato come un file per slide, in ordine. Una '
+                                             'slide video viene salvata come MP4 accanto alle foto. Storie e '
+                                             'Storie in evidenza non sono supportate, perché il sito non accede a '
+                                             'Instagram.'],
+                                            ['Reel, foto e caroselli in un elenco',
+                                             'Puoi mescolare Reel, post video, foto e caroselli nello stesso '
+                                             'lavoro. Auto lascia Reel e video come MP4 e foto come immagini. Se '
+                                             'scegli Audio (MP3), l’audio dei video viene estratto a 192 kbps e le '
+                                             'foto vengono saltate; usa Auto se l’elenco contiene anche immagini.',
+                                             'Apri il <a href="/instagram-downloader/">downloader di Instagram</a> '
+                                             'o la <a href="/">home</a>, incolla i link e tocca una volta '
+                                             'Scarica.'],
+                                            ['Perché un elenco conta su Instagram',
+                                             'La maggior parte degli strumenti per Instagram prende un solo link e '
+                                             'restituisce un file. Per venti Reel e qualche foto ripeteresti '
+                                             'sempre gli stessi passi. Qui il lavoro è l’elenco: fino a 33 righe '
+                                             'nella versione gratuita, un solo ZIP, e le righe fallite non '
+                                             'interrompono il resto.'],
+                                            ['Mescolare Instagram con altre reti',
+                                             'Nello stesso lavoro puoi aggiungere video di YouTube, TikTok, '
+                                             'Facebook o di altre reti supportate. Auto mantiene ogni tipo di '
+                                             'file. Uno ZIP misto così non può darlo un downloader solo per '
+                                             'Instagram.'],
+                                            ['Sul telefono e sul computer',
+                                             'Nell’app apri il post pubblico, tocca l’aeroplanino o i tre puntini '
+                                             'e scegli Copia link. Sul computer apri il post su instagram.com e '
+                                             'copia la barra degli indirizzi. Se Instagram chiede di accedere '
+                                             'prima di mostrarlo, nemmeno questo sito può aprire il post: '
+                                             'controlla il link in una finestra privata senza account.'],
+                                            ['Un lavoro misto realistico',
+                                             'Per esempio: dieci Reel, cinque caroselli, qualche Short di YouTube '
+                                             'e due TikTok, fino a 33 in tutto. Auto salva ogni Reel come MP4, '
+                                             'ogni slide del carosello come file e i video delle altre reti come '
+                                             'video. Se Instagram rallenta alcune righe, riprova solo quelle, non '
+                                             'l’intero elenco.'],
+                                            ['Cosa non aspettarti',
+                                             'Il sito non accede, non scarica Storie o Storie in evidenza e non '
+                                             'trasforma un profilo in un elenco di tutti i post. Se Instagram '
+                                             'rallenta le richieste (“Il sito sta limitando i download in questo '
+                                             'momento”), aspetta qualche minuto e riprova solo le righe fallite; '
+                                             'non rinviare tutto il lavoro, altrimenti raggiungi anche il limite '
+                                             'orario.',
+                                             'Vedi anche: <a href="/instagram-downloader/">downloader di '
+                                             'Instagram</a>, <a href="/instagram-reels-downloader/">Reel</a>, <a '
+                                             'href="/troubleshooting/">errori di download</a>.']],
+                               'faq': [('Posso scaricare Storie o Storie in evidenza?',
+                                        'No. Il sito non accede a Instagram, quindi vengono saltate.'),
+                                       ('Perché Instagram è fallito dopo qualche Reel?',
+                                        'Instagram a volte rallenta gli indirizzi dei data center. Aspetta qualche '
+                                        'minuto e riprova solo le righe fallite.'),
+                                       ('I caroselli sono supportati?',
+                                        'Sì. Ogni slide viene salvata come file a sé, in ordine.'),
+                                       ('Posso mescolare link di YouTube con i Reel?',
+                                        'Sì. I lavori misti sono supportati e producono comunque un solo ZIP.')]},
+        '/how-to/tiktok/': {'title': 'Scaricare molti video di TikTok in una volta',
+                            'desc': 'Scarica molti video pubblici di TikTok in una volta, fino a 33 link e un solo '
+                                    'ZIP. Senza filigrana quando TikTok offre quel file.',
+                            'h1': 'Scaricare molti video di TikTok in una volta',
+                            'lead': 'Questo sito salva molti video pubblici di TikTok in una volta, fino a 33 '
+                                    'link, in un solo ZIP. Il file arriva di solito senza filigrana, quando TikTok '
+                                    'fornisce quella versione. YouTube o Instagram possono stare nello stesso '
+                                    'lavoro. Non è un sito solo per TikTok.',
+                            'crumb': 'TikTok',
+                            'tool': True,
+                            'howto': [('Copia ogni video pubblico',
+                                       'Nell’app tocca Condividi e poi Copia link. Vale anche un link breve '
+                                       'vm.tiktok.com.'),
+                                      ('Crea l’elenco',
+                                       'Incolla fino a 33 link nel downloader di TikTok o nella home. Possono '
+                                       'esserci anche altre reti.'),
+                                      ('Scarica un solo ZIP',
+                                       'Scegli Auto o MP3. Tocca Scarica e lascia la scheda aperta finché il '
+                                       'browser non salva lo ZIP.')],
+                            'sections': [['Copiare un link pubblico di TikTok',
+                                          'Nell’app apri il video pubblico, tocca Condividi e poi Copia link. Un '
+                                          'link breve vm.tiktok.com da quel menu va bene. Sul computer apri il '
+                                          'video su tiktok.com e copia la barra degli indirizzi. Se TikTok chiede '
+                                          'di accedere prima della riproduzione, nemmeno questo downloader può '
+                                          'aprirlo.'],
+                                         ['Tanti TikTok, un solo tocco su Scarica',
+                                          'Apri il <a href="/tiktok-downloader/">downloader di TikTok</a> o la <a '
+                                          'href="/">home</a>, incolla fino a 33 link e tocca una volta Scarica. Un '
+                                          'sito solo per TikTok ti farebbe ripetere lo stesso passo per ogni '
+                                          'indirizzo. Qui il lavoro è l’elenco, e le righe fallite non '
+                                          'interrompono il resto.'],
+                                         ['Foto, MP3 e lavori misti',
+                                          'Le presentazioni di foto pubbliche vengono salvate come immagini, un '
+                                          'file per slide, se lasci Auto. Audio (MP3) estrae l’audio dei video a '
+                                          '192 kbps e salta le foto; vedi anche <a href="/tiktok-to-mp3/">TikTok '
+                                          'in MP3</a>. Puoi aggiungere YouTube, Instagram o altre reti nello '
+                                          'stesso ZIP. Auto mantiene ogni tipo di file.'],
+                                         ['Limiti ed errori',
+                                          'Nella versione gratuita: 33 link, video fino a 720p e circa 10 minuti. '
+                                          'Premium (28 $ al mese o 120 $ all’anno) permette 100 link, 1080p e '
+                                          'circa 60 minuti, con 500 link al mese di calendario per l’account '
+                                          'connesso. Le Storie di TikTok non sono supportate. Una riga fallita '
+                                          'finisce in failures.txt; il resto viene completato. Se un video non è '
+                                          'disponibile senza accesso, quella riga fallisce. Riprova solo quel link '
+                                          'dopo averlo controllato in una finestra privata.'],
+                                         ['Sul telefono e sul computer',
+                                          'Sul telefono usa Condividi e Copia link. Sul computer copia l’indirizzo '
+                                          'di tiktok.com. Non serve nessuna estensione. Lascia la scheda aperta '
+                                          'finché il browser non salva lo ZIP; su iPhone guarda in File.'],
+                                         ['Un lavoro misto realistico',
+                                          'Per esempio: quindici TikTok, cinque Reel e qualche Short, fino a 33 in '
+                                          'tutto. Auto salva ogni video come MP4 e una presentazione di foto come '
+                                          'immagini. Lo ZIP arriva nel browser; se TikTok salta una riga, riprova '
+                                          'solo quella.'],
+                                         ['Cosa non aspettarti',
+                                          'Il sito non è solo per TikTok e non accede, quindi non apre video '
+                                          'privati né Storie. La filigrana manca quando TikTok fornisce un file '
+                                          'senza filigrana; non possiamo prometterlo per ogni video. Scarica solo '
+                                          'ciò che hai il diritto di salvare.',
+                                          'Vedi anche: <a href="/tiktok-downloader/">downloader di TikTok</a>, <a '
+                                          'href="/tiktok-to-mp3/">TikTok in MP3</a>, <a '
+                                          'href="/compare-downloaders/">confronto dei downloader</a>, <a '
+                                          'href="/troubleshooting/">errori di download</a>.']],
+                            'faq': [('È un sito solo per TikTok?',
+                                     'No. TikTok è una delle dodici reti documentate e puoi mescolarle in un solo '
+                                     'lavoro.'),
+                                    ('La filigrana viene rimossa?',
+                                     'Di solito sì, quando TikTok fornisce quel file senza filigrana. Non è '
+                                     'garantito per ogni video.'),
+                                    ('Posso scaricare le Storie di TikTok?',
+                                     'No. Il sito non accede, quindi le Storie vengono saltate.'),
+                                    ('Posso salvare tanti TikTok in MP3 in una volta?',
+                                     'Sì. Scegli Audio (MP3); l’audio viene salvato a 192 kbps, fino a 33 link '
+                                     'nella versione gratuita.')]},
+        '/how-to/facebook/': {'title': 'Scaricare molti video di Facebook in una volta',
+                              'desc': 'Scarica molti video o foto pubblici di Facebook in una volta. Fino a 33 '
+                                      'link, reti miste e un solo ZIP.',
+                              'h1': 'Scaricare molti video di Facebook in una volta',
+                              'lead': 'Questo sito salva video e foto pubblici di Facebook in un solo lavoro: fino '
+                                      'a 33 link e un solo ZIP. Per ogni video viene salvato un solo file, in HD '
+                                      'se Facebook lo offre. Instagram o YouTube possono stare nello stesso '
+                                      'elenco. Il sito non accede.',
+                              'crumb': 'Facebook',
+                              'tool': True,
+                              'howto': [('Copia ogni post pubblico',
+                                         'Apri il post pubblico e copia il link (Condividi e Copia link, oppure la '
+                                         'barra: facebook.com o fb.watch).'),
+                                        ('Aggiungi fino a 33 link',
+                                         'Incollali nel downloader di Facebook o nella home. Possono esserci anche '
+                                         'altre reti.'),
+                                        ('Scarica un solo ZIP',
+                                         'Lascia Auto. Tocca Scarica e lascia la scheda aperta finché il browser '
+                                         'non salva lo ZIP.')],
+                              'sections': [['Copiare un link pubblico di Facebook',
+                                            'Apri il video o la foto pubblica e copia il link. Valgono gli '
+                                            'indirizzi di facebook.com e i link brevi fb.watch. Controlla il link '
+                                            'in una finestra privata: se Facebook chiede di accedere, nemmeno '
+                                            'questo sito può aprirlo. I post solo per amici o in un gruppo chiuso '
+                                            'vengono saltati.'],
+                                           ['Un file per video, in un solo lavoro',
+                                            'Per ogni video pubblico viene salvato un solo file: il migliore che '
+                                            'Facebook offre al pubblico, in HD quando esiste. Non ricevi una copia '
+                                            'SD e una HD dello stesso video. Le foto pubbliche vengono salvate '
+                                            'come immagini se lasci Auto.',
+                                            'Apri il <a href="/facebook-downloader/">downloader di Facebook</a> o '
+                                            'la <a href="/">home</a>, incolla fino a 33 link e tocca una volta '
+                                            'Scarica.'],
+                                           ['Perché un elenco ha senso',
+                                            'Uno strumento da un link alla volta ti farebbe ripetere lo stesso '
+                                            'passo per ogni post. Qui crei l’elenco una volta, mescoli le reti se '
+                                            'vuoi e ricevi un solo ZIP. Le righe fallite vengono segnalate; il '
+                                            'resto viene completato.'],
+                                           ['Limiti ed errori tipici',
+                                            'Valgono i limiti del sito: 33 link e 720p nella versione gratuita, '
+                                            '100 e 1080p con Premium, circa 10 o 60 minuti, circa 120 link all’ora '
+                                            'e 500 al mese per l’account connesso. Una riga di Facebook fallisce '
+                                            'spesso perché il post è solo per amici, sta in un gruppo chiuso o '
+                                            'richiede l’accesso. Controllalo in una finestra privata prima di '
+                                            'riprovare.'],
+                                           ['Sul telefono e sul computer',
+                                            'Nell’app usa Condividi e Copia link. Sul computer copia la barra '
+                                            'degli indirizzi. Non installare estensioni. Lascia la scheda aperta '
+                                            'finché lo ZIP non è salvato.'],
+                                           ['Un lavoro misto realistico',
+                                            'Per esempio: otto video pubblici di Facebook, qualche foto, qualche '
+                                            'Reel e due video di YouTube. Auto lascia ogni video come un MP4 (il '
+                                            'miglior file pubblico) e le foto come immagini, in un solo ZIP.'],
+                                           ['Cosa non aspettarti',
+                                            'Il sito non accede a Facebook, non apre post solo per amici o di '
+                                            'gruppi e non consegna un file SD e uno HD dello stesso video. I '
+                                            'profili privati vengono saltati. Scarica solo ciò che hai il diritto '
+                                            'di salvare.'],
+                                           ['Se una riga fallisce, e cosa c’è nello ZIP',
+                                            'Se il post è pubblico e fallisce lo stesso, aspetta qualche minuto e '
+                                            'riprova solo quell’indirizzo; il resto può essere già nel primo ZIP. '
+                                            'failures.txt elenca gli indirizzi che non hanno funzionato.',
+                                            'Lo ZIP contiene un MP4 per ogni video pubblico (il file migliore, HD '
+                                            'se c’è) e un’immagine per ogni foto pubblica. Non contiene una '
+                                            'seconda copia peggiore, i commenti o il profilo della persona.',
+                                            'Vedi anche: <a href="/facebook-downloader/">downloader di '
+                                            'Facebook</a>, <a href="/facebook-photo-downloader/">foto di '
+                                            'Facebook</a>, <a href="/troubleshooting/">errori di download</a>, <a '
+                                            'href="/limits/">limiti</a>.']],
+                              'faq': [('Ricevo SD e HD insieme?',
+                                       'No. Viene salvato solo il miglior file pubblico, in HD se Facebook lo '
+                                       'offre.'),
+                                      ('Posso scaricare un video privato?', 'No. Il sito non accede a Facebook.'),
+                                      ('Posso mescolare link di Instagram o YouTube?',
+                                       'Sì. I lavori misti sono supportati e producono comunque un solo ZIP.'),
+                                      ('E le foto di Facebook?',
+                                       'I post con foto pubbliche vengono salvati come immagini se lasci Auto.')]},
+        '/how-to/x/': {'title': 'Scaricare molti video di X in una volta',
+                       'desc': 'Scarica molti video e immagini pubblici di X (Twitter) in una volta. Fino a 33 '
+                               'link, reti miste e un solo ZIP.',
+                       'h1': 'Scaricare molti video di X in una volta',
+                       'lead': 'Questo sito salva video e immagini pubblici di X (Twitter) in un solo lavoro: fino '
+                               'a 33 link e un solo ZIP. Valgono gli indirizzi x.com e twitter.com. TikTok o '
+                               'YouTube possono stare nello stesso elenco. Il sito non accede.',
+                       'crumb': 'X',
+                       'tool': True,
+                       'howto': [('Copia ogni post pubblico',
+                                  'Nell’app tocca Condividi e poi Copia link, oppure copia l’indirizzo di x.com o '
+                                  'twitter.com.'),
+                                 ('Crea l’elenco',
+                                  'Incolla fino a 33 link nel downloader di X o nella home. Possono esserci anche '
+                                  'altre reti.'),
+                                 ('Scarica un solo ZIP',
+                                  'Lascia Auto. Tocca Scarica e lascia la scheda aperta finché il browser non '
+                                  'salva lo ZIP.')],
+                       'sections': [['Copiare un post pubblico',
+                                     'Nell’app di X apri il post pubblico, tocca Condividi e poi Copia link. Sul '
+                                     'computer copia l’indirizzo dello stato su x.com o twitter.com. Valgono '
+                                     'entrambi i domini. Se un browser senza accesso non apre il post, nemmeno '
+                                     'questo downloader può farlo.'],
+                                    ['Un elenco di post, un solo ZIP',
+                                     'Apri il <a href="/twitter-downloader/">downloader di X</a> o la <a '
+                                     'href="/">home</a>, aggiungi fino a 33 link e tocca una volta Scarica. Se un '
+                                     'post ha più immagini, ognuna viene salvata come file a sé. Un thread o un '
+                                     'profilo non viene esplorato per intero: copia ogni stato che vuoi.'],
+                                    ['Mescolare le reti e limiti',
+                                     'Puoi aggiungere TikTok, YouTube o altre reti nello stesso lavoro. Valgono i '
+                                     'limiti del sito (33 o 100 link, 720p o 1080p, circa 10 o 60 minuti, 500 al '
+                                     'mese con accesso). Auto lascia i video come MP4 e le foto come immagini. '
+                                     'Audio (MP3) salta le foto.'],
+                                    ['Sul telefono e sul computer',
+                                     'Sul telefono usa Condividi e Copia link. Sul computer copia la barra degli '
+                                     'indirizzi. Non serve nessuna estensione. Lascia la scheda aperta finché lo '
+                                     'ZIP non è salvato; su iPhone guarda in File.'],
+                                    ['Un lavoro misto realistico',
+                                     'Per esempio: dieci stati di X con video o foto, qualche TikTok e due video '
+                                     'di YouTube. Auto salva ogni file nel formato adatto, in un solo ZIP.'],
+                                    ['Cosa non aspettarti',
+                                     'Il sito non accede, non apre account protetti e non scarica un profilo o un '
+                                     'intero thread da un solo link. Scarica solo ciò che hai il diritto di '
+                                     'salvare.'],
+                                    ['Se una riga fallisce, e cosa c’è nello ZIP',
+                                     'Una riga di X fallisce spesso perché il post viene da un account protetto, è '
+                                     'stato eliminato o richiede l’accesso. Controllalo in una finestra privata. '
+                                     'failures.txt elenca gli indirizzi che non hanno funzionato. Lo ZIP contiene '
+                                     'i video e le immagini pubblici, non i commenti e non il profilo.',
+                                     'Vedi anche: <a href="/twitter-downloader/">downloader di X</a>, <a '
+                                     'href="/twitter-photo-downloader/">foto di X</a>, <a '
+                                     'href="/troubleshooting/">errori di download</a>.']],
+                       'faq': [('Valgono i link di x.com e twitter.com?',
+                                'Sì. Entrambi puntano allo stesso post pubblico e vengono accettati.'),
+                               ('Posso scaricare da un account protetto?',
+                                'No. Il sito non accede, quindi salva solo i post che si aprono senza account.'),
+                               ('Posso mescolare TikTok o YouTube nello stesso ZIP?',
+                                'Sì. I lavori misti sono supportati e producono comunque un solo ZIP.'),
+                               ('E se un post ha più immagini?',
+                                'Ogni immagine pubblica viene salvata come file a sé nello ZIP.')]},
+        '/how-to/pinterest/': {'title': 'Scaricare molti Pin di Pinterest in una volta',
+                               'desc': 'Scarica molti Pin pubblici di Pinterest in una volta: foto, caroselli o '
+                                       'video, fino a 33 link, reti miste e un solo ZIP.',
+                               'h1': 'Scaricare molti Pin di Pinterest in una volta',
+                               'lead': 'Questo sito salva Pin pubblici di Pinterest in un solo lavoro: '
+                                       'un’immagine, le slide di un carosello o un video, fino a 33 link e un solo '
+                                       'ZIP. Il link di una bacheca o di un profilo non scarica tutti i Pin. '
+                                       'Flickr o Imgur possono stare nello stesso elenco.',
+                               'crumb': 'Pinterest',
+                               'tool': True,
+                               'howto': [('Copia il link di ogni Pin',
+                                          'Apri il Pin pubblico e copia il suo indirizzo, non il link della '
+                                          'bacheca o del profilo.'),
+                                         ('Aggiungi fino a 33 link',
+                                          'Incollali nel downloader di Pinterest o nella home. Possono esserci '
+                                          'anche altre reti.'),
+                                         ('Scarica un solo ZIP',
+                                          'Lascia Auto. Tocca Scarica e lascia la scheda aperta finché il browser '
+                                          'non salva lo ZIP.')],
+                               'sections': [['Copiare un Pin pubblico',
+                                             'Apri il Pin e copia il link di quella pagina. Una bacheca, un '
+                                             'profilo o una ricerca non vengono esplorati: copia ogni Pin che '
+                                             'vuoi, fino a 33 nella versione gratuita. Se Pinterest chiede di '
+                                             'accedere per vedere il Pin, nemmeno questo sito lo apre.'],
+                                            ['Tanti Pin in un solo lavoro',
+                                             'Apri il <a href="/pinterest-downloader/">downloader di Pinterest</a> '
+                                             'o la <a href="/">home</a>, incolla l’elenco e tocca una volta '
+                                             'Scarica. Un Pin foto viene salvato come immagine, un carosello come '
+                                             'un file per slide e un Pin video come MP4, se lasci Auto.'],
+                                            ['Limiti e diritti',
+                                             'Valgono i limiti del sito. Un Pin pubblico resta di chi l’ha creato: '
+                                             '“pubblico” non è un permesso di ripubblicare. Scarica solo ciò che '
+                                             'hai il diritto di salvare. Vedi anche i <a '
+                                             'href="/terms/">termini</a>.'],
+                                            ['Sul telefono e sul computer',
+                                             'Nell’app apri il Pin e usa Condividi o copia il link. Sul computer '
+                                             'copia la barra degli indirizzi di pinterest.com. Lascia la scheda '
+                                             'aperta finché lo ZIP non è salvato.'],
+                                            ['Un lavoro misto realistico',
+                                             'Per esempio: dodici Pin foto, qualche Pin video, tre foto di Flickr '
+                                             'e due immagini di Imgur. Auto lascia ogni file nel suo tipo, in un '
+                                             'solo ZIP.'],
+                                            ['Cosa non aspettarti',
+                                             'Il sito non accede, non scarica un’intera bacheca con un solo link e '
+                                             'non ti dà diritti d’uso che non hai già.'],
+                                            ['Se una riga fallisce, e cosa c’è nello ZIP',
+                                             'Un Pin viene spesso saltato perché è privato, è stato eliminato o il '
+                                             'link portava a una bacheca invece che a un Pin. Dividi la bacheca in '
+                                             'un link per Pin. failures.txt elenca ciò che non ha funzionato. Lo '
+                                             'ZIP contiene i file dei Pin pubblici, non l’intera bacheca.',
+                                             'Vedi anche: <a href="/pinterest-downloader/">downloader di '
+                                             'Pinterest</a>, <a href="/pinterest-video-downloader/">video di '
+                                             'Pinterest</a>, <a href="/troubleshooting/">errori di download</a>.']],
+                               'faq': [('Posso scaricare un’intera bacheca con un link?',
+                                        'No. Aggiungi il link di ogni Pin pubblico, fino a 33 nella versione '
+                                        'gratuita.'),
+                                       ('I Pin video sono supportati?',
+                                        'Sì. Vengono salvati come MP4 se lasci Auto, o come MP3 se scegli Audio.'),
+                                       ('Posso mescolare link di Flickr o Imgur?',
+                                        'Sì. Lascia Auto, così le foto restano immagini e i video MP4.'),
+                                       ('Perché un Pin è stato saltato?',
+                                        'Può essere privato o eliminato, oppure il link portava a una bacheca. '
+                                        'Leggi quella riga e failures.txt.')]},
+        '/how-to/reddit/': {'title': 'Scaricare molti video di Reddit in una volta',
+                            'desc': 'Scarica molti video, immagini e gallerie pubblici di Reddit in una volta, '
+                                    'senza accesso, fino a 33 link e un solo ZIP.',
+                            'h1': 'Scaricare molti video di Reddit in una volta',
+                            'lead': 'Questo sito salva video, immagini e gallerie pubblici di Reddit in un solo '
+                                    'lavoro, senza accesso: fino a 33 link e un solo ZIP. I post di solo testo non '
+                                    'hanno un file. YouTube o Imgur possono stare nello stesso elenco.',
+                            'crumb': 'Reddit',
+                            'tool': True,
+                            'howto': [('Copia ogni post pubblico',
+                                       'Apri il post pubblico e copia l’indirizzo di reddit.com (o il link breve '
+                                       'che mostra Reddit).'),
+                                      ('Crea l’elenco',
+                                       'Incolla fino a 33 link nel downloader di Reddit o nella home. Possono '
+                                       'esserci anche altre reti.'),
+                                      ('Scarica un solo ZIP',
+                                       'Lascia Auto. Tocca Scarica e lascia la scheda aperta finché il browser non '
+                                       'salva lo ZIP.')],
+                            'sections': [['Copiare un post pubblico',
+                                          'Apri il post e copia il link. Valgono gli indirizzi di reddit.com e, se '
+                                          'puntano a un post pubblico, i link video v.redd.it. Un subreddit o la '
+                                          'home non è un file: copia ogni post che vuoi. Non serve un account '
+                                          'Reddit.'],
+                                         ['Video, gallerie e un elenco',
+                                          'Apri il <a href="/reddit-downloader/">downloader di Reddit</a> o la <a '
+                                          'href="/">home</a>, incolla fino a 33 link e tocca una volta Scarica. Un '
+                                          'video viene salvato come MP4, un’immagine come foto e una galleria come '
+                                          'un file per elemento, se lasci Auto. Un post di solo testo non produce '
+                                          'file, e quella riga finisce in failures.txt.'],
+                                         ['Limiti ed errori',
+                                          'Valgono i limiti del sito. Una riga fallisce spesso perché il post '
+                                          'viene da un subreddit privato, è stato eliminato, è solo testo o Reddit '
+                                          'chiede l’accesso. Controllalo in una finestra privata. Il resto del '
+                                          'lavoro viene completato.'],
+                                         ['Sul telefono e sul computer',
+                                          'Nell’app usa Condividi e Copia link. Sul computer copia la barra degli '
+                                          'indirizzi. Lascia la scheda aperta finché lo ZIP non è salvato.'],
+                                         ['Un lavoro misto realistico',
+                                          'Per esempio: dieci video di Reddit, due gallerie, qualche video di '
+                                          'YouTube e tre immagini di Imgur. Auto mantiene ogni tipo, in un solo '
+                                          'ZIP.'],
+                                         ['Cosa non aspettarti',
+                                          'Il sito non accede a Reddit, non esplora un intero subreddit e non '
+                                          'salva i commenti. Scarica solo ciò che hai il diritto di salvare.'],
+                                         ['Se una riga fallisce, e cosa c’è nello ZIP',
+                                          'Riprova solo gli indirizzi in failures.txt. Lo ZIP contiene i video, le '
+                                          'immagini e le slide delle gallerie pubbliche, non il thread dei '
+                                          'commenti.',
+                                          'Vedi anche: <a href="/reddit-downloader/">downloader di Reddit</a>, <a '
+                                          'href="/reddit-image-downloader/">immagini di Reddit</a>, <a '
+                                          'href="/troubleshooting/">errori di download</a>.']],
+                            'faq': [('Mi serve un account Reddit?',
+                                     'No. Vengono salvati solo i post che si aprono senza accesso.'),
+                                    ('E un post con galleria?',
+                                     'Ogni immagine o video della galleria pubblica viene salvato come file a sé.'),
+                                    ('Posso mescolare link di YouTube o Imgur?',
+                                     'Sì. Lascia Auto, così ogni tipo di file resta corretto, in un solo ZIP.'),
+                                    ('E se il post è solo testo?',
+                                     'Allora non c’è un file da salvare. Quella riga finisce in failures.txt, il '
+                                     'resto viene completato.')]},
+        '/how-to/vimeo/': {'title': 'Scaricare molti video di Vimeo in una volta',
+                           'desc': 'Scarica molti video pubblici di Vimeo in una volta in MP4 o MP3. Fino a 33 '
+                                   'link, reti miste e un solo ZIP.',
+                           'h1': 'Scaricare molti video di Vimeo in una volta',
+                           'lead': 'Questo sito salva video pubblici di Vimeo in un solo lavoro, in MP4 o MP3: '
+                                   'fino a 33 link e un solo ZIP. I video privati o protetti da password vengono '
+                                   'saltati, perché il sito non accede. YouTube può stare nello stesso elenco.',
+                           'crumb': 'Vimeo',
+                           'tool': True,
+                           'howto': [('Copia ogni link pubblico di Vimeo',
+                                      'Apri il video pubblico e copia l’indirizzo di vimeo.com.'),
+                                     ('Aggiungi fino a 33 link',
+                                      'Incollali nel downloader di Vimeo o nella home. Possono esserci anche altre '
+                                      'reti.'),
+                                     ('Scarica un solo ZIP',
+                                      'Scegli Auto, MP4 o MP3. Tocca Scarica e lascia la scheda aperta.')],
+                           'sections': [['Copiare un link pubblico di Vimeo',
+                                         'Apri il video su vimeo.com e copia la barra degli indirizzi. Se Vimeo '
+                                         'chiede un accesso o una password, questo sito non può aprire il video. '
+                                         'Un canale o uno showreel non viene esplorato: copia ogni video che '
+                                         'vuoi.'],
+                                        ['Un elenco di video di Vimeo ed elenchi misti',
+                                         'Apri il <a href="/vimeo-downloader/">downloader di Vimeo</a> o la <a '
+                                         'href="/">home</a>, incolla fino a 33 link e tocca una volta Scarica. '
+                                         'Auto o Video (MP4) mantiene l’immagine; Audio (MP3) tiene solo l’audio a '
+                                         '192 kbps. Puoi aggiungere YouTube o altre reti nello stesso ZIP. Il sito '
+                                         'non esporta fotogrammi fissi da un video di Vimeo.'],
+                                        ['Limiti',
+                                         'Valgono i limiti del sito: 33 o 100 link, 720p o 1080p, circa 10 o 60 '
+                                         'minuti, 500 al mese con accesso. La qualità è quella del file pubblico '
+                                         'che Vimeo offre senza accesso. Premium non inventa una risoluzione che '
+                                         'questa pagina non mostra.'],
+                                        ['Sul telefono e sul computer',
+                                         'Copia il link del video pubblico e incollalo qui. Non serve nessuna '
+                                         'estensione. Lascia la scheda aperta finché il browser non salva lo ZIP.'],
+                                        ['Un lavoro misto realistico',
+                                         'Per esempio: sei video pubblici di Vimeo e qualche link di YouTube nella '
+                                         'stessa cartella. Auto salva entrambi come MP4 in un solo ZIP.'],
+                                        ['Cosa non aspettarti',
+                                         'Il sito non apre video privati o protetti da password e non accede a '
+                                         'Vimeo. Scarica solo ciò che hai il diritto di salvare.'],
+                                        ['Se una riga fallisce, e cosa c’è nello ZIP',
+                                         'Una riga di Vimeo fallisce spesso perché il video è privato, ha una '
+                                         'password o è stato rimosso. failures.txt elenca questi indirizzi. Lo ZIP '
+                                         'contiene i file MP4 (o MP3) pubblici, non i commenti e non la pagina del '
+                                         'canale.',
+                                         'Vedi anche: <a href="/vimeo-downloader/">downloader di Vimeo</a>, <a '
+                                         'href="/vimeo-to-mp3/">Vimeo in MP3</a>, <a '
+                                         'href="/troubleshooting/">errori di download</a>.']],
+                           'faq': [('Posso scaricare un video di Vimeo privato o con password?',
+                                    'No. Il sito non accede e non chiede password.'),
+                                   ('Posso mescolare link di YouTube?',
+                                    'Sì. I lavori misti sono supportati e producono comunque un solo ZIP.'),
+                                   ('Si possono esportare fotogrammi fissi?',
+                                    'No. Il sito salva il video come MP4 o solo l’audio come MP3.'),
+                                   ('Che qualità ottengo?',
+                                    'Quella del file pubblico che Vimeo offre senza accesso, fino a 720p nella '
+                                    'versione gratuita o 1080p con Premium.')]},
+        '/how-to/dailymotion/': {'title': 'Scaricare molti video di Dailymotion in una volta',
+                                 'desc': 'Scarica molti video pubblici di Dailymotion in una volta. Fino a 33 link '
+                                         'e un solo ZIP. Senza accesso spesso solo 288p.',
+                                 'h1': 'Scaricare molti video di Dailymotion in una volta',
+                                 'lead': 'Questo sito salva video pubblici di Dailymotion in un solo lavoro: fino '
+                                         'a 33 link e un solo ZIP. Senza accesso il file pubblico è spesso solo '
+                                         '288p. Premium non alza questa qualità di partenza. YouTube può stare '
+                                         'nello stesso lavoro se accanto a questi clip vuoi file più nitidi.',
+                                 'crumb': 'Dailymotion',
+                                 'tool': True,
+                                 'howto': [('Copia ogni link pubblico',
+                                            'Apri il video pubblico e copia l’indirizzo di dailymotion.com o il '
+                                            'link breve dai.ly.'),
+                                           ('Crea l’elenco',
+                                            'Incolla fino a 33 link nel downloader di Dailymotion o nella home. '
+                                            'Possono esserci anche altre reti.'),
+                                           ('Scarica un solo ZIP',
+                                            'Tocca Scarica e lascia la scheda aperta finché il browser non salva '
+                                            'lo ZIP.')],
+                                 'sections': [['Copiare un link pubblico di Dailymotion',
+                                               'Apri il video e copia la barra degli indirizzi. Valgono anche i '
+                                               'link brevi dai.ly, se puntano a un video pubblico. Se Dailymotion '
+                                               'chiede di accedere, nemmeno questo sito può aprire il video.'],
+                                              ['Download in blocco, con un avviso onesto sulla qualità',
+                                               'Apri il <a href="/dailymotion-downloader/">downloader di '
+                                               'Dailymotion</a> o la <a href="/">home</a>, incolla l’elenco e '
+                                               'tocca una volta Scarica. Il file pubblico senza accesso a '
+                                               'Dailymotion è spesso solo 288p. È un limite di questa rete, non un '
+                                               'interruttore Premium mancante. Se ti serve più nitidezza, metti '
+                                               'nello stesso ZIP link di YouTube o di altre reti a 720p o 1080p; '
+                                               'quei file non rendono più nitido il clip di Dailymotion.'],
+                                              ['Limiti ed errori',
+                                               'Valgono i limiti del sito per numero di link e durata. Una riga '
+                                               'fallisce spesso perché il video è stato rimosso, è privato o '
+                                               'Dailymotion rallenta la richiesta. Riprova solo quell’indirizzo. '
+                                               'Il resto viene completato.'],
+                                              ['Sul telefono e sul computer',
+                                               'Copia il link pubblico e incollalo qui. Non serve nessuna '
+                                               'estensione. Lascia la scheda aperta finché lo ZIP non è salvato.'],
+                                              ['Un lavoro misto realistico',
+                                               'Per esempio: cinque clip di Dailymotion che accetti in 288p e '
+                                               'dieci video di YouTube in 720p, in un solo ZIP, così non ripeti '
+                                               'ogni download uno per uno.'],
+                                              ['Cosa non aspettarti',
+                                               'Il sito non accede a Dailymotion e non trasforma un file 288p in '
+                                               '720p o 1080p. Premium non inventa una qualità di partenza che '
+                                               'questa rete non offre al pubblico.'],
+                                              ['Quando conviene lasciare da parte Dailymotion',
+                                               'Se ti serve un file nitido e Dailymotion senza accesso offre solo '
+                                               '288p, usa un’altra fonte pubblica dello stesso contenuto, se '
+                                               'esiste, oppure accetta questa risoluzione. Mescolare le reti nel '
+                                               'lavoro non cambia il file di Dailymotion: aggiunge solo gli altri '
+                                               'link allo stesso ZIP.'],
+                                              ['Se una riga fallisce, e cosa c’è nello ZIP',
+                                               'failures.txt elenca gli indirizzi che non hanno funzionato. Lo ZIP '
+                                               'contiene i file MP4 pubblici (spesso in 288p) delle righe '
+                                               'completate.',
+                                               'Vedi anche: <a href="/dailymotion-downloader/">downloader di '
+                                               'Dailymotion</a>, <a href="/limits/">limiti</a>, <a '
+                                               'href="/troubleshooting/">errori di download</a>.']],
+                                 'faq': [('Perché il file è 288p?',
+                                          'Senza accesso a Dailymotion il file pubblico è spesso 288p. È un limite '
+                                          'di questa rete.'),
+                                         ('Premium migliora la qualità di Dailymotion?',
+                                          'No. Premium non inventa una risoluzione più nitida se Dailymotion non '
+                                          'la offre al pubblico.'),
+                                         ('Posso mescolare link di YouTube per più qualità?',
+                                          'Sì, nello stesso ZIP. I video di YouTube possono arrivare in 720p o '
+                                          '1080p; questo non migliora il file di Dailymotion.'),
+                                         ('I link brevi dai.ly sono supportati?',
+                                          'Sì, se puntano a un video pubblico.')]},
+        '/how-to/imgur/': {'title': 'Scaricare molte immagini di Imgur in una volta',
+                           'desc': 'Scarica molte immagini e album pubblici di Imgur in una volta: un file per '
+                                   'immagine, fino a 33 link e un solo ZIP.',
+                           'h1': 'Scaricare molte immagini di Imgur in una volta',
+                           'lead': 'Questo sito salva immagini pubbliche di Imgur in un solo lavoro: fino a 33 '
+                                   'link e un solo ZIP. In un album pubblico ogni immagine viene salvata come file '
+                                   'a sé. Non serve un account Imgur. Flickr o Reddit possono stare nello stesso '
+                                   'elenco.',
+                           'crumb': 'Imgur',
+                           'tool': True,
+                           'howto': [('Copia ogni link pubblico',
+                                      'Copia l’indirizzo dell’immagine o dell’album pubblico su imgur.com.'),
+                                     ('Crea l’elenco',
+                                      'Incolla fino a 33 link nel downloader di Imgur o nella home. Possono '
+                                      'esserci anche altre reti.'),
+                                     ('Scarica un solo ZIP',
+                                      'Lascia Auto. Tocca Scarica e lascia la scheda aperta finché il browser non '
+                                      'salva lo ZIP.')],
+                           'sections': [['Copiare un link pubblico di Imgur',
+                                         'Apri l’immagine o l’album pubblico e copia l’indirizzo. Valgono le '
+                                         'immagini singole e gli album. In un album ogni file pubblico viene '
+                                         'salvato (uno per immagine), purché il totale dei file nel lavoro non '
+                                         'superi i limiti del sito. Non serve un account.'],
+                                        ['Tante immagini in un solo lavoro',
+                                         'Apri il <a href="/imgur-downloader/">downloader di Imgur</a> o la <a '
+                                         'href="/">home</a>, incolla l’elenco e tocca una volta Scarica. Auto '
+                                         'lascia le immagini come immagini. I video, se l’album ne contiene, '
+                                         'vengono salvati come MP4. Puoi aggiungere Flickr, Reddit o altre pagine '
+                                         'di foto nello stesso ZIP.'],
+                                        ['Limiti ed errori tipici',
+                                         'Valgono i limiti del sito. Se Imgur rallenta la richiesta, aspetta '
+                                         'qualche minuto e riprova solo gli indirizzi falliti; il resto può essere '
+                                         'già nel primo ZIP. Un album privato o eliminato viene saltato.'],
+                                        ['Sul telefono e sul computer',
+                                         'Copia il link della pagina pubblica e incollalo qui. Non serve nessuna '
+                                         'estensione. Lascia la scheda aperta finché lo ZIP non è salvato.'],
+                                        ['Un lavoro misto realistico',
+                                         'Per esempio: tre album di Imgur, qualche immagine singola, foto di '
+                                         'Flickr e gallerie di Reddit. Auto lascia ogni rete nel suo formato, in '
+                                         'un solo ZIP.'],
+                                        ['Cosa non aspettarti',
+                                         'Il sito non accede a Imgur e non apre album privati. Salvare un’immagine '
+                                         'pubblica non ti dà il diritto di ripubblicarla. Scarica solo ciò che hai '
+                                         'il diritto di salvare.'],
+                                        ['Se una riga fallisce, e cosa c’è nello ZIP',
+                                         'failures.txt elenca gli indirizzi che non hanno funzionato. Lo ZIP '
+                                         'contiene un file per ogni immagine pubblica (e per ogni video pubblico, '
+                                         'se c’è). I commenti e la pagina del profilo non sono inclusi.',
+                                         'Vedi anche: <a href="/imgur-downloader/">downloader di Imgur</a>, <a '
+                                         'href="/troubleshooting/">errori di download</a>, <a '
+                                         'href="/limits/">limiti</a>.']],
+                           'faq': [('E un link di album?',
+                                    'Ogni immagine pubblica dell’album viene salvata come file a sé nello ZIP.'),
+                                   ('Mi serve un account Imgur?',
+                                    'No. Vengono salvate solo le immagini e gli album che si aprono senza '
+                                    'accesso.'),
+                                   ('Cosa fare se Imgur rallenta le richieste?',
+                                    'Aspetta qualche minuto e riprova solo gli indirizzi in failures.txt.'),
+                                   ('Posso mescolare Flickr o Reddit?',
+                                    'Sì. Lascia Auto, così le foto restano immagini, in un solo ZIP.')]},
+        '/how-to/flickr/': {'title': 'Scaricare molte foto di Flickr in una volta',
+                            'desc': 'Scarica molte foto pubbliche di Flickr in una volta. Fino a 33 link, reti '
+                                    'miste e un solo ZIP. Valgono i link brevi flic.kr.',
+                            'h1': 'Scaricare molte foto di Flickr in una volta',
+                            'lead': 'Questo sito salva foto pubbliche di Flickr in un solo lavoro: fino a 33 link '
+                                    'e un solo ZIP. Valgono gli indirizzi brevi flic.kr. Il link di un photostream '
+                                    'o di un album non scarica tutte le foto. La dimensione salvata è quella che '
+                                    'Flickr mostra a un visitatore non connesso.',
+                            'crumb': 'Flickr',
+                            'tool': True,
+                            'howto': [('Copia il link di ogni foto pubblica',
+                                       'Apri la foto pubblica e copia l’indirizzo flickr.com o flic.kr, non il '
+                                       'photostream o l’album.'),
+                                      ('Aggiungi fino a 33 link',
+                                       'Incollali nel downloader di Flickr o nella home. Possono esserci anche '
+                                       'altre reti.'),
+                                      ('Scarica un solo ZIP',
+                                       'Lascia Auto. Tocca Scarica e lascia la scheda aperta finché il browser non '
+                                       'salva lo ZIP.')],
+                            'sections': [['Copiare un link pubblico di Flickr',
+                                          'Apri la pagina della foto e copia il link. Valgono gli indirizzi '
+                                          'flickr.com e i link brevi flic.kr, se puntano a una foto pubblica. Un '
+                                          'photostream, un album o un profilo non viene esplorato: copia ogni foto '
+                                          'che vuoi, fino a 33 nella versione gratuita.'],
+                                         ['Tante foto in un solo lavoro',
+                                          'Apri il <a href="/flickr-downloader/">downloader di Flickr</a> o la <a '
+                                          'href="/">home</a>, incolla l’elenco e tocca una volta Scarica. Auto '
+                                          'salva ogni foto pubblica come immagine. La dimensione è quella che '
+                                          'Flickr offre a un visitatore non connesso; il sito non chiede un file '
+                                          'più grande visibile solo dopo l’accesso. Imgur o Pinterest possono '
+                                          'stare nello stesso ZIP.'],
+                                         ['Licenza e limiti',
+                                          '“Pubblico” non significa che puoi ripubblicare la foto. La licenza è '
+                                          'sulla pagina Flickr e ne resti responsabile tu. Valgono i limiti del '
+                                          'sito. Scarica solo ciò che hai il diritto di salvare e controlla i '
+                                          'termini di Flickr e di questo sito.'],
+                                         ['Sul telefono e sul computer',
+                                          'Copia il link della foto pubblica e incollalo qui. Non serve nessuna '
+                                          'estensione. Lascia la scheda aperta finché lo ZIP non è salvato.'],
+                                         ['Un lavoro misto realistico',
+                                          'Per esempio: quindici foto pubbliche di Flickr, qualche immagine di '
+                                          'Imgur e tre Pin di Pinterest. Auto lascia ognuna come immagine, in un '
+                                          'solo ZIP.'],
+                                         ['Cosa non aspettarti',
+                                          'Il sito non accede a Flickr, non scarica un photostream con un solo '
+                                          'link e non ti dà diritti d’uso che non hai già.'],
+                                         ['Se una riga fallisce, e cosa c’è nello ZIP',
+                                          'Una foto viene spesso saltata perché è privata, ha restrizioni o il '
+                                          'link portava a un album invece che a una foto. failures.txt elenca '
+                                          'questi indirizzi. Lo ZIP contiene le immagini pubbliche, non l’album e '
+                                          'non la pagina del profilo.',
+                                          'Vedi anche: <a href="/flickr-downloader/">downloader di Flickr</a>, <a '
+                                          'href="/troubleshooting/">errori di download</a>, <a '
+                                          'href="/terms/">termini</a>.']],
+                            'faq': [('Posso scaricare un intero album con un link?',
+                                     'No. Aggiungi il link di ogni foto pubblica. Un photostream o un album non '
+                                     'viene esplorato.'),
+                                    ('I link brevi flic.kr valgono?', 'Sì, se puntano a una foto pubblica.'),
+                                    ('Quale dimensione viene salvata?',
+                                     'Quella che Flickr offre a un visitatore non connesso.'),
+                                    ('Posso ripubblicare la foto?',
+                                     'Non necessariamente. Pubblico non significa che hai i diritti. Controlla la '
+                                     'licenza su Flickr.')]},
+        '/how-to/wikimedia/': {'title': 'Scaricare più file Wikimedia in una volta',
+                               'desc': 'Scarica la versione attuale di più file pubblici Wikimedia in una volta: '
+                                       'fino a 33 link e un solo ZIP. Senza revisioni vecchie.',
+                               'h1': 'Scaricare più file Wikimedia in una volta',
+                               'lead': 'Questo sito salva la versione attuale di file pubblici di Wikimedia '
+                                       'Commons in un solo lavoro: fino a 33 link e un solo ZIP. Vengono salvate '
+                                       'solo le pagine dei file, non gli articoli, le categorie o gli archivi. Le '
+                                       'revisioni vecchie non sono incluse. Resta tua la responsabilità della '
+                                       'licenza.',
+                               'crumb': 'Wikimedia',
+                               'tool': True,
+                               'howto': [('Copia il link di ogni pagina file',
+                                          'Apri la pagina del file su Wikimedia Commons (File:…), non l’articolo e '
+                                          'non /archive/.'),
+                                         ('Crea l’elenco',
+                                          'Incolla fino a 33 link nel downloader di Wikimedia o nella home. '
+                                          'Possono esserci anche altre reti.'),
+                                         ('Scarica un solo ZIP',
+                                          'Tocca Scarica e lascia la scheda aperta finché il browser non salva lo '
+                                          'ZIP.')],
+                               'sections': [['Copiare un link di file Wikimedia',
+                                             'Apri la pagina del file (l’URL contiene di solito File: o File) e '
+                                             'copia quell’indirizzo. Un articolo di Wikipedia, una categoria o un '
+                                             'link a /archive/ non è un file da salvare. Viene salvata solo la '
+                                             'versione attuale, non le revisioni vecchie del file.'],
+                                            ['Tanti file in un solo lavoro',
+                                             'Apri il <a href="/wikimedia-downloader/">downloader di Wikimedia</a> '
+                                             'o la <a href="/">home</a>, incolla l’elenco e tocca una volta '
+                                             'Scarica. Auto mantiene il tipo del file attuale: immagine, audio o '
+                                             'video. Puoi aggiungere Flickr o Imgur nello stesso ZIP se raccogli '
+                                             'file da più fonti pubbliche.'],
+                                            ['Licenza e responsabilità',
+                                             'Molti file Wikimedia sono sotto licenze libere, ma le condizioni non '
+                                             'sono tutte uguali e alcuni file hanno restrizioni. Il sito non '
+                                             'verifica la licenza al posto tuo. Resta tua la responsabilità di '
+                                             'leggere le condizioni sulla pagina del file prima di usarlo. Vedi '
+                                             'anche i <a href="/terms/">termini</a>.'],
+                                            ['Limiti',
+                                             'Valgono i limiti del sito: 33 o 100 link, dimensione e durata, 500 '
+                                             'al mese con accesso. Una riga fallisce spesso perché il link portava '
+                                             'a un articolo o a una categoria invece che alla pagina del file.'],
+                                            ['Sul telefono e sul computer',
+                                             'Copia il link della pagina del file e incollalo qui. Non serve '
+                                             'nessuna estensione. Lascia la scheda aperta finché lo ZIP non è '
+                                             'salvato.'],
+                                            ['Un lavoro misto realistico',
+                                             'Per esempio: dieci file attuali di Wikimedia, qualche foto di Flickr '
+                                             'e due immagini di Imgur, in un solo ZIP, per raccoglierli prima di '
+                                             'controllare le licenze.'],
+                                            ['Cosa non aspettarti',
+                                             'Il sito non salva articoli di Wikipedia, non esplora categorie, non '
+                                             'consegna revisioni vecchie e non sostituisce il tuo controllo della '
+                                             'licenza.'],
+                                            ['Se una riga fallisce, e cosa c’è nello ZIP',
+                                             'failures.txt elenca gli indirizzi che non hanno funzionato. Lo ZIP '
+                                             'contiene solo la versione attuale di ogni file pubblico, non la '
+                                             'cronologia delle revisioni.',
+                                             'Vedi anche: <a href="/wikimedia-downloader/">downloader di '
+                                             'Wikimedia</a>, <a href="/troubleshooting/">errori di download</a>, '
+                                             '<a href="/limits/">limiti</a>.']],
+                               'faq': [('Vengono salvate le revisioni vecchie?',
+                                        'No. Viene salvata solo la versione attuale del file.'),
+                                       ('Posso scaricare un articolo di Wikipedia o una categoria?',
+                                        'No. Copia il link della pagina del file, non quello dell’articolo, della '
+                                        'categoria o dell’archivio.'),
+                                       ('Il sito verifica la licenza per me?',
+                                        'No. Resta tua la responsabilità di leggere le condizioni su ogni pagina '
+                                        'del file.'),
+                                       ('Posso mescolare link di Flickr o Imgur?',
+                                        'Sì. Lascia Auto, così ogni tipo di file resta corretto, in un solo '
                                         'ZIP.')]}}}
