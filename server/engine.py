@@ -4,7 +4,7 @@ Videos come through yt-dlp (Instagram, TikTok, YouTube and many more sites). Pho
 yt-dlp answer (the full-size picture of every slide); TikTok photo posts are read from the post's page.
 Everything is fetched from the user's own connection, without logging in: only public posts.
 """
-import os, re, json, time, zipfile, threading, itertools, shutil
+import copy, os, re, json, time, zipfile, threading, itertools, shutil
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
@@ -319,6 +319,39 @@ def _tool(name):
     return shutil.which(name)
 
 
+YOUTUBE_CLIENTS = [c.strip() for c in os.environ.get('YOUTUBE_CLIENTS', 'web_embedded').split(',') if c.strip()]
+YOUTUBE_FALLBACK_CLIENTS = [c.strip() for c in os.environ.get('YOUTUBE_FALLBACK_CLIENTS', 'mweb,tv,ios').split(',') if c.strip()]
+
+
+def capped_format(height, missing_ok=False):
+    """A yt-dlp format string capped on the short side of the picture.
+
+    A vertical video (width < height) is capped on its width, any other on its height, so "up to 720p"
+    means 720x1280 for a Short and 1280x720 for a landscape video. missing_ok keeps a format whose size
+    is unknown (some sites never say); a known larger format is still refused.
+    """
+    op = '<=?' if missing_ok else '<='
+    vertical = f'[aspect_ratio<1][width{op}{height}]'
+    flat = f'[height{op}{height}]'
+    return f'bv*{vertical}+ba/bv*{flat}+ba/b{vertical}/b{flat}'
+
+
+VIMEO_RE = re.compile(r'^https?://(?:www\.)?vimeo\.com/(?:(?:channels/[^/?#]+|groups/[^/?#]+/videos)/)?(\d+)(?:/([0-9a-f]{6,}))?/?(?:[?#].*)?$', re.I)
+
+
+def ytdlp_url(url):
+    """The address yt-dlp should read for a pasted link.
+
+    vimeo.com/<id> pages now answer anonymous lookups with "The web client only works when logged-in".
+    The public player page (player.vimeo.com/video/<id>) still gives the same video without a login.
+    """
+    m = VIMEO_RE.match(url or '')
+    if m:
+        player = f'https://player.vimeo.com/video/{m.group(1)}'
+        return player + (f'?h={m.group(2)}' if m.group(2) else '')
+    return url
+
+
 def _options(quality, folder, item, done_files, log, overrides=None):
     def progress(d):
         if d.get('status') == 'downloading':
@@ -361,9 +394,10 @@ def _options(quality, folder, item, done_files, log, overrides=None):
     platform = item.get('platform')
     extractor_args = dict(opts.get('extractor_args') or {})
     if platform == 'youtube':
-        # web_embedded is the client that returns a progressive googlevideo file.
-        # mweb, tv and ios are the fallbacks when that client is refused.
-        extractor_args['youtube'] = {'player_client': ['web_embedded', 'mweb', 'tv', 'ios']}
+        # web_embedded is the client that returns a progressive googlevideo file and the muxed HLS ladder.
+        # The other clients only add round trips (their https formats are SABR-only), so they are a
+        # second attempt for a video web_embedded refuses (extract.video_choice), not part of every lookup.
+        extractor_args['youtube'] = {'player_client': list(item.get('yt_clients') or YOUTUBE_CLIENTS)}
         pot_home = os.environ.get('BGUTIL_SERVER_HOME', '/opt/bgutil-ytdlp-pot-provider/server')
         if os.path.isdir(pot_home):
             extractor_args['youtubepot-bgutilscript'] = {'server_home': [pot_home]}
@@ -377,15 +411,10 @@ def _options(quality, folder, item, done_files, log, overrides=None):
         opts['postprocessors'] = [{'key': 'FFmpegVideoRemuxer', 'preferedformat': 'mp4'}]
         height = {'1080': 1080, '720': 720, '480': 480, '360': 360}.get(quality)
         if platform == 'youtube' and height:
-            # Stay at or under the requested height. Prefer a smaller h264 or vp9 file.
-            opts['format'] = (
-                f'bv*[height<={height}][vcodec^=avc1]+ba/'
-                f'bv*[height<={height}][vcodec^=vp09]+ba/'
-                f'bv*[height<={height}][vcodec^=vp9]+ba/'
-                f'bv*[height<={height}]+ba/'
-                f'b[height<={height}]'
-            )
-            opts['format_sort'] = [f'res:{height}', 'vcodec:h264:vp9', '+size', 'ext:mp4:m4a']
+            # The cap is on the short side, so a vertical Short gets 720x1280 like a landscape video gets 1280x720.
+            # Highest resolution under the cap first; h264 and a plain https file only break ties at that size.
+            opts['format'] = capped_format(height)
+            opts['format_sort'] = [f'res:{height}', 'vcodec:h264:vp9', 'proto:https', 'lang', '+size', 'ext:mp4:m4a']
         elif platform == 'facebook':
             opts['format'] = 'hd/sd/b[ext=mp4][protocol^=http][protocol!*=m3u8]/b'
             opts['format_sort'] = ['proto:https', 'ext:mp4']
@@ -399,7 +428,7 @@ def _options(quality, folder, item, done_files, log, overrides=None):
         elif height:
             # A hard cap: "up to 720p" must not fall through to a taller format.
             # <=? keeps a format whose height is missing (some sites never say). A known taller format is still refused.
-            opts['format'] = f'bv*[height<=?{height}]+ba/b[height<=?{height}]/b[height<=?{height}]'
+            opts['format'] = capped_format(height, missing_ok=True)
             opts['format_sort'] = [f'res:{height}', 'vcodec:h264', 'ext:mp4:m4a']
         else:
             opts['format'] = 'bv*+ba/b'
@@ -417,20 +446,57 @@ def _entries(info):
     return [info]
 
 
-def _download(item, quality, folder, overrides=None):
+def _download(item, quality, folder, overrides=None, info=None):
     """Look first, then fetch: every video slide through yt-dlp, every photo slide as its full-size picture.
 
     overrides is an extra yt-dlp options dict (the web server uses it for a proxy fallback).
     """
+    try:
+        return _download_once(item, quality, folder, overrides, info)
+    except Exception as error:
+        if info is None and youtube_retry_clients(item, error):
+            retry = dict(item, yt_clients=YOUTUBE_FALLBACK_CLIENTS)
+            _download_once(retry, quality, folder, overrides, None)
+            item['files'] = retry.get('files') or []
+            if retry.get('title') and not item.get('title'):
+                item['title'] = retry['title']
+            return
+        raise
+
+
+def youtube_retry_clients(item, error):
+    """True when a YouTube lookup with the default clients failed for a reason other clients may not have.
+
+    A bot check, a 403/429 or a length limit is the same for every client, so those are not retried here
+    (the caller moves to a proxy instead).
+    """
+    if item.get('platform') != 'youtube' or item.get('yt_clients') or not YOUTUBE_FALLBACK_CLIENTS:
+        return False
+    text = str(error or '').lower().replace('\u2019', "'")
+    same_everywhere = ('not a bot', 'sign in to confirm', '403', '429', 'too many requests', 'rate-limit',
+                       'longer than', 'live stream', 'private video', 'has been removed', 'does not exist')
+    return not any(word in text for word in same_everywhere)
+
+
+def download_info(item, quality, folder, info, overrides=None):
+    """Save a video from a lookup that was already made (no second extraction)."""
+    return _download(item, quality, folder, overrides, info=info)
+
+
+def _download_once(item, quality, folder, overrides=None, info=None):
     from yt_dlp import YoutubeDL
     done, files, errors, log = [], [], [], _Log(item)
     with YoutubeDL(_options(quality, folder, item, done, log, overrides)) as ydl:
-        try:
-            info = ydl.extract_info(item['url'], download=False)
-        except Exception:
-            if item['platform'] == 'tiktok' and _tiktok_photos(ydl, item, folder):
-                return
-            raise
+        if info is not None:
+            # A saved lookup: yt-dlp picks the format again from its list and downloads, with no page requests.
+            info = ydl.process_ie_result(copy.deepcopy(info), download=False)
+        else:
+            try:
+                info = ydl.extract_info(ytdlp_url(item['url']), download=False)
+            except Exception:
+                if item['platform'] == 'tiktok' and _tiktok_photos(ydl, item, folder):
+                    return
+                raise
         if info and info.get('title') and not item['title']:
             item['title'] = str(info['title'])[:140]
         entries = _entries(info)
