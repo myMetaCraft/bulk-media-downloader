@@ -127,13 +127,17 @@ class ApiTest(unittest.TestCase):
         self.assertIn('data-ad="banner-rect"', home)
         self.assertIn('data-ad="banner-native"', home)
         self.assertNotIn('accountut.com', home)
-        self.assertIn('bmdMaybePopunder', home)
-        self.assertIn('bmdShowInterstitial', home)
+        self.assertNotIn('bmdMaybePopunder', home)
+        self.assertNotIn('bmdShowInterstitial', home)
+        self.assertNotIn('ad-interstitial', home)
         self.assertNotIn('location.href = pendingZip', home)
         with open(os.path.join(site, 'ads.js'), encoding='utf-8') as handle:
             script = handle.read()
-        self.assertIn('https://accountut.com/1/f5c8e8b11980c347a9c91dcd1104da3d', script)
+        self.assertNotIn('accountut.com', script)
+        self.assertNotIn('popunder', script.lower())
         self.assertIn('https://bellnewyork.org/22/f4491afeec6ac93aa2b253fecfc5afa0', script)
+        self.assertIn('https://bellnewyork.org/22/45a65db613211852d937882bdc335cce', script)
+        self.assertIn('https://bellnewyork.org/21/006e9b72e5c8a4a88b8392b06ab89f00', script)
 
     def test_pages_load_analytics_only_after_consent(self):
         site = os.path.join(os.path.dirname(__file__), '..', 'site')
@@ -174,28 +178,20 @@ class ApiTest(unittest.TestCase):
         self.assertNotIn('email', purchase)
         self.assertNotIn('http', purchase)
 
-    def test_paste_click_shows_interstitial_after_the_clipboard_read(self):
+    def test_paste_click_reads_the_clipboard_without_an_overlay(self):
         site = os.path.join(os.path.dirname(__file__), '..', 'site')
         with open(os.path.join(site, 'index.html'), encoding='utf-8') as handle:
             home = handle.read()
         start = home.find("paste.addEventListener('click'")
         end = home.find("remove.addEventListener", start)
         chunk = home[start:end]
-        read_at = chunk.find('readText()')
-        show_at = chunk.find("bmdShowInterstitial('paste')")
-        self.assertGreater(read_at, -1)
-        self.assertGreater(show_at, read_at)
+        self.assertIn('readText()', chunk)
+        self.assertNotIn('bmdShowInterstitial', chunk)
         then = chunk.split('.then(function (text)', 1)[1].split('}).catch', 1)[0]
-        self.assertLess(then.find('input.value'), then.find("bmdShowInterstitial('paste')"))
-        self.assertLess(then.find('count()'), then.find("bmdShowInterstitial('paste')"))
+        self.assertIn('input.value', then)
         add = home[home.find("$('add-link').onclick"):home.find("$('go').onclick")]
-        self.assertIn('bmdShowInterstitial()', add)
-        self.assertNotIn("bmdShowInterstitial('paste')", add)
-        with open(os.path.join(site, 'ads.js'), encoding='utf-8') as handle:
-            script = handle.read()
-        self.assertIn('kind === "paste"', script)
-        self.assertIn('bmd-paste-ads', script)
-        self.assertIn('gate.hidden === false', script)
+        self.assertNotIn('bmdShowInterstitial', add)
+        self.assertNotIn('bmdMaybePopunder', home)
 
     def test_robots_llms_sitemap_and_prices(self):
         site = os.path.join(os.path.dirname(__file__), '..', 'site')

@@ -132,7 +132,6 @@ body.consent-open{padding-bottom:8.5rem}
 .badge.p{background:#fff4c8;color:#6a4e00}
 .plat p{margin:8px 0 0;color:var(--muted);font-size:14px}
 .ad-slot .ad-placeholder{padding:28px 12px}
-.social-bar{margin:18px 0 0;min-height:52px}
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:20px 0 28px}
 .plan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
 .plan h2{margin:0 0 8px;font-size:28px}
@@ -141,11 +140,7 @@ body.consent-open{padding-bottom:8.5rem}
 .plan button[disabled]{background:#9aa7bd;color:#fff;border:0;border-radius:12px;padding:12px 18px;font:650 16px/1 system-ui,sans-serif;width:100%}
 .plan .btn, .plan button.btn{display:block;width:100%;text-align:center;border:0;cursor:pointer}
 .save{display:inline-block;background:#e7f6ee;color:#0d6b3d;font-size:13px;font-weight:700;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
-html.no-ads .ad-slot,html.no-ads .social-bar,html.no-ads .ad-interstitial{display:none !important}
-.ad-interstitial{position:fixed;inset:0;background:rgba(14,27,46,.55);display:grid;place-items:center;z-index:50;padding:18px}
-.ad-interstitial[hidden]{display:none !important}
-.ad-card{position:relative;background:#fff;border-radius:16px;padding:56px 18px 18px;max-width:360px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.2)}
-.ad-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:22px;background:#0e1b2e;color:#fff;font:700 28px/44px system-ui,sans-serif;cursor:pointer}
+html.no-ads .ad-slot{display:none !important}
 .ad-slot[hidden]{display:none !important}
 
 .tool{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 1px 0 var(--line)}
@@ -219,12 +214,6 @@ html.ads-fewer [data-ad="banner-rect"],html.ads-fewer [data-ad="banner-native"]{
   <div class="ad-slot" data-ad="banner-leader" hidden></div>
   <div class="ad-slot" data-ad="banner-rect" hidden></div>
   <div class="ad-slot" data-ad="banner-native" hidden></div>
-</div>
-<div id="gate" class="ad-interstitial" hidden>
-  <div class="ad-card" role="dialog" aria-modal="true" aria-label="Advertisement">
-    <button type="button" class="ad-x" id="gate-x" aria-label="Close">&times;</button>
-    <div id="gate-slot"></div>
-  </div>
 </div>
 </section>
 <div class="prose"><h2>How to download a Vimeo video</h2>
@@ -464,20 +453,12 @@ window.bmdTrack = function (name, params) {
     });
     paste.addEventListener('click', function () {
       var clip = navigator.clipboard && navigator.clipboard.readText ? navigator.clipboard.readText() : null;
-      if (!clip) {
-        input.focus();
-        if (window.bmdShowInterstitial) window.bmdShowInterstitial('paste');
-        return;
-      }
+      if (!clip) { input.focus(); return; }
       clip.then(function (text) {
         var found = urlsIn(text);
         if (!fillFrom(input, found)) input.value = text.trim();
         count();
-        if (window.bmdShowInterstitial) window.bmdShowInterstitial('paste');
-      }).catch(function () {
-        input.focus();
-        if (window.bmdShowInterstitial) window.bmdShowInterstitial('paste');
-      });
+      }).catch(function () { input.focus(); });
     });
     remove.addEventListener('click', function () {
       if (rowCount() <= 1) { input.value = ''; count(); input.focus(); return; }
@@ -705,14 +686,12 @@ window.bmdTrack = function (name, params) {
   $('format').addEventListener('change', syncFormat);
   $('add-link').onclick = function () {
     if (rowCount() >= MAX) return;
-    if (window.bmdShowInterstitial) window.bmdShowInterstitial();
     addRow('', true);
     count();
   };
   $('go').onclick = function () {
     $('err').textContent = ''; clearTimeout(timer);
     if (turnstileShown && !token()) { $('err').textContent = t('turnstile_wait'); return; }
-    if (window.bmdMaybePopunder) window.bmdMaybePopunder();
     $('go').disabled = true;
     jobQuality = $('format').value === 'mp3' ? 'audio' : String($('quality').value || '720');
     var submitted = links().slice(0, MAX);
