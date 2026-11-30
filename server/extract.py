@@ -155,15 +155,42 @@ def _safe_filename(name, fallback='file'):
     return cleaned[:180]
 
 
+def _opaque_stem(stem):
+    """True for a long CDN token that should not be shown as a file name."""
+    if not stem or ' ' in stem:
+        return False
+    compact = re.sub(r'[^A-Za-z0-9]', '', stem)
+    if len(stem) >= 40:
+        return True
+    if len(compact) >= 16 and all(ch in '0123456789abcdefABCDEF' for ch in compact):
+        return True
+    letters = [ch for ch in compact if ch.isalpha()]
+    vowels = sum(ch.lower() in 'aeiou' for ch in letters)
+    if len(stem) >= 24 and letters and vowels / len(letters) <= 0.2:
+        return True
+    return False
+
+
+def _file_label(url, index, ext):
+    host = _host(url or '')
+    if 'fbcdn.' in host or host.endswith('facebook.com'):
+        label = 'facebook'
+    elif 'cdninstagram.' in host or 'instagram.' in host:
+        label = 'instagram'
+    else:
+        label = (host.split('.')[0] if host else 'file') or 'file'
+    return f'{label}-{int(index):02d}.{ext or "bin"}'
+
+
 def _name_from_url(url, index, fallback_ext):
     path = urlparse(url).path
     base = os.path.basename(unquote(path)).split('?')[0]
     base = _safe_filename(base, '')
     if not base or '.' not in base:
-        base = f'{index:02d}.{fallback_ext or "bin"}'
+        return _file_label(url, index, fallback_ext or 'bin')
     stem, _, ext = base.rpartition('.')
-    if stem and all(ch in '0123456789abcdef' for ch in stem.lower()) and len(stem) >= 16:
-        base = f'{_host(url).split(".")[0]}-{index:02d}.{ext}'
+    if _opaque_stem(stem):
+        return _file_label(url, index, ext or fallback_ext or 'bin')
     return base
 
 
@@ -390,6 +417,14 @@ def _streamed(info):
     return bool(_http_url(info) or info.get('manifest_url') or info.get('fragments'))
 
 
+FACEBOOK_NO_FILE = 'This Facebook live video has ended and no downloadable file was published.'
+
+
+def _facebook_no_formats(error):
+    text = str(error or '').lower()
+    return 'no video formats' in text or 'no formats found' in text
+
+
 def video_choice(url, quality, proxy=None, match_filter=None, cookies=None, clients=None):
     """-> (title, [file records], needs_server_merge, meta). Raises the yt-dlp error.
 
@@ -421,6 +456,8 @@ def video_choice(url, quality, proxy=None, match_filter=None, cookies=None, clie
         except Exception as error:
             if not clients and engine.youtube_retry_clients(item, error):
                 return video_choice(url, quality, proxy, match_filter, cookies, clients=engine.YOUTUBE_FALLBACK_CLIENTS)
+            if item['platform'] == 'facebook' and _facebook_no_formats(error):
+                raise RuntimeError(FACEBOOK_NO_FILE) from error
             raise
         title = str(info.get('title') or item.get('title') or '')[:140]
         if item['platform'] == 'facebook':
@@ -458,8 +495,7 @@ def video_choice(url, quality, proxy=None, match_filter=None, cookies=None, clie
                 or entry.get('manifest_url') for entry in formats
             ):
                 return title, [], True, _with_info(_choice_meta(info, [info]), saved)
-            if info.get('was_live') or info.get('live_status') in ('is_live', 'was_live', 'post_live'):
-                raise RuntimeError('This Facebook live video has ended and no downloadable file was published.')
+            raise RuntimeError(FACEBOOK_NO_FILE)
         requested = [entry for entry in (info.get('requested_formats') or []) if entry]
         if len(requested) > 1 or quality == 'audio':
             return title, [], True, _with_info(_choice_meta(info, requested or [info]), saved)
@@ -550,15 +586,35 @@ def _is_reddit_image(url):
     return host.endswith('.redd.it') and path.endswith(('.jpg', '.jpeg', '.png', '.webp', '.gif', '.avif'))
 
 
+def _reddit_image_id(url):
+    """The stable file id (57ee6os2c4vh1.jpeg), shared by the original and preview copies."""
+    name = unquote(urlparse(url or '').path).rsplit('/', 1)[-1].split('?')[0].lower()
+    found = re.search(r'(?:^|[-_])([a-z0-9]{10,15}\.(?:jpe?g|png|webp|gif|avif))$', name)
+    return found.group(1) if found else name
+
+
+def _reddit_image_rank(url):
+    host = _host(url or '')
+    if host == 'i.redd.it':
+        return 0
+    if host == 'preview.redd.it':
+        return 1
+    return 2
+
+
 def _reddit_images(body, posts):
-    urls = []
+    """One URL per picture: the i.redd.it original when it is listed, otherwise a preview."""
+    best = {}
 
     def add(address):
         address = html.unescape(address or '').strip().split('#')[0]
         address = re.split(r'["\'<>{}]', address, maxsplit=1)[0].rstrip('.,);')
-        if not address.startswith('http') or not _is_reddit_image(address) or address in urls:
+        if not address.startswith('http') or not _is_reddit_image(address):
             return
-        urls.append(address)
+        ident = _reddit_image_id(address)
+        current = best.get(ident)
+        if current is None or _reddit_image_rank(address) < _reddit_image_rank(current):
+            best[ident] = address
 
     for post in posts:
         add(post.get('url') or '')
@@ -566,7 +622,8 @@ def _reddit_images(body, posts):
             r'https://(?:i\.redd\.it|preview\.redd\.it|external-preview\.redd\.it|i\.redditmedia\.com)/[^\s"\'<>\\]+',
             body or '', re.I):
         add(match.group(0))
-    return urls
+    # Keep first-seen image order (the original post URL first, then any extra gallery ids).
+    return list(best.values())
 
 
 def parse_reddit_embed(body, quality):
@@ -839,6 +896,9 @@ def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
         if reddit_page:
             raise RuntimeError('Nothing to download was found in this Reddit post.')
         if video_error:
+            import engine
+            if engine.platform(url) == 'facebook' and _facebook_no_formats(video_error):
+                raise RuntimeError(FACEBOOK_NO_FILE) from video_error
             raise video_error
         raise RuntimeError('Nothing to download was found in this post.')
     try:
@@ -899,22 +959,24 @@ def _verify_imgur(asset, page_url, proxy=None):
 
 def _readable(assets, page_url, proxy=None, keep_unreadable=False):
     """Set each asset's delivery. A file nothing can read is dropped, so the post is not marked done for it."""
-    # One check per host is enough; the rest of a carousel shares it.
+    # Check each URL. Files on the same CDN can still differ (one Pinimg original may 403).
     seen = {}
+    host_hints = {}
     kept = []
     for asset in assets:
-        host = _host(asset['upstream'])
-        if host not in seen:
+        upstream = asset['upstream']
+        host = _host(upstream)
+        if upstream not in seen:
+            if host in host_hints:
+                for key in ('headers', 'proxy_ok'):
+                    if key in host_hints[host] and key not in asset:
+                        asset[key] = host_hints[host][key]
             delivery = _deliver(asset, page_url, proxy)
             if delivery == 'tunnel' and host.endswith('imgur.com') and not _verify_imgur(asset, page_url, proxy):
                 delivery = None
-            seen[host] = (delivery, asset)
-        else:
-            first = seen[host][1]
-            for key in ('headers', 'proxy_ok'):
-                if key in first and key not in asset:
-                    asset[key] = first[key]
-        delivery = seen[host][0]
+            seen[upstream] = delivery
+            host_hints[host] = {key: asset[key] for key in ('headers', 'proxy_ok') if key in asset}
+        delivery = seen[upstream]
         if delivery is None and keep_unreadable:
             delivery = 'tunnel'
         if delivery is None:
