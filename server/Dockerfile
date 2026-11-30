@@ -18,6 +18,6 @@ RUN curl -fsSL -o /tmp/bgutil.tar.gz https://github.com/Brainicism/bgutil-ytdlp-
  && rm /tmp/bgutil.tar.gz \
  && (cd /opt/bgutil-ytdlp-pot-provider/server && deno install --allow-scripts=npm:canvas --frozen \
      || echo 'PO token helper was not installed; YouTube extraction continues without it')
-COPY engine.py photos.py extract.py extractcache.py proxycount.py tiers.py fastspring.py stripepay.py auth.py mailer.py web.py updater.py ./
+COPY engine.py photos.py extract.py extractcache.py hikerapi.py proxycount.py tiers.py fastspring.py stripepay.py auth.py mailer.py web.py updater.py ./
 ENV PYTHONUNBUFFERED=1
 CMD ["python", "web.py"]
