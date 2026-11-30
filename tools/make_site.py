@@ -826,7 +826,8 @@ LOCALE_META = {
     'it': {'name': 'Italiano', 'og': 'it_IT', 'dir': 'ltr'},
     'tr': {'name': 'Türkçe', 'og': 'tr_TR', 'dir': 'ltr'},
     'ru': {'name': 'Русский', 'og': 'ru_RU', 'dir': 'ltr'},
-    # hi, vi, ar, ja, ko, pl, nl are added in wave 2 PR B, once their pages exist.
+    'hi': {'name': 'हिन्दी', 'og': 'hi_IN', 'dir': 'ltr'},
+    # vi, ar, ja, ko, pl, nl are added once their pages exist.
 }
 
 
