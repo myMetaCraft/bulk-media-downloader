@@ -13,7 +13,7 @@ The caller retries that lookup through a proxy only after a block. The proxy is
 not used for the media bytes when the CDN address works on its own.
 """
 import copy, html, json, os, re, subprocess, sys, time
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 from urllib.request import ProxyHandler, Request, build_opener, urlopen
 from urllib.error import HTTPError, URLError
 
@@ -61,13 +61,14 @@ def access(url, timeout=20):
     return (cors_ok, True) if ok else (False, False)
 
 
-def _probe(url, headers=None, proxy=None, timeout=20):
+def _probe(url, headers=None, proxy=None, timeout=20, use_range=True):
     """(HTTP status or 0, CORS allowed, readable) for the first KB of one media URL."""
     sent = {
         'User-Agent': UA,
         'Origin': 'https://bulkmediadownloader.com',
-        'Range': 'bytes=0-1023',
     }
+    if use_range:
+        sent['Range'] = 'bytes=0-1023'
     sent.update(headers or {})
     req = Request(url, headers=sent)
     try:
@@ -147,16 +148,53 @@ def _allows(headers):
         'https://bulkmediadownloader.com', 'https://www.bulkmediadownloader.com')
 
 
+def _safe_filename(name, fallback='file'):
+    """A ZIP-safe file name: no separators or control characters, Unicode kept."""
+    cleaned = ''.join('_' if ch in '\\/:*?"<>|' or ord(ch) < 32 else ch for ch in (name or ''))
+    cleaned = cleaned.strip(' .') or fallback
+    return cleaned[:180]
+
+
 def _name_from_url(url, index, fallback_ext):
     path = urlparse(url).path
-    base = os.path.basename(path).split('?')[0]
-    base = ''.join(ch for ch in base if ch not in '\\/:*?"<>|\r\n\t')[:80]
+    base = os.path.basename(unquote(path)).split('?')[0]
+    base = _safe_filename(base, '')
     if not base or '.' not in base:
         base = f'{index:02d}.{fallback_ext or "bin"}'
     stem, _, ext = base.rpartition('.')
     if stem and all(ch in '0123456789abcdef' for ch in stem.lower()) and len(stem) >= 16:
         base = f'{_host(url).split(".")[0]}-{index:02d}.{ext}'
     return base
+
+
+def title_from_url(url):
+    """A short human title when the extractor left the post title empty."""
+    parts = urlparse(url or '')
+    host = _host(url or '')
+    path = unquote(parts.path or '').strip('/')
+    if host.endswith('wikimedia.org') or host.endswith('wikipedia.org'):
+        name = path.split('/')[-1] if path else ''
+        if name.lower().startswith('file:'):
+            name = name[5:]
+        return name.replace('_', ' ').strip()[:140]
+    if host.endswith('imgur.com'):
+        name = path.split('/')[-1] if path else ''
+        stem = name.rsplit('.', 1)[0] if name else ''
+        return (f'Imgur {stem}' if stem else 'Imgur')[:140]
+    if host.endswith('flickr.com') or host == 'flic.kr':
+        found = re.search(r'/photos/[^/]+/(\d+)', '/' + path)
+        return f'Flickr {found.group(1)}' if found else 'Flickr photo'
+    if 'pinterest.' in host or host.endswith('pin.it'):
+        found = re.search(r'/pin/(\d+)', '/' + path)
+        return f'Pinterest pin {found.group(1)}' if found else 'Pinterest pin'
+    if host.endswith('reddit.com') or host.endswith('redd.it'):
+        slug = path.rstrip('/').split('/')[-1] if path else ''
+        if slug and slug not in ('comments',) and not re.fullmatch(r'[a-z0-9]{5,8}', slug):
+            return slug.replace('_', ' ')[:140]
+    name = path.split('/')[-1] if path else ''
+    if name and '.' in name:
+        return unquote(name.rsplit('.', 1)[0]).replace('_', ' ').strip()[:140]
+    return ''
 
 
 def image_urls(url, proxy=None, cookies=None, limit=40):
@@ -395,6 +433,33 @@ def video_choice(url, quality, proxy=None, match_filter=None, cookies=None, clie
                     if record:
                         return title, [record], False, _choice_meta(info, [entry])
                     break
+            # Ended lives and some posts only expose other progressive or DASH/HLS formats.
+            formats = list(info.get('formats') or [])
+            try:
+                cap = int(quality) if quality != 'audio' else 0
+            except (TypeError, ValueError):
+                cap = 0
+            progressive = []
+            for entry in formats:
+                record = _media_record(ydl, entry)
+                if not record:
+                    continue
+                try:
+                    height = int(entry.get('height') or 0)
+                except (TypeError, ValueError):
+                    height = 0
+                progressive.append((height, record, entry))
+            if progressive:
+                allowed = [row for row in progressive if not cap or not row[0] or row[0] <= cap] or progressive
+                best = max(allowed, key=lambda row: row[0])
+                return title, [best[1]], False, _choice_meta(info, [best[2]])
+            if _streamed(info) or any(
+                _streamed(entry) or (entry.get('protocol') or '').startswith(('m3u8', 'http_dash', 'dash'))
+                or entry.get('manifest_url') for entry in formats
+            ):
+                return title, [], True, _with_info(_choice_meta(info, [info]), saved)
+            if info.get('was_live') or info.get('live_status') in ('is_live', 'was_live', 'post_live'):
+                raise RuntimeError('This Facebook live video has ended and no downloadable file was published.')
         requested = [entry for entry in (info.get('requested_formats') or []) if entry]
         if len(requested) > 1 or quality == 'audio':
             return title, [], True, _with_info(_choice_meta(info, requested or [info]), saved)
@@ -436,12 +501,12 @@ def _reddit_height(perm):
 
 
 def reddit_embed(url, quality, proxy=None):
-    """A Reddit post without a login: the public embed page (embed.reddit.com) still lists the video files.
+    """A Reddit post without a login: the public embed page (embed.reddit.com) lists the files.
 
     www.reddit.com and its .json API answer this server's address with a 403 and yt-dlp then says
     "Account authentication is required". The embed page carries packaged-media.redd.it MP4s
-    (video and sound in one file), the same ones Reddit's own embedded player plays.
-    -> {'title', 'medias': [url], 'duration'} or None when the page has no video.
+    and, in its tracking data, i.redd.it image and gallery URLs.
+    -> {'title', 'medias', 'duration', 'kind'} or None when the page could not be read.
     """
     m = REDDIT_POST_RE.match(url or '')
     if not m:
@@ -462,45 +527,113 @@ def reddit_embed(url, quality, proxy=None):
     return parse_reddit_embed(body, quality)
 
 
+def _reddit_posts(body):
+    posts = []
+    for match in re.finditer(r'data-faceplate-tracking-context="([^"]+)"', body or ''):
+        try:
+            data = json.loads(html.unescape(match.group(1)))
+        except ValueError:
+            continue
+        post = (data or {}).get('post') or {}
+        if post:
+            posts.append(post)
+    return posts
+
+
+def _is_reddit_image(url):
+    host = _host(url or '')
+    if host in ('v.redd.it', 'packaged-media.redd.it') or host.endswith('packaged-media.redd.it'):
+        return False
+    if host in ('i.redd.it', 'preview.redd.it', 'external-preview.redd.it', 'i.redditmedia.com', 'preview.redditmedia.com'):
+        return True
+    path = urlparse(url or '').path.lower()
+    return host.endswith('.redd.it') and path.endswith(('.jpg', '.jpeg', '.png', '.webp', '.gif', '.avif'))
+
+
+def _reddit_images(body, posts):
+    urls = []
+
+    def add(address):
+        address = html.unescape(address or '').strip().split('#')[0]
+        address = re.split(r'["\'<>{}]', address, maxsplit=1)[0].rstrip('.,);')
+        if not address.startswith('http') or not _is_reddit_image(address) or address in urls:
+            return
+        urls.append(address)
+
+    for post in posts:
+        add(post.get('url') or '')
+    for match in re.finditer(
+            r'https://(?:i\.redd\.it|preview\.redd\.it|external-preview\.redd\.it|i\.redditmedia\.com)/[^\s"\'<>\\]+',
+            body or '', re.I):
+        add(match.group(0))
+    return urls
+
+
 def parse_reddit_embed(body, quality):
     title = ''
     heading = re.search(r'<h1[^>]*>(.*?)</h1>', body or '', re.S)
     if heading:
         title = html.unescape(re.sub(r'<[^>]+>', '', heading.group(1))).strip()[:140]
+    posts = _reddit_posts(body)
+    kind = next((post.get('type') for post in posts if post.get('type')), '') or ''
+    post_url = next((post.get('url') for post in posts if post.get('url')), '') or ''
+    removed = 'removed_by_moderator' in (post_url or '') or 'removed_by_moderator' in (body or '')
     packed = re.search(r'packaged-media-json="([^"]*)"', body or '')
-    if not packed:
-        return {'title': title, 'medias': [], 'duration': 0}
-    try:
-        data = json.loads(html.unescape(packed.group(1)))
-    except ValueError:
-        return {'title': title, 'medias': [], 'duration': 0}
-    mp4s = (data or {}).get('playbackMp4s') or {}
-    perms = [p for p in mp4s.get('permutations') or [] if ((p.get('source') or {}).get('url') or '').startswith('http')]
-    try:
-        cap = int(quality)
-    except (TypeError, ValueError):
-        cap = 0
-    def short_side(perm):
-        width, height = _reddit_height(perm)
-        return min(width, height) if width and height else (height or width)
-    allowed = [p for p in perms if not cap or short_side(p) <= cap] or sorted(perms, key=short_side)[:1]
-    if not allowed:
-        return {'title': title, 'medias': [], 'duration': 0}
-    best = max(allowed, key=short_side)
-    try:
-        duration = int(mp4s.get('duration') or 0)
-    except (TypeError, ValueError):
-        duration = 0
-    return {'title': title, 'medias': [best['source']['url']], 'duration': duration}
+    if packed:
+        try:
+            data = json.loads(html.unescape(packed.group(1)))
+        except ValueError:
+            data = None
+        mp4s = (data or {}).get('playbackMp4s') or {}
+        perms = [p for p in mp4s.get('permutations') or [] if ((p.get('source') or {}).get('url') or '').startswith('http')]
+        try:
+            cap = int(quality)
+        except (TypeError, ValueError):
+            cap = 0
+        def short_side(perm):
+            width, height = _reddit_height(perm)
+            return min(width, height) if width and height else (height or width)
+        allowed = [p for p in perms if not cap or short_side(p) <= cap] or sorted(perms, key=short_side)[:1]
+        if allowed:
+            best = max(allowed, key=short_side)
+            try:
+                duration = int(mp4s.get('duration') or 0)
+            except (TypeError, ValueError):
+                duration = 0
+            return {'title': title, 'medias': [best['source']['url']], 'duration': duration,
+                    'kind': 'video', 'link_url': post_url, 'removed': removed}
+    images = _reddit_images(body, posts)
+    if images:
+        return {'title': title, 'medias': images, 'duration': 0,
+                'kind': kind or 'image', 'link_url': post_url, 'removed': removed}
+    return {'title': title, 'medias': [], 'duration': 0, 'kind': kind, 'link_url': post_url, 'removed': removed}
+
+
+def _reddit_empty_message(found):
+    kind = (found or {}).get('kind') or ''
+    if (found or {}).get('removed') or 'removed_by_moderator' in ((found or {}).get('link_url') or ''):
+        return 'This Reddit post is not available: it was removed.'
+    if kind == 'image' or kind == 'gallery':
+        return 'This Reddit post has pictures, but they could not be downloaded.'
+    if kind == 'link':
+        return 'This Reddit post is a link to another site, not a downloadable video or image.'
+    if kind == 'text':
+        return 'This Reddit post is text only, with no downloadable video or image.'
+    if kind:
+        return 'Nothing to download was found in this Reddit post.'
+    return 'This Reddit post could not be read, or it is not available.'
 
 
 def _reddit_plan(url, quality, proxy=None, match_filter=None):
-    """A plan, {} when the post was read and has no video, None when the embed page could not be read."""
+    """A plan, a marker when the post was read with no file, or None when the embed page could not be read."""
     found = reddit_embed(url, quality, proxy)
     if found is None:
         return None
     if not found['medias']:
-        return {}
+        if found.get('kind') == 'video':
+            return {}
+        return {'_reddit_empty': True, 'kind': found.get('kind') or '', 'title': found.get('title') or '',
+                'link_url': found.get('link_url') or '', 'removed': found.get('removed') or False}
     if match_filter and found['duration']:
         reason = match_filter({'duration': found['duration']})
         if reason:
@@ -511,18 +644,104 @@ def _reddit_plan(url, quality, proxy=None, match_filter=None):
 
 
 def _reddit_name(media, index):
-    path = urlparse(media).path.strip('/').split('/')
+    path = unquote(urlparse(media).path).strip('/').split('/')
+    base = path[-1] if path else ''
+    if '.' in base:
+        return _safe_filename(base.split('?')[0], f'reddit-{index:02d}')
     stem = path[0] if path and path[0] else f'reddit-{index:02d}'
     return f'{stem}.mp4'
+
+
+def _is_pinterest(url):
+    host = _host(url or '')
+    return 'pinterest.' in host or host.endswith('pin.it')
+
+
+PIN_IMAGE_RE = re.compile(
+    r'https://i\.pinimg\.com/(originals|736x)/[0-9a-f]{2}/[0-9a-f]{2}/[0-9a-f]{2}/[0-9a-f]+\.(?:jpe?g|png|webp)',
+    re.I)
+PIN_VIDEO_RE = re.compile(r'https://v[0-9]*\.pinimg\.com/videos/[^"\s<>\\]+\.mp4', re.I)
+
+
+def _pinterest_videos(body, quality):
+    found = []
+    for match in PIN_VIDEO_RE.finditer(body or ''):
+        address = html.unescape(match.group(0).rstrip('.,);'))
+        if address.startswith('http') and address not in found:
+            found.append(address)
+    if not found:
+        return []
+    try:
+        cap = int(quality) if quality and quality != 'audio' else 0
+    except (TypeError, ValueError):
+        cap = 0
+
+    def score(address):
+        width = re.search(r'_(\d+)w\.mp4', address)
+        width = int(width.group(1)) if width else 0
+        if cap and width > cap:
+            width = 0
+        compatible = 0 if 'hevc' in address.lower() else 1
+        return (compatible, width)
+
+    return [max(found, key=score)]
+
+
+def _pinterest_images(body):
+    by_id = {}
+    for match in PIN_IMAGE_RE.finditer(body or ''):
+        address = match.group(0)
+        kind = match.group(1).lower()
+        ident = address.rsplit('/', 1)[-1].lower()
+        prev = by_id.get(ident)
+        if not prev or kind == 'originals':
+            by_id[ident] = address
+    originals = [address for address in by_id.values() if '/originals/' in address]
+    return originals or list(by_id.values())
+
+
+def _pinterest_plan(url, quality, proxy=None):
+    """Files listed on the public pin page when yt-dlp or gallery-dl cannot get them."""
+    if not _is_pinterest(url):
+        return None
+    req = Request(url, headers={'User-Agent': UA, 'Accept': 'text/html,application/xhtml+xml'})
+    try:
+        if proxy:
+            response = build_opener(ProxyHandler({'http': proxy, 'https': proxy})).open(req, timeout=20)
+        else:
+            response = urlopen(req, timeout=20)
+        with response:
+            body = response.read(3_000_000).decode('utf-8', 'replace')
+    except Exception as error:
+        print('pinterest page:', type(error).__name__, flush=True)
+        return None
+    title = ''
+    heading = re.search(r'<title>([^<]+)', body or '')
+    if heading:
+        title = html.unescape(heading.group(1)).strip()
+        title = re.sub(r'\s*\|\s*Pinterest.*$', '', title, flags=re.I)
+        if ' | ' in title:
+            title = title.split(' | ', 1)[0].strip()
+        title = title[:140]
+    medias = _pinterest_videos(body, quality) or _pinterest_images(body)
+    if not medias:
+        return None
+    fallback_ext = 'mp4' if medias and '.mp4' in medias[0].lower() else 'jpg'
+    assets = [{'name': _name_from_url(media, index, fallback_ext), 'upstream': media, 'size': 0}
+              for index, media in enumerate(medias, 1)]
+    return {'title': title, 'assets': assets}
 
 
 def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
     """-> {title, assets:[{name, upstream, delivery, size}]}. Raises when nothing can be found."""
     reddit_page = False
+    reddit_empty = None
     if quality != 'audio' and REDDIT_POST_RE.match(url or ''):
         found = _reddit_plan(url, quality, proxy, match_filter)
         if found and found.get('assets'):
             return found
+        if found and found.get('_reddit_empty'):
+            reddit_empty = found
         reddit_page = found is not None
     title = ''
     assets = []
@@ -610,13 +829,39 @@ def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
         return _keep_info({'title': title, 'delivery': 'mixed', 'assets': assets, 'reason': 'merge', 'server_video': True,
                            'duration': meta.get('duration') or 0, 'bytes': meta.get('bytes') or 0}, info)
     if not assets:
+        extra = _pinterest_plan(url, quality, proxy)
+        if extra:
+            title = title or extra.get('title') or ''
+            assets = extra['assets']
+    if not assets:
+        if reddit_empty:
+            raise RuntimeError(_reddit_empty_message(reddit_empty))
         if reddit_page:
-            raise RuntimeError('This Reddit post has no video. Reddit shows its pictures and text only to '
-                               'logged-in visitors on our server, so only Reddit video posts can be downloaded.')
+            raise RuntimeError('Nothing to download was found in this Reddit post.')
         if video_error:
             raise video_error
         raise RuntimeError('Nothing to download was found in this post.')
-    return _finish(title, assets, url, proxy, meta)
+    try:
+        return _finish(title, assets, url, proxy, meta)
+    except RuntimeError as err:
+        extra = _pinterest_plan(url, quality, proxy)
+        if extra and extra.get('assets') and (
+            'refused to send' in str(err).lower() or 'http 403' in str(err).lower()
+        ):
+            return _finish(title or extra.get('title') or '', extra['assets'], url, proxy, meta)
+        raise
+
+
+def _human_title(title, url, assets=None):
+    text = (title or '').strip()
+    if text and not text.lower().startswith(('http://', 'https://')):
+        return text[:140]
+    named = ''
+    if assets:
+        named = (assets[0].get('name') or '').strip()
+        if named.lower().startswith(('http://', 'https://')):
+            named = ''
+    return (title_from_url(url) or named or text)[:140]
 
 
 def _finish(title, assets, url, proxy, meta=None):
@@ -629,8 +874,27 @@ def _finish(title, assets, url, proxy, meta=None):
         delivery = 'server'
     else:
         delivery = 'mixed'
-    return {'title': title, 'delivery': delivery, 'assets': assets, 'reason': '',
+    return {'title': _human_title(title, url, assets), 'delivery': delivery, 'assets': assets, 'reason': '',
             'duration': meta.get('duration') or 0, 'bytes': meta.get('bytes') or 0}
+
+
+def _verify_imgur(asset, page_url, proxy=None):
+    """A 1 KB range request can succeed when a full GET later returns 502. Confirm without a Range header."""
+    headers = asset.get('headers') or _browser_headers(page_url)
+    tried = []
+    for use in (None, proxy or PROBE_PROXY):
+        if use in tried:
+            continue
+        tried.append(use)
+        status, cors, ok = _probe(asset['upstream'], headers, use, use_range=False)
+        if ok:
+            asset['headers'] = headers
+            if use:
+                asset['proxy_ok'] = True
+            return True
+        if status:
+            asset['refused'] = status
+    return False
 
 
 def _readable(assets, page_url, proxy=None, keep_unreadable=False):
@@ -641,7 +905,10 @@ def _readable(assets, page_url, proxy=None, keep_unreadable=False):
     for asset in assets:
         host = _host(asset['upstream'])
         if host not in seen:
-            seen[host] = (_deliver(asset, page_url, proxy), asset)
+            delivery = _deliver(asset, page_url, proxy)
+            if delivery == 'tunnel' and host.endswith('imgur.com') and not _verify_imgur(asset, page_url, proxy):
+                delivery = None
+            seen[host] = (delivery, asset)
         else:
             first = seen[host][1]
             for key in ('headers', 'proxy_ok'):

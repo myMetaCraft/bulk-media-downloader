@@ -762,7 +762,7 @@ def _download_on_server(job, it, sub, match_filter):
     files = kept
     if not files and (err or skipped) and not it.get('assets'):
         if skipped and not err:
-            raise RuntimeError('This batch reached the free size limit.')
+            raise RuntimeError('This batch reached the free 1 GB size limit. Split the links into a smaller job.')
         raise err or RuntimeError('Nothing to download was found in this post.')
     for path in files:
         it.setdefault('assets', []).append({
@@ -812,7 +812,7 @@ def _finish_if_done(job):
         print('publish:', job['id'], e, flush=True)
     job['expires'] = time.time() + KEEP
     deliveries = [link.get('delivery') for i in job['items'] for link in (i.get('links') or [])]
-    job['client_zip'] = any(kind in ('direct', 'tunnel', 'server') for kind in deliveries)
+    job['client_zip'] = bool(deliveries)
     if not deliveries and not job.get('zip'):
         job['zip_error'] = job.get('zip_error') or 'Nothing could be downloaded from these links.'
     job['done'] = True

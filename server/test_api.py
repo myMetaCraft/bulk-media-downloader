@@ -403,7 +403,7 @@ class ApiTest(unittest.TestCase):
         web._publish_assets(job, it)
         self.assertTrue(it['links'][0]['url'].startswith('/go/'))
         web._finish_if_done(job)
-        self.assertFalse(job['client_zip'])
+        self.assertTrue(job['client_zip'])
         self.assertIsNone(job.get('zip_error'))
 
         calls = []
@@ -1830,15 +1830,118 @@ class FormatAndSiteTest(unittest.TestCase):
 
     def test_reddit_text_post_gets_an_accurate_message(self):
         real = extract.reddit_embed
-        extract.reddit_embed = lambda url, quality, proxy=None: {'title': 't', 'medias': [], 'duration': 0}
+        extract.reddit_embed = lambda url, quality, proxy=None: {
+            'title': 't', 'medias': [], 'duration': 0, 'kind': 'text', 'link_url': '', 'removed': False}
         real_choice = extract.video_choice
         extract.video_choice = lambda *a, **k: (_ for _ in ()).throw(RuntimeError('Account authentication is required'))
         try:
-            with self.assertRaisesRegex(RuntimeError, 'has no video'):
+            with self.assertRaisesRegex(RuntimeError, 'text only'):
                 ORIG_PLAN('https://www.reddit.com/r/space/comments/1sa0605/x/', '720', False)
         finally:
             extract.reddit_embed = real
             extract.video_choice = real_choice
+
+    def test_reddit_embed_reads_images_and_galleries(self):
+        import html as htmllib
+        context = htmllib.escape(json.dumps({'post': {
+            'id': 't3_abc', 'type': 'image', 'url': 'https://i.redd.it/moon.jpeg', 'nsfw': False}}))
+        body = f'<h1>Moonlight</h1><a data-faceplate-tracking-context="{context}"></a>'
+        found = extract.parse_reddit_embed(body, '720')
+        self.assertEqual(found['title'], 'Moonlight')
+        self.assertEqual(found['medias'], ['https://i.redd.it/moon.jpeg'])
+        self.assertEqual(found['kind'], 'image')
+        first = htmllib.escape(json.dumps({'post': {'type': 'gallery', 'url': 'https://i.redd.it/one.png'}}))
+        body = (
+            f'<h1>A gallery</h1><a data-faceplate-tracking-context="{first}"></a>'
+            'https://i.redd.it/two.jpg'
+        )
+        found = extract.parse_reddit_embed(body, '720')
+        self.assertEqual(found['kind'], 'gallery')
+        self.assertEqual(found['medias'], ['https://i.redd.it/one.png', 'https://i.redd.it/two.jpg'])
+        link_ctx = htmllib.escape(json.dumps({'post': {
+            'type': 'link', 'url': 'https://news.example.com/story'}}))
+        found = extract.parse_reddit_embed(
+            f'<h1>A story</h1><a data-faceplate-tracking-context="{link_ctx}"></a>', '720')
+        self.assertEqual(found['medias'], [])
+        self.assertIn('another site', extract._reddit_empty_message(found))
+        removed_ctx = htmllib.escape(json.dumps({'post': {
+            'type': 'link', 'url': 'https://www.reddit.com/r/space/comments/abc/removed_by_moderator/'}}))
+        found = extract.parse_reddit_embed(
+            f'<h1></h1><a data-faceplate-tracking-context="{removed_ctx}"></a>', '720')
+        self.assertIn('removed', extract._reddit_empty_message(found))
+
+    def test_titles_are_taken_from_the_page_url_when_missing(self):
+        self.assertEqual(
+            extract.title_from_url('https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg'),
+            'The Earth seen from Apollo 17.jpg')
+        self.assertTrue(extract.title_from_url('https://i.imgur.com/hw2OUTi.mp4').startswith('Imgur '))
+        self.assertEqual(extract.title_from_url('https://www.flickr.com/photos/nasa/12345/'), 'Flickr 12345')
+        self.assertEqual(
+            extract.title_from_url('https://www.pinterest.com/pin/142567144449081155/'),
+            'Pinterest pin 142567144449081155')
+        self.assertEqual(
+            extract._human_title('', 'https://i.imgur.com/abc.jpg', [{'name': 'abc.jpg'}]),
+            'Imgur abc')
+        self.assertEqual(extract._human_title('A real title', 'https://i.imgur.com/abc.jpg'), 'A real title')
+
+    def test_friendly_keeps_our_sentences_and_explains_vimeo_and_size_caps(self):
+        reddit = 'This Reddit post is a link to another site, not a downloadable video or image.'
+        self.assertEqual(engine.friendly(reddit), reddit)
+        # The old wording mentioned "logged-in" and used to be rewritten as a login error.
+        self.assertEqual(
+            engine.friendly('This Reddit post has pictures, but they could not be downloaded.'),
+            'This Reddit post has pictures, but they could not be downloaded.')
+        self.assertEqual(
+            engine.friendly('This Facebook live video has ended and no downloadable file was published.'),
+            'This Facebook live video has ended and no downloadable file was published.')
+        self.assertEqual(
+            engine.friendly('ERROR: [vimeo] 123: Unable to download JSON metadata: HTTP Error 401: Unauthorized'),
+            'This video is private or password-protected. Only public videos can be downloaded.')
+        self.assertEqual(
+            engine.friendly('This batch reached the free 1 GB size limit. Split the links into a smaller job.'),
+            'This batch reached the free 1 GB size limit. Split the links into a smaller job.')
+
+    def test_facebook_falls_back_to_other_formats_or_an_ended_live_message(self):
+        self._fake_ytdlp({'title': 'ended live', 'was_live': True, 'formats': [
+            {'format_id': 'progressive_720', 'url': 'https://video.fbcdn.net/live.mp4', 'protocol': 'https',
+             'height': 720, 'ext': 'mp4', 'vcodec': 'avc1', 'acodec': 'mp4a'},
+        ]})
+        title, medias, server, meta = extract.video_choice('https://www.facebook.com/watch/?v=1', '720')
+        self.assertEqual(title, 'ended live')
+        self.assertEqual(medias[0]['url'], 'https://video.fbcdn.net/live.mp4')
+        self.assertFalse(server)
+        self._fake_ytdlp({'title': 'NASA Science Live', 'was_live': True, 'live_status': 'was_live', 'formats': []})
+        with self.assertRaisesRegex(RuntimeError, 'ended and no downloadable file'):
+            extract.video_choice('https://www.facebook.com/NASA/videos/nasa-science-live/1', '720')
+
+    def test_pinterest_page_picks_an_original_image_or_a_720_mp4(self):
+        body = (
+            'https://i.pinimg.com/236x/bb/a1/e7/bba1e7fb6fe37433e1314ad3cf4e3434.jpg '
+            'https://i.pinimg.com/originals/bb/a1/e7/bba1e7fb6fe37433e1314ad3cf4e3434.jpg '
+            'https://i.pinimg.com/736x/bb/a1/e7/bba1e7fb6fe37433e1314ad3cf4e3434.jpg'
+        )
+        self.assertEqual(
+            extract._pinterest_images(body),
+            ['https://i.pinimg.com/originals/bb/a1/e7/bba1e7fb6fe37433e1314ad3cf4e3434.jpg'])
+        videos = (
+            'https://v1.pinimg.com/videos/iht/hevcMp4V3/a5/b8/1c/a5b81cf1bc68541b1a38dfecf537f270_720w.mp4 '
+            'https://v1.pinimg.com/videos/iht/expMp4/a5/b8/1c/a5b81cf1bc68541b1a38dfecf537f270_720w.mp4 '
+            'https://v1.pinimg.com/videos/iht/expMp4/a5/b8/1c/a5b81cf1bc68541b1a38dfecf537f270_540w.mp4'
+        )
+        self.assertEqual(
+            extract._pinterest_videos(videos, '720'),
+            ['https://v1.pinimg.com/videos/iht/expMp4/a5/b8/1c/a5b81cf1bc68541b1a38dfecf537f270_720w.mp4'])
+
+    def test_imgur_tunnel_files_are_not_marked_done_when_a_full_get_fails(self):
+        def probe(url, headers=None, proxy=None, timeout=20, use_range=True):
+            if use_range:
+                return 206, False, True
+            return 502, False, False
+        extract._probe = probe
+        extract.access = lambda url, timeout=20: (False, False)
+        extract.PROBE_PROXY = None
+        with self.assertRaisesRegex(RuntimeError, 'HTTP 502'):
+            extract._readable([{'upstream': 'https://i.imgur.com/hw2OUTi.mp4'}], 'https://i.imgur.com/hw2OUTi.mp4')
 
     def test_wikimedia_old_revisions_are_dropped(self):
         self.assertTrue(extract._old_revision(
