@@ -6,7 +6,7 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
               'h1': 'बल्क वीडियो डाउनलोडर',
               'lead': 'एक साथ कई वीडियो डाउनलोड करें। 33 सार्वजनिक लिंक तक जोड़ें, या एक फ़ील्ड में पूरी सूची '
                       'चिपकाएँ, और अपने डिवाइस पर एक ZIP सहेजें। न खाता चाहिए, न एक्सटेंशन।',
-              'free_note': 'इस मुफ़्त पेज पर वीडियो 720p तक और लगभग 10 मिनट तक। फ़ोटो चित्र के रूप में सहेजते हैं। ',
+              'free_note': 'इस पेज पर वीडियो 720p तक और लगभग 10 मिनट तक। फ़ोटो चित्र के रूप में सहेजते हैं। ',
               'pricing_word': 'कीमतें',
               'how_h': 'कई वीडियो एक साथ कैसे डाउनलोड करें',
               'howto': [('लिंक कॉपी करें',
@@ -34,9 +34,9 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
                             'यह पेज Chrome, Firefox, Safari और Edge में चलता है — फ़ोन, टैबलेट या कंप्यूटर पर। कुछ '
                             'इंस्टॉल नहीं करना है। कंप्यूटर पर ZIP आमतौर पर डाउनलोड फ़ोल्डर में आता है। iPhone पर '
                             'यह फ़ाइल ऐप से खुलता है। Android इसे ब्राउज़र के डाउनलोड फ़ोल्डर में सहेजता है।'],
-                           ['मुफ़्त पेज क्या नहीं करता',
+                           ['यह पेज क्या नहीं करता',
                             'यह लॉग इन नहीं करता, इसलिए निजी पोस्ट, केवल सदस्यों वाले वीडियो और पासवर्ड के पीछे की '
-                            'चीज़ें छूट जाती हैं। यह Stories डाउनलोड नहीं करता। मुफ़्त पेज पर वीडियो 720p और लगभग '
+                            'चीज़ें छूट जाती हैं। यह Stories डाउनलोड नहीं करता। इस पेज पर वीडियो 720p और लगभग '
                             '10 मिनट तक सीमित है, एक बैच में 33 लिंक, और एक पते से लगभग 120 लिंक प्रति घंटा। जो '
                             'साइट डेटा-सेंटर पते को रोकती है, उस पंक्ति पर कारण दिखता है। बाकी पंक्तियाँ चलती रहती '
                             'हैं।',
@@ -79,7 +79,7 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
                        'नहीं। साइट कभी लॉग इन नहीं करती, इसलिए केवल वे पोस्ट बचते हैं जो बिना खाते खोले जा सकते '
                        'हैं। Stories समर्थित नहीं हैं।'),
                       ('एक लिंक क्यों असफल होता है और बाकी पूरे क्यों हो जाते हैं?',
-                       'पोस्ट निजी या हटाई हुई हो सकती है, मुफ़्त सीमा से लंबी हो सकती है, या साइट सर्वर को रोक '
+                       'पोस्ट निजी या हटाई हुई हो सकती है, सीमा से लंबी हो सकती है, या साइट सर्वर को रोक '
                        'रही हो। कारण उस पंक्ति और failures.txt में लिखा जाता है। बाकी बैच चलता रहता है।'),
                       ('क्या आप मेरी डाउनलोड की कॉपी रखते हैं?',
                        'जो फ़ाइलें सर्वर को रखनी पड़ती हैं, वे ZIP तैयार होने के लगभग एक घंटे बाद हट जाती हैं। पेज '
@@ -95,7 +95,7 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
               'h1': 'Trình tải video hàng loạt',
               'lead': 'Tải nhiều video cùng lúc. Thêm tối đa 33 liên kết công khai, hoặc dán cả danh sách vào một '
                       'ô, rồi lưu một ZIP trên thiết bị. Không cần tài khoản hay tiện ích.',
-              'free_note': 'Trên trang miễn phí: video tối đa 720p và khoảng 10 phút. Ảnh được lưu dưới dạng hình. ',
+              'free_note': 'Trên trang này: video tối đa 720p và khoảng 10 phút. Ảnh được lưu dưới dạng hình. ',
               'pricing_word': 'bảng giá',
               'how_h': 'Cách tải nhiều video cùng lúc',
               'howto': [('Sao chép liên kết',
@@ -125,9 +125,9 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
                             'máy tính. Bạn không cài gì thêm. Trên máy tính, ZIP thường vào thư mục Tải xuống. '
                             'Trên iPhone, tệp mở qua ứng dụng Files. Android lưu vào thư mục Tải xuống của trình '
                             'duyệt.'],
-                           ['Trang miễn phí không làm gì',
+                           ['Trang này không làm gì',
                             'Trang không đăng nhập, nên bài riêng tư, video chỉ dành cho thành viên và nội dung '
-                            'sau mật khẩu bị bỏ qua. Trang không tải Stories. Video trên trang miễn phí dừng ở '
+                            'sau mật khẩu bị bỏ qua. Trang không tải Stories. Video trên trang này dừng ở '
                             '720p và khoảng 10 phút; một lô tối đa 33 liên kết, khoảng 120 liên kết mỗi giờ từ một '
                             'địa chỉ. Trang nào chặn địa chỉ trung tâm dữ liệu sẽ hiện lý do trên dòng đó. Các '
                             'dòng khác tiếp tục.',
@@ -171,7 +171,7 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
                        'Không. Trang không bao giờ đăng nhập, nên chỉ lưu bài mà ai cũng mở được mà không cần tài '
                        'khoản. Stories không được hỗ trợ.'),
                       ('Vì sao một liên kết thất bại trong khi các liên kết khác xong?',
-                       'Bài có thể riêng tư, đã xóa, dài hơn giới hạn miễn phí, hoặc trang đang chặn máy chủ. Lý '
+                       'Bài có thể riêng tư, đã xóa, dài hơn giới hạn, hoặc trang đang chặn máy chủ. Lý '
                        'do được ghi trên dòng đó và trong failures.txt. Phần còn lại của lô vẫn chạy.'),
                       ('Bạn có giữ bản sao những gì tôi tải không?',
                        'Các tệp máy chủ phải giữ lại sẽ bị xóa khoảng một giờ sau khi ZIP sẵn sàng. Trang không '
@@ -187,7 +187,7 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
               'h1': 'منزّل الفيديو الجماعي',
               'lead': 'نزّل عدة فيديوهات دفعة واحدة. أضف حتى 33 رابطًا عامًا، أو الصق القائمة كلها في حقل واحد، ثم '
                       'احفظ ملف ZIP على جهازك. بلا حساب وبلا إضافة.',
-              'free_note': 'في الصفحة المجانية: الفيديو حتى 720p ونحو 10 دقائق. تُحفظ الصور كصور. ',
+              'free_note': 'في هذه الصفحة: الفيديو حتى 720p ونحو 10 دقائق. تُحفظ الصور كصور. ',
               'pricing_word': 'الأسعار',
               'how_h': 'كيف تنزّل عدة فيديوهات دفعة واحدة',
               'howto': [('انسخ الروابط',
@@ -214,9 +214,9 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
                             'تعمل الصفحة في Chrome وFirefox وSafari وEdge، على هاتف أو جهاز لوحي أو حاسوب. لا '
                             'تثبّت شيئًا. على الحاسوب يصل ZIP عادة إلى مجلد التنزيلات. على iPhone يُفتح عبر تطبيق '
                             'Files. يحفظه Android في مجلد تنزيلات المتصفح.'],
-                           ['ما لا تفعله الصفحة المجانية',
+                           ['ما لا تفعله هذه الصفحة',
                             'الموقع لا يسجّل الدخول، لذلك تُتخطى المنشورات الخاصة والفيديوهات المخصصة للأعضاء وما '
-                            'وراء كلمة مرور. لا ينزّل Stories. يتوقف الفيديو في الصفحة المجانية عند 720p ونحو 10 '
+                            'وراء كلمة مرور. لا ينزّل Stories. يتوقف الفيديو في هذه الصفحة عند 720p ونحو 10 '
                             'دقائق، والدفعة عند 33 رابطًا، ونحو 120 رابطًا في الساعة من عنوان واحد. إذا حجب موقع '
                             'عنوان مركز بيانات يظهر السبب في ذلك الصف. وتستمر الصفوف الأخرى.',
                             'نزّل فقط ما أنشأته أو يحق لك حفظه. انظر <a href="/terms/">الشروط</a>.']],
@@ -255,7 +255,7 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
                        'لا. الموقع لا يسجّل الدخول أبدًا، لذلك يحفظ فقط المنشورات التي يفتحها أي شخص بلا حساب. '
                        'Stories غير مدعومة.'),
                       ('لماذا يفشل رابط بينما تكتمل البقية؟',
-                       'قد يكون المنشور خاصًا أو محذوفًا أو أطول من الحد المجاني، أو قد يحجب الموقع الخادم. يُكتب '
+                       'قد يكون المنشور خاصًا أو محذوفًا أو أطول من الحد، أو قد يحجب الموقع الخادم. يُكتب '
                        'السبب في ذلك الصف وفي failures.txt. وتستمر بقية الدفعة.'),
                       ('هل تحتفظون بنسخة مما أنزّله؟',
                        'تُحذف الملفات التي يضطر الخادم إلى الاحتفاظ بها بعد نحو ساعة من جاهزية ZIP. الصفحة لا '
@@ -269,16 +269,16 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
               'h1': '一度に複数の動画を保存する一括ダウンローダー',
               'lead': 'Bulk Media '
                       'Downloaderは、公開されている動画と写真をまとめて保存するサイトです。YouTube、Instagram、TikTok、Facebook、X、Pinterest、Reddit、Vimeo、Dailymotion、Imgur、Flickr、Wikimediaのリンクを同じリストに入れ、ブラウザでZIPを受け取れます。ログインはしません。',
-              'free_note': '無料ページでは、動画は最大720p、長さは約10分です。写真は画像として保存されます。',
+              'free_note': 'このページでは、動画は最大720p、長さは約10分です。写真は画像として保存されます。',
               'pricing_word': '料金',
               'how_h': '複数の動画をまとめて保存する方法',
               'tool': True,
               'howto': [('公開リンクをコピーする', '各サイトの共有から、誰でも開けるリンクをコピーします。再生リストやボード、プロフィールのリンクでは、まとめて中身は取りません。'),
-                        ('リストを作る', '「+ リンクを追加」を押すか、1つの欄に複数のアドレスを貼ります。無料ページでは最大33件です。'),
+                        ('リストを作る', '「+ リンクを追加」を押すか、1つの欄に複数のアドレスを貼ります。このページでは最大33件です。'),
                         ('形式を選んでダウンロード', '「自動（動画または写真）」のままにするか、動画（MP4）か音声（MP3）を選び、「ダウンロード」を押してZIPを保存します。')],
               'sections': [['一括と複数サイトが違いです',
                             '1件ずつのダウンローダーは、リンクを貼っては保存、を繰り返します。ここではリストが1つの作業です。成功したMP4やMP3、写真は1つのZIPに入り、失敗した行はfailures.txtに書かれ、残りは最後まで進みます。ZIPの準備ができた約1時間後に、サーバー上のコピーは削除されます。'],
-                           ['無料ページでできること',
+                           ['このページでできること',
                             '一度に33件、動画は最大720p（縦型のShortやReelは短い辺が上限で、720×1280のまま）、長さは約10分、1つのアドレスから1時間あたり約120件です。アカウントは不要です。広告は現在オフです。'],
                            ['ログインしないため、届かないもの',
                             '非公開投稿、友だち限定、パスワード付き、Googleログインが必要な年齢制限のYouTube、Stories、ハイライトは対象外です。再生リストやチャンネル、ボード、プロフィール、フォトストリームのリンクは、コレクション全体をたどりません。例外は公開のImgurアルバムで、公開画像ごとに1ファイルになります。Wikimediaは現在のファイルだけで、古い版や記事、カテゴリ全体は対象外です。'],
@@ -302,7 +302,7 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
               'open_label': '開く',
               'related_h': '関連ページ',
               'more_guides': 'ガイド',
-              'faq': [('アカウントは必要ですか？', '無料ページでは不要です。'),
+              'faq': [('アカウントは必要ですか？', 'このページでは不要です。'),
                       ('一度に何件までですか？', '一度に33件までです。'),
                       ('どのサイトを混ぜられますか？', '上の12サイトです。同じZIPに入ります。'),
                       ('Storiesやハイライトは？', 'いいえ。このサイトはログインしないため、対象外です。'),
@@ -319,20 +319,20 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
               'lead': 'Bulk Media Downloader는 공개된 동영상과 사진을 모아서 저장하는 사이트입니다. YouTube, Instagram, TikTok, Facebook, '
                       'X, Pinterest, Reddit, Vimeo, Dailymotion, Imgur, Flickr, Wikimedia 링크를 같은 목록에 넣고, 브라우저에서 '
                       'ZIP을 받습니다. 로그인은 하지 않습니다.',
-              'free_note': '무료 페이지에서는 동영상이 최대 720p, 길이는 약 10분입니다. 사진은 이미지로 저장됩니다. ',
+              'free_note': '이 페이지에서는 동영상이 최대 720p, 길이는 약 10분입니다. 사진은 이미지로 저장됩니다. ',
               'pricing_word': '요금',
               'how_h': '여러 동영상을 한 번에 저장하는 방법',
               'tool': True,
               'howto': [('공개 링크를 복사하세요',
                          '각 사이트의 공유에서, 누구나 열 수 있는 링크를 복사합니다. 재생목록, 보드, 프로필 링크는 내용을 한꺼번에 가져오지 않습니다.'),
-                        ('목록을 만드세요', '"+ 링크 추가"를 누르거나, 한 칸에 여러 주소를 붙여넣습니다. 무료 페이지에서는 최대 33개입니다.'),
+                        ('목록을 만드세요', '"+ 링크 추가"를 누르거나, 한 칸에 여러 주소를 붙여넣습니다. 이 페이지에서는 최대 33개입니다.'),
                         ('형식을 고르고 다운로드하세요',
                          '"자동(동영상 또는 사진)"을 유지하거나, 동영상(MP4) 또는 오디오(MP3)를 선택한 뒤 "다운로드"를 눌러 ZIP을 저장합니다.')],
               'sections': [['일괄과 여러 사이트가 차이입니다',
                             '한 건씩 다루는 다운로더는 링크를 붙여넣고 저장한 다음 다음 건으로 돌아갑니다. 여기서는 목록이 하나의 작업입니다. 성공한 MP4, MP3, 사진은 '
                             '하나의 ZIP에 들어가고, 실패한 행은 failures.txt에 적히며 나머지는 끝까지 진행됩니다. ZIP이 준비된 뒤 약 1시간이 지나면 서버의 '
                             '복사본은 삭제됩니다.'],
-                           ['무료 페이지에서 할 수 있는 일',
+                           ['이 페이지에서 할 수 있는 일',
                             '한 번에 33개, 동영상은 최대 720p(세로 Short나 Reel은 짧은 변이 한도이며 720×1280을 유지), 길이는 약 10분, 한 주소에서 시간당 약 120개입니다. 계정은 필요 없습니다. 광고는 현재 꺼져 있습니다. '],
                            ['로그인하지 않으므로 가져올 수 없는 것',
                             '비공개 게시물, 친구만 볼 수 있는 글, 비밀번호가 걸린 영상, Google 로그인이 필요한 연령 제한 YouTube, 스토리, 하이라이트는 대상이 '
@@ -340,7 +340,7 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
                             '하나가 됩니다. Wikimedia는 현재 파일만이며, 이전 판이나 문서, 분류 전체는 대상이 아닙니다.'],
                            ['형식, 화질, 오디오',
                             '자동(동영상 또는 사진)은 동영상을 MP4로, 사진은 이미지로 둡니다. 캐러셀이나 갤러리는 공개 슬라이스마다 파일이 됩니다. 오디오(MP3)는 공개 '
-                            '트랙을 192 kbps로 꺼내며 정지 이미지는 건너뜁니다. 사진이 섞인 목록에서는 자동을 유지하세요. 무료 720p보다 작은 480p나 360p도 고를 '
+                            '트랙을 192 kbps로 꺼내며 정지 이미지는 건너뜁니다. 사진이 섞인 목록에서는 자동을 유지하세요. 720p보다 작은 480p나 360p도 고를 '
                             '수 있습니다.']],
               'platforms_h': '지원하는 사이트',
               'platforms_p': '같은 목록에 다음 사이트의 공개 링크를 섞을 수 있습니다. 각 다운로더 페이지에서도 같은 도구를 씁니다.',
@@ -359,7 +359,7 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
               'open_label': '열기',
               'related_h': '관련 페이지',
               'more_guides': '가이드',
-              'faq': [('계정이 필요하나요?', '무료 페이지에서는 필요 없습니다. '),
+              'faq': [('계정이 필요하나요?', '이 페이지에서는 필요 없습니다. '),
                       ('한 번에 몇 개까지인가요?', '한 번에 33개까지입니다.'),
                       ('어떤 사이트를 섞을 수 있나요?', '위의 12개 사이트입니다. 같은 ZIP에 들어갑니다.'),
                       ('스토리나 하이라이트는요?', '아니요. 이 사이트는 로그인하지 않으므로 대상이 아닙니다.'),
@@ -376,7 +376,7 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
               'lead': 'Bulk Media Downloader zapisuje publiczne filmy i zdjęcia. Linki z YouTube, Instagrama, '
                       'TikToka, Facebooka, X, Pinteresta, Reddita, Vimeo, Dailymotion, Imgura, Flickra i Wikimedia '
                       'wrzucasz do jednej listy i pobierasz ZIP w przeglądarce. Strona się nie loguje.',
-              'free_note': 'Na darmowej stronie film ma maksymalnie 720p i około 10 minut. Zdjęcia zapisują się jako obrazy. ',
+              'free_note': 'Na tej stronie film ma maksymalnie 720p i około 10 minut. Zdjęcia zapisują się jako obrazy. ',
               'pricing_word': 'cennik',
               'how_h': 'Jak zapisać wiele filmów naraz',
               'tool': True,
@@ -384,7 +384,7 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
                          'Z udostępniania skopiuj adres, który otworzy każdy. Link do playlisty, tablicy albo '
                          'profilu nie ściąga całej kolekcji.'),
                         ('Zrób listę',
-                         'Naciśnij „+ Dodaj link” albo wklej kilka adresów w jedno pole. Na darmowej stronie jest '
+                         'Naciśnij „+ Dodaj link” albo wklej kilka adresów w jedno pole. Na tej stronie jest '
                          'maksymalnie 33 pozycje.'),
                         ('Wybierz format i pobierz',
                          'Zostaw „Auto (film lub zdjęcia)” albo wybierz Film (MP4) lub Dźwięk (MP3), potem '
@@ -394,7 +394,7 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
                             'jedno zadanie. Udane pliki MP4, MP3 i zdjęcia trafiają do jednego ZIP-a, nieudany '
                             'wiersz zapisuje się w failures.txt, a reszta idzie do końca. Około godziny po '
                             'przygotowaniu ZIP-a kopia na serwerze jest usuwana.'],
-                           ['Co możesz na darmowej stronie',
+                           ['Co możesz na tej stronie',
                             '33 linki naraz, film do 720p (pionowy Short albo Reel ma limit na krótszym boku, 720×1280), około 10 minut, około 120 linków na godzinę z jednego adresu. Konto nie jest potrzebne. Reklamy są obecnie wyłączone. '],
                            ['Czego strona nie otworzy, bo się nie loguje',
                             'Prywatne posty, treści tylko dla znajomych, pliki z hasłem, filmy YouTube z '
@@ -407,7 +407,7 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
                             'Auto (film lub zdjęcia) zostawia film jako MP4, a zdjęcie jako obraz. Karuzela albo '
                             'galeria daje plik na każdy publiczny slajd. Dźwięk (MP3) wyciąga publiczną ścieżkę w '
                             '192 kbps i pomija nieruchome zdjęcia. Przy liście z zdjęciami zostaw Auto. Możesz też '
-                            'wybrać 480p albo 360p, żeby plik był mniejszy niż darmowe 720p.']],
+                            'wybrać 480p albo 360p, żeby plik był mniejszy niż limit 720p.']],
               'platforms_h': 'Obsługiwane serwisy',
               'platforms_p': 'Do tej samej listy możesz wrzucić publiczne linki z poniższych serwisów. Na stronie '
                              'każdego downloadera jest to samo narzędzie.',
@@ -433,7 +433,7 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
               'related_h': 'Powiązane strony',
               'more_guides': 'Poradniki',
               'faq': [('Czy potrzebuję konta?',
-                       'Na darmowej stronie nie. '),
+                       'Na tej stronie nie. '),
                       ('Ile linków naraz?', 'Do 33 naraz.'),
                       ('Które serwisy mogę mieszać?', 'Te 12 powyżej. Trafiają do jednego ZIP-a.'),
                       ('A Stories albo Highlights?', 'Nie. Strona się nie loguje, więc tego nie obsługuje.'),
@@ -455,7 +455,7 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
               'lead': 'Bulk Media Downloader slaat openbare video’s en foto’s op. Links van YouTube, Instagram, '
                       'TikTok, Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion, Imgur, Flickr en Wikimedia plak '
                       'je in één lijst en je downloadt de ZIP in de browser. De site logt niet in.',
-              'free_note': 'Op de gratis site is een video maximaal 720p en ongeveer 10 minuten. Foto’s worden als afbeelding opgeslagen. ',
+              'free_note': 'Op deze site is een video maximaal 720p en ongeveer 10 minuten. Foto’s worden als afbeelding opgeslagen. ',
               'pricing_word': 'prijzen',
               'how_h': 'Zo sla je meerdere video’s tegelijk op',
               'tool': True,
@@ -463,7 +463,7 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
                          'Kopieer uit Delen een adres dat iedereen kan openen. Een link naar een afspeellijst, '
                          'bord of profiel haalt niet de hele collectie op.'),
                         ('Maak een lijst',
-                         'Druk op “+ Link toevoegen” of plak meerdere adressen in één veld. Op de gratis site zijn '
+                         'Druk op “+ Link toevoegen” of plak meerdere adressen in één veld. Op deze site zijn '
                          'dat maximaal 33 items.'),
                         ('Kies een formaat en download',
                          'Laat “Auto (video of foto’s)” staan, of kies Video (MP4) of Audio (MP3), druk daarna op '
@@ -473,7 +473,7 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
                             'volgende. Hier is de lijst één taak. Geslaagde MP4-, MP3- en fotobestanden komen in '
                             'één ZIP, een mislukte rij gaat naar failures.txt, en de rest loopt gewoon door. '
                             'Ongeveer een uur nadat de ZIP klaar is, wordt de kopie op de server verwijderd.'],
-                           ['Wat je op de gratis site kunt',
+                           ['Wat je op deze site kunt',
                             '33 links tegelijk, een video tot 720p (bij een verticale Short of Reel geldt de limiet op de korte zijde, 720×1280), ongeveer 10 minuten, en ongeveer 120 links per uur vanaf één adres. Een account is niet nodig. Advertenties staan momenteel uit. '],
                            ['Wat de site niet opent, omdat ze niet inlogt',
                             'Privéberichten, content alleen voor vrienden, bestanden met een wachtwoord, '
@@ -487,7 +487,7 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
                             'carrousel of galerij geeft een bestand per openbare dia. Audio (MP3) haalt het '
                             'openbare spoor als 192 kbps en slaat stilstaande foto’s over. Bij een lijst met '
                             'foto’s laat je Auto aan. Je kunt ook 480p of 360p kiezen, zodat het bestand kleiner '
-                            'is dan de gratis 720p.']],
+                            'is dan 720p.']],
               'plats': {'youtube': 'Video’s en Shorts als MP4 (tot 720p) of MP3. Een hele afspeellijst loopt de '
                                    'site niet af.',
                         'instagram': 'Openbare Reels, video’s, foto’s en carrousels. Stories en Highlights worden '
@@ -514,7 +514,7 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
               'related_h': 'Gerelateerde pagina’s',
               'more_guides': 'Handleidingen',
               'faq': [('Heb ik een account nodig?',
-                       'Op de gratis site niet. '),
+                       'Op deze site niet. '),
                       ('Hoeveel links tegelijk?', 'Maximaal 33 tegelijk.'),
                       ('Welke sites kan ik mengen?', 'De 12 hierboven. Ze komen in één ZIP.'),
                       ('En Stories of Highlights?', 'Nee. De site logt niet in, dus die ondersteunt ze niet.'),

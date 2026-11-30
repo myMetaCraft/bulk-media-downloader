@@ -20,10 +20,9 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                     'Puedes mezclar Reels con fotos, carruseles u otras redes. '
                                                     'Deja Auto o Vídeo (MP4).'),
                                                    ('Descarga el ZIP',
-                                                    'Cada Reel público se guarda como MP4, hasta 720p en la página '
-                                                    'gratuita.')],
+                                                    'Cada Reel público se guarda como MP4, hasta 720p en esta página.')],
                                          'sections': [['Lo que obtienes',
-                                                       'Cada Reel se guarda como MP4, con un nombre basado en la cuenta y la descripción, hasta 720p en la página gratuita. Si solo quieres el sonido, elige Audio (MP3) a 192 kbps.',
+                                                       'Cada Reel se guarda como MP4, con un nombre basado en la cuenta y la descripción, hasta 720p en esta página. Si solo quieres el sonido, elige Audio (MP3) a 192 kbps.',
                                                        'Los enlaces a publicaciones normales también valen: un '
                                                        'vídeo se guarda como vídeo, una foto como imagen y un '
                                                        'carrusel diapositiva a diapositiva. Para fotos, mira el <a '
@@ -40,7 +39,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                          'faq': [('¿Cuántos Reels puedo descargar a la vez?',
                                                   'Hasta 33 en esta página, en un ZIP.'),
                                                  ('¿Se guardan en máxima calidad?',
-                                                  'Hasta 720p como MP4 en la página gratuita. '),
+                                                  'Hasta 720p como MP4 en esta página. '),
                                                  ('¿Hace falta una cuenta de Instagram?',
                                                   'No. Solo se descargan Reels públicos, sin iniciar sesión.'),
                                                  ('¿Puedo guardar solo el sonido de un Reel?',
@@ -138,8 +137,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                      'Sí. Las fotos se quedan en imagen y las de vídeo en MP4, '
                                                      'numeradas en el mismo orden.'),
                                                     ('¿Puedo mezclar carruseles con Reels en un ZIP?',
-                                                     'Sí. Pégalos en la misma lista, hasta 33 en la página '
-                                                     'gratuita, y deja Auto.'),
+                                                     'Sí. Pégalos en la misma lista, hasta 33 en esta página, y deja Auto.'),
                                                     ('¿Funcionan las Stories?',
                                                      'No. Este sitio no descarga Stories ni Highlights de '
                                                      'Instagram.'),
@@ -162,8 +160,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                    'Puedes mezclar Shorts con vídeos horizontales u otras redes. '
                                                    'Deja Auto o Vídeo (MP4).'),
                                                   ('Descarga el ZIP',
-                                                   'Cada Short público se guarda en vertical, hasta 720×1280 en la '
-                                                   'página gratuita.')],
+                                                   'Cada Short público se guarda en vertical, hasta 720×1280 en esta página.')],
                                         'sections': [['Lo que obtienes',
                                                       'En esta página cada Short es un MP4 hasta 720p en el lado '
                                                       'corto, así que un Short vertical puede ser 720×1280, o solo '
@@ -184,8 +181,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                       '<a href="/how-to/youtube/">guía masiva de YouTube</a>, <a '
                                                       'href="/tiktok-downloader/">TikTok</a>.']],
                                         'faq': [('¿Los Shorts se guardan en vertical?',
-                                                 'Sí, en la misma forma 9:16 que en YouTube, hasta 720×1280 en la '
-                                                 'página gratuita.'),
+                                                 'Sí, en la misma forma 9:16 que en YouTube, hasta 720×1280 en esta página.'),
                                                 ('¿Puedo descargar Shorts como MP3?',
                                                  'Sí. Elige Audio (MP3) como formato, a 192 kbps.'),
                                                 ('¿Cuántos Shorts a la vez?', 'Hasta 33 en este sitio, en un ZIP.'),
@@ -207,13 +203,12 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                   'Puedes mezclarlos con Shorts u otras redes. Auto o Vídeo (MP4) '
                                                   'guarda la imagen.'),
                                                  ('Descarga el ZIP',
-                                                  'El servidor une imagen y sonido en un MP4, hasta 720p en la '
-                                                  'página gratuita.')],
+                                                  'El servidor une imagen y sonido en un MP4, hasta 720p en esta página.')],
                                        'sections': [['Lo que obtienes',
-                                                     'YouTube suele guardar la imagen y el sonido por separado; el servidor los une en un MP4. En este sitio la imagen más alta es 720p. Los vídeos de más de unos 10 minutos se rechazan en la página gratuita.',
+                                                     'YouTube suele guardar la imagen y el sonido por separado; el servidor los une en un MP4. En este sitio la imagen más alta es 720p. Los vídeos de más de unos 10 minutos se rechazan en esta página.',
                                                      'Un enlace a un vídeo dentro de una lista de reproducción '
                                                      'descarga solo ese vídeo, no toda la lista. Copia cada vídeo '
-                                                     'que quieras, hasta 33 en la página gratuita.'],
+                                                     'que quieras, hasta 33 en esta página.'],
                                                     ['Lo que esta página no hace',
                                                      'No inicia sesión en Google. Los vídeos con restricción de '
                                                      'edad, solo para miembros o privados no se pueden guardar. '
@@ -274,7 +269,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                      ('¿Qué calidad tiene el MP3?',
                                       'El servidor extrae el audio como MP3 a 192 kbps.'),
                                      ('¿Puedo convertir 33 enlaces de YouTube a la vez?',
-                                      'Sí, en la página gratuita. '),
+                                      'Sí, en esta página. '),
                                      ('¿Por qué se omitió una publicación de foto?',
                                       'Audio (MP3) conserva el sonido y omite las imágenes fijas. Use Auto si la '
                                       'lista incluye fotos.')]},
@@ -319,7 +314,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                       '192 kbps, a partir de la pista de sonido pública del vídeo.'),
                                      ('¿Un enlace de lista de reproducción convierte todos los vídeos?',
                                       'No. Si el enlace es un vídeo dentro de una lista, solo se convierte ese '
-                                      'vídeo. Copie cada vídeo que quiera, hasta 33 en la página gratuita.'),
+                                      'vídeo. Copie cada vídeo que quiera, hasta 33 en esta página.'),
                                      ('¿Puedo mezclar TikTok o Instagram en el mismo ZIP de MP3?',
                                       'Sí. Pegue ambos y elija Audio (MP3).'),
                                      ('¿Por qué falló un vídeo?',
@@ -353,7 +348,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                           'el resto. Las Stories de TikTok no se admiten, porque el sitio no '
                                           'inicia sesión.'],
                                          ['Mezclar redes y límites',
-                                          'Puede añadir YouTube, Instagram u otras redes al mismo ZIP de MP3. En la página gratuita: 33 enlaces y unos 10 minutos por vídeo. ',
+                                          'Puede añadir YouTube, Instagram u otras redes al mismo ZIP de MP3. En esta página: 33 enlaces y unos 10 minutos por vídeo. ',
                                           'Relacionado: <a href="/tiktok-downloader/">descargador de vídeos de '
                                           'TikTok</a>, <a href="/mp3-downloader/">descargador MP3</a>, <a '
                                           'href="/how-to/tiktok/">guía masiva de TikTok</a>, <a '
@@ -389,10 +384,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                          'guarda como MP3 a 192 kbps. No exporta una imagen fija. Auto o Vídeo '
                                          '(MP4) en el <a href="/vimeo-downloader/">descargador de Vimeo</a> '
                                          'conserva la imagen si la necesita.',
-                                         'El recuadro es la misma herramienta masiva. Puede mezclar enlaces de '
-                                         'Vimeo con YouTube u otras redes en un lote MP3, hasta 33 en la página '
-                                         'gratuita. El sitio no inicia sesión en Vimeo, así que los vídeos '
-                                         'privados o con contraseña no se pueden guardar.'],
+                                         'El recuadro es la misma herramienta masiva. Puede mezclar enlaces de Vimeo con YouTube u otras redes en un lote MP3, hasta 33 en esta página. El sitio no inicia sesión en Vimeo, así que los vídeos privados o con contraseña no se pueden guardar.'],
                                         ['Límites y errores',
                                          'Un vídeo más largo que el límite se rechaza solo en esa fila. Si Vimeo pide iniciar sesión o una contraseña, esa fila muestra el motivo y queda en failures.txt; el resto del lote sigue. Conserva el ZIP; las copias del servidor se eliminan al cabo de una hora aproximadamente.',
                                          'Relacionado: <a href="/vimeo-downloader/">vídeos de Vimeo</a>, <a '
@@ -432,7 +424,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                              'href="/instagram-downloader/">descargador de Instagram</a> o en la '
                                              'página de <a href="/instagram-photo-downloader/">fotos</a>.',
                                              'Puede mezclar Reels con vídeos de YouTube o TikTok en el mismo lote '
-                                             'MP3, hasta 33 en la página gratuita. El sitio no inicia sesión en '
+                                             'MP3, hasta 33 en esta página. El sitio no inicia sesión en '
                                              'Instagram. Stories, Highlights y cuentas privadas no se convierten.'],
                                             ['Límites y errores',
                                              'Si Instagram limita las solicitudes, esa fila muestra el motivo; '
@@ -479,12 +471,12 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                             'El recuadro es la misma herramienta que el <a '
                                             'href="/facebook-downloader/">descargador de Facebook</a>. Puede '
                                             'mezclar enlaces de vídeo de Facebook con YouTube u otras redes en un '
-                                            'lote MP3, hasta 33 en la página gratuita. El sitio nunca inicia '
+                                            'lote MP3, hasta 33 en esta página. El sitio nunca inicia '
                                             'sesión en Facebook, así que no se pueden guardar vídeos solo para '
                                             'amigos, de grupos privados ni publicaciones que solo aparecen tras '
                                             'iniciar sesión.'],
                                            ['Límites y errores',
-                                            'Facebook a menudo rechaza visitas desde una dirección de centro de datos. Cuando ocurre, la fila muestra el motivo, la dirección queda en failures.txt y el resto del lote sigue. La página gratuita limita cada vídeo a unos 10 minutos. Conserva el ZIP; las copias del servidor se eliminan al cabo de una hora aproximadamente.',
+                                            'Facebook a menudo rechaza visitas desde una dirección de centro de datos. Cuando ocurre, la fila muestra el motivo, la dirección queda en failures.txt y el resto del lote sigue. Esta página limita cada vídeo a unos 10 minutos. Conserva el ZIP; las copias del servidor se eliminan al cabo de una hora aproximadamente.',
                                             'Relacionado: <a href="/facebook-downloader/">vídeos de Facebook</a>, '
                                             '<a href="/facebook-photo-downloader/">fotos de Facebook</a>, <a '
                                             'href="/mp3-downloader/">descargador MP3</a>, <a '
@@ -527,7 +519,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                       'El recuadro es la misma herramienta masiva que el <a '
                                                       'href="/facebook-downloader/">descargador de Facebook</a>. '
                                                       'Puede mezclar fotos de Facebook con Instagram, Flickr u '
-                                                      'otras redes, hasta 33 en la página gratuita.'],
+                                                      'otras redes, hasta 33 en esta página.'],
                                                      ['Cómo copiar el enlace',
                                                       'Abra la publicación pública y copie la dirección. En la '
                                                       'app, use Compartir y Copiar enlace. Compruebe el enlace en '
@@ -547,8 +539,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                         'faq': [('¿Hace falta una cuenta de Facebook?',
                                                  'No. Solo se guardan las fotos que se abren sin iniciar sesión.'),
                                                 ('¿Puedo descargar un álbum entero con un enlace?',
-                                                 'No. Añada el enlace de cada publicación pública, hasta 33 en la '
-                                                 'página gratuita.'),
+                                                 'No. Añada el enlace de cada publicación pública, hasta 33 en esta página.'),
                                                 ('¿Puedo mezclar vídeos o Instagram en el mismo ZIP?',
                                                  'Sí. Deje Auto para que las fotos sigan siendo imágenes y los '
                                                  'vídeos, MP4.'),
@@ -584,7 +575,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                     'El recuadro es la misma herramienta que el <a '
                                                     'href="/reddit-downloader/">descargador de Reddit</a>. Puede '
                                                     'mezclar imágenes de Reddit con Imgur, Flickr o vídeos de '
-                                                    'YouTube, hasta 33 en la página gratuita. No hace falta una '
+                                                    'YouTube, hasta 33 en esta página. No hace falta una '
                                                     'cuenta de Reddit.'],
                                                    ['Lo que esta página no hace',
                                                     'No inicia sesión en Reddit. No recorre un subreddit entero ni '
@@ -632,7 +623,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                        'Auto o elija Vídeo (MP4). Si elige Audio (MP3), se guarda '
                                                        'solo el sonido a 192 kbps. Un tablero, un perfil o una '
                                                        'búsqueda no se recorren: copie cada pin que quiera, hasta '
-                                                       '33 en la página gratuita.',
+                                                       '33 en esta página.',
                                                        'El recuadro es la misma herramienta que el <a '
                                                        'href="/pinterest-downloader/">descargador de '
                                                        'Pinterest</a>. Puede mezclar pines de vídeo con pines de '
@@ -646,8 +637,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                        'de Pinterest</a>, <a href="/how-to/pinterest/">guía masiva '
                                                        'de Pinterest</a>, <a href="/terms/">términos</a>.']],
                                          'faq': [('¿Puedo descargar un tablero entero con un enlace?',
-                                                  'No. Añada el enlace de cada pin público, hasta 33 en la página '
-                                                  'gratuita.'),
+                                                  'No. Añada el enlace de cada pin público, hasta 33 en esta página.'),
                                                  ('¿Los pines de foto también valen?',
                                                   'Sí, si deja Auto. Esta página está pensada para pines de vídeo; '
                                                   'las fotos se guardan como imágenes.'),
@@ -683,7 +673,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                      'El recuadro es la misma herramienta que el <a '
                                                      'href="/twitter-downloader/">descargador de X</a>. Valen las '
                                                      'direcciones de x.com y de twitter.com. Puede mezclar posts '
-                                                     'de X con Instagram o Reddit, hasta 33 en la página gratuita. '
+                                                     'de X con Instagram o Reddit, hasta 33 en esta página. '
                                                      'Un hilo o un perfil no se recorre por completo: copie cada '
                                                      'post que quiera.'],
                                                     ['Lo que esta página no hace',
@@ -730,12 +720,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                     'muestra la publicación sin iniciar sesión. Deje Auto. Audio '
                                                     '(MP3) omite las imágenes fijas, así que no es el formato '
                                                     'adecuado para una publicación de fotos.',
-                                                    'El recuadro es la misma herramienta masiva que el <a '
-                                                    'href="/tiktok-downloader/">descargador de TikTok</a>. Puede '
-                                                    'mezclar publicaciones de fotos con vídeos habituales de '
-                                                    'TikTok, o con Instagram y YouTube, hasta 33 en la página '
-                                                    'gratuita. Los enlaces cortos vm.tiktok.com funcionan igual '
-                                                    'que las direcciones completas.'],
+                                                    'El recuadro es la misma herramienta masiva que el <a href="/tiktok-downloader/">descargador de TikTok</a>. Puede mezclar publicaciones de fotos con vídeos habituales de TikTok, o con Instagram y YouTube, hasta 33 en esta página. Los enlaces cortos vm.tiktok.com funcionan igual que las direcciones completas.'],
                                                    ['Lo que esta página no hace',
                                                     'No inicia sesión en TikTok. Las publicaciones privadas y las '
                                                     'eliminadas se omiten. No descarga un perfil entero. Si TikTok '
@@ -771,10 +756,9 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                     'Você pode misturar Reels com fotos, carrosséis ou outras '
                                                     'redes. Deixe Auto ou Vídeo (MP4).'),
                                                    ('Baixe o ZIP',
-                                                    'Cada Reel público é gravado como MP4, até 720p na página '
-                                                    'gratuita.')],
+                                                    'Cada Reel público é gravado como MP4, até 720p nesta página.')],
                                          'sections': [['O que você recebe',
-                                                       'Cada Reel é gravado como MP4, com um nome baseado na conta e na legenda, até 720p na página gratuita. Se quiser só o som, escolha Áudio (MP3) a 192 kbps.',
+                                                       'Cada Reel é gravado como MP4, com um nome baseado na conta e na legenda, até 720p nesta página. Se quiser só o som, escolha Áudio (MP3) a 192 kbps.',
                                                        'Links de publicações normais também valem: um vídeo é '
                                                        'gravado como vídeo, uma foto como imagem e um carrossel '
                                                        'slide a slide. Para fotos, veja o <a '
@@ -792,7 +776,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                          'faq': [('Quantos Reels posso baixar de uma vez?',
                                                   'Até 33 nesta página, num ZIP.'),
                                                  ('São gravados na qualidade máxima?',
-                                                  'Até 720p como MP4 na página gratuita. '),
+                                                  'Até 720p como MP4 nesta página. '),
                                                  ('Preciso de uma conta no Instagram?',
                                                   'Não. Só Reels públicos são baixados, sem iniciar sessão.'),
                                                  ('Posso gravar só o som de um Reel?',
@@ -885,7 +869,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                      'Sim. Fotos continuam imagens e slides de vídeo viram MP4, '
                                                      'numerados na mesma ordem.'),
                                                     ('Posso misturar carrosséis com Reels num ZIP?',
-                                                     'Sim. Cole-os na mesma lista, até 33 na página gratuita, e '
+                                                     'Sim. Cole-os na mesma lista, até 33 nesta página, e '
                                                      'deixe Auto.'),
                                                     ('Stories funcionam?',
                                                      'Não. Este site não baixa Stories nem Highlights do '
@@ -909,8 +893,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                    'Você pode misturar Shorts com vídeos horizontais ou outras '
                                                    'redes. Deixe Auto ou Vídeo (MP4).'),
                                                   ('Baixe o ZIP',
-                                                   'Cada Short público é gravado na vertical, até 720×1280 na '
-                                                   'página gratuita.')],
+                                                   'Cada Short público é gravado na vertical, até 720×1280 nesta página.')],
                                         'sections': [['O que você recebe',
                                                       'Nesta página cada Short é um MP4 até 720p no lado curto, '
                                                       'então um Short vertical pode ter 720×1280, ou só o som como '
@@ -931,8 +914,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                       'MP3</a>, <a href="/how-to/youtube/">guia em lote do '
                                                       'YouTube</a>, <a href="/tiktok-downloader/">TikTok</a>.']],
                                         'faq': [('Os Shorts são gravados na vertical?',
-                                                 'Sim, no mesmo formato 9:16 do YouTube, até 720×1280 na página '
-                                                 'gratuita.'),
+                                                 'Sim, no mesmo formato 9:16 do YouTube, até 720×1280 nesta página.'),
                                                 ('Posso baixar Shorts como MP3?',
                                                  'Sim. Escolha Áudio (MP3) como formato, a 192 kbps.'),
                                                 ('Quantos Shorts de uma vez?', 'Até 33 neste site, num ZIP.'),
@@ -954,13 +936,12 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                   'Você pode misturá-los com Shorts ou outras redes. Auto ou Vídeo '
                                                   '(MP4) grava a imagem.'),
                                                  ('Baixe o ZIP',
-                                                  'O servidor une imagem e som num MP4, até 720p na página '
-                                                  'gratuita.')],
+                                                  'O servidor une imagem e som num MP4, até 720p nesta página.')],
                                        'sections': [['O que você recebe',
-                                                     'O YouTube costuma guardar a imagem e o som em separado; o servidor os une num MP4. Neste site a imagem mais alta é 720p. Vídeos com mais de cerca de 10 minutos são recusados na página gratuita.',
+                                                     'O YouTube costuma guardar a imagem e o som em separado; o servidor os une num MP4. Neste site a imagem mais alta é 720p. Vídeos com mais de cerca de 10 minutos são recusados nesta página.',
                                                      'Um link para um vídeo dentro de uma playlist baixa só esse '
                                                      'vídeo, não a playlist inteira. Copie cada vídeo que quiser, '
-                                                     'até 33 na página gratuita.'],
+                                                     'até 33 nesta página.'],
                                                     ['O que esta página não faz',
                                                      'Não inicia sessão no Google. Vídeos com restrição de idade, '
                                                      'só para membros ou privados não podem ser gravados. Esta '
@@ -1018,7 +999,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                      ('Qual é a qualidade do MP3?',
                                       'O servidor extrai o áudio como MP3 a 192 kbps.'),
                                      ('Posso converter 33 links do YouTube de uma vez?',
-                                      'Sim, na página gratuita. '),
+                                      'Sim, nesta página. '),
                                      ('Por que uma publicação de foto foi ignorada?',
                                       'Áudio (MP3) mantém o som e ignora imagens estáticas. Use Automático se a '
                                       'lista incluir fotos.')]},
@@ -1062,7 +1043,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                       '192 kbps, a partir da faixa de som pública do vídeo.'),
                                      ('Um link de playlist converte todos os vídeos?',
                                       'Não. Se o link é um vídeo dentro de uma playlist, só esse vídeo é '
-                                      'convertido. Copie cada vídeo que quiser, até 33 na página gratuita.'),
+                                      'convertido. Copie cada vídeo que quiser, até 33 nesta página.'),
                                      ('Posso misturar TikTok ou Instagram no mesmo ZIP de MP3?',
                                       'Sim. Cole os dois e escolha Áudio (MP3).'),
                                      ('Por que um vídeo falhou?',
@@ -1095,7 +1076,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                           'interrompe o restante. Stories do TikTok não são suportadas, porque o '
                                           'site não faz login.'],
                                          ['Misturar redes e limites',
-                                          'Você pode adicionar YouTube, Instagram ou outras redes ao mesmo ZIP de MP3. Na página gratuita: 33 links e cerca de 10 minutos por vídeo. ',
+                                          'Você pode adicionar YouTube, Instagram ou outras redes ao mesmo ZIP de MP3. Nesta página: 33 links e cerca de 10 minutos por vídeo. ',
                                           'Relacionado: <a href="/tiktok-downloader/">downloader de vídeos do '
                                           'TikTok</a>, <a href="/mp3-downloader/">downloader de MP3</a>, <a '
                                           'href="/how-to/tiktok/">guia em massa do TikTok</a>, <a '
@@ -1131,10 +1112,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                          'como MP3 a 192 kbps. Não exporta um quadro fixo. Automático ou Vídeo '
                                          '(MP4) no <a href="/vimeo-downloader/">downloader do Vimeo</a> mantém a '
                                          'imagem se você precisar dela.',
-                                         'A caixa é a mesma ferramenta em massa. Você pode misturar links do Vimeo '
-                                         'com YouTube ou outras redes em um lote de MP3, até 33 na página '
-                                         'gratuita. O site não entra no Vimeo, então vídeos privados ou com senha '
-                                         'não podem ser salvos.'],
+                                         'A caixa é a mesma ferramenta em massa. Você pode misturar links do Vimeo com YouTube ou outras redes em um lote de MP3, até 33 nesta página. O site não entra no Vimeo, então vídeos privados ou com senha não podem ser salvos.'],
                                         ['Limites e erros',
                                          'Um vídeo mais longo do que o limite é recusado só nessa linha. Se o Vimeo pedir login ou senha, essa linha mostra o motivo e vai para o failures.txt; o restante do lote continua. Guarde o ZIP; as cópias no servidor são apagadas depois de cerca de uma hora.',
                                          'Relacionado: <a href="/vimeo-downloader/">vídeos do Vimeo</a>, <a '
@@ -1172,7 +1150,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                              'href="/instagram-downloader/">downloader do Instagram</a> ou na '
                                              'página de <a href="/instagram-photo-downloader/">fotos</a>.',
                                              'Você pode misturar Reels com vídeos do YouTube ou do TikTok no mesmo '
-                                             'lote de MP3, até 33 na página gratuita. O site não entra no '
+                                             'lote de MP3, até 33 nesta página. O site não entra no '
                                              'Instagram. Stories, Destaques e contas privadas não são '
                                              'convertidos.'],
                                             ['Limites e erros',
@@ -1217,11 +1195,11 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                             'A caixa é a mesma ferramenta do <a '
                                             'href="/facebook-downloader/">downloader do Facebook</a>. Você pode '
                                             'misturar links de vídeo do Facebook com YouTube ou outras redes em um '
-                                            'lote de MP3, até 33 na página gratuita. O site nunca entra no '
+                                            'lote de MP3, até 33 nesta página. O site nunca entra no '
                                             'Facebook, então não é possível salvar vídeos só para amigos, de '
                                             'grupos privados ou publicações que só aparecem depois do login.'],
                                            ['Limites e erros',
-                                            'O Facebook muitas vezes recusa visitas de um endereço de data center. Quando isso acontece, a linha mostra o motivo, o endereço vai para o failures.txt e o restante do lote continua. A página gratuita limita cada vídeo a cerca de 10 minutos. Guarde o ZIP; as cópias no servidor são apagadas depois de cerca de uma hora.',
+                                            'O Facebook muitas vezes recusa visitas de um endereço de data center. Quando isso acontece, a linha mostra o motivo, o endereço vai para o failures.txt e o restante do lote continua. Esta página limita cada vídeo a cerca de 10 minutos. Guarde o ZIP; as cópias no servidor são apagadas depois de cerca de uma hora.',
                                             'Relacionado: <a href="/facebook-downloader/">vídeos do Facebook</a>, '
                                             '<a href="/facebook-photo-downloader/">fotos do Facebook</a>, <a '
                                             'href="/mp3-downloader/">downloader de MP3</a>, <a '
@@ -1262,7 +1240,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                       'A caixa é a mesma ferramenta em massa do <a '
                                                       'href="/facebook-downloader/">downloader do Facebook</a>. '
                                                       'Você pode misturar fotos do Facebook com Instagram, Flickr '
-                                                      'ou outras redes, até 33 na página gratuita.'],
+                                                      'ou outras redes, até 33 nesta página.'],
                                                      ['Como copiar o link',
                                                       'Abra a publicação pública e copie o endereço. No '
                                                       'aplicativo, use Compartilhar e Copiar link. Confira o link '
@@ -1282,8 +1260,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                         'faq': [('Preciso de uma conta do Facebook?',
                                                  'Não. Só são salvas as fotos que abrem sem login.'),
                                                 ('Posso baixar um álbum inteiro com um link?',
-                                                 'Não. Adicione o link de cada publicação pública, até 33 na '
-                                                 'página gratuita.'),
+                                                 'Não. Adicione o link de cada publicação pública, até 33 nesta página.'),
                                                 ('Posso misturar vídeos ou Instagram no mesmo ZIP?',
                                                  'Sim. Deixe Automático para que as fotos continuem imagens e os '
                                                  'vídeos, MP4.'),
@@ -1318,7 +1295,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                     'A caixa é a mesma ferramenta do <a '
                                                     'href="/reddit-downloader/">downloader do Reddit</a>. Você '
                                                     'pode misturar imagens do Reddit com Imgur, Flickr ou vídeos '
-                                                    'do YouTube, até 33 na página gratuita. Não é preciso ter uma '
+                                                    'do YouTube, até 33 nesta página. Não é preciso ter uma '
                                                     'conta do Reddit.'],
                                                    ['O que esta página não faz',
                                                     'Não entra no Reddit. Não percorre um subreddit inteiro nem '
@@ -1363,7 +1340,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                        'Automático ou escolha Vídeo (MP4). Se escolher Áudio '
                                                        '(MP3), só o som é salvo a 192 kbps. Uma pasta, um perfil '
                                                        'ou uma busca não é percorrida: copie cada pin que quiser, '
-                                                       'até 33 na página gratuita.',
+                                                       'até 33 nesta página.',
                                                        'A caixa é a mesma ferramenta do <a '
                                                        'href="/pinterest-downloader/">downloader do Pinterest</a>. '
                                                        'Você pode misturar pins de vídeo com pins de foto, Flickr '
@@ -1377,8 +1354,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                        'do Pinterest</a>, <a href="/how-to/pinterest/">guia em '
                                                        'massa do Pinterest</a>, <a href="/terms/">termos</a>.']],
                                          'faq': [('Posso baixar uma pasta inteira com um link?',
-                                                  'Não. Adicione o link de cada pin público, até 33 na página '
-                                                  'gratuita.'),
+                                                  'Não. Adicione o link de cada pin público, até 33 nesta página.'),
                                                  ('Pins de foto também valem?',
                                                   'Sim, se você deixar Automático. Esta página é pensada para pins '
                                                   'de vídeo; as fotos são salvas como imagens.'),
@@ -1411,12 +1387,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                      'post tiver várias fotos, cada uma vira um arquivo, em ordem, '
                                                      'se você deixar Automático. Um vídeo no mesmo post é salvo '
                                                      'como MP4. O modo Áudio (MP3) ignora imagens estáticas.',
-                                                     'A caixa é a mesma ferramenta do <a '
-                                                     'href="/twitter-downloader/">downloader do X</a>. Valem '
-                                                     'endereços de x.com e de twitter.com. Você pode misturar '
-                                                     'posts do X com Instagram ou Reddit, até 33 na página '
-                                                     'gratuita. Um fio ou um perfil não é percorrido por completo: '
-                                                     'copie cada post que quiser.'],
+                                                     'A caixa é a mesma ferramenta do <a href="/twitter-downloader/">downloader do X</a>. Valem endereços de x.com e de twitter.com. Você pode misturar posts do X com Instagram ou Reddit, até 33 nesta página. Um fio ou um perfil não é percorrido por completo: copie cada post que quiser.'],
                                                     ['O que esta página não faz',
                                                      'Não faz login. Não abre contas protegidas. Não baixa um '
                                                      'perfil nem um fio inteiro a partir de um só link. Se um '
@@ -1461,12 +1432,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                     'mostra a publicação sem login. Deixe Automático. Áudio (MP3) '
                                                     'ignora imagens estáticas, então não é o formato certo para '
                                                     'uma publicação de fotos.',
-                                                    'A caixa é a mesma ferramenta em massa do <a '
-                                                    'href="/tiktok-downloader/">downloader do TikTok</a>. Você '
-                                                    'pode misturar publicações de fotos com vídeos comuns do '
-                                                    'TikTok, ou com Instagram e YouTube, até 33 na página '
-                                                    'gratuita. Links curtos vm.tiktok.com funcionam como os '
-                                                    'endereços completos.'],
+                                                    'A caixa é a mesma ferramenta em massa do <a href="/tiktok-downloader/">downloader do TikTok</a>. Você pode misturar publicações de fotos com vídeos comuns do TikTok, ou com Instagram e YouTube, até 33 nesta página. Links curtos vm.tiktok.com funcionam como os endereços completos.'],
                                                    ['O que esta página não faz',
                                                     'Não entra no TikTok. Publicações privadas e apagadas são '
                                                     'ignoradas. Não baixa um perfil inteiro. Se o TikTok esconder '
@@ -1502,10 +1468,9 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                     'Vous pouvez mélanger Reels, photos, carrousels ou d’autres '
                                                     'réseaux. Laissez Auto ou Vidéo (MP4).'),
                                                    ('Téléchargez le ZIP',
-                                                    'Chaque Reel public est enregistré en MP4, jusqu’à 720p sur la '
-                                                    'page gratuite.')],
+                                                    'Chaque Reel public est enregistré en MP4, jusqu’à 720p sur cette page.')],
                                          'sections': [['Ce que vous obtenez',
-                                                       'Chaque Reel est enregistré en MP4, nommé d’après le compte et la légende, jusqu’à 720p sur la page gratuite. Pour le son seulement, choisissez Audio (MP3) à 192 kbps.',
+                                                       'Chaque Reel est enregistré en MP4, nommé d’après le compte et la légende, jusqu’à 720p sur cette page. Pour le son seulement, choisissez Audio (MP3) à 192 kbps.',
                                                        'Les liens vers des publications normales fonctionnent '
                                                        'aussi : une vidéo est enregistrée comme vidéo, une photo '
                                                        'comme image, un carrousel diapositive par diapositive. '
@@ -1523,7 +1488,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                          'faq': [('Combien de Reels puis-je télécharger à la fois ?',
                                                   'Jusqu’à 33 sur cette page, dans un ZIP.'),
                                                  ('Sont-ils enregistrés en pleine qualité ?',
-                                                  'Jusqu’à 720p en MP4 sur la page gratuite. '),
+                                                  'Jusqu’à 720p en MP4 sur cette page. '),
                                                  ('Faut-il un compte Instagram ?',
                                                   'Non. Seuls les Reels publics sont téléchargés, sans connexion.'),
                                                  ('Puis-je n’enregistrer que le son d’un Reel ?',
@@ -1624,8 +1589,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                      'Oui. Les photos restent des images et les diapositives vidéo '
                                                      'deviennent des MP4, numérotées dans le même ordre.'),
                                                     ('Puis-je mélanger carrousels et Reels dans un ZIP ?',
-                                                     'Oui. Collez-les dans la même liste, jusqu’à 33 sur la page '
-                                                     'gratuite, et laissez Auto.'),
+                                                     'Oui. Collez-les dans la même liste, jusqu’à 33 sur cette page, et laissez Auto.'),
                                                     ('Les Stories fonctionnent-elles ?',
                                                      'Non. Ce site ne télécharge pas les Stories ni les Highlights '
                                                      'Instagram.'),
@@ -1650,7 +1614,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                    'réseaux. Laissez Auto ou Vidéo (MP4).'),
                                                   ('Téléchargez le ZIP',
                                                    'Chaque Short public est enregistré à la verticale, jusqu’à '
-                                                   '720×1280 sur la page gratuite.')],
+                                                   '720×1280 sur cette page.')],
                                         'sections': [['Ce que vous obtenez',
                                                       'Sur cette page chaque Short est un MP4 jusqu’à 720p sur le '
                                                       'petit côté, donc un Short vertical peut faire 720×1280, ou '
@@ -1673,7 +1637,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                       'lot</a>, <a href="/tiktok-downloader/">TikTok</a>.']],
                                         'faq': [('Les Shorts sont-ils enregistrés à la verticale ?',
                                                  'Oui, dans le même format 9:16 que sur YouTube, jusqu’à 720×1280 '
-                                                 'sur la page gratuite.'),
+                                                 'sur cette page.'),
                                                 ('Puis-je télécharger des Shorts en MP3 ?',
                                                  'Oui. Choisissez Audio (MP3) comme format, à 192 kbps.'),
                                                 ('Combien de Shorts à la fois ?',
@@ -1699,12 +1663,12 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                   'Auto ou Vidéo (MP4) garde l’image.'),
                                                  ('Téléchargez le ZIP',
                                                   'Le serveur joint l’image et le son en un MP4, jusqu’à 720p sur '
-                                                  'la page gratuite.')],
+                                                  'cette page.')],
                                        'sections': [['Ce que vous obtenez',
-                                                     'YouTube sépare souvent l’image et le son ; le serveur les joint en un MP4. Sur ce site l’image la plus haute est 720p. Les vidéos de plus d’environ 10 minutes sont refusées sur la page gratuite .',
+                                                     'YouTube sépare souvent l’image et le son ; le serveur les joint en un MP4. Sur ce site l’image la plus haute est 720p. Les vidéos de plus d’environ 10 minutes sont refusées sur cette page .',
                                                      'Un lien vers une vidéo dans une playlist n’enregistre que '
                                                      'cette vidéo, pas toute la liste. Copiez chaque vidéo voulue, '
-                                                     'jusqu’à 33 sur la page gratuite.'],
+                                                     'jusqu’à 33 sur cette page.'],
                                                     ['Ce que cette page ne fait pas',
                                                      'Elle ne se connecte pas à Google. Les vidéos avec '
                                                      'restriction d’âge, réservées aux membres ou privées ne '
@@ -1774,7 +1738,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                      ('Quelle est la qualité du MP3 ?',
                                       'Le serveur extrait l’audio en MP3 à 192 kbps.'),
                                      ('Puis-je convertir 33 liens YouTube à la fois ?',
-                                      'Oui, sur la page gratuite. '),
+                                      'Oui, sur cette page. '),
                                      ('Pourquoi une publication photo a-t-elle été ignorée ?',
                                       'Audio (MP3) conserve le son et ignore les images fixes. Utilisez Auto si la '
                                       'liste contient des photos.')]},
@@ -1819,7 +1783,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                       '192 kbps, à partir de la piste sonore publique de la vidéo.'),
                                      ('Un lien de playlist convertit-il toutes les vidéos ?',
                                       'Non. Si le lien est une vidéo dans une playlist, seule cette vidéo est '
-                                      'convertie. Copiez chaque vidéo voulue, jusqu’à 33 sur la page gratuite.'),
+                                      'convertie. Copiez chaque vidéo voulue, jusqu’à 33 sur cette page.'),
                                      ('Puis-je mélanger TikTok ou Instagram dans le même ZIP MP3 ?',
                                       'Oui. Collez les deux et choisissez Audio (MP3).'),
                                      ('Pourquoi une vidéo a-t-elle échoué ?',
@@ -1854,7 +1818,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                           'n’arrête pas le reste. Les Stories TikTok ne sont pas prises en charge, '
                                           'car le site ne se connecte pas.'],
                                          ['Mélanger les réseaux et les limites',
-                                          'Vous pouvez ajouter YouTube, Instagram ou d’autres réseaux au même ZIP MP3. Sur la page gratuite : 33 liens et environ 10 minutes par vidéo. ',
+                                          'Vous pouvez ajouter YouTube, Instagram ou d’autres réseaux au même ZIP MP3. Sur cette page : 33 liens et environ 10 minutes par vidéo. ',
                                           'Voir aussi : <a href="/tiktok-downloader/">téléchargeur de vidéos '
                                           'TikTok</a>, <a href="/mp3-downloader/">téléchargeur MP3</a>, <a '
                                           'href="/how-to/tiktok/">guide TikTok en lot</a>, <a '
@@ -1892,10 +1856,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                          'l’enregistre en MP3 à 192 kbps. Elle n’exporte pas d’image fixe. Auto ou '
                                          'Vidéo (MP4) sur le <a href="/vimeo-downloader/">téléchargeur Vimeo</a> '
                                          'conserve l’image si vous en avez besoin.',
-                                         'La zone est le même outil en lot. Vous pouvez mélanger des liens Vimeo '
-                                         'avec YouTube ou d’autres réseaux dans un lot MP3, jusqu’à 33 sur la page '
-                                         'gratuite. Le site ne se connecte pas à Vimeo, donc les vidéos privées ou '
-                                         'protégées par mot de passe ne peuvent pas être enregistrées.'],
+                                         'La zone est le même outil en lot. Vous pouvez mélanger des liens Vimeo avec YouTube ou d’autres réseaux dans un lot MP3, jusqu’à 33 sur cette page. Le site ne se connecte pas à Vimeo, donc les vidéos privées ou protégées par mot de passe ne peuvent pas être enregistrées.'],
                                         ['Limites et erreurs',
                                          'Une vidéo plus longue que votre offre est refusée uniquement sur cette ligne. Si Vimeo demande une connexion ou un mot de passe, cette ligne indique le motif et figure dans failures.txt ; le reste du lot continue. Conservez le ZIP ; les copies sur le serveur sont supprimées au bout d’environ une heure.',
                                          'Voir aussi : <a href="/vimeo-downloader/">vidéos Vimeo</a>, <a '
@@ -1937,7 +1898,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                              'Instagram</a> ou sur la page des <a '
                                              'href="/instagram-photo-downloader/">photos</a>.',
                                              'Vous pouvez mélanger des Reels avec des vidéos YouTube ou TikTok '
-                                             'dans le même lot MP3, jusqu’à 33 sur la page gratuite. Le site ne se '
+                                             'dans le même lot MP3, jusqu’à 33 sur cette page. Le site ne se '
                                              'connecte pas à Instagram. Les Stories, les Stories à la une et les '
                                              'comptes privés ne sont pas convertis.'],
                                             ['Limites et erreurs',
@@ -1986,12 +1947,12 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                             'La zone est le même outil que le <a '
                                             'href="/facebook-downloader/">téléchargeur Facebook</a>. Vous pouvez '
                                             'mélanger des liens vidéo Facebook avec YouTube ou d’autres réseaux '
-                                            'dans un lot MP3, jusqu’à 33 sur la page gratuite. Le site ne se '
+                                            'dans un lot MP3, jusqu’à 33 sur cette page. Le site ne se '
                                             'connecte jamais à Facebook, donc les vidéos réservées aux amis, les '
                                             'groupes privés et les publications visibles seulement après connexion '
                                             'ne peuvent pas être enregistrés.'],
                                            ['Limites et erreurs',
-                                            'Facebook refuse souvent les visites depuis une adresse de centre de données. Dans ce cas, la ligne indique le motif, l’adresse figure dans failures.txt et le reste du lot continue. La page gratuite limite chaque vidéo à environ 10 minutes. Conservez le ZIP ; les copies sur le serveur sont supprimées au bout d’environ une heure.',
+                                            'Facebook refuse souvent les visites depuis une adresse de centre de données. Dans ce cas, la ligne indique le motif, l’adresse figure dans failures.txt et le reste du lot continue. Cette page limite chaque vidéo à environ 10 minutes. Conservez le ZIP ; les copies sur le serveur sont supprimées au bout d’environ une heure.',
                                             'Voir aussi : <a href="/facebook-downloader/">vidéos Facebook</a>, <a '
                                             'href="/facebook-photo-downloader/">photos Facebook</a>, <a '
                                             'href="/mp3-downloader/">téléchargeur MP3</a>, <a '
@@ -2032,11 +1993,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                       'restent des photos. Si un lien est une vidéo, Auto '
                                                       'l’enregistre en MP4 ; le mode Audio (MP3) ignore les '
                                                       'images, donc ne l’utilisez pas pour un lot de photos.',
-                                                      'La zone est le même outil en lot que le <a '
-                                                      'href="/facebook-downloader/">téléchargeur Facebook</a>. '
-                                                      'Vous pouvez mélanger des photos Facebook avec Instagram, '
-                                                      'Flickr ou d’autres réseaux, jusqu’à 33 sur la page '
-                                                      'gratuite.'],
+                                                      'La zone est le même outil en lot que le <a href="/facebook-downloader/">téléchargeur Facebook</a>. Vous pouvez mélanger des photos Facebook avec Instagram, Flickr ou d’autres réseaux, jusqu’à 33 sur cette page.'],
                                                      ['Comment copier le lien',
                                                       'Ouvrez la publication publique et copiez l’adresse. Dans '
                                                       'l’application, utilisez Partager et Copier le lien. '
@@ -2059,7 +2016,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                  'enregistrées.'),
                                                 ('Puis-je télécharger un album entier avec un lien ?',
                                                  'Non. Ajoutez le lien de chaque publication publique, jusqu’à 33 '
-                                                 'sur la page gratuite.'),
+                                                 'sur cette page.'),
                                                 ('Puis-je mélanger des vidéos ou Instagram dans le même ZIP ?',
                                                  'Oui. Laissez Auto pour que les photos restent des images et les '
                                                  'vidéos des MP4.'),
@@ -2096,7 +2053,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                     'La zone est le même outil que le <a '
                                                     'href="/reddit-downloader/">téléchargeur Reddit</a>. Vous '
                                                     'pouvez mélanger des images Reddit avec Imgur, Flickr ou des '
-                                                    'vidéos YouTube, jusqu’à 33 sur la page gratuite. Un compte '
+                                                    'vidéos YouTube, jusqu’à 33 sur cette page. Un compte '
                                                     'Reddit n’est pas nécessaire.'],
                                                    ['Ce que cette page ne fait pas',
                                                     'Elle ne se connecte pas à Reddit. Elle ne parcourt pas tout '
@@ -2140,12 +2097,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                     'Chaque épingle vidéo publique est enregistrée en MP4 dans un '
                                                     'seul ZIP.')],
                                          'sections': [['Des épingles vidéo, pas tout un tableau',
-                                                       'Cette page enregistre les épingles vidéo publiques en MP4. '
-                                                       'Laissez Auto ou choisissez Vidéo (MP4). Si vous choisissez '
-                                                       'Audio (MP3), seul le son est enregistré à 192 kbps. Un '
-                                                       'tableau, un profil ou une recherche n’est pas parcouru : '
-                                                       'copiez chaque épingle voulue, jusqu’à 33 sur la page '
-                                                       'gratuite.',
+                                                       'Cette page enregistre les épingles vidéo publiques en MP4. Laissez Auto ou choisissez Vidéo (MP4). Si vous choisissez Audio (MP3), seul le son est enregistré à 192 kbps. Un tableau, un profil ou une recherche n’est pas parcouru : copiez chaque épingle voulue, jusqu’à 33 sur cette page.',
                                                        'La zone est le même outil que le <a '
                                                        'href="/pinterest-downloader/">téléchargeur Pinterest</a>. '
                                                        'Vous pouvez mélanger des épingles vidéo avec des épingles '
@@ -2161,7 +2113,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                        'Pinterest en lot</a>, <a href="/terms/">conditions</a>.']],
                                          'faq': [('Puis-je télécharger tout un tableau avec un lien ?',
                                                   'Non. Ajoutez le lien de chaque épingle publique, jusqu’à 33 sur '
-                                                  'la page gratuite.'),
+                                                  'cette page.'),
                                                  ('Les épingles photo conviennent-elles aussi ?',
                                                   'Oui, si vous laissez Auto. Cette page est conçue pour les '
                                                   'épingles vidéo ; les photos sont enregistrées comme images.'),
@@ -2197,12 +2149,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                      'l’ordre, si vous laissez Auto. Une vidéo du même post est '
                                                      'enregistrée en MP4. Le mode Audio (MP3) ignore les images '
                                                      'fixes.',
-                                                     'La zone est le même outil que le <a '
-                                                     'href="/twitter-downloader/">téléchargeur X</a>. Les adresses '
-                                                     'x.com et twitter.com conviennent. Vous pouvez mélanger des '
-                                                     'posts X avec Instagram ou Reddit, jusqu’à 33 sur la page '
-                                                     'gratuite. Un fil ou un profil n’est pas parcouru en entier : '
-                                                     'copiez chaque post voulu.'],
+                                                     'La zone est le même outil que le <a href="/twitter-downloader/">téléchargeur X</a>. Les adresses x.com et twitter.com conviennent. Vous pouvez mélanger des posts X avec Instagram ou Reddit, jusqu’à 33 sur cette page. Un fil ou un profil n’est pas parcouru en entier : copiez chaque post voulu.'],
                                                     ['Ce que cette page ne fait pas',
                                                      'Elle ne se connecte pas. Elle n’ouvre pas les comptes '
                                                      'protégés. Elle ne télécharge pas un profil ni tout un fil à '
@@ -2249,12 +2196,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                     'TikTok affiche la publication sans connexion. Laissez Auto. '
                                                     'Audio (MP3) ignore les images fixes, ce n’est donc pas le bon '
                                                     'format pour une publication photo.',
-                                                    'La zone est le même outil en lot que le <a '
-                                                    'href="/tiktok-downloader/">téléchargeur TikTok</a>. Vous '
-                                                    'pouvez mélanger des publications photo avec des vidéos TikTok '
-                                                    'habituelles, ou avec Instagram et YouTube, jusqu’à 33 sur la '
-                                                    'page gratuite. Les liens courts vm.tiktok.com fonctionnent '
-                                                    'comme les adresses complètes.'],
+                                                    'La zone est le même outil en lot que le <a href="/tiktok-downloader/">téléchargeur TikTok</a>. Vous pouvez mélanger des publications photo avec des vidéos TikTok habituelles, ou avec Instagram et YouTube, jusqu’à 33 sur cette page. Les liens courts vm.tiktok.com fonctionnent comme les adresses complètes.'],
                                                    ['Ce que cette page ne fait pas',
                                                     'Elle ne se connecte pas à TikTok. Les publications privées et '
                                                     'supprimées sont ignorées. Elle ne télécharge pas tout un '
@@ -2293,9 +2235,9 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                     'mischen. Lassen Sie Auto oder Video (MP4) an.'),
                                                    ('Laden Sie die ZIP-Datei herunter',
                                                     'Jedes öffentliche Reel wird als MP4 gespeichert, bis 720p auf '
-                                                    'der kostenlosen Seite.')],
+                                                    'dieser Seite.')],
                                          'sections': [['Was Sie erhalten',
-                                                       'Jedes Reel wird als MP4 gespeichert, benannt nach Konto und Beschreibung, bis 720p auf der kostenlosen Seite. Für nur den Ton wählen Sie Audio (MP3) mit 192 kbps.',
+                                                       'Jedes Reel wird als MP4 gespeichert, benannt nach Konto und Beschreibung, bis 720p auf dieser Seite. Für nur den Ton wählen Sie Audio (MP3) mit 192 kbps.',
                                                        'Links zu normalen Beiträgen funktionieren auch: ein Video '
                                                        'wird als Video gespeichert, ein Foto als Bild, ein '
                                                        'Karussell Folie für Folie. Für Fotos siehe den <a '
@@ -2313,7 +2255,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                          'faq': [('Wie viele Reels kann ich auf einmal herunterladen?',
                                                   'Bis zu 33 auf dieser Seite, in einer ZIP-Datei.'),
                                                  ('Werden sie in voller Qualität gespeichert?',
-                                                  'Bis 720p als MP4 auf der kostenlosen Seite. '),
+                                                  'Bis 720p als MP4 auf dieser Seite. '),
                                                  ('Brauche ich ein Instagram-Konto?',
                                                   'Nein. Es werden nur öffentliche Reels heruntergeladen, ohne '
                                                   'Anmeldung.'),
@@ -2415,7 +2357,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                      'derselben Reihenfolge nummeriert.'),
                                                     ('Kann ich Karussells mit Reels in einer ZIP-Datei mischen?',
                                                      'Ja. Fügen Sie beide in dieselbe Liste ein, bis zu 33 auf der '
-                                                     'kostenlosen Seite, und lassen Sie Auto an.'),
+                                                     'dieser Seite, und lassen Sie Auto an.'),
                                                     ('Funktionieren Stories?',
                                                      'Nein. Diese Website lädt keine Instagram-Stories und keine '
                                                      'Highlights herunter.'),
@@ -2441,7 +2383,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                    'mischen. Lassen Sie Auto oder Video (MP4) an.'),
                                                   ('Laden Sie die ZIP-Datei herunter',
                                                    'Jedes öffentliche Short wird im Hochformat gespeichert, bis '
-                                                   '720×1280 auf der kostenlosen Seite.')],
+                                                   '720×1280 auf dieser Seite.')],
                                         'sections': [['Was Sie erhalten',
                                                       'Auf dieser Seite ist jedes Short ein MP4 bis 720p auf der '
                                                       'kurzen Seite, also kann ein vertikales Short 720×1280 '
@@ -2464,7 +2406,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                       'href="/tiktok-downloader/">TikTok</a>.']],
                                         'faq': [('Werden Shorts im Hochformat gespeichert?',
                                                  'Ja, im selben 9:16-Format wie auf YouTube, bis 720×1280 auf der '
-                                                 'kostenlosen Seite.'),
+                                                 'dieser Seite.'),
                                                 ('Kann ich Shorts als MP3 herunterladen?',
                                                  'Ja. Wählen Sie Audio (MP3) als Format, mit 192 kbps.'),
                                                 ('Wie viele Shorts auf einmal?',
@@ -2490,12 +2432,12 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                   'oder Video (MP4) behält das Bild.'),
                                                  ('Laden Sie die ZIP-Datei herunter',
                                                   'Der Server fügt Bild und Ton zu einem MP4 zusammen, bis 720p '
-                                                  'auf der kostenlosen Seite.')],
+                                                  'auf dieser Seite.')],
                                        'sections': [['Was Sie erhalten',
-                                                     'YouTube hält Bild und Ton oft getrennt; der Server fügt sie zu einem MP4 zusammen. Auf dieser Website ist das höchste Bild 720p. Videos länger als etwa 10 Minuten werden auf der kostenlosen Seite abgelehnt.',
+                                                     'YouTube hält Bild und Ton oft getrennt; der Server fügt sie zu einem MP4 zusammen. Auf dieser Website ist das höchste Bild 720p. Videos länger als etwa 10 Minuten werden auf dieser Seite abgelehnt.',
                                                      'Ein Link zu einem Video in einer Playlist lädt nur dieses '
                                                      'Video herunter, nicht die ganze Liste. Kopieren Sie jedes '
-                                                     'gewünschte Video, bis zu 33 auf der kostenlosen Seite.'],
+                                                     'gewünschte Video, bis zu 33 auf dieser Seite.'],
                                                     ['Was diese Seite nicht tut',
                                                      'Sie meldet sich nicht bei Google an. Altersbeschränkte, '
                                                      'mitglieder-only oder private Videos können nicht gespeichert '
@@ -2556,7 +2498,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                      ('Welche Qualität hat die MP3?',
                                       'Der Server speichert den Ton als MP3 mit 192 kbps.'),
                                      ('Kann ich 33 YouTube-Links auf einmal umwandeln?',
-                                      'Ja, auf der kostenlosen Seite. '),
+                                      'Ja, auf dieser Seite. '),
                                      ('Warum wurde ein Fotobeitrag übersprungen?',
                                       'Audio (MP3) behält den Ton und überspringt Standbilder. Nutzen Sie Auto, '
                                       'wenn die Liste Fotos enthält.')]},
@@ -2601,7 +2543,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                      ('Wandelt ein Playlist-Link jedes Video um?',
                                       'Nein. Ist der Link ein Video in einer Playlist, wird nur dieses Video '
                                       'umgewandelt. Kopieren Sie jedes gewünschte Video, bis zu 33 auf der '
-                                      'kostenlosen Seite.'),
+                                      'dieser Seite.'),
                                      ('Kann ich TikTok oder Instagram in derselben MP3-ZIP mischen?',
                                       'Ja. Fügen Sie beides ein und wählen Sie Audio (MP3).'),
                                      ('Warum ist ein Video gescheitert?',
@@ -2635,7 +2577,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                           'fehlgeschlagene Zeile bricht den Rest nicht ab. TikTok-Stories werden '
                                           'nicht unterstützt, weil sich die Seite nicht anmeldet.'],
                                          ['Netze mischen und Limits',
-                                          'Sie können YouTube, Instagram oder andere Netze in dieselbe MP3-ZIP aufnehmen. Auf der kostenlosen Seite: 33 Links und etwa 10 Minuten je Video. ',
+                                          'Sie können YouTube, Instagram oder andere Netze in dieselbe MP3-ZIP aufnehmen. Auf dieser Seite: 33 Links und etwa 10 Minuten je Video. ',
                                           'Siehe auch: <a href="/tiktok-downloader/">TikTok-Videodownloader</a>, '
                                           '<a href="/mp3-downloader/">MP3-Downloader</a>, <a '
                                           'href="/how-to/tiktok/">TikTok-Sammelanleitung</a>, <a '
@@ -2675,7 +2617,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                          'behält das Bild, wenn Sie es brauchen.',
                                          'Das Feld ist dasselbe Sammel-Tool. Sie können Vimeo-Links mit YouTube '
                                          'oder anderen Netzen in einem MP3-Auftrag mischen, bis zu 33 auf der '
-                                         'kostenlosen Seite. Die Seite meldet sich nicht bei Vimeo an, deshalb '
+                                         'dieser Seite. Die Seite meldet sich nicht bei Vimeo an, deshalb '
                                          'können private oder passwortgeschützte Videos nicht gespeichert werden.'],
                                         ['Limits und Fehler',
                                          'Ein Video, das länger als das Limit ist, wird nur in dieser Zeile abgelehnt. Wenn Vimeo eine Anmeldung oder ein Passwort verlangt, zeigt diese Zeile den Grund und steht in failures.txt; der Rest des Auftrags läuft weiter. Bewahren Sie die ZIP auf; Serverkopien werden nach etwa einer Stunde gelöscht.',
@@ -2718,7 +2660,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                              'href="/instagram-downloader/">Instagram-Downloader</a> oder auf der '
                                              '<a href="/instagram-photo-downloader/">Fotoseite</a>.',
                                              'Sie können Reels mit YouTube- oder TikTok-Videos im selben '
-                                             'MP3-Auftrag mischen, bis zu 33 auf der kostenlosen Seite. Die Seite '
+                                             'MP3-Auftrag mischen, bis zu 33 auf dieser Seite. Die Seite '
                                              'meldet sich nicht bei Instagram an. Stories, Highlights und private '
                                              'Konten werden nicht umgewandelt.'],
                                             ['Limits und Fehler',
@@ -2769,12 +2711,12 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                             'Das Feld ist dasselbe Tool wie der <a '
                                             'href="/facebook-downloader/">Facebook-Downloader</a>. Sie können '
                                             'Facebook-Videolinks mit YouTube oder anderen Netzen in einem '
-                                            'MP3-Auftrag mischen, bis zu 33 auf der kostenlosen Seite. Die Seite '
+                                            'MP3-Auftrag mischen, bis zu 33 auf dieser Seite. Die Seite '
                                             'meldet sich nie bei Facebook an, deshalb können Videos nur für '
                                             'Freunde, aus privaten Gruppen und Beiträge, die erst nach einer '
                                             'Anmeldung erscheinen, nicht gespeichert werden.'],
                                            ['Limits und Fehler',
-                                            'Facebook lehnt Besuche von einer Rechenzentrumsadresse oft ab. Dann zeigt die Zeile den Grund, die Adresse steht in failures.txt und der Rest des Auftrags läuft weiter. Die kostenlose Seite begrenzt jedes Video auf etwa 10 Minuten. Bewahren Sie die ZIP auf; Serverkopien werden nach etwa einer Stunde gelöscht.',
+                                            'Facebook lehnt Besuche von einer Rechenzentrumsadresse oft ab. Dann zeigt die Zeile den Grund, die Adresse steht in failures.txt und der Rest des Auftrags läuft weiter. Diese Seite begrenzt jedes Video auf etwa 10 Minuten. Bewahren Sie die ZIP auf; Serverkopien werden nach etwa einer Stunde gelöscht.',
                                             'Siehe auch: <a href="/facebook-downloader/">Facebook-Videos</a>, <a '
                                             'href="/facebook-photo-downloader/">Facebook-Fotos</a>, <a '
                                             'href="/mp3-downloader/">MP3-Downloader</a>, <a '
@@ -2818,7 +2760,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                       'Das Feld ist dasselbe Sammel-Tool wie der <a '
                                                       'href="/facebook-downloader/">Facebook-Downloader</a>. Sie '
                                                       'können Facebook-Fotos mit Instagram, Flickr oder anderen '
-                                                      'Netzen mischen, bis zu 33 auf der kostenlosen Seite.'],
+                                                      'Netzen mischen, bis zu 33 auf dieser Seite.'],
                                                      ['Den Link kopieren',
                                                       'Öffnen Sie den öffentlichen Beitrag und kopieren Sie die '
                                                       'Adresse. In der App nutzen Sie Teilen und Link kopieren. '
@@ -2842,7 +2784,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                  'öffnen.'),
                                                 ('Kann ich ein ganzes Album mit einem Link laden?',
                                                  'Nein. Fügen Sie den Link jedes öffentlichen Beitrags hinzu, bis '
-                                                 'zu 33 auf der kostenlosen Seite.'),
+                                                 'zu 33 auf dieser Seite.'),
                                                 ('Kann ich Videos oder Instagram in derselben ZIP mischen?',
                                                  'Ja. Lassen Sie Auto, damit Fotos Bilder bleiben und Videos MP4.'),
                                                 ('Warum wurde ein Foto übersprungen?',
@@ -2879,7 +2821,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                     'Das Feld ist dasselbe Tool wie der <a '
                                                     'href="/reddit-downloader/">Reddit-Downloader</a>. Sie können '
                                                     'Reddit-Bilder mit Imgur, Flickr oder YouTube-Videos mischen, '
-                                                    'bis zu 33 auf der kostenlosen Seite. Ein Reddit-Konto ist '
+                                                    'bis zu 33 auf dieser Seite. Ein Reddit-Konto ist '
                                                     'nicht nötig.'],
                                                    ['Was diese Seite nicht tut',
                                                     'Sie meldet sich nicht bei Reddit an. Sie durchläuft kein '
@@ -2928,7 +2870,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                        'Audio (MP3) wählen, wird nur der Ton mit 192 kbps '
                                                        'gespeichert. Ein Board, ein Profil oder eine Suche wird '
                                                        'nicht durchlaufen: Kopieren Sie jeden gewünschten Pin, bis '
-                                                       'zu 33 auf der kostenlosen Seite.',
+                                                       'zu 33 auf dieser Seite.',
                                                        'Das Feld ist dasselbe Tool wie der <a '
                                                        'href="/pinterest-downloader/">Pinterest-Downloader</a>. '
                                                        'Sie können Videopins mit Fotopins, Flickr oder YouTube in '
@@ -2945,7 +2887,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                        '<a href="/terms/">Nutzungsbedingungen</a>.']],
                                          'faq': [('Kann ich ein ganzes Board mit einem Link laden?',
                                                   'Nein. Fügen Sie den Link jedes öffentlichen Pins hinzu, bis zu '
-                                                  '33 auf der kostenlosen Seite.'),
+                                                  '33 auf dieser Seite.'),
                                                  ('Gelten auch Fotopins?',
                                                   'Ja, wenn Sie Auto lassen. Diese Seite ist für Videopins '
                                                   'gedacht; Fotos werden als Bilder gespeichert.'),
@@ -2981,12 +2923,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                      'gespeichert, in der Reihenfolge, wenn Sie Auto lassen. Ein '
                                                      'Video im selben Beitrag wird als MP4 gespeichert. Der '
                                                      'Audio-(MP3-)Modus überspringt Standbilder.',
-                                                     'Das Feld ist dasselbe Tool wie der <a '
-                                                     'href="/twitter-downloader/">X-Downloader</a>. Adressen von '
-                                                     'x.com und twitter.com gelten. Sie können X-Beiträge mit '
-                                                     'Instagram oder Reddit mischen, bis zu 33 auf der kostenlosen '
-                                                     'Seite. Ein Thread oder ein Profil wird nicht vollständig '
-                                                     'durchlaufen: Kopieren Sie jeden gewünschten Beitrag.'],
+                                                     'Das Feld ist dasselbe Tool wie der <a href="/twitter-downloader/">X-Downloader</a>. Adressen von x.com und twitter.com gelten. Sie können X-Beiträge mit Instagram oder Reddit mischen, bis zu 33 auf dieser Seite. Ein Thread oder ein Profil wird nicht vollständig durchlaufen: Kopieren Sie jeden gewünschten Beitrag.'],
                                                     ['Was diese Seite nicht tut',
                                                      'Sie meldet sich nicht an. Sie öffnet keine geschützten '
                                                      'Konten. Sie lädt kein Profil und keinen ganzen Thread aus '
@@ -3033,12 +2970,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                     'Anmeldung zeigt. Lassen Sie Auto. Audio (MP3) überspringt '
                                                     'Standbilder, deshalb ist das das falsche Format für einen '
                                                     'Fotobeitrag.',
-                                                    'Das Feld ist dasselbe Sammel-Tool wie der <a '
-                                                    'href="/tiktok-downloader/">TikTok-Downloader</a>. Sie können '
-                                                    'Fotobeiträge mit gewöhnlichen TikTok-Videos oder mit '
-                                                    'Instagram und YouTube mischen, bis zu 33 auf der kostenlosen '
-                                                    'Seite. Kurze vm.tiktok.com-Links gelten wie vollständige '
-                                                    'Adressen.'],
+                                                    'Das Feld ist dasselbe Sammel-Tool wie der <a href="/tiktok-downloader/">TikTok-Downloader</a>. Sie können Fotobeiträge mit gewöhnlichen TikTok-Videos oder mit Instagram und YouTube mischen, bis zu 33 auf dieser Seite. Kurze vm.tiktok.com-Links gelten wie vollständige Adressen.'],
                                                    ['Was diese Seite nicht tut',
                                                     'Sie meldet sich nicht bei TikTok an. Private und gelöschte '
                                                     'Beiträge werden übersprungen. Sie lädt kein ganzes Profil '
@@ -3073,10 +3005,9 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                     'Puoi mescolare Reels con foto, caroselli o altre reti. Lascia '
                                                     'Auto o Video (MP4).'),
                                                    ('Scarica lo ZIP',
-                                                    'Ogni Reel pubblico viene salvato come MP4, fino a 720p nella '
-                                                    'pagina gratuita.')],
+                                                    'Ogni Reel pubblico viene salvato come MP4, fino a 720p su questa pagina.')],
                                          'sections': [['Cosa ottieni',
-                                                       'Ogni Reel viene salvato come MP4, con un nome basato sull’account e sulla didascalia, fino a 720p nella pagina gratuita. Se vuoi solo l’audio, scegli Audio (MP3) a 192 kbps.',
+                                                       'Ogni Reel viene salvato come MP4, con un nome basato sull’account e sulla didascalia, fino a 720p su questa pagina. Se vuoi solo l’audio, scegli Audio (MP3) a 192 kbps.',
                                                        'I link ai post normali funzionano anch’essi: un video si '
                                                        'salva come video, una foto come immagine e un carosello '
                                                        'diapositiva per diapositiva. Per le foto vedi il <a '
@@ -3094,7 +3025,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                          'faq': [('Quanti Reels posso scaricare insieme?',
                                                   'Fino a 33 in questa pagina, in uno ZIP.'),
                                                  ('Sono salvati alla massima qualità?',
-                                                  'Fino a 720p come MP4 nella pagina gratuita. '),
+                                                  'Fino a 720p come MP4 su questa pagina. '),
                                                  ('Serve un account Instagram?',
                                                   'No. Si scaricano solo Reels pubblici, senza accedere.'),
                                                  ('Posso salvare solo l’audio di un Reel?',
@@ -3191,8 +3122,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                      'Sì. Le foto restano immagini e le diapositive video '
                                                      'diventano MP4, numerate nello stesso ordine.'),
                                                     ('Posso mescolare caroselli e Reels in uno ZIP?',
-                                                     'Sì. Incollali nella stessa lista, fino a 33 nella pagina '
-                                                     'gratuita, e lascia Auto.'),
+                                                     'Sì. Incollali nella stessa lista, fino a 33 su questa pagina, e lascia Auto.'),
                                                     ('Le Stories funzionano?',
                                                      'No. Questo sito non scarica Stories né Highlights di '
                                                      'Instagram.'),
@@ -3217,7 +3147,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                    'Lascia Auto o Video (MP4).'),
                                                   ('Scarica lo ZIP',
                                                    'Ogni Short pubblico è salvato in verticale, fino a 720×1280 '
-                                                   'nella pagina gratuita.')],
+                                                   'su questa pagina.')],
                                         'sections': [['Cosa ottieni',
                                                       'In questa pagina ogni Short è un MP4 fino a 720p sul lato '
                                                       'corto, quindi uno Short verticale può essere 720×1280, '
@@ -3237,8 +3167,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                       '<a href="/how-to/youtube/">guida collettiva YouTube</a>, <a '
                                                       'href="/tiktok-downloader/">TikTok</a>.']],
                                         'faq': [('Gli Shorts sono salvati in verticale?',
-                                                 'Sì, nella stessa forma 9:16 di YouTube, fino a 720×1280 nella '
-                                                 'pagina gratuita.'),
+                                                 'Sì, nella stessa forma 9:16 di YouTube, fino a 720×1280 su questa pagina.'),
                                                 ('Posso scaricare gli Shorts come MP3?',
                                                  'Sì. Scegli Audio (MP3) come formato, a 192 kbps.'),
                                                 ('Quanti Shorts alla volta?',
@@ -3261,13 +3190,12 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                   'Puoi mescolarli con Shorts o altre reti. Auto o Video (MP4) '
                                                   'tiene l’immagine.'),
                                                  ('Scarica lo ZIP',
-                                                  'Il server unisce immagine e audio in un MP4, fino a 720p nella '
-                                                  'pagina gratuita.')],
+                                                  'Il server unisce immagine e audio in un MP4, fino a 720p su questa pagina.')],
                                        'sections': [['Cosa ottieni',
-                                                     'YouTube spesso tiene immagine e audio separati; il server li unisce in un MP4. Su questo sito l’immagine più alta è 720p. I video più lunghi di circa 10 minuti vengono rifiutati nella pagina gratuita.',
+                                                     'YouTube spesso tiene immagine e audio separati; il server li unisce in un MP4. Su questo sito l’immagine più alta è 720p. I video più lunghi di circa 10 minuti vengono rifiutati su questa pagina.',
                                                      'Un link a un video in una playlist scarica solo quel video, '
                                                      'non l’intera lista. Copia ogni video che vuoi, fino a 33 '
-                                                     'nella pagina gratuita.'],
+                                                     'su questa pagina.'],
                                                     ['Cosa questa pagina non fa',
                                                      'Non accede a Google. I video con limite di età, solo per i '
                                                      'membri o privati non si possono salvare. Questa pagina non '
@@ -3326,7 +3254,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                       'solo elenco.'),
                                      ('Che qualità ha l’MP3?', 'Il server estrae l’audio come MP3 a 192 kbps.'),
                                      ('Posso convertire 33 link di YouTube in una volta?',
-                                      'Sì, nella versione gratuita. '),
+                                      'Sì, su questo sito. '),
                                      ('Perché un post con foto è stato saltato?',
                                       'Audio (MP3) tiene il suono e salta le immagini fisse. Usa Auto se l’elenco '
                                       'include foto.')]},
@@ -3370,7 +3298,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                              'faq': [('Che qualità ha l’MP3?', '192 kbps, dalla traccia audio pubblica del video.'),
                                      ('Un link di playlist converte tutti i video?',
                                       'No. Se il link è un video in una playlist, viene convertito solo quel '
-                                      'video. Copia ogni video che vuoi, fino a 33 nella versione gratuita.'),
+                                      'video. Copia ogni video che vuoi, fino a 33 su questo sito.'),
                                      ('Posso mescolare TikTok o Instagram nello stesso ZIP di MP3?',
                                       'Sì. Incolla entrambi e scegli Audio (MP3).'),
                                      ('Perché un video è fallito?',
@@ -3404,7 +3332,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                           'il resto. Le Storie di TikTok non sono supportate, perché il sito non '
                                           'accede.'],
                                          ['Mescolare le reti e i limiti',
-                                          'Puoi aggiungere YouTube, Instagram o altre reti nello stesso ZIP di MP3. Nella versione gratuita: 33 link e circa 10 minuti per video. ',
+                                          'Puoi aggiungere YouTube, Instagram o altre reti nello stesso ZIP di MP3. Su questo sito: 33 link e circa 10 minuti per video. ',
                                           'Vedi anche: <a href="/tiktok-downloader/">downloader di video '
                                           'TikTok</a>, <a href="/mp3-downloader/">downloader MP3</a>, <a '
                                           'href="/how-to/tiktok/">guida TikTok in blocco</a>, <a '
@@ -3439,10 +3367,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                          'salva come MP3 a 192 kbps. Non esporta un fotogramma fisso. Auto o Video '
                                          '(MP4) nel <a href="/vimeo-downloader/">downloader di Vimeo</a> mantiene '
                                          'l’immagine se ti serve.',
-                                         'Il riquadro è lo stesso strumento in blocco. Puoi mescolare link di '
-                                         'Vimeo con YouTube o altre reti in un lotto MP3, fino a 33 nella versione '
-                                         'gratuita. Il sito non accede a Vimeo, quindi i video privati o protetti '
-                                         'da password non si possono salvare.'],
+                                         'Il riquadro è lo stesso strumento in blocco. Puoi mescolare link di Vimeo con YouTube o altre reti in un lotto MP3, fino a 33 su questo sito. Il sito non accede a Vimeo, quindi i video privati o protetti da password non si possono salvare.'],
                                         ['Limiti ed errori',
                                          'Un video più lungo del limite viene rifiutato solo in quella riga. Se Vimeo chiede l’accesso o una password, quella riga indica il motivo e finisce in failures.txt; il resto del lotto continua. Conserva lo ZIP; le copie sul server vengono eliminate dopo circa un’ora.',
                                          'Vedi anche: <a href="/vimeo-downloader/">video di Vimeo</a>, <a '
@@ -3479,7 +3404,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                              'href="/instagram-downloader/">downloader di Instagram</a> o nella '
                                              'pagina delle <a href="/instagram-photo-downloader/">foto</a>.',
                                              'Puoi mescolare Reel con video di YouTube o TikTok nello stesso lotto '
-                                             'MP3, fino a 33 nella versione gratuita. Il sito non accede a '
+                                             'MP3, fino a 33 su questo sito. Il sito non accede a '
                                              'Instagram. Storie, Storie in evidenza e account privati non vengono '
                                              'convertiti.'],
                                             ['Limiti ed errori',
@@ -3521,11 +3446,11 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                             'Il riquadro è lo stesso strumento del <a '
                                             'href="/facebook-downloader/">downloader di Facebook</a>. Puoi '
                                             'mescolare link video di Facebook con YouTube o altre reti in un lotto '
-                                            'MP3, fino a 33 nella versione gratuita. Il sito non accede mai a '
+                                            'MP3, fino a 33 su questo sito. Il sito non accede mai a '
                                             'Facebook, quindi non si possono salvare video solo per amici, di '
                                             'gruppi privati o post che appaiono solo dopo l’accesso.'],
                                            ['Limiti ed errori',
-                                            'Facebook spesso rifiuta le visite da un indirizzo di data center. Quando succede, la riga indica il motivo, l’indirizzo finisce in failures.txt e il resto del lotto continua. La versione gratuita limita ogni video a circa 10 minuti. Conserva lo ZIP; le copie sul server vengono eliminate dopo circa un’ora.',
+                                            'Facebook spesso rifiuta le visite da un indirizzo di data center. Quando succede, la riga indica il motivo, l’indirizzo finisce in failures.txt e il resto del lotto continua. Questo sito limita ogni video a circa 10 minuti. Conserva lo ZIP; le copie sul server vengono eliminate dopo circa un’ora.',
                                             'Vedi anche: <a href="/facebook-downloader/">video di Facebook</a>, <a '
                                             'href="/facebook-photo-downloader/">foto di Facebook</a>, <a '
                                             'href="/mp3-downloader/">downloader MP3</a>, <a '
@@ -3567,7 +3492,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                       'Il riquadro è lo stesso strumento in blocco del <a '
                                                       'href="/facebook-downloader/">downloader di Facebook</a>. '
                                                       'Puoi mescolare foto di Facebook con Instagram, Flickr o '
-                                                      'altre reti, fino a 33 nella versione gratuita.'],
+                                                      'altre reti, fino a 33 su questo sito.'],
                                                      ['Come copiare il link',
                                                       'Apri il post pubblico e copia l’indirizzo. Nell’app usa '
                                                       'Condividi e Copia link. Controlla il link in una finestra '
@@ -3586,8 +3511,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                         'faq': [('Serve un account Facebook?',
                                                  'No. Vengono salvate solo le foto che si aprono senza accesso.'),
                                                 ('Posso scaricare un intero album con un link?',
-                                                 'No. Aggiungi il link di ogni post pubblico, fino a 33 nella '
-                                                 'versione gratuita.'),
+                                                 'No. Aggiungi il link di ogni post pubblico, fino a 33 su questo sito.'),
                                                 ('Posso mescolare video o Instagram nello stesso ZIP?',
                                                  'Sì. Lascia Auto, così le foto restano immagini e i video MP4.'),
                                                 ('Perché una foto è stata saltata?',
@@ -3621,7 +3545,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                     'Il riquadro è lo stesso strumento del <a '
                                                     'href="/reddit-downloader/">downloader di Reddit</a>. Puoi '
                                                     'mescolare immagini di Reddit con Imgur, Flickr o video di '
-                                                    'YouTube, fino a 33 nella versione gratuita. Non serve un '
+                                                    'YouTube, fino a 33 su questo sito. Non serve un '
                                                     'account Reddit.'],
                                                    ['Cosa questa pagina non fa',
                                                     'Non accede a Reddit. Non esplora un intero subreddit e non '
@@ -3666,7 +3590,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                        'Auto o scegli Video (MP4). Se scegli Audio (MP3), viene '
                                                        'salvato solo il suono a 192 kbps. Una bacheca, un profilo '
                                                        'o una ricerca non vengono esplorati: copia ogni Pin che '
-                                                       'vuoi, fino a 33 nella versione gratuita.',
+                                                       'vuoi, fino a 33 su questo sito.',
                                                        'Il riquadro è lo stesso strumento del <a '
                                                        'href="/pinterest-downloader/">downloader di Pinterest</a>. '
                                                        'Puoi mescolare Pin video con Pin foto, Flickr o YouTube '
@@ -3680,8 +3604,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                        'Pinterest</a>, <a href="/how-to/pinterest/">guida '
                                                        'Pinterest in blocco</a>, <a href="/terms/">termini</a>.']],
                                          'faq': [('Posso scaricare un’intera bacheca con un link?',
-                                                  'No. Aggiungi il link di ogni Pin pubblico, fino a 33 nella '
-                                                  'versione gratuita.'),
+                                                  'No. Aggiungi il link di ogni Pin pubblico, fino a 33 su questo sito.'),
                                                  ('Valgono anche i Pin foto?',
                                                   'Sì, se lasci Auto. Questa pagina è pensata per i Pin video; le '
                                                   'foto vengono salvate come immagini.'),
@@ -3715,7 +3638,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                      'Il riquadro è lo stesso strumento del <a '
                                                      'href="/twitter-downloader/">downloader di X</a>. Valgono gli '
                                                      'indirizzi di x.com e twitter.com. Puoi mescolare post di X '
-                                                     'con Instagram o Reddit, fino a 33 nella versione gratuita. '
+                                                     'con Instagram o Reddit, fino a 33 su questo sito. '
                                                      'Un thread o un profilo non viene esplorato per intero: copia '
                                                      'ogni post che vuoi.'],
                                                     ['Cosa questa pagina non fa',
@@ -3764,7 +3687,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                     'Il riquadro è lo stesso strumento in blocco del <a '
                                                     'href="/tiktok-downloader/">downloader di TikTok</a>. Puoi '
                                                     'mescolare pubblicazioni di foto con video TikTok abituali, o '
-                                                    'con Instagram e YouTube, fino a 33 nella versione gratuita. I '
+                                                    'con Instagram e YouTube, fino a 33 su questo sito. I '
                                                     'link brevi vm.tiktok.com funzionano come gli indirizzi '
                                                     'completi.'],
                                                    ['Cosa questa pagina non fa',
@@ -3803,9 +3726,9 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                     'jaringan lain. Biarkan Auto atau Video (MP4).'),
                                                    ('Unduh ZIP',
                                                     'Setiap Reel publik disimpan sebagai MP4, hingga 720p di '
-                                                    'halaman gratis.')],
+                                                    'halaman ini.')],
                                          'sections': [['Yang Anda dapatkan',
-                                                       'Setiap Reel disimpan sebagai MP4, diberi nama dari akun dan keterangan, hingga 720p di halaman gratis. Jika hanya ingin suaranya, pilih Audio (MP3) pada 192 kbps.',
+                                                       'Setiap Reel disimpan sebagai MP4, diberi nama dari akun dan keterangan, hingga 720p di halaman ini. Jika hanya ingin suaranya, pilih Audio (MP3) pada 192 kbps.',
                                                        'Tautan ke pos biasa juga berlaku: video disimpan sebagai '
                                                        'video, foto sebagai gambar, dan karousel slide demi slide. '
                                                        'Untuk foto, lihat <a '
@@ -3822,7 +3745,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                          'faq': [('Berapa banyak Reels yang dapat saya unduh sekaligus?',
                                                   'Hingga 33 di halaman ini, dalam satu ZIP.'),
                                                  ('Apakah disimpan dalam kualitas penuh?',
-                                                  'Hingga 720p sebagai MP4 di halaman gratis. '),
+                                                  'Hingga 720p sebagai MP4 di halaman ini. '),
                                                  ('Perlukah akun Instagram?',
                                                   'Tidak. Hanya Reels publik yang diunduh, tanpa masuk.'),
                                                  ('Bisakah saya hanya menyimpan suara Reel?',
@@ -3913,7 +3836,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                      'dalam urutan yang sama.'),
                                                     ('Bisakah saya mencampur karousel dengan Reels dalam satu ZIP?',
                                                      'Ya. Tempel keduanya dalam daftar yang sama, hingga 33 di '
-                                                     'halaman gratis, dan biarkan Auto.'),
+                                                     'halaman ini, dan biarkan Auto.'),
                                                     ('Apakah Stories berfungsi?',
                                                      'Tidak. Situs ini tidak mengunduh Stories atau Highlights '
                                                      'Instagram.'),
@@ -3938,7 +3861,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                    'jaringan lain. Biarkan Auto atau Video (MP4).'),
                                                   ('Unduh ZIP',
                                                    'Setiap Short publik disimpan secara vertikal, hingga 720×1280 '
-                                                   'di halaman gratis.')],
+                                                   'di halaman ini.')],
                                         'sections': [['Yang Anda dapatkan',
                                                       'Di halaman ini setiap Short adalah MP4 hingga 720p pada '
                                                       'sisi pendek, jadi Short vertikal dapat berukuran 720×1280, '
@@ -3959,7 +3882,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                       'href="/tiktok-downloader/">TikTok</a>.']],
                                         'faq': [('Apakah Shorts disimpan secara vertikal?',
                                                  'Ya, dalam bentuk 9:16 yang sama seperti di YouTube, hingga '
-                                                 '720×1280 di halaman gratis.'),
+                                                 '720×1280 di halaman ini.'),
                                                 ('Bisakah saya mengunduh Shorts sebagai MP3?',
                                                  'Ya. Pilih Audio (MP3) sebagai format, pada 192 kbps.'),
                                                 ('Berapa banyak Shorts sekaligus?',
@@ -3984,12 +3907,12 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                   'atau Video (MP4) menyimpan gambar.'),
                                                  ('Unduh ZIP',
                                                   'Server menggabungkan gambar dan suara menjadi satu MP4, hingga '
-                                                  '720p di halaman gratis.')],
+                                                  '720p di halaman ini.')],
                                        'sections': [['Yang Anda dapatkan',
-                                                     'YouTube sering memisahkan gambar dan suara; server menggabungkannya menjadi satu MP4. Di situs ini gambar tertinggi adalah 720p. Video lebih dari sekitar 10 menit ditolak di halaman gratis.',
+                                                     'YouTube sering memisahkan gambar dan suara; server menggabungkannya menjadi satu MP4. Di situs ini gambar tertinggi adalah 720p. Video lebih dari sekitar 10 menit ditolak di halaman ini.',
                                                      'Tautan ke video di dalam playlist hanya mengunduh video itu, '
                                                      'bukan seluruh daftar. Salin setiap video yang Anda inginkan, '
-                                                     'hingga 33 di halaman gratis.'],
+                                                     'hingga 33 di halaman ini.'],
                                                     ['Yang tidak dilakukan halaman ini',
                                                      'Tidak masuk ke Google. Video berbatas usia, khusus anggota, '
                                                      'atau pribadi tidak dapat disimpan. Halaman ini tidak '
@@ -4051,7 +3974,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                       'dalam satu daftar.'),
                                      ('Kualitas MP3-nya berapa?', 'Server mengekstrak audio sebagai MP3 192 kbps.'),
                                      ('Bisakah saya mengonversi 33 tautan YouTube sekaligus?',
-                                      'Ya, di halaman gratis. '),
+                                      'Ya, di halaman ini. '),
                                      ('Mengapa kiriman foto dilewati?',
                                       'Audio (MP3) menyimpan suara dan melewati gambar diam. Gunakan Otomatis jika '
                                       'daftar berisi foto.')]},
@@ -4090,9 +4013,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                            'href="/troubleshooting/">kesalahan unduhan</a>.']],
                              'faq': [('Kualitas MP3-nya berapa?', '192 kbps, dari jalur suara publik video itu.'),
                                      ('Apakah tautan playlist mengonversi setiap video?',
-                                      'Tidak. Jika tautannya adalah video dalam playlist, hanya video itu yang '
-                                      'dikonversi. Salin setiap video yang Anda inginkan, hingga 33 di halaman '
-                                      'gratis.'),
+                                      'Tidak. Jika tautannya adalah video dalam playlist, hanya video itu yang dikonversi. Salin setiap video yang Anda inginkan, hingga 33 di halaman ini.'),
                                      ('Bisakah saya mencampur TikTok atau Instagram dalam ZIP MP3 yang sama?',
                                       'Ya. Tempel keduanya dan pilih Audio (MP3).'),
                                      ('Mengapa satu video gagal?',
@@ -4125,7 +4046,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                           'gagal tidak membatalkan sisanya. Stories TikTok tidak didukung, karena '
                                           'situs ini tidak masuk.'],
                                          ['Mencampur jaringan dan batas',
-                                          'Anda dapat menambahkan YouTube, Instagram, atau jaringan lain ke ZIP MP3 yang sama. Di halaman gratis: 33 tautan dan sekitar 10 menit per video. ',
+                                          'Anda dapat menambahkan YouTube, Instagram, atau jaringan lain ke ZIP MP3 yang sama. Di halaman ini: 33 tautan dan sekitar 10 menit per video. ',
                                           'Lihat juga: <a href="/tiktok-downloader/">pengunduh video TikTok</a>, '
                                           '<a href="/mp3-downloader/">pengunduh MP3</a>, <a '
                                           'href="/how-to/tiktok/">panduan massal TikTok</a>, <a '
@@ -4160,7 +4081,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                          'mempertahankan gambar jika Anda membutuhkannya.',
                                          'Kotaknya adalah alat massal yang sama. Anda dapat mencampur tautan Vimeo '
                                          'dengan YouTube atau jaringan lain dalam pekerjaan MP3, hingga 33 di '
-                                         'halaman gratis. Situs ini tidak masuk ke Vimeo, jadi video pribadi atau '
+                                         'halaman ini. Situs ini tidak masuk ke Vimeo, jadi video pribadi atau '
                                          'dilindungi kata sandi tidak dapat disimpan.'],
                                         ['Batas dan kesalahan',
                                          'Video yang lebih panjang dari batas ditolak hanya di baris itu. Jika Vimeo meminta masuk atau kata sandi, baris itu menampilkan alasan dan masuk ke failures.txt; sisa pekerjaan tetap berjalan. Simpan ZIP-nya; salinan di server dihapus setelah sekitar satu jam.',
@@ -4198,7 +4119,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                              'href="/instagram-downloader/">pengunduh Instagram</a> atau di '
                                              'halaman <a href="/instagram-photo-downloader/">foto</a>.',
                                              'Anda dapat mencampur Reel dengan video YouTube atau TikTok dalam '
-                                             'pekerjaan MP3 yang sama, hingga 33 di halaman gratis. Situs ini '
+                                             'pekerjaan MP3 yang sama, hingga 33 di halaman ini. Situs ini '
                                              'tidak masuk ke Instagram. Stories, Sorotan, dan akun pribadi tidak '
                                              'dikonversi.'],
                                             ['Batas dan kesalahan',
@@ -4244,12 +4165,12 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                             'Kotaknya adalah alat yang sama dengan <a '
                                             'href="/facebook-downloader/">pengunduh Facebook</a>. Anda dapat '
                                             'mencampur tautan video Facebook dengan YouTube atau jaringan lain '
-                                            'dalam pekerjaan MP3, hingga 33 di halaman gratis. Situs ini tidak '
+                                            'dalam pekerjaan MP3, hingga 33 di halaman ini. Situs ini tidak '
                                             'pernah masuk ke Facebook, jadi video hanya untuk teman, dari grup '
                                             'pribadi, dan kiriman yang hanya muncul setelah masuk tidak dapat '
                                             'disimpan.'],
                                            ['Batas dan kesalahan',
-                                            'Facebook sering menolak kunjungan dari alamat pusat data. Ketika itu terjadi, baris menampilkan alasan, alamat masuk ke failures.txt, dan sisa pekerjaan tetap berjalan. Halaman gratis membatasi setiap video sekitar 10 menit. Simpan ZIP-nya; salinan di server dihapus setelah sekitar satu jam.',
+                                            'Facebook sering menolak kunjungan dari alamat pusat data. Ketika itu terjadi, baris menampilkan alasan, alamat masuk ke failures.txt, dan sisa pekerjaan tetap berjalan. Halaman ini membatasi setiap video sekitar 10 menit. Simpan ZIP-nya; salinan di server dihapus setelah sekitar satu jam.',
                                             'Lihat juga: <a href="/facebook-downloader/">video Facebook</a>, <a '
                                             'href="/facebook-photo-downloader/">foto Facebook</a>, <a '
                                             'href="/mp3-downloader/">pengunduh MP3</a>, <a '
@@ -4288,7 +4209,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                       'Kotaknya adalah alat massal yang sama dengan <a '
                                                       'href="/facebook-downloader/">pengunduh Facebook</a>. Anda '
                                                       'dapat mencampur foto Facebook dengan Instagram, Flickr, '
-                                                      'atau jaringan lain, hingga 33 di halaman gratis.'],
+                                                      'atau jaringan lain, hingga 33 di halaman ini.'],
                                                      ['Cara menyalin tautan',
                                                       'Buka kiriman publik dan salin alamatnya. Di aplikasi, '
                                                       'gunakan Bagikan dan Salin tautan. Periksa tautan di jendela '
@@ -4310,7 +4231,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                  'Tidak. Hanya foto yang terbuka tanpa masuk yang disimpan.'),
                                                 ('Bisakah saya mengunduh seluruh album dengan satu tautan?',
                                                  'Tidak. Tambahkan tautan setiap kiriman publik, hingga 33 di '
-                                                 'halaman gratis.'),
+                                                 'halaman ini.'),
                                                 ('Bisakah saya mencampur video atau Instagram dalam ZIP yang sama?',
                                                  'Ya. Biarkan Otomatis agar foto tetap gambar dan video tetap '
                                                  'MP4.'),
@@ -4345,7 +4266,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                     'Kotaknya adalah alat yang sama dengan <a '
                                                     'href="/reddit-downloader/">pengunduh Reddit</a>. Anda dapat '
                                                     'mencampur gambar Reddit dengan Imgur, Flickr, atau video '
-                                                    'YouTube, hingga 33 di halaman gratis. Akun Reddit tidak '
+                                                    'YouTube, hingga 33 di halaman ini. Akun Reddit tidak '
                                                     'diperlukan.'],
                                                    ['Yang tidak dilakukan halaman ini',
                                                     'Halaman ini tidak masuk ke Reddit. Halaman ini tidak '
@@ -4387,12 +4308,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                     'Setiap Pin video publik disimpan sebagai MP4 dalam satu '
                                                     'ZIP.')],
                                          'sections': [['Pin video, bukan seluruh papan',
-                                                       'Halaman ini menyimpan Pin video publik sebagai MP4. '
-                                                       'Biarkan Otomatis atau pilih Video (MP4). Jika Anda memilih '
-                                                       'Audio (MP3), hanya suaranya yang disimpan pada 192 kbps. '
-                                                       'Papan, profil, atau pencarian tidak ditelusuri: salin '
-                                                       'setiap Pin yang Anda inginkan, hingga 33 di halaman '
-                                                       'gratis.',
+                                                       'Halaman ini menyimpan Pin video publik sebagai MP4. Biarkan Otomatis atau pilih Video (MP4). Jika Anda memilih Audio (MP3), hanya suaranya yang disimpan pada 192 kbps. Papan, profil, atau pencarian tidak ditelusuri: salin setiap Pin yang Anda inginkan, hingga 33 di halaman ini.',
                                                        'Kotaknya adalah alat yang sama dengan <a '
                                                        'href="/pinterest-downloader/">pengunduh Pinterest</a>. '
                                                        'Anda dapat mencampur Pin video dengan Pin foto, Flickr, '
@@ -4406,8 +4322,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                        'Pinterest</a>, <a href="/how-to/pinterest/">panduan massal '
                                                        'Pinterest</a>, <a href="/terms/">ketentuan</a>.']],
                                          'faq': [('Bisakah saya mengunduh seluruh papan dengan satu tautan?',
-                                                  'Tidak. Tambahkan tautan setiap Pin publik, hingga 33 di halaman '
-                                                  'gratis.'),
+                                                  'Tidak. Tambahkan tautan setiap Pin publik, hingga 33 di halaman ini.'),
                                                  ('Apakah Pin foto juga berlaku?',
                                                   'Ya, jika Anda membiarkan Otomatis. Halaman ini ditujukan untuk '
                                                   'Pin video; foto disimpan sebagai gambar.'),
@@ -4444,7 +4359,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                      'Kotaknya adalah alat yang sama dengan <a '
                                                      'href="/twitter-downloader/">pengunduh X</a>. Alamat x.com '
                                                      'dan twitter.com berlaku. Anda dapat mencampur kiriman X '
-                                                     'dengan Instagram atau Reddit, hingga 33 di halaman gratis. '
+                                                     'dengan Instagram atau Reddit, hingga 33 di halaman ini. '
                                                      'Utas atau profil tidak ditelusuri seluruhnya: salin setiap '
                                                      'kiriman yang Anda inginkan.'],
                                                     ['Yang tidak dilakukan halaman ini',
@@ -4494,7 +4409,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                     'Kotaknya adalah alat massal yang sama dengan <a '
                                                     'href="/tiktok-downloader/">pengunduh TikTok</a>. Anda dapat '
                                                     'mencampur kiriman foto dengan video TikTok biasa, atau dengan '
-                                                    'Instagram dan YouTube, hingga 33 di halaman gratis. Tautan '
+                                                    'Instagram dan YouTube, hingga 33 di halaman ini. Tautan '
                                                     'singkat vm.tiktok.com berlaku seperti alamat lengkap.'],
                                                    ['Yang tidak dilakukan halaman ini',
                                                     'Halaman ini tidak masuk ke TikTok. Kiriman pribadi dan yang '
@@ -4531,10 +4446,10 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                     'Reels’i fotoğraflar, karuseller veya başka ağlarla '
                                                     'karıştırabilirsiniz. Auto veya Video (MP4) bırakın.'),
                                                    ('ZIP’i indirin',
-                                                    'Herkese açık her Reel MP4 olarak kaydedilir, ücretsiz sayfada '
+                                                    'Herkese açık her Reel MP4 olarak kaydedilir, bu sayfada '
                                                     '720p’ye kadar.')],
                                          'sections': [['Ne elde edersiniz',
-                                                       'Her Reel, hesap ve açıklamaya göre adlandırılmış bir MP4 olarak kaydedilir, ücretsiz sayfada 720p’ye kadar. Yalnızca sesi istiyorsanız 192 kbps Audio (MP3) seçin.',
+                                                       'Her Reel, hesap ve açıklamaya göre adlandırılmış bir MP4 olarak kaydedilir, bu sayfada 720p’ye kadar. Yalnızca sesi istiyorsanız 192 kbps Audio (MP3) seçin.',
                                                        'Normal gönderi bağlantıları da çalışır: video video '
                                                        'olarak, fotoğraf görsel olarak, karusel slayt slayt '
                                                        'kaydedilir. Fotoğraflar için <a '
@@ -4551,7 +4466,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                          'faq': [('Bir seferde kaç Reel indirebilirim?',
                                                   'Bu sayfada en fazla 33, bir ZIP’te.'),
                                                  ('Tam kalitede mi kaydedilir?',
-                                                  'Ücretsiz sayfada MP4 olarak 720p’ye kadar. '),
+                                                  'Bu sayfada MP4 olarak 720p’ye kadar. '),
                                                  ('Instagram hesabı gerekir mi?',
                                                   'Hayır. Yalnızca herkese açık Reels, oturum açmadan indirilir.'),
                                                  ('Bir Reel’in yalnızca sesini kaydedebilir miyim?',
@@ -4644,7 +4559,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                      'Evet. Fotoğraflar görsel kalır, video slaytları MP4 olur, '
                                                      'aynı sırayla numaralanır.'),
                                                     ('Karuselleri Reels ile bir ZIP’te karıştırabilir miyim?',
-                                                     'Evet. İkisini aynı listeye yapıştırın, ücretsiz sayfada en '
+                                                     'Evet. İkisini aynı listeye yapıştırın, bu sayfada en '
                                                      'fazla 33, Auto’yu bırakın.'),
                                                     ('Stories çalışır mı?',
                                                      'Hayır. Bu site Instagram Stories veya Highlights indirmez.'),
@@ -4668,8 +4583,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                    'Shorts’ları yatay videolar veya başka ağlarla '
                                                    'karıştırabilirsiniz. Auto veya Video (MP4) bırakın.'),
                                                   ('ZIP’i indirin',
-                                                   'Herkese açık her Short dikey olarak kaydedilir, ücretsiz '
-                                                   'sayfada 720×1280’e kadar.')],
+                                                   'Herkese açık her Short dikey olarak kaydedilir, bu sayfada 720×1280’e kadar.')],
                                         'sections': [['Ne elde edersiniz',
                                                       'Bu sayfada her Short, kısa kenarda 720p’ye kadar bir '
                                                       'MP4’tür, yani dikey bir Short 720×1280 olabilir; veya '
@@ -4688,7 +4602,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                       'href="/how-to/youtube/">toplu YouTube rehberi</a>, <a '
                                                       'href="/tiktok-downloader/">TikTok</a>.']],
                                         'faq': [('Shorts dikey mi kaydedilir?',
-                                                 'Evet, YouTube’daki gibi 9:16 biçimde, ücretsiz sayfada '
+                                                 'Evet, YouTube’daki gibi 9:16 biçimde, bu sayfada '
                                                  '720×1280’e kadar.'),
                                                 ('Shorts’ları MP3 olarak indirebilir miyim?',
                                                  'Evet. Format olarak Audio (MP3) seçin, 192 kbps.'),
@@ -4712,13 +4626,12 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                   'Bunları Shorts veya başka ağlarla karıştırabilirsiniz. Auto '
                                                   'veya Video (MP4) görüntüyü tutar.'),
                                                  ('ZIP’i indirin',
-                                                  'Sunucu görüntü ve sesi tek bir MP4’te birleştirir, ücretsiz '
-                                                  'sayfada 720p’ye kadar.')],
+                                                  'Sunucu görüntü ve sesi tek bir MP4’te birleştirir, bu sayfada 720p’ye kadar.')],
                                        'sections': [['Ne elde edersiniz',
-                                                     'YouTube çoğu kez görüntü ve sesi ayrı tutar; sunucu bunları tek bir MP4’te birleştirir. Bu sitede en yüksek görüntü 720p’dir. Yaklaşık 10 dakikadan uzun videolar ücretsiz sayfada reddedilir.',
+                                                     'YouTube çoğu kez görüntü ve sesi ayrı tutar; sunucu bunları tek bir MP4’te birleştirir. Bu sitede en yüksek görüntü 720p’dir. Yaklaşık 10 dakikadan uzun videolar bu sayfada reddedilir.',
                                                      'Bir oynatma listesindeki video bağlantısı yalnızca o videoyu '
                                                      'indirir, listenin tamamını değil. İstediğiniz her videoyu '
-                                                     'kopyalayın, ücretsiz sayfada en fazla 33.'],
+                                                     'kopyalayın, bu sayfada en fazla 33.'],
                                                     ['Bu sayfanın yapmadıkları',
                                                      'Google’da oturum açmaz. Yaş sınırlı, yalnızca üyelere açık '
                                                      'veya özel videolar kaydedilemez. Bu sayfa 4K sunmaz. Shorts '
@@ -4774,7 +4687,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                       'listede karıştırın.'),
                                      ('MP3 kalitesi nedir?', 'Sunucu sesi 192 kbps MP3 olarak çıkarır.'),
                                      ('33 YouTube bağlantısını bir kerede dönüştürebilir miyim?',
-                                      'Evet, ücretsiz sayfada. '),
+                                      'Evet, bu sayfada. '),
                                      ('Bir fotoğraf gönderisi neden atlandı?',
                                       'Ses (MP3) sesi tutar ve durağan görselleri atlar. Listede fotoğraf varsa '
                                       'Otomatik’i kullanın.')]},
@@ -4815,7 +4728,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                              'faq': [('MP3 kalitesi nedir?', '192 kbps, videonun herkese açık ses izinden.'),
                                      ('Oynatma listesi bağlantısı her videoyu dönüştürür mü?',
                                       'Hayır. Bağlantı listedeki bir videoysa yalnızca o video dönüştürülür. '
-                                      'İstediğiniz her videoyu kopyalayın; ücretsiz sayfada 33’e kadar.'),
+                                      'İstediğiniz her videoyu kopyalayın; bu sayfada 33’e kadar.'),
                                      ('Aynı MP3 ZIP’inde TikTok veya Instagram karıştırabilir miyim?',
                                       'Evet. İkisini yapıştırın ve Ses (MP3) seçin.'),
                                      ('Bir video neden başarısız oldu?',
@@ -4847,7 +4760,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                           'iş listedir ve başarısız bir satır geri kalanı durdurmaz. TikTok '
                                           'Hikâyeleri desteklenmez, çünkü site oturum açmaz.'],
                                          ['Ağları karıştırma ve sınırlar',
-                                          'Aynı MP3 ZIP’ine YouTube, Instagram veya diğer ağları ekleyebilirsiniz. Ücretsiz sayfada: 33 bağlantı ve video başına yaklaşık 10 dakika. ',
+                                          'Aynı MP3 ZIP’ine YouTube, Instagram veya diğer ağları ekleyebilirsiniz. Bu sayfada: 33 bağlantı ve video başına yaklaşık 10 dakika. ',
                                           'Ayrıca bakın: <a href="/tiktok-downloader/">TikTok video indirici</a>, '
                                           '<a href="/mp3-downloader/">MP3 indirici</a>, <a '
                                           'href="/how-to/tiktok/">TikTok toplu rehberi</a>, <a '
@@ -4883,7 +4796,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                          'href="/vimeo-downloader/">Vimeo indiricisinde</a> Otomatik veya Video '
                                          '(MP4) görüntüyü korur, ihtiyacınız varsa.',
                                          'Kutu aynı toplu araçtır. Vimeo bağlantılarını YouTube veya diğer ağlarla '
-                                         'bir MP3 işinde karıştırabilirsiniz; ücretsiz sayfada 33’e kadar. Site '
+                                         'bir MP3 işinde karıştırabilirsiniz; bu sayfada 33’e kadar. Site '
                                          'Vimeo’ya oturum açmaz, bu yüzden gizli veya parola korumalı videolar '
                                          'kaydedilemez.'],
                                         ['Sınırlar ve hatalar',
@@ -4925,7 +4838,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                              'href="/instagram-photo-downloader/">fotoğraf sayfasında</a> '
                                              'Otomatik’i kullanın.',
                                              'Reels’i YouTube veya TikTok videolarıyla aynı MP3 işinde '
-                                             'karıştırabilirsiniz; ücretsiz sayfada 33’e kadar. Site Instagram’a '
+                                             'karıştırabilirsiniz; bu sayfada 33’e kadar. Site Instagram’a '
                                              'oturum açmaz. Hikâyeler, Öne Çıkanlar ve gizli hesaplar '
                                              'dönüştürülmez.'],
                                             ['Sınırlar ve hatalar',
@@ -4967,12 +4880,12 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                             'indiricisinde</a> Otomatik’i kullanın.',
                                             'Kutu, <a href="/facebook-downloader/">Facebook indiricisiyle</a> aynı '
                                             'araçtır. Facebook video bağlantılarını YouTube veya diğer ağlarla bir '
-                                            'MP3 işinde karıştırabilirsiniz; ücretsiz sayfada 33’e kadar. Site '
+                                            'MP3 işinde karıştırabilirsiniz; bu sayfada 33’e kadar. Site '
                                             'Facebook’a asla oturum açmaz, bu yüzden yalnızca arkadaşlara açık '
                                             'videolar, özel gruplar ve yalnızca oturumdan sonra görünen gönderiler '
                                             'kaydedilemez.'],
                                            ['Sınırlar ve hatalar',
-                                            'Facebook veri merkezi adreslerinden gelen ziyaretleri sık sık reddeder. Bu olduğunda satır nedeni gösterir, adres failures.txt’ye yazılır ve işin geri kalanı devam eder. Ücretsiz sayfa her videoyu yaklaşık 10 dakika ile sınırlar. ZIP’i saklayın; sunucu kopyaları yaklaşık bir saat sonra silinir.',
+                                            'Facebook veri merkezi adreslerinden gelen ziyaretleri sık sık reddeder. Bu olduğunda satır nedeni gösterir, adres failures.txt’ye yazılır ve işin geri kalanı devam eder. Bu sayfa her videoyu yaklaşık 10 dakika ile sınırlar. ZIP’i saklayın; sunucu kopyaları yaklaşık bir saat sonra silinir.',
                                             'Ayrıca bakın: <a href="/facebook-downloader/">Facebook videoları</a>, '
                                             '<a href="/facebook-photo-downloader/">Facebook fotoğrafları</a>, <a '
                                             'href="/mp3-downloader/">MP3 indirici</a>, <a '
@@ -5014,7 +4927,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                       'Kutu, <a href="/facebook-downloader/">Facebook '
                                                       'indiricisiyle</a> aynı toplu araçtır. Facebook '
                                                       'fotoğraflarını Instagram, Flickr veya diğer ağlarla '
-                                                      'karıştırabilirsiniz; ücretsiz sayfada 33’e kadar.'],
+                                                      'karıştırabilirsiniz; bu sayfada 33’e kadar.'],
                                                      ['Bağlantı nasıl kopyalanır',
                                                       'Herkese açık gönderiyi açın ve adresi kopyalayın. '
                                                       'Uygulamada Paylaş ve Bağlantıyı kopyala’yı kullanın. '
@@ -5034,7 +4947,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                  'Hayır. Yalnızca oturum açmadan açılan fotoğraflar kaydedilir.'),
                                                 ('Tek bağlantıyla bütün bir albümü indirebilir miyim?',
                                                  'Hayır. Her herkese açık gönderinin bağlantısını ekleyin; '
-                                                 'ücretsiz sayfada 33’e kadar.'),
+                                                 'bu sayfada 33’e kadar.'),
                                                 ('Aynı ZIP’te video veya Instagram karıştırabilir miyim?',
                                                  'Evet. Fotoğrafların görsel, videoların MP4 kalması için '
                                                  'Otomatik’te bırakın.'),
@@ -5070,7 +4983,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                     'kalanı tamamlanır.',
                                                     'Kutu, <a href="/reddit-downloader/">Reddit indiricisiyle</a> '
                                                     'aynı araçtır. Reddit görsellerini Imgur, Flickr veya YouTube '
-                                                    'videolarıyla karıştırabilirsiniz; ücretsiz sayfada 33’e '
+                                                    'videolarıyla karıştırabilirsiniz; bu sayfada 33’e '
                                                     'kadar. Reddit hesabı gerekmez.'],
                                                    ['Bu sayfanın yapmadıkları',
                                                     'Reddit’e oturum açmaz. Bütün bir subreddit’i taramaz ve '
@@ -5117,7 +5030,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                        'kaydeder. Otomatik’te bırakın veya Video (MP4) seçin. Ses '
                                                        '(MP3) seçerseniz yalnızca ses 192 kbps ile kaydedilir. '
                                                        'Pano, profil veya arama taranmaz: istediğiniz her Pin’i '
-                                                       'kopyalayın; ücretsiz sayfada 33’e kadar.',
+                                                       'kopyalayın; bu sayfada 33’e kadar.',
                                                        'Kutu, <a href="/pinterest-downloader/">Pinterest '
                                                        'indiricisiyle</a> aynı araçtır. Video Pin’lerini fotoğraf '
                                                        'Pin’leri, Flickr veya YouTube ile aynı ZIP’te '
@@ -5131,8 +5044,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                        'indirici</a>, <a href="/how-to/pinterest/">Pinterest toplu '
                                                        'rehberi</a>, <a href="/terms/">koşullar</a>.']],
                                          'faq': [('Tek bağlantıyla bütün bir panoyu indirebilir miyim?',
-                                                  'Hayır. Her herkese açık Pin’in bağlantısını ekleyin; ücretsiz '
-                                                  'sayfada 33’e kadar.'),
+                                                  'Hayır. Her herkese açık Pin’in bağlantısını ekleyin; bu sayfada 33’e kadar.'),
                                                  ('Fotoğraf Pin’leri de geçerli mi?',
                                                   'Evet, Otomatik’te bırakırsanız. Bu sayfa video Pin’leri '
                                                   'içindir; fotoğraflar görsel olarak kaydedilir.'),
@@ -5171,7 +5083,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                      'Kutu, <a href="/twitter-downloader/">X indiricisiyle</a> '
                                                      'aynı araçtır. x.com ve twitter.com adresleri geçerlidir. X '
                                                      'gönderilerini Instagram veya Reddit ile karıştırabilirsiniz; '
-                                                     'ücretsiz sayfada 33’e kadar. Bir zincir veya profil baştan '
+                                                     'bu sayfada 33’e kadar. Bir zincir veya profil baştan '
                                                      'sona taranmaz: istediğiniz her gönderiyi kopyalayın.'],
                                                     ['Bu sayfanın yapmadıkları',
                                                      'Oturum açmaz. Korumalı hesapları açmaz. Tek bağlantıdan bir '
@@ -5221,7 +5133,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                     'Kutu, <a href="/tiktok-downloader/">TikTok indiricisiyle</a> '
                                                     'aynı toplu araçtır. Fotoğraf gönderilerini olağan TikTok '
                                                     'videolarıyla veya Instagram ve YouTube ile '
-                                                    'karıştırabilirsiniz; ücretsiz sayfada 33’e kadar. Kısa '
+                                                    'karıştırabilirsiniz; bu sayfada 33’e kadar. Kısa '
                                                     'vm.tiktok.com bağlantıları tam adresler gibi geçerlidir.'],
                                                    ['Bu sayfanın yapmadıkları',
                                                     'TikTok’a oturum açmaz. Gizli ve silinmiş gönderiler atlanır. '
@@ -5258,9 +5170,9 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                     'Оставьте Авто или Видео (MP4).'),
                                                    ('Скачайте ZIP',
                                                     'Каждый публичный Reel сохраняется как MP4, до 720p на '
-                                                    'бесплатной странице.')],
+                                                    'этой странице.')],
                                          'sections': [['Что вы получаете',
-                                                       'Каждый Reel сохраняется как MP4, с именем по аккаунту и подписи, до 720p на бесплатной странице. Если нужен только звук, выберите Аудио (MP3) с битрейтом 192 кбит/с.',
+                                                       'Каждый Reel сохраняется как MP4, с именем по аккаунту и подписи, до 720p на этой странице. Если нужен только звук, выберите Аудио (MP3) с битрейтом 192 кбит/с.',
                                                        'Ссылки на обычные публикации тоже подходят: видео '
                                                        'сохраняется как видео, фото — как изображение, карусель — '
                                                        'слайд за слайдом. Для фото см. <a '
@@ -5277,7 +5189,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                          'faq': [('Сколько Reels можно скачать за раз?',
                                                   'До 33 на этой странице, в одном ZIP.'),
                                                  ('Сохраняются ли они в полном качестве?',
-                                                  'До 720p как MP4 на бесплатной странице. '),
+                                                  'До 720p как MP4 на этой странице. '),
                                                  ('Нужен ли аккаунт Instagram?',
                                                   'Нет. Скачиваются только публичные Reels, без входа.'),
                                                  ('Можно ли сохранить только звук Reel?',
@@ -5369,8 +5281,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                      'Да. Фото остаются изображениями, видеослайды — MP4, '
                                                      'пронумерованные в том же порядке.'),
                                                     ('Можно ли смешать карусели с Reels в одном ZIP?',
-                                                     'Да. Вставьте оба в один список, до 33 на бесплатной '
-                                                     'странице, и оставьте Авто.'),
+                                                     'Да. Вставьте оба в один список, до 33 на этой странице, и оставьте Авто.'),
                                                     ('Работают ли Stories?',
                                                      'Нет. Этот сайт не скачивает Stories и Highlights Instagram.'),
                                                     ('Нужен ли аккаунт?',
@@ -5393,7 +5304,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                    'сетями. Оставьте Авто или Видео (MP4).'),
                                                   ('Скачайте ZIP',
                                                    'Каждый публичный Short сохраняется вертикально, до 720×1280 на '
-                                                   'бесплатной странице.')],
+                                                   'этой странице.')],
                                         'sections': [['Что вы получаете',
                                                       'На этой странице каждый Short — это MP4 до 720p по короткой '
                                                       'стороне, поэтому вертикальный Short может быть 720×1280, '
@@ -5414,7 +5325,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                       'YouTube</a>, <a href="/tiktok-downloader/">TikTok</a>.']],
                                         'faq': [('Сохраняются ли Shorts вертикально?',
                                                  'Да, в том же формате 9:16, что и на YouTube, до 720×1280 на '
-                                                 'бесплатной странице.'),
+                                                 'этой странице.'),
                                                 ('Можно ли скачать Shorts как MP3?',
                                                  'Да. Выберите формат Аудио (MP3), битрейт 192 кбит/с.'),
                                                 ('Сколько Shorts за раз?', 'До 33 на этом сайте, в одном ZIP.'),
@@ -5438,12 +5349,12 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                   '(MP4) сохраняет изображение.'),
                                                  ('Скачайте ZIP',
                                                   'Сервер объединяет изображение и звук в один MP4, до 720p на '
-                                                  'бесплатной странице.')],
+                                                  'этой странице.')],
                                        'sections': [['Что вы получаете',
-                                                     'YouTube часто хранит изображение и звук отдельно; сервер объединяет их в один MP4. На этом сайте самое высокое изображение — 720p. Видео длиннее примерно 10 минут отклоняются на бесплатной странице.',
+                                                     'YouTube часто хранит изображение и звук отдельно; сервер объединяет их в один MP4. На этом сайте самое высокое изображение — 720p. Видео длиннее примерно 10 минут отклоняются на этой странице.',
                                                      'Ссылка на видео внутри плейлиста скачивает только это видео, '
                                                      'не весь список. Копируйте каждое нужное видео, до 33 на '
-                                                     'бесплатной странице.'],
+                                                     'этой странице.'],
                                                     ['Чего эта страница не делает',
                                                      'Она не входит в Google. Видео с возрастным ограничением, '
                                                      'только для участников или частные сохранить нельзя. Эта '
@@ -5500,7 +5411,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                       'списке.'),
                                      ('Какое качество у MP3?', 'Сервер извлекает звук как MP3 с 192 кбит/с.'),
                                      ('Можно ли сразу преобразовать 33 ссылки YouTube?',
-                                      'Да, на бесплатной странице. '),
+                                      'Да, на этой странице. '),
                                      ('Почему публикация с фото была пропущена?',
                                       'Аудио (MP3) сохраняет звук и пропускает статичные изображения. Используйте '
                                       'Авто, если в списке есть фото.')]},
@@ -5543,7 +5454,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                              'faq': [('Какое качество у MP3?', '192 кбит/с, из открытой звуковой дорожки видео.'),
                                      ('Ссылка на плейлист преобразует все видео?',
                                       'Нет. Если ссылка — видео в плейлисте, преобразуется только оно. Скопируйте '
-                                      'каждое нужное видео, до 33 на бесплатной странице.'),
+                                      'каждое нужное видео, до 33 на этой странице.'),
                                      ('Можно ли смешать TikTok или Instagram в одном ZIP с MP3?',
                                       'Да. Вставьте оба и выберите Аудио (MP3).'),
                                      ('Почему видео не удалось?',
@@ -5577,7 +5488,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                           'прерывает остальные. Stories TikTok не поддерживаются, потому что сайт '
                                           'не входит в аккаунт.'],
                                          ['Смешение сетей и лимиты',
-                                          'Вы можете добавить YouTube, Instagram или другие сети в тот же ZIP с MP3. На бесплатной странице: 33 ссылки и около 10 минут на видео. ',
+                                          'Вы можете добавить YouTube, Instagram или другие сети в тот же ZIP с MP3. На этой странице: 33 ссылки и около 10 минут на видео. ',
                                           'См. также: <a href="/tiktok-downloader/">загрузчик видео TikTok</a>, <a '
                                           'href="/mp3-downloader/">загрузчик MP3</a>, <a '
                                           'href="/how-to/tiktok/">пакетное руководство по TikTok</a>, <a '
@@ -5614,7 +5525,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                          'в <a href="/vimeo-downloader/">загрузчике Vimeo</a> сохраняет '
                                          'изображение, если оно нужно.',
                                          'Поле — тот же пакетный инструмент. Вы можете смешивать ссылки Vimeo с '
-                                         'YouTube или другими сетями в задании MP3, до 33 на бесплатной странице. '
+                                         'YouTube или другими сетями в задании MP3, до 33 на этой странице. '
                                          'Сайт не входит в Vimeo, поэтому закрытые или защищённые паролем видео '
                                          'сохранить нельзя.'],
                                         ['Лимиты и ошибки',
@@ -5654,7 +5565,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                              'href="/instagram-downloader/">загрузчике Instagram</a> или на '
                                              'странице <a href="/instagram-photo-downloader/">фото</a>.',
                                              'Вы можете смешивать Reels с видео YouTube или TikTok в том же '
-                                             'задании MP3, до 33 на бесплатной странице. Сайт не входит в '
+                                             'задании MP3, до 33 на этой странице. Сайт не входит в '
                                              'Instagram. Stories, актуальные и закрытые аккаунты не '
                                              'преобразуются.'],
                                             ['Лимиты и ошибки',
@@ -5699,11 +5610,11 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                             'Поле — тот же инструмент, что и <a '
                                             'href="/facebook-downloader/">загрузчик Facebook</a>. Вы можете '
                                             'смешивать видеоссылки Facebook с YouTube или другими сетями в задании '
-                                            'MP3, до 33 на бесплатной странице. Сайт никогда не входит в Facebook, '
+                                            'MP3, до 33 на этой странице. Сайт никогда не входит в Facebook, '
                                             'поэтому нельзя сохранить видео только для друзей, из закрытых групп и '
                                             'публикации, которые появляются только после входа.'],
                                            ['Лимиты и ошибки',
-                                            'Facebook часто отклоняет посещения с адреса центра обработки данных. Тогда строка показывает причину, адрес попадает в failures.txt, а остальное задание продолжается. Бесплатная страница ограничивает каждое видео примерно 10 минутами. Сохраните ZIP; копии на сервере удаляются примерно через час.',
+                                            'Facebook часто отклоняет посещения с адреса центра обработки данных. Тогда строка показывает причину, адрес попадает в failures.txt, а остальное задание продолжается. Эта страница ограничивает каждое видео примерно 10 минутами. Сохраните ZIP; копии на сервере удаляются примерно через час.',
                                             'См. также: <a href="/facebook-downloader/">видео Facebook</a>, <a '
                                             'href="/facebook-photo-downloader/">фото Facebook</a>, <a '
                                             'href="/mp3-downloader/">загрузчик MP3</a>, <a '
@@ -5744,7 +5655,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                       'Поле — тот же пакетный инструмент, что и <a '
                                                       'href="/facebook-downloader/">загрузчик Facebook</a>. Вы '
                                                       'можете смешивать фото Facebook с Instagram, Flickr или '
-                                                      'другими сетями, до 33 на бесплатной странице.'],
+                                                      'другими сетями, до 33 на этой странице.'],
                                                      ['Как скопировать ссылку',
                                                       'Откройте открытую публикацию и скопируйте адрес. В '
                                                       'приложении используйте Поделиться и Скопировать ссылку. '
@@ -5765,7 +5676,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                  'Нет. Сохраняются только фото, которые открываются без входа.'),
                                                 ('Можно ли скачать целый альбом одной ссылкой?',
                                                  'Нет. Добавьте ссылку каждой открытой публикации, до 33 на '
-                                                 'бесплатной странице.'),
+                                                 'этой странице.'),
                                                 ('Можно ли смешать видео или Instagram в том же ZIP?',
                                                  'Да. Оставьте Авто, чтобы фото оставались изображениями, а видео '
                                                  '— MP4.'),
@@ -5801,7 +5712,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                     'Поле — тот же инструмент, что и <a '
                                                     'href="/reddit-downloader/">загрузчик Reddit</a>. Вы можете '
                                                     'смешивать изображения Reddit с Imgur, Flickr или видео '
-                                                    'YouTube, до 33 на бесплатной странице. Аккаунт Reddit не '
+                                                    'YouTube, до 33 на этой странице. Аккаунт Reddit не '
                                                     'нужен.'],
                                                    ['Чего эта страница не делает',
                                                     'Она не входит в Reddit. Она не обходит целое сообщество и не '
@@ -5845,7 +5756,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                        'Оставьте Авто или выберите Видео (MP4). Если выбрать Аудио '
                                                        '(MP3), сохраняется только звук с 192 кбит/с. Доска, '
                                                        'профиль или поиск не обходятся: скопируйте каждый нужный '
-                                                       'пин, до 33 на бесплатной странице.',
+                                                       'пин, до 33 на этой странице.',
                                                        'Поле — тот же инструмент, что и <a '
                                                        'href="/pinterest-downloader/">загрузчик Pinterest</a>. Вы '
                                                        'можете смешивать видеошины с фотопинами, Flickr или '
@@ -5861,7 +5772,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                        'href="/terms/">условия</a>.']],
                                          'faq': [('Можно ли скачать целую доску одной ссылкой?',
                                                   'Нет. Добавьте ссылку каждого открытого пина, до 33 на '
-                                                  'бесплатной странице.'),
+                                                  'этой странице.'),
                                                  ('Подойдут ли и фотопины?',
                                                   'Да, если оставить Авто. Эта страница рассчитана на видеошины; '
                                                   'фото сохраняются как изображения.'),
@@ -5897,7 +5808,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                      'Поле — тот же инструмент, что и <a '
                                                      'href="/twitter-downloader/">загрузчик X</a>. Подходят адреса '
                                                      'x.com и twitter.com. Вы можете смешивать записи X с '
-                                                     'Instagram или Reddit, до 33 на бесплатной странице. Цепочка '
+                                                     'Instagram или Reddit, до 33 на этой странице. Цепочка '
                                                      'или профиль целиком не обходятся: скопируйте каждую нужную '
                                                      'запись.'],
                                                     ['Чего эта страница не делает',
@@ -5946,7 +5857,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                     'Поле — тот же пакетный инструмент, что и <a '
                                                     'href="/tiktok-downloader/">загрузчик TikTok</a>. Вы можете '
                                                     'смешивать фотопубликации с обычными видео TikTok или с '
-                                                    'Instagram и YouTube, до 33 на бесплатной странице. Короткие '
+                                                    'Instagram и YouTube, до 33 на этой странице. Короткие '
                                                     'ссылки vm.tiktok.com работают как полные адреса.'],
                                                    ['Чего эта страница не делает',
                                                     'Она не входит в TikTok. Закрытые и удалённые публикации '
@@ -5981,11 +5892,11 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                    ('33 लिंक तक चिपकाएँ',
                                                     'केवल Reels या अन्य नेटवर्क के साथ। ऑटो या वीडियो (MP4) रखें।'),
                                                    ('ZIP डाउनलोड करें',
-                                                    'डाउनलोड दबाएँ। हर सार्वजनिक Reel मुफ़्त पेज पर 720p तक MP4 '
+                                                    'डाउनलोड दबाएँ। हर सार्वजनिक Reel इस पेज पर 720p तक MP4 '
                                                     'बनता है।')],
                                          'sections': [['Reels, Stories नहीं',
                                                        'Reels छोटे ऊर्ध्वाधर वीडियो हैं और उसी आकार में MP4 बनते '
-                                                       'हैं, मुफ़्त पेज पर 720p तक (खड़े फ्रेम पर 720×1280; सीमा '
+                                                       'हैं, इस पेज पर 720p तक (खड़े फ्रेम पर 720×1280; सीमा '
                                                        'छोटी भुजा पर है)। Stories और हाइलाइट्स समर्थित नहीं हैं, '
                                                        'क्योंकि साइट Instagram में प्रवेश नहीं करती।',
                                                        'फ़ोटो या कैरसेल उसी बैच में हो तो ऑटो रखें। MP3 स्थिर '
@@ -5993,13 +5904,13 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                       ['कई लिंक, एक ZIP',
                                                        'एक-लिंक वाला Reels टूल हर पते पर दोहराव करता है। यहाँ सूची '
                                                        'एक काम है। आप Reels को YouTube Shorts या TikTok के साथ '
-                                                       'मिला सकते हैं, मुफ़्त पेज पर 33 तक।',
+                                                       'मिला सकते हैं, इस पेज पर 33 तक।',
                                                        'देखें <a href="/instagram-downloader/">Instagram '
                                                        'डाउनलोडर</a>, <a href="/instagram-to-mp3/">Instagram से '
                                                        'MP3</a>, <a href="/how-to/instagram/">Instagram '
                                                        'गाइड</a>।']],
                                          'faq': [('Stories भी?', 'नहीं। साइट लॉग इन नहीं करती।'),
-                                                 ('मुफ़्त गुणवत्ता?',
+                                                 ('गुणवत्ता?',
                                                   '720p तक, खड़े Reel पर 720×1280। '),
                                                  ('अन्य नेटवर्क?', 'हाँ। एक ZIP।'),
                                                  ('केवल ध्वनि?', 'ऑडियो (MP3) चुनें, 192 kbps।')]},
@@ -6027,7 +5938,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                        'बनती है।'],
                                                       ['बल्क सूची',
                                                        'आप Instagram फ़ोटो को Flickr या Reddit के साथ मिला सकते '
-                                                       'हैं, मुफ़्त पेज पर 33 तक। निजी खाते नहीं खुलते।',
+                                                       'हैं, इस पेज पर 33 तक। निजी खाते नहीं खुलते।',
                                                        'देखें <a '
                                                        'href="/instagram-carousel-downloader/">कैरसेल</a>, <a '
                                                        'href="/how-to/instagram/">Instagram गाइड</a>।']],
@@ -6076,7 +5987,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                 'चिपकाएँ और ऊर्ध्वाधर MP4 एक ZIP में सहेजें, 720p तक।',
                                         'h1': 'YouTube Shorts डाउनलोडर <span class="m">पूरी सूची के लिए</span>',
                                         'lead': 'सार्वजनिक Shorts चिपकाएँ और उन्हें ऊर्ध्वाधर MP4 के रूप में एक '
-                                                'ZIP में सहेजें। मुफ़्त पेज पर 720p तक (720×1280)। सामान्य YouTube '
+                                                'ZIP में सहेजें। इस पेज पर 720p तक (720×1280)। सामान्य YouTube '
                                                 'वीडियो भी उसी सूची में आ सकते हैं।',
                                         'crumb': 'YouTube Shorts',
                                         'tool': True,
@@ -6086,27 +5997,27 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                    'सामान्य वीडियो या अन्य नेटवर्क भी जोड़ सकते हैं। ऑटो या MP4 '
                                                    'रखें।'),
                                                   ('ZIP डाउनलोड करें',
-                                                   'हर सार्वजनिक Short ऊर्ध्वाधर MP4 बनता है, मुफ़्त सीमाओं के '
+                                                   'हर सार्वजनिक Short ऊर्ध्वाधर MP4 बनता है, सीमाओं के '
                                                    'भीतर।')],
                                         'sections': [['ऊर्ध्वाधर Shorts, 720p तक',
-                                                      'Shorts ऊर्ध्वाधर रहते हैं। मुफ़्त सीमा छोटी भुजा पर है: 720p, खड़े फ्रेम पर 720×1280। आयु-सीमित Shorts जिनके लिए Google लॉग इन चाहिए, छूट जाते हैं।',
+                                                      'Shorts ऊर्ध्वाधर रहते हैं। सीमा छोटी भुजा पर है: 720p, खड़े फ्रेम पर 720×1280। आयु-सीमित Shorts जिनके लिए Google लॉग इन चाहिए, छूट जाते हैं।',
                                                       'केवल ध्वनि चाहिए तो ऑडियो (MP3) चुनें, 192 kbps।'],
                                                      ['सूची एक काम है',
                                                       'Shorts को लंबे YouTube वीडियो या TikTok के साथ एक ZIP में '
-                                                      'मिला सकते हैं, मुफ़्त पेज पर 33 तक। प्लेलिस्ट क्रॉल नहीं '
+                                                      'मिला सकते हैं, इस पेज पर 33 तक। प्लेलिस्ट क्रॉल नहीं '
                                                       'होती।',
                                                       'देखें <a href="/youtube-downloader/">YouTube डाउनलोडर</a>, '
                                                       '<a href="/youtube-to-mp3/">YouTube से MP3</a>, <a '
                                                       'href="/how-to/youtube/">गाइड</a>।']],
                                         'faq': [('आयु-सीमित Shorts?',
                                                  'जो Google लॉग इन माँगते हैं, वे छूट जाते हैं।'),
-                                                ('गुणवत्ता?', 'मुफ़्त पर 720×1280 तक। '),
+                                                ('गुणवत्ता?', 'इस पेज पर 720×1280 तक। '),
                                                 ('सामान्य वीडियो साथ में?', 'हाँ। एक सूची, एक ZIP।'),
                                                 ('प्लेलिस्ट?',
                                                  'केवल वह वीडियो बनता है जिसकी लिंक आपने चिपकाई, पूरी प्लेलिस्ट '
                                                  'नहीं।')]},
         '/youtube-video-downloader/': {'title': 'YouTube से MP4: कई वीडियो एक साथ',
-                                       'desc': 'सार्वजनिक YouTube वीडियो को MP4 में बल्क में सहेजें, मुफ़्त पेज पर '
+                                       'desc': 'सार्वजनिक YouTube वीडियो को MP4 में बल्क में सहेजें, इस पेज पर '
                                                '720p तक। 33 लिंक तक चिपकाएँ, Shorts सहित, एक ZIP में।',
                                        'h1': 'YouTube से MP4 <span class="m">पूरी सूची के लिए</span>',
                                        'lead': 'सार्वजनिक YouTube वीडियो को जुड़े MP4 के रूप में डाउनलोड करें। 33 '
@@ -6118,10 +6029,10 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                   'watch, youtu.be या Shorts का पता कॉपी करें।'),
                                                  ('प्रारूप MP4 रखें', 'वीडियो (MP4) या ऑटो चुनें, 33 लिंक तक।'),
                                                  ('ZIP डाउनलोड करें',
-                                                  'हर सार्वजनिक वीडियो एक MP4 बनता है, मुफ़्त पेज पर 720p तक।')],
+                                                  'हर सार्वजनिक वीडियो एक MP4 बनता है, इस पेज पर 720p तक।')],
                                        'sections': [['जुड़ा MP4, दो स्ट्रीम से',
                                                      'YouTube अक्सर चित्र और ध्वनि अलग रखता है। यह डाउनलोडर उन्हें '
-                                                     'एक MP4 में जोड़ता है। मुफ़्त पेज 720p पर रुकता है; छोटी '
+                                                     'एक MP4 में जोड़ता है। यह पेज 720p पर रुकता है; छोटी '
                                                      'फ़ाइल के लिए 480p या 360p चुन सकते हैं। लगभग 10 मिनट से लंबे '
                                                      'वीडियो यहाँ अस्वीकृत होते हैं।',
                                                      'केवल ध्वनि के लिए <a href="/youtube-to-mp3/">YouTube से '
@@ -6131,7 +6042,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                      'चाहिए, छूटते हैं। अन्य नेटवर्क उसी ZIP में आ सकते हैं।',
                                                      'देखें <a href="/youtube-downloader/">YouTube डाउनलोडर</a>, '
                                                      '<a href="/how-to/youtube/">गाइड</a>।']],
-                                       'faq': [('मुफ़्त पर अधिकतम गुणवत्ता?',
+                                       'faq': [('अधिकतम गुणवत्ता?',
                                                 '720p। '),
                                                ('चित्र और ध्वनि अलग क्यों होते थे?',
                                                 'YouTube उन्हें अलग स्ट्रीम में रखता है; यह पेज उन्हें एक MP4 में '
@@ -6173,7 +6084,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                       'के खुले वीडियो, जिन्हें यह डाउनलोडर पढ़ सके। उन्हें एक सूची में मिलाएँ।'),
                                      ('MP3 की गुणवत्ता?', 'सर्वर ध्वनि 192 kbps के MP3 के रूप में निकालता है।'),
                                      ('33 YouTube लिंक एक साथ?',
-                                      'हाँ, मुफ़्त पेज पर। '),
+                                      'हाँ, इस पेज पर। '),
                                      ('फ़ोटो पोस्ट क्यों छूटी?',
                                       'ऑडियो (MP3) ध्वनि रखता है और स्थिर छवियाँ छोड़ता है। फ़ोटो हो तो ऑटो '
                                       'इस्तेमाल करें।')]},
@@ -6209,7 +6120,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                              'faq': [('MP3 की गुणवत्ता?', '192 kbps, खुली ध्वनि ट्रैक से।'),
                                      ('प्लेलिस्ट की लिंक सब बदल देगी?',
                                       'नहीं। अगर लिंक प्लेलिस्ट का एक वीडियो है, तो केवल वही बनेगा। हर चाहिए '
-                                      'वीडियो कॉपी करें, मुफ़्त पेज पर 33 तक।'),
+                                      'वीडियो कॉपी करें, इस पेज पर 33 तक।'),
                                      ('TikTok या Instagram उसी MP3 ZIP में?',
                                       'हाँ। दोनों चिपकाएँ और ऑडियो (MP3) चुनें।'),
                                      ('वीडियो क्यों असफल हुआ?',
@@ -6239,7 +6150,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                           'पंक्ति बाकी को नहीं रोकती। TikTok Stories समर्थित नहीं हैं, क्योंकि '
                                           'साइट खाते में प्रवेश नहीं करती।'],
                                          ['नेटवर्क मिलाना और सीमाएँ',
-                                          'आप उसी MP3 ZIP में YouTube, Instagram या अन्य नेटवर्क जोड़ सकते हैं। मुफ़्त पेज पर: 33 लिंक और लगभग 10 मिनट प्रति वीडियो। ',
+                                          'आप उसी MP3 ZIP में YouTube, Instagram या अन्य नेटवर्क जोड़ सकते हैं। इस पेज पर: 33 लिंक और लगभग 10 मिनट प्रति वीडियो। ',
                                           'देखें <a href="/tiktok-downloader/">TikTok वीडियो</a>, <a '
                                           'href="/mp3-downloader/">MP3 डाउनलोडर</a>, <a '
                                           'href="/how-to/tiktok/">TikTok गाइड</a>।']],
@@ -6272,7 +6183,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                          'href="/vimeo-downloader/">Vimeo डाउनलोडर</a> पर ऑटो या वीडियो (MP4) '
                                          'इस्तेमाल करें।',
                                          'फ़ील्ड वही पैकेट टूल है। आप Vimeo को YouTube या अन्य नेटवर्क के साथ MP3 '
-                                         'काम में मिला सकते हैं, मुफ़्त पेज पर 33 तक। साइट Vimeo में प्रवेश नहीं '
+                                         'काम में मिला सकते हैं, इस पेज पर 33 तक। साइट Vimeo में प्रवेश नहीं '
                                          'करती।'],
                                         ['सीमाएँ और त्रुटियाँ',
                                          'सीमा से लंबा वीडियो केवल उसी पंक्ति में अस्वीकृत होता है। अगर Vimeo लॉग इन या पासवर्ड माँगे, पंक्ति कारण दिखाती है; बाकी काम चलता है। ZIP सहेजें; सर्वर प्रतियाँ लगभग एक घंटे बाद हटती हैं।',
@@ -6307,7 +6218,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                              'डाउनलोडर</a> या <a href="/instagram-photo-downloader/">फ़ोटो</a> पेज '
                                              'पर ऑटो इस्तेमाल करें।',
                                              'आप Reels को YouTube या TikTok के साथ उसी MP3 काम में मिला सकते हैं, '
-                                             'मुफ़्त पेज पर 33 तक। Stories, हाइलाइट्स और निजी खाते नहीं बदलते।'],
+                                             'इस पेज पर 33 तक। Stories, हाइलाइट्स और निजी खाते नहीं बदलते।'],
                                             ['सीमाएँ और त्रुटियाँ',
                                              'अगर Instagram अनुरोध सीमित करे, पंक्ति कारण दिखाती है; कुछ मिनट '
                                              'प्रतीक्षा करें और केवल असफल लिंक दोहराएँ। सीमा से लंबा वीडियो '
@@ -6344,10 +6255,10 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                             'इस्तेमाल करें।',
                                             'फ़ील्ड वही टूल है जो <a href="/facebook-downloader/">Facebook '
                                             'डाउनलोडर</a> पर है। आप Facebook वीडियो को YouTube के साथ MP3 काम में '
-                                            'मिला सकते हैं, मुफ़्त पेज पर 33 तक। केवल-मित्र, बंद समूह, और लॉग इन '
+                                            'मिला सकते हैं, इस पेज पर 33 तक। केवल-मित्र, बंद समूह, और लॉग इन '
                                             'के बाद दिखने वाली पोस्ट नहीं बचतीं।'],
                                            ['सीमाएँ और त्रुटियाँ',
-                                            'Facebook अक्सर डेटा-सेंटर पते के दौरे अस्वीकृत करता है। तब पंक्ति कारण दिखाती है, पता failures.txt में जाता है, बाकी काम चलता है। मुफ़्त पेज हर वीडियो को लगभग 10 मिनट तक सीमित करता है। ZIP सहेजें; सर्वर प्रतियाँ लगभग एक घंटे बाद हटती हैं।',
+                                            'Facebook अक्सर डेटा-सेंटर पते के दौरे अस्वीकृत करता है। तब पंक्ति कारण दिखाती है, पता failures.txt में जाता है, बाकी काम चलता है। यह पेज हर वीडियो को लगभग 10 मिनट तक सीमित करता है। ZIP सहेजें; सर्वर प्रतियाँ लगभग एक घंटे बाद हटती हैं।',
                                             'देखें <a href="/facebook-downloader/">Facebook वीडियो</a>, <a '
                                             'href="/mp3-downloader/">MP3 डाउनलोडर</a>, <a '
                                             'href="/how-to/facebook/">गाइड</a>।']],
@@ -6383,7 +6294,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                       'फ़ील्ड वही पैकेट टूल है जो <a '
                                                       'href="/facebook-downloader/">Facebook डाउनलोडर</a> पर है। '
                                                       'आप Facebook फ़ोटो को Instagram, Flickr या अन्य नेटवर्क के '
-                                                      'साथ मिला सकते हैं, मुफ़्त पेज पर 33 तक।'],
+                                                      'साथ मिला सकते हैं, इस पेज पर 33 तक।'],
                                                      ['लिंक कैसे कॉपी करें',
                                                       'खुली पोस्ट खोलें और पता कॉपी करें। ऐप में शेयर और लिंक कॉपी '
                                                       'करें। लिंक को गुप्त विंडो में जाँचें: अगर Facebook लॉग इन '
@@ -6400,7 +6311,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                         'faq': [('क्या Facebook खाता चाहिए?',
                                                  'नहीं। केवल वे फ़ोटो बचती हैं जो बिना लॉग इन खुलती हैं।'),
                                                 ('पूरा एल्बम एक लिंक से?',
-                                                 'नहीं। हर खुली पोस्ट की लिंक जोड़ें, मुफ़्त पेज पर 33 तक।'),
+                                                 'नहीं। हर खुली पोस्ट की लिंक जोड़ें, इस पेज पर 33 तक।'),
                                                 ('वीडियो या Instagram उसी ZIP में?',
                                                  'हाँ। ऑटो रखें ताकि फ़ोटो चित्र रहें और वीडियो MP4।'),
                                                 ('फ़ोटो क्यों छूटी?',
@@ -6427,7 +6338,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                     'होती, वह पंक्ति failures.txt में जाती है; बाकी पूरा होता है।',
                                                     'फ़ील्ड वही टूल है जो <a href="/reddit-downloader/">Reddit '
                                                     'डाउनलोडर</a> पर है। आप Reddit छवियों को Imgur, Flickr या '
-                                                    'YouTube के साथ मिला सकते हैं, मुफ़्त पेज पर 33 तक।'],
+                                                    'YouTube के साथ मिला सकते हैं, इस पेज पर 33 तक।'],
                                                    ['यह पेज क्या नहीं करता',
                                                     'यह Reddit में प्रवेश नहीं करता। यह पूरे समुदाय को नहीं घूमता '
                                                     'और टिप्पणियाँ नहीं सहेजता। अगर पोस्ट बंद, हटाई हुई हो या '
@@ -6465,7 +6376,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                        'यह पेज खुले वीडियो पिन को MP4 के रूप में सहेजता है। ऑटो '
                                                        'रखें या वीडियो (MP4) चुनें। अगर ऑडियो (MP3) चुनें, तो केवल '
                                                        '192 kbps की ध्वनि बचती है। बोर्ड, प्रोफ़ाइल या खोज नहीं '
-                                                       'घूमते: हर चाहिए पिन कॉपी करें, मुफ़्त पेज पर 33 तक।',
+                                                       'घूमते: हर चाहिए पिन कॉपी करें, इस पेज पर 33 तक।',
                                                        'फ़ील्ड वही टूल है जो <a '
                                                        'href="/pinterest-downloader/">Pinterest डाउनलोडर</a> पर '
                                                        'है। आप वीडियो पिन को फ़ोटो पिन, Flickr या YouTube के साथ '
@@ -6479,7 +6390,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                        'डाउनलोडर</a>, <a href="/how-to/pinterest/">गाइड</a>, <a '
                                                        'href="/terms/">नियम</a>।']],
                                          'faq': [('पूरा बोर्ड एक लिंक से?',
-                                                  'नहीं। हर खुले पिन की लिंक जोड़ें, मुफ़्त पेज पर 33 तक।'),
+                                                  'नहीं। हर खुले पिन की लिंक जोड़ें, इस पेज पर 33 तक।'),
                                                  ('फ़ोटो पिन भी?',
                                                   'हाँ, अगर ऑटो रखें। यह पेज वीडियो पिन पर केंद्रित है; फ़ोटो '
                                                   'चित्र बनती हैं।'),
@@ -6507,11 +6418,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                      'यह पेज खुली X पोस्ट की छवियाँ सहेजता है। पोस्ट में कई फ़ोटो '
                                                      'हों तो ऑटो पर हर एक फ़ाइल बनती है, क्रम में। उसी पोस्ट का '
                                                      'वीडियो MP4 बनता है। ऑडियो (MP3) स्थिर छवियाँ छोड़ देता है।',
-                                                     'फ़ील्ड वही टूल है जो <a href="/twitter-downloader/">X '
-                                                     'डाउनलोडर</a> पर है। x.com और twitter.com दोनों चलते हैं। आप '
-                                                     'X पोस्ट को Instagram या Reddit के साथ मिला सकते हैं, मुफ़्त '
-                                                     'पेज पर 33 तक। थ्रेड या पूरा प्रोफ़ाइल नहीं घूमता: हर चाहिए '
-                                                     'पोस्ट कॉपी करें।'],
+                                                     'फ़ील्ड वही टूल है जो <a href="/twitter-downloader/">X डाउनलोडर</a> पर है। x.com और twitter.com दोनों चलते हैं। आप X पोस्ट को Instagram या Reddit के साथ मिला सकते हैं, इस पेज पर 33 तक। थ्रेड या पूरा प्रोफ़ाइल नहीं घूमता: हर चाहिए पोस्ट कॉपी करें।'],
                                                     ['यह पेज क्या नहीं करता',
                                                      'यह खाते में प्रवेश नहीं करता। यह सुरक्षित प्रोफ़ाइल नहीं '
                                                      'खोलता। यह एक लिंक से पूरा प्रोफ़ाइल या पूरी थ्रेड नहीं लाता। '
@@ -6551,7 +6458,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                     'फ़ील्ड वही पैकेट टूल है जो <a '
                                                     'href="/tiktok-downloader/">TikTok डाउनलोडर</a> पर है। आप '
                                                     'फ़ोटो पोस्ट को सामान्य TikTok वीडियो या Instagram और YouTube '
-                                                    'के साथ मिला सकते हैं, मुफ़्त पेज पर 33 तक। छोटी लिंक '
+                                                    'के साथ मिला सकते हैं, इस पेज पर 33 तक। छोटी लिंक '
                                                     'vm.tiktok.com पूरी तरह चलती हैं।'],
                                                    ['यह पेज क्या नहीं करता',
                                                     'यह TikTok में प्रवेश नहीं करता। बंद और हटाई पोस्ट छूटती हैं। '
@@ -6585,10 +6492,10 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                     'Chỉ Reels hoặc kèm mạng khác. Để Tự động hoặc Video (MP4).'),
                                                    ('Tải ZIP',
                                                     'Nhấn Tải xuống. Mỗi Reel công khai thành MP4 tối đa 720p trên '
-                                                    'trang miễn phí.')],
+                                                    'trang này.')],
                                          'sections': [['Reels, không phải Stories',
                                                        'Reels là video dọc ngắn và được lưu thành MP4 cùng hình '
-                                                       'dạng, tối đa 720p trên trang miễn phí (720×1280 với khung '
+                                                       'dạng, tối đa 720p trên trang này (720×1280 với khung '
                                                        'dọc; giới hạn là cạnh ngắn hơn). Stories và Highlights '
                                                        'không được hỗ trợ vì trang không vào Instagram.',
                                                        'Nếu lô còn ảnh hoặc carousel, hãy để Tự động. MP3 sẽ bỏ '
@@ -6596,13 +6503,13 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                       ['Nhiều liên kết, một ZIP',
                                                        'Công cụ Reels một liên kết bắt bạn lặp lại từng địa chỉ. Ở '
                                                        'đây danh sách là một việc. Bạn có thể trộn Reels với '
-                                                       'YouTube Shorts hoặc TikTok, tối đa 33 trên trang miễn phí.',
+                                                       'YouTube Shorts hoặc TikTok, tối đa 33 trên trang này.',
                                                        'Xem <a href="/instagram-downloader/">trình tải '
                                                        'Instagram</a>, <a href="/instagram-to-mp3/">Instagram sang '
                                                        'MP3</a>, <a href="/how-to/instagram/">hướng dẫn '
                                                        'Instagram</a>.']],
                                          'faq': [('Còn Stories?', 'Không. Trang không đăng nhập.'),
-                                                 ('Chất lượng miễn phí?',
+                                                 ('Chất lượng?',
                                                   'Tối đa 720p, 720×1280 với Reel dọc. '),
                                                  ('Mạng khác?', 'Có. Một ZIP.'),
                                                  ('Chỉ lấy tiếng?', 'Chọn Âm thanh (MP3), 192 kbps.')]},
@@ -6629,7 +6536,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                        'MP4.'],
                                                       ['Danh sách hàng loạt',
                                                        'Bạn có thể trộn ảnh Instagram với Flickr hoặc Reddit, tối '
-                                                       'đa 33 trên trang miễn phí. Tài khoản riêng tư không mở '
+                                                       'đa 33 trên trang này. Tài khoản riêng tư không mở '
                                                        'được.',
                                                        'Xem <a '
                                                        'href="/instagram-carousel-downloader/">carousel</a>, <a '
@@ -6680,7 +6587,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                 'lưu MP4 dọc trong một ZIP, tối đa 720p.',
                                         'h1': 'Trình tải YouTube Shorts cho <span class="m">cả danh sách</span>',
                                         'lead': 'Dán Shorts công khai và lưu chúng thành MP4 dọc trong một ZIP. '
-                                                'Trên trang miễn phí tối đa 720p (720×1280). Video YouTube thường '
+                                                'Trên trang này tối đa 720p (720×1280). Video YouTube thường '
                                                 'cũng có thể chung danh sách.',
                                         'crumb': 'YouTube Shorts',
                                         'tool': True,
@@ -6689,13 +6596,13 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                   ('Dán tối đa 33 liên kết',
                                                    'Có thể thêm video thường hoặc mạng khác. Để Tự động hoặc MP4.'),
                                                   ('Tải ZIP',
-                                                   'Mỗi Short công khai thành MP4 dọc, trong giới hạn miễn phí.')],
+                                                   'Mỗi Short công khai thành MP4 dọc, trong giới hạn.')],
                                         'sections': [['Shorts dọc, tối đa 720p',
-                                                      'Shorts vẫn giữ dạng dọc. Giới hạn miễn phí là cạnh ngắn hơn: 720p, khung dọc 720×1280. Shorts giới hạn độ tuổi cần đăng nhập Google bị bỏ qua.',
+                                                      'Shorts vẫn giữ dạng dọc. Giới hạn là cạnh ngắn hơn: 720p, khung dọc 720×1280. Shorts giới hạn độ tuổi cần đăng nhập Google bị bỏ qua.',
                                                       'Chỉ cần tiếng thì chọn Âm thanh (MP3), 192 kbps.'],
                                                      ['Danh sách là một việc',
                                                       'Bạn có thể trộn Shorts với video YouTube dài hoặc TikTok '
-                                                      'trong một ZIP, tối đa 33 trên trang miễn phí. Danh sách '
+                                                      'trong một ZIP, tối đa 33 trên trang này. Danh sách '
                                                       'phát không bị quét.',
                                                       'Xem <a href="/youtube-downloader/">trình tải YouTube</a>, '
                                                       '<a href="/youtube-to-mp3/">YouTube sang MP3</a>, <a '
@@ -6703,14 +6610,14 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                         'faq': [('Shorts giới hạn độ tuổi?',
                                                  'Những Shorts yêu cầu đăng nhập Google bị bỏ qua.'),
                                                 ('Chất lượng?',
-                                                 'Tối đa 720×1280 khi miễn phí. '),
+                                                 'Tối đa 720×1280. '),
                                                 ('Video thường cùng lúc?', 'Có. Một danh sách, một ZIP.'),
                                                 ('Danh sách phát?',
                                                  'Chỉ video có liên kết bạn dán được lưu, không phải cả danh '
                                                  'sách.')]},
         '/youtube-video-downloader/': {'title': 'YouTube sang MP4: nhiều video một lúc',
                                        'desc': 'Lưu video YouTube công khai thành MP4 theo lô, tối đa 720p trên '
-                                               'trang miễn phí. Dán tối đa 33 liên kết, gồm Shorts, trong một ZIP.',
+                                               'trang này. Dán tối đa 33 liên kết, gồm Shorts, trong một ZIP.',
                                        'h1': 'YouTube sang MP4 cho <span class="m">cả danh sách</span>',
                                        'lead': 'Tải video YouTube công khai thành MP4 đã ghép. Dán tối đa 33 liên '
                                                'kết và lưu một ZIP. Hình và tiếng, khi tách, được ghép thành một '
@@ -6722,11 +6629,10 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                  ('Để định dạng MP4',
                                                   'Chọn Video (MP4) hoặc Tự động, tối đa 33 liên kết.'),
                                                  ('Tải ZIP',
-                                                  'Mỗi video công khai thành một MP4, tối đa 720p trên trang miễn '
-                                                  'phí.')],
+                                                  'Mỗi video công khai thành một MP4, tối đa 720p trên trang này.')],
                                        'sections': [['MP4 đã ghép, từ hai luồng',
                                                      'YouTube thường tách hình và tiếng. Trình tải này ghép chúng '
-                                                     'thành một MP4. Trang miễn phí dừng ở 720p; bạn có thể chọn '
+                                                     'thành một MP4. Trang này dừng ở 720p; bạn có thể chọn '
                                                      '480p hoặc 360p cho tệp nhỏ hơn. Video dài hơn khoảng 10 phút '
                                                      'bị từ chối tại đây.',
                                                      'Chỉ cần tiếng, xem <a href="/youtube-to-mp3/">YouTube sang '
@@ -6736,7 +6642,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                      'đăng nhập bị bỏ qua. Mạng khác có thể chung ZIP.',
                                                      'Xem <a href="/youtube-downloader/">trình tải YouTube</a>, <a '
                                                      'href="/how-to/youtube/">hướng dẫn</a>.']],
-                                       'faq': [('Chất lượng tối đa khi miễn phí?',
+                                       'faq': [('Chất lượng tối đa?',
                                                 '720p. '),
                                                ('Vì sao hình và tiếng từng tách?',
                                                 'YouTube giữ chúng thành hai luồng; trang này ghép thành một MP4.'),
@@ -6779,7 +6685,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                       'các mạng khác mà trình tải đọc được. Hãy trộn chúng trong một danh sách.'),
                                      ('Chất lượng MP3?', 'Máy chủ trích tiếng thành MP3 192 kbps.'),
                                      ('33 liên kết YouTube cùng lúc?',
-                                      'Có, trên trang miễn phí. '),
+                                      'Có, trên trang này. '),
                                      ('Vì sao bài ảnh bị bỏ qua?',
                                       'Âm thanh (MP3) giữ tiếng và bỏ hình tĩnh. Nếu có ảnh, hãy dùng Tự động.')]},
         '/youtube-to-mp3/': {'title': 'YouTube sang MP3: nhiều video một lúc',
@@ -6817,7 +6723,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                              'faq': [('Chất lượng MP3?', '192 kbps, từ kênh tiếng mở.'),
                                      ('Liên kết danh sách phát có chuyển hết không?',
                                       'Không. Nếu liên kết là một video trong danh sách, chỉ video đó được chuyển. '
-                                      'Sao chép từng video bạn cần, tối đa 33 trên trang miễn phí.'),
+                                      'Sao chép từng video bạn cần, tối đa 33 trên trang này.'),
                                      ('TikTok hoặc Instagram trong cùng ZIP MP3?',
                                       'Có. Dán cả hai và chọn Âm thanh (MP3).'),
                                      ('Vì sao video thất bại?',
@@ -6847,7 +6753,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                           'là danh sách, và một dòng thất bại không dừng các dòng khác. Stories '
                                           'TikTok không được hỗ trợ vì trang không vào tài khoản.'],
                                          ['Trộn mạng và giới hạn',
-                                          'Bạn có thể thêm YouTube, Instagram hoặc mạng khác vào cùng ZIP MP3. Trên trang miễn phí: 33 liên kết và khoảng 10 phút mỗi video. ',
+                                          'Bạn có thể thêm YouTube, Instagram hoặc mạng khác vào cùng ZIP MP3. Trên trang này: 33 liên kết và khoảng 10 phút mỗi video. ',
                                           'Xem <a href="/tiktok-downloader/">video TikTok</a>, <a '
                                           'href="/mp3-downloader/">trình tải MP3</a>, <a '
                                           'href="/how-to/tiktok/">hướng dẫn TikTok</a>.']],
@@ -6878,7 +6784,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                          'Trang không xuất khung hình. Nếu cần hình, dùng Tự động hoặc Video (MP4) '
                                          'trên <a href="/vimeo-downloader/">trình tải Vimeo</a>.',
                                          'Ô này là cùng công cụ hàng loạt. Bạn có thể trộn Vimeo với YouTube hoặc '
-                                         'mạng khác trong công việc MP3, tối đa 33 trên trang miễn phí. Trang '
+                                         'mạng khác trong công việc MP3, tối đa 33 trên trang này. Trang '
                                          'không vào Vimeo.'],
                                         ['Giới hạn và lỗi',
                                          'Video dài hơn giới hạn chỉ bị từ chối trên dòng đó. Nếu Vimeo yêu cầu đăng nhập hoặc mật khẩu, dòng hiện lý do; phần còn lại tiếp tục. Hãy lưu ZIP; bản sao trên máy chủ bị xóa khoảng một giờ sau.',
@@ -6912,7 +6818,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                              'động trên <a href="/instagram-downloader/">trình tải Instagram</a> '
                                              'hoặc trang <a href="/instagram-photo-downloader/">ảnh</a>.',
                                              'Bạn có thể trộn Reels với YouTube hoặc TikTok trong cùng công việc '
-                                             'MP3, tối đa 33 trên trang miễn phí. Stories, Highlights và tài khoản '
+                                             'MP3, tối đa 33 trên trang này. Stories, Highlights và tài khoản '
                                              'riêng tư không được chuyển.'],
                                             ['Giới hạn và lỗi',
                                              'Nếu Instagram giới hạn yêu cầu, dòng hiện lý do; đợi vài phút rồi '
@@ -6948,10 +6854,10 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                             'href="/facebook-photo-downloader/">trình tải ảnh Facebook</a>.',
                                             'Ô này là cùng công cụ với <a href="/facebook-downloader/">trình tải '
                                             'Facebook</a>. Bạn có thể trộn video Facebook với YouTube trong công '
-                                            'việc MP3, tối đa 33 trên trang miễn phí. Bài chỉ bạn bè, nhóm kín, và '
+                                            'việc MP3, tối đa 33 trên trang này. Bài chỉ bạn bè, nhóm kín, và '
                                             'nội dung chỉ hiện sau đăng nhập không được lưu.'],
                                            ['Giới hạn và lỗi',
-                                            'Facebook thường từ chối địa chỉ trung tâm dữ liệu. Khi đó dòng hiện lý do, địa chỉ vào failures.txt, phần còn lại tiếp tục. Trang miễn phí giới hạn mỗi video khoảng 10 phút. Hãy lưu ZIP; bản sao trên máy chủ bị xóa khoảng một giờ sau.',
+                                            'Facebook thường từ chối địa chỉ trung tâm dữ liệu. Khi đó dòng hiện lý do, địa chỉ vào failures.txt, phần còn lại tiếp tục. Trang này giới hạn mỗi video khoảng 10 phút. Hãy lưu ZIP; bản sao trên máy chủ bị xóa khoảng một giờ sau.',
                                             'Xem <a href="/facebook-downloader/">video Facebook</a>, <a '
                                             'href="/mp3-downloader/">trình tải MP3</a>, <a '
                                             'href="/how-to/facebook/">hướng dẫn</a>.']],
@@ -6984,7 +6890,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                       'Ô này là cùng công cụ hàng loạt với <a '
                                                       'href="/facebook-downloader/">trình tải Facebook</a>. Bạn có '
                                                       'thể trộn ảnh Facebook với Instagram, Flickr hoặc mạng khác, '
-                                                      'tối đa 33 trên trang miễn phí.'],
+                                                      'tối đa 33 trên trang này.'],
                                                      ['Cách sao chép liên kết',
                                                       'Mở bài công khai và sao chép địa chỉ. Trong ứng dụng, dùng '
                                                       'Chia sẻ rồi Sao chép liên kết. Kiểm tra liên kết trong cửa '
@@ -7002,8 +6908,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                         'faq': [('Tôi có cần tài khoản Facebook không?',
                                                  'Không. Chỉ những ảnh mở được mà không đăng nhập mới được lưu.'),
                                                 ('Cả album bằng một liên kết?',
-                                                 'Không. Thêm liên kết từng bài mở, tối đa 33 trên trang miễn '
-                                                 'phí.'),
+                                                 'Không. Thêm liên kết từng bài mở, tối đa 33 trên trang này.'),
                                                 ('Video hoặc Instagram trong cùng ZIP?',
                                                  'Có. Để Tự động để ảnh vẫn là hình và video là MP4.'),
                                                 ('Vì sao ảnh bị bỏ qua?',
@@ -7030,7 +6935,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                     'tất.',
                                                     'Ô này là cùng công cụ với <a href="/reddit-downloader/">trình '
                                                     'tải Reddit</a>. Bạn có thể trộn hình Reddit với Imgur, Flickr '
-                                                    'hoặc YouTube, tối đa 33 trên trang miễn phí.'],
+                                                    'hoặc YouTube, tối đa 33 trên trang này.'],
                                                    ['Trang này không làm gì',
                                                     'Trang không vào Reddit. Trang không đi hết cộng đồng và không '
                                                     'lưu bình luận. Nếu bài riêng tư, đã xóa hoặc Reddit yêu cầu '
@@ -7065,11 +6970,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                     'Video (MP4).'),
                                                    ('Tải ZIP', 'Mỗi ghim video mở thành MP4 trong một ZIP.')],
                                          'sections': [['Ghim video, không phải cả bảng',
-                                                       'Trang này lưu ghim video mở thành MP4. Để Tự động hoặc '
-                                                       'chọn Video (MP4). Nếu chọn Âm thanh (MP3), chỉ tiếng 192 '
-                                                       'kbps được lưu. Bảng, hồ sơ hoặc tìm kiếm không bị quét: '
-                                                       'hãy sao chép từng ghim bạn cần, tối đa 33 trên trang miễn '
-                                                       'phí.',
+                                                       'Trang này lưu ghim video mở thành MP4. Để Tự động hoặc chọn Video (MP4). Nếu chọn Âm thanh (MP3), chỉ tiếng 192 kbps được lưu. Bảng, hồ sơ hoặc tìm kiếm không bị quét: hãy sao chép từng ghim bạn cần, tối đa 33 trên trang này.',
                                                        'Ô này là cùng công cụ với <a '
                                                        'href="/pinterest-downloader/">trình tải Pinterest</a>. Bạn '
                                                        'có thể trộn ghim video với ghim ảnh, Flickr hoặc YouTube '
@@ -7083,8 +6984,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                        'Pinterest</a>, <a href="/how-to/pinterest/">hướng dẫn</a>, '
                                                        '<a href="/terms/">điều khoản</a>.']],
                                          'faq': [('Cả bảng bằng một liên kết?',
-                                                  'Không. Thêm liên kết từng ghim mở, tối đa 33 trên trang miễn '
-                                                  'phí.'),
+                                                  'Không. Thêm liên kết từng ghim mở, tối đa 33 trên trang này.'),
                                                  ('Ghim ảnh nữa?',
                                                   'Có, nếu để Tự động. Trang này tập trung vào ghim video; ảnh '
                                                   'được lưu thành hình.'),
@@ -7115,7 +7015,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                      'Ô này là cùng công cụ với <a '
                                                      'href="/twitter-downloader/">trình tải X</a>. Cả x.com và '
                                                      'twitter.com đều dùng được. Bạn có thể trộn bài X với '
-                                                     'Instagram hoặc Reddit, tối đa 33 trên trang miễn phí. Chuỗi '
+                                                     'Instagram hoặc Reddit, tối đa 33 trên trang này. Chuỗi '
                                                      'hoặc cả hồ sơ không bị quét: hãy sao chép từng bài bạn cần.'],
                                                     ['Trang này không làm gì',
                                                      'Trang không vào tài khoản. Trang không mở hồ sơ được bảo vệ. '
@@ -7158,7 +7058,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                     'Ô này là cùng công cụ hàng loạt với <a '
                                                     'href="/tiktok-downloader/">trình tải TikTok</a>. Bạn có thể '
                                                     'trộn bài ảnh với video TikTok thường hoặc với Instagram và '
-                                                    'YouTube, tối đa 33 trên trang miễn phí. Liên kết ngắn '
+                                                    'YouTube, tối đa 33 trên trang này. Liên kết ngắn '
                                                     'vm.tiktok.com dùng được như địa chỉ đầy đủ.'],
                                                    ['Trang này không làm gì',
                                                     'Trang không vào TikTok. Bài riêng tư và đã xóa bị bỏ qua. '
@@ -7191,11 +7091,10 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                    ('الصق حتى 33 رابطًا',
                                                     'Reels فقط أو مع شبكات أخرى. اترك «تلقائي» أو فيديو (MP4).'),
                                                    ('نزّل ZIP',
-                                                    'اضغط تنزيل. يصبح كل Reel عام MP4 حتى 720p في الصفحة '
-                                                    'المجانية.')],
+                                                    'اضغط تنزيل. يصبح كل Reel عام MP4 حتى 720p في هذه الصفحة.')],
                                          'sections': [['Reels لا Stories',
                                                        'Reels فيديوهات عمودية قصيرة وتُحفظ كملف MP4 بالشكل نفسه، '
-                                                       'حتى 720p في الصفحة المجانية (720×1280 للإطار العمودي؛ الحد '
+                                                       'حتى 720p في هذه الصفحة (720×1280 للإطار العمودي؛ الحد '
                                                        'هو الضلع الأقصر). Stories وHighlights غير مدعومة لأن '
                                                        'الموقع لا يدخل Instagram.',
                                                        'إذا ضمّت الدفعة صورًا أو carousel فاترك «تلقائي». سيتجاوز '
@@ -7203,12 +7102,12 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                       ['عدة روابط، ZIP واحد',
                                                        'أداة Reels برابط واحد تجبرك على التكرار لكل عنوان. هنا '
                                                        'القائمة مهمة واحدة. يمكنك خلط Reels مع YouTube Shorts أو '
-                                                       'TikTok، حتى 33 في الصفحة المجانية.',
+                                                       'TikTok، حتى 33 في هذه الصفحة.',
                                                        'انظر <a href="/instagram-downloader/">منزّل Instagram</a> '
                                                        'و<a href="/instagram-to-mp3/">Instagram إلى MP3</a> و<a '
                                                        'href="/how-to/instagram/">دليل Instagram</a>.']],
                                          'faq': [('ماذا عن Stories؟', 'لا. الموقع لا يسجّل الدخول.'),
-                                                 ('الجودة المجانية؟',
+                                                 ('الجودة؟',
                                                   'حتى 720p، و720×1280 لـ Reel عمودي. '),
                                                  ('شبكات أخرى؟', 'نعم. ZIP واحد.'),
                                                  ('الصوت فقط؟', 'اختر صوت (MP3)، 192 kbps.')]},
@@ -7232,7 +7131,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                        'MP4.'],
                                                       ['قائمة جماعية',
                                                        'يمكنك خلط صور Instagram مع Flickr أو Reddit، حتى 33 في '
-                                                       'الصفحة المجانية. لا تُفتح الحسابات الخاصة.',
+                                                       'هذه الصفحة. لا تُفتح الحسابات الخاصة.',
                                                        'انظر <a '
                                                        'href="/instagram-carousel-downloader/">carousel</a> و<a '
                                                        'href="/how-to/instagram/">دليل Instagram</a>.']],
@@ -7278,9 +7177,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                         'desc': 'نزّل YouTube Shorts العامة دفعة. الصق حتى 33 رابطًا واحفظ MP4 '
                                                 'عمودي في ZIP، حتى 720p.',
                                         'h1': 'منزّل YouTube Shorts لـ<span class="m">القائمة كلها</span>',
-                                        'lead': 'الصق Shorts عامة واحفظها كملف MP4 عمودي في ZIP. في الصفحة '
-                                                'المجانية حتى 720p (720×1280). يمكن أن تشترك فيديوهات YouTube '
-                                                'العادية في القائمة.',
+                                        'lead': 'الصق Shorts عامة واحفظها كملف MP4 عمودي في ZIP. في هذه الصفحة حتى 720p (720×1280). يمكن أن تشترك فيديوهات YouTube العادية في القائمة.',
                                         'crumb': 'YouTube Shorts',
                                         'tool': True,
                                         'howto': [('انسخ رابط كل Short',
@@ -7289,25 +7186,24 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                    'يمكن إضافة فيديوهات عادية أو شبكات أخرى. اترك «تلقائي» أو '
                                                    'MP4.'),
                                                   ('نزّل ZIP',
-                                                   'يصبح كل Short عام MP4 عموديًا ضمن الحدود المجانية.')],
+                                                   'يصبح كل Short عام MP4 عموديًا ضمن الحدود.')],
                                         'sections': [['Shorts عمودية حتى 720p',
-                                                      'تبقى Shorts عمودية. الحد المجاني هو الضلع الأقصر: 720p، والإطار العمودي 720×1280. تُتخطى Shorts مقيدة العمر التي تحتاج تسجيل دخول Google.',
+                                                      'تبقى Shorts عمودية. الحد هو الضلع الأقصر: 720p، والإطار العمودي 720×1280. تُتخطى Shorts مقيدة العمر التي تحتاج تسجيل دخول Google.',
                                                       'للصوت فقط اختر صوت (MP3)، 192 kbps.'],
                                                      ['القائمة مهمة واحدة',
                                                       'يمكنك خلط Shorts مع فيديوهات YouTube الطويلة أو TikTok في '
-                                                      'ZIP واحد، حتى 33 في الصفحة المجانية. لا زحف إلى قوائم '
+                                                      'ZIP واحد، حتى 33 في هذه الصفحة. لا زحف إلى قوائم '
                                                       'التشغيل.',
                                                       'انظر <a href="/youtube-downloader/">منزّل YouTube</a> و<a '
                                                       'href="/youtube-to-mp3/">YouTube إلى MP3</a> و<a '
                                                       'href="/how-to/youtube/">الدليل</a>.']],
                                         'faq': [('Shorts مقيدة العمر؟', 'تُتخطى تلك التي تتطلب تسجيل دخول Google.'),
-                                                ('الجودة؟', 'حتى 720×1280 مجانًا. '),
+                                                ('الجودة؟', 'حتى 720×1280. '),
                                                 ('فيديوهات عادية معها؟', 'نعم. قائمة واحدة وملف ZIP واحد.'),
                                                 ('قائمة تشغيل؟',
                                                  'يُحفظ فقط الفيديو الذي لصقت رابطه، لا القائمة كلها.')]},
         '/youtube-video-downloader/': {'title': 'YouTube إلى MP4: عدة فيديوهات دفعة',
-                                       'desc': 'احفظ فيديوهات YouTube العامة كملف MP4 دفعة، حتى 720p في الصفحة '
-                                               'المجانية. الصق حتى 33 رابطًا بما فيها Shorts في ZIP.',
+                                       'desc': 'احفظ فيديوهات YouTube العامة كملف MP4 دفعة، حتى 720p في هذه الصفحة. الصق حتى 33 رابطًا بما فيها Shorts في ZIP.',
                                        'h1': 'YouTube إلى MP4 لـ<span class="m">القائمة كلها</span>',
                                        'lead': 'نزّل فيديوهات YouTube العامة كملف MP4 مدمج. الصق حتى 33 رابطًا '
                                                'واحفظ ZIP. تُدمج الصورة والصوت، إن انفصلا، في ملف واحد.',
@@ -7317,10 +7213,10 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                  ('اترك التنسيق MP4',
                                                   'اختر فيديو (MP4) أو «تلقائي»، حتى 33 رابطًا.'),
                                                  ('نزّل ZIP',
-                                                  'يصبح كل فيديو عام ملف MP4 حتى 720p في الصفحة المجانية.')],
+                                                  'يصبح كل فيديو عام ملف MP4 حتى 720p في هذه الصفحة.')],
                                        'sections': [['MP4 مدمج من بثّين',
                                                      'كثيرًا ما يفصل YouTube الصورة عن الصوت. تدمجهما هذه الأداة '
-                                                     'في ملف MP4 واحد. تتوقف الصفحة المجانية عند 720p؛ يمكنك '
+                                                     'في ملف MP4 واحد. تتوقف هذه الصفحة عند 720p؛ يمكنك '
                                                      'اختيار 480p أو 360p لملف أصغر. تُرفض الفيديوهات الأطول من '
                                                      'نحو 10 دقائق هنا.',
                                                      'للصوت فقط انظر <a href="/youtube-to-mp3/">YouTube إلى '
@@ -7330,7 +7226,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                      'تحتاج تسجيل دخول. يمكن أن تشترك شبكات أخرى في ZIP.',
                                                      'انظر <a href="/youtube-downloader/">منزّل YouTube</a> و<a '
                                                      'href="/how-to/youtube/">الدليل</a>.']],
-                                       'faq': [('أقصى جودة مجانية؟',
+                                       'faq': [('أقصى جودة؟',
                                                 '720p. '),
                                                ('لماذا انفصلا الصورة والصوت؟',
                                                 'يحفظهما YouTube في بثّين؛ تدمجهما هذه الصفحة في MP4 واحد.'),
@@ -7368,7 +7264,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                       'وDailymotion وشبكات أخرى تستطيع الأداة قراءتها. اخلطها في قائمة واحدة.'),
                                      ('جودة MP3؟', 'يستخرج الخادم الصوت كملف MP3 بمعدل 192 kbps.'),
                                      ('33 رابط YouTube دفعة واحدة؟',
-                                      'نعم في الصفحة المجانية. '),
+                                      'نعم في هذه الصفحة. '),
                                      ('لماذا تُخطّي منشور الصور؟',
                                       'يبقي صوت (MP3) الصوت ويتجاوز الصور الثابتة. إن وُجدت صور فاستخدم '
                                       '«تلقائي».')]},
@@ -7405,7 +7301,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                              'faq': [('جودة MP3؟', '192 kbps من المسار الصوتي المفتوح.'),
                                      ('هل يحوّل رابط قائمة التشغيل الكل؟',
                                       'لا. إذا كان الرابط فيديوًا في قائمة تشغيل يُحوَّل ذلك الفيديو فقط. انسخ كل '
-                                      'فيديو تحتاجه، حتى 33 في الصفحة المجانية.'),
+                                      'فيديو تحتاجه، حتى 33 في هذه الصفحة.'),
                                      ('TikTok أو Instagram في ZIP MP3 نفسه؟', 'نعم. الصق الاثنين واختر صوت (MP3).'),
                                      ('لماذا فشل الفيديو؟',
                                       'قد يكون خاصًا أو للأعضاء فقط أو مقيد العمر أو أطول من خطتك. اقرأ ذلك الصف '
@@ -7432,7 +7328,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                           'صفحة TikTok فقط تجبرك على تكرار كل عنوان. هنا المهمة قائمة، وصف فاشل لا '
                                           'يوقف البقية. Stories على TikTok غير مدعومة لأن الموقع لا يدخل الحساب.'],
                                          ['خلط الشبكات والحدود',
-                                          'يمكنك إضافة YouTube أو Instagram أو شبكات أخرى إلى ZIP MP3 نفسه. في الصفحة المجانية: 33 رابطًا ونحو 10 دقائق لكل فيديو. ',
+                                          'يمكنك إضافة YouTube أو Instagram أو شبكات أخرى إلى ZIP MP3 نفسه. في هذه الصفحة: 33 رابطًا ونحو 10 دقائق لكل فيديو. ',
                                           'انظر <a href="/tiktok-downloader/">فيديو TikTok</a> و<a '
                                           'href="/mp3-downloader/">منزّل MP3</a> و<a href="/how-to/tiktok/">دليل '
                                           'TikTok</a>.']],
@@ -7460,7 +7356,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                          'بمعدل 192 kbps. لا تصدّر إطارًا. إن احتجت الصورة فاستخدم «تلقائي» أو '
                                          'فيديو (MP4) في <a href="/vimeo-downloader/">منزّل Vimeo</a>.',
                                          'هذا الحقل هو الأداة الجماعية نفسها. يمكنك خلط Vimeo مع YouTube أو شبكات '
-                                         'أخرى في مهمة MP3، حتى 33 في الصفحة المجانية. الموقع لا يدخل Vimeo.'],
+                                         'أخرى في مهمة MP3، حتى 33 في هذه الصفحة. الموقع لا يدخل Vimeo.'],
                                         ['الحدود والأخطاء',
                                          'الفيديو الأطول من خطتك يُرفض في ذلك الصف فقط. إذا طلب Vimeo تسجيل دخول أو كلمة مرور يظهر السبب في الصف؛ وتستمر بقية المهمة. احفظ ZIP؛ تُحذف نسخ الخادم بعد نحو ساعة.',
                                          'انظر <a href="/vimeo-downloader/">فيديو Vimeo</a> و<a '
@@ -7493,7 +7389,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                              'Instagram</a> أو صفحة <a '
                                              'href="/instagram-photo-downloader/">الصور</a>.',
                                              'يمكنك خلط Reels مع YouTube أو TikTok في مهمة MP3 نفسها، حتى 33 في '
-                                             'الصفحة المجانية. لا تُحوَّل Stories وHighlights والحسابات الخاصة.'],
+                                             'هذه الصفحة. لا تُحوَّل Stories وHighlights والحسابات الخاصة.'],
                                             ['الحدود والأخطاء',
                                              'إذا حدّ Instagram الطلبات يظهر السبب في الصف؛ انتظر دقائق ثم أعد فقط '
                                              'الروابط الفاشلة. يُرفض الفيديو الأطول من خطتك في ذلك الصف. وتستمر '
@@ -7526,10 +7422,10 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                             'href="/facebook-photo-downloader/">منزّل صور Facebook</a>.',
                                             'هذا الحقل هو الأداة نفسها في <a href="/facebook-downloader/">منزّل '
                                             'Facebook</a>. يمكنك خلط فيديو Facebook مع YouTube في مهمة MP3، حتى 33 '
-                                            'في الصفحة المجانية. لا تُحفظ منشورات الأصدقاء فقط والمجموعات المغلقة '
+                                            'في هذه الصفحة. لا تُحفظ منشورات الأصدقاء فقط والمجموعات المغلقة '
                                             'وما يظهر بعد تسجيل الدخول.'],
                                            ['الحدود والأخطاء',
-                                            'كثيرًا ما يرفض Facebook زيارات عناوين مراكز البيانات. حينها يظهر السبب في الصف، ويدخل العنوان إلى failures.txt، وتستمر بقية المهمة. تحد الصفحة المجانية كل فيديو بنحو 10 دقائق. احفظ ZIP؛ تُحذف نسخ الخادم بعد نحو ساعة.',
+                                            'كثيرًا ما يرفض Facebook زيارات عناوين مراكز البيانات. حينها يظهر السبب في الصف، ويدخل العنوان إلى failures.txt، وتستمر بقية المهمة. تحد هذه الصفحة كل فيديو بنحو 10 دقائق. احفظ ZIP؛ تُحذف نسخ الخادم بعد نحو ساعة.',
                                             'انظر <a href="/facebook-downloader/">فيديو Facebook</a> و<a '
                                             'href="/mp3-downloader/">منزّل MP3</a> و<a '
                                             'href="/how-to/facebook/">الدليل</a>.']],
@@ -7563,7 +7459,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                       'هذا الحقل هو الأداة الجماعية نفسها في <a '
                                                       'href="/facebook-downloader/">منزّل Facebook</a>. يمكنك خلط '
                                                       'صور Facebook مع Instagram أو Flickr أو شبكات أخرى، حتى 33 '
-                                                      'في الصفحة المجانية.'],
+                                                      'في هذه الصفحة.'],
                                                      ['كيف تنسخ الرابط',
                                                       'افتح المنشور العام وانسخ العنوان. في التطبيق استخدم مشاركة '
                                                       'ثم نسخ الرابط. تحقق من الرابط في نافذة خاصة: إذا طلب '
@@ -7580,7 +7476,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                         'faq': [('هل أحتاج حساب Facebook؟',
                                                  'لا. تُحفظ فقط الصور التي تُفتح بلا تسجيل دخول.'),
                                                 ('الألبوم كله برابط واحد؟',
-                                                 'لا. أضف رابط كل منشور مفتوح، حتى 33 في الصفحة المجانية.'),
+                                                 'لا. أضف رابط كل منشور مفتوح، حتى 33 في هذه الصفحة.'),
                                                 ('فيديو أو Instagram في ZIP نفسه؟',
                                                  'نعم. اترك «تلقائي» لتبقى الصور صورًا والفيديو MP4.'),
                                                 ('لماذا تُخطّي صورة؟',
@@ -7603,10 +7499,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                     'تحفظ هذه الصفحة صور منشورات Reddit المفتوحة. يصبح المعرض، مع '
                                                     '«تلقائي»، ملفًا لكل عنصر بالترتيب. المنشور النصي لا ملف فيه؛ '
                                                     'يدخل ذلك الصف failures.txt وتكتمل البقية.',
-                                                    'هذا الحقل هو الأداة نفسها في <a '
-                                                    'href="/reddit-downloader/">منزّل Reddit</a>. يمكنك خلط صور '
-                                                    'Reddit مع Imgur أو Flickr أو YouTube، حتى 33 في الصفحة '
-                                                    'المجانية.'],
+                                                    'هذا الحقل هو الأداة نفسها في <a href="/reddit-downloader/">منزّل Reddit</a>. يمكنك خلط صور Reddit مع Imgur أو Flickr أو YouTube، حتى 33 في هذه الصفحة.'],
                                                    ['ما لا تفعله هذه الصفحة',
                                                     'الموقع لا يدخل Reddit. لا يمرّ على المجتمع كله ولا يحفظ '
                                                     'التعليقات. إذا كان المنشور خاصًا أو محذوفًا أو طلب Reddit '
@@ -7639,11 +7532,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                     'فيديو (MP4).'),
                                                    ('نزّل ZIP', 'يصبح كل دبوس فيديو مفتوح ملف MP4 في ZIP واحد.')],
                                          'sections': [['دبابيس فيديو لا اللوحة كلها',
-                                                       'تحفظ هذه الصفحة دبابيس الفيديو المفتوحة كملف MP4. اترك '
-                                                       '«تلقائي» أو اختر فيديو (MP4). إذا اخترت صوت (MP3) يُحفظ '
-                                                       'الصوت فقط بمعدل 192 kbps. لا زحف إلى اللوحات أو الملفات '
-                                                       'الشخصية أو البحث: انسخ كل دبوس تحتاجه، حتى 33 في الصفحة '
-                                                       'المجانية.',
+                                                       'تحفظ هذه الصفحة دبابيس الفيديو المفتوحة كملف MP4. اترك «تلقائي» أو اختر فيديو (MP4). إذا اخترت صوت (MP3) يُحفظ الصوت فقط بمعدل 192 kbps. لا زحف إلى اللوحات أو الملفات الشخصية أو البحث: انسخ كل دبوس تحتاجه، حتى 33 في هذه الصفحة.',
                                                        'هذا الحقل هو الأداة نفسها في <a '
                                                        'href="/pinterest-downloader/">منزّل Pinterest</a>. يمكنك '
                                                        'خلط دبابيس الفيديو مع دبابيس الصور أو Flickr أو YouTube في '
@@ -7656,7 +7545,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                        'و<a href="/how-to/pinterest/">الدليل</a> و<a '
                                                        'href="/terms/">الشروط</a>.']],
                                          'faq': [('اللوحة كلها برابط واحد؟',
-                                                  'لا. أضف رابط كل دبوس مفتوح، حتى 33 في الصفحة المجانية.'),
+                                                  'لا. أضف رابط كل دبوس مفتوح، حتى 33 في هذه الصفحة.'),
                                                  ('دبابيس صور أيضًا؟',
                                                   'نعم إذا تركت «تلقائي». تركز هذه الصفحة على دبابيس الفيديو؛ '
                                                   'تُحفظ الصور كصور.'),
@@ -7686,7 +7575,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                      'هذا الحقل هو الأداة نفسها في <a '
                                                      'href="/twitter-downloader/">منزّل X</a>. يعمل x.com '
                                                      'وtwitter.com. يمكنك خلط منشورات X مع Instagram أو Reddit، '
-                                                     'حتى 33 في الصفحة المجانية. لا زحف إلى السلسلة أو الملف '
+                                                     'حتى 33 في هذه الصفحة. لا زحف إلى السلسلة أو الملف '
                                                      'الشخصي كله: انسخ كل منشور تحتاجه.'],
                                                     ['ما لا تفعله هذه الصفحة',
                                                      'الموقع لا يدخل الحساب. لا يفتح الملفات الشخصية المحمية. لا '
@@ -7725,7 +7614,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                     'هذا الحقل هو الأداة الجماعية نفسها في <a '
                                                     'href="/tiktok-downloader/">منزّل TikTok</a>. يمكنك خلط '
                                                     'منشورات الصور مع فيديو TikTok العادي أو مع Instagram '
-                                                    'وYouTube، حتى 33 في الصفحة المجانية. تعمل الروابط المختصرة '
+                                                    'وYouTube، حتى 33 في هذه الصفحة. تعمل الروابط المختصرة '
                                                     'vm.tiktok.com كالعناوين الكاملة.'],
                                                    ['ما لا تفعله هذه الصفحة',
                                                     'الموقع لا يدخل TikTok. تُتخطى المنشورات الخاصة والمحذوفة. لا '
@@ -7745,7 +7634,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                          'desc': '公開のInstagram '
                                                  'Reelsを、最大33件まとめてZIPに。縦型のまま720pまで（短い辺が上限）。Storiesは非対応。他のサイトのショートも同じリストに入れられます。',
                                          'h1': 'Instagram Reelsを<span class="m">一度に複数保存</span>',
-                                         'lead': '公開Reelsのリンクを貼り、縦型のMP4としてZIPに保存します。無料の上限は短い辺で、720×1280のままです。Storiesとハイライトは非対応です。上の同じツールです。',
+                                         'lead': '公開Reelsのリンクを貼り、縦型のMP4としてZIPに保存します。上限は短い辺で、720×1280のままです。Storiesとハイライトは非対応です。上の同じツールです。',
                                          'crumb': 'Instagram Reels',
                                          'tool': True,
                                          'howto': [('公開Reelのリンクをコピーする', '共有から、誰でも開けるアドレスを取ります。'),
@@ -7754,7 +7643,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                          'sections': [['Reelsだけで、Storiesではない',
                                                        '公開の短い縦型動画が対象です。Storiesとハイライト、非公開アカウントはスキップされます。このサイトはInstagramにログインしません。'],
                                                       ['縦型の画質と他のショート',
-                                                       '無料は720pまで、上限は短い辺です。同じZIPにTikTokやShortsを入れられます。音だけなら音声（MP3）、192 kbpsです。']],
+                                                       '画質は720pまで、上限は短い辺です。同じZIPにTikTokやShortsを入れられます。音だけなら音声（MP3）、192 kbpsです。']],
                                          'faq': [('Storiesも保存できますか？', 'いいえ。ログインしないため、Storiesとハイライトは対象外です。'),
                                                  ('縦のままですか？', 'はい。短い辺が上限で、720×1280の形を保ちます。'),
                                                  ('他のサイトの短い動画も？', 'はい。同じリスト、1つのZIPです。'),
@@ -7797,7 +7686,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                         'desc': '公開のYouTube '
                                                 'Shortsを、最大33件まとめてZIPに。縦型のまま720pまで（720×1280、短い辺が上限）。長い動画やTikTokも同じリストに入れられます。',
                                         'h1': 'YouTube Shortsを<span class="m">一度に複数保存</span>',
-                                        'lead': '公開Shortsのリンクを貼り、縦型のMP4としてZIPに保存します。無料の上限は短い辺で、720×1280のままです。長いYouTube動画や他のサイトのショートも同じリストに入れられます。上の同じツールです。',
+                                        'lead': '公開Shortsのリンクを貼り、縦型のMP4としてZIPに保存します。上限は短い辺で、720×1280のままです。長いYouTube動画や他のサイトのショートも同じリストに入れられます。上の同じツールです。',
                                         'crumb': 'YouTube Shorts',
                                         'tool': True,
                                         'howto': [('Shortsのリンクをコピーする', 'youtube.com/shortsまたは共有のアドレスを取ります。'),
@@ -7806,7 +7695,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                         'sections': [['縦型のまま、再生リストはたどらない',
                                                       '公開のShortsが対象です。Googleログインが必要な年齢制限はスキップされます。チャンネルや再生リストのリンクでは、Shorts全体は取りません。必要な各本を貼ってください。'],
                                                      ['画質と他の短い動画',
-                                                      '無料は720pまで、上限は短い辺（720×1280）です。同じZIPに通常の横動画、TikTok、Reelsを入れられます。音だけなら音声（MP3）、192 kbpsです。']],
+                                                      '画質は720pまで、上限は短い辺（720×1280）です。同じZIPに通常の横動画、TikTok、Reelsを入れられます。音だけなら音声（MP3）、192 kbpsです。']],
                                         'faq': [('横に回転しますか？', 'いいえ。縦のままです。上限は短い辺です。'),
                                                 ('長い動画も同じZIPに？', 'はい。同じリストに入れてください。'),
                                                 ('年齢制限は？', 'Googleログインが必要なものはスキップされます。'),
@@ -7986,7 +7875,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                    ('リストを作る', '最大33件。画像ピンが混ざるときは「自動」のままにします。'),
                                                    ('ZIPを保存する', '「ダウンロード」を押します。動画はMP4、画像ピンは画像になります。')],
                                          'sections': [['ピン単位で、ボード単位ではない',
-                                                       '必要な各動画ピンを貼ってください。ボードや検索はたどりません。ログインが必要なピンは開きません。無料は720p・約10分です。'],
+                                                       '必要な各動画ピンを貼ってください。ボードや検索はたどりません。ログインが必要なピンは開きません。上限は720p・約10分です。'],
                                                       ['音と他のサイト',
                                                        '音だけなら音声（MP3）、192 '
                                                        'kbpsです。同じZIPにYouTubeやTikTokの公開動画を入れられます。「公開ピン」は利用許諾そのものではありません。']],
@@ -8032,7 +7921,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                          'desc': '공개 Instagram Reels를 최대 33개까지 ZIP으로 저장하세요. 세로 그대로 720p까지(짧은 변이 '
                                                  '한도). 스토리는 지원하지 않습니다. 다른 사이트의 숏츠도 같은 목록에 넣을 수 있습니다.',
                                          'h1': 'Instagram Reels를 <span class="m">한 번에 여러 개 저장</span>',
-                                         'lead': '공개 Reels 링크를 붙여넣고 세로 MP4로 ZIP에 저장합니다. 무료 한도는 짧은 변이며 720×1280을 '
+                                         'lead': '공개 Reels 링크를 붙여넣고 세로 MP4로 ZIP에 저장합니다. 한도는 짧은 변이며 720×1280을 '
                                                  '유지합니다. 스토리와 하이라이트는 지원하지 않습니다. 위의 같은 도구입니다.',
                                          'crumb': 'Instagram Reels',
                                          'tool': True,
@@ -8043,7 +7932,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                        '공개된 짧은 세로 영상이 대상입니다. 스토리와 하이라이트, 비공개 계정은 건너뜁니다. 이 사이트는 '
                                                        'Instagram에 로그인하지 않습니다.'],
                                                       ['세로 화질과 다른 숏츠',
-                                                       '무료는 720p까지이며 한도는 짧은 변입니다. 같은 ZIP에 TikTok이나 Shorts를 넣을 수 있습니다. 소리만이면 오디오(MP3), 192 kbps입니다.']],
+                                                       '화질은 720p까지이며 한도는 짧은 변입니다. 같은 ZIP에 TikTok이나 Shorts를 넣을 수 있습니다. 소리만이면 오디오(MP3), 192 kbps입니다.']],
                                          'faq': [('스토리도 저장되나요?', '아니요. 로그인하지 않으므로 스토리와 하이라이트는 대상이 아닙니다.'),
                                                  ('세로가 유지되나요?', '네. 짧은 변이 한도이며 720×1280 형태를 유지합니다.'),
                                                  ('다른 사이트의 짧은 영상도요?', '네. 같은 목록, 하나의 ZIP입니다.'),
@@ -8095,7 +7984,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                         'desc': '공개 YouTube Shorts를 최대 33개까지 ZIP으로 저장하세요. 세로 그대로 720p까지(720×1280, '
                                                 '짧은 변이 한도). 긴 영상이나 TikTok도 같은 목록에 넣을 수 있습니다.',
                                         'h1': 'YouTube Shorts를 <span class="m">한 번에 여러 개 저장</span>',
-                                        'lead': '공개 Shorts 링크를 붙여넣고 세로 MP4로 ZIP에 저장합니다. 무료 한도는 짧은 변이며 720×1280을 '
+                                        'lead': '공개 Shorts 링크를 붙여넣고 세로 MP4로 ZIP에 저장합니다. 한도는 짧은 변이며 720×1280을 '
                                                 '유지합니다. 긴 YouTube 영상이나 다른 사이트의 숏츠도 같은 목록에 넣을 수 있습니다. 위의 같은 도구입니다.',
                                         'crumb': 'YouTube Shorts',
                                         'tool': True,
@@ -8106,7 +7995,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                       '공개 Shorts가 대상입니다. Google 로그인이 필요한 연령 제한은 건너뜁니다. 채널이나 재생목록 '
                                                       '링크는 Shorts 전체를 가져오지 않습니다. 필요한 각 편을 붙여넣으세요.'],
                                                      ['화질과 다른 짧은 영상',
-                                                      '무료는 720p까지이며 한도는 짧은 변(720×1280)입니다. 같은 ZIP에 일반 가로 영상, TikTok, Reels를 넣을 수 있습니다. 소리만이면 오디오(MP3), 192 kbps입니다.']],
+                                                      '화질은 720p까지이며 한도는 짧은 변(720×1280)입니다. 같은 ZIP에 일반 가로 영상, TikTok, Reels를 넣을 수 있습니다. 소리만이면 오디오(MP3), 192 kbps입니다.']],
                                         'faq': [('가로로 돌아가나요?', '아니요. 세로를 유지합니다. 한도는 짧은 변입니다.'),
                                                 ('긴 영상도 같은 ZIP에?', '네. 같은 목록에 넣으세요.'),
                                                 ('연령 제한은요?', 'Google 로그인이 필요한 것은 건너뜁니다.'),
@@ -8129,7 +8018,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                      '영상과 소리가 나뉘어 있으면 하나의 MP4로 합칩니다. 같은 ZIP에 Shorts나 Vimeo를 넣을 수 있습니다.']],
                                        'faq': [('재생목록 전체는요?', '아니요. 필요한 각 동영상 링크를 붙여넣으세요.'),
                                                ('Shorts도 함께요?', '네. Shorts는 세로를 유지합니다.'),
-                                               ('무료 길이는요?', '약 10분입니다. 이를 넘으면 그 행만 거절됩니다.'),
+                                               ('길이는요?', '약 10분입니다. 이를 넘으면 그 행만 거절됩니다.'),
                                                ('MP3 음질은요?', '192 kbps입니다.')]},
         '/mp3-downloader/': {'title': 'MP3 다운로더: 여러 동영상에서 소리만 저장',
                              'desc': 'YouTube, TikTok, Vimeo, Instagram, Facebook 등 공개 동영상의 소리를 192 kbps MP3로, 최대 '
@@ -8306,7 +8195,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                    ('ZIP을 저장하세요', '"다운로드"를 누릅니다. 동영상은 MP4, 이미지 핀은 이미지가 됩니다.')],
                                          'sections': [['핀 단위이며, 보드 단위가 아님',
                                                        '필요한 각 동영상 핀을 붙여넣으세요. 보드나 검색은 따라가지 않습니다. 로그인이 필요한 핀은 열리지 '
-                                                       '않습니다. 무료는 720p·약 10분입니다.'],
+                                                       '않습니다. 한도는 720p·약 10분입니다.'],
                                                       ['소리와 다른 사이트',
                                                        '소리만이면 오디오(MP3), 192 kbps입니다. 같은 ZIP에 YouTube나 TikTok 공개 '
                                                        '동영상을 넣을 수 있습니다. "공개 핀"은 이용 허락 그 자체가 아닙니다.']],
@@ -8362,7 +8251,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                  'do listy.',
                                          'h1': 'Reels Instagrama <span class="m">wielu naraz</span>',
                                          'lead': 'Wklej publiczne Reels i zapisz je jako pionowe MP4 w ZIP-ie. '
-                                                 'Darmowy limit to krótszy bok, zostaje 720×1280. Stories i '
+                                                 'Limit to krótszy bok, zostaje 720×1280. Stories i '
                                                  'Highlights nie są obsługiwane. To samo narzędzie jest powyżej.',
                                          'crumb': 'Reels Instagram',
                                          'tool': True,
@@ -8377,7 +8266,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                        'Highlights i prywatne konta są pomijane. Strona nie loguje '
                                                        'się do Instagrama.'],
                                                       ['Pionowa jakość i inne krótkie filmy',
-                                                       'Darmowo do 720p, limit to krótszy bok. W tym samym ZIP-ie mogą być TikTok i Shorts. Sam dźwięk to Dźwięk (MP3), 192 kbps.']],
+                                                       'Do 720p, limit to krótszy bok. W tym samym ZIP-ie mogą być TikTok i Shorts. Sam dźwięk to Dźwięk (MP3), 192 kbps.']],
                                          'faq': [('Czy zapiszą się też Stories?',
                                                   'Nie. Strona się nie loguje, więc Stories i Highlights '
                                                   'odpadają.'),
@@ -8455,7 +8344,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                 'listy.',
                                         'h1': 'YouTube Shorts <span class="m">wielu naraz</span>',
                                         'lead': 'Wklej publiczne Shorts i zapisz je jako pionowe MP4 w ZIP-ie. '
-                                                'Darmowy limit to krótszy bok, zostaje 720×1280. Długie filmy '
+                                                'Limit to krótszy bok, zostaje 720×1280. Długie filmy '
                                                 'YouTube i krótkie filmy z innych serwisów mogą być na tej samej '
                                                 'liście. To samo narzędzie jest powyżej.',
                                         'crumb': 'YouTube Shorts',
@@ -8471,7 +8360,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                       'Google jest pomijane. Link kanału albo playlisty nie ściąga '
                                                       'wszystkich Shorts. Wklej każdy potrzebny film.'],
                                                      ['Jakość i inne krótkie filmy',
-                                                      'Darmowo do 720p, limit to krótszy bok (720×1280). W tym samym ZIP-ie mogą być zwykłe poziome filmy, TikTok i Reels. Sam dźwięk to Dźwięk (MP3), 192 kbps.']],
+                                                      'Do 720p, limit to krótszy bok (720×1280). W tym samym ZIP-ie mogą być zwykłe poziome filmy, TikTok i Reels. Sam dźwięk to Dźwięk (MP3), 192 kbps.']],
                                         'faq': [('Czy obraca się w poziom?',
                                                  'Nie. Zostaje pionowy. Limit to krótszy bok.'),
                                                 ('Długi film w tym samym ZIP-ie?',
@@ -8504,7 +8393,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                      'Gdy obraz i dźwięk są osobno, składamy jeden MP4. W tym samym ZIP-ie mogą być Shorts i Vimeo.']],
                                        'faq': [('Cała playlista?', 'Nie. Wklej link każdego potrzebnego filmu.'),
                                                ('Shorts razem?', 'Tak. Shorts zostaje pionowy.'),
-                                               ('Darmowa długość?',
+                                               ('Długość?',
                                                 'Około 10 minut. Powyżej odrzucany jest tylko ten wiersz.'),
                                                ('Jakość MP3?', '192 kbps.')]},
         '/mp3-downloader/': {'title': 'Downloader MP3: dźwięk z wielu filmów naraz',
@@ -8733,7 +8622,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                          'sections': [['Pin po pinie, nie cała tablica',
                                                        'Wklej każdy potrzebny pin z filmem. Tablic i wyszukiwania '
                                                        'strona nie przegląda. Piny wymagające logowania się nie '
-                                                       'otworzą. Darmowo 720p i około 10 minut.'],
+                                                       'otworzą. Limit 720p i około 10 minut.'],
                                                       ['Dźwięk i inne serwisy',
                                                        'Sam dźwięk to Dźwięk (MP3), 192 kbps. W tym samym ZIP-ie '
                                                        'mogą być publiczne filmy YouTube albo TikToka. „Publiczny '
@@ -8810,7 +8699,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                          'howto': [('Kopieer de Reel-link',
                                                     'Kopieer het adres van een openbare Reel, niet het profiel.'),
                                                    ('Zet de links in de lijst',
-                                                    'Tot 33 op de gratis site. Foto’s of andere sites mogen '
+                                                    'Tot 33 op deze site. Foto’s of andere sites mogen '
                                                     'ernaast; laat Auto dan aan.'),
                                                    ('Download de ZIP',
                                                     'Laat Auto of Video (MP4) staan, of kies Audio (MP3), en druk '
@@ -8821,7 +8710,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                        'ondersteund. Een profiellink haalt niet alle Reels op: '
                                                        'plak elke Reel apart.'],
                                                       ['Kwaliteit en audio',
-                                                       'Gratis tot 720p op de korte zijde en ongeveer 10 minuten. '
+                                                       'Tot 720p op de korte zijde en ongeveer 10 minuten. '
                                                        'Audio (MP3) haalt het openbare spoor als 192 kbps. Als de '
                                                        'lijst ook foto’s bevat, laat je Auto aan, anders worden '
                                                        'die rijen bij MP3 overgeslagen.']],
@@ -8878,7 +8767,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                        'Kopieer het adres van de openbare carrouselpost, niet het '
                                                        'profiel.'),
                                                       ('Zet meerdere carrousels in de lijst',
-                                                       'Tot 33 posts op de gratis site. Elke post kan meerdere '
+                                                       'Tot 33 posts op deze site. Elke post kan meerdere '
                                                        'bestanden geven.'),
                                                       ('Download met Auto',
                                                        'Laat “Auto (video of foto’s)” staan en druk op '
@@ -8901,12 +8790,12 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                      'Ja, Auto bewaart elk openbaar item in het juiste formaat.'),
                                                     ('Andere sites ernaast?', 'Ja.')]},
         '/youtube-shorts-downloader/': {'title': 'YouTube Shorts-downloader: meerdere Shorts tegelijk',
-                                        'desc': 'Openbare YouTube Shorts, tot 33 in een ZIP. Gratis tot 720p op de '
+                                        'desc': 'Openbare YouTube Shorts, tot 33 in een ZIP. Tot 720p op de '
                                                 'korte zijde (720×1280). Een afspeellijst loopt de site niet af.',
                                         'h1': 'Shorts-downloader voor <span class="m">meerdere links '
                                               'tegelijk</span>',
                                         'lead': 'Plak openbare YouTube Shorts en sla ze op als MP4 of MP3 in één '
-                                                'ZIP. De gratis 720p-limiet geldt op de korte zijde, dus 720×1280 '
+                                                'ZIP. De 720p-limiet geldt op de korte zijde, dus 720×1280 '
                                                 'voor een verticale Short. Hetzelfde hulpmiddel staat hierboven.',
                                         'crumb': 'YouTube Shorts-downloader',
                                         'tool': True,
@@ -8920,7 +8809,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                    'Laat Auto of Video (MP4) staan, of kies Audio (MP3), en druk '
                                                    'op “Downloaden”.')],
                                         'sections': [['720p op de korte zijde',
-                                                      'Bij een verticale Short is de gratis limiet 720×1280: de limiet zit op de korte zijde, niet op 720p in de hoogte. Leeftijdsbeperkte Shorts die een Google-aanmelding vragen, worden overgeslagen.'],
+                                                      'Bij een verticale Short is de limiet 720×1280: de limiet zit op de korte zijde, niet op 720p in de hoogte. Leeftijdsbeperkte Shorts die een Google-aanmelding vragen, worden overgeslagen.'],
                                                      ['Geen hele Shorts-afspeellijst',
                                                       'Een playlist- of kanaallink opent niet alle Shorts. Plak '
                                                       'elke Short die je nodig hebt. Geslaagde bestanden komen in '
@@ -8932,9 +8821,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                 ('Ook MP3?', 'Ja, 192 kbps van het openbare spoor.'),
                                                 ('Gewone video’s ernaast?', 'Ja.')]},
         '/youtube-video-downloader/': {'title': 'YouTube-videodownloader: lange video’s in bulk',
-                                       'desc': 'Openbare YouTube-video’s, tot 33 in een ZIP als MP4 of MP3. Gratis '
-                                               'tot 720p en ongeveer 10 minuten. Een playlistlink opent niet '
-                                               'alles.',
+                                       'desc': 'Openbare YouTube-video’s, tot 33 in een ZIP als MP4 of MP3. Tot 720p en ongeveer 10 minuten. Een playlistlink opent niet alles.',
                                        'h1': 'YouTube-videodownloader voor <span class="m">meerdere links '
                                              'tegelijk</span>',
                                        'lead': 'Plak openbare YouTube-video’s en sla ze op als MP4 of als MP3 van '
@@ -8951,13 +8838,13 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                   'Auto of Video (MP4) voor het beeld, Audio (MP3) voor alleen '
                                                   'geluid, daarna “Downloaden”.')],
                                        'sections': [['Lange video’s en de tijdslimiet',
-                                                     'Op de gratis site is een video ongeveer 10 minuten. Een langere openbare video kan in die modus mislukken of niet volledig binnenkomen. '],
+                                                     'Op deze site is een video ongeveer 10 minuten. Een langere openbare video kan in die modus mislukken of niet volledig binnenkomen. '],
                                                     ['Geen playlist-crawl, wel mixen',
                                                      'Plak elke video apart. Je kunt Shorts, TikTok of Instagram '
                                                      'in dezelfde lijst zetten. Video’s met een leeftijdsbeperking '
                                                      'die een Google-aanmelding vragen, worden overgeslagen.']],
-                                       'faq': [('Werkt een video van 20 minuten gratis?',
-                                                'De gratis limiet is ongeveer 10 minuten. '),
+                                       'faq': [('Werkt een video van 20 minuten?',
+                                                'De limiet is ongeveer 10 minuten. '),
                                                ('Playlist in één keer?', 'Nee. Elke video apart plakken.'),
                                                ('1080p?', 'Nee, deze site slaat video op tot 720p.'),
                                                ('Shorts in dezelfde ZIP?', 'Ja.')]},
@@ -9064,7 +8951,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                            'howto': [('Kopieer een openbare Vimeo-link',
                                       'Alleen video’s die zonder wachtwoord zichtbaar zijn.'),
                                      ('Kies Audio (MP3)', 'Het openbare spoor wordt 192 kbps.'),
-                                     ('Download de ZIP', 'Tot 33 links op de gratis site, daarna “Downloaden”.')],
+                                     ('Download de ZIP', 'Tot 33 links op deze site, daarna “Downloaden”.')],
                            'sections': [['Geen wachtwoord, geen privé',
                                          'De site vult geen wachtwoord in en logt niet in. Die rijen mislukken met '
                                          'een reden in de lijst. Openbare video’s kunnen als MP3, binnen de gewone '
@@ -9096,9 +8983,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                              'worden. Foto’s, carrousels zonder geluid, Stories en Highlights '
                                              'leveren in deze modus geen bestand op.'],
                                             ['Mixen en limieten',
-                                             'Je kunt YouTube of TikTok in dezelfde MP3-lijst zetten. Gratis 33 '
-                                             'links en ongeveer 10 minuten. Wil je de Reel als video bewaren, '
-                                             'gebruik dan Auto of Video (MP4).']],
+                                             'Je kunt YouTube of TikTok in dezelfde MP3-lijst zetten. 33 links en ongeveer 10 minuten. Wil je de Reel als video bewaren, gebruik dan Auto of Video (MP4).']],
                                'faq': [('Werkt een foto naar MP3?', 'Nee.'),
                                        ('Stories?', 'Nee. De site opent ze niet.'),
                                        ('Reels wel?', 'Ja, als ze openbaar zijn.'),
@@ -9212,10 +9097,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                        'geen openbare video heeft maar alleen een stilstaand '
                                                        'beeld, bewaart Auto de afbeelding in plaats van een MP4.'],
                                                       ['MP4 of MP3',
-                                                       'Video (MP4) of Auto bewaart de bewegende pin als video '
-                                                       'wanneer die openbaar is. Audio (MP3) haalt 192 kbps van '
-                                                       'het openbare spoor en slaat stilstaande pins over. Gratis '
-                                                       'tot 720p en ongeveer 10 minuten.']],
+                                                       'Video (MP4) of Auto bewaart de bewegende pin als video wanneer die openbaar is. Audio (MP3) haalt 192 kbps van het openbare spoor en slaat stilstaande pins over. Tot 720p en ongeveer 10 minuten.']],
                                          'faq': [('Eén bordlink voor alle video’s?', 'Nee. Elke pin apart.'),
                                                  ('En een gewone fotopin?',
                                                   'In Auto wordt dat een afbeelding, geen video.'),

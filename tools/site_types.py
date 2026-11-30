@@ -35,7 +35,7 @@ def register(page, TOOL, LIMITS_TABLE):
 """,
         [
             ('Does every slide become its own file?', 'Yes. Photos stay pictures and video slides become MP4, numbered in the same order as the post.'),
-            ('Can I mix carousels with Reels in one ZIP?', 'Yes. Paste both in the same list, up to 33 links on the free page, and leave Auto selected.'),
+            ('Can I mix carousels with Reels in one ZIP?', 'Yes. Paste both in the same list, up to 33 links on this page, and leave Auto selected.'),
             ('Do Stories work here?', 'No. This site does not download Instagram Stories or Highlights.'),
             ('Do I need an Instagram account?', 'No. Only public carousels that open without a login can be saved.'),
         ],
@@ -56,7 +56,7 @@ def register(page, TOOL, LIMITS_TABLE):
         """
 <h2>Public photo posts, one ZIP</h2>
 <p>This page is for public Facebook photo posts. Each picture in a public post is saved as its own image file. If a post also has a video, Auto mode keeps both the pictures and the MP4. Leave Auto selected; Audio (MP3) would skip the photos.</p>
-<p>The box is the same bulk tool as the <a href="/facebook-downloader/">Facebook downloader</a>. You can mix photo links with public Facebook videos, or with YouTube and Instagram links, in one list of up to 33 addresses on the free page.</p>
+<p>The box is the same bulk tool as the <a href="/facebook-downloader/">Facebook downloader</a>. You can mix photo links with public Facebook videos, or with YouTube and Instagram links, in one list of up to 33 addresses on this page.</p>
 <h2>How to copy the link</h2>
 <p>Open a photo post that anyone can see without logging in. Use Share, then Copy link. Friends-only posts, private groups, and posts that Facebook only shows after a login cannot be saved, because this site never logs in to Facebook.</p>
 <h2>What this page will not do</h2>
@@ -95,7 +95,7 @@ def register(page, TOOL, LIMITS_TABLE):
             ('Are gallery slides saved separately?', 'Yes. Each public slide becomes its own picture, in the original order.'),
             ('What happens to a text-only post?', 'Nothing is saved for that row. It is listed in failures.txt, and the rest of the batch continues.'),
             ('Do I need a Reddit account?', 'No. Only posts that open without a login can be saved.'),
-            ('Can I mix Reddit images with YouTube links?', 'Yes. One list can include every supported site, up to 33 links on the free page.'),
+            ('Can I mix Reddit images with YouTube links?', 'Yes. One list can include every supported site, up to 33 links on this page.'),
         ],
         [
             ('Copy each public post', 'Use a reddit.com, redd.it, or v.redd.it link that opens without logging in.'),
@@ -113,7 +113,7 @@ def register(page, TOOL, LIMITS_TABLE):
         'Pinterest videos',
         """
 <h2>Video pins, not a whole board</h2>
-<p>This page is for public Pinterest pins that have a video. Each pin is saved as MP4, up to 720p on the free page when Pinterest offers that size. Paste the pin address itself. A board, a profile, or a search page is not a single file and will not download the whole board for you; copy each pin you want.</p>
+<p>This page is for public Pinterest pins that have a video. Each pin is saved as MP4, up to 720p on this page when Pinterest offers that size. Paste the pin address itself. A board, a profile, or a search page is not a single file and will not download the whole board for you; copy each pin you want.</p>
 <p>The box is the same bulk tool as the <a href="/pinterest-downloader/">Pinterest downloader</a>. You can mix video pins with image pins, or with YouTube and Instagram links, in one list. Leave Auto selected if the list also contains still images. Choose Audio (MP3) only when you want the sound of a video pin at 192 kbps.</p>
 <h2>What this page will not do</h2>
 <p>It does not log in to Pinterest. Secret pins and boards you can only see when signed in cannot be saved. It does not crawl a board and invent a list of every pin. If a pin is unavailable, that row shows the reason and is listed in failures.txt.</p>
@@ -123,7 +123,7 @@ def register(page, TOOL, LIMITS_TABLE):
             ('Can I paste a board link and get every pin?', 'No. Copy each public pin you want. A board link is not a list of files.'),
             ('Are image pins saved too?', 'Yes, if you leave Auto selected. Audio (MP3) skips pictures.'),
             ('Do I need a Pinterest account?', 'No. Only public pins that open without a login can be saved.'),
-            ('What quality is the video?', 'Up to 720p on the free page when Pinterest offers that size. '),
+            ('What quality is the video?', 'Up to 720p on this page when Pinterest offers that size. '),
         ],
         [
             ('Copy each video pin', 'Open the public pin and copy the pin link, not a board or a profile.'),
@@ -142,7 +142,7 @@ def register(page, TOOL, LIMITS_TABLE):
         """
 <h2>Pictures from public posts</h2>
 <p>This page saves images attached to public posts on X (twitter.com and x.com links both work). If a post has several pictures, each one is saved as its own file. If the same post also has a video, Auto mode keeps the MP4 as well. A text-only post has nothing to save.</p>
-<p>The box is the same tool as the <a href="/twitter-downloader/">Twitter video downloader</a>. You can mix image posts with video posts, or with links from other supported sites, up to 33 at once on the free page. Leave Auto selected so pictures are kept; Audio (MP3) skips still images.</p>
+<p>The box is the same tool as the <a href="/twitter-downloader/">Twitter video downloader</a>. You can mix image posts with video posts, or with links from other supported sites, up to 33 at once on this page. Leave Auto selected so pictures are kept; Audio (MP3) skips still images.</p>
 <h2>What this page will not do</h2>
 <p>It does not log in to X. Protected accounts and posts that only appear when you are signed in cannot be saved. It does not crawl a profile or a whole thread for you; paste the post links you want. Failed rows are listed in failures.txt, and the rest of the batch finishes.</p>
 <p>Related: <a href="/twitter-downloader/">X videos</a>, <a href="/how-to/x/">bulk X guide</a>, <a href="/instagram-photo-downloader/">Instagram photos</a>.</p>
@@ -170,7 +170,7 @@ def register(page, TOOL, LIMITS_TABLE):
         """
 <h2>Photo posts, slide by slide</h2>
 <p>Some public TikTok posts are photo slideshows, not videos. This page saves each picture as its own file, in the order of the slideshow, when TikTok shows the post without a login. Leave Auto selected. Audio (MP3) skips still images, so it is the wrong format for a photo post.</p>
-<p>The box is the same bulk tool as the <a href="/tiktok-downloader/">TikTok downloader</a>. You can mix photo posts with regular TikTok videos, or with Instagram and YouTube links, up to 33 on the free page. Short vm.tiktok.com links work the same way as full addresses.</p>
+<p>The box is the same bulk tool as the <a href="/tiktok-downloader/">TikTok downloader</a>. You can mix photo posts with regular TikTok videos, or with Instagram and YouTube links, up to 33 on this page. Short vm.tiktok.com links work the same way as full addresses.</p>
 <h2>What this page will not do</h2>
 <p>It does not log in to TikTok. Private posts and deleted posts are skipped. It does not download a whole profile. If TikTok hides a slideshow until you sign in, that row shows the reason and is listed in failures.txt; the other rows still finish.</p>
 <p>Related: <a href="/tiktok-downloader/">TikTok videos</a>, <a href="/tiktok-to-mp3/">TikTok to MP3</a>, <a href="/how-to/tiktok/">bulk TikTok guide</a>.</p>
@@ -195,7 +195,7 @@ def register(page, TOOL, LIMITS_TABLE):
         'Vimeo to MP3 for <span class="m">a list of public videos</span>',
         'Paste public Vimeo links, choose Audio (MP3), and save the sound of many videos at once, at 192 kbps, in one ZIP.',
         'Vimeo to MP3',
-        '\n<h2>Sound only, from public Vimeo videos</h2>\n<p>Choose Audio (MP3) in the box at the top before you press Download. Each public Vimeo video becomes an MP3 at 192 kbps. Password-protected videos, private videos, and Vimeo pages that only open after a login cannot be saved, because this site never logs in to Vimeo.</p>\n<p>You can paste up to 33 links, or mix Vimeo addresses with YouTube or other supported links in the same MP3 batch. The box is the same tool as the <a href="/vimeo-downloader/">Vimeo downloader</a> and the general <a href="/mp3-downloader/">MP3 downloader</a>. If you want the picture as well, use Video (MP4) or Auto instead, and see the Vimeo video page.</p>\n<h2>Limits and failures</h2>\n<p>The free page still caps a video at about 10 minutes; a longer public video is refused on that row. A failed row is listed in failures.txt, and the rest of the list finishes. Server copies of the files are deleted after about an hour, so keep the ZIP on your device.</p>\n<p>Related: <a href="/vimeo-downloader/">Vimeo videos</a>, <a href="/youtube-to-mp3/">YouTube to MP3</a>, <a href="/mp3-downloader/">MP3 downloader</a>, <a href="/how-to/vimeo/">bulk Vimeo guide</a>.</p>\n',
+        '\n<h2>Sound only, from public Vimeo videos</h2>\n<p>Choose Audio (MP3) in the box at the top before you press Download. Each public Vimeo video becomes an MP3 at 192 kbps. Password-protected videos, private videos, and Vimeo pages that only open after a login cannot be saved, because this site never logs in to Vimeo.</p>\n<p>You can paste up to 33 links, or mix Vimeo addresses with YouTube or other supported links in the same MP3 batch. The box is the same tool as the <a href="/vimeo-downloader/">Vimeo downloader</a> and the general <a href="/mp3-downloader/">MP3 downloader</a>. If you want the picture as well, use Video (MP4) or Auto instead, and see the Vimeo video page.</p>\n<h2>Limits and failures</h2>\n<p>This page still caps a video at about 10 minutes; a longer public video is refused on that row. A failed row is listed in failures.txt, and the rest of the list finishes. Server copies of the files are deleted after about an hour, so keep the ZIP on your device.</p>\n<p>Related: <a href="/vimeo-downloader/">Vimeo videos</a>, <a href="/youtube-to-mp3/">YouTube to MP3</a>, <a href="/mp3-downloader/">MP3 downloader</a>, <a href="/how-to/vimeo/">bulk Vimeo guide</a>.</p>\n',
         [
             ('What bitrate is the MP3?', '192 kbps, from the public sound track Vimeo serves.'),
             ('Do password-protected Vimeo videos work?', 'No. This site never enters a Vimeo password or a login.'),
@@ -221,7 +221,7 @@ def register(page, TOOL, LIMITS_TABLE):
 <p>Choose Audio (MP3) before you press Download. Each public Reel or video post becomes an MP3 at 192 kbps. Photo posts and photo slides in a carousel are skipped in MP3 mode, because there is no sound track to save. For pictures, use Auto on the <a href="/instagram-photo-downloader/">photo</a> or <a href="/instagram-carousel-downloader/">carousel</a> page instead.</p>
 <p>The box is the same bulk tool as the <a href="/instagram-downloader/">Instagram downloader</a>. Paste up to 33 links, or mix Instagram videos with TikTok or YouTube links in one MP3 batch. Only public posts that open without a login can be saved. Stories and Highlights are not supported.</p>
 <h2>Limits and failures</h2>
-<p>The free page caps each item at about 10 minutes and 33 links per batch. A Reel that Instagram only shows after a login is skipped, with the reason on that row and in failures.txt. The rest of the list still finishes. Keep the ZIP; server copies are deleted after about an hour.</p>
+<p>This page caps each item at about 10 minutes and 33 links per batch. A Reel that Instagram only shows after a login is skipped, with the reason on that row and in failures.txt. The rest of the list still finishes. Keep the ZIP; server copies are deleted after about an hour.</p>
 <p>Related: <a href="/instagram-reels-downloader/">Reels</a>, <a href="/tiktok-to-mp3/">TikTok to MP3</a>, <a href="/mp3-downloader/">MP3 downloader</a>, <a href="/how-to/instagram/">bulk Instagram guide</a>.</p>
 """,
         [
@@ -244,7 +244,7 @@ def register(page, TOOL, LIMITS_TABLE):
         'Facebook to MP3 for <span class="m">public videos</span>',
         'Paste public Facebook video links, choose Audio (MP3), and save the sound at 192 kbps in one ZIP, with no Facebook login.',
         'Facebook to MP3',
-        '\n<h2>Sound from public Facebook videos</h2>\n<p>Choose Audio (MP3) before you press Download. Each public Facebook video becomes an MP3 at 192 kbps. Photo posts have no sound track and are skipped in this mode; use Auto on the <a href="/facebook-photo-downloader/">Facebook photo downloader</a> if you want pictures.</p>\n<p>The box is the same tool as the <a href="/facebook-downloader/">Facebook downloader</a>. You can mix Facebook video links with YouTube or other supported sites in one MP3 batch, up to 33 links on the free page. The site never logs in to Facebook, so friends-only videos, private groups, and posts that only appear after a login cannot be saved.</p>\n<h2>Limits and failures</h2>\n<p>Facebook often refuses visitors from a data-center address. When that happens the row shows the reason, the address is listed in failures.txt, and the rest of the batch continues. The free page caps each video at about 10 minutes. Keep the ZIP; server copies are deleted after about an hour.</p>\n<p>Related: <a href="/facebook-downloader/">Facebook videos</a>, <a href="/facebook-photo-downloader/">Facebook photos</a>, <a href="/mp3-downloader/">MP3 downloader</a>, <a href="/how-to/facebook/">bulk Facebook guide</a>.</p>\n',
+        '\n<h2>Sound from public Facebook videos</h2>\n<p>Choose Audio (MP3) before you press Download. Each public Facebook video becomes an MP3 at 192 kbps. Photo posts have no sound track and are skipped in this mode; use Auto on the <a href="/facebook-photo-downloader/">Facebook photo downloader</a> if you want pictures.</p>\n<p>The box is the same tool as the <a href="/facebook-downloader/">Facebook downloader</a>. You can mix Facebook video links with YouTube or other supported sites in one MP3 batch, up to 33 links on this page. The site never logs in to Facebook, so friends-only videos, private groups, and posts that only appear after a login cannot be saved.</p>\n<h2>Limits and failures</h2>\n<p>Facebook often refuses visitors from a data-center address. When that happens the row shows the reason, the address is listed in failures.txt, and the rest of the batch continues. This page caps each video at about 10 minutes. Keep the ZIP; server copies are deleted after about an hour.</p>\n<p>Related: <a href="/facebook-downloader/">Facebook videos</a>, <a href="/facebook-photo-downloader/">Facebook photos</a>, <a href="/mp3-downloader/">MP3 downloader</a>, <a href="/how-to/facebook/">bulk Facebook guide</a>.</p>\n',
         [
             ('What bitrate is the MP3?', '192 kbps, from the public sound track of the video.'),
             ('Can I convert a private Facebook video?', 'No. There is no private-video mode and no Facebook login.'),

@@ -73,7 +73,6 @@ def _limits_table(cells):
     return f'''
 <table class="limits">
   <caption>{cells["caption"]}</caption>
-  <thead><tr><th></th><th>{cells["free"]}</th></tr></thead>
   <tbody>
     <tr><th scope="row">{cells["batch"]}</th><td>33</td></tr>
     <tr><th scope="row">{cells["quality"]}</th><td>{cells["quality_free"]}</td></tr>

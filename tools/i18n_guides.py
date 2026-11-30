@@ -16,7 +16,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                               'tool': True,
                               'howto': [('Pegue los enlaces públicos',
                                          'Añada o pegue las direcciones que fallaron, o una lista nueva, hasta 33 '
-                                         'en la página gratuita.'),
+                                         'en esta página.'),
                                         ('Descargue de nuevo',
                                          'Pulse Descargar y no cierre la pestaña. Si ya tiene la mayoría de los '
                                          'archivos, reintente solo las filas fallidas.'),
@@ -37,7 +37,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'Highlights no están admitidos. Use un enlace público que se abra en '
                                             'una ventana privada del navegador, sin cuenta.'],
                                            ['Duración, calidad y límite por hora',
-                                            'En la página gratuita se rechaza un vídeo de más de unos 10 minutos, y la calidad llega hasta 720p (720×1280 en un Short vertical). Un lote se detiene en 33 enlaces. Desde una misma dirección puede iniciar unos 120 enlaces por hora.'],
+                                            'En esta página se rechaza un vídeo de más de unos 10 minutos, y la calidad llega hasta 720p (720×1280 en un Short vertical). Un lote se detiene en 33 enlaces. Desde una misma dirección puede iniciar unos 120 enlaces por hora.'],
                                            ['«El sitio está limitando las descargas ahora mismo»',
                                             'Instagram, y a veces otras redes, ralentizan o bloquean direcciones '
                                             'de centros de datos. Espere unos minutos y reintente solo las filas '
@@ -95,8 +95,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                    'Vea <a href="/troubleshooting/">errores de descarga</a> y las <a href="/faq/">preguntas frecuentes</a>.']],
                      'faq': [
                              ('¿Basta 720p para los Shorts?',
-                              'Un Short es vertical. Hasta 720p en este sitio significa hasta 720×1280 en la '
-                              'página gratuita, no un cuadrado a 360p.'),
+                              'Un Short es vertical. Hasta 720p en este sitio significa hasta 720×1280 en esta página, no un cuadrado a 360p.'),
                              ]},
         '/faq/': {'title': 'Preguntas frecuentes | Bulk Media Downloader',
                   'desc': 'Respuestas sobre sitios compatibles, límites, formatos y dónde se guarda el ZIP.',
@@ -107,7 +106,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                   'tool': True,
                   'howto': [('Pegue los enlaces',
                              'Añada enlaces públicos de YouTube, Instagram, TikTok u otras redes admitidas, hasta '
-                             '33 en la página gratuita.'),
+                             '33 en esta página.'),
                             ('Elija un formato', 'Deje Auto en una lista mezclada, o elija MP4 o MP3.'),
                             ('Descargue un ZIP',
                              'Pulse Descargar y no cierre la pestaña hasta que el navegador guarde el ZIP.')],
@@ -136,7 +135,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                            'Wikimedia, Imgur y Flickr. También se aceptan otros enlaces públicos cuando el '
                            'descargador puede leerlos.'),
                           ('¿Es gratis?',
-                           'Sí. La página gratuita permite 33 enlaces a la vez, vídeo hasta 720p y unos 10 minutos '
+                           'Sí. Esta página permite 33 enlaces a la vez, vídeo hasta 720p y unos 10 minutos '
                            'por vídeo. Las fotos se guardan como imágenes cuando el sitio las ofrece.'),
                           
                           
@@ -188,12 +187,12 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'enlace (Compartir y luego Copiar enlace, o la barra de '
                                                 'direcciones).</li><li>Pegue el primer enlace. Pulse Añadir enlace '
                                                 'para el siguiente, o pegue varios a la vez para que se separen en '
-                                                'filas. La página gratuita admite 33 filas.</li><li>Deje Auto '
+                                                'filas. Esta página admite 33 filas.</li><li>Deje Auto '
                                                 'salvo que quiera solo MP4 o solo MP3.</li><li>Pulse Descargar y '
                                                 'no cierre la pestaña hasta que el navegador guarde el '
                                                 'ZIP.</li></ol>'],
                                                ['Límites que conviene tener en cuenta',
-                                                'Gratis: 720p, unos 10 minutos por vídeo, 33 enlaces, unos 120 enlaces por hora desde una dirección. Las publicaciones privadas, las Stories y los vídeos que exigen inicio de sesión se omiten.',
+                                                'Límites: 720p, unos 10 minutos por vídeo, 33 enlaces, unos 120 enlaces por hora desde una dirección. Las publicaciones privadas, las Stories y los vídeos que exigen inicio de sesión se omiten.',
                                                 'Guías por sitio: <a href="/how-to/youtube/">YouTube</a>, <a '
                                                 'href="/how-to/instagram/">Instagram</a>, <a '
                                                 'href="/how-to/tiktok/">TikTok</a>, <a '
@@ -214,9 +213,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                               'desc': 'Sitios de este descargador: YouTube, Instagram, TikTok, Facebook, X, '
                                       'Pinterest, Reddit, Vimeo, Dailymotion, Wikimedia, Imgur y Flickr.',
                               'h1': 'Sitios compatibles para la descarga en lote',
-                              'lead': 'Cada sitio de abajo puede compartir una misma lista, hasta 33 enlaces en la '
-                                      'página gratuita, y terminar en un ZIP. Esto es un descargador en lote para '
-                                      'varias redes, no una página solo de TikTok.',
+                              'lead': 'Cada sitio de abajo puede compartir una misma lista, hasta 33 enlaces en esta página, y terminar en un ZIP. Esto es un descargador en lote para varias redes, no una página solo de TikTok.',
                               'crumb': 'Sitios compatibles',
                               'tool': True,
                               'howto': [('Copie un enlace público',
@@ -262,7 +259,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'href="/limits/">límites</a> · <a href="/how-to/youtube/">guías por '
                                             'sitio</a>']],
                               'faq': [('¿Puedo mezclar las doce redes en una lista?',
-                                       'Sí. Hasta 33 enlaces en la página gratuita, de cualquier mezcla de sitios '
+                                       'Sí. Hasta 33 enlaces en esta página, de cualquier mezcla de sitios '
                                        'documentados, en un ZIP.'),
                                       ('¿Un enlace de lista, tablero o perfil descarga todo?',
                                        'No. Solo se guarda el archivo de esa dirección. Copie cada publicación o '
@@ -281,8 +278,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                   'crumb': 'Comparar descargadores',
                                   'tool': True,
                                   'howto': [('Pegue una lista, no un solo enlace',
-                                             'Añada enlaces públicos de una o más redes admitidas, hasta 33 en la '
-                                             'página gratuita.'),
+                                             'Añada enlaces públicos de una o más redes admitidas, hasta 33 en esta página.'),
                                             ('Descargue un ZIP',
                                              'Pulse Descargar. Las redes mezcladas siguen yendo a un solo '
                                              'archivo.')],
@@ -302,16 +298,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'Instagram, YouTube, Facebook, X o una mezcla en el mismo trabajo, '
                                                 'una página solo de TikTok no hará ese trabajo.'],
                                                ['Límites con franqueza',
-                                                'Este sitio no inicia sesión, así que no puede guardar '
-                                                'publicaciones privadas, Stories ni vídeos de YouTube con '
-                                                'restricción de edad que piden una cuenta de Google. Algunos '
-                                                'sitios de un solo enlace pueden parecer capaces de abrir un post '
-                                                'protegido si usan cuentas propias; aquí no lo hacemos. '
-                                                'Dailymotion suele ofrecer solo 288p sin iniciar sesión. La '
-                                                'calidad gratuita se detiene en 720p y unos 10 minutos. Esas '
-                                                'restricciones están documentadas en <a '
-                                                'href="/limits/">límites</a> y en <a '
-                                                'href="/troubleshooting/">errores de descarga</a>.'],
+                                                'Este sitio no inicia sesión, así que no puede guardar publicaciones privadas, Stories ni vídeos de YouTube con restricción de edad que piden una cuenta de Google. Algunos sitios de un solo enlace pueden parecer capaces de abrir un post protegido si usan cuentas propias; aquí no lo hacemos. Dailymotion suele ofrecer solo 288p sin iniciar sesión. La calidad se detiene en 720p y unos 10 minutos. Esas restricciones están documentadas en <a href="/limits/">límites</a> y en <a href="/troubleshooting/">errores de descarga</a>.'],
                                                ['Anuncios y extensiones',
                                                 'Los anuncios están ahora apagados en todas las páginas. No hay '
                                                 'redirección al cargar ni un intersticial a pantalla completa. No '
@@ -341,8 +328,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                               'crumb': 'Erros de download',
                               'tool': True,
                               'howto': [('Cole os links públicos',
-                                         'Adicione ou cole os endereços que falharam, ou uma lista nova, até 33 na '
-                                         'página gratuita.'),
+                                         'Adicione ou cole os endereços que falharam, ou uma lista nova, até 33 nesta página.'),
                                         ('Baixe de novo',
                                          'Toque em Baixar e mantenha a aba aberta. Se você já tem a maioria dos '
                                          'arquivos, tente de novo só as linhas que falharam.'),
@@ -361,7 +347,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'mesmo motivo. Stories e Highlights não são suportados. Use um link '
                                             'público que abra numa janela anônima, sem conta.'],
                                            ['Duração, qualidade e limite por hora',
-                                            'Na página gratuita, um vídeo com mais de cerca de 10 minutos é recusado, e a qualidade vai até 720p (720×1280 num Short vertical). Um lote para em 33 links. De um mesmo endereço você pode iniciar cerca de 120 links por hora.'],
+                                            'Nesta página, um vídeo com mais de cerca de 10 minutos é recusado, e a qualidade vai até 720p (720×1280 num Short vertical). Um lote para em 33 links. De um mesmo endereço você pode iniciar cerca de 120 links por hora.'],
                                            ['“O site está limitando os downloads agora”',
                                             'O Instagram, e às vezes outros sites, atrasam ou bloqueiam endereços '
                                             'de data center. Espere alguns minutos e tente de novo só as linhas '
@@ -417,7 +403,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                    'Veja <a href="/troubleshooting/">erros de download</a> e as <a href="/faq/">perguntas frequentes</a>.']],
                      'faq': [
                              ('720p chega para Shorts?',
-                              'Um Short é vertical. Até 720p neste site significa até 720×1280 na página gratuita, '
+                              'Um Short é vertical. Até 720p neste site significa até 720×1280 nesta página, '
                               'não um quadrado em 360p.'),
                              ]},
         '/faq/': {'title': 'Perguntas frequentes | Bulk Media Downloader',
@@ -429,7 +415,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                   'tool': True,
                   'howto': [('Cole os links',
                              'Adicione links públicos do YouTube, Instagram, TikTok ou outras redes suportadas, '
-                             'até 33 na página gratuita.'),
+                             'até 33 nesta página.'),
                             ('Escolha um formato', 'Deixe Auto numa lista misturada, ou escolha MP4 ou MP3.'),
                             ('Baixe um ZIP',
                              'Toque em Baixar e mantenha a aba aberta até o navegador salvar o ZIP.')],
@@ -457,7 +443,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                            'Wikimedia, Imgur e Flickr. Outros links públicos são aceitos quando o downloader '
                            'consegue lê-los.'),
                           ('É grátis?',
-                           'Sim. A página gratuita permite 33 links de uma vez, vídeo até 720p e cerca de 10 '
+                           'Sim. Esta página permite 33 links de uma vez, vídeo até 720p e cerca de 10 '
                            'minutos por vídeo. As fotos são salvas como imagens quando o site as oferece.'),
                           
                           
@@ -508,11 +494,11 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 '(Compartilhar e depois Copiar link, ou a barra de '
                                                 'endereços).</li><li>Cole o primeiro link. Toque em Adicionar link '
                                                 'para o próximo, ou cole vários de uma vez para que se separem em '
-                                                'linhas. A página gratuita aceita 33 linhas.</li><li>Deixe Auto, a '
+                                                'linhas. Esta página aceita 33 linhas.</li><li>Deixe Auto, a '
                                                 'menos que queira só MP4 ou só MP3.</li><li>Toque em Baixar e '
                                                 'mantenha a aba aberta até o navegador salvar o ZIP.</li></ol>'],
                                                ['Limites a ter em conta',
-                                                'Grátis: 720p, cerca de 10 minutos por vídeo, 33 links, cerca de 120 links por hora a partir de um endereço. Posts privados, Stories e vídeos que exigem login são pulados.',
+                                                'Limites: 720p, cerca de 10 minutos por vídeo, 33 links, cerca de 120 links por hora a partir de um endereço. Posts privados, Stories e vídeos que exigem login são pulados.',
                                                 'Guias por site: <a href="/how-to/youtube/">YouTube</a>, <a '
                                                 'href="/how-to/instagram/">Instagram</a>, <a '
                                                 'href="/how-to/tiktok/">TikTok</a>, <a '
@@ -532,9 +518,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                               'desc': 'Sites deste downloader: YouTube, Instagram, TikTok, Facebook, X, Pinterest, '
                                       'Reddit, Vimeo, Dailymotion, Wikimedia, Imgur e Flickr.',
                               'h1': 'Sites suportados para download em lote',
-                              'lead': 'Cada site abaixo pode dividir a mesma lista, até 33 links na página '
-                                      'gratuita, e terminar num ZIP. Isto é um downloader em lote para várias '
-                                      'redes, não uma página só de TikTok.',
+                              'lead': 'Cada site abaixo pode dividir a mesma lista, até 33 links nesta página, e terminar num ZIP. Isto é um downloader em lote para várias redes, não uma página só de TikTok.',
                               'crumb': 'Sites suportados',
                               'tool': True,
                               'howto': [('Copie um link público',
@@ -580,7 +564,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'href="/limits/">limites</a> · <a href="/how-to/youtube/">guias por '
                                             'site</a>']],
                               'faq': [('Posso misturar as doze redes numa lista?',
-                                       'Sim. Até 33 links na página gratuita, de qualquer mistura dos sites '
+                                       'Sim. Até 33 links nesta página, de qualquer mistura dos sites '
                                        'documentados, num ZIP.'),
                                       ('Um link de playlist, board ou perfil baixa tudo?',
                                        'Não. Só o arquivo daquele endereço é salvo. Copie cada post ou arquivo que '
@@ -598,8 +582,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                   'crumb': 'Comparar downloaders',
                                   'tool': True,
                                   'howto': [('Cole uma lista, não um link só',
-                                             'Adicione links públicos de um ou mais sites suportados, até 33 na '
-                                             'página gratuita.'),
+                                             'Adicione links públicos de um ou mais sites suportados, até 33 nesta página.'),
                                             ('Baixe um ZIP',
                                              'Toque em Baixar. Redes misturadas ainda entram num único arquivo.')],
                                   'sections': [['Para que este site serve',
@@ -623,7 +606,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'que pedem uma conta Google. Alguns sites de um link só podem '
                                                 'parecer capazes de abrir um post protegido se usam contas '
                                                 'próprias; aqui não fazemos isso. O Dailymotion costuma oferecer '
-                                                'só 288p sem login. A qualidade gratuita para em 720p e cerca de '
+                                                'só 288p sem login. A qualidade para em 720p e cerca de '
                                                 '10 minutos. Essas restrições estão em <a '
                                                 'href="/limits/">limites</a> e em <a '
                                                 'href="/troubleshooting/">erros de download</a>.'],
@@ -657,7 +640,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                               'tool': True,
                               'howto': [('Collez les liens publics',
                                          'Ajoutez ou collez les adresses en échec, ou une nouvelle liste, jusqu’à '
-                                         '33 sur la page gratuite.'),
+                                         '33 sur cette page.'),
                                         ('Téléchargez à nouveau',
                                          'Appuyez sur Télécharger et laissez l’onglet ouvert. Si vous avez déjà la '
                                          'plupart des fichiers, réessayez seulement les lignes en échec.'),
@@ -679,7 +662,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'lien public qui s’ouvre dans une fenêtre de navigation privée, sans '
                                             'compte.'],
                                            ['Durée, qualité et limite horaire',
-                                            'Sur la page gratuite, une vidéo de plus d’environ 10 minutes est refusée, et la qualité s’arrête à 720p (720×1280 pour un Short vertical). Un lot s’arrête à 33 liens. Depuis une même adresse, vous pouvez lancer environ 120 liens par heure.'],
+                                            'Sur cette page, une vidéo de plus d’environ 10 minutes est refusée, et la qualité s’arrête à 720p (720×1280 pour un Short vertical). Un lot s’arrête à 33 liens. Depuis une même adresse, vous pouvez lancer environ 120 liens par heure.'],
                                            ['« Le site limite les téléchargements en ce moment »',
                                             'Instagram, et parfois d’autres sites, ralentissent ou bloquent les '
                                             'adresses de centres de données. Attendez quelques minutes et '
@@ -741,7 +724,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                      'faq': [
                              ('720p suffit-il pour les Shorts ?',
                               'Un Short est vertical. Jusqu’en 720p sur ce site, cela signifie jusqu’à 720×1280 '
-                              'sur la page gratuite, pas un carré en 360p.'),
+                              'sur cette page, pas un carré en 360p.'),
                              ]},
         '/faq/': {'title': 'Questions fréquentes | Bulk Media Downloader',
                   'desc': 'Réponses sur les sites pris en charge, les limites, les formats et l’endroit où le ZIP est enregistré.',
@@ -752,7 +735,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                   'tool': True,
                   'howto': [('Collez les liens',
                              'Ajoutez des liens publics YouTube, Instagram, TikTok ou d’autres réseaux pris en '
-                             'charge, jusqu’à 33 sur la page gratuite.'),
+                             'charge, jusqu’à 33 sur cette page.'),
                             ('Choisissez un format',
                              'Laissez Auto pour une liste mélangée, ou choisissez MP4 ou MP3.'),
                             ('Téléchargez un ZIP',
@@ -785,7 +768,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                            'Wikimedia, Imgur et Flickr. D’autres liens publics sont acceptés lorsque le '
                            'téléchargeur peut les lire.'),
                           ('Est-ce gratuit ?',
-                           'Oui. La page gratuite permet 33 liens à la fois, la vidéo jusqu’en 720p, et environ 10 '
+                           'Oui. Cette page permet 33 liens à la fois, la vidéo jusqu’en 720p, et environ 10 '
                            'minutes par vidéo. Les photos sont enregistrées comme images lorsque le site les '
                            'fournit.'),
                           
@@ -841,13 +824,13 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'le lien (Partager puis Copier le lien, ou la barre '
                                                 'd’adresse).</li><li>Collez le premier lien. Appuyez sur Ajouter '
                                                 'un lien pour le suivant, ou collez plusieurs liens d’un coup pour '
-                                                'qu’ils se séparent en lignes. La page gratuite accepte 33 '
+                                                'qu’ils se séparent en lignes. Cette page accepte 33 '
                                                 'lignes.</li><li>Laissez Auto, sauf si vous voulez uniquement du '
                                                 'MP4 ou uniquement du MP3.</li><li>Appuyez sur Télécharger et '
                                                 'laissez l’onglet ouvert jusqu’à ce que le navigateur enregistre '
                                                 'le ZIP.</li></ol>'],
                                                ['Limites à prévoir',
-                                                'Gratuit : 720p, environ 10 minutes par vidéo, 33 liens, environ 120 liens par heure depuis une adresse. Les publications privées, les Stories et les vidéos qui exigent une connexion sont ignorées.',
+                                                'Limites : 720p, environ 10 minutes par vidéo, 33 liens, environ 120 liens par heure depuis une adresse. Les publications privées, les Stories et les vidéos qui exigent une connexion sont ignorées.',
                                                 'Guides par site : <a href="/how-to/youtube/">YouTube</a>, <a '
                                                 'href="/how-to/instagram/">Instagram</a>, <a '
                                                 'href="/how-to/tiktok/">TikTok</a>, <a '
@@ -868,7 +851,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                       'Pinterest, Reddit, Vimeo, Dailymotion, Wikimedia, Imgur et Flickr.',
                               'h1': 'Sites pris en charge pour le téléchargement par lots',
                               'lead': 'Chaque site ci-dessous peut partager une même liste, jusqu’à 33 liens sur '
-                                      'la page gratuite, et aboutir dans un ZIP. C’est un téléchargeur par lots '
+                                      'cette page, et aboutir dans un ZIP. C’est un téléchargeur par lots '
                                       'multi-réseaux, pas une page réservée à TikTok.',
                               'crumb': 'Sites pris en charge',
                               'tool': True,
@@ -917,7 +900,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             '· <a href="/limits/">limites</a> · <a href="/how-to/youtube/">guides '
                                             'par site</a>']],
                               'faq': [('Puis-je mélanger les douze réseaux dans une liste ?',
-                                       'Oui. Jusqu’à 33 liens sur la page gratuite, de n’importe quel mélange des '
+                                       'Oui. Jusqu’à 33 liens sur cette page, de n’importe quel mélange des '
                                        'sites documentés, dans un ZIP.'),
                                       ['Un lien de playlist, de tableau ou de profil télécharge-t-il tout ?',
                                        'Non. Seul le fichier de cette adresse est enregistré. Copiez chaque '
@@ -936,7 +919,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                   'tool': True,
                                   'howto': [('Collez une liste, pas un seul lien',
                                              'Ajoutez des liens publics d’un ou plusieurs sites pris en charge, '
-                                             'jusqu’à 33 sur la page gratuite.'),
+                                             'jusqu’à 33 sur cette page.'),
                                             ('Téléchargez un ZIP',
                                              'Appuyez sur Télécharger. Les réseaux mélangés aboutissent quand même '
                                              'dans une seule archive.')],
@@ -963,7 +946,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'un lien peuvent sembler ouvrir une publication protégée s’ils '
                                                 'utilisent leurs propres comptes ; nous ne le faisons pas ici. '
                                                 'Dailymotion fournit souvent seulement de la 288p sans connexion. '
-                                                'La qualité gratuite s’arrête à 720p et environ 10 minutes. Ces '
+                                                'La qualité s’arrête à 720p et environ 10 minutes. Ces '
                                                 'contraintes sont documentées dans <a href="/limits/">limites</a> '
                                                 'et <a href="/troubleshooting/">erreurs de téléchargement</a>.'],
                                                ['Publicités et extensions',
@@ -996,7 +979,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                               'tool': True,
                               'howto': [('Öffentliche Links einfügen',
                                          'Fügen Sie die gescheiterten Adressen oder eine neue Liste ein, bis zu 33 '
-                                         'auf der kostenlosen Seite.'),
+                                         'auf dieser Seite.'),
                                         ('Erneut herunterladen',
                                          'Tippen Sie auf Herunterladen und lassen Sie den Tab offen. Wenn die '
                                          'meisten Dateien schon da sind, versuchen Sie nur die fehlgeschlagenen '
@@ -1019,7 +1002,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'öffentlichen Link, der in einem privaten Browserfenster ohne Konto '
                                             'öffnet.'],
                                            ['Länge, Qualität und Stundenlimit',
-                                            'Auf der kostenlosen Seite wird ein Video länger als etwa 10 Minuten abgelehnt, und die Qualität endet bei 720p (720×1280 bei einem Hochformat-Short). Ein Auftrag endet bei 33 Links. Von einer Adresse aus können Sie etwa 120 Links pro Stunde starten.'],
+                                            'Auf dieser Seite wird ein Video länger als etwa 10 Minuten abgelehnt, und die Qualität endet bei 720p (720×1280 bei einem Hochformat-Short). Ein Auftrag endet bei 33 Links. Von einer Adresse aus können Sie etwa 120 Links pro Stunde starten.'],
                                            ['„Die Seite begrenzt Downloads gerade“',
                                             'Instagram und manchmal andere Seiten verlangsamen oder sperren '
                                             'Rechenzentrumsadressen. Warten Sie ein paar Minuten und versuchen Sie '
@@ -1080,7 +1063,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                      'faq': [
                              ('Reicht 720p für Shorts?',
                               'Ein Short ist hochkant. Bis 720p heißt auf dieser Seite bis zu 720×1280 auf der '
-                              'kostenlosen Seite, nicht ein 360p-Quadrat.'),
+                              'dieser Seite, nicht ein 360p-Quadrat.'),
                              ]},
         '/faq/': {'title': 'Häufige Fragen | Bulk Media Downloader',
                   'desc': 'Antworten zu unterstützten Seiten, Limits, Formaten und dazu, wo die ZIP gespeichert wird.',
@@ -1091,7 +1074,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                   'tool': True,
                   'howto': [('Links einfügen',
                              'Fügen Sie öffentliche YouTube-, Instagram-, TikTok- oder andere unterstützte Links '
-                             'hinzu, bis zu 33 auf der kostenlosen Seite.'),
+                             'hinzu, bis zu 33 auf dieser Seite.'),
                             ('Ein Format wählen',
                              'Lassen Sie Auto bei einer gemischten Liste, oder wählen Sie MP4 oder MP3.'),
                             ('Eine ZIP herunterladen',
@@ -1123,7 +1106,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                            'Wikimedia, Imgur und Flickr. Andere öffentliche Links werden angenommen, wenn der '
                            'Downloader sie lesen kann.'),
                           ('Ist es kostenlos?',
-                           'Ja. Die kostenlose Seite erlaubt 33 Links auf einmal, Video bis 720p und etwa 10 '
+                           'Ja. Diese Seite erlaubt 33 Links auf einmal, Video bis 720p und etwa 10 '
                            'Minuten pro Video. Fotos werden als Bilder gespeichert, wenn die Seite sie liefert.'),
                           
                           
@@ -1178,12 +1161,12 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'Adressleiste).</li><li>Fügen Sie den ersten Link ein. Tippen Sie '
                                                 'auf Link hinzufügen für den nächsten, oder fügen Sie mehrere '
                                                 'Links auf einmal ein, damit sie sich in Zeilen teilen. Die '
-                                                'kostenlose Seite erlaubt 33 Zeilen.</li><li>Lassen Sie Auto, '
+                                                'diese Seite erlaubt 33 Zeilen.</li><li>Lassen Sie Auto, '
                                                 'außer Sie wollen nur MP4 oder nur MP3.</li><li>Tippen Sie auf '
                                                 'Herunterladen und lassen Sie den Tab offen, bis der Browser die '
                                                 'ZIP speichert.</li></ol>'],
                                                ['Limits, die Sie einplanen sollten',
-                                                'Kostenlos: 720p, etwa 10 Minuten pro Video, 33 Links, etwa 120 Links pro Stunde von einer Adresse. Private Beiträge, Stories und Videos, die eine Anmeldung verlangen, werden übersprungen.',
+                                                'Grenzen: 720p, etwa 10 Minuten pro Video, 33 Links, etwa 120 Links pro Stunde von einer Adresse. Private Beiträge, Stories und Videos, die eine Anmeldung verlangen, werden übersprungen.',
                                                 'Anleitungen nach Seite: <a href="/how-to/youtube/">YouTube</a>, '
                                                 '<a href="/how-to/instagram/">Instagram</a>, <a '
                                                 'href="/how-to/tiktok/">TikTok</a>, <a '
@@ -1206,7 +1189,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                       'Pinterest, Reddit, Vimeo, Dailymotion, Wikimedia, Imgur und Flickr.',
                               'h1': 'Unterstützte Seiten für den Sammeldownload',
                               'lead': 'Jede Seite unten kann dieselbe Liste teilen, bis zu 33 Links auf der '
-                                      'kostenlosen Seite, und in einer ZIP landen. Das ist ein Sammel-Downloader '
+                                      'dieser Seite, und in einer ZIP landen. Das ist ein Sammel-Downloader '
                                       'für mehrere Netze, keine reine TikTok-Seite.',
                               'crumb': 'Unterstützte Seiten',
                               'tool': True,
@@ -1256,7 +1239,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'href="/limits/">Limits</a> · <a href="/how-to/youtube/">Anleitungen '
                                             'nach Seite</a>']],
                               'faq': [('Kann ich alle zwölf Netze in einer Liste mischen?',
-                                       'Ja. Bis zu 33 Links auf der kostenlosen Seite, aus jeder Mischung der '
+                                       'Ja. Bis zu 33 Links auf dieser Seite, aus jeder Mischung der '
                                        'dokumentierten Seiten, in einer ZIP.'),
                                       ('Lädt ein Playlist-, Board- oder Profil-Link alles herunter?',
                                        'Nein. Es wird nur die Datei dieser Adresse gespeichert. Kopieren Sie jeden '
@@ -1275,7 +1258,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                   'tool': True,
                                   'howto': [('Eine Liste einfügen, nicht einen Link',
                                              'Fügen Sie öffentliche Links von einer oder mehreren unterstützten '
-                                             'Seiten hinzu, bis zu 33 auf der kostenlosen Seite.'),
+                                             'Seiten hinzu, bis zu 33 auf dieser Seite.'),
                                             ('Eine ZIP herunterladen',
                                              'Tippen Sie auf Herunterladen. Gemischte Netze landen trotzdem in '
                                              'einem Archiv.')],
@@ -1296,15 +1279,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'Auftrag brauchen, erledigt eine reine TikTok-Seite diese Aufgabe '
                                                 'nicht.'],
                                                ['Ehrlich benannte Limits',
-                                                'Diese Seite meldet sich nicht an und kann deshalb keine privaten '
-                                                'Beiträge, keine Stories und keine altersbeschränkten '
-                                                'YouTube-Videos speichern, die ein Google-Konto brauchen. Manche '
-                                                'Einzellink-Seiten scheinen einen geschützten Beitrag zu öffnen, '
-                                                'wenn sie eigene Konten nutzen; das tun wir hier nicht. '
-                                                'Dailymotion liefert ohne Anmeldung oft nur 288p. Die kostenlose '
-                                                'Qualität endet bei 720p und etwa 10 Minuten. Diese Grenzen stehen '
-                                                'unter <a href="/limits/">Limits</a> und <a '
-                                                'href="/troubleshooting/">Download-Fehler</a>.'],
+                                                'Diese Seite meldet sich nicht an und kann deshalb keine privaten Beiträge, keine Stories und keine altersbeschränkten YouTube-Videos speichern, die ein Google-Konto brauchen. Manche Einzellink-Seiten scheinen einen geschützten Beitrag zu öffnen, wenn sie eigene Konten nutzen; das tun wir hier nicht. Dailymotion liefert ohne Anmeldung oft nur 288p. Die Qualität endet bei 720p und etwa 10 Minuten. Diese Grenzen stehen unter <a href="/limits/">Limits</a> und <a href="/troubleshooting/">Download-Fehler</a>.'],
                                                ['Werbung und Erweiterungen',
                                                 'Werbung ist derzeit auf allen Seiten aus. Es gibt keine '
                                                 'Weiterleitung beim Laden und kein vollflächiges Interstitial. Sie '
@@ -1335,7 +1310,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                               'tool': True,
                               'howto': [('Incolla i link pubblici',
                                          'Aggiungi o incolla gli indirizzi che non hanno funzionato, o un elenco '
-                                         'nuovo, fino a 33 nella pagina gratuita.'),
+                                         'nuovo, fino a 33 su questa pagina.'),
                                         ('Scarica di nuovo',
                                          'Tocca Scarica e tieni aperta la scheda. Se hai già la maggior parte dei '
                                          'file, riprova solo le righe non riuscite.'),
@@ -1355,7 +1330,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'pubblico che si apre in una finestra privata del browser, senza '
                                             'account.'],
                                            ['Durata, qualità e limite orario',
-                                            'Nella pagina gratuita un video più lungo di circa 10 minuti viene rifiutato e la qualità arriva fino a 720p (720×1280 per uno Short verticale). Un lotto si ferma a 33 link. Dallo stesso indirizzo puoi avviare circa 120 link all’ora.'],
+                                            'Su questa pagina un video più lungo di circa 10 minuti viene rifiutato e la qualità arriva fino a 720p (720×1280 per uno Short verticale). Un lotto si ferma a 33 link. Dallo stesso indirizzo puoi avviare circa 120 link all’ora.'],
                                            ['«Il sito sta limitando i download in questo momento»',
                                             'Instagram, e a volte altri siti, rallentano o bloccano gli indirizzi '
                                             'dei data center. Aspetta qualche minuto e riprova solo le righe non '
@@ -1413,8 +1388,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                    'Vedi <a href="/troubleshooting/">errori di download</a> e le <a href="/faq/">domande frequenti</a>.']],
                      'faq': [
                              ('720p basta per gli Short?',
-                              'Uno Short è verticale. Fino a 720p su questo sito significa fino a 720×1280 nella '
-                              'pagina gratuita, non un quadrato a 360p.'),
+                              'Uno Short è verticale. Fino a 720p su questo sito significa fino a 720×1280 su questa pagina, non un quadrato a 360p.'),
                              ]},
         '/faq/': {'title': 'Domande frequenti | Bulk Media Downloader',
                   'desc': 'Risposte su siti supportati, limiti, formati e dove viene salvato lo ZIP.',
@@ -1425,7 +1399,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                   'tool': True,
                   'howto': [('Incolla i link',
                              'Aggiungi link pubblici di YouTube, Instagram, TikTok o altre reti supportate, fino a '
-                             '33 nella pagina gratuita.'),
+                             '33 su questa pagina.'),
                             ('Scegli un formato', 'Lascia Auto in un elenco misto, oppure scegli MP4 o MP3.'),
                             ('Scarica uno ZIP',
                              'Tocca Scarica e tieni aperta la scheda finché il browser non salva lo ZIP.')],
@@ -1454,7 +1428,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                            'Wikimedia, Imgur e Flickr. Altri link pubblici vengono accettati quando il downloader '
                            'riesce a leggerli.'),
                           ('È gratis?',
-                           'Sì. La pagina gratuita consente 33 link alla volta, video fino a 720p e circa 10 '
+                           'Sì. Questa pagina consente 33 link alla volta, video fino a 720p e circa 10 '
                            'minuti per video. Le foto vengono salvate come immagini quando il sito le fornisce.'),
                           
                           
@@ -1506,12 +1480,12 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 '(Condividi e poi Copia link, o la barra degli '
                                                 'indirizzi).</li><li>Incolla il primo link. Tocca Aggiungi link '
                                                 'per il successivo, oppure incolla più link insieme perché si '
-                                                'dividano in righe. La pagina gratuita accetta 33 '
+                                                'dividano in righe. Questa pagina accetta 33 '
                                                 'righe.</li><li>Lascia Auto, a meno che tu voglia solo MP4 o solo '
                                                 'MP3.</li><li>Tocca Scarica e tieni aperta la scheda finché il '
                                                 'browser non salva lo ZIP.</li></ol>'],
                                                ['Limiti da tenere presenti',
-                                                'Gratis: 720p, circa 10 minuti per video, 33 link, circa 120 link all’ora da un indirizzo. Post privati, Stories e video che richiedono l’accesso vengono saltati in entrambi i piani.',
+                                                'Limiti: 720p, circa 10 minuti per video, 33 link, circa 120 link all’ora da un indirizzo. Post privati, Stories e video che richiedono l’accesso vengono saltati in entrambi i piani.',
                                                 'Guide per sito: <a href="/how-to/youtube/">YouTube</a>, <a '
                                                 'href="/how-to/instagram/">Instagram</a>, <a '
                                                 'href="/how-to/tiktok/">TikTok</a>, <a '
@@ -1531,9 +1505,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                               'desc': 'Siti di questo downloader: YouTube, Instagram, TikTok, Facebook, X, '
                                       'Pinterest, Reddit, Vimeo, Dailymotion, Wikimedia, Imgur e Flickr.',
                               'h1': 'Siti supportati per il download in blocco',
-                              'lead': 'Ogni sito qui sotto può condividere lo stesso elenco, fino a 33 link nella '
-                                      'pagina gratuita, e finire in uno ZIP. Questo è un downloader in blocco per '
-                                      'più reti, non una pagina solo per TikTok.',
+                              'lead': 'Ogni sito qui sotto può condividere lo stesso elenco, fino a 33 link su questa pagina, e finire in uno ZIP. Questo è un downloader in blocco per più reti, non una pagina solo per TikTok.',
                               'crumb': 'Siti supportati',
                               'tool': True,
                               'howto': [('Copia un link pubblico',
@@ -1579,7 +1551,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'href="/limits/">limiti</a> · <a href="/how-to/youtube/">guide per '
                                             'sito</a>']],
                               'faq': [('Posso mescolare le dodici reti in un elenco?',
-                                       'Sì. Fino a 33 link nella pagina gratuita, da qualsiasi mix dei siti '
+                                       'Sì. Fino a 33 link su questa pagina, da qualsiasi mix dei siti '
                                        'documentati, in uno ZIP.'),
                                       ('Un link a playlist, bacheca o profilo scarica tutto?',
                                        'No. Viene salvato solo il file di quell’indirizzo. Copia ogni post o file '
@@ -1597,8 +1569,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                   'crumb': 'Confronta i downloader',
                                   'tool': True,
                                   'howto': [('Incolla un elenco, non un solo link',
-                                             'Aggiungi link pubblici da uno o più siti supportati, fino a 33 nella '
-                                             'pagina gratuita.'),
+                                             'Aggiungi link pubblici da uno o più siti supportati, fino a 33 su questa pagina.'),
                                             ('Scarica uno ZIP',
                                              'Tocca Scarica. Le reti miste finiscono comunque in un solo '
                                              'archivio.')],
@@ -1622,7 +1593,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'un account Google. Alcuni siti da un solo link possono sembrare '
                                                 'in grado di aprire un post protetto se usano account propri; qui '
                                                 'non lo facciamo. Dailymotion offre spesso solo 288p senza '
-                                                'accesso. La qualità gratuita si ferma a 720p e circa 10 minuti. '
+                                                'accesso. La qualità si ferma a 720p e circa 10 minuti. '
                                                 'Queste restrizioni sono in <a href="/limits/">limiti</a> e in <a '
                                                 'href="/troubleshooting/">errori di download</a>.'],
                                                ['Annunci ed estensioni',
@@ -1655,7 +1626,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                               'tool': True,
                               'howto': [('Tempel tautan publik',
                                          'Tambahkan atau tempel alamat yang gagal, atau daftar baru, hingga 33 di '
-                                         'halaman gratis.'),
+                                         'halaman ini.'),
                                         ('Unduh lagi',
                                          'Ketuk Unduh dan biarkan tab tetap terbuka. Jika sebagian besar berkas '
                                          'sudah ada, coba lagi hanya baris yang gagal.'),
@@ -1675,7 +1646,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'tidak didukung. Gunakan tautan publik yang terbuka di jendela pribadi '
                                             'browser, tanpa akun.'],
                                            ['Durasi, kualitas, dan batas per jam',
-                                            'Di halaman gratis, video yang lebih panjang dari sekitar 10 menit ditolak, dan kualitas berhenti di 720p (720×1280 untuk Short vertikal). Satu batch berhenti di 33 tautan. Dari satu alamat Anda dapat memulai sekitar 120 tautan per jam.'],
+                                            'Di halaman ini, video yang lebih panjang dari sekitar 10 menit ditolak, dan kualitas berhenti di 720p (720×1280 untuk Short vertikal). Satu batch berhenti di 33 tautan. Dari satu alamat Anda dapat memulai sekitar 120 tautan per jam.'],
                                            ['“Situs sedang membatasi unduhan saat ini”',
                                             'Instagram, dan kadang situs lain, memperlambat atau memblokir alamat '
                                             'pusat data. Tunggu beberapa menit dan coba lagi hanya baris yang '
@@ -1732,7 +1703,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                      'faq': [
                              ('Apakah 720p cukup untuk Shorts?',
                               'Short bersifat vertikal. Hingga 720p di situs ini berarti hingga 720×1280 di '
-                              'halaman gratis, bukan kotak 360p.'),
+                              'halaman ini, bukan kotak 360p.'),
                              ]},
         '/faq/': {'title': 'Pertanyaan umum | Bulk Media Downloader',
                   'desc': 'Jawaban tentang situs yang didukung, batas, format, dan tempat ZIP disimpan.',
@@ -1743,7 +1714,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                   'tool': True,
                   'howto': [('Tempel tautannya',
                              'Tambahkan tautan publik YouTube, Instagram, TikTok, atau jaringan lain yang '
-                             'didukung, hingga 33 di halaman gratis.'),
+                             'didukung, hingga 33 di halaman ini.'),
                             ('Pilih format', 'Biarkan Auto untuk daftar campuran, atau pilih MP4 atau MP3.'),
                             ('Unduh satu ZIP',
                              'Ketuk Unduh dan biarkan tab tetap terbuka sampai browser menyimpan ZIP.')],
@@ -1771,7 +1742,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                            'Wikimedia, Imgur, dan Flickr. Tautan publik lain diterima jika pengunduh dapat '
                            'membacanya.'),
                           ('Apakah ini gratis?',
-                           'Ya. Halaman gratis mengizinkan 33 tautan sekaligus, video hingga 720p, dan sekitar 10 '
+                           'Ya. Halaman ini mengizinkan 33 tautan sekaligus, video hingga 720p, dan sekitar 10 '
                            'menit per video. Foto disimpan sebagai gambar jika situs menyediakannya.'),
                           
                           
@@ -1824,12 +1795,12 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'tautannya (Bagikan lalu Salin tautan, atau bilah '
                                                 'alamat).</li><li>Tempel tautan pertama. Ketuk Tambah tautan untuk '
                                                 'yang berikutnya, atau tempel beberapa tautan sekaligus agar '
-                                                'terbagi menjadi baris. Halaman gratis memungkinkan 33 '
+                                                'terbagi menjadi baris. Halaman ini memungkinkan 33 '
                                                 'baris.</li><li>Biarkan Auto, kecuali Anda hanya ingin MP4 atau '
                                                 'hanya MP3.</li><li>Ketuk Unduh dan biarkan tab tetap terbuka '
                                                 'sampai browser menyimpan ZIP.</li></ol>'],
                                                ['Batas yang perlu direncanakan',
-                                                'Gratis: 720p, sekitar 10 menit per video, 33 tautan, sekitar 120 tautan per jam dari satu alamat. Postingan pribadi, Stories, dan video yang memerlukan masuk dilewati.',
+                                                'Batas: 720p, sekitar 10 menit per video, 33 tautan, sekitar 120 tautan per jam dari satu alamat. Postingan pribadi, Stories, dan video yang memerlukan masuk dilewati.',
                                                 'Panduan per situs: <a href="/how-to/youtube/">YouTube</a>, <a '
                                                 'href="/how-to/instagram/">Instagram</a>, <a '
                                                 'href="/how-to/tiktok/">TikTok</a>, <a '
@@ -1851,7 +1822,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                       'Reddit, Vimeo, Dailymotion, Wikimedia, Imgur, dan Flickr.',
                               'h1': 'Situs yang didukung untuk unduhan massal',
                               'lead': 'Setiap situs di bawah dapat berbagi satu daftar, hingga 33 tautan di '
-                                      'halaman gratis, dan masuk ke satu ZIP. Ini pengunduh massal multi-jaringan, '
+                                      'halaman ini, dan masuk ke satu ZIP. Ini pengunduh massal multi-jaringan, '
                                       'bukan halaman khusus TikTok.',
                               'crumb': 'Situs yang didukung',
                               'tool': True,
@@ -1899,7 +1870,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'href="/limits/">batas</a> · <a href="/how-to/youtube/">panduan per '
                                             'situs</a>']],
                               'faq': [('Bisakah saya mencampur dua belas jaringan dalam satu daftar?',
-                                       'Ya. Hingga 33 tautan di halaman gratis, dari campuran situs yang '
+                                       'Ya. Hingga 33 tautan di halaman ini, dari campuran situs yang '
                                        'didokumentasikan, dalam satu ZIP.'),
                                       ('Apakah tautan playlist, papan, atau profil mengunduh semuanya?',
                                        'Tidak. Hanya berkas dari alamat itu yang disimpan. Salin setiap postingan '
@@ -1918,7 +1889,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                   'tool': True,
                                   'howto': [('Tempel sebuah daftar, bukan satu tautan',
                                              'Tambahkan tautan publik dari satu atau beberapa situs yang didukung, '
-                                             'hingga 33 di halaman gratis.'),
+                                             'hingga 33 di halaman ini.'),
                                             ('Unduh satu ZIP',
                                              'Ketuk Unduh. Jaringan campuran tetap masuk ke satu arsip.')],
                                   'sections': [['Untuk apa situs ini',
@@ -1937,15 +1908,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'campuran dalam pekerjaan yang sama, halaman khusus TikTok tidak '
                                                 'akan mengerjakan itu.'],
                                                ['Batas yang jujur',
-                                                'Situs ini tidak masuk, jadi tidak dapat menyimpan postingan '
-                                                'pribadi, Stories, atau video YouTube yang dibatasi usia dan '
-                                                'membutuhkan akun Google. Beberapa situs satu tautan mungkin '
-                                                'tampak mampu membuka postingan yang terkunci jika mereka memakai '
-                                                'akun sendiri; kami tidak melakukan itu di sini. Dailymotion '
-                                                'sering hanya menyediakan 288p tanpa masuk. Kualitas gratis '
-                                                'berhenti di 720p dan sekitar 10 menit. Batasan itu '
-                                                'didokumentasikan di <a href="/limits/">batas</a> dan <a '
-                                                'href="/troubleshooting/">error unduhan</a>.'],
+                                                'Situs ini tidak masuk, jadi tidak dapat menyimpan postingan pribadi, Stories, atau video YouTube yang dibatasi usia dan membutuhkan akun Google. Beberapa situs satu tautan mungkin tampak mampu membuka postingan yang terkunci jika mereka memakai akun sendiri; kami tidak melakukan itu di sini. Dailymotion sering hanya menyediakan 288p tanpa masuk. Kualitas berhenti di 720p dan sekitar 10 menit. Batasan itu didokumentasikan di <a href="/limits/">batas</a> dan <a href="/troubleshooting/">error unduhan</a>.'],
                                                ['Iklan dan ekstensi',
                                                 'Iklan saat ini dimatikan di setiap halaman. Tidak ada pengalihan '
                                                 'saat memuat dan tidak ada iklan layar penuh. Anda tidak memasang '
@@ -1974,7 +1937,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                               'crumb': 'İndirme hataları',
                               'tool': True,
                               'howto': [('Herkese açık bağlantıları yapıştırın',
-                                         'Başarısız adresleri veya yeni bir listeyi ekleyin; ücretsiz sayfada en '
+                                         'Başarısız adresleri veya yeni bir listeyi ekleyin; bu sayfada en '
                                          'fazla 33 bağlantı.'),
                                         ('Yeniden indirin',
                                          'İndir’e dokunun ve sekmeyi açık tutun. Dosyaların çoğu zaten elinizdeyse '
@@ -1994,7 +1957,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             've Highlights desteklenmez. Hesapsız, gizli pencerede açılan herkese '
                                             'açık bir bağlantı kullanın.'],
                                            ['Süre, kalite ve saatlik sınır',
-                                            'Ücretsiz sayfada yaklaşık 10 dakikadan uzun bir video reddedilir ve kalite 720p’de durur (dikey bir Short için 720×1280). Bir parti 33 bağlantıda biter. Aynı adresten saatte yaklaşık 120 bağlantı başlatabilirsiniz.'],
+                                            'Bu sayfada yaklaşık 10 dakikadan uzun bir video reddedilir ve kalite 720p’de durur (dikey bir Short için 720×1280). Bir parti 33 bağlantıda biter. Aynı adresten saatte yaklaşık 120 bağlantı başlatabilirsiniz.'],
                                            ['“Site şu anda indirmeleri kısıtlıyor”',
                                             'Instagram ve bazen diğer siteler, veri merkezi adreslerini yavaşlatır '
                                             'veya engeller. Birkaç dakika bekleyin ve yalnızca başarısız satırları '
@@ -2051,7 +2014,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                    '<a href="/troubleshooting/">İndirme hatalarına</a> ve <a href="/faq/">sık sorulan sorulara</a> bakın.']],
                      'faq': [
                              ('Shorts için 720p yeterli midir?',
-                              'Short dikeydir. Bu sitede 720p’ye kadar, ücretsiz sayfada 720×1280’e kadar '
+                              'Short dikeydir. Bu sitede 720p’ye kadar, bu sayfada 720×1280’e kadar '
                               'demektir; 360p’lik bir kare değil.'),
                              ]},
         '/faq/': {'title': 'Sık sorulan sorular | Bulk Media Downloader',
@@ -2063,7 +2026,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                   'tool': True,
                   'howto': [('Bağlantıları yapıştırın',
                              'YouTube, Instagram, TikTok veya diğer desteklenen herkese açık bağlantıları ekleyin; '
-                             'ücretsiz sayfada en fazla 33.'),
+                             'bu sayfada en fazla 33.'),
                             ('Bir biçim seçin', 'Karışık bir listede Auto’yu bırakın veya MP4 ya da MP3 seçin.'),
                             ('Bir ZIP indirin',
                              'İndir’e dokunun ve tarayıcı ZIP’i kaydedene kadar sekmeyi açık tutun.')],
@@ -2092,7 +2055,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                            'Wikimedia, Imgur ve Flickr. İndirici okuyabildiğinde diğer herkese açık bağlantılar da '
                            'kabul edilir.'),
                           ('Ücretsiz midir?',
-                           'Evet. Ücretsiz sayfa bir seferde 33 bağlantıya, 720p’ye kadar videoya ve video başına '
+                           'Evet. Bu sayfa bir seferde 33 bağlantıya, 720p’ye kadar videoya ve video başına '
                            'yaklaşık 10 dakikaya izin verir. Siteler sunduğunda fotoğraflar resim olarak '
                            'kaydedilir.'),
                           
@@ -2145,12 +2108,12 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'kopyalayın (Paylaş, sonra Bağlantıyı kopyala veya adres '
                                                 'çubuğu).</li><li>İlk bağlantıyı yapıştırın. Sonraki için Bağlantı '
                                                 'ekle’ye dokunun veya birkaç bağlantıyı birden yapıştırın ki '
-                                                'satırlara ayrılsın. Ücretsiz sayfa 33 satıra izin '
+                                                'satırlara ayrılsın. Bu sayfa 33 satıra izin '
                                                 'verir.</li><li>Yalnızca MP4 veya yalnızca MP3 istemiyorsanız '
                                                 'Auto’yu bırakın.</li><li>İndir’e dokunun ve tarayıcı ZIP’i '
                                                 'kaydedene kadar sekmeyi açık tutun.</li></ol>'],
                                                ['Akılda tutulması gereken sınırlar',
-                                                'Ücretsiz: 720p, video başına yaklaşık 10 dakika, 33 bağlantı, bir adresten saatte yaklaşık 120 bağlantı. Özel gönderiler, Stories ve giriş isteyen videolar atlanır.',
+                                                'Sınırlar: 720p, video başına yaklaşık 10 dakika, 33 bağlantı, bir adresten saatte yaklaşık 120 bağlantı. Özel gönderiler, Stories ve giriş isteyen videolar atlanır.',
                                                 'Site kılavuzları: <a href="/how-to/youtube/">YouTube</a>, <a '
                                                 'href="/how-to/instagram/">Instagram</a>, <a '
                                                 'href="/how-to/tiktok/">TikTok</a>, <a '
@@ -2170,7 +2133,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                               'desc': 'Bu indiricinin siteleri: YouTube, Instagram, TikTok, Facebook, X, '
                                       'Pinterest, Reddit, Vimeo, Dailymotion, Wikimedia, Imgur ve Flickr.',
                               'h1': 'Toplu indirme için desteklenen siteler',
-                              'lead': 'Aşağıdaki her site aynı listeyi paylaşabilir, ücretsiz sayfada en fazla 33 '
+                              'lead': 'Aşağıdaki her site aynı listeyi paylaşabilir, bu sayfada en fazla 33 '
                                       'bağlantı, ve tek ZIP’te toplanır. Bu, çok ağlı bir toplu indiricidir; '
                                       'yalnızca TikTok sayfası değildir.',
                               'crumb': 'Desteklenen siteler',
@@ -2221,7 +2184,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'href="/limits/">sınırlar</a> · <a href="/how-to/youtube/">site '
                                             'kılavuzları</a>']],
                               'faq': [('On iki ağı bir listede karıştırabilir miyim?',
-                                       'Evet. Ücretsiz sayfada, belgelenen sitelerin herhangi bir karışımından, en '
+                                       'Evet. Bu sayfada, belgelenen sitelerin herhangi bir karışımından, en '
                                        'fazla 33 bağlantı, tek ZIP’te.'),
                                       ('Oynatma listesi, pano veya profil bağlantısı her şeyi indirir mi?',
                                        'Hayır. Yalnızca o adresin dosyası kaydedilir. İstediğiniz her gönderiyi '
@@ -2240,7 +2203,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                   'tool': True,
                                   'howto': [('Tek bağlantı değil, bir liste yapıştırın',
                                              'Bir veya daha fazla desteklenen siteden herkese açık bağlantı '
-                                             'ekleyin; ücretsiz sayfada en fazla 33.'),
+                                             'ekleyin; bu sayfada en fazla 33.'),
                                             ('Bir ZIP indirin',
                                              'İndir’e dokunun. Karışık ağlar yine tek arşive girer.')],
                                   'sections': [['Bu site ne işe yarar',
@@ -2264,7 +2227,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'Bazı tek bağlantılı siteler, kendi hesaplarını kullanıyorlarsa '
                                                 'korumalı bir gönderiyi açıyor gibi görünebilir; biz burada bunu '
                                                 'yapmayız. Dailymotion giriş olmadan çoğu zaman yalnızca 288p '
-                                                'sunar. Ücretsiz kalite 720p ve yaklaşık 10 dakikada durur. Bu '
+                                                'sunar. Kalite 720p ve yaklaşık 10 dakikada durur. Bu '
                                                 'kısıtlar <a href="/limits/">sınırlar</a> ve <a '
                                                 'href="/troubleshooting/">indirme hataları</a> sayfalarında '
                                                 'belgelenir.'],
@@ -2297,7 +2260,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                               'tool': True,
                               'howto': [('Вставьте открытые ссылки',
                                          'Добавьте или вставьте адреса, которые не сработали, или новый список — '
-                                         'до 33 на бесплатной странице.'),
+                                         'до 33 на этой странице.'),
                                         ('Скачайте снова',
                                          'Нажмите «Скачать» и не закрывайте вкладку. Если большая часть файлов уже '
                                          'есть, повторите только неудачные строки.'),
@@ -2317,7 +2280,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'Используйте открытую ссылку, которая открывается в приватном окне '
                                             'браузера без аккаунта.'],
                                            ['Длительность, качество и лимит в час',
-                                            'На бесплатной странице видео длиннее примерно 10 минут отклоняется, а качество останавливается на 720p (720×1280 для вертикального Short). Пакет ограничен 33 ссылками. С одного адреса можно начать примерно 120 ссылок в час.'],
+                                            'На этой странице видео длиннее примерно 10 минут отклоняется, а качество останавливается на 720p (720×1280 для вертикального Short). Пакет ограничен 33 ссылками. С одного адреса можно начать примерно 120 ссылок в час.'],
                                            ['«Сайт сейчас ограничивает загрузки»',
                                             'Instagram и иногда другие сайты замедляют или блокируют адреса '
                                             'центров обработки данных. Подождите несколько минут и повторите '
@@ -2372,8 +2335,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                    'См. ']],
                      'faq': [
                              ('Хватает ли 720p для Shorts?',
-                              'Short вертикальный. «До 720p» на этом сайте означает до 720×1280 на бесплатной '
-                              'странице, а не квадрат 360p.'),
+                              'Short вертикальный. «До 720p» на этом сайте означает до 720×1280 на этой странице, а не квадрат 360p.'),
                              ]},
         '/faq/': {'title': 'Частые вопросы | Bulk Media Downloader',
                   'desc': 'Ответы о поддерживаемых сайтах, лимитах, форматах и о том, куда сохраняется ZIP.',
@@ -2384,7 +2346,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                   'tool': True,
                   'howto': [('Вставьте ссылки',
                              'Добавьте открытые ссылки YouTube, Instagram, TikTok или других поддерживаемых сетей '
-                             '— до 33 на бесплатной странице.'),
+                             '— до 33 на этой странице.'),
                             ('Выберите формат', 'Оставьте «Авто» для смешанного списка или выберите MP4 или MP3.'),
                             ('Скачайте один ZIP',
                              'Нажмите «Скачать» и не закрывайте вкладку, пока браузер не сохранит ZIP.')],
@@ -2411,7 +2373,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                            'Wikimedia, Imgur и Flickr. Другие открытые ссылки принимаются, если загрузчик может их '
                            'прочитать.'),
                           ('Это бесплатно?',
-                           'Да. Бесплатная страница позволяет 33 ссылки за раз, видео до 720p и около 10 минут на '
+                           'Да. Эта страница позволяет 33 ссылки за раз, видео до 720p и около 10 минут на '
                            'видео. Фото сохраняются как изображения, если сайт их отдаёт.'),
                           
                           
@@ -2464,12 +2426,12 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'ссылку («Поделиться», затем «Копировать ссылку», или адресная '
                                                 'строка).</li><li>Вставьте первую ссылку. Нажмите «Добавить '
                                                 'ссылку» для следующей или вставьте сразу несколько, чтобы они '
-                                                'разделились на строки. Бесплатная страница допускает 33 '
+                                                'разделились на строки. Эта страница допускает 33 '
                                                 'строки.</li><li>Оставьте «Авто», если вам не нужны только MP4 или '
                                                 'только MP3.</li><li>Нажмите «Скачать» и не закрывайте вкладку, '
                                                 'пока браузер не сохранит ZIP.</li></ol>'],
                                                ['Какие лимиты закладывать',
-                                                'Бесплатно: 720p, около 10 минут на видео, 33 ссылки, около 120 ссылок в час с одного адреса. Закрытые посты, Stories и видео, для которых нужен вход, пропускаются.',
+                                                'Лимиты: 720p, около 10 минут на видео, 33 ссылки, около 120 ссылок в час с одного адреса. Закрытые посты, Stories и видео, для которых нужен вход, пропускаются.',
                                                 'Руководства по сайтам: <a href="/how-to/youtube/">YouTube</a>, <a '
                                                 'href="/how-to/instagram/">Instagram</a>, <a '
                                                 'href="/how-to/tiktok/">TikTok</a>, <a '
@@ -2490,9 +2452,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                               'desc': 'Сайты этого загрузчика: YouTube, Instagram, TikTok, Facebook, X, Pinterest, '
                                       'Reddit, Vimeo, Dailymotion, Wikimedia, Imgur и Flickr.',
                               'h1': 'Поддерживаемые сайты для массовой загрузки',
-                              'lead': 'Каждый сайт ниже может быть в одном списке — до 33 ссылок на бесплатной '
-                                      'странице — и попасть в один ZIP. Это массовый загрузчик для нескольких '
-                                      'сетей, а не страница только для TikTok.',
+                              'lead': 'Каждый сайт ниже может быть в одном списке — до 33 ссылок на этой странице — и попасть в один ZIP. Это массовый загрузчик для нескольких сетей, а не страница только для TikTok.',
                               'crumb': 'Поддерживаемые сайты',
                               'tool': True,
                               'howto': [('Скопируйте открытую ссылку',
@@ -2538,7 +2498,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             '· <a href="/limits/">лимиты</a> · <a '
                                             'href="/how-to/youtube/">руководства по сайтам</a>']],
                               'faq': [('Можно ли смешать все двенадцать сетей в одном списке?',
-                                       'Да. До 33 ссылок на бесплатной странице, из любой смеси документированных '
+                                       'Да. До 33 ссылок на этой странице, из любой смеси документированных '
                                        'сайтов, в одном ZIP.'),
                                       ('Скачивает ли ссылка на плейлист, доску или профиль всё сразу?',
                                        'Нет. Сохраняется только файл по этому адресу. Скопируйте каждый нужный '
@@ -2557,7 +2517,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                   'tool': True,
                                   'howto': [('Вставьте список, а не одну ссылку',
                                              'Добавьте открытые ссылки с одного или нескольких поддерживаемых '
-                                             'сайтов — до 33 на бесплатной странице.'),
+                                             'сайтов — до 33 на этой странице.'),
                                             ('Скачайте один ZIP',
                                              'Нажмите «Скачать». Смешанные сети всё равно попадут в один архив.')],
                                   'sections': [['Для чего этот сайт',
@@ -2576,15 +2536,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'YouTube, Facebook, X или смесь, страница только для TikTok эту '
                                                 'работу не сделает.'],
                                                ['Честные ограничения',
-                                                'Этот сайт не входит в аккаунты, поэтому не может сохранять '
-                                                'закрытые посты, Stories и видео YouTube с возрастным '
-                                                'ограничением, для которых нужен аккаунт Google. Некоторые сайты '
-                                                'на одну ссылку могут выглядеть так, будто открывают защищённый '
-                                                'пост, если используют собственные аккаунты; здесь мы этого не '
-                                                'делаем. Dailymotion без входа часто даёт только 288p. Бесплатное '
-                                                'качество останавливается на 720p и примерно 10 минутах. Эти '
-                                                'ограничения описаны в разделах <a href="/limits/">лимиты</a> и <a '
-                                                'href="/troubleshooting/">ошибки загрузки</a>.'],
+                                                'Этот сайт не входит в аккаунты, поэтому не может сохранять закрытые посты, Stories и видео YouTube с возрастным ограничением, для которых нужен аккаунт Google. Некоторые сайты на одну ссылку могут выглядеть так, будто открывают защищённый пост, если используют собственные аккаунты; здесь мы этого не делаем. Dailymotion без входа часто даёт только 288p. Качество останавливается на 720p и примерно 10 минутах. Эти ограничения описаны в разделах <a href="/limits/">лимиты</a> и <a href="/troubleshooting/">ошибки загрузки</a>.'],
                                                ['Реклама и расширения',
                                                 'Реклама сейчас отключена на всех страницах. Нет перенаправления '
                                                 'при загрузке и нет полноэкранного межстраничного объявления. '
@@ -2631,7 +2583,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'छूट जाते हैं। Stories और हाइलाइट्स समर्थित नहीं हैं। अगर बिना खाते '
                                             'ब्राउज़र पोस्ट न खोले, तो यह टूल भी नहीं खोलेगा।'],
                                            ['समय, गुणवत्ता और घंटे की सीमा',
-                                            'मुफ़्त पेज पर वीडियो लगभग 10 मिनट और 720p तक है, एक बैच में 33 लिंक, और एक पते से लगभग 120 लिंक प्रति घंटा। उससे लंबा या बड़ा वीडियो केवल उसी पंक्ति में अस्वीकृत होता है। '],
+                                            'इस पेज पर वीडियो लगभग 10 मिनट और 720p तक है, एक बैच में 33 लिंक, और एक पते से लगभग 120 लिंक प्रति घंटा। उससे लंबा या बड़ा वीडियो केवल उसी पंक्ति में अस्वीकृत होता है। '],
                                            ['Facebook और डेटा-सेंटर पते',
                                             'Facebook अक्सर डेटा-सेंटर पते को मना कर देता है। यह वास्तविक सीमा है। '
                                             'पंक्ति पर कारण दिखता है। थोड़ी देर बाद केवल वे लिंक दोहराना कभी-कभी '
@@ -2659,13 +2611,13 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                        'Facebook अक्सर डेटा-सेंटर पते रोकता है। कारण पंक्ति पर लिखा होता है; थोड़ी '
                                        'देर बाद केवल वे लिंक दोहराएँ।')]},
         '/limits/': {'title': 'इस साइट की डाउनलोड सीमाएँ',
-                     'desc': 'मुफ़्त: 33 लिंक, 720p, लगभग 10 मिनट, घंटे में लगभग 120। ',
+                     'desc': 'सीमाएँ: 33 लिंक, 720p, लगभग 10 मिनट, घंटे में लगभग 120। ',
                      'h1': 'डाउनलोड सीमाएँ',
-                     'lead': 'मुफ़्त पेज पर एक साथ 33 लिंक, वीडियो 720p और लगभग 10 मिनट तक, एक पते से लगभग 120 लिंक प्रति घंटा। नीचे की तालिका वही है जो अन्य पेजों पर है।',
+                     'lead': 'इस पेज पर एक साथ 33 लिंक, वीडियो 720p और लगभग 10 मिनट तक, एक पते से लगभग 120 लिंक प्रति घंटा। नीचे की तालिका वही है जो अन्य पेजों पर है।',
                      'crumb': 'सीमाएँ',
                      'tool': True,
                      'howto': [],
-                     'sections': [['मुफ़्त पेज क्या देता है',
+                     'sections': [['यह पेज क्या देता है',
                                    'एक बैच में 33 लिंक तक। वीडियो 720p तक; खड़े Short या Reel पर सीमा छोटी भुजा पर '
                                    'है (720×1280)। हर वीडियो लगभग 10 मिनट तक। एक नेटवर्क पते से लगभग 120 लिंक '
                                    'प्रति घंटा। फ़ोटो और कैरसेल ऑटो पर चित्र बनते हैं। खाता ज़रूरी नहीं। इस समय '
@@ -2680,7 +2632,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                      'faq': [
                              
                              ('घंटे की सीमा किसे लगती है?',
-                              'मुफ़्त पते पर लगभग 120 लिंक प्रति घंटा। ')]},
+                              'एक पते पर लगभग 120 लिंक प्रति घंटा। ')]},
         '/faq/': {'title': 'अक्सर पूछे प्रश्न | Bulk Media Downloader',
                   'desc': 'समर्थित साइटें, सीमाएँ, फ़ॉर्मैट और ZIP कहाँ सेव होता है — छोटे उत्तर।',
                   'h1': 'अक्सर पूछे जाने वाले प्रश्न',
@@ -2698,7 +2650,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                            'Wikimedia, Imgur और Flickr। उन्हें एक सूची में मिलाया जा सकता है। विवरण: <a '
                            'href="/supported-sites/">समर्थित साइटें</a>।'),
                           ('क्या यह मुफ़्त है?',
-                           'हाँ। मुफ़्त पेज पर 33 लिंक, वीडियो 720p और लगभग 10 मिनट, एक पते से लगभग 120 लिंक प्रति '
+                           'हाँ। इस पेज पर 33 लिंक, वीडियो 720p और लगभग 10 मिनट, एक पते से लगभग 120 लिंक प्रति '
                            'घंटा। खाता नहीं चाहिए।'),
                           
                           ('क्या एक्सटेंशन या ऐप चाहिए?',
@@ -2748,7 +2700,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'फ़ोटो हैं, ऑटो रखें। कैरसेल और गैलरी ऑटो पर हर स्लाइड की एक फ़ाइल '
                                                 'देते हैं।'],
                                                ['सीमाएँ और अगला कदम',
-                                                'मुफ़्त पेज: 720p, लगभग 10 मिनट, 33 लिंक, घंटे में लगभग 120। निजी '
+                                                'यह पेज: 720p, लगभग 10 मिनट, 33 लिंक, घंटे में लगभग 120। निजी '
                                                 'पोस्ट और Stories नहीं। एक असफल पंक्ति बाकी को नहीं रोकती।',
                                                 'देखें <a href="/limits/">सीमाएँ</a>, <a '
                                                 'href="/how-to/youtube/">नेटवर्क गाइड</a>, <a '
@@ -2771,7 +2723,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                               'tool': True,
                               'howto': [('नेटवर्क चुनें', 'नीचे संक्षेप पढ़ें, या होम पर प्लेटफ़ॉर्म कार्ड खोलें।'),
                                         ('खुली लिंक चिपकाएँ',
-                                         'विभिन्न साइटों की लिंक एक सूची में आ सकती हैं, मुफ़्त पेज पर 33 तक।'),
+                                         'विभिन्न साइटों की लिंक एक सूची में आ सकती हैं, इस पेज पर 33 तक।'),
                                         ('एक ZIP सहेजें', 'ऑटो मिश्रित प्रकारों को सही फ़ाइल में रखता है।')],
                               'sections': [['वीडियो और मिश्रित नेटवर्क',
                                             'YouTube: वीडियो और Shorts, MP4 या MP3; प्लेलिस्ट क्रॉल नहीं; आयु-सीमित वीडियो जिनके लिए लॉग इन चाहिए, छूटते हैं। TikTok: वीडियो अक्सर बिना वॉटरमार्क प्लेयर फ़ाइल के, और फ़ोटो स्लाइडशो; Stories नहीं। Vimeo: केवल खुले वीडियो, पासवर्ड नहीं। '],
@@ -2792,7 +2744,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'href="/how-to/youtube/">गाइड</a>, <a '
                                             'href="/compare-downloaders/">तुलना</a>।']],
                               'faq': [('क्या मैं 12 नेटवर्क एक ZIP में मिला सकता हूँ?',
-                                       'हाँ, जब लिंक सार्वजनिक हों और डाउनलोडर उन्हें पढ़ सके, मुफ़्त पेज पर 33 '
+                                       'हाँ, जब लिंक सार्वजनिक हों और डाउनलोडर उन्हें पढ़ सके, इस पेज पर 33 '
                                        'तक।'),
                                       ('Stories या हाइलाइट्स?', 'किसी भी नेटवर्क पर नहीं। साइट लॉग इन नहीं करती।'),
                                       ('अन्य साइटें?',
@@ -2812,7 +2764,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'ssstik जैसे टूल मुख्यतः TikTok और अक्सर एक लिंक पर केंद्रित होते '
                                                 'हैं। कुछ अन्य साइटें Instagram या कई नेटवर्क कवर करती हैं, लेकिन '
                                                 'आमतौर पर एक बार में एक पता। यहाँ आप YouTube, Instagram, TikTok और '
-                                                'अन्य को एक ही काम में मिला सकते हैं, मुफ़्त पेज पर 33 लिंक तक, और '
+                                                'अन्य को एक ही काम में मिला सकते हैं, इस पेज पर 33 लिंक तक, और '
                                                 'सफल फ़ाइलें एक ZIP में आती हैं।'],
                                                ['ZIP, असफल पंक्तियाँ, कोई लॉग इन नहीं',
                                                 'ZIP ब्राउज़र में बनता है। असफल लिंक failures.txt में लिखी जाती '
@@ -2820,7 +2772,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'पोस्ट और Stories नहीं मिलते — यह सीमा साफ़ कही जाती है, छिपी '
                                                 'सफलता नहीं।'],
                                                ['विज्ञापन',
-                                                'इस समय हर आगंतुक के लिए विज्ञापन बंद हैं। मुफ़्त सीमाएँ 33 लिंक, 720p और लगभग 10 मिनट हैं। हम प्रतियोगियों के स्कोर नहीं गढ़ते, और यह नहीं कहते कि यह पृष्ठ हर दूसरी साइट से तेज़ है। YouTube जैसे कुछ स्रोत प्रॉक्सी के कारण धीमे हो सकते हैं।'],
+                                                'इस समय हर आगंतुक के लिए विज्ञापन बंद हैं। सीमाएँ 33 लिंक, 720p और लगभग 10 मिनट हैं। हम प्रतियोगियों के स्कोर नहीं गढ़ते, और यह नहीं कहते कि यह पृष्ठ हर दूसरी साइट से तेज़ है। YouTube जैसे कुछ स्रोत प्रॉक्सी के कारण धीमे हो सकते हैं।'],
                                                ['कब दूसरा टूल ठीक हो',
                                                 'अगर आपको एक ही TikTok लिंक चाहिए और आप उस साइट के इंटरफ़ेस से '
                                                 'परिचित हैं, तो एक-लिंक टूल काफ़ी हो सकता है। अगर आपको कई नेटवर्क '
@@ -2866,7 +2818,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'trợ. Nếu trình duyệt không mở bài khi chưa có tài khoản, công cụ này '
                                             'cũng không mở được.'],
                                            ['Giới hạn thời lượng, chất lượng và theo giờ',
-                                            'Trên trang miễn phí, video khoảng 10 phút và tối đa 720p, 33 liên kết mỗi lô, và khoảng 120 liên kết mỗi giờ từ một địa chỉ. Video dài hơn hoặc lớn hơn chỉ bị từ chối trên dòng đó. '],
+                                            'Trên trang này, video khoảng 10 phút và tối đa 720p, 33 liên kết mỗi lô, và khoảng 120 liên kết mỗi giờ từ một địa chỉ. Video dài hơn hoặc lớn hơn chỉ bị từ chối trên dòng đó. '],
                                            ['Facebook và địa chỉ trung tâm dữ liệu',
                                             'Facebook thường từ chối địa chỉ trung tâm dữ liệu. Đó là giới hạn '
                                             'thật. Lý do hiện trên dòng. Đợi rồi chỉ thử lại các liên kết đó đôi '
@@ -2895,13 +2847,13 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                        'Facebook thường chặn địa chỉ trung tâm dữ liệu. Lý do nằm trên dòng; đợi '
                                        'rồi chỉ thử lại các liên kết đó.')]},
         '/limits/': {'title': 'Giới hạn tải xuống trên trang này',
-                     'desc': 'Miễn phí: 33 liên kết, 720p, khoảng 10 phút, khoảng 120 mỗi giờ. ',
+                     'desc': 'Giới hạn: 33 liên kết, 720p, khoảng 10 phút, khoảng 120 mỗi giờ. ',
                      'h1': 'Giới hạn tải xuống',
-                     'lead': 'Trên trang miễn phí: 33 liên kết một lúc, video tối đa 720p và khoảng 10 phút, khoảng 120 liên kết mỗi giờ từ một địa chỉ. Bảng dưới đây giống các trang khác.',
+                     'lead': 'Trên trang này: 33 liên kết một lúc, video tối đa 720p và khoảng 10 phút, khoảng 120 liên kết mỗi giờ từ một địa chỉ. Bảng dưới đây giống các trang khác.',
                      'crumb': 'Giới hạn',
                      'tool': True,
                      'howto': [],
-                     'sections': [['Trang miễn phí cho gì',
+                     'sections': [['Trang này cho gì',
                                    'Tối đa 33 liên kết mỗi lô. Video tối đa 720p; với Short hoặc Reel dọc, giới '
                                    'hạn là cạnh ngắn hơn (720×1280). Mỗi video khoảng 10 phút. Khoảng 120 liên kết '
                                    'mỗi giờ từ một địa chỉ mạng. Ảnh và carousel thành hình khi để Tự động. Không '
@@ -2916,7 +2868,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                      'faq': [
                              
                              ('Giới hạn theo giờ áp dụng cho ai?',
-                              'Khoảng 120 liên kết mỗi giờ trên địa chỉ miễn phí. ')]},
+                              'Khoảng 120 liên kết mỗi giờ trên một địa chỉ. ')]},
         '/faq/': {'title': 'Câu hỏi thường gặp | Bulk Media Downloader',
                   'desc': 'Câu trả lời ngắn về các trang được hỗ trợ, giới hạn, định dạng và nơi lưu tệp ZIP.',
                   'h1': 'Câu hỏi thường gặp',
@@ -2935,7 +2887,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                            'Wikimedia, Imgur và Flickr. Chúng có thể chung một danh sách. Chi tiết: <a '
                            'href="/supported-sites/">các trang được hỗ trợ</a>.'),
                           ('Có miễn phí không?',
-                           'Có. Trên trang miễn phí: 33 liên kết, video 720p và khoảng 10 phút, khoảng 120 liên '
+                           'Có. Trên trang này: 33 liên kết, video 720p và khoảng 10 phút, khoảng 120 liên '
                            'kết mỗi giờ từ một địa chỉ. Không cần tài khoản.'),
                           
                           ('Có cần tiện ích hay ứng dụng không?',
@@ -2987,7 +2939,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'động. Carousel và bộ sưu tập, với Tự động, cho một tệp mỗi '
                                                 'slide.'],
                                                ['Giới hạn và bước tiếp',
-                                                'Trang miễn phí: 720p, khoảng 10 phút, 33 liên kết, khoảng 120 mỗi '
+                                                'Trang này: 720p, khoảng 10 phút, 33 liên kết, khoảng 120 mỗi '
                                                 'giờ. Không gồm bài riêng tư và Stories. Một dòng thất bại không '
                                                 'dừng phần còn lại.',
                                                 'Xem <a href="/limits/">giới hạn</a>, <a '
@@ -3013,7 +2965,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                               'howto': [('Chọn mạng', 'Đọc tóm tắt bên dưới, hoặc mở thẻ nền tảng trên trang chủ.'),
                                         ('Dán liên kết mở',
                                          'Liên kết từ các trang khác nhau có thể chung một danh sách, tối đa 33 '
-                                         'trên trang miễn phí.'),
+                                         'trên trang này.'),
                                         ('Lưu một ZIP', 'Tự động giữ mỗi loại đúng tệp.')],
                               'sections': [['Video và mạng hỗn hợp',
                                             'YouTube: video và Shorts, MP4 hoặc MP3; không quét danh sách phát; video giới hạn độ tuổi cần đăng nhập bị bỏ qua. TikTok: video thường từ tệp trình phát không thủy ấn, và trình chiếu ảnh; không gồm Stories. Vimeo: chỉ video mở, không mật khẩu. Dailymotion: video mở.'],
@@ -3035,7 +2987,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'href="/compare-downloaders/">so sánh</a>.']],
                               'faq': [('Tôi có trộn 12 mạng trong một ZIP được không?',
                                        'Có, khi các liên kết công khai và trình tải đọc được chúng, tối đa 33 trên '
-                                       'trang miễn phí.'),
+                                       'trang này.'),
                                       ('Stories hoặc Highlights?',
                                        'Không, trên bất kỳ mạng nào. Trang không đăng nhập.'),
                                       ('Các trang khác?',
@@ -3058,14 +3010,14 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'một liên kết. Một số trang khác phủ Instagram hoặc nhiều mạng, '
                                                 'nhưng thường một địa chỉ mỗi lần. Ở đây bạn có thể trộn YouTube, '
                                                 'Instagram, TikTok và các mạng khác trong cùng một việc, tối đa 33 '
-                                                'liên kết trên trang miễn phí, và các tệp thành công vào một ZIP.'],
+                                                'liên kết trên trang này, và các tệp thành công vào một ZIP.'],
                                                ['ZIP, dòng thất bại, không đăng nhập',
                                                 'ZIP được tạo trong trình duyệt. Liên kết thất bại được ghi vào '
                                                 'failures.txt, phần còn lại của danh sách hoàn tất. Trang không '
                                                 'đăng nhập, nên bài riêng tư và Stories không có — giới hạn này '
                                                 'được nói rõ, không phải thành công giấu.'],
                                                ['Quảng cáo',
-                                                'Hiện quảng cáo đang tắt với mọi khách. Giới hạn miễn phí là 33 liên kết, 720p và khoảng 10 phút. Chúng tôi không bịa điểm số đối thủ, và không nói rằng trang này nhanh hơn mọi trang khác. Một số nguồn như YouTube có thể chậm hơn vì proxy.'],
+                                                'Hiện quảng cáo đang tắt với mọi khách. Giới hạn là 33 liên kết, 720p và khoảng 10 phút. Chúng tôi không bịa điểm số đối thủ, và không nói rằng trang này nhanh hơn mọi trang khác. Một số nguồn như YouTube có thể chậm hơn vì proxy.'],
                                                ['Khi nào công cụ khác vẫn ổn',
                                                 'Nếu bạn chỉ cần một liên kết TikTok và đã quen giao diện trang '
                                                 'đó, công cụ một liên kết có thể đủ. Nếu bạn cần một danh sách '
@@ -3110,7 +3062,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'فقط. Stories وHighlights غير مدعومة. إذا لم يفتح المتصفح المنشور بلا '
                                             'حساب فلن تفتحه هذه الأداة أيضًا.'],
                                            ['حدود المدة والجودة والساعة',
-                                            'في الصفحة المجانية الفيديو نحو 10 دقائق وحتى 720p، و33 رابطًا في الدفعة، ونحو 120 رابطًا في الساعة من عنوان واحد. يُرفض الفيديو الأطول أو الأكبر في ذلك الصف فقط. '],
+                                            'في هذه الصفحة الفيديو نحو 10 دقائق وحتى 720p، و33 رابطًا في الدفعة، ونحو 120 رابطًا في الساعة من عنوان واحد. يُرفض الفيديو الأطول أو الأكبر في ذلك الصف فقط. '],
                                            ['Facebook وعناوين مراكز البيانات',
                                             'كثيرًا ما يرفض Facebook عناوين مراكز البيانات. هذا حد حقيقي. يظهر '
                                             'السبب في الصف. الانتظار ثم إعادة تلك الروابط فقط قد يساعد أحيانًا. '
@@ -3137,13 +3089,13 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                        'غالبًا ما يحجب Facebook عناوين مراكز البيانات. السبب في الصف؛ انتظر ثم أعد '
                                        'تلك الروابط فقط.')]},
         '/limits/': {'title': 'حدود التنزيل في هذا الموقع',
-                     'desc': 'مجاني: 33 رابطًا و720p ونحو 10 دقائق ونحو 120 في الساعة. ',
+                     'desc': 'الحدود: 33 رابطًا و720p ونحو 10 دقائق ونحو 120 في الساعة. ',
                      'h1': 'حدود التنزيل',
-                     'lead': 'في الصفحة المجانية: 33 رابطًا دفعة واحدة، فيديو حتى 720p ونحو 10 دقائق، ونحو 120 رابطًا في الساعة من عنوان واحد. الجدول أدناه هو نفسه في الصفحات الأخرى.',
+                     'lead': 'في هذه الصفحة: 33 رابطًا دفعة واحدة، فيديو حتى 720p ونحو 10 دقائق، ونحو 120 رابطًا في الساعة من عنوان واحد. الجدول أدناه هو نفسه في الصفحات الأخرى.',
                      'crumb': 'الحدود',
                      'tool': True,
                      'howto': [],
-                     'sections': [['ماذا تعطي الصفحة المجانية',
+                     'sections': [['ماذا تعطي هذه الصفحة',
                                    'حتى 33 رابطًا في الدفعة. فيديو حتى 720p؛ مع Short أو Reel عمودي الحد هو الضلع '
                                    'الأقصر (720×1280). كل فيديو نحو 10 دقائق. نحو 120 رابطًا في الساعة من عنوان '
                                    'شبكة واحد. تصبح الصور والـ carousel صورًا مع «تلقائي». لا يلزم حساب. الإعلانات '
@@ -3158,7 +3110,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                      'faq': [
                              
                              ('على من ينطبق حد الساعة؟',
-                              'نحو 120 رابطًا في الساعة على العنوان المجاني. ')]},
+                              'نحو 120 رابطًا في الساعة على العنوان الواحد. ')]},
         '/faq/': {'title': 'أسئلة شائعة | Bulk Media Downloader',
                   'desc': 'إجابات قصيرة عن المواقع المدعومة والحدود والصيغ ومكان حفظ ملف ZIP.',
                   'h1': 'أسئلة شائعة',
@@ -3176,7 +3128,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                            'وWikimedia وImgur وFlickr. يمكن أن تشترك في قائمة واحدة. التفاصيل: <a '
                            'href="/supported-sites/">المواقع المدعومة</a>.'),
                           ('هل هو مجاني؟',
-                           'نعم. في الصفحة المجانية: 33 رابطًا وفيديو 720p ونحو 10 دقائق ونحو 120 رابطًا في الساعة '
+                           'نعم. في هذه الصفحة: 33 رابطًا وفيديو 720p ونحو 10 دقائق ونحو 120 رابطًا في الساعة '
                            'من عنوان واحد. لا يلزم حساب.'),
                           
                           ('هل أحتاج إضافة أو تطبيقًا؟',
@@ -3226,7 +3178,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'فاترك «تلقائي». يعطي الـ carousel والمعرض، مع «تلقائي»، ملفًا لكل '
                                                 'شريحة.'],
                                                ['الحدود والخطوة التالية',
-                                                'الصفحة المجانية: 720p ونحو 10 دقائق و33 رابطًا ونحو 120 في '
+                                                'هذه الصفحة: 720p ونحو 10 دقائق و33 رابطًا ونحو 120 في '
                                                 'الساعة. بلا منشورات خاصة وبلا Stories. صف فاشل لا يوقف البقية.',
                                                 'انظر <a href="/limits/">الحدود</a> و<a '
                                                 'href="/how-to/youtube/">أدلة الشبكات</a> و<a '
@@ -3250,8 +3202,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                               'howto': [('اختر شبكة',
                                          'اقرأ الملخص أدناه، أو افتح بطاقة المنصة في الصفحة الرئيسية.'),
                                         ('الصق روابط مفتوحة',
-                                         'يمكن أن تشترك روابط مواقع مختلفة في قائمة واحدة، حتى 33 في الصفحة '
-                                         'المجانية.'),
+                                         'يمكن أن تشترك روابط مواقع مختلفة في قائمة واحدة، حتى 33 في هذه الصفحة.'),
                                         ('احفظ ZIP واحدًا', 'يبقي «تلقائي» كل نوع في الملف الصحيح.')],
                               'sections': [['فيديو وشبكات مختلطة',
                                             'YouTube: فيديوهات وShorts، MP4 أو MP3؛ لا زحف إلى قوائم التشغيل؛ تُتخطى الفيديوهات مقيدة العمر التي تحتاج تسجيل دخول. TikTok: فيديو غالبًا من ملف مشغّل بلا علامة مائية، وعروض صور؛ بلا Stories. Vimeo: فيديوهات مفتوحة فقط، بلا كلمة مرور. '],
@@ -3271,8 +3222,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'href="/how-to/youtube/">الأدلة</a> و<a '
                                             'href="/compare-downloaders/">المقارنة</a>.']],
                               'faq': [('هل يمكن خلط 12 شبكة في ZIP واحد؟',
-                                       'نعم، عندما تكون الروابط عامة وتستطيع الأداة قراءتها، حتى 33 في الصفحة '
-                                       'المجانية.'),
+                                       'نعم، عندما تكون الروابط عامة وتستطيع الأداة قراءتها، حتى 33 في هذه الصفحة.'),
                                       ('Stories أو Highlights؟', 'لا، على أي شبكة. الموقع لا يسجّل الدخول.'),
                                       ('مواقع أخرى؟',
                                        'قد تعمل بعض الروابط العامة الأخرى إذا قرأتها الأداة. الاثنتا عشرة أعلاه هي '
@@ -3291,14 +3241,14 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'تركز أدوات مثل ssstik أساسًا على TikTok وغالبًا على رابط واحد. '
                                                 'تغطي مواقع أخرى Instagram أو شبكات عدة، لكن عادة عنوانًا واحدًا '
                                                 'في كل مرة. هنا يمكنك خلط YouTube وInstagram وTikTok وشبكات أخرى '
-                                                'في المهمة نفسها، حتى 33 رابطًا في الصفحة المجانية، وتدخل الملفات '
+                                                'في المهمة نفسها، حتى 33 رابطًا في هذه الصفحة، وتدخل الملفات '
                                                 'الناجحة ZIP واحدًا.'],
                                                ['ZIP وصفوف فاشلة وبلا تسجيل دخول',
                                                 'يُنشأ ZIP في المتصفح. تُكتب الروابط الفاشلة في failures.txt '
                                                 'وتكتمل بقية القائمة. الموقع لا يسجّل الدخول، لذلك لا منشورات خاصة '
                                                 'ولا Stories — يُقال هذا الحد بوضوح لا كنجاح مخفي.'],
                                                ['الإعلانات',
-                                                'الإعلانات متوقفة حاليًا لكل زائر. الحدود المجانية 33 رابطًا و720p ونحو 10 دقائق. لا نختلق درجات للمنافسين، ولا نقول إن هذه الصفحة أسرع من كل موقع آخر. قد تكون بعض المصادر مثل YouTube أبطأ بسبب الوكيل.'],
+                                                'الإعلانات متوقفة حاليًا لكل زائر. الحدود 33 رابطًا و720p ونحو 10 دقائق. لا نختلق درجات للمنافسين، ولا نقول إن هذه الصفحة أسرع من كل موقع آخر. قد تكون بعض المصادر مثل YouTube أبطأ بسبب الوكيل.'],
                                                ['متى تظل أداة أخرى مناسبة',
                                                 'إذا كنت تحتاج رابط TikTok واحدًا وتعرف واجهة ذلك الموقع، فقد تكفي '
                                                 'أداة الرابط الواحد. إذا احتجت قائمة متعددة الشبكات وأرشيفًا '
@@ -3326,7 +3276,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                            ['非公開、ログイン、Stories',
                                             'このサイトはどのネットワークにも入りません。非公開、友だち限定、パスワード付き、保護されたアカウント、Googleログインが必要な年齢制限のYouTube、Stories、ハイライトは、やり直しても開きません。ブラウザのシークレットウィンドウで、アカウントなしに開くか確認してください。'],
                                            ['長さ、画質、件数',
-                                            '無料は約10分と720p、一度に33件、1つのアドレスから1時間あたり約120件です。それを超えるとその行、またはしばらくの間、拒否されます。Dailymotionはログインなしで288pだけのことが多いです。'],
+                                            '上限は約10分と720p、一度に33件、1つのアドレスから1時間あたり約120件です。それを超えるとその行、またはしばらくの間、拒否されます。Dailymotionはログインなしで288pだけのことが多いです。'],
                                            ['特定のサイトで止まりやすいとき',
                                             'Facebookはデータセンターのアドレスを拒むことがよくあります。InstagramやTikTokも、短い間リクエストを制限することがあります。数分待って、失敗したリンクだけを再実行すると、通ることがあります。パスワードを入れても、ここの制限は解けません。'],
                                            ['ZIPとブラウザ',
@@ -3336,12 +3286,12 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                       ('なぜFacebookだけ失敗しやすいのですか？', 'データセンターのアドレスを拒むことが多いです。理由は行に出ます。'),
                                       ('ZIPが途中で止まりました。', 'ページを開いたままにして、もう一度試してください。サーバー上のコピーは、準備後約1時間で削除されます。')]},
         '/limits/': {'title': 'このサイトのダウンロード制限',
-                     'desc': '無料は33件、720p、約10分、1時間あたり約120件。',
+                     'desc': '上限は33件、720p、約10分、1時間あたり約120件。',
                      'h1': 'このサイトの制限',
                      'lead': 'このサイトはログインせず、非公開投稿やStoriesは開きません。下の表がこのサイトの制限です。同じツールは上にあります。',
                      'crumb': '制限',
                      'tool': True,
-                     'sections': [['無料ページ',
+                     'sections': [['このページ',
                                    '一度に33件のリンク、動画は最大720p（縦型のShortやReelは短い辺が上限で、720×1280）、長さは約10分、1つのアドレスから1時間あたり約120件です。アカウントは不要です。広告は現在オフです。'],
                                   
                                   
@@ -3357,7 +3307,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                   'crumb': 'よくある質問',
                   'tool': True,
                   'sections': [['アカウントと件数',
-                                '無料ページにアカウントは不要です。一度に33件、1つのアドレスから1時間あたり約120件です。'],
+                                'このページにアカウントは不要です。一度に33件、1つのアドレスから1時間あたり約120件です。'],
                                ['画質、長さ、MP3',
                                 '音声（MP3）は公開トラックを192 kbpsで取ります。'],
                                ['対象外になるもの',
@@ -3380,15 +3330,15 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 '自動（動画または写真）は、動画をMP4、写真を画像のままにします。カルーセルやギャラリー、公開のImgurアルバムは、公開スライスごとにファイルになります。音声（MP3）は192 '
                                                 'kbpsの音だけを取り、静止画はスキップします。'],
                                                ['上限を超えないために',
-                                                '無料は720p、約10分、33件、1時間あたり約120件です。元にない画質は作りません。'],
+                                                '上限は720p、約10分、33件、1時間あたり約120件です。元にない画質は作りません。'],
                                                ['終わったあと',
                                                 'ZIPはブラウザで作ります。準備ができた約1時間後に、サーバー上のコピーは削除されます。失敗したリンクだけを、新しいリストに貼ってやり直せます。']],
                                   'faq': [('何サイトを混ぜられますか？', '同じリストに12サイトまで入れられます。'),
-                                          ('無料は何件まで？', '一度に33件です。'),
+                                          ('上限は何件まで？', '一度に33件です。'),
                                           ('失敗した行は？', 'failures.txtに入り、成功分はZIPに残ります。'),
                                           ('ページを閉じてもよいですか？', 'ZIPの作成中は開いたままにしてください。')],
                                   'howto': [('公開リンクを集める', '必要な各投稿や動画のアドレスをコピーします。再生リストやボードでは全体をたどりません。'),
-                                            ('1つのリストに貼る', '「+ リンクを追加」を使うか、1つの欄に複数のアドレスを貼ります。無料は最大33件です。'),
+                                            ('1つのリストに貼る', '「+ リンクを追加」を使うか、1つの欄に複数のアドレスを貼ります。最大33件です。'),
                                             ('形式を選んでZIPを保存する', '混在なら自動、音だけなら音声（MP3）。ページを開いたまま、「ダウンロード」を押します。')]},
         '/supported-sites/': {'title': '対応サイト：12のネットワークと対象外',
                               'desc': 'YouTube、Instagram、TikTok、Facebook、X、Pinterest、Reddit、Vimeo、Dailymotion、Imgur、Flickr、Wikimediaで保存できるものと、対象外のものを一覧にします。',
@@ -3410,7 +3360,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                   'desc': 'Bulk Media '
                                           'Downloaderは、12サイトの公開リンクを1つのリストにまとめ、ZIPで返します。TikTok専用ツールや、1件ずつの変換サイトとの違いを、事実に沿って説明します。',
                                   'h1': '一括ダウンローダーと、1件ずつのツール',
-                                  'lead': '多くの保存サイトは、1つのネットワーク向けで、1本のリンクを扱います。ここは12サイトを同じリストに混ぜ、無料では最大33件を1つのZIPにします。速さで他のすべてのサイトに勝つ、とは言いません。違いは、一括と複数サイトです。下の同じツールで試せます。',
+                                  'lead': '多くの保存サイトは、1つのネットワーク向けで、1本のリンクを扱います。ここは12サイトを同じリストに混ぜ、ここでは最大33件を1つのZIPにします。速さで他のすべてのサイトに勝つ、とは言いません。違いは、一括と複数サイトです。下の同じツールで試せます。',
                                   'crumb': '比較',
                                   'tool': True,
                                   'sections': [['一括と複数サイト',
@@ -3442,7 +3392,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             '연령 제한 YouTube, 스토리, 하이라이트는 다시 시도해도 열리지 않습니다. 브라우저의 시크릿 창에서 계정 없이 열리는지 '
                                             '확인하세요.'],
                                            ['길이, 화질, 건수',
-                                            '무료는 약 10분과 720p, 한 번에 33개, 한 주소에서 시간당 약 120개입니다. 이를 넘으면 그 행이, 또는 잠시 동안 거절됩니다. Dailymotion은 로그인 없이 288p만인 경우가 많습니다.'],
+                                            '한도는 약 10분과 720p, 한 번에 33개, 한 주소에서 시간당 약 120개입니다. 이를 넘으면 그 행이, 또는 잠시 동안 거절됩니다. Dailymotion은 로그인 없이 288p만인 경우가 많습니다.'],
                                            ['특정 사이트에서 자주 멈출 때',
                                             'Facebook은 데이터 센터 주소를 거절하는 일이 많습니다. Instagram이나 TikTok도 짧은 시간 요청을 제한할 '
                                             '수 있습니다. 몇 분 기다렸다가 실패한 링크만 다시 실행하면 통과되는 경우가 있습니다. 비밀번호를 넣어도 여기 한도는 풀리지 '
@@ -3455,12 +3405,12 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                       ('왜 Facebook만 실패하기 쉬운가요?', '데이터 센터 주소를 거절하는 경우가 많습니다. 이유는 행에 나옵니다.'),
                                       ('ZIP이 중간에 멈췄습니다.', '페이지를 연 채로 두고 다시 시도하세요. 서버의 복사본은 준비 후 약 1시간 뒤에 삭제됩니다.')]},
         '/limits/': {'title': '이 사이트의 다운로드 한도',
-                     'desc': '무료는 33개, 720p, 약 10분, 시간당 약 120개. ',
+                     'desc': '한도는 33개, 720p, 약 10분, 시간당 약 120개. ',
                      'h1': '이 사이트의 한도',
                      'lead': '이 사이트는 로그인하지 않으며, 비공개 게시물이나 스토리는 열리지 않습니다. 아래 표가 이 사이트의 한도입니다. 같은 도구는 위에 있습니다.',
                      'crumb': '한도',
                      'tool': True,
-                     'sections': [['무료 페이지',
+                     'sections': [['이 페이지',
                                    '한 번에 링크 33개, 동영상은 최대 720p(세로 Short나 Reel은 짧은 변이 한도이며 720×1280), 길이는 약 10분, 한 주소에서 시간당 약 120개입니다. 계정은 필요 없습니다. 광고는 현재 꺼져 있습니다.'],
                                   
                                   
@@ -3477,7 +3427,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                   'crumb': '자주 묻는 질문',
                   'tool': True,
                   'sections': [['계정과 건수',
-                                '무료 페이지에는 계정이 필요 없습니다. 한 번에 33개, 한 주소에서 시간당 약 120개입니다. '],
+                                '이 페이지에는 계정이 필요 없습니다. 한 번에 33개, 한 주소에서 시간당 약 120개입니다. '],
                                ['화질, 길이, MP3',
                                 '오디오(MP3)는 공개 트랙을 192 kbps로 가져옵니다. '],
                                ['대상이 아닌 것',
@@ -3506,16 +3456,16 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 '자동(동영상 또는 사진)은 동영상을 MP4로, 사진은 이미지로 둡니다. 캐러셀이나 갤러리, 공개 Imgur 앨범은 '
                                                 '공개 슬라이스마다 파일이 됩니다. 오디오(MP3)는 192 kbps의 소리만 가져오며 정지 이미지는 건너뜁니다.'],
                                                ['한도를 넘지 않으려면',
-                                                '무료는 720p, 약 10분, 33개, 시간당 약 120개입니다. 원본에 없는 화질은 만들지 않습니다.'],
+                                                '한도는 720p, 약 10분, 33개, 시간당 약 120개입니다. 원본에 없는 화질은 만들지 않습니다.'],
                                                ['끝난 뒤',
                                                 'ZIP은 브라우저에서 만듭니다. 준비가 된 뒤 약 1시간이 지나면 서버의 복사본은 삭제됩니다. 실패한 링크만 새 '
                                                 '목록에 붙여넣어 다시 시도할 수 있습니다.']],
                                   'faq': [('몇 개 사이트를 섞을 수 있나요?', '같은 목록에 12개 사이트까지 넣을 수 있습니다.'),
-                                          ('무료는 몇 개까지인가요?', '한 번에 33개입니다. '),
+                                          ('몇 개까지인가요?', '한 번에 33개입니다. '),
                                           ('실패한 행은요?', 'failures.txt에 들어가고, 성공한 것은 ZIP에 남습니다.'),
                                           ('페이지를 닫아도 되나요?', 'ZIP을 만드는 동안은 열어 두세요.')],
                                   'howto': [('공개 링크를 모으세요', '필요한 각 게시물이나 동영상 주소를 복사합니다. 재생목록이나 보드는 전체를 따라가지 않습니다.'),
-                                            ('하나의 목록에 붙여넣으세요', '"+ 링크 추가"를 쓰거나 한 칸에 여러 주소를 붙여넣습니다. 무료는 최대 33개입니다.'),
+                                            ('하나의 목록에 붙여넣으세요', '"+ 링크 추가"를 쓰거나 한 칸에 여러 주소를 붙여넣습니다. 최대 33개입니다.'),
                                             ('형식을 고르고 ZIP을 저장하세요',
                                              '섞여 있으면 자동, 소리만이면 오디오(MP3). 페이지를 연 채로 "다운로드"를 누릅니다.')]},
         '/supported-sites/': {'title': '지원 사이트: 12개 네트워크와 대상이 아닌 것',
@@ -3544,7 +3494,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                   'desc': 'Bulk Media Downloader는 12개 사이트의 공개 링크를 하나의 목록으로 모아 ZIP으로 돌려줍니다. TikTok '
                                           '전용 도구나 한 건씩 변환하는 사이트와의 차이를 사실에 따라 설명합니다.',
                                   'h1': '일괄 다운로더와 한 건씩 다루는 도구',
-                                  'lead': '많은 저장 사이트는 하나의 네트워크를 대상으로 하며 링크 하나를 다룹니다. 여기는 12개 사이트를 같은 목록에 섞고, 무료에서는 '
+                                  'lead': '많은 저장 사이트는 하나의 네트워크를 대상으로 하며 링크 하나를 다룹니다. 여기는 12개 사이트를 같은 목록에 섞고, 여기서는 '
                                           '최대 33개를 하나의 ZIP으로 만듭니다. 속도에서 다른 모든 사이트보다 빠르다고는 말하지 않습니다. 차이는 일괄과 여러 '
                                           '사이트입니다. 아래 같은 도구로 시험해 볼 수 있습니다.',
                                   'crumb': '비교',
@@ -3588,7 +3538,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'też za drugim razem. W oknie incognito sprawdź, czy adres otwiera się '
                                             'bez konta.'],
                                            ['Długość, jakość, liczba',
-                                            'Darmowo około 10 minut i 720p, 33 naraz, około 120 linków na godzinę z jednego adresu. Powyżej odrzucany jest ten wiersz albo następuje krótka przerwa. Dailymotion bez logowania często ma tylko 288p.'],
+                                            'Około 10 minut i 720p, 33 naraz, około 120 linków na godzinę z jednego adresu. Powyżej odrzucany jest ten wiersz albo następuje krótka przerwa. Dailymotion bez logowania często ma tylko 288p.'],
                                            ['Gdy jeden serwis często się zatrzymuje',
                                             'Facebook często odrzuca adresy centrów danych. Instagram i TikTok '
                                             'bywają przez chwilę ograniczać żądania. Poczekaj kilka minut i '
@@ -3609,19 +3559,19 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                        'Zostaw stronę otwartą i spróbuj ponownie. Kopia na serwerze znika około '
                                        'godziny po przygotowaniu.')]},
         '/limits/': {'title': 'Limity pobierania na tej stronie',
-                     'desc': 'Darmowo: 33 linki, 720p, ok. 10 min, ok. 120 na godzinę. ',
+                     'desc': 'Limity: 33 linki, 720p, ok. 10 min, ok. 120 na godzinę. ',
                      'h1': 'Limity na tej stronie',
                      'lead': 'Strona się nie loguje i nie otwiera prywatnych postów ani Stories. Poniższa tabela to limity tej strony. To samo narzędzie jest powyżej.',
                      'crumb': 'Limity',
                      'tool': True,
-                     'sections': [['Darmowa strona',
+                     'sections': [['Ta strona',
                                    '33 linki naraz, film do 720p (pionowy Short albo Reel ma limit na krótszym boku, 720×1280), około 10 minut, około 120 linków na godzinę z jednego adresu. Konto nie jest potrzebne. Reklamy są obecnie wyłączone.'],
                                   
                                   
                                   ['ZIP i czas przechowywania',
                                    'ZIP powstaje w przeglądarce. Nieudane wiersze trafiają do failures.txt. Około '
                                    'godziny po przygotowaniu kopia na serwerze jest usuwana.']],
-                     'faq': [('Czy wystarczy wersja darmowa?', 'Tak. 33 linki, 720p, około 10 minut, bez konta.'),
+                     'faq': [('Czy to wystarczy?', 'Tak. 33 linki, 720p, około 10 minut, bez konta.'),
                              
                              ('Czy są reklamy?', 'Obecnie wyłączone.'),
                              ]},
@@ -3632,7 +3582,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                   'crumb': 'Najczęstsze pytania',
                   'tool': True,
                   'sections': [['Konto i liczba',
-                                'Na darmowej stronie konto nie jest potrzebne. 33 naraz, około 120 linków na godzinę z jednego adresu. '],
+                                'Na tej stronie konto nie jest potrzebne. 33 naraz, około 120 linków na godzinę z jednego adresu. '],
                                ['Jakość, długość, MP3',
                                 'Dźwięk (MP3) bierze publiczną ścieżkę w 192 kbps. '],
                                ['Czego strona nie obsługuje',
@@ -3671,13 +3621,13 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'każdy publiczny slajd. Dźwięk (MP3) bierze tylko dźwięk w 192 '
                                                 'kbps i pomija nieruchome zdjęcia.'],
                                                ['Jak nie przekroczyć limitu',
-                                                'Darmowo 720p, około 10 minut, 33 pozycje, około 120 linków na godzinę. Jakości, której nie ma w źródle, ta strona nie stworzy.'],
+                                                'Limit 720p, około 10 minut, 33 pozycje, około 120 linków na godzinę. Jakości, której nie ma w źródle, ta strona nie stworzy.'],
                                                ['Po zakończeniu',
                                                 'ZIP powstaje w przeglądarce. Około godziny po przygotowaniu kopia '
                                                 'na serwerze jest usuwana. Nieudane linki możesz wkleić do nowej '
                                                 'listy i spróbować ponownie.']],
                                   'faq': [('Ile serwisów mogę mieszać?', 'Do 12 na tej samej liście.'),
-                                          ('Ile pozycji darmowo?', '33 naraz. '),
+                                          ('Ile pozycji?', '33 naraz. '),
                                           ('Nieudany wiersz?',
                                            'Trafia do failures.txt, udane pliki zostają w ZIP-ie.'),
                                           ('Czy mogę zamknąć stronę?', 'Dopóki powstaje ZIP, zostaw ją otwartą.')],
@@ -3685,8 +3635,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                              'Skopiuj adres każdego potrzebnego posta albo filmu. Playlisty i '
                                              'tablice nie otwierają całości.'),
                                             ('Wklej do jednej listy',
-                                             'Użyj „+ Dodaj link” albo wklej kilka adresów w jedno pole. Darmowo '
-                                             'do 33 pozycji.'),
+                                             'Użyj „+ Dodaj link” albo wklej kilka adresów w jedno pole. Do 33 pozycji.'),
                                             ('Wybierz format i zapisz ZIP',
                                              'Przy mieszance Auto, przy samym dźwięku Dźwięk (MP3). Zostaw stronę '
                                              'otwartą i naciśnij „Pobierz”.')]},
@@ -3724,7 +3673,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                           'z faktami.',
                                   'h1': 'Hurtowy downloader i narzędzia na jeden link',
                                   'lead': 'Wiele stron zapisu jest pod jedną sieć i jeden link. Tutaj mieszasz 12 '
-                                          'serwisów na jednej liście i darmowo składasz do 33 pozycji w jeden ZIP. '
+                                          'serwisów na jednej liście i składasz do 33 pozycji w jeden ZIP. '
                                           'Nie twierdzimy, że jesteśmy szybsi od wszystkich innych stron. Różnica '
                                           'to hurt i wiele serwisów. Możesz to sprawdzić poniższym narzędziem.',
                                   'crumb': 'Porównanie',
@@ -3741,7 +3690,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'też znaczy, że nie przekazujesz hasła. Zapisujemy tylko to, co '
                                                 'jest publiczne.'],
                                                ['Fakty o jakości, cenie i reklamach',
-                                                'Darmowo 720p, około 10 minut i 33 pozycje. Jeśli publiczny plik Dailymotion ma 288p, więcej nie powstanie. Reklamy są obecnie wyłączone. Nie podajemy liczb, że jesteśmy zawsze szybsi od innych.'],
+                                                'Limit 720p, około 10 minut i 33 pozycje. Jeśli publiczny plik Dailymotion ma 288p, więcej nie powstanie. Reklamy są obecnie wyłączone. Nie podajemy liczb, że jesteśmy zawsze szybsi od innych.'],
                                                ['Jak powstaje ZIP i jak długo jest trzymany',
                                                 'ZIP powstaje w przeglądarce. Około godziny po przygotowaniu kopia '
                                                 'na serwerze jest usuwana. Zapisuj tylko to, do czego masz prawo. '
@@ -3777,7 +3726,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'openbaar Imgur-album: één bestand per openbare afbeelding. Wikimedia '
                                             'levert alleen het huidige bestand, geen artikel of categorie.'],
                                            ['Kwaliteit die tegenvällt',
-                                            'Gratis is de limiet 720p (korte zijde, dus 720×1280 bij een verticale Short). Dailymotion is zonder aanmelding vaak alleen 288p. Als je Audio (MP3) koos, worden stilstaande foto’s bewust overgeslagen: zet Auto aan voor beelden.']],
+                                            'De limiet is 720p (korte zijde, dus 720×1280 bij een verticale Short). Dailymotion is zonder aanmelding vaak alleen 288p. Als je Audio (MP3) koos, worden stilstaande foto’s bewust overgeslagen: zet Auto aan voor beelden.']],
                               'faq': [('De ZIP mist een paar bestanden.',
                                        'Kijk in failures.txt. Die links kun je, als ze openbaar zijn, in een '
                                        'nieuwe lijst plakken.'),
@@ -3793,10 +3742,10 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
         '/limits/': {'title': 'Downloadlimieten van deze site',
                      'desc': '33 links tegelijk, 720p, ongeveer 10 minuten per video en ongeveer 120 links per uur.',
                      'h1': 'Limieten',
-                     'lead': 'Het hulpmiddel hierboven werkt binnen de gratis limieten tot je bent aangemeld.',
+                     'lead': 'Het hulpmiddel hierboven werkt binnen de limieten tot je bent aangemeld.',
                      'crumb': 'Limieten',
                      'tool': True,
-                     'sections': [['Gratis limieten',
+                     'sections': [['Limieten',
                                    '33 links per taak, video tot 720p (bij een verticale Short of Reel op de korte zijde, 720×1280), ongeveer 10 minuten, en ongeveer 120 links per uur vanaf één adres. Een account is niet nodig. Advertenties staan momenteel uit.'],
                                   
                                   ['Wat nooit opengaat',
@@ -3808,7 +3757,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                               'Ja, de post telt als één link, ook als er meerdere bestanden in de ZIP komen.'),
                              
                              ('Is de uurlimiet per account?',
-                              'De gratis uurlimiet is ongeveer 120 links vanaf één adres. '),
+                              'De uurlimiet is ongeveer 120 links vanaf één adres. '),
                              ]},
         '/faq/': {'title': 'Veelgestelde vragen over de bulk-downloader',
                   'desc': 'Antwoorden over het aantal links, kwaliteit, MP3, Stories, afspeellijsten en de ZIP bij Bulk Media Downloader.',
@@ -3819,7 +3768,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                   'sections': [['Bulk en meerdere sites',
                                 'Je plakt tot 33 openbare links uit twaalf ondersteunde netwerken in één lijst en downloadt één ZIP in de browser. Dat is het verschil met een tool die telkens één link vraagt, of alleen TikTok opent.'],
                                ['Account en advertenties',
-                                'De gratis site heeft geen account nodig. Advertenties staan momenteel uit.'],
+                                'Deze site heeft geen account nodig. Advertenties staan momenteel uit.'],
                                ['Wat we niet doen',
                                 'De site logt niet in, dus geen Stories, Highlights of privéposts. Een '
                                 'afspeellijst, bord of profiel wordt niet als collectie afgelopen, behalve een '
@@ -3828,7 +3777,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                 'De ZIP ontstaat in de browser. Ongeveer een uur nadat die klaar is, wordt de '
                                 'kopie op de server verwijderd. Mislukte links staan in failures.txt.']],
                   'faq': [('Heb ik een account nodig?',
-                           'Gratis niet. '),
+                           'Nee. '),
                           ('Welke sites kan ik mengen?',
                            'YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion, Imgur, '
                            'Flickr en Wikimedia, in één ZIP.'),
@@ -3849,7 +3798,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                   'sections': [['Een lijst maken',
                                                 'Kopieer adressen die iedereen kan openen. Druk op “+ Link '
                                                 'toevoegen” of plak meerdere links in één veld; ze worden over '
-                                                'rijen verdeeld, tot 33 op de gratis site. Een afspeellijst, bord '
+                                                'rijen verdeeld, tot 33 op deze site. Een afspeellijst, bord '
                                                 'of profiel plak je niet als vervanging van de losse items, op een '
                                                 'openbaar Imgur-album na.'],
                                                ['Formaat kiezen',
@@ -3864,10 +3813,10 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'stopt de rest niet; de reden staat in de rij en in failures.txt. '
                                                 'Ongeveer een uur later verdwijnt de serverkopie.'],
                                                ['Limieten in het kort',
-                                                'Gratis 720p, ongeveer 10 minuten, ongeveer 120 links per uur vanaf één adres. ']],
+                                                '720p, ongeveer 10 minuten, ongeveer 120 links per uur vanaf één adres. ']],
                                   'faq': [('Kan ik sites mengen in één taak?',
                                            'Ja. Dat is juist het punt: één ZIP.'),
-                                          ('Moet ik een account maken?', 'Niet voor de gratis site.'),
+                                          ('Moet ik een account maken?', 'Niet voor deze site.'),
                                           ('Wat als één link faalt?',
                                            'De rest loopt door. Die ene link kun je later opnieuw plakken.'),
                                           ('Waarom is mijn MP3-lijst zonder foto’s?',
@@ -3892,7 +3841,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'geeft een bestand per foto), Flickr (losse foto’s, geen fotostream) '
                                             'en Wikimedia (alleen het huidige bestand).'],
                                            ['Wat voor alle sites geldt',
-                                            'Alleen wat zonder aanmelding openbaar is. Collecties worden niet afgelopen, op een openbaar Imgur-album na. Gratis 33 links, 720p en ongeveer 10 minuten.'],
+                                            'Alleen wat zonder aanmelding openbaar is. Collecties worden niet afgelopen, op een openbaar Imgur-album na. 33 links, 720p en ongeveer 10 minuten.'],
                                            ['Sites die we niet claimen',
                                             'Deze pagina is geen lijst van elke denkbare dienst. Als een netwerk '
                                             'hier niet staat, behandelt de site die link niet als ondersteund. We '
@@ -3917,7 +3866,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                   'sections': [['Wat je hier wél in één taak doet',
                                                 'Een mislukte rij gaat naar failures.txt en stopt de rest niet.'],
                                                ['Waar we niet omheen praten',
-                                                'De site logt niet in. Stories, Highlights, privéposts en leeftijdsbeperkte YouTube-video’s die een Google-aanmelding vragen, ontbreken hier bewust. Gratis kwaliteit is 720p en ongeveer 10 minuten. Een playlist, bord of profiel wordt niet als collectie afgelopen, op een openbaar Imgur-album na.'],
+                                                'De site logt niet in. Stories, Highlights, privéposts en leeftijdsbeperkte YouTube-video’s die een Google-aanmelding vragen, ontbreken hier bewust. De kwaliteit is 720p en ongeveer 10 minuten. Een playlist, bord of profiel wordt niet als collectie afgelopen, op een openbaar Imgur-album na.'],
                                                ['Snelheid en eerlijke vergelijking',
                                                 'Wachttijd hangt af van de bron, de lengte van de bestanden, de '
                                                 'wachtrij en je verbinding. We publiceren geen verzonnen scores '
@@ -3925,7 +3874,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'altijd de snelste is. Het verschil dat we wél hard maken, is de '
                                                 'combinatie van meerdere netwerken en één bulk-ZIP.'],
                                                ['Advertenties',
-                                                'De gratis site heeft geen account nodig. Advertenties staan momenteel uit.']],
+                                                'Deze site heeft geen account nodig. Advertenties staan momenteel uit.']],
                                   'faq': [('Zijn jullie sneller dan elke andere site?',
                                            'Dat beweren we niet. Het verschil is bulk plus meerdere netwerken in '
                                            'één ZIP.'),

@@ -41,7 +41,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                            ('¿Hace falta una cuenta de Pinterest?',
                                             'No. Solo se guardan pines públicos que se abren sin iniciar sesión.'),
                                            ('¿Puedo mezclar Pinterest con YouTube?',
-                                            'Sí. Hasta 33 enlaces en la página gratuita, en un solo ZIP.')],
+                                            'Sí. Hasta 33 enlaces en esta página, en un solo ZIP.')],
                                    'tool': True},
         '/reddit-downloader/': {'title': 'Descargar Reddit: vídeos públicos y galerías',
                                 'desc': 'Descarga vídeos e imágenes públicos de Reddit en lote. Pega hasta 33 '
@@ -78,7 +78,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                         ('¿Hace falta una cuenta de Reddit?',
                                          'No. Solo se guardan posts que se abren sin iniciar sesión.'),
                                         ('¿Puedo mezclar Reddit con YouTube?',
-                                         'Sí. Hasta 33 enlaces en la página gratuita, en un ZIP.')],
+                                         'Sí. Hasta 33 enlaces en esta página, en un ZIP.')],
                                 'tool': True},
         '/vimeo-downloader/': {'title': 'Descargar Vimeo: vídeos públicos a MP4',
                                'desc': 'Descarga vídeos públicos de Vimeo en lote, en MP4 o MP3. Hasta 33 enlaces '
@@ -98,7 +98,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              'Esta página no inicia sesión en Vimeo y no escribe contraseñas. Un '
                                              'vídeo privado, con contraseña o que solo se abre tras entrar en una '
                                              'cuenta se omite, con el motivo en esa fila.',
-                                             'En la página gratuita el vídeo llega hasta 720p y unos 10 minutos. '],
+                                             'En esta página el vídeo llega hasta 720p y unos 10 minutos. '],
                                             ['Lo que esta página no hace',
                                              'No descarga un canal entero ni una carpeta de Vimeo con un solo '
                                              'enlace: copia cada vídeo. Si una fila falla, queda en failures.txt y '
@@ -131,7 +131,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                 'Auto o MP4 guarda el vídeo. MP3 guarda el sonido a 192 kbps.')],
                                      'sections': [['Una nota honesta sobre la calidad',
                                                    'Sin iniciar sesión, Dailymotion a menudo solo ofrece un archivo público de unos 288p. Esta página no inventa una imagen más nítida. ',
-                                                   'Si existe un archivo público más nítido, se usará hasta el tope de este sitio (720p en la página gratuita). Un vídeo privado o eliminado falla solo en esa fila.'],
+                                                   'Si existe un archivo público más nítido, se usará hasta el tope de este sitio (720p en esta página). Un vídeo privado o eliminado falla solo en esa fila.'],
                                                   ['Lo que esta página no hace',
                                                    'No inicia sesión en Dailymotion. No descarga un canal entero '
                                                    'con un solo enlace. Las filas fallidas se listan en '
@@ -185,7 +185,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                         'Esa fila muestra el motivo y va a failures.txt. Espera unos minutos y '
                                         'reintenta ese enlace.'),
                                        ('¿Puedo mezclar Imgur con YouTube?',
-                                        'Sí. Hasta 33 enlaces en la página gratuita, en un ZIP.')],
+                                        'Sí. Hasta 33 enlaces en esta página, en un ZIP.')],
                                'tool': True},
         '/flickr-downloader/': {'title': 'Descargar Flickr: fotos públicas en lote',
                                 'desc': 'Descarga fotos públicas de Flickr en lote. Pega hasta 33 enlaces de fotos '
@@ -204,7 +204,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                 'sections': [['Fotos públicas, un ZIP',
                                               'Esta página guarda la foto de cada enlace público que pegues. Un '
                                               'enlace de álbum o de perfil no descarga automáticamente todas las '
-                                              'fotos: copia cada foto que quieras, hasta 33 en la página gratuita.',
+                                              'fotos: copia cada foto que quieras, hasta 33 en esta página.',
                                               'El sitio no inicia sesión en Flickr. Las fotos privadas o que solo '
                                               'se ven al entrar en una cuenta se omiten.'],
                                              ['Lo que esta página no hace',
@@ -302,7 +302,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                            ('Preciso de uma conta no Pinterest?',
                                             'Não. Só pins públicos que abrem sem login podem ser gravados.'),
                                            ('Posso misturar Pinterest com YouTube?',
-                                            'Sim. Até 33 links na página gratuita, num único ZIP.')],
+                                            'Sim. Até 33 links nesta página, num único ZIP.')],
                                    'tool': True},
         '/reddit-downloader/': {'title': 'Baixar Reddit: vídeos públicos e galerias',
                                 'desc': 'Baixe vídeos e imagens públicos do Reddit em lote. Cole até 33 links e '
@@ -338,7 +338,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                         ('Preciso de uma conta no Reddit?',
                                          'Não. Só posts que abrem sem login podem ser gravados.'),
                                         ('Posso misturar Reddit com YouTube?',
-                                         'Sim. Até 33 links na página gratuita, num ZIP.')],
+                                         'Sim. Até 33 links nesta página, num ZIP.')],
                                 'tool': True},
         '/vimeo-downloader/': {'title': 'Baixar Vimeo: vídeos públicos em MP4',
                                'desc': 'Baixe vídeos públicos do Vimeo em lote, em MP4 ou MP3. Até 33 links e um '
@@ -359,7 +359,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              'Esta página não inicia sessão no Vimeo e não preenche senhas. Um '
                                              'vídeo privado, com senha ou que só abre após o login é omitido, com '
                                              'o motivo nessa linha.',
-                                             'Na página gratuita o vídeo vai até 720p e cerca de 10 minutos. '],
+                                             'Nesta página o vídeo vai até 720p e cerca de 10 minutos. '],
                                             ['O que esta página não faz',
                                              'Não baixa um canal inteiro nem uma pasta do Vimeo com um só link: '
                                              'copie cada vídeo. Se uma linha falhar, entra em failures.txt e o '
@@ -391,7 +391,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                 'Auto ou MP4 grava o vídeo. MP3 grava o som a 192 kbps.')],
                                      'sections': [['Uma nota honesta sobre a qualidade',
                                                    'Sem iniciar sessão, o Dailymotion muitas vezes só oferece um arquivo público de cerca de 288p. Esta página não inventa uma imagem mais nítida. ',
-                                                   'Se existir um arquivo público mais nítido, ele será usado até o teto deste site (720p na página gratuita). Um vídeo privado ou apagado falha só nessa linha.'],
+                                                   'Se existir um arquivo público mais nítido, ele será usado até o teto deste site (720p nesta página). Um vídeo privado ou apagado falha só nessa linha.'],
                                                   ['O que esta página não faz',
                                                    'Não inicia sessão no Dailymotion. Não baixa um canal inteiro '
                                                    'com um só link. As linhas com falha entram em failures.txt; o '
@@ -444,7 +444,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                         'Essa linha mostra o motivo e vai para failures.txt. Espere alguns minutos '
                                         'e tente de novo esse link.'),
                                        ('Posso misturar Imgur com YouTube?',
-                                        'Sim. Até 33 links na página gratuita, num ZIP.')],
+                                        'Sim. Até 33 links nesta página, num ZIP.')],
                                'tool': True},
         '/flickr-downloader/': {'title': 'Baixar Flickr: fotos públicas em lote',
                                 'desc': 'Baixe fotos públicas do Flickr em lote. Cole até 33 links de fotos e '
@@ -463,7 +463,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                 'sections': [['Fotos públicas, um ZIP',
                                               'Esta página grava a foto de cada link público que você colar. Um '
                                               'link de álbum ou de perfil não baixa automaticamente todas as '
-                                              'fotos: copie cada foto que quiser, até 33 na página gratuita.',
+                                              'fotos: copie cada foto que quiser, até 33 nesta página.',
                                               'O site não inicia sessão no Flickr. Fotos privadas ou visíveis só '
                                               'após o login são omitidas.'],
                                              ['O que esta página não faz',
@@ -562,7 +562,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                             'Non. Seules les épingles publiques qui s’ouvrent sans connexion '
                                             'peuvent être enregistrées.'),
                                            ('Puis-je mélanger Pinterest et YouTube ?',
-                                            'Oui. Jusqu’à 33 liens sur la page gratuite, dans un seul ZIP.')],
+                                            'Oui. Jusqu’à 33 liens sur cette page, dans un seul ZIP.')],
                                    'tool': True},
         '/reddit-downloader/': {'title': 'Télécharger Reddit : vidéos et galeries publiques',
                                 'desc': 'Téléchargez des vidéos et des images publiques Reddit en lot. Collez '
@@ -604,7 +604,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                          'Non. Seuls les posts qui s’ouvrent sans connexion peuvent être '
                                          'enregistrés.'),
                                         ('Puis-je mélanger Reddit et YouTube ?',
-                                         'Oui. Jusqu’à 33 liens sur la page gratuite, dans un ZIP.')],
+                                         'Oui. Jusqu’à 33 liens sur cette page, dans un ZIP.')],
                                 'tool': True},
         '/vimeo-downloader/': {'title': 'Télécharger Vimeo : vidéos publiques en MP4',
                                'desc': 'Téléchargez des vidéos publiques Vimeo en lot, en MP4 ou MP3. Jusqu’à 33 '
@@ -625,7 +625,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              'Cette page ne se connecte pas à Vimeo et ne saisit aucun mot de '
                                              'passe. Une vidéo privée, protégée ou visible seulement après une '
                                              'connexion est ignorée, avec la raison sur cette ligne.',
-                                             'Sur la page gratuite, la vidéo va jusqu’à 720p et environ 10 minutes. '],
+                                             'Sur cette page, la vidéo va jusqu’à 720p et environ 10 minutes. '],
                                             ['Ce que cette page ne fait pas',
                                              'Elle ne télécharge pas toute une chaîne ni un dossier Vimeo avec un '
                                              'seul lien : copiez chaque vidéo. Si une ligne échoue, elle va dans '
@@ -662,7 +662,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                      'sections': [['Une note honnête sur la qualité',
                                                    'Sans connexion, Dailymotion n’offre souvent qu’un fichier public d’environ 288p. Cette page n’invente pas une image plus nette. ',
                                                    'S’il existe un fichier public plus net, il sera utilisé '
-                                                   'jusqu’au plafond de votre offre (720p sur la page gratuite). '
+                                                   'jusqu’au plafond de votre offre (720p sur cette page). '
                                                    'Une vidéo privée ou supprimée échoue seulement sur cette '
                                                    'ligne.'],
                                                   ['Ce que cette page ne fait pas',
@@ -723,7 +723,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                         'Cette ligne indique la raison et va dans failures.txt. Attendez quelques '
                                         'minutes et réessayez ce lien.'),
                                        ('Puis-je mélanger Imgur et YouTube ?',
-                                        'Oui. Jusqu’à 33 liens sur la page gratuite, dans un ZIP.')],
+                                        'Oui. Jusqu’à 33 liens sur cette page, dans un ZIP.')],
                                'tool': True},
         '/flickr-downloader/': {'title': 'Télécharger Flickr : photos publiques en lot',
                                 'desc': 'Téléchargez des photos publiques Flickr en lot. Collez jusqu’à 33 liens '
@@ -744,7 +744,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                               'Cette page enregistre la photo de chaque lien public que vous '
                                               'collez. Un lien d’album ou de profil ne télécharge pas '
                                               'automatiquement toutes les photos : copiez chaque photo voulue, '
-                                              'jusqu’à 33 sur la page gratuite.',
+                                              'jusqu’à 33 sur cette page.',
                                               'Le site ne se connecte pas à Flickr. Les photos privées, ou '
                                               'visibles seulement après une connexion, sont ignorées.'],
                                              ['Ce que cette page ne fait pas',
@@ -852,7 +852,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                             'Nein. Es werden nur öffentliche Pins gespeichert, die ohne Anmeldung '
                                             'zu öffnen sind.'),
                                            ('Kann ich Pinterest mit YouTube mischen?',
-                                            'Ja. Bis zu 33 Links auf der kostenlosen Seite, in einer ZIP-Datei.')],
+                                            'Ja. Bis zu 33 Links auf dieser Seite, in einer ZIP-Datei.')],
                                    'tool': True},
         '/reddit-downloader/': {'title': 'Reddit-Downloader: Öffentliche Videos und Galerien',
                                 'desc': 'Laden Sie öffentliche Reddit-Videos und -Bilder gesammelt herunter. Fügen '
@@ -894,7 +894,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                          'Nein. Es werden nur Beiträge gespeichert, die ohne Anmeldung zu öffnen '
                                          'sind.'),
                                         ('Kann ich Reddit mit YouTube mischen?',
-                                         'Ja. Bis zu 33 Links auf der kostenlosen Seite, in einer ZIP-Datei.')],
+                                         'Ja. Bis zu 33 Links auf dieser Seite, in einer ZIP-Datei.')],
                                 'tool': True},
         '/vimeo-downloader/': {'title': 'Vimeo-Downloader: Öffentliche Videos als MP4',
                                'desc': 'Laden Sie öffentliche Vimeo-Videos gesammelt als MP4 oder MP3 herunter. '
@@ -915,7 +915,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              'Diese Seite meldet sich nicht bei Vimeo an und gibt keine Passwörter '
                                              'ein. Ein privates, passwortgeschütztes oder nur nach Anmeldung '
                                              'sichtbares Video wird übersprungen, mit dem Grund in dieser Zeile.',
-                                             'Auf der kostenlosen Seite geht das Video bis 720p und etwa 10 Minuten. '],
+                                             'Auf dieser Seite geht das Video bis 720p und etwa 10 Minuten. '],
                                             ['Was diese Seite nicht tut',
                                              'Sie lädt nicht einen ganzen Kanal oder einen Vimeo-Ordner mit einem '
                                              'Link herunter: Kopieren Sie jedes Video. Wenn eine Zeile '
@@ -951,7 +951,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                 'kbps.')],
                                      'sections': [['Ein ehrlicher Hinweis zur Qualität',
                                                    'Ohne Anmeldung bietet Dailymotion oft nur eine öffentliche Datei von etwa 288p. Diese Seite erfindet kein schärferes Bild. ',
-                                                   'Gibt es eine schärfere öffentliche Datei, wird sie bis zur Grenze dieser Seite genutzt (720p auf der kostenlosen Seite). Ein privates oder gelöschtes Video schlägt nur in dieser Zeile fehl.'],
+                                                   'Gibt es eine schärfere öffentliche Datei, wird sie bis zur Grenze dieser Seite genutzt (720p auf dieser Seite). Ein privates oder gelöschtes Video schlägt nur in dieser Zeile fehl.'],
                                                   ['Was diese Seite nicht tut',
                                                    'Sie meldet sich nicht bei Dailymotion an. Sie lädt nicht einen '
                                                    'ganzen Kanal mit einem Link herunter. Fehlgeschlagene Zeilen '
@@ -1011,7 +1011,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                         'Diese Zeile zeigt den Grund und steht in failures.txt. Warten Sie ein '
                                         'paar Minuten und versuchen Sie diesen Link erneut.'),
                                        ('Kann ich Imgur mit YouTube mischen?',
-                                        'Ja. Bis zu 33 Links auf der kostenlosen Seite, in einer ZIP-Datei.')],
+                                        'Ja. Bis zu 33 Links auf dieser Seite, in einer ZIP-Datei.')],
                                'tool': True},
         '/flickr-downloader/': {'title': 'Flickr-Downloader: Öffentliche Fotos gesammelt',
                                 'desc': 'Laden Sie öffentliche Flickr-Fotos gesammelt herunter. Fügen Sie bis zu '
@@ -1034,7 +1034,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                               'Diese Seite speichert das Foto jedes öffentlichen Links, den Sie '
                                               'einfügen. Ein Album- oder Profil-Link lädt nicht automatisch alle '
                                               'Fotos: Kopieren Sie jedes gewünschte Foto, bis zu 33 auf der '
-                                              'kostenlosen Seite.',
+                                              'dieser Seite.',
                                               'Die Seite meldet sich nicht bei Flickr an. Private Fotos oder '
                                               'Fotos, die nur nach einer Anmeldung sichtbar sind, werden '
                                               'übersprungen.'],
@@ -1138,7 +1138,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                            ('Serve un account Pinterest?',
                                             'No. Si salvano solo i pin pubblici che si aprono senza accedere.'),
                                            ('Posso mescolare Pinterest e YouTube?',
-                                            'Sì. Fino a 33 link nella pagina gratuita, in un solo ZIP.')],
+                                            'Sì. Fino a 33 link su questa pagina, in un solo ZIP.')],
                                    'tool': True},
         '/reddit-downloader/': {'title': 'Scaricare Reddit: video pubblici e gallerie',
                                 'desc': 'Scarica video e immagini pubblici di Reddit in blocco. Incolla fino a 33 '
@@ -1175,7 +1175,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                         ('Serve un account Reddit?',
                                          'No. Si salvano solo i post che si aprono senza accedere.'),
                                         ('Posso mescolare Reddit e YouTube?',
-                                         'Sì. Fino a 33 link nella pagina gratuita, in uno ZIP.')],
+                                         'Sì. Fino a 33 link su questa pagina, in uno ZIP.')],
                                 'tool': True},
         '/vimeo-downloader/': {'title': 'Scaricare Vimeo: video pubblici in MP4',
                                'desc': 'Scarica video pubblici di Vimeo in blocco, in MP4 o MP3. Fino a 33 link e '
@@ -1195,7 +1195,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              'Questa pagina non accede a Vimeo e non inserisce password. Un video '
                                              'privato, protetto da password o visibile solo dopo l’accesso viene '
                                              'saltato, con il motivo su quella riga.',
-                                             'Nella pagina gratuita il video arriva a 720p e circa 10 minuti. '],
+                                             'Su questa pagina il video arriva a 720p e circa 10 minuti. '],
                                             ['Cosa questa pagina non fa',
                                              'Non scarica un intero canale o una cartella Vimeo con un solo link: '
                                              'copia ogni video. Se una riga fallisce, va in failures.txt e il '
@@ -1227,7 +1227,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                 'Auto o MP4 salva il video. MP3 salva l’audio a 192 kbps.')],
                                      'sections': [['Una nota onesta sulla qualità',
                                                    'Senza accedere, Dailymotion spesso offre solo un file pubblico di circa 288p. Questa pagina non inventa un’immagine più nitida. ',
-                                                   'Se esiste un file pubblico più nitido, verrà usato fino al tetto di questo sito (720p nella pagina gratuita). Un video privato o cancellato fallisce solo su quella riga.'],
+                                                   'Se esiste un file pubblico più nitido, verrà usato fino al tetto di questo sito (720p su questa pagina). Un video privato o cancellato fallisce solo su quella riga.'],
                                                   ['Cosa questa pagina non fa',
                                                    'Non accede a Dailymotion. Non scarica un intero canale con un '
                                                    'solo link. Le righe non riuscite vanno in failures.txt; il '
@@ -1281,7 +1281,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                         'Quella riga mostra il motivo e va in failures.txt. Aspetta qualche minuto '
                                         'e riprova quel link.'),
                                        ('Posso mescolare Imgur e YouTube?',
-                                        'Sì. Fino a 33 link nella pagina gratuita, in uno ZIP.')],
+                                        'Sì. Fino a 33 link su questa pagina, in uno ZIP.')],
                                'tool': True},
         '/flickr-downloader/': {'title': 'Scaricare Flickr: foto pubbliche in blocco',
                                 'desc': 'Scarica foto pubbliche di Flickr in blocco. Incolla fino a 33 link di '
@@ -1301,7 +1301,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                 'sections': [['Foto pubbliche, uno ZIP',
                                               'Questa pagina salva la foto di ogni link pubblico che incolli. Un '
                                               'link di album o di profilo non scarica automaticamente tutte le '
-                                              'foto: copia ogni foto che vuoi, fino a 33 nella pagina gratuita.',
+                                              'foto: copia ogni foto che vuoi, fino a 33 su questa pagina.',
                                               'Il sito non accede a Flickr. Le foto private o visibili solo dopo '
                                               'l’accesso vengono saltate.'],
                                              ['Cosa questa pagina non fa',
@@ -1400,7 +1400,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                             'Tidak. Hanya pin publik yang terbuka tanpa masuk yang dapat '
                                             'disimpan.'),
                                            ('Bisakah saya mencampur Pinterest dengan YouTube?',
-                                            'Ya. Hingga 33 tautan di halaman gratis, dalam satu ZIP.')],
+                                            'Ya. Hingga 33 tautan di halaman ini, dalam satu ZIP.')],
                                    'tool': True},
         '/reddit-downloader/': {'title': 'Unduh Reddit: video publik dan galeri',
                                 'desc': 'Unduh video dan gambar Reddit publik sekaligus. Tempel hingga 33 tautan '
@@ -1438,7 +1438,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                         ('Perlukah akun Reddit?',
                                          'Tidak. Hanya pos yang terbuka tanpa masuk yang dapat disimpan.'),
                                         ('Bisakah saya mencampur Reddit dengan YouTube?',
-                                         'Ya. Hingga 33 tautan di halaman gratis, dalam satu ZIP.')],
+                                         'Ya. Hingga 33 tautan di halaman ini, dalam satu ZIP.')],
                                 'tool': True},
         '/vimeo-downloader/': {'title': 'Unduh Vimeo: video publik menjadi MP4',
                                'desc': 'Unduh video Vimeo publik sekaligus, sebagai MP4 atau MP3. Hingga 33 tautan '
@@ -1459,7 +1459,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              'Halaman ini tidak masuk ke Vimeo dan tidak mengetik kata sandi. '
                                              'Video pribadi, berkata sandi, atau yang hanya terbuka setelah masuk '
                                              'dilewati, dengan alasan pada baris itu.',
-                                             'Di halaman gratis, video hingga 720p dan sekitar 10 menit. '],
+                                             'Di halaman ini, video hingga 720p dan sekitar 10 menit. '],
                                             ['Yang tidak dilakukan halaman ini',
                                              'Tidak mengunduh seluruh saluran atau folder Vimeo dengan satu '
                                              'tautan: salin setiap video. Jika satu baris gagal, masuk ke '
@@ -1494,7 +1494,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                      'sections': [['Catatan jujur tentang kualitas',
                                                    'Tanpa masuk, Dailymotion sering hanya menyediakan berkas publik sekitar 288p. Halaman ini tidak membuat gambar yang lebih tajam. ',
                                                    'Jika ada berkas publik yang lebih tajam, itu akan dipakai '
-                                                   'hingga batas situs ini (720p di halaman gratis). Video '
+                                                   'hingga batas situs ini (720p di halaman ini). Video '
                                                    'pribadi atau yang dihapus gagal hanya pada baris itu.'],
                                                   ['Yang tidak dilakukan halaman ini',
                                                    'Tidak masuk ke Dailymotion. Tidak mengunduh seluruh saluran '
@@ -1551,7 +1551,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                         'Baris itu menampilkan alasan dan masuk ke failures.txt. Tunggu beberapa '
                                         'menit dan coba lagi tautan itu.'),
                                        ('Bisakah saya mencampur Imgur dengan YouTube?',
-                                        'Ya. Hingga 33 tautan di halaman gratis, dalam satu ZIP.')],
+                                        'Ya. Hingga 33 tautan di halaman ini, dalam satu ZIP.')],
                                'tool': True},
         '/flickr-downloader/': {'title': 'Unduh Flickr: foto publik sekaligus',
                                 'desc': 'Unduh foto Flickr publik sekaligus. Tempel hingga 33 tautan foto dan '
@@ -1572,7 +1572,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                               'Halaman ini menyimpan foto dari setiap tautan publik yang Anda '
                                               'tempel. Tautan album atau profil tidak mengunduh semua foto secara '
                                               'otomatis: salin setiap foto yang Anda inginkan, hingga 33 di '
-                                              'halaman gratis.',
+                                              'halaman ini.',
                                               'Situs ini tidak masuk ke Flickr. Foto pribadi atau yang hanya '
                                               'terlihat setelah masuk dilewati.'],
                                              ['Yang tidak dilakukan halaman ini',
@@ -1671,7 +1671,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                             'Hayır. Yalnızca oturum açmadan açılan herkese açık pinler '
                                             'kaydedilir.'),
                                            ('Pinterest’i YouTube ile karıştırabilir miyim?',
-                                            'Evet. Ücretsiz sayfada en fazla 33 bağlantı, tek ZIP’te.')],
+                                            'Evet. Bu sayfada en fazla 33 bağlantı, tek ZIP’te.')],
                                    'tool': True},
         '/reddit-downloader/': {'title': 'Reddit indirme: herkese açık videolar ve galeriler',
                                 'desc': 'Herkese açık Reddit videolarını ve görsellerini toplu indirin. En fazla '
@@ -1707,7 +1707,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                         ('Reddit hesabı gerekir mi?',
                                          'Hayır. Yalnızca oturum açmadan açılan gönderiler kaydedilir.'),
                                         ('Reddit’i YouTube ile karıştırabilir miyim?',
-                                         'Evet. Ücretsiz sayfada en fazla 33 bağlantı, bir ZIP’te.')],
+                                         'Evet. Bu sayfada en fazla 33 bağlantı, bir ZIP’te.')],
                                 'tool': True},
         '/vimeo-downloader/': {'title': 'Vimeo indirme: herkese açık videolar MP4',
                                'desc': 'Herkese açık Vimeo videolarını toplu olarak MP4 veya MP3 indirin. 33 '
@@ -1727,7 +1727,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              'Bu sayfa Vimeo’da oturum açmaz ve parola yazmaz. Özel, parolalı veya '
                                              'yalnızca girişten sonra görünen bir video atlanır; neden o satırda '
                                              'yazar.',
-                                             'Ücretsiz sayfada video 720p ve yaklaşık 10 dakikaya kadar gider. '],
+                                             'Bu sayfada video 720p ve yaklaşık 10 dakikaya kadar gider. '],
                                             ['Bu sayfanın yapmadıkları',
                                              'Tek bağlantıyla tüm bir kanalı veya Vimeo klasörünü indirmez: her '
                                              'videoyu kopyalayın. Bir satır başarısız olursa failures.txt’ye '
@@ -1761,7 +1761,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                 'Auto veya MP4 videoyu kaydeder. MP3 sesi 192 kbps kaydeder.')],
                                      'sections': [['Kalite hakkında dürüst bir not',
                                                    'Oturum olmadan Dailymotion çoğu kez yalnızca yaklaşık 288p herkese açık bir dosya sunar. Bu sayfa daha keskin bir görüntü uydurmaz. ',
-                                                   'Daha keskin herkese açık bir dosya varsa, sitenin tavanına kadar kullanılır (ücretsiz sayfada 720p). Özel veya silinmiş bir video yalnızca o satırda başarısız olur.'],
+                                                   'Daha keskin herkese açık bir dosya varsa, sitenin tavanına kadar kullanılır (bu sayfada 720p). Özel veya silinmiş bir video yalnızca o satırda başarısız olur.'],
                                                   ['Bu sayfanın yapmadıkları',
                                                    'Dailymotion’da oturum açmaz. Tek bağlantıyla tüm kanalı '
                                                    'indirmez. Başarısız satırlar failures.txt’dedir; gerisi biter.',
@@ -1815,7 +1815,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                         'O satır nedeni gösterir ve failures.txt’ye yazılır. Birkaç dakika '
                                         'bekleyip o bağlantıyı yeniden deneyin.'),
                                        ('Imgur’u YouTube ile karıştırabilir miyim?',
-                                        'Evet. Ücretsiz sayfada en fazla 33 bağlantı, bir ZIP’te.')],
+                                        'Evet. Bu sayfada en fazla 33 bağlantı, bir ZIP’te.')],
                                'tool': True},
         '/flickr-downloader/': {'title': 'Flickr indirme: herkese açık fotoğraflar toplu',
                                 'desc': 'Herkese açık Flickr fotoğraflarını toplu indirin. En fazla 33 fotoğraf '
@@ -1836,7 +1836,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                               'Bu sayfa yapıştırdığınız her herkese açık bağlantının fotoğrafını '
                                               'kaydeder. Albüm veya profil bağlantısı bütün fotoğrafları '
                                               'kendiliğinden indirmez: istediğiniz her fotoğrafı kopyalayın, '
-                                              'ücretsiz sayfada en fazla 33.',
+                                              'bu sayfada en fazla 33.',
                                               'Site Flickr’da oturum açmaz. Özel fotoğraflar veya yalnızca '
                                               'girişten sonra görünenler atlanır.'],
                                              ['Bu sayfanın yapmadıkları',
@@ -1936,7 +1936,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                             'Нет. Сохраняются только публичные пины, которые открываются без '
                                             'входа.'),
                                            ('Можно ли смешать Pinterest с YouTube?',
-                                            'Да. До 33 ссылок на бесплатной странице, в одном ZIP.')],
+                                            'Да. До 33 ссылок на этой странице, в одном ZIP.')],
                                    'tool': True},
         '/reddit-downloader/': {'title': 'Скачать Reddit: публичные видео и галереи',
                                 'desc': 'Скачивайте публичные видео и изображения Reddit пакетом. Вставьте до 33 '
@@ -1973,7 +1973,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                         ('Нужен ли аккаунт Reddit?',
                                          'Нет. Сохраняются только посты, которые открываются без входа.'),
                                         ('Можно ли смешать Reddit с YouTube?',
-                                         'Да. До 33 ссылок на бесплатной странице, в одном ZIP.')],
+                                         'Да. До 33 ссылок на этой странице, в одном ZIP.')],
                                 'tool': True},
         '/vimeo-downloader/': {'title': 'Скачать Vimeo: публичные видео в MP4',
                                'desc': 'Скачивайте публичные видео Vimeo пакетом, в MP4 или MP3. До 33 ссылок и '
@@ -1994,7 +1994,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              'Эта страница не входит в Vimeo и не вводит пароли. Частное, '
                                              'защищённое паролем или видимое только после входа видео '
                                              'пропускается, с причиной в этой строке.',
-                                             'На бесплатной странице видео до 720p и около 10 минут. '],
+                                             'На этой странице видео до 720p и около 10 минут. '],
                                             ['Чего эта страница не делает',
                                              'Она не скачивает весь канал или папку Vimeo по одной ссылке: '
                                              'копируйте каждое видео. Если строка не удалась, она попадает в '
@@ -2028,7 +2028,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                      'sections': [['Честное замечание о качестве',
                                                    'Без входа Dailymotion часто отдаёт только публичный файл примерно 288p. Эта страница не создаёт более чёткую картинку. ',
                                                    'Если есть более чёткий публичный файл, он будет использован до '
-                                                   'потолка вашего плана (720p на бесплатной странице). Частное '
+                                                   'потолка вашего плана (720p на этой странице). Частное '
                                                    'или удалённое видео не удаётся только в этой строке.'],
                                                   ['Чего эта страница не делает',
                                                    'Она не входит в Dailymotion. Не скачивает весь канал по одной '
@@ -2084,7 +2084,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                         'Эта строка показывает причину и попадает в failures.txt. Подождите '
                                         'несколько минут и повторите эту ссылку.'),
                                        ('Можно ли смешать Imgur с YouTube?',
-                                        'Да. До 33 ссылок на бесплатной странице, в одном ZIP.')],
+                                        'Да. До 33 ссылок на этой странице, в одном ZIP.')],
                                'tool': True},
         '/flickr-downloader/': {'title': 'Скачать Flickr: публичные фото пакетом',
                                 'desc': 'Скачивайте публичные фото Flickr пакетом. Вставьте до 33 ссылок на фото и '
@@ -2102,10 +2102,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                            'Каждое публичное фото сохраняется как изображение. Авто — правильный '
                                            'выбор.')],
                                 'sections': [['Публичные фото, один ZIP',
-                                              'Эта страница сохраняет фото по каждой публичной ссылке, которую вы '
-                                              'вставляете. Ссылка на альбом или профиль не скачивает все фото '
-                                              'автоматически: копируйте каждое нужное фото, до 33 на бесплатной '
-                                              'странице.',
+                                              'Эта страница сохраняет фото по каждой публичной ссылке, которую вы вставляете. Ссылка на альбом или профиль не скачивает все фото автоматически: копируйте каждое нужное фото, до 33 на этой странице.',
                                               'Сайт не входит в Flickr. Частные фото и фото, видимые только после '
                                               'входа, пропускаются.'],
                                              ['Чего эта страница не делает',
@@ -2178,13 +2175,13 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                               'हर पोस्ट के लिए “लिंक जोड़ें” दबाएँ, या एक फ़ील्ड में कई लिंक '
                                               'चिपकाएँ। काउंटर 33 पर रुकता है। Reels और फ़ोटो मिलाने पर ऑटो रखें।'),
                                              ('डाउनलोड करें',
-                                              'डाउनलोड दबाएँ। सार्वजनिक Reel या वीडियो MP4 बनता है, इस मुफ़्त पेज '
+                                              'डाउनलोड दबाएँ। सार्वजनिक Reel या वीडियो MP4 बनता है, इस पेज '
                                               'पर 720p तक। फ़ोटो चित्र बनती है, कैरसेल की हर स्लाइड एक फ़ाइल। फिर '
                                               'एक ZIP सहेजें।')],
                                    'sections': [['वीडियो, फ़ोटो, Reels और कैरसेल',
                                                  'सार्वजनिक वीडियो पोस्ट MP4 के रूप में सहेजती है। Instagram अक्सर '
                                                  'चित्र और ध्वनि अलग रखता है; तब सर्वर ZIP से पहले उन्हें एक फ़ाइल '
-                                                 'में जोड़ता है। मुफ़्त पेज पर लगभग 10 मिनट से लंबे वीडियो '
+                                                 'में जोड़ता है। इस पेज पर लगभग 10 मिनट से लंबे वीडियो '
                                                  'अस्वीकृत होते हैं। केवल ध्वनि चाहिए तो ऑडियो (MP3) चुनें।',
                                                  'सार्वजनिक फ़ोटो पोस्ट उसी आकार में चित्र बनती है जो बिना लॉग इन '
                                                  'दिखता है। ऑटो रखें। MP3 फ़ोटो छोड़ देता है, क्योंकि MP3 काम केवल '
@@ -2194,7 +2191,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                 ['कई लिंक, एक ZIP',
                                                  'एक-लिंक वाला Instagram टूल हर पते पर वही कदम दोहराता है। यहाँ '
                                                  'सूची एक काम है। आप Reels को YouTube या TikTok के साथ उसी बैच में '
-                                                 'मिला सकते हैं, मुफ़्त पेज पर 33 तक। जो पोस्ट निजी, हटाई हुई या '
+                                                 'मिला सकते हैं, इस पेज पर 33 तक। जो पोस्ट निजी, हटाई हुई या '
                                                  'लॉग इन के पीछे है, वह पंक्ति कारण दिखाती है और failures.txt में '
                                                  'जाती है; बाकी पूरा होता है।',
                                                  'ZIP ब्राउज़र में बनता है। जो फ़ाइलें सर्वर को रखनी पड़ती हैं, वे '
@@ -2228,7 +2225,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                            'इस पेज पर हर वीडियो के लिए “लिंक जोड़ें” दबाएँ, या एक फ़ील्ड में कई '
                                            'लिंक चिपकाएँ, 33 तक। उपयोगकर्ता नाम नहीं लिखना, खाता नहीं जोड़ना।'),
                                           ('फ़ाइल सहेजें',
-                                           'डाउनलोड दबाएँ। वीडियो MP4 बनता है, मुफ़्त पेज पर 720p तक। केवल ध्वनि '
+                                           'डाउनलोड दबाएँ। वीडियो MP4 बनता है, इस पेज पर 720p तक। केवल ध्वनि '
                                            'हो तो MP3 चुनें। फ़ोटो स्लाइडशो ऑटो पर चित्र बनते हैं। फिर एक ZIP '
                                            'डाउनलोड करें।')],
                                 'sections': [['वॉटरमार्क के बिना, जब प्लेयर फ़ाइल साफ़ हो',
@@ -2238,7 +2235,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                               'केवल लोगो वाली फ़ाइल दे, तो वही मिलेगी। लोगो बनाम साफ़ का कोई स्विच '
                                               'नहीं है।',
                                               'वीडियो (MP4) चित्र और ध्वनि एक फ़ाइल में रखता है। ऑडियो (MP3) केवल '
-                                              'ध्वनि, 192 kbps। मुफ़्त सीमाएँ: लगभग 10 मिनट, वीडियो 720p। यह '
+                                              'ध्वनि, 192 kbps। सीमाएँ: लगभग 10 मिनट, वीडियो 720p। यह '
                                               'असीमित HD का दावा नहीं है।'],
                                              ['फ़ोटो स्लाइडशो और कई लिंक',
                                               'कुछ सार्वजनिक TikTok पोस्ट वीडियो नहीं, फ़ोटो की श्रृंखला हैं। ऑटो '
@@ -2261,7 +2258,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                          'हाँ। यह केवल TikTok का पेज नहीं है; 12 नेटवर्क एक बैच में आ सकते हैं।')]},
         '/youtube-downloader/': {'title': 'YouTube डाउनलोडर: कई वीडियो MP4 में',
                                  'desc': 'एक साथ कई YouTube लिंक डाउनलोड करें। MP4 720p तक, या MP3, एक ZIP में। '
-                                         'एक्सटेंशन नहीं। मुफ़्त पेज पर वीडियो लगभग 10 मिनट तक।',
+                                         'एक्सटेंशन नहीं। इस पेज पर वीडियो लगभग 10 मिनट तक।',
                                  'h1': 'YouTube वीडियो डाउनलोडर <span class="m">पूरी सूची एक साथ</span>',
                                  'lead': 'YouTube वीडियो को MP4 या MP3 में डाउनलोड करें। 33 लिंक तक चिपकाएँ, '
                                          'Shorts सहित, और एक ZIP सहेजें।',
@@ -2278,11 +2275,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                             'ऑटो रखें, या वीडियो (MP4) या ऑडियो (MP3) चुनें। डाउनलोड दबाएँ। '
                                             'पंक्तियाँ पूरी होने पर एक ZIP सहेजें। ब्राउज़र ऐड-ऑन नहीं चाहिए।')],
                                  'sections': [['YouTube से MP4 और MP3',
-                                               'YouTube अक्सर चित्र और ध्वनि दो स्ट्रीम में रखता है। यह डाउनलोडर '
-                                               'उन्हें एक MP4 में जोड़ता है, ताकि सामान्य प्लेयर चला सके। मुफ़्त '
-                                               'पेज पर चित्र 720p पर रुकता है। छोटी फ़ाइल के लिए गुणवत्ता मेनू में '
-                                               '480p या 360p चुन सकते हैं। लगभग 10 मिनट से लंबे वीडियो यहाँ '
-                                               'अस्वीकृत होते हैं।',
+                                               'YouTube अक्सर चित्र और ध्वनि दो स्ट्रीम में रखता है। यह डाउनलोडर उन्हें एक MP4 में जोड़ता है, ताकि सामान्य प्लेयर चला सके। इस पेज पर चित्र 720p पर रुकता है। छोटी फ़ाइल के लिए गुणवत्ता मेनू में 480p या 360p चुन सकते हैं। लगभग 10 मिनट से लंबे वीडियो यहाँ अस्वीकृत होते हैं।',
                                                'केवल साउंडट्रैक चाहिए तो ऑडियो (MP3) चुनें। सर्वर ध्वनि निकालता '
                                                'है, 192 किबिट/सেকেंड, और ZIP में MP3 फ़ाइलें होती हैं। यह संगीत '
                                                'स्टोर नहीं है, और कलाकार टैग उसी तक सीमित हैं जो स्रोत पहले से '
@@ -2299,8 +2292,8 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                'href="/how-to/youtube/">YouTube बल्क गाइड</a>।']],
                                  'faq': [('प्लेलिस्ट की लिंक सारे वीडियो लाएगी?',
                                           'नहीं। अगर लिंक प्लेलिस्ट के अंदर एक वीडियो है, तो केवल वही बनेगा। हर '
-                                          'चाहिए वीडियो कॉपी करें, मुफ़्त पेज पर 33 तक।'),
-                                         ('मुफ़्त गुणवत्ता क्या है?',
+                                          'चाहिए वीडियो कॉपी करें, इस पेज पर 33 तक।'),
+                                         ('गुणवत्ता क्या है?',
                                           'वीडियो 720p तक (Shorts पर छोटी भुजा 720; खड़े Short के लिए 720×1280)। '),
                                          ('आयु-सीमित वीडियो?',
                                           'जो वीडियो Google लॉग इन माँगते हैं, वे छूट जाते हैं। साइट लॉग इन नहीं '
@@ -2405,10 +2398,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                               'डाउनलोड दबाएँ। हर सार्वजनिक पिन अपनी तरह की फ़ाइल बनता है: चित्र, '
                                               'स्लाइड या MP4।')],
                                    'sections': [['पिन, पूरा बोर्ड नहीं',
-                                                 'यह पेज खुले पिन सहेजता है। ऑटो फ़ोटो को चित्र, वीडियो को MP4 '
-                                                 'रखता है। ऑडियो (MP3) केवल वीडियो पिन की ध्वनि, 192 kbps। बोर्ड, '
-                                                 'प्रोफ़ाइल या खोज क्रॉल नहीं होते: हर चाहिए पिन कॉपी करें, मुफ़्त '
-                                                 'पेज पर 33 तक।',
+                                                 'यह पेज खुले पिन सहेजता है। ऑटो फ़ोटो को चित्र, वीडियो को MP4 रखता है। ऑडियो (MP3) केवल वीडियो पिन की ध्वनि, 192 kbps। बोर्ड, प्रोफ़ाइल या खोज क्रॉल नहीं होते: हर चाहिए पिन कॉपी करें, इस पेज पर 33 तक।',
                                                  'आप वीडियो पिन को Flickr या YouTube के साथ एक ZIP में मिला सकते '
                                                  'हैं। “सार्वजनिक” का अर्थ दोबारा प्रकाशित करने की अनुमति नहीं है। '
                                                  'केवल वही डाउनलोड करें जिसे सहेजने का अधिकार हो।'],
@@ -2420,7 +2410,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                  'वीडियो</a>, <a href="/how-to/pinterest/">Pinterest बल्क '
                                                  'गाइड</a>।']],
                                    'faq': [('पूरा बोर्ड एक लिंक से?',
-                                            'नहीं। हर खुले पिन की लिंक जोड़ें, मुफ़्त पेज पर 33 तक।'),
+                                            'नहीं। हर खुले पिन की लिंक जोड़ें, इस पेज पर 33 तक।'),
                                            ('फ़ोटो और वीडियो दोनों?',
                                             'हाँ, ऑटो पर। फ़ोटो चित्र रहती हैं, वीडियो MP4।'),
                                            ('केवल ध्वनि?', 'हाँ। ऑडियो (MP3) चुनें; ध्वनि 192 kbps पर सहेजती है।'),
@@ -2448,7 +2438,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                               'की एक फ़ाइल, क्रम में। केवल टेक्स्ट वाली पोस्ट में सहेजने को कुछ '
                                               'नहीं होता; वह पंक्ति failures.txt में जाती है, बाकी पूरा होता है।',
                                               'आप Reddit छवियों को Imgur, Flickr या YouTube के साथ मिला सकते हैं, '
-                                              'मुफ़्त पेज पर 33 तक। Reddit खाता नहीं चाहिए।'],
+                                              'इस पेज पर 33 तक। Reddit खाता नहीं चाहिए।'],
                                              ['क्या यह पेज नहीं करता',
                                               'यह Reddit में लॉग इन नहीं करता। यह पूरे समुदाय को नहीं घूमता और '
                                               'टिप्पणियाँ नहीं सहेजता। अगर पोस्ट बंद, हटाई हुई हो या Reddit लॉग इन '
@@ -2467,7 +2457,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                'desc': 'सार्वजनिक Vimeo वीडियो बल्क में डाउनलोड करें। 33 लिंक तक चिपकाएँ और MP4 या '
                                        'MP3 एक ZIP में सहेजें। पासवर्ड वाले वीडियो नहीं।',
                                'h1': 'Vimeo डाउनलोडर <span class="m">खुली सूची के लिए</span>',
-                               'lead': 'सार्वजनिक Vimeo लिंक चिपकाएँ और MP4, मुफ़्त पेज पर 720p तक, एक ZIP में '
+                               'lead': 'सार्वजनिक Vimeo लिंक चिपकाएँ और MP4, इस पेज पर 720p तक, एक ZIP में '
                                        'सहेजें। बंद या पासवर्ड वाले वीडियो छूटते हैं, क्योंकि साइट लॉग इन नहीं '
                                        'करती।',
                                'crumb': 'Vimeo डाउनलोडर',
@@ -2477,11 +2467,11 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                          ('33 लिंक तक चिपकाएँ',
                                           'प्रारूप ऑटो या वीडियो (MP4) रखें। अन्य नेटवर्क भी जोड़ सकते हैं।'),
                                          ('ZIP डाउनलोड करें',
-                                          'डाउनलोड दबाएँ। हर खुला वीडियो MP4 बनता है, मुफ़्त सीमाओं के भीतर।')],
+                                          'डाउनलोड दबाएँ। हर खुला वीडियो MP4 बनता है, सीमाओं के भीतर।')],
                                'sections': [['केवल खुले Vimeo वीडियो',
                                              'यह पेज सार्वजनिक Vimeo वीडियो सहेजता है। ऑटो या MP4 चित्र रखता है। '
                                              'ऑडियो (MP3) ध्वनि 192 kbps पर निकालता है। आप Vimeo को YouTube के साथ '
-                                             'उसी बैच में मिला सकते हैं, मुफ़्त पेज पर 33 तक।',
+                                             'उसी बैच में मिला सकते हैं, इस पेज पर 33 तक।',
                                              'साइट Vimeo में प्रवेश नहीं करती, इसलिए बंद या पासवर्ड-सुरक्षित '
                                              'वीडियो नहीं बचते।'],
                                             ['सीमाएँ और त्रुटियाँ',
@@ -2493,7 +2483,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                        ('केवल ध्वनि?', 'हाँ। ऑडियो (MP3) चुनें, 192 kbps।'),
                                        ('YouTube उसी ZIP में?', 'हाँ। दोनों चिपकाएँ।'),
                                        ('गुणवत्ता?',
-                                        'मुफ़्त पेज पर 720p तक। ')]},
+                                        'इस पेज पर 720p तक। ')]},
         '/dailymotion-downloader/': {'title': 'Dailymotion डाउनलोडर: खुले वीडियो',
                                      'desc': 'सार्वजनिक Dailymotion वीडियो बल्क में डाउनलोड करें। 33 लिंक तक '
                                              'चिपकाएँ और एक ZIP सहेजें। बिना लॉग इन अक्सर 288p मिलता है।',
@@ -2513,7 +2503,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                    'वाले वीडियो छूटते हैं।'],
                                                   ['बल्क सूची, एक ZIP',
                                                    'आप Dailymotion को YouTube या Vimeo के साथ मिला सकते हैं, '
-                                                   'मुफ़्त पेज पर 33 तक। असफल पंक्ति कारण दिखाती है; बाकी पूरा '
+                                                   'इस पेज पर 33 तक। असफल पंक्ति कारण दिखाती है; बाकी पूरा '
                                                    'होता है।',
                                                    'देखें <a href="/how-to/dailymotion/">Dailymotion बल्क '
                                                    'गाइड</a>, <a href="/mp3-downloader/">MP3 डाउनलोडर</a>।']],
@@ -2544,7 +2534,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              'घूमती। Imgur एल्बम अपवाद है: एक सार्वजनिक एल्बम लिंक उसकी हर खुली '
                                              'छवि या वीडियो को, क्रम में, अलग फ़ाइल बनाती है। अकेली छवि या वीडियो '
                                              'एक फ़ाइल बनती है।',
-                                             'आप Imgur को Reddit या Flickr के साथ मिला सकते हैं, मुफ़्त पेज पर 33 '
+                                             'आप Imgur को Reddit या Flickr के साथ मिला सकते हैं, इस पेज पर 33 '
                                              'तक। साइट Imgur में लॉग इन नहीं करती, इसलिए छिपे या हटाए आइटम छूटते '
                                              'हैं।'],
                                             ['सीमाएँ',
@@ -2578,7 +2568,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                 'sections': [['अलग फ़ोटो, पूरा स्ट्रीम नहीं',
                                               'यह पेज खुली Flickr फ़ोटो सहेजता है। ऑटो चित्र रखता है। '
                                               'फ़ोटोस्ट्रीम, एल्बम या प्रोफ़ाइल क्रॉल नहीं होते: हर चाहिए फ़ोटो '
-                                              'कॉपी करें, मुफ़्त पेज पर 33 तक।',
+                                              'कॉपी करें, इस पेज पर 33 तक।',
                                               'ऑडियो (MP3) स्थिर छवियाँ छोड़ देता है, इसलिए फ़ोटो सूची पर MP3 न '
                                               'चुनें। आप Flickr को Imgur या Instagram के साथ मिला सकते हैं।'],
                                              ['अधिकार और सीमाएँ',
@@ -2588,7 +2578,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                               'देखें <a href="/how-to/flickr/">Flickr बल्क गाइड</a>, <a '
                                               'href="/imgur-downloader/">Imgur</a>।']],
                                 'faq': [('पूरा फ़ोटोस्ट्रीम एक लिंक से?',
-                                         'नहीं। हर खुली फ़ोटो की लिंक जोड़ें, मुफ़्त पेज पर 33 तक।'),
+                                         'नहीं। हर खुली फ़ोटो की लिंक जोड़ें, इस पेज पर 33 तक।'),
                                         ('क्या Flickr खाता चाहिए?',
                                          'नहीं। केवल वे फ़ोटो बचती हैं जो बिना लॉग इन खुलती हैं।'),
                                         ('MP3 मोड?', 'स्थिर छवियाँ छूट जाती हैं। फ़ोटो के लिए ऑटो रखें।'),
@@ -2612,7 +2602,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                  'यह पेज वही वर्तमान सार्वजनिक फ़ाइल सहेजता है जो फ़ाइल पृष्ठ बिना '
                                                  'लॉग इन दिखाता है। यह पुराने संशोधन नहीं लाता, और लेख या श्रेणी '
                                                  'की लिंक संग्रह नहीं घूमती। हर चाहिए फ़ाइल की लिंक चिपकाएँ, '
-                                                 'मुफ़्त पेज पर 33 तक।',
+                                                 'इस पेज पर 33 तक।',
                                                  'छवियाँ चित्र बनती हैं; जहाँ वीडियो उपलब्ध हो, ऑटो उसे वीडियो '
                                                  'फ़ाइल रख सकता है।'],
                                                 ['लाइसेंस और सीमाएँ',
@@ -2646,24 +2636,17 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                               'ảnh.'),
                                              ('Tải xuống',
                                               'Nhấn Tải xuống. Reel hoặc video công khai thành MP4, tối đa 720p '
-                                              'trên trang miễn phí. Ảnh thành hình; mỗi slide carousel một tệp. '
+                                              'trên trang này. Ảnh thành hình; mỗi slide carousel một tệp. '
                                               'Rồi lưu một ZIP.')],
                                    'sections': [['Video, ảnh, Reels và carousel',
-                                                 'Bài video công khai được lưu thành MP4. Instagram thường tách '
-                                                 'hình và tiếng; khi đó máy chủ ghép chúng thành một tệp trước khi '
-                                                 'tạo ZIP. Video dài hơn khoảng 10 phút bị từ chối trên trang miễn '
-                                                 'phí. Chỉ cần tiếng thì chọn Âm thanh (MP3).',
+                                                 'Bài video công khai được lưu thành MP4. Instagram thường tách hình và tiếng; khi đó máy chủ ghép chúng thành một tệp trước khi tạo ZIP. Video dài hơn khoảng 10 phút bị từ chối trên trang này. Chỉ cần tiếng thì chọn Âm thanh (MP3).',
                                                  'Bài ảnh công khai được lưu thành hình ở kích thước Instagram đưa '
                                                  'cho người chưa đăng nhập. Hãy để Tự động. MP3 bỏ qua ảnh vì công '
                                                  'việc MP3 chỉ lấy nhạc nền. Reels là video dọc ngắn và được lưu '
                                                  'thành MP4 cùng hình dạng đó, tối đa 720p. Stories và Highlights '
                                                  'không được hỗ trợ vì trang không đăng nhập Instagram.'],
                                                 ['Nhiều liên kết, một ZIP',
-                                                 'Công cụ Instagram một liên kết bắt bạn lặp lại cùng bước cho mọi '
-                                                 'địa chỉ. Ở đây danh sách là một việc. Bạn có thể trộn Reels với '
-                                                 'YouTube hoặc TikTok trong cùng lô, tối đa 33 trên trang miễn '
-                                                 'phí. Bài riêng tư, đã xóa hoặc sau đăng nhập hiện lý do trên '
-                                                 'dòng và vào failures.txt; phần còn lại hoàn tất.',
+                                                 'Công cụ Instagram một liên kết bắt bạn lặp lại cùng bước cho mọi địa chỉ. Ở đây danh sách là một việc. Bạn có thể trộn Reels với YouTube hoặc TikTok trong cùng lô, tối đa 33 trên trang này. Bài riêng tư, đã xóa hoặc sau đăng nhập hiện lý do trên dòng và vào failures.txt; phần còn lại hoàn tất.',
                                                  'ZIP được tạo trong trình duyệt. Các tệp máy chủ phải giữ lại sẽ '
                                                  'bị xóa khoảng một giờ sau khi sẵn sàng. Chỉ lưu những gì bạn có '
                                                  'quyền. Xem <a href="/instagram-reels-downloader/">Reels</a>, <a '
@@ -2695,7 +2678,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                            'liên kết vào một ô, tối đa 33. Không cần gõ tên người dùng hay kết nối '
                                            'tài khoản.'),
                                           ('Lưu tệp',
-                                           'Nhấn Tải xuống. Video thành MP4, tối đa 720p trên trang miễn phí. Chỉ '
+                                           'Nhấn Tải xuống. Video thành MP4, tối đa 720p trên trang này. Chỉ '
                                            'cần tiếng thì chọn MP3. Trình chiếu ảnh được lưu thành hình khi để Tự '
                                            'động. Rồi tải một ZIP.')],
                                 'sections': [['Không thủy ấn, khi tệp trình phát sạch',
@@ -2705,7 +2688,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                               'có logo, đó là tệp bạn nhận. Không có công tắc logo so với bản '
                                               'sạch.',
                                               'Video (MP4) giữ hình và tiếng trong một tệp. Âm thanh (MP3) chỉ giữ '
-                                              'tiếng, 192 kbps. Giới hạn miễn phí: khoảng 10 phút, video 720p. Đây '
+                                              'tiếng, 192 kbps. Giới hạn: khoảng 10 phút, video 720p. Đây '
                                               'không phải lời hứa HD không giới hạn.'],
                                              ['Trình chiếu ảnh và nhiều liên kết',
                                               'Một số bài TikTok công khai là chuỗi ảnh chứ không phải video. Với '
@@ -2728,9 +2711,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                          'Có. Đây không phải trang chỉ dành cho TikTok; mười hai mạng có thể chung '
                                          'một lô.')]},
         '/youtube-downloader/': {'title': 'Trình tải YouTube: nhiều video thành MP4',
-                                 'desc': 'Tải nhiều liên kết YouTube cùng lúc. Lưu MP4 tối đa 720p, hoặc MP3, '
-                                         'trong một ZIP. Không cần tiện ích. Video khoảng 10 phút trên trang miễn '
-                                         'phí.',
+                                 'desc': 'Tải nhiều liên kết YouTube cùng lúc. Lưu MP4 tối đa 720p, hoặc MP3, trong một ZIP. Không cần tiện ích. Video khoảng 10 phút trên trang này.',
                                  'h1': 'Trình tải video YouTube cho <span class="m">cả danh sách một lúc</span>',
                                  'lead': 'Tải video YouTube thành MP4 hoặc MP3. Dán tối đa 33 liên kết, gồm cả '
                                          'Shorts, và lưu một ZIP.',
@@ -2750,7 +2731,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                  'sections': [['YouTube sang MP4 và MP3',
                                                'YouTube thường tách hình và tiếng thành hai luồng. Trình tải này '
                                                'ghép chúng thành một MP4 để phát trong trình phát thông thường. '
-                                               'Trên trang miễn phí, hình dừng ở 720p. Bạn có thể chọn 480p hoặc '
+                                               'Trên trang này, hình dừng ở 720p. Bạn có thể chọn 480p hoặc '
                                                '360p nếu muốn tệp nhỏ hơn. Video dài hơn khoảng 10 phút bị từ chối '
                                                'tại đây.',
                                                'Chỉ cần nhạc nền thì chọn Âm thanh (MP3). Máy chủ trích tiếng, 192 '
@@ -2768,8 +2749,8 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                'href="/how-to/youtube/">hướng dẫn YouTube hàng loạt</a>.']],
                                  'faq': [('Liên kết danh sách phát có tải hết video không?',
                                           'Không. Nếu liên kết là một video trong danh sách phát, chỉ video đó '
-                                          'được lưu. Sao chép từng video bạn cần, tối đa 33 trên trang miễn phí.'),
-                                         ('Chất lượng miễn phí là gì?',
+                                          'được lưu. Sao chép từng video bạn cần, tối đa 33 trên trang này.'),
+                                         ('Chất lượng là gì?',
                                           'Video tối đa 720p (cạnh ngắn 720 với Shorts; Short dọc là 720×1280). '),
                                          ('Video giới hạn độ tuổi?',
                                           'Những video yêu cầu đăng nhập Google sẽ bị bỏ qua. Trang không đăng '
@@ -2876,7 +2857,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                  'Trang này lưu ghim mở. Tự động giữ ảnh thành hình, video thành '
                                                  'MP4. Âm thanh (MP3) chỉ lấy tiếng của ghim video, 192 kbps. '
                                                  'Bảng, hồ sơ hoặc tìm kiếm không bị quét: hãy sao chép từng ghim '
-                                                 'bạn cần, tối đa 33 trên trang miễn phí.',
+                                                 'bạn cần, tối đa 33 trên trang này.',
                                                  'Bạn có thể trộn ghim video với Flickr hoặc YouTube trong một '
                                                  'ZIP. “Công khai” không phải giấy phép đăng lại. Chỉ tải những gì '
                                                  'bạn có quyền lưu.'],
@@ -2888,7 +2869,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                  '<a href="/how-to/pinterest/">hướng dẫn Pinterest hàng '
                                                  'loạt</a>.']],
                                    'faq': [('Cả bảng bằng một liên kết?',
-                                            'Không. Thêm liên kết từng ghim mở, tối đa 33 trên trang miễn phí.'),
+                                            'Không. Thêm liên kết từng ghim mở, tối đa 33 trên trang này.'),
                                            ('Cả ảnh và video?',
                                             'Có, khi để Tự động. Ảnh vẫn là hình, video là MP4.'),
                                            ('Chỉ lấy tiếng?',
@@ -2917,7 +2898,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                               'động, thành một tệp mỗi phần tử, theo thứ tự. Bài chỉ chữ không có '
                                               'gì để lưu; dòng đó vào failures.txt, phần còn lại hoàn tất.',
                                               'Bạn có thể trộn hình Reddit với Imgur, Flickr hoặc YouTube, tối đa '
-                                              '33 trên trang miễn phí. Không cần tài khoản Reddit.'],
+                                              '33 trên trang này. Không cần tài khoản Reddit.'],
                                              ['Trang này không làm gì',
                                               'Trang không đăng nhập Reddit. Trang không đi hết cộng đồng và không '
                                               'lưu bình luận. Nếu bài riêng tư, đã xóa hoặc Reddit yêu cầu đăng '
@@ -2936,7 +2917,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                'desc': 'Tải video Vimeo công khai theo lô. Dán tối đa 33 liên kết và lưu MP4 hoặc '
                                        'MP3 trong một ZIP. Không gồm video có mật khẩu.',
                                'h1': 'Trình tải Vimeo cho <span class="m">danh sách video mở</span>',
-                               'lead': 'Dán liên kết Vimeo công khai và lưu MP4, tối đa 720p trên trang miễn phí, '
+                               'lead': 'Dán liên kết Vimeo công khai và lưu MP4, tối đa 720p trên trang này, '
                                        'trong một ZIP. Video riêng tư hoặc có mật khẩu bị bỏ qua vì trang không '
                                        'đăng nhập.',
                                'crumb': 'Trình tải Vimeo',
@@ -2946,11 +2927,11 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                          ('Dán tối đa 33 liên kết',
                                           'Để định dạng Tự động hoặc Video (MP4). Có thể thêm mạng khác.'),
                                          ('Tải ZIP',
-                                          'Nhấn Tải xuống. Mỗi video mở thành MP4, trong giới hạn miễn phí.')],
+                                          'Nhấn Tải xuống. Mỗi video mở thành MP4, trong giới hạn.')],
                                'sections': [['Chỉ video Vimeo mở',
                                              'Trang này lưu video Vimeo công khai. Tự động hoặc MP4 giữ hình. Âm '
                                              'thanh (MP3) trích tiếng ở 192 kbps. Bạn có thể trộn Vimeo với '
-                                             'YouTube trong cùng lô, tối đa 33 trên trang miễn phí.',
+                                             'YouTube trong cùng lô, tối đa 33 trên trang này.',
                                              'Trang không vào Vimeo, nên video riêng tư hoặc có mật khẩu không '
                                              'được lưu.'],
                                             ['Giới hạn và lỗi',
@@ -2962,7 +2943,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                        ('Chỉ lấy tiếng?', 'Có. Chọn Âm thanh (MP3), 192 kbps.'),
                                        ('YouTube trong cùng ZIP?', 'Có. Dán cả hai.'),
                                        ('Chất lượng?',
-                                        'Tối đa 720p trên trang miễn phí. ')]},
+                                        'Tối đa 720p trên trang này. ')]},
         '/dailymotion-downloader/': {'title': 'Trình tải Dailymotion: video công khai',
                                      'desc': 'Tải video Dailymotion công khai theo lô. Dán tối đa 33 liên kết và '
                                              'lưu một ZIP. Không đăng nhập thường chỉ được 288p.',
@@ -2981,7 +2962,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                    'cần đăng nhập bị bỏ qua.'],
                                                   ['Danh sách hàng loạt, một ZIP',
                                                    'Bạn có thể trộn Dailymotion với YouTube hoặc Vimeo, tối đa 33 '
-                                                   'trên trang miễn phí. Dòng thất bại hiện lý do; phần còn lại '
+                                                   'trên trang này. Dòng thất bại hiện lý do; phần còn lại '
                                                    'hoàn tất.',
                                                    'Xem <a href="/how-to/dailymotion/">hướng dẫn Dailymotion hàng '
                                                    'loạt</a>, <a href="/mp3-downloader/">trình tải MP3</a>.']],
@@ -3013,9 +2994,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              'tập. Album Imgur là ngoại lệ: một liên kết album công khai tạo một '
                                              'tệp cho mỗi hình hoặc video mở, theo thứ tự. Hình hoặc video đơn '
                                              'thành một tệp.',
-                                             'Bạn có thể trộn Imgur với Reddit hoặc Flickr, tối đa 33 trên trang '
-                                             'miễn phí. Trang không đăng nhập Imgur, nên mục ẩn hoặc đã xóa bị bỏ '
-                                             'qua.'],
+                                             'Bạn có thể trộn Imgur với Reddit hoặc Flickr, tối đa 33 trên trang này. Trang không đăng nhập Imgur, nên mục ẩn hoặc đã xóa bị bỏ qua.'],
                                             ['Giới hạn',
                                              'Âm thanh (MP3) bỏ qua hình tĩnh. Hãy để Tự động cho album hoặc ảnh. '
                                              'ZIP được tạo trong trình duyệt; bản sao trên máy chủ bị xóa khoảng '
@@ -3043,7 +3022,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                 'sections': [['Ảnh lẻ, không phải cả luồng',
                                               'Trang này lưu ảnh Flickr mở. Tự động giữ hình. Photostream, album '
                                               'hoặc hồ sơ không bị quét: hãy sao chép từng ảnh bạn cần, tối đa 33 '
-                                              'trên trang miễn phí.',
+                                              'trên trang này.',
                                               'Âm thanh (MP3) bỏ qua hình tĩnh, nên đừng chọn MP3 cho danh sách '
                                               'ảnh. Bạn có thể trộn Flickr với Imgur hoặc Instagram.'],
                                              ['Quyền và giới hạn',
@@ -3053,7 +3032,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                               'Xem <a href="/how-to/flickr/">hướng dẫn Flickr hàng loạt</a>, <a '
                                               'href="/imgur-downloader/">Imgur</a>.']],
                                 'faq': [('Cả photostream bằng một liên kết?',
-                                         'Không. Thêm liên kết từng ảnh mở, tối đa 33 trên trang miễn phí.'),
+                                         'Không. Thêm liên kết từng ảnh mở, tối đa 33 trên trang này.'),
                                         ('Tôi có cần tài khoản Flickr không?',
                                          'Không. Chỉ những ảnh mở được mà không đăng nhập mới được lưu.'),
                                         ('Chế độ MP3?', 'Hình tĩnh bị bỏ qua. Để Tự động cho ảnh.'),
@@ -3076,7 +3055,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                  'Trang này lưu đúng tệp công khai hiện tại mà trang tệp hiện khi '
                                                  'chưa đăng nhập. Trang không lấy bản sửa cũ, và liên kết bài viết '
                                                  'hoặc danh mục không duyệt bộ sưu tập. Hãy dán liên kết từng tệp '
-                                                 'bạn cần, tối đa 33 trên trang miễn phí.',
+                                                 'bạn cần, tối đa 33 trên trang này.',
                                                  'Hình thành ảnh; khi có video, Tự động có thể giữ nó thành tệp '
                                                  'video.'],
                                                 ['Giấy phép và giới hạn',
@@ -3109,13 +3088,11 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                               'اضغط «إضافة رابط» لكل منشور، أو الصق عدة روابط في حقل واحد. يتوقف '
                                               'العداد عند 33. اترك «تلقائي» إذا خلطت Reels وصورًا.'),
                                              ('نزّل',
-                                              'اضغط تنزيل. يصبح Reel أو الفيديو العام ملف MP4 حتى 720p في الصفحة '
-                                              'المجانية. تصبح الصورة صورة، وكل شريحة carousel ملفًا. ثم احفظ '
-                                              'ZIP.')],
+                                              'اضغط تنزيل. يصبح Reel أو الفيديو العام ملف MP4 حتى 720p في هذه الصفحة. تصبح الصورة صورة، وكل شريحة carousel ملفًا. ثم احفظ ZIP.')],
                                    'sections': [['فيديو وصور وReels وcarousel',
                                                  'يُحفظ منشور الفيديو العام كملف MP4. كثيرًا ما يفصل Instagram '
                                                  'الصورة عن الصوت؛ حينها يدمجهما الخادم في ملف واحد قبل إنشاء ZIP. '
-                                                 'تُرفض الفيديوهات الأطول من نحو 10 دقائق في الصفحة المجانية. إن '
+                                                 'تُرفض الفيديوهات الأطول من نحو 10 دقائق في هذه الصفحة. إن '
                                                  'أردت الصوت فقط فاختر صوت (MP3).',
                                                  'يُحفظ منشور الصور العام كصورة بالحجم الذي يظهر لمن لم يسجّل '
                                                  'الدخول. اترك «تلقائي». يتجاوز MP3 الصور لأن مهمة MP3 صوت فقط. '
@@ -3125,7 +3102,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                 ['عدة روابط، ملف ZIP واحد',
                                                  'أداة Instagram برابط واحد تجبرك على تكرار الخطوة لكل عنوان. هنا '
                                                  'القائمة مهمة واحدة. يمكنك خلط Reels مع YouTube أو TikTok في '
-                                                 'الدفعة نفسها، حتى 33 في الصفحة المجانية. المنشور الخاص أو '
+                                                 'الدفعة نفسها، حتى 33 في هذه الصفحة. المنشور الخاص أو '
                                                  'المحذوف أو الذي يتطلب تسجيل الدخول يظهر السبب في الصف ويدخل '
                                                  'failures.txt؛ وتكتمل البقية.',
                                                  'يُنشأ ZIP في المتصفح. تُحذف الملفات التي يحتفظ بها الخادم بعد '
@@ -3157,7 +3134,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                            'اضغط «إضافة رابط» لكل فيديو، أو الصق عدة روابط في حقل واحد، حتى 33. لا '
                                            'حاجة لكتابة اسم مستخدم أو ربط حساب.'),
                                           ('احفظ الملف',
-                                           'اضغط تنزيل. يصبح الفيديو MP4 حتى 720p في الصفحة المجانية. للصوت فقط '
+                                           'اضغط تنزيل. يصبح الفيديو MP4 حتى 720p في هذه الصفحة. للصوت فقط '
                                            'اختر MP3. تُحفظ عروض الصور كصور مع «تلقائي». ثم نزّل ZIP.')],
                                 'sections': [['بلا علامة مائية عندما يكون ملف المشغّل نظيفًا',
                                               'في تطبيق TikTok قد يظهر شعار. ملف المشغّل غالبًا MP4 نظيف. تطلب هذه '
@@ -3165,7 +3142,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                               'منفصلًا. إذا أعاد TikTok النسخة ذات الشعار فقط، فذلك الملف الذي '
                                               'تحصل عليه. لا يوجد مفتاح للشعار مقابل النسخة النظيفة.',
                                               'يبقي فيديو (MP4) الصورة والصوت في ملف واحد. يبقي صوت (MP3) الصوت '
-                                              'فقط، 192 kbps. الحدود المجانية: نحو 10 دقائق وفيديو 720p. هذا ليس '
+                                              'فقط، 192 kbps. الحدود: نحو 10 دقائق وفيديو 720p. هذا ليس '
                                               'وعدًا بجودة HD بلا حد.'],
                                              ['عروض الصور وعدة روابط',
                                               'بعض منشورات TikTok العامة سلسلة صور لا فيديو. مع «تلقائي» تصبح كل '
@@ -3188,7 +3165,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                          'واحدة.')]},
         '/youtube-downloader/': {'title': 'منزّل YouTube: عدة فيديوهات إلى MP4',
                                  'desc': 'نزّل عدة روابط YouTube دفعة واحدة. احفظ MP4 حتى 720p أو MP3 في ZIP واحد. '
-                                         'بلا إضافة. نحو 10 دقائق لكل فيديو في الصفحة المجانية.',
+                                         'بلا إضافة. نحو 10 دقائق لكل فيديو في هذه الصفحة.',
                                  'h1': 'منزّل فيديو YouTube لـ<span class="m">القائمة كلها دفعة واحدة</span>',
                                  'lead': 'نزّل فيديوهات YouTube بصيغة MP4 أو MP3. الصق حتى 33 رابطًا، بما فيها '
                                          'Shorts، واحفظ ملف ZIP.',
@@ -3206,7 +3183,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                             'تكتمل الصفوف احفظ ZIP. لا تحتاج إضافة متصفح.')],
                                  'sections': [['من YouTube إلى MP4 وMP3',
                                                'كثيرًا ما يفصل YouTube الصورة عن الصوت في بثّين. تدمجهما هذه '
-                                               'الأداة في ملف MP4 واحد لتشغيله في مشغّل عادي. في الصفحة المجانية '
+                                               'الأداة في ملف MP4 واحد لتشغيله في مشغّل عادي. في هذه الصفحة '
                                                'تتوقف الصورة عند 720p. يمكنك اختيار 480p أو 360p لملف أصغر. تُرفض '
                                                'الفيديوهات الأطول من نحو 10 دقائق هنا.',
                                                'للصوت فقط اختر صوت (MP3). يستخرج الخادم الصوت بمعدل 192 kbps '
@@ -3223,8 +3200,8 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                'href="/how-to/youtube/">دليل YouTube الجماعي</a>.']],
                                  'faq': [('هل يحمّل رابط قائمة التشغيل كل الفيديوهات؟',
                                           'لا. إذا كان الرابط فيديوًا داخل قائمة تشغيل يُحفظ ذلك الفيديو فقط. انسخ '
-                                          'كل فيديو تحتاجه، حتى 33 في الصفحة المجانية.'),
-                                         ('ما الجودة المجانية؟',
+                                          'كل فيديو تحتاجه، حتى 33 في هذه الصفحة.'),
+                                         ('ما الجودة؟',
                                           'فيديو حتى 720p (الضلع الأقصر 720 مع Shorts؛ للـ Short العمودي 720×1280). '),
                                          ('فيديوهات مقيدة العمر؟',
                                           'تُتخطى الفيديوهات التي تتطلب تسجيل دخول Google. الموقع لا يسجّل '
@@ -3325,7 +3302,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                  'تحفظ هذه الصفحة الدبابيس المفتوحة. يبقي «تلقائي» الصور صورًا '
                                                  'والفيديو MP4. صوت (MP3) يأخذ صوت دبوس الفيديو فقط، 192 kbps. لا '
                                                  'زحف إلى اللوحات أو الملفات الشخصية أو البحث: انسخ كل دبوس '
-                                                 'تحتاجه، حتى 33 في الصفحة المجانية.',
+                                                 'تحتاجه، حتى 33 في هذه الصفحة.',
                                                  'يمكنك خلط دبابيس الفيديو مع Flickr أو YouTube في ZIP واحد. «عام» '
                                                  'ليس إذن إعادة نشر. نزّل فقط ما يحق لك حفظه.'],
                                                 ['تسجيل الدخول والحدود',
@@ -3335,7 +3312,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                  'انظر <a href="/pinterest-video-downloader/">فيديو Pinterest</a> '
                                                  'و<a href="/how-to/pinterest/">دليل Pinterest الجماعي</a>.']],
                                    'faq': [('اللوحة كلها برابط واحد؟',
-                                            'لا. أضف رابط كل دبوس مفتوح، حتى 33 في الصفحة المجانية.'),
+                                            'لا. أضف رابط كل دبوس مفتوح، حتى 33 في هذه الصفحة.'),
                                            ('صور وفيديو معًا؟', 'نعم مع «تلقائي». تبقى الصور صورًا والفيديو MP4.'),
                                            ('الصوت فقط؟', 'نعم. اختر صوت (MP3)؛ يُحفظ الصوت بمعدل 192 kbps.'),
                                            ('لماذا تُخطّي دبوس؟',
@@ -3361,7 +3338,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                               '«تلقائي»، ملفًا لكل عنصر بالترتيب. المنشور النصي وحده لا شيء فيه '
                                               'يُحفظ؛ يدخل ذلك الصف failures.txt وتكتمل البقية.',
                                               'يمكنك خلط صور Reddit مع Imgur أو Flickr أو YouTube، حتى 33 في '
-                                              'الصفحة المجانية. لا يلزم حساب Reddit.'],
+                                              'هذه الصفحة. لا يلزم حساب Reddit.'],
                                              ['ما لا تفعله هذه الصفحة',
                                               'الموقع لا يسجّل الدخول إلى Reddit. لا يمرّ على المجتمع كله ولا يحفظ '
                                               'التعليقات. إذا كان المنشور خاصًا أو محذوفًا أو طلب Reddit تسجيل '
@@ -3380,18 +3357,18 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                'desc': 'نزّل فيديوهات Vimeo العامة دفعة. الصق حتى 33 رابطًا واحفظ MP4 أو MP3 في '
                                        'ZIP. لا يشمل فيديوهات بكلمة مرور.',
                                'h1': 'منزّل Vimeo لـ<span class="m">قائمة الفيديوهات المفتوحة</span>',
-                               'lead': 'الصق روابط Vimeo العامة واحفظ MP4 حتى 720p في الصفحة المجانية في ZIP. '
+                               'lead': 'الصق روابط Vimeo العامة واحفظ MP4 حتى 720p في هذه الصفحة في ZIP. '
                                        'تُتخطى الفيديوهات الخاصة أو المحمية بكلمة مرور لأن الموقع لا يسجّل الدخول.',
                                'crumb': 'منزّل Vimeo',
                                'tool': True,
                                'howto': [('انسخ كل رابط Vimeo مفتوح', 'افتح الفيديو العام وانسخ عنوان vimeo.com.'),
                                          ('الصق حتى 33 رابطًا',
                                           'اترك التنسيق «تلقائي» أو فيديو (MP4). يمكن إضافة شبكات أخرى.'),
-                                         ('نزّل ZIP', 'اضغط تنزيل. يصبح كل فيديو مفتوح MP4 ضمن الحدود المجانية.')],
+                                         ('نزّل ZIP', 'اضغط تنزيل. يصبح كل فيديو مفتوح MP4 ضمن الحدود.')],
                                'sections': [['فيديوهات Vimeo المفتوحة فقط',
                                              'تحفظ هذه الصفحة فيديوهات Vimeo العامة. يبقي «تلقائي» أو MP4 الصورة. '
                                              'يستخرج صوت (MP3) الصوت بمعدل 192 kbps. يمكنك خلط Vimeo مع YouTube في '
-                                             'الدفعة نفسها، حتى 33 في الصفحة المجانية.',
+                                             'الدفعة نفسها، حتى 33 في هذه الصفحة.',
                                              'الموقع لا يدخل Vimeo، لذلك لا تُحفظ الفيديوهات الخاصة أو المحمية '
                                              'بكلمة مرور.'],
                                             ['الحدود والأخطاء',
@@ -3403,7 +3380,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                        ('الصوت فقط؟', 'نعم. اختر صوت (MP3)، 192 kbps.'),
                                        ('YouTube في ZIP نفسه؟', 'نعم. الصق الاثنين.'),
                                        ('الجودة؟',
-                                        'حتى 720p في الصفحة المجانية. ')]},
+                                        'حتى 720p في هذه الصفحة. ')]},
         '/dailymotion-downloader/': {'title': 'منزّل Dailymotion: فيديوهات عامة',
                                      'desc': 'نزّل فيديوهات Dailymotion العامة دفعة. الصق حتى 33 رابطًا واحفظ ZIP. '
                                              'بلا تسجيل دخول غالبًا ما تكون الجودة 288p.',
@@ -3420,8 +3397,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                    'يستخرج صوت (MP3) الصوت المفتوح بمعدل 192 kbps. تُتخطى '
                                                    'الفيديوهات الخاصة أو التي تتطلب تسجيل الدخول.'],
                                                   ['قائمة جماعية، ZIP واحد',
-                                                   'يمكنك خلط Dailymotion مع YouTube أو Vimeo، حتى 33 في الصفحة '
-                                                   'المجانية. يظهر السبب في الصف الفاشل؛ وتكتمل البقية.',
+                                                   'يمكنك خلط Dailymotion مع YouTube أو Vimeo، حتى 33 في هذه الصفحة. يظهر السبب في الصف الفاشل؛ وتكتمل البقية.',
                                                    'انظر <a href="/how-to/dailymotion/">دليل Dailymotion '
                                                    'الجماعي</a> و<a href="/mp3-downloader/">منزّل MP3</a>.']],
                                      'faq': [('لماذا لم أحصل على 1080p؟',
@@ -3450,7 +3426,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              'في معظم المواقع لا يمرّ رابط الملف الشخصي أو اللوحة على المجموعة '
                                              'كلها. ألبوم Imgur استثناء: ينشئ رابط الألبوم العام ملفًا لكل صورة أو '
                                              'فيديو مفتوح، بالترتيب. الصورة أو الفيديو المفرد يصبح ملفًا واحدًا.',
-                                             'يمكنك خلط Imgur مع Reddit أو Flickr، حتى 33 في الصفحة المجانية. '
+                                             'يمكنك خلط Imgur مع Reddit أو Flickr، حتى 33 في هذه الصفحة. '
                                              'الموقع لا يسجّل الدخول إلى Imgur، لذلك تُتخطى العناصر المخفية أو '
                                              'المحذوفة.'],
                                             ['الحدود',
@@ -3479,7 +3455,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                 'sections': [['صور مفردة، لا التدفق كله',
                                               'تحفظ هذه الصفحة صور Flickr المفتوحة. يبقي «تلقائي» الصورة. لا زحف '
                                               'إلى تدفق الصور أو الألبومات أو الملف الشخصي: انسخ كل صورة تحتاجها، '
-                                              'حتى 33 في الصفحة المجانية.',
+                                              'حتى 33 في هذه الصفحة.',
                                               'يتجاوز صوت (MP3) الصور الثابتة، فلا تختر MP3 لقائمة صور. يمكنك خلط '
                                               'Flickr مع Imgur أو Instagram.'],
                                              ['الحقوق والحدود',
@@ -3489,7 +3465,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                               'انظر <a href="/how-to/flickr/">دليل Flickr الجماعي</a> و<a '
                                               'href="/imgur-downloader/">Imgur</a>.']],
                                 'faq': [('تدفق الصور كله برابط واحد؟',
-                                         'لا. أضف رابط كل صورة مفتوحة، حتى 33 في الصفحة المجانية.'),
+                                         'لا. أضف رابط كل صورة مفتوحة، حتى 33 في هذه الصفحة.'),
                                         ('هل أحتاج حساب Flickr؟', 'لا. تُحفظ فقط الصور التي تُفتح بلا تسجيل دخول.'),
                                         ('وضع MP3؟', 'تُتخطى الصور الثابتة. اترك «تلقائي» للصور.'),
                                         ('هل يمكن خلط Instagram؟', 'نعم. «تلقائي»، ZIP واحد.')]},
@@ -3508,10 +3484,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              ('الصق حتى 33 رابطًا', 'يمكن خلط شبكات أخرى. اترك «تلقائي».'),
                                              ('نزّل ZIP', 'اضغط تنزيل. يدخل الملف الحالي لكل رابط إلى ZIP.')],
                                    'sections': [['الملف الحالي لا التاريخ',
-                                                 'تحفظ هذه الصفحة الملف العام الحالي الذي تظهره صفحة الملف بلا '
-                                                 'تسجيل دخول. لا تجلب المراجعات القديمة، ولا يمرّ رابط المقال أو '
-                                                 'التصنيف على المجموعة. الصق رابط كل ملف تحتاجه، حتى 33 في الصفحة '
-                                                 'المجانية.',
+                                                 'تحفظ هذه الصفحة الملف العام الحالي الذي تظهره صفحة الملف بلا تسجيل دخول. لا تجلب المراجعات القديمة، ولا يمرّ رابط المقال أو التصنيف على المجموعة. الصق رابط كل ملف تحتاجه، حتى 33 في هذه الصفحة.',
                                                  'تصبح الصور صورًا؛ وحيث يتوفر فيديو يمكن أن يبقيه «تلقائي» كملف '
                                                  'فيديو.'],
                                                 ['الترخيص والحدود',
@@ -3559,7 +3532,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              ['透かしについての説明',
                                               'アプリ上ではロゴが見えることがあります。プレイヤー用のファイルは、きれいなMP4であることが多いです。このツールはそのファイルを取りにいきます。ロゴの上から消す処理はしません。TikTokがロゴ付きだけを返す場合は、それが届きます。きれいな版を必ず出すスイッチはありません。'],
                                              ['スライドと他のサイト',
-                                              '自動なら、公開スライドは1枚ずつファイルになります。MP3は静止画をスキップするので、スライドでは自動のままにしてください。無料は720p、約10分、1時間あたり約120件です。InstagramやYouTubeも同じZIPに入れられます。']],
+                                              '自動なら、公開スライドは1枚ずつファイルになります。MP3は静止画をスキップするので、スライドでは自動のままにしてください。上限は720p、約10分、1時間あたり約120件です。InstagramやYouTubeも同じZIPに入れられます。']],
                                 'faq': [('必ず透かしなしですか？', 'いいえ。プレイヤーファイルを取りにいき、きれいなことが多いですが、保証はありません。'),
                                         ('スライドショーは？', '「自動」なら、公開スライスごとに別ファイルになります。'),
                                         ('TikTokだけですか？', 'いいえ。12サイトを同じ作業に入れられます。'),
@@ -3568,7 +3541,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                  'desc': '公開のYouTube動画とShortsを、最大33件まとめてZIPに。再生リスト全体はたどりません。MP4またはMP3（192 '
                                          'kbps）。他のサイトも同じリストに入れられます。',
                                  'h1': 'YouTubeダウンローダーで<span class="m">一度に複数のリンク</span>',
-                                 'lead': '公開の動画やShortsのリストを貼り、1つのZIPで保存します。無料は最大33件、720pです。縦型のShortsは短い辺が上限です（720×1280）。再生リストやチャンネルのリンクでは、中身全体は取りません。上の同じツールです。',
+                                 'lead': '公開の動画やShortsのリストを貼り、1つのZIPで保存します。最大33件、720pです。縦型のShortsは短い辺が上限です（720×1280）。再生リストやチャンネルのリンクでは、中身全体は取りません。上の同じツールです。',
                                  'crumb': 'YouTubeダウンローダー',
                                  'tool': True,
                                  'howto': [('各動画のリンクをコピーする', '共有からコピーします。watch、youtu.be、Shortsは、ここでは同じ種類です。'),
@@ -3578,10 +3551,10 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                  'sections': [['使えるYouTubeリンク',
                                                '公開のwatch、youtu.be、youtube.com/shortsが対象です。再生リスト内の1本なら、その動画だけが保存されます。チャンネルや再生リスト全体はたどりません。Googleログインが必要な年齢制限、メンバー限定、非公開はスキップされます。'],
                                               ['画質と長さ、Shorts',
-                                               '無料は720pまで。Shortsは縦のまま、上限は短い辺です。より小さいファイルには480pや360pも選べます。映像と音声が分かれている場合、このツールが1つのMP4にまとめます。'],
+                                               '画質は720pまで。Shortsは縦のまま、上限は短い辺です。より小さいファイルには480pや360pも選べます。映像と音声が分かれている場合、このツールが1つのMP4にまとめます。'],
                                               ['他のサイトと同じ作業',
                                                'TikTokやInstagram、Vimeoを同じZIPに入れられます。写真が混ざるときは自動のままにしてください。MP3は写真をスキップします。']],
-                                 'faq': [('再生リストは1本のリンクで？', 'いいえ。必要な各動画のリンクを貼ってください。無料は最大33件です。'),
+                                 'faq': [('再生リストは1本のリンクで？', 'いいえ。必要な各動画のリンクを貼ってください。最大33件です。'),
                                          ('Shortsと長い動画を同じZIPに？', 'はい。Shortsは縦のままです。'),
                                          ('年齢制限のある動画は？', 'Googleログインが必要なものはスキップされます。'),
                                          ('MP3の音質は？', '公開トラックから192 kbpsです。')]},
@@ -3598,7 +3571,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                   'sections': [['公開投稿だけ、最良の1本',
                                                 '誰でも開ける動画や写真が対象です。公開のReelsは動画として扱います。友だち限定、閉じたグループ、ログイン後だけ見えるものはスキップされます。Storiesは非対応です。公開動画からは1ファイルだけ、最良の画質（HDがあればHD）で保存します。SDとHDの両方ではありません。映像と音声が分かれていれば、サーバーが1つのMP4にまとめます。'],
                                                ['写真と制限、データセンター',
-                                                '自動なら写真は画像になります。アルバム1本では全体をたどりません。無料は720p・約10分です。Facebookはデータセンターのアドレスを拒否することが多く、これは実際の制限です。理由は行に出ます。パスワードを入れても開けません。']],
+                                                '自動なら写真は画像になります。アルバム1本では全体をたどりません。上限は720p・約10分です。Facebookはデータセンターのアドレスを拒否することが多く、これは実際の制限です。理由は行に出ます。パスワードを入れても開けません。']],
                                   'faq': [('アカウントは必要ですか？', 'いいえ。公開投稿だけが保存されます。'),
                                           ('SDとHDの両方？', 'いいえ。最良の1本です。HDがあればHDです。'),
                                           ('アルバム全体は？', 'いいえ。必要な各投稿のリンクを貼ってください。'),
@@ -3615,7 +3588,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                  'sections': [['どのXリンクが使えるか',
                                                '公開投稿のx.comとtwitter.comを受け付けます。テキストだけの投稿には保存するファイルがなく、その行はfailures.txtに入ります。保護されたアカウントや、ログイン後だけ見える投稿はスキップされます。'],
                                               ['動画・写真、プロフィールはたどらない',
-                                               '動画は無料では720pまでのMP4になります。添付写真は並びのまま別ファイルです。スレッドやプロフィール全体は、リンク1本ではたどりません。必要な投稿を最大33件貼ってください。InstagramやRedditも同じZIPに入れられます。']],
+                                               '動画はここでは720pまでのMP4になります。添付写真は並びのまま別ファイルです。スレッドやプロフィール全体は、リンク1本ではたどりません。必要な投稿を最大33件貼ってください。InstagramやRedditも同じZIPに入れられます。']],
                                  'faq': [('x.comとtwitter.comは？', 'はい、両方です。'),
                                          ('写真が複数ある投稿は？', '公開の各写真が、元の順で別ファイルになります。'),
                                          ('保護されたアカウントは？', 'いいえ。このサイトはログインしません。'),
@@ -3632,7 +3605,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                    'sections': [['ピン単位で、ボード単位ではない',
                                                  '必要な各ピンのアドレスをコピーしてください。ボード、プロフィール、検索結果はたどりません。Pinterestがログインを求めるピンは、ここでも開きません。'],
                                                 ['画像・カルーセル・動画と権利',
-                                                 '自動は種類に合わせて保存します。動画ピンは無料では720pまでのMP4です。音だけなら音声（MP3）、192 '
+                                                 '自動は種類に合わせて保存します。動画ピンはここでは720pまでのMP4です。音だけなら音声（MP3）、192 '
                                                  'kbpsです。カルーセルはスライスごとにファイルになることがあります。「公開ピン」は、再ピンや商用利用の許可そのものではありません。権利があるものだけ保存してください。']],
                                    'faq': [('ボード全体を1本のリンクで？', 'いいえ。各ピンのリンクを貼ってください。'),
                                            ('画像と動画を同じZIPに？', 'はい。「自動」ならできます。'),
@@ -3702,7 +3675,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                'sections': [['アルバムの例外',
                                              '多くのサイトでは、プロフィールやボードを1本のリンクではたどりません。公開のImgurアルバムは違います。公開アルバムのリンクは、公開されている画像や動画ごとにファイルを作ります。単体の画像や動画は1ファイルです。非表示や削除済みはスキップされます。'],
                                             ['形式と他のサイト',
-                                             '自動は種類に合わせます。MP3は静止画をスキップするので、アルバムでは自動のままにしてください。複数のアルバムと単体ファイルを、無料では最大33件の同じ作業に入れられます。RedditやFlickrも混ぜられます。']],
+                                             '自動は種類に合わせます。MP3は静止画をスキップするので、アルバムでは自動のままにしてください。複数のアルバムと単体ファイルを、ここでは最大33件の同じ作業に入れられます。RedditやFlickrも混ぜられます。']],
                                'faq': [('アルバムのリンクで全画像が取れますか？', 'はい。ログインなしで開くアルバムならです。'),
                                        ('非表示のアルバムは？', 'いいえ。このサイトはログインしません。'),
                                        ('MP3は？', '画像はスキップされます。「自動」を使ってください。'),
@@ -3788,7 +3761,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                               '내보내는 스위치는 없습니다.'],
                                              ['슬라이드와 다른 사이트',
                                               '자동이면 공개 슬라이드는 장마다 파일이 됩니다. MP3는 정지 이미지를 건너뛰므로 슬라이드에서는 자동을 유지하세요. '
-                                              '무료는 720p, 약 10분, 시간당 약 120개입니다. Instagram이나 YouTube도 같은 ZIP에 넣을 수 '
+                                              '한도는 720p, 약 10분, 시간당 약 120개입니다. Instagram이나 YouTube도 같은 ZIP에 넣을 수 '
                                               '있습니다.']],
                                 'faq': [('항상 워터마크가 없나요?', '아니요. 플레이어 파일을 가져오며 깨끗한 경우가 많지만, 보장은 없습니다.'),
                                         ('슬라이드쇼는요?', '"자동"이면 공개 슬라이스마다 별도 파일이 됩니다.'),
@@ -3798,7 +3771,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                  'desc': '공개 YouTube 동영상과 Shorts를 최대 33개까지 ZIP으로 저장하세요. 재생목록 전체는 따라가지 않습니다. MP4 또는 '
                                          'MP3(192 kbps). 다른 사이트도 같은 목록에 넣을 수 있습니다.',
                                  'h1': 'YouTube 다운로더로 <span class="m">한 번에 여러 링크</span>',
-                                 'lead': '공개 동영상이나 Shorts 목록을 붙여넣고 하나의 ZIP으로 저장합니다. 무료는 최대 33개, 720p입니다. 세로 '
+                                 'lead': '공개 동영상이나 Shorts 목록을 붙여넣고 하나의 ZIP으로 저장합니다. 최대 33개, 720p입니다. 세로 '
                                          'Shorts는 짧은 변이 한도입니다(720×1280). 재생목록이나 채널 링크는 내용 전체를 가져오지 않습니다. 위의 같은 '
                                          '도구입니다.',
                                  'crumb': 'YouTube 다운로더',
@@ -3813,11 +3786,11 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                '동영상만 저장됩니다. 채널이나 재생목록 전체는 따라가지 않습니다. Google 로그인이 필요한 연령 제한, 멤버 전용, '
                                                '비공개는 건너뜁니다.'],
                                               ['화질과 길이, Shorts',
-                                               '무료는 720p까지입니다. Shorts는 세로를 유지하며, 한도는 짧은 변입니다. 더 작은 파일은 480p나 360p도 고를 수 있습니다. 영상과 소리가 나뉘어 있으면 이 도구가 하나의 MP4로 합칩니다.'],
+                                               '화질은 720p까지입니다. Shorts는 세로를 유지하며, 한도는 짧은 변입니다. 더 작은 파일은 480p나 360p도 고를 수 있습니다. 영상과 소리가 나뉘어 있으면 이 도구가 하나의 MP4로 합칩니다.'],
                                               ['다른 사이트와 같은 작업',
                                                'TikTok, Instagram, Vimeo를 같은 ZIP에 넣을 수 있습니다. 사진이 섞이면 자동을 유지하세요. '
                                                'MP3는 사진을 건너뜁니다.']],
-                                 'faq': [('재생목록을 링크 하나로요?', '아니요. 필요한 각 동영상 링크를 붙여넣으세요. 무료는 최대 33개입니다.'),
+                                 'faq': [('재생목록을 링크 하나로요?', '아니요. 필요한 각 동영상 링크를 붙여넣으세요. 최대 33개입니다.'),
                                          ('Shorts와 긴 영상을 같은 ZIP에?', '네. Shorts는 세로를 유지합니다.'),
                                          ('연령 제한 영상은요?', 'Google 로그인이 필요한 것은 건너뜁니다.'),
                                          ('MP3 음질은요?', '공개 트랙에서 192 kbps입니다.')]},
@@ -3839,7 +3812,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                 '있으면 HD)로 저장합니다. SD와 HD 둘 다가 아닙니다. 영상과 소리가 나뉘어 있으면 서버가 하나의 MP4로 '
                                                 '합칩니다.'],
                                                ['사진과 한도, 데이터 센터',
-                                                '자동이면 사진은 이미지가 됩니다. 앨범 하나만으로는 전체를 따라가지 않습니다. 무료는 720p·약 10분입니다. '
+                                                '자동이면 사진은 이미지가 됩니다. 앨범 하나만으로는 전체를 따라가지 않습니다. 한도는 720p·약 10분입니다. '
                                                 'Facebook은 데이터 센터 주소를 거절하는 경우가 많고, 이는 실제 한도입니다. 이유는 행에 나옵니다. 비밀번호를 '
                                                 '넣어도 열리지 않습니다.']],
                                   'faq': [('계정이 필요하나요?', '아니요. 공개 게시물만 저장됩니다.'),
@@ -3861,7 +3834,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                '공개 게시물의 x.com과 twitter.com을 받습니다. 텍스트만 있는 게시물에는 저장할 파일이 없고, 그 행은 '
                                                'failures.txt에 들어갑니다. 보호된 계정이나 로그인 후에만 보이는 게시물은 건너뜁니다.'],
                                               ['동영상·사진, 프로필은 따라가지 않음',
-                                               '동영상은 무료에서 720p까지의 MP4가 됩니다. 첨부 사진은 순서대로 별도 파일입니다. 스레드나 프로필 전체는 링크 '
+                                               '동영상은 여기서 720p까지의 MP4가 됩니다. 첨부 사진은 순서대로 별도 파일입니다. 스레드나 프로필 전체는 링크 '
                                                '하나만으로 따라가지 않습니다. 필요한 게시물을 최대 33개 붙여넣으세요. Instagram이나 Reddit도 같은 '
                                                'ZIP에 넣을 수 있습니다.']],
                                  'faq': [('x.com과 twitter.com은요?', '네, 둘 다입니다.'),
@@ -3883,7 +3856,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                  '필요한 각 핀 주소를 복사하세요. 보드, 프로필, 검색 결과는 따라가지 않습니다. Pinterest가 로그인을 '
                                                  '요구하는 핀은 여기에서도 열리지 않습니다.'],
                                                 ['이미지·캐러셀·동영상과 권리',
-                                                 '자동은 종류에 맞게 저장합니다. 동영상 핀은 무료에서 720p까지의 MP4입니다. 소리만이면 오디오(MP3), '
+                                                 '자동은 종류에 맞게 저장합니다. 동영상 핀은 여기서 720p까지의 MP4입니다. 소리만이면 오디오(MP3), '
                                                  '192 kbps입니다. 캐러셀은 슬라이스마다 파일이 될 수 있습니다. "공개 핀"은 다시 핀하거나 상업적으로 쓸 '
                                                  '허가 그 자체가 아닙니다. 권리가 있는 것만 저장하세요.']],
                                    'faq': [('보드 전체를 링크 하나로요?', '아니요. 각 핀 링크를 붙여넣으세요.'),
@@ -3932,7 +3905,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                'faq': [('비밀번호가 걸린 영상은요?', '아니요. 비밀번호나 로그인 입력란은 없습니다.'),
                                        ('MP3 음질은요?', '192 kbps입니다.'),
                                        ('YouTube도 함께요?', '네. 목록은 하나, ZIP도 하나입니다.'),
-                                       ('무료 길이는요?', '한 편당 약 10분입니다. ')]},
+                                       ('길이는요?', '한 편당 약 10분입니다. ')]},
         '/dailymotion-downloader/': {'title': 'Dailymotion 다운로더: 공개 동영상을 한 번에',
                                      'desc': '공개 Dailymotion 동영상을 최대 33개까지 ZIP으로 저장하세요. ',
                                      'h1': 'Dailymotion 다운로더로 <span class="m">한 번에 여러 링크</span>',
@@ -3967,7 +3940,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              '공개된 이미지나 동영상마다 파일을 만듭니다. 단품 이미지나 동영상은 파일 하나입니다. 숨겨지거나 삭제된 것은 건너뜁니다.'],
                                             ['형식과 다른 사이트',
                                              '자동은 종류에 맞춥니다. MP3는 정지 이미지를 건너뛰므로 앨범에서는 자동을 유지하세요. 여러 앨범과 단품 파일을 '
-                                             '무료에서는 최대 33개의 같은 작업에 넣을 수 있습니다. Reddit이나 Flickr도 섞을 수 있습니다.']],
+                                             '여기서는 최대 33개의 같은 작업에 넣을 수 있습니다. Reddit이나 Flickr도 섞을 수 있습니다.']],
                                'faq': [('앨범 링크로 모든 이미지가 오나요?', '네. 로그인 없이 열리는 앨범이라면 그렇습니다.'),
                                        ('숨겨진 앨범은요?', '아니요. 이 사이트는 로그인하지 않습니다.'),
                                        ('MP3는요?', '이미지는 건너뜁니다. "자동"을 쓰세요.'),
@@ -4075,7 +4048,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                               'ma przełącznika „zawsze czysta kopia”.'],
                                              ['Slajdy i inne serwisy',
                                               'W Autcie publiczny slajd to osobny plik na każdą klatkę. MP3 pomija '
-                                              'nieruchome zdjęcia, więc przy slajdach zostaw Auto. Darmowo: 720p, '
+                                              'nieruchome zdjęcia, więc przy slajdach zostaw Auto. Limity: 720p, '
                                               'około 10 minut, około 120 linków na godzinę. Instagram i YouTube '
                                               'mogą być w tym samym ZIP-ie.']],
                                 'faq': [('Zawsze bez znaku wodnego?',
@@ -4087,10 +4060,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                  'desc': 'Publiczne filmy i Shorts z YouTube, do 33 w ZIP-ie. Playlisty strona nie '
                                          'przegląda. MP4 albo MP3 (192 kbps). Inne serwisy możesz dodać do listy.',
                                  'h1': 'Downloader YouTube do <span class="m">wielu linków naraz</span>',
-                                 'lead': 'Wklej listę publicznych filmów albo Shorts i zapisz jeden ZIP. Darmowo '
-                                         'do 33 pozycji i 720p. Pionowy Short ma limit na krótszym boku '
-                                         '(720×1280). Link do playlisty albo kanału nie ściąga całej zawartości. '
-                                         'To samo narzędzie jest powyżej.',
+                                 'lead': 'Wklej listę publicznych filmów albo Shorts i zapisz jeden ZIP. Do 33 pozycji i 720p. Pionowy Short ma limit na krótszym boku (720×1280). Link do playlisty albo kanału nie ściąga całej zawartości. To samo narzędzie jest powyżej.',
                                  'crumb': 'Downloader YouTube',
                                  'tool': True,
                                  'howto': [('Skopiuj link każdego filmu',
@@ -4107,12 +4077,12 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                'przegląda. Ograniczenie wieku wymagające logowania Google, treści '
                                                'dla członków i prywatne filmy są pomijane.'],
                                               ['Jakość, długość, Shorts',
-                                               'Darmowo do 720p. Shorts zostaje pionowy, limit to krótszy bok. Możesz też wybrać 480p albo 360p. Gdy obraz i dźwięk są osobno, narzędzie składa jeden MP4.'],
+                                               'Do 720p. Shorts zostaje pionowy, limit to krótszy bok. Możesz też wybrać 480p albo 360p. Gdy obraz i dźwięk są osobno, narzędzie składa jeden MP4.'],
                                               ['Inne serwisy w tym samym zadaniu',
                                                'TikTok, Instagram i Vimeo mogą być w tym samym ZIP-ie. Gdy są '
                                                'zdjęcia, zostaw Auto. MP3 pomija zdjęcia.']],
                                  'faq': [('Playlista jednym linkiem?',
-                                          'Nie. Wklej link każdego filmu. Darmowo do 33 pozycji.'),
+                                          'Nie. Wklej link każdego filmu. Do 33 pozycji.'),
                                          ('Shorts i długi film w jednym ZIP-ie?', 'Tak. Shorts zostaje pionowy.'),
                                          ('Filmy z ograniczeniem wieku?',
                                           'Te, które wymagają logowania Google, są pomijane.'),
@@ -4142,7 +4112,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                 'i dźwięk są osobno, serwer składa jeden MP4.'],
                                                ['Zdjęcia, limity, centra danych',
                                                 'W Autcie zdjęcie zostaje obrazem. Jeden link albumu nie otwiera '
-                                                'całości. Darmowo 720p i około 10 minut. Facebook często odrzuca '
+                                                'całości. Limit 720p i około 10 minut. Facebook często odrzuca '
                                                 'adresy centrów danych i to jest rzeczywisty limit. Powód widać w '
                                                 'wierszu. Hasło nic tu nie otworzy.']],
                                   'faq': [('Czy potrzebuję konta?', 'Nie. Zapisują się tylko publiczne posty.'),
@@ -4169,7 +4139,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                'daje pliku, ten wiersz trafia do failures.txt. Chronione konta i '
                                                'posty widoczne po zalogowaniu są pomijane.'],
                                               ['Film, zdjęcia, profil nie jest przeglądany',
-                                               'Film darmowo to MP4 do 720p. Załączone zdjęcia idą osobno, w tej '
+                                               'Film to MP4 do 720p. Załączone zdjęcia idą osobno, w tej '
                                                'samej kolejności. Wątku ani całego profilu jeden link nie otwiera. '
                                                'Wklej do 33 potrzebnych postów. Instagram i Reddit mogą być w tym '
                                                'samym ZIP-ie.']],
@@ -4197,7 +4167,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                  'wyników wyszukiwania strona nie przegląda. Pina, który Pinterest '
                                                  'pokazuje dopiero po zalogowaniu, tu też nie otworzysz.'],
                                                 ['Obrazy, karuzele, filmy i prawa',
-                                                 'Auto zapisuje według rodzaju. Film darmowo to MP4 do 720p. Sam '
+                                                 'Auto zapisuje według rodzaju. Film to MP4 do 720p. Sam '
                                                  'dźwięk to Dźwięk (MP3), 192 kbps. Karuzela bywa rozdzielana na '
                                                  'slajdy. „Publiczny pin” to nie zgoda na ponowne pinowanie ani '
                                                  'użytek komercyjny. Zapisuj tylko to, do czego masz prawo.']],
@@ -4261,7 +4231,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                'faq': [('Film z hasłem?', 'Nie. Nie ma pola na hasło ani logowanie.'),
                                        ('Jakość MP3?', '192 kbps.'),
                                        ('YouTube razem?', 'Tak. Jedna lista, jeden ZIP.'),
-                                       ('Darmowa długość?', 'Około 10 minut na film. ')]},
+                                       ('Długość?', 'Około 10 minut na film. ')]},
         '/dailymotion-downloader/': {'title': 'Downloader Dailymotion: publiczne filmy hurtowo',
                                      'desc': 'Publiczne filmy Dailymotion, do 33 w ZIP-ie. ',
                                      'h1': 'Downloader Dailymotion do <span class="m">wielu linków naraz</span>',
@@ -4306,7 +4276,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                             ['Format i inne serwisy',
                                              'Auto dobiera typ. MP3 pomija nieruchome zdjęcia, więc przy albumach '
                                              'zostaw Auto. Kilka albumów i pojedynczych plików możesz wrzucić do '
-                                             'jednego zadania, darmowo do 33 linków. Reddit i Flickr też można '
+                                             'jednego zadania, do 33 linków. Reddit i Flickr też można '
                                              'dodać.']],
                                'faq': [('Czy link albumu da wszystkie zdjęcia?',
                                         'Tak, jeśli album otwiera się bez logowania.'),
@@ -4387,7 +4357,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                               'Een profiellink haalt niet alle posts op.'),
                                              ('Zet de links in de lijst',
                                               'Druk op “+ Link toevoegen” of plak meerdere adressen in één veld, '
-                                              'tot 33 op de gratis site.'),
+                                              'tot 33 op deze site.'),
                                              ('Download de ZIP',
                                               'Laat “Auto (video of foto’s)” staan, druk op “Downloaden” en bewaar '
                                               'het archief in de browser.')],
@@ -4402,7 +4372,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                  'Geslaagde bestanden komen in één ZIP; een mislukte rij staat in '
                                                  'failures.txt.'],
                                                 ['Kwaliteit, formaat en limieten',
-                                                 'Gratis tot 720p en ongeveer 10 minuten. Kies Audio (MP3) alleen als je het openbare spoor van een video wilt; stilstaande foto’s en dia’s worden dan overgeslagen. Laat Auto aan als de lijst foto’s bevat. ']],
+                                                 'Tot 720p en ongeveer 10 minuten. Kies Audio (MP3) alleen als je het openbare spoor van een video wilt; stilstaande foto’s en dia’s worden dan overgeslagen. Laat Auto aan als de lijst foto’s bevat. ']],
                                    'faq': [('Werken Stories of Highlights?',
                                             'Nee. De site logt niet in, dus die opent ze niet.'),
                                            ('En een heel profiel?',
@@ -4423,7 +4393,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                            'Kopieer het adres van een openbare video of fotodia. Een profiel- of '
                                            'collectielink haalt niet alles op.'),
                                           ('Maak een lijst',
-                                           'Tot 33 items op de gratis site. Je mag andere sites in dezelfde lijst '
+                                           'Tot 33 items op deze site. Je mag andere sites in dezelfde lijst '
                                            'zetten.'),
                                           ('Bewaar de ZIP',
                                            'Laat Auto staan of kies Video (MP4) of Audio (MP3), druk op '
@@ -4439,7 +4409,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                               'video als 192 kbps en slaat stilstaande dia’s over. Bij een lijst '
                                               'met foto’s laat je Auto aan.'],
                                              ['Limieten en wat afvalt',
-                                              'Gratis 33 links, 720p en ongeveer 10 minuten. Privévideo’s en '
+                                              '33 links, 720p en ongeveer 10 minuten. Privévideo’s en '
                                               'content die een account nodig heeft, vallen af. Een mislukte rij '
                                               'blijft zichtbaar; de rest gaat de ZIP in.']],
                                 'faq': [('Is het bestand altijd zonder watermerk?',
@@ -4454,7 +4424,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                          'Een playlistlink opent niet de hele lijst. Andere sites kun je '
                                          'toevoegen.',
                                  'h1': 'YouTube-downloader voor <span class="m">meerdere video’s tegelijk</span>',
-                                 'lead': 'Plak openbare YouTube-video’s en Shorts, tot 33 op de gratis site, en '
+                                 'lead': 'Plak openbare YouTube-video’s en Shorts, tot 33 op deze site, en '
                                          'download één ZIP. Een link naar een afspeellijst of kanaal loopt niet de '
                                          'hele collectie af. Hetzelfde hulpmiddel staat hierboven.',
                                  'crumb': 'YouTube-downloader',
@@ -4474,7 +4444,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                'dezelfde 720p-limiet op de korte zijde: een verticale Short is tot '
                                                '720×1280.'],
                                               ['MP4 of MP3',
-                                               'Auto of Video (MP4) bewaart de video. Audio (MP3) haalt het openbare spoor als 192 kbps. Gratis tot 720p en ongeveer 10 minuten.'],
+                                               'Auto of Video (MP4) bewaart de video. Audio (MP3) haalt het openbare spoor als 192 kbps. Tot 720p en ongeveer 10 minuten.'],
                                               ['Wat de site overslaat',
                                                'Privévideo’s, betaalde content en video’s met een '
                                                'leeftijdsbeperking die een Google-aanmelding vragen, worden '
@@ -4501,7 +4471,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              'Kopieer het adres van een openbare video of foto. Groeps- of '
                                              'privélinks die een aanmelding vragen, vallen af.'),
                                             ('Maak een lijst',
-                                             'Tot 33 items op de gratis site. Andere netwerken mogen in dezelfde '
+                                             'Tot 33 items op deze site. Andere netwerken mogen in dezelfde '
                                              'lijst.'),
                                             ('Download de ZIP',
                                              'Laat Auto staan, druk op “Downloaden” en bewaar het archief in de '
@@ -4516,7 +4486,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                 'account nodig hebben, opent de site niet, omdat ze niet inlogt. '
                                                 'Stories en Highlights ook niet.'],
                                                ['Bulk en limieten',
-                                                'Gratis 33 links, 720p en ongeveer 10 minuten. Geslaagde bestanden '
+                                                '33 links, 720p en ongeveer 10 minuten. Geslaagde bestanden '
                                                 'gaan naar één ZIP, samen met items van andere sites in dezelfde '
                                                 'lijst. Een mislukte rij blijft in failures.txt staan.']],
                                   'faq': [('Krijg ik SD en HD allebei?',
@@ -4539,7 +4509,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                             'Kopieer het adres van een openbare post met video of foto, van x.com '
                                             'of twitter.com.'),
                                            ('Zet de links in de lijst',
-                                            'Tot 33 op de gratis site. Andere sites mogen ernaast.'),
+                                            'Tot 33 op deze site. Andere sites mogen ernaast.'),
                                            ('Bewaar de ZIP',
                                             'Laat Auto staan en druk op “Downloaden”. Elk openbaar medium wordt '
                                             'een bestand.')],
@@ -4575,7 +4545,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                               'Kopieer het adres van een openbare pin, niet alleen het bord of '
                                               'profiel.'),
                                              ('Maak een lijst',
-                                              'Tot 33 pins op de gratis site, eventueel gemengd met andere sites.'),
+                                              'Tot 33 pins op deze site, eventueel gemengd met andere sites.'),
                                              ('Download de ZIP',
                                               'Laat Auto staan, druk op “Downloaden” en bewaar het archief.')],
                                    'sections': [['Pins, geen hele borden',
@@ -4587,7 +4557,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                  'video binnenkomen. Audio (MP3) is alleen zinvol bij een video '
                                                  'met een openbaar spoor.'],
                                                 ['Bulk en limieten',
-                                                 'Gratis 33 links tegelijk. Geslaagde bestanden komen in één ZIP, '
+                                                 '33 links tegelijk. Geslaagde bestanden komen in één ZIP, '
                                                  'ook als de lijst andere netwerken bevat. Een mislukte rij, '
                                                  'bijvoorbeeld een privé-pin, staat in failures.txt.']],
                                    'faq': [('Opent één bordlink alle pins?', 'Nee. Plak elke pin apart.'),
@@ -4607,7 +4577,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                            'Kopieer het adres van een openbare post met media, niet alleen de '
                                            'subreddit-startpagina.'),
                                           ('Zet de links in de lijst',
-                                           'Tot 33 op de gratis site. Andere netwerken mogen in dezelfde lijst.'),
+                                           'Tot 33 op deze site. Andere netwerken mogen in dezelfde lijst.'),
                                           ('Bewaar de ZIP',
                                            'Laat Auto staan en druk op “Downloaden”. Tekstposts zonder media '
                                            'mislukken bewust.')],
@@ -4621,7 +4591,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                               'lukt, komt in één ZIP.'],
                                              ['Wat afvalt',
                                               'Privé- of quarantaineposts die een account nodig hebben, opent de '
-                                              'site niet. Gratis 33 links, 720p en ongeveer 10 minuten voor video. '
+                                              'site niet. 33 links, 720p en ongeveer 10 minuten voor video. '
                                               'Mislukte rijen staan in failures.txt.']],
                                 'faq': [('Werkt een tekstpost?', 'Nee. Er moet openbare media in de post zitten.'),
                                         ('Een hele subreddit?', 'Nee. Plak elke post apart.'),
@@ -4641,7 +4611,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                'howto': [('Kopieer de openbare Vimeo-link',
                                           'Kopieer het adres van een video die zonder wachtwoord openbaar is.'),
                                          ('Maak een lijst',
-                                          'Tot 33 op de gratis site. Andere sites mogen ernaast.'),
+                                          'Tot 33 op deze site. Andere sites mogen ernaast.'),
                                          ('Kies MP4 of MP3',
                                           'Laat Auto of Video (MP4) staan, of kies Audio (MP3), en druk op '
                                           '“Downloaden”.')],
@@ -4650,7 +4620,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              'teamvideo’s en alles achter een wachtwoord vallen af. De reden staat '
                                              'in de rij.'],
                                             ['MP4 en MP3',
-                                             'Auto of Video (MP4) bewaart de video. Audio (MP3) haalt het openbare spoor als 192 kbps. Gratis tot 720p en ongeveer 10 minuten.'],
+                                             'Auto of Video (MP4) bewaart de video. Audio (MP3) haalt het openbare spoor als 192 kbps. Tot 720p en ongeveer 10 minuten.'],
                                             ['Bulk in één ZIP',
                                              'Tot 33 Vimeo-links, eventueel gemengd met YouTube of andere '
                                              'ondersteunde sites, vormen één taak. Ongeveer een uur na de ZIP '
@@ -4670,7 +4640,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                 'Kopieer het adres van een Dailymotion-video die zonder account '
                                                 'zichtbaar is.'),
                                                ('Zet de links in de lijst',
-                                                'Tot 33 op de gratis site, eventueel met andere netwerken.'),
+                                                'Tot 33 op deze site, eventueel met andere netwerken.'),
                                                ('Download de ZIP',
                                                 'Laat Auto of Video (MP4) staan, of kies Audio (MP3), en druk op '
                                                 '“Downloaden”.')],
@@ -4681,7 +4651,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                    'Privévideo’s en content die een Dailymotion-account nodig '
                                                    'heeft, vallen af, omdat de site niet inlogt.'],
                                                   ['Bulk en limieten',
-                                                   'Gratis 33 links en ongeveer 10 minuten. Een mislukte rij stopt '
+                                                   '33 links en ongeveer 10 minuten. Een mislukte rij stopt '
                                                    'de rest niet. Geslaagde bestanden, ook van andere sites in '
                                                    'dezelfde lijst, komen in één ZIP.']],
                                      'faq': [
@@ -4701,7 +4671,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                           'Kopieer het adres van een openbaar beeld, een video of een openbaar '
                                           'album.'),
                                          ('Maak een lijst',
-                                          'Tot 33 links op de gratis site. Andere sites mogen ernaast.'),
+                                          'Tot 33 links op deze site. Andere sites mogen ernaast.'),
                                          ('Download de ZIP',
                                           'Laat Auto staan en druk op “Downloaden”. Bij een album komen de '
                                           'openbare beelden als aparte bestanden.')],
