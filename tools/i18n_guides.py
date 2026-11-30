@@ -4250,4 +4250,236 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                            'serwisów.'),
                                           ('Czy Stories jest tu więcej niż gdzie indziej?',
                                            'Nie. Strona się nie loguje, więc Stories i Highlights odpadają.'),
-                                          ('Czy są reklamy?', 'Obecnie wyłączone.')]}}}
+                                          ('Czy są reklamy?', 'Obecnie wyłączone.')]}},
+ 'nl': {'/troubleshooting/': {'title': 'Problemen oplossen bij de bulk-downloader',
+                              'desc': 'Wat je doet bij een mislukte rij, een lege ZIP, een leeftijdsbeperking, een '
+                                      'wachtwoord of een bron die alleen 288p geeft.',
+                              'h1': 'Problemen oplossen',
+                              'lead': 'Als een rij mislukt, stopt de rest van de lijst meestal niet. Hier lees je '
+                                      'typische oorzaken en wat je opnieuw kunt plakken. Het hulpmiddel staat '
+                                      'hierboven, zodat je een korte lijst meteen kunt testen.',
+                              'crumb': 'Problemen oplossen',
+                              'tool': True,
+                              'sections': [['Lees de rij en failures.txt',
+                                            'De reden staat bij de mislukte rij en wordt ook in failures.txt in de '
+                                            'ZIP gezet. Geslaagde bestanden blijven in het archief. Kopieer alleen '
+                                            'de mislukte links naar een nieuwe lijst; plak niet de hele batch '
+                                            'opnieuw als het merendeel al is gelukt.'],
+                                           ['De site logt niet in',
+                                            'Privéposts, content alleen voor vrienden, bestanden met een '
+                                            'wachtwoord, Stories, Highlights en YouTube-video’s met een '
+                                            'leeftijdsbeperking die een Google-aanmelding vragen, vallen af. Geen '
+                                            'plan, ook Premium niet, opent die items. Controleer of de link zonder '
+                                            'account in een privévenster opent.'],
+                                           ['Collectielinks en uitzonderingen',
+                                            'Een afspeellijst, kanaal, bord, profiel of fotostream loopt de site '
+                                            'niet af. Plak elke itemlink. De enige collectie-uitzondering is een '
+                                            'openbaar Imgur-album: één bestand per openbare afbeelding. Wikimedia '
+                                            'levert alleen het huidige bestand, geen artikel of categorie.'],
+                                           ['Kwaliteit die tegenvällt',
+                                            'Gratis is de limiet 720p (korte zijde, dus 720×1280 bij een verticale '
+                                            'Short). Dailymotion is zonder aanmelding vaak alleen 288p; Premium '
+                                            'verzint geen scherpere bron. Als je Audio (MP3) koos, worden '
+                                            'stilstaande foto’s bewust overgeslagen: zet Auto aan voor beelden.']],
+                              'faq': [('De ZIP mist een paar bestanden.',
+                                       'Kijk in failures.txt. Die links kun je, als ze openbaar zijn, in een '
+                                       'nieuwe lijst plakken.'),
+                                      ('Een YouTube-link faalt meteen.',
+                                       'Vaak privé, verwijderd, of een leeftijdsbeperking die Google-aanmelding '
+                                       'vraagt. Die slaat de site over.'),
+                                      ('Ik plakte een afspeellijst.',
+                                       'Die wordt niet als collectie geopend. Plak elke videolink apart.'),
+                                      ('Dailymotion is onscherp.',
+                                       'Zonder aanmelding is de bron vaak 288p. Premium maakt daar geen 1080p '
+                                       'van.'),
+                                      ('MP3 en mijn foto’s zijn weg.',
+                                       'In de MP3-modus worden stilstaande beelden overgeslagen. Gebruik Auto.')]},
+        '/limits/': {'title': 'Limieten van de gratis site en van Premium',
+                     'desc': '33 of 100 links, 720p of 1080p, ongeveer 10 of 60 minuten, ongeveer 120 per uur, en '
+                             '500 Premium-links per kalendermaand (UTC).',
+                     'h1': 'Limieten',
+                     'lead': 'Hier staan de grenzen van de gratis site en van Premium, inclusief wat geen enkel '
+                             'plan opent. Het hulpmiddel hierboven werkt binnen de gratis limieten tot je bent '
+                             'aangemeld.',
+                     'crumb': 'Limieten',
+                     'tool': True,
+                     'sections': [['Gratis limieten',
+                                   '33 links per taak, video tot 720p (bij een verticale Short of Reel op de korte '
+                                   'zijde, 720×1280), ongeveer 10 minuten, en ongeveer 120 links per uur vanaf één '
+                                   'adres. Een account is niet nodig. Advertenties staan momenteel uit. Er is geen '
+                                   'apart maandelijks maximum op de gratis site; de batch- en uurlimieten blijven '
+                                   'gelden.'],
+                                  ['Premium-limieten',
+                                   'Premium kost 28 $ per maand of 120 $ per jaar. Je krijgt 100 links per taak, '
+                                   '1080p als de bron dat heeft, ongeveer 60 minuten, en voorrang: jouw batch gaat '
+                                   'voor op gratis batches. Een aangemeld account heeft 500 links per '
+                                   'kalendermaand (UTC). Daarna gelden tot de maandwissel de gratis limieten voor '
+                                   'aantal, duur en kwaliteit.'],
+                                  ['Wat nooit opengaat',
+                                   'Privéberichten, Stories, Highlights, wachtwoordbestanden en leeftijdsbeperkte '
+                                   'YouTube-items die een Google-aanmelding vragen, opent geen enkel plan. De site '
+                                   'logt niet in. Collectielinks (afspeellijst, bord, profiel, fotostream) worden '
+                                   'niet als geheel afgelopen, op een openbaar Imgur-album na.']],
+                     'faq': [('Telt een carrousel als één link?',
+                              'Ja, de post telt als één link, ook als er meerdere bestanden in de ZIP komen.'),
+                             ('Wat gebeurt er na 500 Premium-links?',
+                              'Tot het einde van die kalendermaand (UTC) gelden de gratis limieten.'),
+                             ('Is de uurlimiet per account?',
+                              'De gratis uurlimiet is ongeveer 120 links vanaf één adres. Premium-batches krijgen '
+                              'voorrang in de wachtrij.'),
+                             ('Geeft Premium altijd 1080p?',
+                              'Alleen als de openbare bron dat heeft. Bij Dailymotion is dat zonder aanmelding '
+                              'vaak 288p.')]},
+        '/faq/': {'title': 'Veelgestelde vragen over de bulk-downloader',
+                  'desc': 'Antwoorden over het aantal links, kwaliteit, MP3, Stories, afspeellijsten, de ZIP, en '
+                          'over gratis en Premium bij Bulk Media Downloader.',
+                  'h1': 'Veelgestelde vragen',
+                  'lead': 'Vragen die vaak binnenkomen bij het in bulk opslaan van openbare links. Met het '
+                          'hulpmiddel hieronder kun je meteen een lijst proberen. Prijzen staan op de '
+                          'prijzenpagina, mislukte rijen bij het oplossen van problemen.',
+                  'crumb': 'Veelgestelde vragen',
+                  'tool': True,
+                  'sections': [['Bulk en meerdere sites',
+                                'Je plakt tot 33 openbare links (100 met Premium) uit twaalf ondersteunde '
+                                'netwerken in één lijst en downloadt één ZIP in de browser. Dat is het verschil '
+                                'met een tool die telkens één link vraagt, of alleen TikTok opent.'],
+                               ['Account, prijzen en advertenties',
+                                'De gratis site heeft geen account nodig. Aanmelden is er voor de 500 '
+                                'Premium-links per kalendermaand. Premium kost 28 $ per maand of 120 $ per jaar. '
+                                'Advertenties staan momenteel uit.'],
+                               ['Wat we niet doen',
+                                'De site logt niet in, dus geen Stories, Highlights of privéposts. Een '
+                                'afspeellijst, bord of profiel wordt niet als collectie afgelopen, behalve een '
+                                'openbaar Imgur-album. We beweren niet dat we sneller zijn dan alle andere sites.'],
+                               ['Bestanden en privacy van de kopie',
+                                'De ZIP ontstaat in de browser. Ongeveer een uur nadat die klaar is, wordt de '
+                                'kopie op de server verwijderd. Mislukte links staan in failures.txt.']],
+                  'faq': [('Heb ik een account nodig?',
+                           'Gratis niet. Alleen voor de maandlimiet van 500 Premium-links meld je je aan met het '
+                           'e-mailadres van je betaling.'),
+                          ('Welke sites kan ik mengen?',
+                           'YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion, Imgur, '
+                           'Flickr en Wikimedia, in één ZIP.'),
+                          ('Stories of Highlights?', 'Nee. De site logt niet in.'),
+                          ('Wat is de MP3-kwaliteit?',
+                           '192 kbps van het openbare spoor. Stilstaande foto’s worden in die modus overgeslagen.'),
+                          ('Blijven mijn bestanden op de server?',
+                           'Ongeveer een uur na de ZIP wordt de serverkopie verwijderd.')]},
+        '/bulk-download-guide/': {'title': 'Handleiding: meerdere video’s tegelijk opslaan',
+                                  'desc': 'Zo maak je een lijst van tot 33 openbare links, kies je Auto, MP4 of '
+                                          'MP3, en download je één ZIP uit twaalf sites.',
+                                  'h1': 'Meerdere video’s tegelijk opslaan',
+                                  'lead': 'Deze handleiding legt het hulpmiddel hierboven uit: een lijst plakken, '
+                                          'een formaat kiezen en één ZIP in de browser bewaren. Het is een '
+                                          'bulk-downloader voor twaalf sites, geen tool voor één enkele link.',
+                                  'crumb': 'Handleiding bulk download',
+                                  'tool': True,
+                                  'sections': [['Een lijst maken',
+                                                'Kopieer adressen die iedereen kan openen. Druk op “+ Link '
+                                                'toevoegen” of plak meerdere links in één veld; ze worden over '
+                                                'rijen verdeeld, tot 33 op de gratis site. Een afspeellijst, bord '
+                                                'of profiel plak je niet als vervanging van de losse items, op een '
+                                                'openbaar Imgur-album na.'],
+                                               ['Formaat kiezen',
+                                                'Auto (video of foto’s) bewaart een video als MP4 en een foto als '
+                                                'afbeelding, inclusief dia’s in een carrousel of galerij. Video '
+                                                '(MP4) vraagt om video. Audio (MP3) haalt 192 kbps van het '
+                                                'openbare spoor en slaat stilstaande beelden over. Bij een '
+                                                'gemengde lijst met foto’s laat je Auto aan.'],
+                                               ['De ZIP en mislukte rijen',
+                                                'Na “Downloaden” blijft de pagina open terwijl de bestanden '
+                                                'binnenkomen. De ZIP wordt in de browser gemaakt. Een mislukte rij '
+                                                'stopt de rest niet; de reden staat in de rij en in failures.txt. '
+                                                'Ongeveer een uur later verdwijnt de serverkopie.'],
+                                               ['Limieten in het kort',
+                                                'Gratis 720p, ongeveer 10 minuten, ongeveer 120 links per uur '
+                                                'vanaf één adres. Premium (28 $ per maand of 120 $ per jaar) '
+                                                'verhoogt dat naar 100 links, 1080p als de bron het heeft, '
+                                                'ongeveer 60 minuten en voorrang, plus 500 links per kalendermaand '
+                                                'na aanmelden.']],
+                                  'faq': [('Kan ik sites mengen in één taak?',
+                                           'Ja. Dat is juist het punt: één ZIP.'),
+                                          ('Moet ik een account maken?', 'Niet voor de gratis site.'),
+                                          ('Wat als één link faalt?',
+                                           'De rest loopt door. Die ene link kun je later opnieuw plakken.'),
+                                          ('Waarom is mijn MP3-lijst zonder foto’s?',
+                                           'Omdat Audio (MP3) stilstaande beelden overslaat. Gebruik Auto.')]},
+        '/supported-sites/': {'title': 'Ondersteunde sites van de bulk-downloader',
+                              'desc': 'Twaalf netwerken in één lijst: YouTube, Instagram, TikTok, Facebook, X, '
+                                      'Pinterest, Reddit, Vimeo, Dailymotion, Imgur, Flickr en Wikimedia.',
+                              'h1': 'Ondersteunde sites',
+                              'lead': 'Bulk Media Downloader opent openbare links van de twaalf sites hieronder en '
+                                      'zet geslaagde bestanden in één ZIP. Hetzelfde hulpmiddel staat op elke '
+                                      'downloaderpagina, inclusief hierboven.',
+                              'crumb': 'Ondersteunde sites',
+                              'tool': True,
+                              'sections': [['De twaalf netwerken',
+                                            'YouTube (video’s en Shorts, geen hele afspeellijst), Instagram '
+                                            '(Reels, video’s, foto’s, carrousels; geen Stories of Highlights), '
+                                            'TikTok (video’s en dia’s; vaak zonder watermerk als er een '
+                                            'afspeelbestand is), Facebook (één best videobestand, HD als het er '
+                                            'is), X (x.com en twitter.com), Pinterest (pins, geen heel bord), '
+                                            'Reddit (media, geen platte tekst), Vimeo (geen wachtwoord), '
+                                            'Dailymotion (zonder aanmelding vaak 288p), Imgur (een openbaar album '
+                                            'geeft een bestand per foto), Flickr (losse foto’s, geen fotostream) '
+                                            'en Wikimedia (alleen het huidige bestand).'],
+                                           ['Wat voor alle sites geldt',
+                                            'Alleen wat zonder aanmelding openbaar is. Collecties worden niet '
+                                            'afgelopen, op een openbaar Imgur-album na. Gratis 33 links, 720p en '
+                                            'ongeveer 10 minuten; Premium verhoogt die limieten maar verzint geen '
+                                            'scherpere bron dan het openbare bestand.'],
+                                           ['Sites die we niet claimen',
+                                            'Deze pagina is geen lijst van elke denkbare dienst. Als een netwerk '
+                                            'hier niet staat, behandelt de site die link niet als ondersteund. We '
+                                            'voegen geen login-flows toe voor privécontent.']],
+                              'faq': [('Kan ik ze in één lijst mengen?', 'Ja. Eén ZIP.'),
+                                      ('Waarom staat site X er niet bij?',
+                                       'Dan is die niet ondersteund. Plak alleen links van de twaalf hierboven.'),
+                                      ('Imgur-albums dan?',
+                                       'Een openbaar album is de uitzondering: één bestand per openbare '
+                                       'afbeelding.'),
+                                      ('Wikimedia-categorieën?', 'Nee. Alleen de huidige bestandspagina.')]},
+        '/compare-downloaders/': {'title': 'Bulk-downloader vergeleken met andere sites',
+                                  'desc': 'Wat anders is: twaalf netwerken en meerdere links in één ZIP. We '
+                                          'beweren niet dat we sneller zijn dan alle andere sites.',
+                                  'h1': 'Vergelijking met andere downloaders',
+                                  'lead': 'Veel bekende downloaders zijn gemaakt voor één netwerk, vaak alleen '
+                                          'TikTok, en voor één link tegelijk. Bulk Media Downloader is een '
+                                          'bulk-tool voor twaalf sites. We beweren niet dat we sneller zijn dan '
+                                          'alle andere sites.',
+                                  'crumb': 'Vergelijking',
+                                  'tool': True,
+                                  'sections': [['Wat je hier wél in één taak doet',
+                                                'Je plakt openbare links van YouTube, Instagram, TikTok, Facebook, '
+                                                'X, Pinterest, Reddit, Vimeo, Dailymotion, Imgur, Flickr en '
+                                                'Wikimedia in één lijst, tot 33 gratis of 100 met Premium, en je '
+                                                'bewaart geslaagde MP4-, MP3- en fotobestanden in één ZIP in de '
+                                                'browser. Een mislukte rij gaat naar failures.txt en stopt de rest '
+                                                'niet.'],
+                                               ['Waar we niet omheen praten',
+                                                'De site logt niet in. Stories, Highlights, privéposts en '
+                                                'leeftijdsbeperkte YouTube-video’s die een Google-aanmelding '
+                                                'vragen, ontbreken hier bewust. Gratis kwaliteit is 720p en '
+                                                'ongeveer 10 minuten. Dailymotion is zonder aanmelding vaak 288p, '
+                                                'ook met Premium als dat de openbare bron is. Een playlist, bord '
+                                                'of profiel wordt niet als collectie afgelopen, op een openbaar '
+                                                'Imgur-album na.'],
+                                               ['Snelheid en eerlijke vergelijking',
+                                                'Wachttijd hangt af van de bron, de lengte van de bestanden, de '
+                                                'wachtrij en je verbinding. We publiceren geen verzonnen scores '
+                                                'tegen genoemde concurrenten en we zeggen niet dat deze site '
+                                                'altijd de snelste is. Het verschil dat we wél hard maken, is de '
+                                                'combinatie van meerdere netwerken en één bulk-ZIP.'],
+                                               ['Prijs en advertenties',
+                                                'De gratis site heeft geen account nodig. Premium is 28 $ per '
+                                                'maand of 120 $ per jaar, met 1080p als de bron het heeft, '
+                                                'ongeveer 60 minuten, voorrang en 500 links per kalendermaand na '
+                                                'aanmelden. Advertenties staan momenteel uit.']],
+                                  'faq': [('Zijn jullie sneller dan elke andere site?',
+                                           'Dat beweren we niet. Het verschil is bulk plus meerdere netwerken in '
+                                           'één ZIP.'),
+                                          ('Is dit alleen een TikTok-site?',
+                                           'Nee. TikTok is één van twaalf ondersteunde netwerken.'),
+                                          ('Krijg ik privécontent als ik betaal?',
+                                           'Nee. Geen enkel plan logt in of opent Stories en Highlights.'),
+                                          ('Waar staan de limieten?', 'Op de pagina Limieten en bij Prijzen.')]}}}

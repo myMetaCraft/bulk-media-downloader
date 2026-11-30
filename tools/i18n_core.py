@@ -739,4 +739,146 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
                                'liczby, czasu i jakości.'),
                               ('Czy Dailymotion będzie w 1080p?',
                                'Nie. Bez logowania źródło często daje tylko 288p, a Premium nie tworzy '
-                               'ostrzejszego pliku niż ten publiczny.')]}}}
+                               'ostrzejszego pliku niż ten publiczny.')]}},
+ 'nl': {'/': {'title': 'Bulk-downloader voor meerdere video’s tegelijk',
+              'desc': 'Bewaar openbare video’s en foto’s van 12 sites, zoals YouTube, Instagram en TikTok. Plak '
+                      'tot 33 links en download een ZIP. Een account is niet nodig.',
+              'h1': 'Bulk-downloader om meerdere video’s tegelijk op te slaan',
+              'lead': 'Bulk Media Downloader slaat openbare video’s en foto’s op. Links van YouTube, Instagram, '
+                      'TikTok, Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion, Imgur, Flickr en Wikimedia plak '
+                      'je in één lijst en je downloadt de ZIP in de browser. De site logt niet in.',
+              'free_note': 'Op de gratis site is een video maximaal 720p en ongeveer 10 minuten. Foto’s worden als '
+                           'afbeelding opgeslagen. Premium verhoogt die limieten. Zie {pricing}.',
+              'pricing_word': 'prijzen',
+              'how_h': 'Zo sla je meerdere video’s tegelijk op',
+              'tool': True,
+              'howto': [('Kopieer een openbare link',
+                         'Kopieer uit Delen een adres dat iedereen kan openen. Een link naar een afspeellijst, '
+                         'bord of profiel haalt niet de hele collectie op.'),
+                        ('Maak een lijst',
+                         'Druk op “+ Link toevoegen” of plak meerdere adressen in één veld. Op de gratis site zijn '
+                         'dat maximaal 33 items.'),
+                        ('Kies een formaat en download',
+                         'Laat “Auto (video of foto’s)” staan, of kies Video (MP4) of Audio (MP3), druk daarna op '
+                         '“Downloaden” en bewaar de ZIP.')],
+              'sections': [['Het verschil is bulk en meerdere sites',
+                            'Een downloader voor één link laat je plakken, opslaan en daarna terugkomen voor de '
+                            'volgende. Hier is de lijst één taak. Geslaagde MP4-, MP3- en fotobestanden komen in '
+                            'één ZIP, een mislukte rij gaat naar failures.txt, en de rest loopt gewoon door. '
+                            'Ongeveer een uur nadat de ZIP klaar is, wordt de kopie op de server verwijderd.'],
+                           ['Wat je op de gratis site kunt',
+                            '33 links tegelijk, een video tot 720p (bij een verticale Short of Reel geldt de '
+                            'limiet op de korte zijde, 720×1280), ongeveer 10 minuten, en ongeveer 120 links per '
+                            'uur vanaf één adres. Een account is niet nodig. Advertenties staan momenteel uit. '
+                            'Premium kost 28 $ per maand of 120 $ per jaar: 100 links tegelijk, 1080p, ongeveer 60 '
+                            'minuten, voorrang in de wachtrij, en een aangemeld account heeft 500 links per '
+                            'kalendermaand (UTC); daarna gelden tot de maandwissel de gratis limieten.'],
+                           ['Wat de site niet opent, omdat ze niet inlogt',
+                            'Privéberichten, content alleen voor vrienden, bestanden met een wachtwoord, '
+                            'YouTube-video’s met een leeftijdsbeperking die een Google-aanmelding vragen, Stories '
+                            'en Highlights vallen af. Een link naar een afspeellijst, kanaal, bord, profiel of '
+                            'fotostream loopt niet de hele collectie af. De uitzondering is een openbaar '
+                            'Imgur-album: één bestand per openbare afbeelding. Bij Wikimedia is het alleen het '
+                            'huidige bestand, zonder oude versies, artikelen of hele categorieën.'],
+                           ['Formaat, kwaliteit en audio',
+                            'Auto (video of foto’s) bewaart een video als MP4 en een foto als afbeelding. Een '
+                            'carrousel of galerij geeft een bestand per openbare dia. Audio (MP3) haalt het '
+                            'openbare spoor als 192 kbps en slaat stilstaande foto’s over. Bij een lijst met '
+                            'foto’s laat je Auto aan. Je kunt ook 480p of 360p kiezen, zodat het bestand kleiner '
+                            'is dan de gratis 720p.']],
+              'plats': {'youtube': 'Video’s en Shorts als MP4 (tot 720p) of MP3. Een hele afspeellijst loopt de '
+                                   'site niet af.',
+                        'instagram': 'Openbare Reels, video’s, foto’s en carrousels. Stories en Highlights worden '
+                                     'niet ondersteund.',
+                        'tiktok': 'Openbare video’s en dia’s. Als er een afspeelbestand is, vaak zonder watermerk.',
+                        'facebook': 'Een openbare video wordt één best bestand (HD als het er is). Privé- en '
+                                    'groepscontent valt af.',
+                        'x': 'Video’s en foto’s uit openbare posts. Zowel x.com als twitter.com werkt.',
+                        'pinterest': 'Afbeeldingen, carrousels en video’s van openbare pins. Een heel bord loopt '
+                                     'de site niet af.',
+                        'reddit': 'Openbare video’s, afbeeldingen en galerijen. Alleen tekst levert geen bestand '
+                                  'op.',
+                        'vimeo': 'Openbare video’s als MP4 of MP3. Video’s met een wachtwoord vallen af.',
+                        'dailymotion': 'Openbare video’s. Zonder aanmelding is het vaak alleen 288p, en Premium '
+                                       'verzint geen scherpere bron.',
+                        'wikimedia': 'Alleen het huidige bestand van Commons of Wikipedia. Oude versies en '
+                                     'categorieën vallen af.',
+                        'imgur': 'Openbare afbeeldingen, video’s en albums. Een openbaar album geeft een bestand '
+                                 'per foto.',
+                        'flickr': 'Losse openbare foto’s. Een fotostream of heel album loopt de site niet af.'},
+              'platforms_h': 'Ondersteunde sites',
+              'platforms_p': 'In dezelfde lijst kun je openbare links van de sites hieronder plakken. Op de pagina '
+                             'van elke downloader staat hetzelfde hulpmiddel.',
+              'open_label': 'Open',
+              'related_h': 'Gerelateerde pagina’s',
+              'more_guides': 'Handleidingen',
+              'faq': [('Heb ik een account nodig?',
+                       'Op de gratis site niet. Je meldt je alleen aan met het e-mailadres van je betaling als je '
+                       'de 500 Premium-links per maand gebruikt.'),
+                      ('Hoeveel links tegelijk?', 'Gratis 33, bij Premium 100.'),
+                      ('Welke sites kan ik mengen?', 'De 12 hierboven. Ze komen in één ZIP.'),
+                      ('En Stories of Highlights?', 'Nee. De site logt niet in, dus die ondersteunt ze niet.'),
+                      ('Wat is de MP3-kwaliteit?', '192 kbps van het openbare spoor.'),
+                      ('Zijn er advertenties?', 'Die staan momenteel uit.'),
+                      ('Wat gebeurt er met een mislukte rij?',
+                       'De reden staat in de rij en in failures.txt. Geslaagde bestanden blijven in de ZIP, en '
+                       'mislukte links kun je in een nieuwe lijst plakken.'),
+                      ('Blijven bestanden op de server staan?',
+                       'Ongeveer een uur nadat de ZIP klaar is, wordt de serverkopie verwijderd. De ZIP zelf '
+                       'ontstaat in de browser.'),
+                      ('Een afspeellijst met één link?',
+                       'Nee. Plak de link van elke video die je nodig hebt. De uitzondering is een openbaar '
+                       'Imgur-album.')]},
+        '/pricing/': {'title': 'Prijzen: gratis of Premium 28 $ per maand',
+                      'desc': 'De downloader is gratis. Premium: 28 $ per maand of 120 $ per jaar, 100 links, '
+                              '1080p, ca. 60 min, voorrang en 500 links per maand na aanmelden.',
+                      'h1': 'Prijzen',
+                      'crumb': 'Prijzen',
+                      'lead': 'De downloader is gratis. Premium is bedoeld voor snellere batches, hogere kwaliteit '
+                              'en meer links in één lijst. De prijs is 28 $ per maand of 120 $ per jaar. Beide '
+                              'aangemelde plannen omvatten 500 links per kalendermaand (UTC); daarna gelden tot de '
+                              'maandwissel de gratis limieten.',
+                      'free_h': 'Gratis',
+                      'prem_m_h': 'Premium per maand',
+                      'prem_y_h': 'Premium per jaar',
+                      'save': 'Je bespaart 64%',
+                      'per_month': '/ maand',
+                      'per_year': '/ jaar',
+                      'yearly_note': 'Dat is 10 $ per maand bij één jaarlijkse betaling. 28 $ elke maand zou 336 $ '
+                                     'per jaar zijn.',
+                      'free_items': ['33 links tegelijk',
+                                     'Video tot 720p',
+                                     'Video ongeveer 10 minuten',
+                                     'Foto’s en carrousels in Auto',
+                                     'Geen account nodig'],
+                      'monthly_items': ['500 links per kalendermaand',
+                                        '100 links tegelijk',
+                                        'Video tot 1080p',
+                                        'Video ongeveer 60 minuten',
+                                        'Jouw batch gaat voor op gratis batches'],
+                      'yearly_items': ['500 links per kalendermaand',
+                                       '100 links tegelijk, 1080p, ongeveer 60 minuten',
+                                       'Jouw batch gaat voor op gratis batches'],
+                      'free_cta': 'Open de gratis downloader',
+                      'coming': 'Binnenkort',
+                      'already_h': 'Heb je al een abonnement?',
+                      'already_p': 'Gebruik <a href="/login/">aanmelden</a> met het e-mailadres van je betaling. '
+                                   'Deze browser houdt de sessie bij. De knoppen hierboven tonen “Binnenkort” tot '
+                                   'de server een Stripe-sleutel heeft. Zie de <a '
+                                   'href="/refund/">terugbetalingsvoorwaarden</a>.',
+                      'faq': [('Is de gratis versie genoeg?',
+                               'Ja. 33 links, 720p, ongeveer 10 minuten en ongeveer 120 links per uur, zonder '
+                               'account.'),
+                              ('Wat verandert Premium?',
+                               '100 links tegelijk, 1080p (als de bron dat heeft), ongeveer 60 minuten, voorrang, '
+                               'en een aangemeld account heeft 500 links per kalendermaand (UTC). Privéberichten '
+                               'en Stories opent geen enkel plan.'),
+                              ('Wat kost het jaarplan?',
+                               '120 $ per jaar. Dat is 10 $ per maand, 64% minder dan 336 $ bij 28 $ gedurende 12 '
+                               'maanden.'),
+                              ('Wat gebeurt er na 500 links?',
+                               'Tot het einde van die kalendermaand (UTC) gelden de gratis limieten voor aantal, '
+                               'duur en kwaliteit.'),
+                              ('Wordt Dailymotion dan 1080p?',
+                               'Nee. Zonder aanmelding geeft de bron vaak alleen 288p, en Premium maakt geen '
+                               'scherper bestand dan dat openbare bestand.')]}}}

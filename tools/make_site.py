@@ -832,7 +832,7 @@ LOCALE_META = {
     'ja': {'name': '日本語', 'og': 'ja_JP', 'dir': 'ltr'},
     'ko': {'name': '한국어', 'og': 'ko_KR', 'dir': 'ltr'},
     'pl': {'name': 'Polski', 'og': 'pl_PL', 'dir': 'ltr'},
-    # nl is added once its pages exist.
+    'nl': {'name': 'Nederlands', 'og': 'nl_NL', 'dir': 'ltr'},
 }
 
 
