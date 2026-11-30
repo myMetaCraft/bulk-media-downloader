@@ -64,8 +64,13 @@ a{color:var(--cobalt);text-underline-offset:3px}
 .langs a:hover{color:var(--ink)}
 .langs a[aria-current="true"]{color:var(--ink);font-weight:650;background:#fff;border:1px solid var(--line)}
 html[dir="rtl"] .top nav{margin-left:0;margin-right:auto}
-html[dir="rtl"] .langs{flex-direction:row-reverse}
+html[dir="rtl"] .langs{flex-direction:row;direction:rtl}
 html[dir="rtl"] .langs span{margin-right:0;margin-left:6px}
+html[dir="rtl"]{text-align:right}
+html[dir="rtl"] table.limits th,html[dir="rtl"] table.limits td{text-align:right}
+html[dir="rtl"] ol.steps,html[dir="rtl"] .prose,html[dir="rtl"] .lead,html[dir="rtl"] .hero,html[dir="rtl"] .crumbs,html[dir="rtl"] footer,html[dir="rtl"] .end,html[dir="rtl"] .note,html[dir="rtl"] .small,html[dir="rtl"] .faq,html[dir="rtl"] caption{text-align:right}
+html[dir="rtl"] .plans,html[dir="rtl"] .platforms,html[dir="rtl"] ul.related,html[dir="rtl"] footer nav{direction:rtl}
+html[dir="rtl"] .tool input,html[dir="rtl"] .tool textarea,html[dir="rtl"] .tool select{text-align:right}
 .link-icon{width:32px;height:32px;border-radius:8px}
 @media(max-width:700px){.top{flex-wrap:wrap}.top nav{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap;gap:16px;font-size:14px;white-space:nowrap;padding-bottom:4px}}
 h1,h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.15;letter-spacing:-.015em}
@@ -197,8 +202,8 @@ html.no-ads .ad-slot{display:none !important}
 <section class="end"><h2 data-i18n="end_h_plain">Paste the links. Get the files.</h2><a class="btn" data-i18n="end_btn" href="/es/">Open the downloader</a></section>
 </main>
 <footer>
-<nav><a href="/es/" data-i18n="nav_home">Home</a><a href="/es/youtube-downloader/" data-i18n="nav_yt">YouTube</a><a href="/es/instagram-downloader/" data-i18n="nav_ig">Instagram</a><a href="/es/tiktok-downloader/" data-i18n="nav_tt">TikTok</a><a href="/es/facebook-downloader/" data-i18n="nav_fb">Facebook</a><a href="/es/pricing/">Precios</a><a href="/es/instagram-downloader/">Instagram</a><a href="/es/tiktok-downloader/">TikTok</a><a href="/es/youtube-downloader/">YouTube</a><a href="/es/twitter-downloader/">X</a><a href="/pinterest-downloader/">Pinterest</a><a href="/imgur-downloader/">Imgur</a><a href="/flickr-downloader/">Flickr</a><a href="/wikimedia-downloader/">Wikimedia</a><a href="/privacy/" data-i18n="nav_privacy">Privacy</a><a href="/terms/" data-i18n="nav_terms">Terms</a><a href="/refund/">Refunds</a><a href="/troubleshooting/">Help</a><button type="button" class="text-link" id="cookie-settings" data-i18n="cookie_settings">Cookie settings</button></nav>
-<p data-i18n="footer_note">Download only what you created or have permission to use. Bulk Media Downloader is not affiliated with Instagram, Meta, TikTok, YouTube, X or Facebook; their names are used only to say which links the site reads.</p>
+<nav><a href="/es/" data-i18n="nav_home">Home</a><a href="/es/youtube-downloader/" data-i18n="nav_yt">YouTube</a><a href="/es/instagram-downloader/" data-i18n="nav_ig">Instagram</a><a href="/es/tiktok-downloader/" data-i18n="nav_tt">TikTok</a><a href="/es/facebook-downloader/" data-i18n="nav_fb">Facebook</a><a href="/es/pricing/">Precios</a><a href="/es/instagram-downloader/">Instagram</a><a href="/es/tiktok-downloader/">TikTok</a><a href="/es/youtube-downloader/">YouTube</a><a href="/es/twitter-downloader/">X</a><a href="/es/pinterest-downloader/">Pinterest</a><a href="/es/imgur-downloader/">Imgur</a><a href="/es/flickr-downloader/">Flickr</a><a href="/es/wikimedia-downloader/">Wikimedia</a><a href="/privacy/" data-i18n="nav_privacy">Privacy</a><a href="/terms/" data-i18n="nav_terms">Terms</a><a href="/refund/">Refunds</a><a href="/troubleshooting/">Help</a><button type="button" class="text-link" id="cookie-settings" data-i18n="cookie_settings">Cookie settings</button></nav>
+<p data-i18n="footer_note">Descargue solo lo que haya creado o tenga permiso para usar. Bulk Media Downloader no está afiliado a Instagram, Meta, TikTok, YouTube, X, Facebook, Pinterest ni Reddit; sus nombres solo indican qué enlaces lee el sitio.</p>
 </footer>
 </div>
 <div id="consent" class="consent" hidden>

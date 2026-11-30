@@ -31,8 +31,13 @@ a{color:var(--cobalt);text-underline-offset:3px}
 .langs a:hover{color:var(--ink)}
 .langs a[aria-current="true"]{color:var(--ink);font-weight:650;background:#fff;border:1px solid var(--line)}
 html[dir="rtl"] .top nav{margin-left:0;margin-right:auto}
-html[dir="rtl"] .langs{flex-direction:row-reverse}
+html[dir="rtl"] .langs{flex-direction:row;direction:rtl}
 html[dir="rtl"] .langs span{margin-right:0;margin-left:6px}
+html[dir="rtl"]{text-align:right}
+html[dir="rtl"] table.limits th,html[dir="rtl"] table.limits td{text-align:right}
+html[dir="rtl"] ol.steps,html[dir="rtl"] .prose,html[dir="rtl"] .lead,html[dir="rtl"] .hero,html[dir="rtl"] .crumbs,html[dir="rtl"] footer,html[dir="rtl"] .end,html[dir="rtl"] .note,html[dir="rtl"] .small,html[dir="rtl"] .faq,html[dir="rtl"] caption{text-align:right}
+html[dir="rtl"] .plans,html[dir="rtl"] .platforms,html[dir="rtl"] ul.related,html[dir="rtl"] footer nav{direction:rtl}
+html[dir="rtl"] .tool input,html[dir="rtl"] .tool textarea,html[dir="rtl"] .tool select{text-align:right}
 .link-icon{width:32px;height:32px;border-radius:8px}
 @media(max-width:700px){.top{flex-wrap:wrap}.top nav{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap;gap:16px;font-size:14px;white-space:nowrap;padding-bottom:4px}}
 h1,h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.15;letter-spacing:-.015em}
@@ -821,6 +826,7 @@ LOCALE_META = {
     'it': {'name': 'Italiano', 'og': 'it_IT', 'dir': 'ltr'},
     'tr': {'name': 'Türkçe', 'og': 'tr_TR', 'dir': 'ltr'},
     'ru': {'name': 'Русский', 'og': 'ru_RU', 'dir': 'ltr'},
+    # hi, vi, ar, ja, ko, pl, nl are added in wave 2 PR B, once their pages exist.
 }
 
 
@@ -833,7 +839,10 @@ def locale_url(lang, english_slug):
 def language_switcher(current_lang, english_slug, alternates):
     items = []
     codes = []
-    if alternates:
+    # en-only (plus x-default) means no translations yet: list shipped languages
+    # and send each missing one to its locale home so legal pages do not 404.
+    has_translations = any(c in LOCALE_META and c != 'en' for c in (alternates or {}))
+    if has_translations:
         codes = [c for c in LOCALE_META if c in alternates]
         if 'en' not in codes:
             codes = ['en'] + codes
@@ -930,7 +939,11 @@ def render(slug, p):
     dir_attr = f' dir="{meta["dir"]}"' if meta.get('dir') == 'rtl' else ''
     ads_tag = '<script src="/ads.js"></script>' if (ADS_ENABLED and p.get('tool')) else ''
     checkout_tag = '<script src="/checkout.js"></script>' if slug.endswith('/pricing/') or slug.endswith('/thanks/') else ''
-    pricing_href = f'{prefix}/pricing/'
+    def loc_href(slug):
+        candidate = f'{prefix}{slug}' if prefix else slug
+        return candidate if candidate in PAGES else slug
+    pricing_href = loc_href('/pricing/')
+    footer_note = (STRINGS.get(lang) or STRINGS['en']).get('footer_note') or STRINGS['en']['footer_note']
     sign_in = 'Sign in' if lang == 'en' else (STRINGS.get(lang, {}).get('nav_signin') or 'Sign in')
     pricing_label = 'Pricing' if lang == 'en' else (STRINGS.get(lang, {}).get('nav_pricing') or 'Pricing')
     return f"""<!doctype html>
@@ -976,8 +989,8 @@ def render(slug, p):
 <section class="end"><h2 data-i18n="{end_key}">{end_fallback}</h2><a class="btn" data-i18n="end_btn" href="{home}">Open the downloader</a></section>
 </main>
 <footer>
-<nav><a href="{home}" data-i18n="nav_home">Home</a>{nav}<a href="{pricing_href}">{esc(pricing_label)}</a><a href="{prefix}/instagram-downloader/">Instagram</a><a href="{prefix}/tiktok-downloader/">TikTok</a><a href="{prefix}/youtube-downloader/">YouTube</a><a href="{prefix}/twitter-downloader/">X</a><a href="/pinterest-downloader/">Pinterest</a><a href="/imgur-downloader/">Imgur</a><a href="/flickr-downloader/">Flickr</a><a href="/wikimedia-downloader/">Wikimedia</a><a href="/privacy/" data-i18n="nav_privacy">Privacy</a><a href="/terms/" data-i18n="nav_terms">Terms</a><a href="/refund/">Refunds</a><a href="/troubleshooting/">Help</a><button type="button" class="text-link" id="cookie-settings" data-i18n="cookie_settings">Cookie settings</button></nav>
-<p data-i18n="footer_note">Download only what you created or have permission to use. {NAME} is not affiliated with Instagram, Meta, TikTok, YouTube, X or Facebook; their names are used only to say which links the site reads.</p>
+<nav><a href="{home}" data-i18n="nav_home">Home</a>{nav}<a href="{pricing_href}">{esc(pricing_label)}</a><a href="{loc_href('/instagram-downloader/')}">Instagram</a><a href="{loc_href('/tiktok-downloader/')}">TikTok</a><a href="{loc_href('/youtube-downloader/')}">YouTube</a><a href="{loc_href('/twitter-downloader/')}">X</a><a href="{loc_href('/pinterest-downloader/')}">Pinterest</a><a href="{loc_href('/imgur-downloader/')}">Imgur</a><a href="{loc_href('/flickr-downloader/')}">Flickr</a><a href="{loc_href('/wikimedia-downloader/')}">Wikimedia</a><a href="/privacy/" data-i18n="nav_privacy">Privacy</a><a href="/terms/" data-i18n="nav_terms">Terms</a><a href="/refund/">Refunds</a><a href="{loc_href('/troubleshooting/')}">Help</a><button type="button" class="text-link" id="cookie-settings" data-i18n="cookie_settings">Cookie settings</button></nav>
+<p data-i18n="footer_note">{esc(footer_note)}</p>
 </footer>
 </div>
 {consent_banner()}
@@ -1838,6 +1851,54 @@ def _check_meta_lengths():
         raise SystemExit('Title/description length errors (title<=60, desc<=155):\n' + '\n'.join(errors))
 
 
+
+def write_sitemaps():
+    """Write a sitemap index plus one urlset per locale (and English)."""
+    groups = {}
+    # Rebuild entries grouped by page language, keeping hreflang links.
+    for slug, p in PAGES.items():
+        if 'noindex' in (p.get('robots') or ''):
+            continue
+        lang = p.get('lang') or 'en'
+        loc = DOMAIN + slug
+        alts = p.get('alternates') or {}
+        links = ''
+        if alts:
+            links = ''.join(
+                f'<xhtml:link rel="alternate" hreflang="{html.escape(code, quote=True)}" href="{html.escape(href, quote=True)}"/>'
+                for code, href in alts.items()
+            )
+        groups.setdefault(lang, []).append(
+            f'<url><loc>{loc}</loc><lastmod>{TODAY}</lastmod>{links}</url>'
+        )
+    order = ['en'] + [c for c in LOCALE_META if c != 'en']
+    for lang in groups:
+        if lang not in order:
+            order.append(lang)
+    header = (
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        'xmlns:xhtml="http://www.w3.org/1999/xhtml">'
+    )
+    index_parts = []
+    for lang in order:
+        if lang not in groups:
+            continue
+        name = f'sitemap-{lang}.xml'
+        with open(os.path.join(SITE, name), 'w', encoding='utf-8') as f:
+            f.write(header + ''.join(groups[lang]) + '</urlset>\n')
+        index_parts.append(
+            f'<sitemap><loc>{DOMAIN}/{name}</loc><lastmod>{TODAY}</lastmod></sitemap>'
+        )
+    with open(os.path.join(SITE, 'sitemap.xml'), 'w', encoding='utf-8') as f:
+        f.write(
+            '<?xml version="1.0" encoding="UTF-8"?>'
+            '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+            + ''.join(index_parts)
+            + '</sitemapindex>\n'
+        )
+
+
 def write():
     _faq_page()
     _howto_pages()
@@ -1853,14 +1914,7 @@ def write():
         os.makedirs(folder, exist_ok=True)
         with open(os.path.join(folder, 'index.html'), 'w', encoding='utf-8') as f:
             f.write(render(slug, p))
-    urls = ''.join(sitemap_indexable())
-    with open(os.path.join(SITE, 'sitemap.xml'), 'w') as f:
-        f.write(
-            '<?xml version="1.0" encoding="UTF-8"?>'
-            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
-            'xmlns:xhtml="http://www.w3.org/1999/xhtml">'
-            f'{urls}</urlset>\n'
-        )
+    write_sitemaps()
     bots = (
         'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'ClaudeBot', 'Claude-Web',
         'anthropic-ai', 'Google-Extended', 'Applebot-Extended', 'Bingbot', 'CCBot',

@@ -56,8 +56,13 @@ a{color:var(--cobalt);text-underline-offset:3px}
 .langs a:hover{color:var(--ink)}
 .langs a[aria-current="true"]{color:var(--ink);font-weight:650;background:#fff;border:1px solid var(--line)}
 html[dir="rtl"] .top nav{margin-left:0;margin-right:auto}
-html[dir="rtl"] .langs{flex-direction:row-reverse}
+html[dir="rtl"] .langs{flex-direction:row;direction:rtl}
 html[dir="rtl"] .langs span{margin-right:0;margin-left:6px}
+html[dir="rtl"]{text-align:right}
+html[dir="rtl"] table.limits th,html[dir="rtl"] table.limits td{text-align:right}
+html[dir="rtl"] ol.steps,html[dir="rtl"] .prose,html[dir="rtl"] .lead,html[dir="rtl"] .hero,html[dir="rtl"] .crumbs,html[dir="rtl"] footer,html[dir="rtl"] .end,html[dir="rtl"] .note,html[dir="rtl"] .small,html[dir="rtl"] .faq,html[dir="rtl"] caption{text-align:right}
+html[dir="rtl"] .plans,html[dir="rtl"] .platforms,html[dir="rtl"] ul.related,html[dir="rtl"] footer nav{direction:rtl}
+html[dir="rtl"] .tool input,html[dir="rtl"] .tool textarea,html[dir="rtl"] .tool select{text-align:right}
 .link-icon{width:32px;height:32px;border-radius:8px}
 @media(max-width:700px){.top{flex-wrap:wrap}.top nav{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap;gap:16px;font-size:14px;white-space:nowrap;padding-bottom:4px}}
 h1,h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.15;letter-spacing:-.015em}
@@ -189,7 +194,7 @@ html.ads-fewer [data-ad="banner-rect"]{display:none !important}
 <body class="sub">
 <div class="wrap">
 <header class="top"><a class="brand" href="/"><img src="/favicon-32.png" alt="" width="32" height="32">Bulk Media Downloader</a><nav aria-label="Downloaders"><a href="/youtube-downloader/" data-i18n="nav_yt">YouTube</a><a href="/instagram-downloader/" data-i18n="nav_ig">Instagram</a><a href="/tiktok-downloader/" data-i18n="nav_tt">TikTok</a><a href="/facebook-downloader/" data-i18n="nav_fb">Facebook</a><a href="/pricing/">Pricing</a><a href="/login/" id="nav-account">Sign in</a></nav></header>
-<ul class="langs" aria-label="Language"><span>Language</span><li><a href="/compare-downloaders/" hreflang="en" lang="en" aria-current="true">English</a></li></ul>
+<ul class="langs" aria-label="Language"><span>Language</span><li><a href="/compare-downloaders/" hreflang="en" lang="en" aria-current="true">English</a></li><li><a href="/es/" hreflang="es" lang="es">Español</a></li><li><a href="/pt/" hreflang="pt" lang="pt">Português</a></li><li><a href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/fr/" hreflang="fr" lang="fr">Français</a></li><li><a href="/de/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/" hreflang="it" lang="it">Italiano</a></li><li><a href="/tr/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/" hreflang="ru" lang="ru">Русский</a></li></ul>
 <div class="crumbs"><a href="/">Bulk Media Downloader</a> / Compare downloaders</div>
 <main>
 
@@ -247,7 +252,7 @@ html.ads-fewer [data-ad="banner-rect"]{display:none !important}
 </main>
 <footer>
 <nav><a href="/" data-i18n="nav_home">Home</a><a href="/youtube-downloader/" data-i18n="nav_yt">YouTube</a><a href="/instagram-downloader/" data-i18n="nav_ig">Instagram</a><a href="/tiktok-downloader/" data-i18n="nav_tt">TikTok</a><a href="/facebook-downloader/" data-i18n="nav_fb">Facebook</a><a href="/pricing/">Pricing</a><a href="/instagram-downloader/">Instagram</a><a href="/tiktok-downloader/">TikTok</a><a href="/youtube-downloader/">YouTube</a><a href="/twitter-downloader/">X</a><a href="/pinterest-downloader/">Pinterest</a><a href="/imgur-downloader/">Imgur</a><a href="/flickr-downloader/">Flickr</a><a href="/wikimedia-downloader/">Wikimedia</a><a href="/privacy/" data-i18n="nav_privacy">Privacy</a><a href="/terms/" data-i18n="nav_terms">Terms</a><a href="/refund/">Refunds</a><a href="/troubleshooting/">Help</a><button type="button" class="text-link" id="cookie-settings" data-i18n="cookie_settings">Cookie settings</button></nav>
-<p data-i18n="footer_note">Download only what you created or have permission to use. Bulk Media Downloader is not affiliated with Instagram, Meta, TikTok, YouTube, X or Facebook; their names are used only to say which links the site reads.</p>
+<p data-i18n="footer_note">Download only what you created or have permission to use. Bulk Media Downloader is not affiliated with Instagram, Meta, TikTok, YouTube, X, Facebook, Pinterest or Reddit; their names are used only to say which links the site reads.</p>
 </footer>
 </div>
 <div id="consent" class="consent" hidden>

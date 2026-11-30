@@ -16,7 +16,7 @@ LANDERS = {'es': {'/instagram-downloader/': {'title': 'Descargar Instagram: víd
 LIMITS = {'es': '\n<table class="limits">\n  <caption>Límites en este sitio</caption>\n  <thead><tr><th></th><th>Gratis</th><th>Premium</th></tr></thead>\n  <tbody>\n    <tr><th scope="row">Enlaces por lote</th><td>33</td><td>100</td></tr>\n    <tr><th scope="row">Calidad de vídeo</th><td>720p (720×1280 en un Short vertical; el tope es el lado corto)</td><td>1080p</td></tr>\n    <tr><th scope="row">Duración del vídeo</th><td>Unos 10 minutos</td><td>Unos 60 minutos</td></tr>\n    <tr><th scope="row">Enlaces por hora</th><td>Unos 120 desde una dirección</td><td>Su lote se ejecuta antes que los gratuitos</td></tr>\n    <tr><th scope="row">Enlaces al mes</th><td>Sin tope mensual (siguen valiendo el lote y el límite por hora)</td><td>500 cada mes natural (UTC) para la cuenta con sesión, luego límites gratuitos hasta que se reinicie el mes</td></tr>\n    <tr><th scope="row">Anuncios</th><td>Ahora mismo desactivados</td><td>Ahora mismo desactivados</td></tr>\n    <tr><th scope="row">Publicaciones privadas, Stories, Highlights</th><td>No se admiten (el sitio no inicia sesión)</td><td>No se admiten</td></tr>\n  </tbody>\n</table>\n', 'pt': '\n<table class="limits">\n  <caption>Limites neste site</caption>\n  <thead><tr><th></th><th>Grátis</th><th>Premium</th></tr></thead>\n  <tbody>\n    <tr><th scope="row">Links por lote</th><td>33</td><td>100</td></tr>\n    <tr><th scope="row">Qualidade do vídeo</th><td>720p (720×1280 num Short vertical; o limite é o lado menor)</td><td>1080p</td></tr>\n    <tr><th scope="row">Duração do vídeo</th><td>Cerca de 10 minutos</td><td>Cerca de 60 minutos</td></tr>\n    <tr><th scope="row">Links por hora</th><td>Cerca de 120 a partir de um endereço</td><td>Seu lote roda antes dos gratuitos</td></tr>\n    <tr><th scope="row">Links por mês</th><td>Sem teto mensal (o lote e o limite por hora continuam valendo)</td><td>500 a cada mês calendário (UTC) para a conta com login, depois limites gratuitos até o mês reiniciar</td></tr>\n    <tr><th scope="row">Anúncios</th><td>No momento desligados</td><td>No momento desligados</td></tr>\n    <tr><th scope="row">Publicações privadas, Stories, Highlights</th><td>Não compatíveis (o site não inicia sessão)</td><td>Não compatíveis</td></tr>\n  </tbody>\n</table>\n', 'fr': '\n<table class="limits">\n  <caption>Limites sur ce site</caption>\n  <thead><tr><th></th><th>Gratuit</th><th>Premium</th></tr></thead>\n  <tbody>\n    <tr><th scope="row">Liens par lot</th><td>33</td><td>100</td></tr>\n    <tr><th scope="row">Qualité vidéo</th><td>720p (720×1280 pour un Short vertical ; le plafond est le petit côté)</td><td>1080p</td></tr>\n    <tr><th scope="row">Durée de la vidéo</th><td>Environ 10 minutes</td><td>Environ 60 minutes</td></tr>\n    <tr><th scope="row">Liens par heure</th><td>Environ 120 depuis une adresse</td><td>Votre lot passe avant les lots gratuits</td></tr>\n    <tr><th scope="row">Liens par mois</th><td>Pas de plafond mensuel (le lot et la limite horaire s’appliquent toujours)</td><td>500 chaque mois civil (UTC) pour le compte connecté, puis plafonds gratuits jusqu’au renouvellement du mois</td></tr>\n    <tr><th scope="row">Publicités</th><td>Actuellement désactivées</td><td>Actuellement désactivées</td></tr>\n    <tr><th scope="row">Publications privées, Stories, Highlights</th><td>Non prises en charge (le site ne se connecte pas)</td><td>Non prises en charge</td></tr>\n  </tbody>\n</table>\n', 'de': '\n<table class="limits">\n  <caption>Grenzen auf dieser Seite</caption>\n  <thead><tr><th></th><th>Kostenlos</th><th>Premium</th></tr></thead>\n  <tbody>\n    <tr><th scope="row">Links pro Auftrag</th><td>33</td><td>100</td></tr>\n    <tr><th scope="row">Videoqualität</th><td>720p (720×1280 bei einem Hochkant-Short; die Grenze ist die kürzere Seite)</td><td>1080p</td></tr>\n    <tr><th scope="row">Videolänge</th><td>Etwa 10 Minuten</td><td>Etwa 60 Minuten</td></tr>\n    <tr><th scope="row">Links pro Stunde</th><td>Etwa 120 von einer Adresse</td><td>Ihr Auftrag läuft vor den kostenlosen</td></tr>\n    <tr><th scope="row">Links pro Monat</th><td>Kein Monatslimit (Auftrag und Stundenlimit gelten weiter)</td><td>500 je Kalendermonat (UTC) für das angemeldete Konto, danach kostenlose Grenzen bis zum Monatswechsel</td></tr>\n    <tr><th scope="row">Werbung</th><td>Derzeit aus</td><td>Derzeit aus</td></tr>\n    <tr><th scope="row">Private Beiträge, Stories, Highlights</th><td>Nicht unterstützt (die Seite meldet sich nicht an)</td><td>Nicht unterstützt</td></tr>\n  </tbody>\n</table>\n', 'it': '\n<table class="limits">\n  <caption>Limiti su questo sito</caption>\n  <thead><tr><th></th><th>Gratis</th><th>Premium</th></tr></thead>\n  <tbody>\n    <tr><th scope="row">Link per lotto</th><td>33</td><td>100</td></tr>\n    <tr><th scope="row">Qualità video</th><td>720p (720×1280 per uno Short verticale; il limite è il lato corto)</td><td>1080p</td></tr>\n    <tr><th scope="row">Durata del video</th><td>Circa 10 minuti</td><td>Circa 60 minuti</td></tr>\n    <tr><th scope="row">Link all’ora</th><td>Circa 120 da un indirizzo</td><td>Il tuo lotto parte prima di quelli gratuiti</td></tr>\n    <tr><th scope="row">Link al mese</th><td>Nessun tetto mensile (valgono comunque lotto e limite orario)</td><td>500 ogni mese di calendario (UTC) per l’account collegato, poi limiti gratuiti fino al reset del mese</td></tr>\n    <tr><th scope="row">Annunci</th><td>Al momento disattivati</td><td>Al momento disattivati</td></tr>\n    <tr><th scope="row">Post privati, Storie, Highlights</th><td>Non supportati (il sito non accede)</td><td>Non supportati</td></tr>\n  </tbody>\n</table>\n', 'id': '\n<table class="limits">\n  <caption>Batas di situs ini</caption>\n  <thead><tr><th></th><th>Gratis</th><th>Premium</th></tr></thead>\n  <tbody>\n    <tr><th scope="row">Tautan per batch</th><td>33</td><td>100</td></tr>\n    <tr><th scope="row">Kualitas video</th><td>720p (720×1280 untuk Short vertikal; batasnya sisi yang lebih pendek)</td><td>1080p</td></tr>\n    <tr><th scope="row">Durasi video</th><td>Sekitar 10 menit</td><td>Sekitar 60 menit</td></tr>\n    <tr><th scope="row">Tautan per jam</th><td>Sekitar 120 dari satu alamat</td><td>Batch Anda berjalan sebelum batch gratis</td></tr>\n    <tr><th scope="row">Tautan per bulan</th><td>Tanpa batas bulanan (batas batch dan per jam tetap berlaku)</td><td>500 setiap bulan kalender (UTC) untuk akun yang masuk, lalu batas gratis sampai bulan direset</td></tr>\n    <tr><th scope="row">Iklan</th><td>Saat ini mati</td><td>Saat ini mati</td></tr>\n    <tr><th scope="row">Postingan privat, Stories, Highlights</th><td>Tidak didukung (situs tidak masuk akun)</td><td>Tidak didukung</td></tr>\n  </tbody>\n</table>\n', 'tr': '\n<table class="limits">\n  <caption>Bu sitedeki sınırlar</caption>\n  <thead><tr><th></th><th>Ücretsiz</th><th>Premium</th></tr></thead>\n  <tbody>\n    <tr><th scope="row">Parti başına bağlantı</th><td>33</td><td>100</td></tr>\n    <tr><th scope="row">Video kalitesi</th><td>720p (dikey bir Short için 720×1280; sınır kısa kenardır)</td><td>1080p</td></tr>\n    <tr><th scope="row">Video süresi</th><td>Yaklaşık 10 dakika</td><td>Yaklaşık 60 dakika</td></tr>\n    <tr><th scope="row">Saat başına bağlantı</th><td>Bir adresten yaklaşık 120</td><td>Partiniz ücretsiz partilerden önce çalışır</td></tr>\n    <tr><th scope="row">Ay başına bağlantı</th><td>Aylık tavan yok (parti ve saatlik sınırlar geçerlidir)</td><td>Oturum açık hesap için her takvim ayında (UTC) 500, sonra ay sıfırlanana kadar ücretsiz sınırlar</td></tr>\n    <tr><th scope="row">Reklamlar</th><td>Şu anda kapalı</td><td>Şu anda kapalı</td></tr>\n    <tr><th scope="row">Gizli gönderiler, Stories, Highlights</th><td>Desteklenmez (site oturum açmaz)</td><td>Desteklenmez</td></tr>\n  </tbody>\n</table>\n', 'ru': '\n<table class="limits">\n  <caption>Лимиты на этом сайте</caption>\n  <thead><tr><th></th><th>Бесплатно</th><th>Premium</th></tr></thead>\n  <tbody>\n    <tr><th scope="row">Ссылок в пакете</th><td>33</td><td>100</td></tr>\n    <tr><th scope="row">Качество видео</th><td>720p (720×1280 для вертикального Short; ограничение по короткой стороне)</td><td>1080p</td></tr>\n    <tr><th scope="row">Длительность видео</th><td>Около 10 минут</td><td>Около 60 минут</td></tr>\n    <tr><th scope="row">Ссылок в час</th><td>Около 120 с одного адреса</td><td>Ваш пакет идёт раньше бесплатных</td></tr>\n    <tr><th scope="row">Ссылок в месяц</th><td>Месячного потолка нет (действуют пакет и часовой лимит)</td><td>500 каждый календарный месяц (UTC) для аккаунта со входом, затем бесплатные лимиты до сброса месяца</td></tr>\n    <tr><th scope="row">Реклама</th><td>Сейчас отключена</td><td>Сейчас отключена</td></tr>\n    <tr><th scope="row">Закрытые публикации, Stories, Highlights</th><td>Не поддерживаются (сайт не входит в аккаунт)</td><td>Не поддерживаются</td></tr>\n  </tbody>\n</table>\n'}
 
 RELATED_H = {'es': 'Descargadores por sitio', 'pt': 'Downloaders por site', 'fr': 'Téléchargeurs par site', 'de': 'Downloader nach Seite', 'it': 'Downloader per sito', 'id': 'Pengunduh per situs', 'tr': 'Siteye göre indiriciler', 'ru': 'Загрузчики по сайтам'}
-RELATED_MORE = {'es': 'Más páginas en inglés', 'pt': 'Mais páginas em inglês', 'fr': 'Davantage de pages en anglais', 'de': 'Weitere Seiten auf Englisch', 'it': 'Altre pagine in inglese', 'id': 'Halaman lain dalam bahasa Inggris', 'tr': 'Diğer sayfalar İngilizce', 'ru': 'Другие страницы на английском'}
+RELATED_MORE = {'es': 'Más guías', 'pt': 'Mais guias', 'fr': 'Plus de guides', 'de': 'Weitere Anleitungen', 'it': 'Altre guide', 'id': 'Panduan lainnya', 'tr': 'Daha fazla rehber', 'ru': 'Другие руководства'}
 
 WAVE = ('es', 'pt', 'fr', 'de', 'it', 'id', 'tr', 'ru')
 PATHS = (
@@ -35,8 +35,6 @@ _LOCAL_LANDERS = {
     'tiktok': '/tiktok-downloader/',
     'facebook': '/facebook-downloader/',
     'x': '/twitter-downloader/',
-}
-_EN_ONLY = {
     'pinterest': '/pinterest-downloader/',
     'reddit': '/reddit-downloader/',
     'vimeo': '/vimeo-downloader/',
@@ -44,6 +42,8 @@ _EN_ONLY = {
     'wikimedia': '/wikimedia-downloader/',
     'imgur': '/imgur-downloader/',
     'flickr': '/flickr-downloader/',
+}
+_EN_ONLY = {
 }
 _PLAT_ORDER = (
     'youtube', 'instagram', 'tiktok', 'facebook', 'x',
@@ -69,14 +69,26 @@ def _loc(lang, english_slug):
     return f'/{lang}/' if english_slug == '/' else f'/{lang}{english_slug}'
 
 
+def _href(lang, slug):
+    """Use a locale path only when that locale page exists or will be built."""
+    if slug in PATHS or slug in _LOCAL_LANDERS.values():
+        return _loc(lang, slug)
+    try:
+        import locale_catalog
+        if locale_catalog.get(lang, slug):
+            return _loc(lang, slug)
+    except Exception:
+        pass
+    return slug
+
+
 def _related(lang):
     items = []
     for key, slug in _LOCAL_LANDERS.items():
         name = _PLAT_NAME[key]
-        items.append(f'<li><a href="{_loc(lang, slug)}">{name}</a></li>')
-    items.append('<li><a href="/pinterest-downloader/">Pinterest</a></li>')
-    items.append('<li><a href="/mp3-downloader/">MP3</a></li>')
-    items.append(f'<li><a href="/how-to/youtube/">{RELATED_MORE[lang]}</a></li>')
+        items.append(f'<li><a href="{_href(lang, slug)}">{name}</a></li>')
+    items.append(f'<li><a href="{_href(lang, "/mp3-downloader/")}">MP3</a></li>')
+    items.append(f'<li><a href="{_href(lang, "/how-to/youtube/")}">{RELATED_MORE[lang]}</a></li>')
     return f'<h2>{RELATED_H[lang]}</h2><ul class="related">' + ''.join(items) + '</ul>'
 
 
@@ -89,7 +101,7 @@ def _home_body(lang, tool, plat):
     sections = ''.join(f'<h2>{t}</h2>\n{html}' for t, html in h['sections'])
     cards = []
     for key in _PLAT_ORDER:
-        href = _loc(lang, _LOCAL_LANDERS[key]) if key in _LOCAL_LANDERS else _EN_ONLY[key]
+        href = _loc(lang, _LOCAL_LANDERS[key])
         cards.append(plat(_PLAT_NAME[key], h['plats'][key], _PLAT_KIND[key], href, open_label=h['open_label']))
     return f"""
 <section class="hero">
@@ -217,3 +229,6 @@ def register(ctx):
             loc = locale_url(lang, english_slug)
             PAGES[loc]['alternates'] = alts
             PAGES[loc]['english_slug'] = english_slug
+
+    import locale_full
+    locale_full.register(ctx)

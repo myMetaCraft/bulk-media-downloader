@@ -224,7 +224,10 @@ class ApiTest(unittest.TestCase):
         for name in ('YouTube', 'Instagram', 'TikTok', 'Facebook', 'Pinterest', 'Reddit', 'Vimeo', 'Dailymotion', 'Wikimedia', 'Imgur', 'Flickr'):
             self.assertIn(name, llms)
         self.assertTrue(os.path.isfile(os.path.join(site, 'llms-full.txt')))
-        sitemap = open(os.path.join(site, 'sitemap.xml'), encoding='utf-8').read()
+        index = open(os.path.join(site, 'sitemap.xml'), encoding='utf-8').read()
+        self.assertIn('<sitemapindex', index)
+        self.assertIn('https://bulkmediadownloader.com/sitemap-en.xml', index)
+        sitemap = open(os.path.join(site, 'sitemap-en.xml'), encoding='utf-8').read()
         for path in ('/faq/', '/how-to/tiktok/', '/how-to/instagram/', '/how-to/youtube/', '/pricing/'):
             self.assertIn('https://bulkmediadownloader.com' + path, sitemap)
         home = open(os.path.join(site, 'index.html'), encoding='utf-8').read()

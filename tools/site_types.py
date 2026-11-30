@@ -1,0 +1,273 @@
+"""Accurate per-network content-type pages (only for formats the downloader really saves)."""
+
+
+def register(page, TOOL, LIMITS_TABLE):
+    def add(slug, title, desc, h1, lead, crumb, body, faq, howto):
+        html = (
+            '<section class="hero">\n'
+            f'<h1>{h1}</h1>\n'
+            f'<p class="lead">{lead}</p>\n'
+            f'{TOOL}\n'
+            '</section>\n'
+            f'{LIMITS_TABLE}\n'
+            '<div class="prose">\n'
+            f'{body}\n'
+            '</div>\n'
+        )
+        page(slug, title, desc, h1, html, faq=faq, crumb=crumb, howto=howto, tool=True)
+
+    add(
+        '/instagram-carousel-downloader/',
+        'Instagram Carousel Downloader: Every Slide in a ZIP',
+        'Download every slide of a public Instagram carousel, photo or video, from many posts at once, in one ZIP.',
+        'Instagram carousel downloader for <span class="m">every slide</span>',
+        'Paste public Instagram carousel links and save each slide as its own file, numbered in order, in one ZIP. Mix them with Reels or other sites in the same list.',
+        'Instagram carousels',
+        """
+<h2>One file per slide, in the original order</h2>
+<p>A public Instagram carousel is a post with more than one slide. This page saves every slide: a photo stays a picture, and a video slide is saved as MP4. The files are numbered in the order they appear in the post, so you can keep the sequence after you unzip the archive.</p>
+<p>The box at the top is the same bulk tool as on the <a href="/instagram-downloader/">Instagram downloader</a>. Paste up to 33 carousel links, or mix carousels with Reels, single photos, YouTube, or TikTok. Auto mode is the right choice, because Audio (MP3) skips still images and would drop photo slides.</p>
+<h2>How to copy a carousel link</h2>
+<p>Open the public post in Instagram, tap the paper plane or the three dots, then Copy link. Use the post address itself, not a profile or a hashtag page. Stories and Highlights are not supported, even if they contain several frames. Private accounts, and posts that Instagram only shows after a login, cannot be saved.</p>
+<h2>What this page will not do</h2>
+<p>It does not log in to Instagram. It does not download Stories or Highlights. It does not turn a profile into a list of every carousel the account ever posted; you paste the posts you want, one link per row. If a carousel is unavailable, that row shows the reason and is listed in failures.txt; the rest of the batch still finishes.</p>
+<p>Related: <a href="/instagram-photo-downloader/">Instagram photos</a>, <a href="/instagram-reels-downloader/">Reels</a>, <a href="/instagram-to-mp3/">Instagram to MP3</a>, <a href="/how-to/instagram/">bulk Instagram guide</a>.</p>
+""",
+        [
+            ('Does every slide become its own file?', 'Yes. Photos stay pictures and video slides become MP4, numbered in the same order as the post.'),
+            ('Can I mix carousels with Reels in one ZIP?', 'Yes. Paste both in the same list, up to 33 links on the free page, and leave Auto selected.'),
+            ('Do Stories work here?', 'No. This site does not download Instagram Stories or Highlights.'),
+            ('Do I need an Instagram account?', 'No. Only public carousels that open without a login can be saved.'),
+        ],
+        [
+            ('Copy each carousel link', 'Open the public post, then Copy link. Profiles and hashtag pages are not enough.'),
+            ('Paste the list', 'Add up to 33 links, or mix them with Reels and other sites. Leave Auto selected.'),
+            ('Download the ZIP', 'Each slide is saved as its own file, in order, inside one ZIP.'),
+        ],
+    )
+
+    add(
+        '/facebook-photo-downloader/',
+        'Facebook Photo Downloader: Public Pictures in Bulk',
+        'Download public Facebook photo posts in bulk. Paste up to 33 links and save the pictures in one ZIP, with no Facebook login.',
+        'Facebook photo downloader for <span class="m">public pictures</span>',
+        'Save pictures from public Facebook photo posts. Paste up to 33 links, alone or mixed with public videos, and download one ZIP.',
+        'Facebook photos',
+        """
+<h2>Public photo posts, one ZIP</h2>
+<p>This page is for public Facebook photo posts. Each picture in a public post is saved as its own image file. If a post also has a video, Auto mode keeps both the pictures and the MP4. Leave Auto selected; Audio (MP3) would skip the photos.</p>
+<p>The box is the same bulk tool as the <a href="/facebook-downloader/">Facebook downloader</a>. You can mix photo links with public Facebook videos, or with YouTube and Instagram links, in one list of up to 33 addresses on the free page.</p>
+<h2>How to copy the link</h2>
+<p>Open a photo post that anyone can see without logging in. Use Share, then Copy link. Friends-only posts, private groups, and posts that Facebook only shows after a login cannot be saved, because this site never logs in to Facebook.</p>
+<h2>What this page will not do</h2>
+<p>It does not download Facebook Stories. It does not open friends-only albums. Facebook often refuses visitors from a data-center address; when that happens the row shows the reason and the rest of the batch continues. A failed address is listed in failures.txt.</p>
+<p>Related: <a href="/facebook-downloader/">Facebook videos</a>, <a href="/facebook-to-mp3/">Facebook to MP3</a>, <a href="/how-to/facebook/">bulk Facebook guide</a>.</p>
+""",
+        [
+            ('Can I save photos from a private post?', 'No. Only photo posts that open without a Facebook login can be saved.'),
+            ('What if a post has several pictures?', 'Each public picture is saved as its own file in the ZIP.'),
+            ('Can I mix photos and videos?', 'Yes. Leave Auto selected so pictures stay pictures and videos become MP4.'),
+            ('Does it download Facebook Stories?', 'No. Stories are not supported.'),
+        ],
+        [
+            ('Copy a public photo link', 'Use Share on a post anyone can open, then Copy link.'),
+            ('Add up to 33 links', 'Photo posts can share a batch with videos or other sites.'),
+            ('Download the ZIP', 'Leave Auto selected so every public picture is kept.'),
+        ],
+    )
+
+    add(
+        '/reddit-image-downloader/',
+        'Reddit Image Downloader: Posts and Galleries',
+        'Download public Reddit images and gallery slides in bulk. Paste up to 33 post links and save the pictures in one ZIP.',
+        'Reddit image downloader for <span class="m">posts and galleries</span>',
+        'Save pictures from public Reddit image posts and galleries. Paste up to 33 links and get every slide in one ZIP.',
+        'Reddit images',
+        """
+<h2>Images and galleries, not text posts</h2>
+<p>This page saves pictures from public Reddit posts: a single image, or every slide of a gallery, in the order they appear. A text-only post has nothing to save and is listed as a failure. If a post also has a hosted video, Auto mode keeps the MP4 as well; Audio (MP3) skips still images, so leave Auto selected for picture posts.</p>
+<p>Use a reddit.com, redd.it, or v.redd.it link that opens without logging in. Cross-posts can work when the underlying file is public. The box is the same tool as the <a href="/reddit-downloader/">Reddit downloader</a>, so you can mix image posts with Reddit videos or with links from other supported sites.</p>
+<h2>What this page will not do</h2>
+<p>It does not log in to Reddit. It does not save comments, the post title as a document, or a whole subreddit. A post marked NSFW that Reddit hides until you sign in cannot be saved here. If a row fails, the reason is shown and written to failures.txt; the other rows still finish.</p>
+<p>Related: <a href="/reddit-downloader/">Reddit videos</a>, <a href="/imgur-downloader/">Imgur</a>, <a href="/how-to/reddit/">bulk Reddit guide</a>.</p>
+""",
+        [
+            ('Are gallery slides saved separately?', 'Yes. Each public slide becomes its own picture, in the original order.'),
+            ('What happens to a text-only post?', 'Nothing is saved for that row. It is listed in failures.txt, and the rest of the batch continues.'),
+            ('Do I need a Reddit account?', 'No. Only posts that open without a login can be saved.'),
+            ('Can I mix Reddit images with YouTube links?', 'Yes. One list can include every supported site, up to 33 links on the free page.'),
+        ],
+        [
+            ('Copy each public post', 'Use a reddit.com, redd.it, or v.redd.it link that opens without logging in.'),
+            ('Paste the list', 'Add up to 33 links, mixed with videos or other sites if you want.'),
+            ('Download the ZIP', 'Leave Auto selected so gallery slides are kept as pictures.'),
+        ],
+    )
+
+    add(
+        '/pinterest-video-downloader/',
+        'Pinterest Video Downloader: Public Video Pins',
+        'Download public Pinterest video pins in bulk. Paste up to 33 pin links and save the videos as MP4 in one ZIP.',
+        'Pinterest video downloader for <span class="m">public video pins</span>',
+        'Paste public Pinterest video pin links and save each pin as MP4, up to 33 at once, in one ZIP. Image pins stay pictures if you leave Auto on.',
+        'Pinterest videos',
+        """
+<h2>Video pins, not a whole board</h2>
+<p>This page is for public Pinterest pins that have a video. Each pin is saved as MP4, up to 720p on the free page when Pinterest offers that size. Paste the pin address itself. A board, a profile, or a search page is not a single file and will not download the whole board for you; copy each pin you want.</p>
+<p>The box is the same bulk tool as the <a href="/pinterest-downloader/">Pinterest downloader</a>. You can mix video pins with image pins, or with YouTube and Instagram links, in one list. Leave Auto selected if the list also contains still images. Choose Audio (MP3) only when you want the sound of a video pin at 192 kbps.</p>
+<h2>What this page will not do</h2>
+<p>It does not log in to Pinterest. Secret pins and boards you can only see when signed in cannot be saved. It does not crawl a board and invent a list of every pin. If a pin is unavailable, that row shows the reason and is listed in failures.txt.</p>
+<p>Related: <a href="/pinterest-downloader/">Pinterest downloader</a>, <a href="/how-to/pinterest/">bulk Pinterest guide</a>, <a href="/mp3-downloader/">MP3 downloader</a>.</p>
+""",
+        [
+            ('Can I paste a board link and get every pin?', 'No. Copy each public pin you want. A board link is not a list of files.'),
+            ('Are image pins saved too?', 'Yes, if you leave Auto selected. Audio (MP3) skips pictures.'),
+            ('Do I need a Pinterest account?', 'No. Only public pins that open without a login can be saved.'),
+            ('What quality is the video?', 'Up to 720p on the free page when Pinterest offers that size. Premium allows up to 1080p if a sharper public file exists.'),
+        ],
+        [
+            ('Copy each video pin', 'Open the public pin and copy the pin link, not a board or a profile.'),
+            ('Paste up to 33 links', 'Video pins can share a batch with image pins or other sites.'),
+            ('Download the ZIP', 'Video pins become MP4. Leave Auto on if the list also has pictures.'),
+        ],
+    )
+
+    add(
+        '/twitter-photo-downloader/',
+        'Twitter Photo Downloader: Images From Public X Posts',
+        'Download images from public X (Twitter) posts in bulk. Paste up to 33 post links and save the pictures in one ZIP.',
+        'Twitter photo downloader for <span class="m">public X posts</span>',
+        'Save pictures from public posts on X, formerly Twitter. Paste up to 33 post links and download every image in one ZIP.',
+        'X photos',
+        """
+<h2>Pictures from public posts</h2>
+<p>This page saves images attached to public posts on X (twitter.com and x.com links both work). If a post has several pictures, each one is saved as its own file. If the same post also has a video, Auto mode keeps the MP4 as well. A text-only post has nothing to save.</p>
+<p>The box is the same tool as the <a href="/twitter-downloader/">Twitter video downloader</a>. You can mix image posts with video posts, or with links from other supported sites, up to 33 at once on the free page. Leave Auto selected so pictures are kept; Audio (MP3) skips still images.</p>
+<h2>What this page will not do</h2>
+<p>It does not log in to X. Protected accounts and posts that only appear when you are signed in cannot be saved. It does not crawl a profile or a whole thread for you; paste the post links you want. Failed rows are listed in failures.txt, and the rest of the batch finishes.</p>
+<p>Related: <a href="/twitter-downloader/">X videos</a>, <a href="/how-to/x/">bulk X guide</a>, <a href="/instagram-photo-downloader/">Instagram photos</a>.</p>
+""",
+        [
+            ('Do x.com and twitter.com links both work?', 'Yes. Either form of a public post link is accepted.'),
+            ('What if a post has several images?', 'Each public image is saved as its own file in the ZIP.'),
+            ('Can I save images from a protected account?', 'No. This site never logs in.'),
+            ('Does a profile link download every picture?', 'No. Paste each post you want. A profile is not a list of files.'),
+        ],
+        [
+            ('Copy each public post', 'Tap Share on the X post, then Copy link. x.com and twitter.com both work.'),
+            ('Paste up to 33 links', 'Image posts can share a batch with videos or other sites.'),
+            ('Download the ZIP', 'Leave Auto selected so every public picture is kept.'),
+        ],
+    )
+
+    add(
+        '/tiktok-photo-downloader/',
+        'TikTok Photo Downloader: Public Photo Slideshows',
+        'Download public TikTok photo slideshows in bulk. Paste up to 33 links and save every picture in one ZIP.',
+        'TikTok photo downloader for <span class="m">public slideshows</span>',
+        'Save every picture in a public TikTok photo post. Paste up to 33 links and get the slides in one ZIP, alone or mixed with videos.',
+        'TikTok photos',
+        """
+<h2>Photo posts, slide by slide</h2>
+<p>Some public TikTok posts are photo slideshows, not videos. This page saves each picture as its own file, in the order of the slideshow, when TikTok shows the post without a login. Leave Auto selected. Audio (MP3) skips still images, so it is the wrong format for a photo post.</p>
+<p>The box is the same bulk tool as the <a href="/tiktok-downloader/">TikTok downloader</a>. You can mix photo posts with regular TikTok videos, or with Instagram and YouTube links, up to 33 on the free page. Short vm.tiktok.com links work the same way as full addresses.</p>
+<h2>What this page will not do</h2>
+<p>It does not log in to TikTok. Private posts and deleted posts are skipped. It does not download a whole profile. If TikTok hides a slideshow until you sign in, that row shows the reason and is listed in failures.txt; the other rows still finish.</p>
+<p>Related: <a href="/tiktok-downloader/">TikTok videos</a>, <a href="/tiktok-to-mp3/">TikTok to MP3</a>, <a href="/how-to/tiktok/">bulk TikTok guide</a>.</p>
+""",
+        [
+            ('Are slideshow pictures saved separately?', 'Yes. Each public slide becomes its own file, in order.'),
+            ('Can I mix photo posts with regular TikTok videos?', 'Yes. Leave Auto selected so pictures stay pictures and videos become MP4.'),
+            ('Do short vm.tiktok.com links work?', 'Yes. Short links and full links are both accepted.'),
+            ('Can I use Audio (MP3) on a photo post?', 'No. MP3 mode skips still images. Use Auto for photo slideshows.'),
+        ],
+        [
+            ('Copy each photo post', 'Tap Share, then Copy link. Short vm.tiktok.com links work.'),
+            ('Paste up to 33 links', 'Photo posts can share a batch with TikTok videos or other sites.'),
+            ('Download the ZIP', 'Leave Auto selected so every public slide is kept as a picture.'),
+        ],
+    )
+
+    add(
+        '/vimeo-to-mp3/',
+        'Vimeo to MP3: Sound From Many Videos at Once',
+        'Convert public Vimeo videos to MP3 at 192 kbps. Paste up to 33 links and save the sound files in one ZIP.',
+        'Vimeo to MP3 for <span class="m">a list of public videos</span>',
+        'Paste public Vimeo links, choose Audio (MP3), and save the sound of many videos at once, at 192 kbps, in one ZIP.',
+        'Vimeo to MP3',
+        """
+<h2>Sound only, from public Vimeo videos</h2>
+<p>Choose Audio (MP3) in the box at the top before you press Download. Each public Vimeo video becomes an MP3 at 192 kbps. Password-protected videos, private videos, and Vimeo pages that only open after a login cannot be saved, because this site never logs in to Vimeo.</p>
+<p>You can paste up to 33 links, or mix Vimeo addresses with YouTube or other supported links in the same MP3 batch. The box is the same tool as the <a href="/vimeo-downloader/">Vimeo downloader</a> and the general <a href="/mp3-downloader/">MP3 downloader</a>. If you want the picture as well, use Video (MP4) or Auto instead, and see the Vimeo video page.</p>
+<h2>Limits and failures</h2>
+<p>The free page still caps a video at about 10 minutes; a longer public video is refused on that row. Premium allows about 60 minutes. A failed row is listed in failures.txt, and the rest of the list finishes. Server copies of the files are deleted after about an hour, so keep the ZIP on your device.</p>
+<p>Related: <a href="/vimeo-downloader/">Vimeo videos</a>, <a href="/youtube-to-mp3/">YouTube to MP3</a>, <a href="/mp3-downloader/">MP3 downloader</a>, <a href="/how-to/vimeo/">bulk Vimeo guide</a>.</p>
+""",
+        [
+            ('What bitrate is the MP3?', '192 kbps, from the public sound track Vimeo serves.'),
+            ('Do password-protected Vimeo videos work?', 'No. This site never enters a Vimeo password or a login.'),
+            ('Can I mix Vimeo and YouTube in one MP3 ZIP?', 'Yes. Paste both in the same list and choose Audio (MP3).'),
+            ('What if I want the video as well?', 'Use Auto or Video (MP4) on the Vimeo downloader instead of this MP3 page.'),
+        ],
+        [
+            ('Copy public Vimeo links', 'Open each public video and copy the vimeo.com address. Password pages will not work.'),
+            ('Choose Audio (MP3)', 'Paste up to 33 links, or mix them with other sites, then set the format to MP3.'),
+            ('Download the ZIP', 'Each public video becomes a 192 kbps MP3 in one archive.'),
+        ],
+    )
+
+    add(
+        '/instagram-to-mp3/',
+        'Instagram to MP3: Sound From Reels and Videos',
+        'Save the sound of public Instagram Reels and videos as MP3 at 192 kbps. Paste up to 33 links and download one ZIP.',
+        'Instagram to MP3 for <span class="m">public Reels and videos</span>',
+        'Paste public Instagram Reels or video posts, choose Audio (MP3), and save the sound at 192 kbps in one ZIP.',
+        'Instagram to MP3',
+        """
+<h2>Sound from public Reels and video posts</h2>
+<p>Choose Audio (MP3) before you press Download. Each public Reel or video post becomes an MP3 at 192 kbps. Photo posts and photo slides in a carousel are skipped in MP3 mode, because there is no sound track to save. For pictures, use Auto on the <a href="/instagram-photo-downloader/">photo</a> or <a href="/instagram-carousel-downloader/">carousel</a> page instead.</p>
+<p>The box is the same bulk tool as the <a href="/instagram-downloader/">Instagram downloader</a>. Paste up to 33 links, or mix Instagram videos with TikTok or YouTube links in one MP3 batch. Only public posts that open without a login can be saved. Stories and Highlights are not supported.</p>
+<h2>Limits and failures</h2>
+<p>The free page caps each item at about 10 minutes and 33 links per batch. A Reel that Instagram only shows after a login is skipped, with the reason on that row and in failures.txt. The rest of the list still finishes. Keep the ZIP; server copies are deleted after about an hour.</p>
+<p>Related: <a href="/instagram-reels-downloader/">Reels</a>, <a href="/tiktok-to-mp3/">TikTok to MP3</a>, <a href="/mp3-downloader/">MP3 downloader</a>, <a href="/how-to/instagram/">bulk Instagram guide</a>.</p>
+""",
+        [
+            ('What bitrate is the MP3?', '192 kbps, from the public sound of the Reel or video post.'),
+            ('Will a photo post become an MP3?', 'No. MP3 mode skips pictures. Use Auto if the list also contains photos.'),
+            ('Do Stories work?', 'No. Instagram Stories and Highlights are not supported.'),
+            ('Can I mix Instagram and YouTube in one MP3 ZIP?', 'Yes. Paste both and choose Audio (MP3).'),
+        ],
+        [
+            ('Copy public Reel or video links', 'Open the public post, then Copy link. Photo-only posts have no sound.'),
+            ('Choose Audio (MP3)', 'Paste up to 33 links, mixed with other sites if you want, and set MP3.'),
+            ('Download the ZIP', 'Each public video becomes a 192 kbps MP3 in one archive.'),
+        ],
+    )
+
+    add(
+        '/facebook-to-mp3/',
+        'Facebook to MP3: Sound From Public Videos',
+        'Save the sound of public Facebook videos as MP3 at 192 kbps. Paste up to 33 links and download one ZIP. No login.',
+        'Facebook to MP3 for <span class="m">public videos</span>',
+        'Paste public Facebook video links, choose Audio (MP3), and save the sound at 192 kbps in one ZIP, with no Facebook login.',
+        'Facebook to MP3',
+        """
+<h2>Sound from public Facebook videos</h2>
+<p>Choose Audio (MP3) before you press Download. Each public Facebook video becomes an MP3 at 192 kbps. Photo posts have no sound track and are skipped in this mode; use Auto on the <a href="/facebook-photo-downloader/">Facebook photo downloader</a> if you want pictures.</p>
+<p>The box is the same tool as the <a href="/facebook-downloader/">Facebook downloader</a>. You can mix Facebook video links with YouTube or other supported sites in one MP3 batch, up to 33 links on the free page. The site never logs in to Facebook, so friends-only videos, private groups, and posts that only appear after a login cannot be saved.</p>
+<h2>Limits and failures</h2>
+<p>Facebook often refuses visitors from a data-center address. When that happens the row shows the reason, the address is listed in failures.txt, and the rest of the batch continues. The free page caps each video at about 10 minutes. Premium allows about 60 minutes. Keep the ZIP; server copies are deleted after about an hour.</p>
+<p>Related: <a href="/facebook-downloader/">Facebook videos</a>, <a href="/facebook-photo-downloader/">Facebook photos</a>, <a href="/mp3-downloader/">MP3 downloader</a>, <a href="/how-to/facebook/">bulk Facebook guide</a>.</p>
+""",
+        [
+            ('What bitrate is the MP3?', '192 kbps, from the public sound track of the video.'),
+            ('Can I convert a private Facebook video?', 'No. There is no private-video mode and no Facebook login.'),
+            ('What about photo posts?', 'MP3 mode skips pictures. Use Auto on the Facebook photo page instead.'),
+            ('Can I mix Facebook and YouTube in one MP3 ZIP?', 'Yes. Paste both and choose Audio (MP3).'),
+        ],
+        [
+            ('Copy public video links', 'Use Share on a video anyone can open, then Copy link.'),
+            ('Choose Audio (MP3)', 'Paste up to 33 links, mixed with other sites if you want, and set MP3.'),
+            ('Download the ZIP', 'Each public video becomes a 192 kbps MP3 in one archive.'),
+        ],
+    )
