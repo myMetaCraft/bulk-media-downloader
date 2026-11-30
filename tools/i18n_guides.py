@@ -37,14 +37,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'Highlights no están admitidos. Use un enlace público que se abra en '
                                             'una ventana privada del navegador, sin cuenta.'],
                                            ['Duración, calidad y límite por hora',
-                                            'En la página gratuita se rechaza un vídeo de más de unos 10 minutos, '
-                                            'y la calidad llega hasta 720p (720×1280 en un Short vertical). Un '
-                                            'lote se detiene en 33 enlaces. Desde una misma dirección puede '
-                                            'iniciar unos 120 enlaces por hora. Premium permite unos 60 minutos, '
-                                            '1080p y 100 enlaces a la vez, con 500 enlaces cada mes natural (UTC) '
-                                            'en la cuenta con sesión iniciada. Tras ese tope mensual puede seguir '
-                                            'descargando, con los límites gratuitos, hasta que el mes se '
-                                            'reinicie.'],
+                                            'En la página gratuita se rechaza un vídeo de más de unos 10 minutos, y la calidad llega hasta 720p (720×1280 en un Short vertical). Un lote se detiene en 33 enlaces. Desde una misma dirección puede iniciar unos 120 enlaces por hora.'],
                                            ['«El sitio está limitando las descargas ahora mismo»',
                                             'Instagram, y a veces otras redes, ralentizan o bloquean direcciones '
                                             'de centros de datos. Espere unos minutos y reintente solo las filas '
@@ -74,21 +67,17 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                        'No. El sitio no inicia sesión, así que las Stories y los Highlights se '
                                        'omiten.'),
                                       ('Dailymotion se ve en baja calidad',
-                                       'Sin iniciar sesión en Dailymotion, el archivo público suele ser de 288p. '
-                                       'Es un límite de esa red, no un interruptor que falte en Premium.'),
-                                      ('¿A quién pido un reembolso?',
-                                       'Consulte la <a href="/refund/">política de reembolso</a>. El procesador de '
-                                       'pagos del recibo gestiona los reembolsos.')]},
-        '/limits/': {'title': 'Límites gratis y Premium de este sitio',
-                     'desc': 'Límites reales: 33 o 100 enlaces, 720p o 1080p, 10 o 60 minutos, 120 enlaces por '
-                             'hora y 500 al mes en la cuenta con sesión.',
+                                       'Sin iniciar sesión en Dailymotion, el archivo público suele ser de 288p. '),
+                                      ]},
+        '/limits/': {'title': 'Límites de descarga de este sitio',
+                     'desc': 'Límites reales: 33 enlaces a la vez, 720p, unos 10 minutos por vídeo y unos 120 enlaces por hora.',
                      'h1': 'Límites de descarga en este sitio',
                      'lead': 'Estos son los límites que el servidor aplica de verdad. Valen para todas las redes '
                              'admitidas, también en una lista mezclada.',
                      'crumb': 'Límites',
                      'tool': True,
                      'howto': [('Pegue los enlaces',
-                                'Añada hasta 33 enlaces públicos en la página gratuita, o 100 con Premium.'),
+                                'Añada hasta 33 enlaces públicos.'),
                                ('Revise los límites',
                                 'Un vídeo demasiado largo o pesado se rechaza; el resto de filas sigue.'),
                                ('Descargue un ZIP', 'Pulse Descargar y no cierre la pestaña.')],
@@ -100,33 +89,17 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                    'un carrusel se guardan como imágenes en modo Auto.</li><li>No hay inicio de '
                                    'sesión en Instagram, YouTube ni en las otras redes, así que las publicaciones '
                                    'privadas y las Stories se omiten.</li></ul>'],
-                                  ['Premium',
-                                   'Premium cuesta 28 $ al mes o 120 $ al año. Permite 100 enlaces a la vez, vídeo '
-                                   'hasta 1080p y unos 60 minutos (3600 segundos) por vídeo. Su lote se ejecuta '
-                                   'antes que los lotes gratuitos. El plan mensual y el anual incluyen 500 enlaces '
-                                   'cada mes natural, contados en UTC en la cuenta con sesión iniciada. Tras ese '
-                                   'tope, las descargas siguen con los límites gratuitos hasta que el mes se '
-                                   'reinicie. Los anuncios están ahora apagados para todos los visitantes, también '
-                                   'en la página gratuita.'],
-                                  ['Lo que no es un límite del plan',
-                                   'Una red puede seguir rechazando una petición pública: un rate limit de '
-                                   'Instagram, un post borrado, un bloqueo por región o un archivo de Dailymotion '
-                                   'que, sin iniciar sesión, es solo 288p. Premium no sube esas barreras. Los '
-                                   'vídeos de YouTube con restricción de edad que piden una cuenta de Google '
-                                   'siguen sin estar disponibles en ambos planes.',
-                                   'Vea <a href="/pricing/">precios</a>, <a href="/troubleshooting/">errores de '
-                                   'descarga</a> y las <a href="/faq/">preguntas frecuentes</a>.']],
-                     'faq': [('¿Los 500 enlaces al mes valen si no he iniciado sesión?',
-                              'El tope de 500 se cuenta en la cuenta con sesión. Un visitante sin sesión está '
-                              'limitado por el lote de 33 y por el tope de unos 120 enlaces por hora.'),
+                                  
+                                  ['Lo que no es un límite de este sitio',
+                                   'Una red puede seguir rechazando una petición pública: un rate limit de Instagram, un post borrado, un bloqueo por región o un archivo de Dailymotion que, sin iniciar sesión, es solo 288p. Los vídeos de YouTube con restricción de edad que piden una cuenta de Google siguen sin estar disponibles.',
+                                   'Vea <a href="/troubleshooting/">errores de descarga</a> y las <a href="/faq/">preguntas frecuentes</a>.']],
+                     'faq': [
                              ('¿Basta 720p para los Shorts?',
                               'Un Short es vertical. Hasta 720p en este sitio significa hasta 720×1280 en la '
                               'página gratuita, no un cuadrado a 360p.'),
-                             ('¿Premium abre publicaciones privadas?',
-                              'No. Ningún plan inicia sesión en las redes sociales.')]},
+                             ]},
         '/faq/': {'title': 'Preguntas frecuentes | Bulk Media Downloader',
-                  'desc': 'Respuestas sobre sitios compatibles, límites gratis, Premium a 28 $ al mes o 120 $ al '
-                          'año, y el tope de 500 enlaces al mes.',
+                  'desc': 'Respuestas sobre sitios compatibles, límites, formatos y dónde se guarda el ZIP.',
                   'h1': 'Preguntas frecuentes',
                   'lead': 'Respuestas cortas sobre el descargador en lote. El recuadro de abajo es el mismo de la '
                           'página de inicio: añada hasta 33 enlaces públicos y guarde un ZIP.',
@@ -154,8 +127,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                 'href="/how-to/flickr/">Cómo descargar muchas fotos de Flickr a la '
                                 'vez</a></li><li><a href="/how-to/wikimedia/">Cómo descargar muchos archivos de '
                                 'Wikimedia a la vez</a></li></ul>',
-                                'Los precios y el recuento mensual de enlaces también están en la <a '
-                                'href="/pricing/">página de precios</a>.']],
+                                'Todos los límites están también en la <a href="/limits/">página de límites</a>.']],
                   'faq': [('¿Qué hace Bulk Media Downloader?',
                            'Es un sitio que descarga una lista de enlaces públicos como un ZIP en su navegador. '
                            'Pegue los enlaces, pulse Descargar y guarde los archivos que funcionaron.'),
@@ -166,16 +138,9 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                           ('¿Es gratis?',
                            'Sí. La página gratuita permite 33 enlaces a la vez, vídeo hasta 720p y unos 10 minutos '
                            'por vídeo. Las fotos se guardan como imágenes cuando el sitio las ofrece.'),
-                          ('¿Cuánto cuesta Premium?',
-                           'Premium cuesta 28 $ al mes o 120 $ al año. Doce meses a 28 $ serían 336 $, así que el '
-                           'plan anual es 120 $.'),
-                          ('¿Cuántos enlaces incluye Premium?',
-                           'Tanto el plan mensual como el anual incluyen 500 enlaces cada mes natural, contados en '
-                           'UTC en la cuenta con sesión iniciada.'),
-                          ('¿Qué ocurre después de 500 enlaces?',
-                           'Las descargas siguen. Hasta que el mes se reinicie, el lote usa los límites gratuitos '
-                           '(33 enlaces a la vez, 720p, unos 10 minutos). Los anuncios están ahora apagados para '
-                           'todos los visitantes.'),
+                          
+                          
+                          
                           ('¿Tengo que instalar algo?',
                            'No. Abra el descargador en el navegador del teléfono o del ordenador.'),
                           ('¿Puedo descargar publicaciones privadas?',
@@ -228,12 +193,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'no cierre la pestaña hasta que el navegador guarde el '
                                                 'ZIP.</li></ol>'],
                                                ['Límites que conviene tener en cuenta',
-                                                'Gratis: 720p, unos 10 minutos por vídeo, 33 enlaces, unos 120 '
-                                                'enlaces por hora desde una dirección. Premium (28 $ al mes o 120 '
-                                                '$ al año): 1080p, unos 60 minutos, 100 enlaces a la vez, 500 '
-                                                'enlaces cada mes natural en la cuenta con sesión. Las '
-                                                'publicaciones privadas, las Stories y los vídeos que exigen '
-                                                'inicio de sesión se omiten en ambos planes.',
+                                                'Gratis: 720p, unos 10 minutos por vídeo, 33 enlaces, unos 120 enlaces por hora desde una dirección. Las publicaciones privadas, las Stories y los vídeos que exigen inicio de sesión se omiten.',
                                                 'Guías por sitio: <a href="/how-to/youtube/">YouTube</a>, <a '
                                                 'href="/how-to/instagram/">Instagram</a>, <a '
                                                 'href="/how-to/tiktok/">TikTok</a>, <a '
@@ -292,7 +252,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'imágenes, álbumes y vídeos públicos.</li><li><a '
                                             'href="/flickr-downloader/">Flickr</a> — fotos públicas, también con '
                                             'enlaces cortos flic.kr.</li></ul>'],
-                                           ['Lo que ningún plan puede añadir',
+                                           ['Lo que este sitio no puede añadir',
                                             'El sitio no inicia sesión, así que las publicaciones privadas, los '
                                             'vídeos solo para miembros y las Stories quedan fuera de alcance. '
                                             'Otros enlaces públicos pueden funcionar si el descargador puede '
@@ -366,7 +326,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                            'No. TikTok es una de las doce redes documentadas, y puede mezclarlas '
                                            'en un mismo lote.'),
                                           ('¿Cuántos enlaces puedo pegar?',
-                                           '33 en la página gratuita, 100 con Premium, en un ZIP.'),
+                                           'Hasta 33, en un ZIP.'),
                                           ('¿Afirman ser más rápidos que cualquier otro sitio?',
                                            'No. La velocidad depende de la red de origen y del archivo. La '
                                            'diferencia que documentamos es la lista: muchos enlaces, varias redes, '
@@ -401,13 +361,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'mesmo motivo. Stories e Highlights não são suportados. Use um link '
                                             'público que abra numa janela anônima, sem conta.'],
                                            ['Duração, qualidade e limite por hora',
-                                            'Na página gratuita, um vídeo com mais de cerca de 10 minutos é '
-                                            'recusado, e a qualidade vai até 720p (720×1280 num Short vertical). '
-                                            'Um lote para em 33 links. De um mesmo endereço você pode iniciar '
-                                            'cerca de 120 links por hora. O Premium permite cerca de 60 minutos, '
-                                            '1080p e 100 links de uma vez, com 500 links em cada mês civil (UTC) '
-                                            'na conta com login. Depois desse teto mensal você ainda pode baixar, '
-                                            'nos limites gratuitos, até o mês reiniciar.'],
+                                            'Na página gratuita, um vídeo com mais de cerca de 10 minutos é recusado, e a qualidade vai até 720p (720×1280 num Short vertical). Um lote para em 33 links. De um mesmo endereço você pode iniciar cerca de 120 links por hora.'],
                                            ['“O site está limitando os downloads agora”',
                                             'O Instagram, e às vezes outros sites, atrasam ou bloqueiam endereços '
                                             'de data center. Espere alguns minutos e tente de novo só as linhas '
@@ -435,21 +389,17 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                       ('Posso baixar Stories do Instagram?',
                                        'Não. O site não faz login, então Stories e Highlights são pulados.'),
                                       ('O Dailymotion parece ter qualidade baixa',
-                                       'Sem login no Dailymotion, o arquivo público costuma ser 288p. Isso é um '
-                                       'limite da rede, não um ajuste que falte no Premium.'),
-                                      ('A quem peço um reembolso?',
-                                       'Veja a <a href="/refund/">política de reembolso</a>. O processador de '
-                                       'pagamento do recibo trata dos reembolsos.')]},
-        '/limits/': {'title': 'Limites grátis e Premium deste site',
-                     'desc': 'Limites reais: 33 ou 100 links, 720p ou 1080p, 10 ou 60 minutos, 120 links por hora '
-                             'e 500 por mês na conta com login.',
+                                       'Sem login no Dailymotion, o arquivo público costuma ser 288p. '),
+                                      ]},
+        '/limits/': {'title': 'Limites de download deste site',
+                     'desc': 'Limites reais: 33 links de uma vez, 720p, cerca de 10 minutos por vídeo e cerca de 120 links por hora.',
                      'h1': 'Limites de download neste site',
                      'lead': 'Estes são os limites que o servidor realmente aplica. Valem para todas as redes '
                              'suportadas, inclusive numa lista misturada.',
                      'crumb': 'Limites',
                      'tool': True,
                      'howto': [('Cole os links',
-                                'Adicione até 33 links públicos na página gratuita, ou 100 com Premium.'),
+                                'Adicione até 33 links públicos.'),
                                ('Confira os limites',
                                 'Um vídeo longo ou pesado demais é recusado; as outras linhas continuam.'),
                                ('Baixe um ZIP', 'Toque em Baixar e mantenha a aba aberta.')],
@@ -461,33 +411,17 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                    'carrossel são salvos como imagens no modo Auto.</li><li>Não há login no '
                                    'Instagram, no YouTube nem nas outras redes, então posts privados e Stories são '
                                    'pulados.</li></ul>'],
-                                  ['Premium',
-                                   'O Premium custa US$ 28 por mês ou US$ 120 por ano. Permite 100 links de uma '
-                                   'vez, vídeo até 1080p e cerca de 60 minutos (3600 segundos) por vídeo. Seu lote '
-                                   'roda na frente dos lotes gratuitos. Os planos mensal e anual incluem 500 links '
-                                   'em cada mês civil, contados em UTC na conta com login. Depois desse teto, os '
-                                   'downloads continuam nos limites gratuitos até o mês reiniciar. Os anúncios '
-                                   'estão desligados no momento para todos os visitantes, inclusive na página '
-                                   'gratuita.'],
-                                  ['O que não é limite do plano',
-                                   'Um site ainda pode recusar um pedido público: limite de taxa do Instagram, um '
-                                   'post apagado, um bloqueio por região ou um arquivo do Dailymotion que, sem '
-                                   'login, é só 288p. O Premium não sobe essas barreiras. Vídeos do YouTube com '
-                                   'restrição de idade que pedem login no Google continuam indisponíveis nos dois '
-                                   'planos.',
-                                   'Veja <a href="/pricing/">preços</a>, <a href="/troubleshooting/">erros de '
-                                   'download</a> e as <a href="/faq/">perguntas frequentes</a>.']],
-                     'faq': [('Os 500 links mensais valem se eu não estiver com login?',
-                              'O teto de 500 é contado na conta com login. Um visitante sem login fica limitado '
-                              'pelo lote de 33 e pelo teto de cerca de 120 links por hora.'),
+                                  
+                                  ['O que não é limite deste site',
+                                   'Um site ainda pode recusar um pedido público: limite de taxa do Instagram, um post apagado, um bloqueio por região ou um arquivo do Dailymotion que, sem login, é só 288p. Vídeos do YouTube com restrição de idade que pedem login no Google continuam indisponíveis.',
+                                   'Veja <a href="/troubleshooting/">erros de download</a> e as <a href="/faq/">perguntas frequentes</a>.']],
+                     'faq': [
                              ('720p chega para Shorts?',
                               'Um Short é vertical. Até 720p neste site significa até 720×1280 na página gratuita, '
                               'não um quadrado em 360p.'),
-                             ('O Premium libera posts privados?',
-                              'Não. Nenhum dos planos entra nas redes sociais.')]},
+                             ]},
         '/faq/': {'title': 'Perguntas frequentes | Bulk Media Downloader',
-                  'desc': 'Respostas sobre sites suportados, limites grátis, Premium a US$ 28 por mês ou US$ 120 '
-                          'por ano, e o teto de 500 links por mês.',
+                  'desc': 'Respostas sobre sites suportados, limites, formatos e onde o ZIP é salvo.',
                   'h1': 'Perguntas frequentes',
                   'lead': 'Respostas curtas sobre o downloader em lote. A caixa abaixo é a mesma da página '
                           'inicial: adicione até 33 links públicos e salve um ZIP.',
@@ -514,8 +448,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                 'arquivos do Imgur de uma vez</a></li><li><a href="/how-to/flickr/">Como baixar '
                                 'muitas fotos do Flickr de uma vez</a></li><li><a href="/how-to/wikimedia/">Como '
                                 'baixar muitos arquivos do Wikimedia de uma vez</a></li></ul>',
-                                'Os preços e a contagem mensal de links também estão na <a href="/pricing/">página '
-                                'de preços</a>.']],
+                                'Todos os limites também estão na <a href="/limits/">página de limites</a>.']],
                   'faq': [('O que o Bulk Media Downloader faz?',
                            'É um site que baixa uma lista de links públicos como um ZIP no seu navegador. Cole os '
                            'links, toque em Baixar e salve os arquivos que funcionaram.'),
@@ -526,16 +459,9 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                           ('É grátis?',
                            'Sim. A página gratuita permite 33 links de uma vez, vídeo até 720p e cerca de 10 '
                            'minutos por vídeo. As fotos são salvas como imagens quando o site as oferece.'),
-                          ('Quanto custa o Premium?',
-                           'O Premium custa US$ 28 por mês ou US$ 120 por ano. Doze meses a US$ 28 seriam US$ 336, '
-                           'então o plano anual é US$ 120.'),
-                          ('Quantos links o Premium inclui?',
-                           'Tanto o plano mensal quanto o anual incluem 500 links em cada mês civil, contados em '
-                           'UTC na conta com login.'),
-                          ('O que acontece depois de 500 links?',
-                           'Os downloads continuam. Até o mês reiniciar, o lote usa os limites gratuitos (33 links '
-                           'de uma vez, 720p, cerca de 10 minutos). Os anúncios estão desligados no momento para '
-                           'todos os visitantes.'),
+                          
+                          
+                          
                           ('Preciso instalar alguma coisa?',
                            'Não. Abra o downloader no navegador do celular ou do computador.'),
                           ('Posso baixar posts privados?',
@@ -585,13 +511,8 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'linhas. A página gratuita aceita 33 linhas.</li><li>Deixe Auto, a '
                                                 'menos que queira só MP4 ou só MP3.</li><li>Toque em Baixar e '
                                                 'mantenha a aba aberta até o navegador salvar o ZIP.</li></ol>'],
-                                               ['Limites para se planejar',
-                                                'Grátis: 720p, cerca de 10 minutos por vídeo, 33 links, cerca de '
-                                                '120 links por hora a partir de um endereço. Premium (US$ 28 por '
-                                                'mês ou US$ 120 por ano): 1080p, cerca de 60 minutos, 100 links de '
-                                                'uma vez, 500 links em cada mês civil na conta com login. Posts '
-                                                'privados, Stories e vídeos que exigem login são pulados nos dois '
-                                                'planos.',
+                                               ['Limites a ter em conta',
+                                                'Grátis: 720p, cerca de 10 minutos por vídeo, 33 links, cerca de 120 links por hora a partir de um endereço. Posts privados, Stories e vídeos que exigem login são pulados.',
                                                 'Guias por site: <a href="/how-to/youtube/">YouTube</a>, <a '
                                                 'href="/how-to/instagram/">Instagram</a>, <a '
                                                 'href="/how-to/tiktok/">TikTok</a>, <a '
@@ -649,7 +570,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             '— imagens, álbuns e vídeos públicos.</li><li><a '
                                             'href="/flickr-downloader/">Flickr</a> — fotos públicas, inclusive '
                                             'links curtos flic.kr.</li></ul>'],
-                                           ['O que nenhum plano consegue acrescentar',
+                                           ['O que este site não consegue acrescentar',
                                             'O site não faz login, então posts privados, vídeos só para membros e '
                                             'Stories ficam fora de alcance. Outros links públicos ainda podem '
                                             'funcionar quando o downloader consegue lê-los, mas a lista acima é o '
@@ -720,7 +641,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                            'Não. O TikTok é uma das doze redes documentadas, e você pode '
                                            'misturá-las no mesmo lote.'),
                                           ('Quantos links posso colar?',
-                                           '33 na página gratuita, 100 com Premium, num ZIP.'),
+                                           'Até 33, num ZIP.'),
                                           ('Vocês afirmam ser mais rápidos que qualquer outro site?',
                                            'Não. A velocidade depende da rede de origem e do arquivo. A diferença '
                                            'que documentamos é a lista: muitos links, várias redes, um ZIP.')]}},
@@ -758,14 +679,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'lien public qui s’ouvre dans une fenêtre de navigation privée, sans '
                                             'compte.'],
                                            ['Durée, qualité et limite horaire',
-                                            'Sur la page gratuite, une vidéo de plus d’environ 10 minutes est '
-                                            'refusée, et la qualité s’arrête à 720p (720×1280 pour un Short '
-                                            'vertical). Un lot s’arrête à 33 liens. Depuis une même adresse, vous '
-                                            'pouvez lancer environ 120 liens par heure. Premium permet environ 60 '
-                                            'minutes, la 1080p et 100 liens à la fois, avec 500 liens par mois '
-                                            'civil (UTC) pour le compte connecté. Après ce plafond mensuel, vous '
-                                            'pouvez encore télécharger, aux limites gratuites, jusqu’au changement '
-                                            'de mois.'],
+                                            'Sur la page gratuite, une vidéo de plus d’environ 10 minutes est refusée, et la qualité s’arrête à 720p (720×1280 pour un Short vertical). Un lot s’arrête à 33 liens. Depuis une même adresse, vous pouvez lancer environ 120 liens par heure.'],
                                            ['« Le site limite les téléchargements en ce moment »',
                                             'Instagram, et parfois d’autres sites, ralentissent ou bloquent les '
                                             'adresses de centres de données. Attendez quelques minutes et '
@@ -797,21 +711,17 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                        'Non. Le site ne se connecte pas, donc les Stories et les Highlights sont '
                                        'ignorés.'),
                                       ('Dailymotion semble de mauvaise qualité',
-                                       'Sans connexion Dailymotion, le fichier public est souvent en 288p. C’est '
-                                       'une limite de ce réseau, pas un réglage manquant de Premium.'),
-                                      ('À qui demander un remboursement ?',
-                                       'Voir la <a href="/refund/">politique de remboursement</a>. Le prestataire '
-                                       'de paiement indiqué sur le reçu traite les remboursements.')]},
-        '/limits/': {'title': 'Limites gratuites et Premium de ce site',
-                     'desc': 'Limites réelles : 33 ou 100 liens, 720p ou 1080p, 10 ou 60 minutes, 120 liens par '
-                             'heure et 500 par mois sur le compte connecté.',
+                                       'Sans connexion Dailymotion, le fichier public est souvent en 288p. '),
+                                      ]},
+        '/limits/': {'title': 'Limites de téléchargement de ce site',
+                     'desc': 'Limites réelles : 33 liens à la fois, 720p, environ 10 minutes par vidéo et environ 120 liens par heure.',
                      'h1': 'Limites de téléchargement sur ce site',
                      'lead': 'Voici les limites que le serveur applique réellement. Elles valent pour tous les '
                              'réseaux pris en charge, y compris une liste mélangée.',
                      'crumb': 'Limites',
                      'tool': True,
                      'howto': [('Collez les liens',
-                                'Ajoutez jusqu’à 33 liens publics sur la page gratuite, ou 100 avec Premium.'),
+                                'Ajoutez jusqu’à 33 liens publics.'),
                                ('Vérifiez les limites',
                                 'Une vidéo trop longue ou trop lourde est refusée ; les autres lignes se terminent '
                                 'quand même.'),
@@ -824,33 +734,17 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                    'photos et les diapositives d’un carrousel sont enregistrées comme images en '
                                    'mode Auto.</li><li>Pas de connexion à Instagram, YouTube ni aux autres sites, '
                                    'donc les publications privées et les Stories sont ignorées.</li></ul>'],
-                                  ['Premium',
-                                   'Premium coûte 28 $ par mois ou 120 $ par an. Il permet 100 liens à la fois, la '
-                                   'vidéo jusqu’en 1080p, et environ 60 minutes (3600 secondes) par vidéo. Votre '
-                                   'lot passe avant les lots gratuits. Les formules mensuelle et annuelle incluent '
-                                   '500 liens par mois civil, comptés en UTC pour le compte connecté. Après ce '
-                                   'plafond, les téléchargements continuent aux limites gratuites jusqu’au '
-                                   'changement de mois. Les publicités sont actuellement désactivées pour tous les '
-                                   'visiteurs, y compris sur la page gratuite.'],
+                                  
                                   ['Ce qui n’est pas une limite du forfait',
-                                   'Un site peut encore refuser une demande publique : limitation d’Instagram, '
-                                   'publication supprimée, blocage régional, ou fichier Dailymotion qui, sans '
-                                   'connexion, n’est qu’en 288p. Premium n’élève pas ces barrières. Les vidéos '
-                                   'YouTube à restriction d’âge qui exigent un compte Google restent indisponibles '
-                                   'sur les deux formules.',
-                                   'Voir <a href="/pricing/">les tarifs</a>, <a href="/troubleshooting/">les '
-                                   'erreurs de téléchargement</a> et la <a href="/faq/">FAQ</a>.']],
-                     'faq': [('Les 500 liens mensuels s’appliquent-ils sans connexion ?',
-                              'Le plafond de 500 est compté sur le compte connecté. Un visiteur non connecté est '
-                              'limité par le lot de 33 et par le plafond d’environ 120 liens par heure.'),
+                                   'Un site peut encore refuser une demande publique : limitation d’Instagram, publication supprimée, blocage régional, ou fichier Dailymotion qui, sans connexion, n’est qu’en 288p. Les vidéos YouTube à restriction d’âge qui exigent un compte Google restent indisponibles.',
+                                   'Voir <a href="/troubleshooting/">les erreurs de téléchargement</a> et la <a href="/faq/">FAQ</a>.']],
+                     'faq': [
                              ('720p suffit-il pour les Shorts ?',
                               'Un Short est vertical. Jusqu’en 720p sur ce site, cela signifie jusqu’à 720×1280 '
                               'sur la page gratuite, pas un carré en 360p.'),
-                             ('Premium débloque-t-il les publications privées ?',
-                              'Non. Aucune formule ne se connecte aux réseaux sociaux.')]},
+                             ]},
         '/faq/': {'title': 'Questions fréquentes | Bulk Media Downloader',
-                  'desc': 'Réponses sur les sites pris en charge, les limites gratuites, Premium à 28 $ par mois '
-                          'ou 120 $ par an, et le plafond de 500 liens par mois.',
+                  'desc': 'Réponses sur les sites pris en charge, les limites, les formats et l’endroit où le ZIP est enregistré.',
                   'h1': 'Questions fréquentes',
                   'lead': 'Réponses courtes sur le téléchargeur par lots. Le cadre ci-dessous est le même outil '
                           'que sur la page d’accueil : ajoutez jusqu’à 33 liens publics et enregistrez un ZIP.',
@@ -881,8 +775,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                 'fois</a></li><li><a href="/how-to/flickr/">Comment télécharger plusieurs photos '
                                 'Flickr à la fois</a></li><li><a href="/how-to/wikimedia/">Comment télécharger '
                                 'plusieurs fichiers Wikimedia à la fois</a></li></ul>',
-                                'Les tarifs et le nombre mensuel de liens figurent aussi sur la <a '
-                                'href="/pricing/">page des tarifs</a>.']],
+                                'Toutes les limites figurent aussi sur la <a href="/limits/">page des limites</a>.']],
                   'faq': [('Que fait Bulk Media Downloader ?',
                            'C’est un site qui télécharge une liste de liens publics sous forme d’un ZIP dans votre '
                            'navigateur. Collez les liens, appuyez sur Télécharger et enregistrez les fichiers qui '
@@ -895,16 +788,9 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                            'Oui. La page gratuite permet 33 liens à la fois, la vidéo jusqu’en 720p, et environ 10 '
                            'minutes par vidéo. Les photos sont enregistrées comme images lorsque le site les '
                            'fournit.'),
-                          ('Combien coûte Premium ?',
-                           'Premium coûte 28 $ par mois ou 120 $ par an. Douze mois à 28 $ feraient 336 $, donc la '
-                           'formule annuelle est à 120 $.'),
-                          ('Combien de liens Premium inclut-il ?',
-                           'La formule mensuelle et la formule annuelle incluent 500 liens par mois civil, comptés '
-                           'en UTC pour le compte connecté.'),
-                          ('Que se passe-t-il après 500 liens ?',
-                           'Les téléchargements continuent. Jusqu’au changement de mois, le lot utilise les '
-                           'limites gratuites (33 liens à la fois, 720p, environ 10 minutes). Les publicités sont '
-                           'actuellement désactivées pour tous les visiteurs.'),
+                          
+                          
+                          
                           ('Faut-il un logiciel à part ?',
                            'Non. Ouvrez le téléchargeur dans le navigateur du téléphone ou de l’ordinateur.'),
                           ('Puis-je télécharger des publications privées ?',
@@ -961,12 +847,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'laissez l’onglet ouvert jusqu’à ce que le navigateur enregistre '
                                                 'le ZIP.</li></ol>'],
                                                ['Limites à prévoir',
-                                                'Gratuit : 720p, environ 10 minutes par vidéo, 33 liens, environ '
-                                                '120 liens par heure depuis une adresse. Premium (28 $ par mois ou '
-                                                '120 $ par an) : 1080p, environ 60 minutes, 100 liens à la fois, '
-                                                '500 liens par mois civil pour le compte connecté. Les '
-                                                'publications privées, les Stories et les vidéos qui exigent une '
-                                                'connexion sont ignorées sur les deux formules.',
+                                                'Gratuit : 720p, environ 10 minutes par vidéo, 33 liens, environ 120 liens par heure depuis une adresse. Les publications privées, les Stories et les vidéos qui exigent une connexion sont ignorées.',
                                                 'Guides par site : <a href="/how-to/youtube/">YouTube</a>, <a '
                                                 'href="/how-to/instagram/">Instagram</a>, <a '
                                                 'href="/how-to/tiktok/">TikTok</a>, <a '
@@ -1026,7 +907,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'href="/imgur-downloader/">Imgur</a> — images, albums et vidéos '
                                             'publics.</li><li><a href="/flickr-downloader/">Flickr</a> — photos '
                                             'publiques, y compris les liens courts flic.kr.</li></ul>'],
-                                           ['Ce qu’aucune formule ne peut ajouter',
+                                           ['Ce que ce site ne peut pas ajouter',
                                             'Le site ne se connecte pas, donc les publications privées, les vidéos '
                                             'réservées aux membres et les Stories restent hors de portée. D’autres '
                                             'liens publics peuvent encore fonctionner si le téléchargeur peut les '
@@ -1099,7 +980,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                            'Non. TikTok est l’un des douze sites documentés, et vous pouvez les '
                                            'mélanger dans un même lot.'),
                                           ('Combien de liens puis-je coller ?',
-                                           '33 sur la page gratuite, 100 avec Premium, dans un ZIP.'),
+                                           'Jusqu’à 33, dans un ZIP.'),
                                           ('Affirmez-vous être plus rapides que tous les autres sites ?',
                                            'Non. La vitesse dépend du site source et du fichier. La différence que '
                                            'nous documentons, c’est la liste : beaucoup de liens, plusieurs '
@@ -1138,14 +1019,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'öffentlichen Link, der in einem privaten Browserfenster ohne Konto '
                                             'öffnet.'],
                                            ['Länge, Qualität und Stundenlimit',
-                                            'Auf der kostenlosen Seite wird ein Video länger als etwa 10 Minuten '
-                                            'abgelehnt, und die Qualität endet bei 720p (720×1280 bei einem '
-                                            'Hochformat-Short). Ein Auftrag endet bei 33 Links. Von einer Adresse '
-                                            'aus können Sie etwa 120 Links pro Stunde starten. Premium erlaubt '
-                                            'etwa 60 Minuten, 1080p und 100 Links auf einmal, mit 500 Links je '
-                                            'Kalendermonat (UTC) für das angemeldete Konto. Nach dieser '
-                                            'Monatskappe können Sie weiterladen, zu den kostenlosen Limits, bis '
-                                            'der Monat neu beginnt.'],
+                                            'Auf der kostenlosen Seite wird ein Video länger als etwa 10 Minuten abgelehnt, und die Qualität endet bei 720p (720×1280 bei einem Hochformat-Short). Ein Auftrag endet bei 33 Links. Von einer Adresse aus können Sie etwa 120 Links pro Stunde starten.'],
                                            ['„Die Seite begrenzt Downloads gerade“',
                                             'Instagram und manchmal andere Seiten verlangsamen oder sperren '
                                             'Rechenzentrumsadressen. Warten Sie ein paar Minuten und versuchen Sie '
@@ -1175,22 +1049,17 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                        'Nein. Die Seite meldet sich nicht an, deshalb werden Stories und '
                                        'Highlights übersprungen.'),
                                       ('Dailymotion wirkt schlecht in der Qualität',
-                                       'Ohne Dailymotion-Anmeldung ist die öffentliche Datei oft nur 288p. Das ist '
-                                       'ein Limit dieses Netzes, kein fehlender Premium-Schalter.'),
-                                      ('Wen frage ich nach einer Erstattung?',
-                                       'Siehe die <a href="/refund/">Erstattungsrichtlinie</a>. Der '
-                                       'Zahlungsanbieter auf der Quittung bearbeitet Erstattungen.')]},
-        '/limits/': {'title': 'Kostenlose und Premium-Limits dieser Seite',
-                     'desc': 'Tatsächliche Limits: 33 oder 100 Links, 720p oder 1080p, 10 oder 60 Minuten, 120 '
-                             'Links pro Stunde und 500 im Monat am Konto.',
+                                       'Ohne Dailymotion-Anmeldung ist die öffentliche Datei oft nur 288p. '),
+                                      ]},
+        '/limits/': {'title': 'Download-Limits dieser Seite',
+                     'desc': 'Tatsächliche Limits: 33 Links auf einmal, 720p, etwa 10 Minuten pro Video und etwa 120 Links pro Stunde.',
                      'h1': 'Download-Limits auf dieser Seite',
                      'lead': 'Das sind die Limits, die der Server wirklich durchsetzt. Sie gelten für jedes '
                              'unterstützte Netz, auch in einer gemischten Liste.',
                      'crumb': 'Limits',
                      'tool': True,
                      'howto': [('Links einfügen',
-                                'Fügen Sie auf der kostenlosen Seite bis zu 33 öffentliche Links hinzu, oder 100 '
-                                'mit Premium.'),
+                                'Fügen Sie bis zu 33 öffentliche Links hinzu.'),
                                ('Limits prüfen',
                                 'Ein zu langes oder zu großes Video wird abgelehnt; die anderen Zeilen werden '
                                 'trotzdem fertig.'),
@@ -1204,35 +1073,17 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                    'und Karussell-Folien werden im Auto-Modus als Bilder '
                                    'gespeichert.</li><li>Keine Anmeldung bei Instagram, YouTube oder den anderen '
                                    'Seiten, deshalb werden private Beiträge und Stories übersprungen.</li></ul>'],
-                                  ['Premium',
-                                   'Premium kostet 28 $ im Monat oder 120 $ im Jahr. Es erlaubt 100 Links auf '
-                                   'einmal, Video bis 1080p und etwa 60 Minuten (3600 Sekunden) pro Video. Ihr '
-                                   'Auftrag läuft vor kostenlosen Aufträgen. Der Monats- und der Jahresplan '
-                                   'enthalten 500 Links je Kalendermonat, gezählt in UTC für das angemeldete '
-                                   'Konto. Nach dieser Kappe laufen Downloads zu den kostenlosen Limits weiter, '
-                                   'bis der Monat neu beginnt. Werbung ist derzeit für alle Besucher aus, auch auf '
-                                   'der kostenlosen Seite.'],
-                                  ['Was kein Tarif-Limit ist',
-                                   'Eine Seite kann eine öffentliche Anfrage trotzdem ablehnen: '
-                                   'Instagram-Drosselung, ein gelöschter Beitrag, eine Regionssperre oder eine '
-                                   'Dailymotion-Datei, die ohne Anmeldung nur 288p ist. Premium hebt diese Hürden '
-                                   'nicht. Altersbeschränkte YouTube-Videos, die ein Google-Konto brauchen, '
-                                   'bleiben in beiden Tarifen unerreichbar.',
-                                   'Siehe <a href="/pricing/">Preise</a>, <a '
-                                   'href="/troubleshooting/">Download-Fehler</a> und die <a href="/faq/">häufigen '
-                                   'Fragen</a>.']],
-                     'faq': [('Gelten die 500 Monatslinks ohne Anmeldung?',
-                              'Die Kappe von 500 wird am angemeldeten Konto gezählt. Ein nicht angemeldeter '
-                              'Besucher ist durch den 33-Link-Auftrag und die Kappe von etwa 120 Links pro Stunde '
-                              'begrenzt.'),
+                                  
+                                  ['Was kein Limit dieser Seite ist',
+                                   'Eine Seite kann eine öffentliche Anfrage trotzdem ablehnen: Instagram-Drosselung, ein gelöschter Beitrag, eine Regionssperre oder eine Dailymotion-Datei, die ohne Anmeldung nur 288p ist. Altersbeschränkte YouTube-Videos, die ein Google-Konto brauchen, bleiben unerreichbar.',
+                                   'Siehe <a href="/troubleshooting/">Download-Fehler</a> und die <a href="/faq/">häufigen Fragen</a>.']],
+                     'faq': [
                              ('Reicht 720p für Shorts?',
                               'Ein Short ist hochkant. Bis 720p heißt auf dieser Seite bis zu 720×1280 auf der '
                               'kostenlosen Seite, nicht ein 360p-Quadrat.'),
-                             ('Schaltet Premium private Beiträge frei?',
-                              'Nein. Kein Tarif meldet sich bei den sozialen Netzen an.')]},
+                             ]},
         '/faq/': {'title': 'Häufige Fragen | Bulk Media Downloader',
-                  'desc': 'Antworten zu unterstützten Seiten, kostenlosen Limits, Premium für 28 $ im Monat oder '
-                          '120 $ im Jahr und der Kappe von 500 Links im Monat.',
+                  'desc': 'Antworten zu unterstützten Seiten, Limits, Formaten und dazu, wo die ZIP gespeichert wird.',
                   'h1': 'Häufig gestellte Fragen',
                   'lead': 'Kurze Antworten zum Sammel-Downloader. Das Feld unten ist dasselbe Werkzeug wie auf der '
                           'Startseite: fügen Sie bis zu 33 öffentliche Links hinzu und speichern Sie eine ZIP.',
@@ -1262,8 +1113,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                 'einmal herunterladen</a></li><li><a href="/how-to/flickr/">Mehrere Flickr-Fotos '
                                 'auf einmal herunterladen</a></li><li><a href="/how-to/wikimedia/">Mehrere '
                                 'Wikimedia-Dateien auf einmal herunterladen</a></li></ul>',
-                                'Preise und die monatliche Linkzahl stehen auch auf der <a '
-                                'href="/pricing/">Preisseite</a>.']],
+                                'Alle Limits stehen auch auf der <a href="/limits/">Seite mit den Limits</a>.']],
                   'faq': [('Was macht Bulk Media Downloader?',
                            'Es ist eine Website, die eine Liste öffentlicher Links als eine ZIP in Ihrem Browser '
                            'herunterlädt. Fügen Sie die Links ein, tippen Sie auf Herunterladen und speichern Sie '
@@ -1275,16 +1125,9 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                           ('Ist es kostenlos?',
                            'Ja. Die kostenlose Seite erlaubt 33 Links auf einmal, Video bis 720p und etwa 10 '
                            'Minuten pro Video. Fotos werden als Bilder gespeichert, wenn die Seite sie liefert.'),
-                          ('Was kostet Premium?',
-                           'Premium kostet 28 $ im Monat oder 120 $ im Jahr. Zwölf Monate zu 28 $ wären 336 $, der '
-                           'Jahresplan kostet also 120 $.'),
-                          ('Wie viele Links enthält Premium?',
-                           'Sowohl der Monats- als auch der Jahresplan enthalten 500 Links je Kalendermonat, '
-                           'gezählt in UTC für das angemeldete Konto.'),
-                          ('Was passiert nach 500 Links?',
-                           'Downloads laufen weiter. Bis der Monat neu beginnt, nutzt der Auftrag die kostenlosen '
-                           'Limits (33 Links auf einmal, 720p, etwa 10 Minuten). Werbung ist derzeit für alle '
-                           'Besucher aus.'),
+                          
+                          
+                          
                           ('Muss ich etwas installieren?',
                            'Nein. Öffnen Sie den Downloader im Browser des Telefons oder Computers.'),
                           ('Kann ich private Beiträge herunterladen?',
@@ -1340,12 +1183,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'Herunterladen und lassen Sie den Tab offen, bis der Browser die '
                                                 'ZIP speichert.</li></ol>'],
                                                ['Limits, die Sie einplanen sollten',
-                                                'Kostenlos: 720p, etwa 10 Minuten pro Video, 33 Links, etwa 120 '
-                                                'Links pro Stunde von einer Adresse. Premium (28 $ im Monat oder '
-                                                '120 $ im Jahr): 1080p, etwa 60 Minuten, 100 Links auf einmal, 500 '
-                                                'Links je Kalendermonat für das angemeldete Konto. Private '
-                                                'Beiträge, Stories und Videos, die eine Anmeldung verlangen, '
-                                                'werden in beiden Tarifen übersprungen.',
+                                                'Kostenlos: 720p, etwa 10 Minuten pro Video, 33 Links, etwa 120 Links pro Stunde von einer Adresse. Private Beiträge, Stories und Videos, die eine Anmeldung verlangen, werden übersprungen.',
                                                 'Anleitungen nach Seite: <a href="/how-to/youtube/">YouTube</a>, '
                                                 '<a href="/how-to/instagram/">Instagram</a>, <a '
                                                 'href="/how-to/tiktok/">TikTok</a>, <a '
@@ -1408,7 +1246,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'öffentliche Bilder, Alben und Videos.</li><li><a '
                                             'href="/flickr-downloader/">Flickr</a> — öffentliche Fotos, auch mit '
                                             'kurzen flic.kr-Links.</li></ul>'],
-                                           ['Was kein Tarif ergänzen kann',
+                                           ['Was diese Seite nicht ergänzen kann',
                                             'Die Seite meldet sich nicht an, deshalb bleiben private Beiträge, '
                                             'Mitglieder-Videos und Stories unerreichbar. Andere öffentliche Links '
                                             'können trotzdem funktionieren, wenn der Downloader sie lesen kann, '
@@ -1481,7 +1319,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                            'Nein. TikTok ist eines von zwölf dokumentierten Netzen, und Sie können '
                                            'sie in einem Auftrag mischen.'),
                                           ('Wie viele Links kann ich einfügen?',
-                                           '33 auf der kostenlosen Seite, 100 mit Premium, in einer ZIP.'),
+                                           'Bis zu 33, in einer ZIP.'),
                                           ('Behaupten Sie, schneller als jede andere Seite zu sein?',
                                            'Nein. Die Geschwindigkeit hängt vom Quellnetz und von der Datei ab. '
                                            'Der Unterschied, den wir festhalten, ist die Liste: viele Links, '
@@ -1517,13 +1355,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'pubblico che si apre in una finestra privata del browser, senza '
                                             'account.'],
                                            ['Durata, qualità e limite orario',
-                                            'Nella pagina gratuita un video più lungo di circa 10 minuti viene '
-                                            'rifiutato e la qualità arriva fino a 720p (720×1280 per uno Short '
-                                            'verticale). Un lotto si ferma a 33 link. Dallo stesso indirizzo puoi '
-                                            'avviare circa 120 link all’ora. Premium consente circa 60 minuti, '
-                                            '1080p e 100 link alla volta, con 500 link ogni mese solare (UTC) per '
-                                            'l’account con accesso. Dopo quel tetto mensile puoi continuare a '
-                                            'scaricare, con i limiti gratuiti, fino al reset del mese.'],
+                                            'Nella pagina gratuita un video più lungo di circa 10 minuti viene rifiutato e la qualità arriva fino a 720p (720×1280 per uno Short verticale). Un lotto si ferma a 33 link. Dallo stesso indirizzo puoi avviare circa 120 link all’ora.'],
                                            ['«Il sito sta limitando i download in questo momento»',
                                             'Instagram, e a volte altri siti, rallentano o bloccano gli indirizzi '
                                             'dei data center. Aspetta qualche minuto e riprova solo le righe non '
@@ -1552,21 +1384,17 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                        'No. Il sito non effettua l’accesso, quindi Stories e Highlights vengono '
                                        'saltati.'),
                                       ('Dailymotion si vede in bassa qualità',
-                                       'Senza accesso a Dailymotion il file pubblico è spesso a 288p. È un limite '
-                                       'di quella rete, non un’opzione Premium mancante.'),
-                                      ('A chi chiedo un rimborso?',
-                                       'Vedi la <a href="/refund/">politica di rimborso</a>. Il gestore dei '
-                                       'pagamenti indicato sulla ricevuta si occupa dei rimborsi.')]},
-        '/limits/': {'title': 'Limiti gratuiti e Premium di questo sito',
-                     'desc': 'Limiti reali: 33 o 100 link, 720p o 1080p, 10 o 60 minuti, 120 link all’ora e 500 al '
-                             'mese sull’account con accesso.',
+                                       'Senza accesso a Dailymotion il file pubblico è spesso a 288p. '),
+                                      ]},
+        '/limits/': {'title': 'Limiti di download di questo sito',
+                     'desc': 'Limiti reali: 33 link alla volta, 720p, circa 10 minuti per video e circa 120 link all’ora.',
                      'h1': 'Limiti di download su questo sito',
                      'lead': 'Questi sono i limiti che il server applica davvero. Valgono per tutte le reti '
                              'supportate, anche in un elenco misto.',
                      'crumb': 'Limiti',
                      'tool': True,
                      'howto': [('Incolla i link',
-                                'Aggiungi fino a 33 link pubblici nella pagina gratuita, o 100 con Premium.'),
+                                'Aggiungi fino a 33 link pubblici.'),
                                ('Controlla i limiti',
                                 'Un video troppo lungo o troppo pesante viene rifiutato; le altre righe finiscono '
                                 'lo stesso.'),
@@ -1579,32 +1407,17 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                    'diapositive di un carosello vengono salvate come immagini in modalità '
                                    'Auto.</li><li>Nessun accesso a Instagram, YouTube o agli altri siti, quindi i '
                                    'post privati e le Stories vengono saltati.</li></ul>'],
-                                  ['Premium',
-                                   'Premium costa 28 $ al mese o 120 $ all’anno. Consente 100 link alla volta, '
-                                   'video fino a 1080p e circa 60 minuti (3600 secondi) per video. Il tuo lotto '
-                                   'parte prima dei lotti gratuiti. Il piano mensile e quello annuale includono '
-                                   '500 link ogni mese solare, conteggiati in UTC per l’account con accesso. Dopo '
-                                   'quel tetto i download continuano con i limiti gratuiti fino al reset del mese. '
-                                   'Gli annunci sono al momento disattivati per tutti i visitatori, anche nella '
-                                   'pagina gratuita.'],
-                                  ['Cosa non è un limite del piano',
-                                   'Un sito può comunque rifiutare una richiesta pubblica: un limite di frequenza '
-                                   'di Instagram, un post cancellato, un blocco regionale o un file Dailymotion '
-                                   'che, senza accesso, è solo a 288p. Premium non alza queste barriere. I video '
-                                   'YouTube con limite di età che richiedono un account Google restano '
-                                   'indisponibili in entrambi i piani.',
-                                   'Vedi <a href="/pricing/">prezzi</a>, <a href="/troubleshooting/">errori di '
-                                   'download</a> e le <a href="/faq/">domande frequenti</a>.']],
-                     'faq': [('I 500 link mensili valgono se non ho fatto l’accesso?',
-                              'Il tetto di 500 si conta sull’account con accesso. Un visitatore senza accesso è '
-                              'limitato dal lotto di 33 e dal tetto di circa 120 link all’ora.'),
+                                  
+                                  ['Cosa non è un limite di questo sito',
+                                   'Un sito può comunque rifiutare una richiesta pubblica: un limite di frequenza di Instagram, un post cancellato, un blocco regionale o un file Dailymotion che, senza accesso, è solo a 288p. I video YouTube con limite di età che richiedono un account Google restano indisponibili in entrambi i piani.',
+                                   'Vedi <a href="/troubleshooting/">errori di download</a> e le <a href="/faq/">domande frequenti</a>.']],
+                     'faq': [
                              ('720p basta per gli Short?',
                               'Uno Short è verticale. Fino a 720p su questo sito significa fino a 720×1280 nella '
                               'pagina gratuita, non un quadrato a 360p.'),
-                             ('Premium sblocca i post privati?', 'No. Nessun piano accede ai social network.')]},
+                             ]},
         '/faq/': {'title': 'Domande frequenti | Bulk Media Downloader',
-                  'desc': 'Risposte su siti supportati, limiti gratuiti, Premium a 28 $ al mese o 120 $ all’anno e '
-                          'il tetto di 500 link al mese.',
+                  'desc': 'Risposte su siti supportati, limiti, formati e dove viene salvato lo ZIP.',
                   'h1': 'Domande frequenti',
                   'lead': 'Risposte brevi sul downloader in blocco. Il riquadro qui sotto è lo stesso della pagina '
                           'iniziale: aggiungi fino a 33 link pubblici e salva uno ZIP.',
@@ -1632,8 +1445,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                 'href="/how-to/flickr/">Come scaricare molte foto di Flickr in una '
                                 'volta</a></li><li><a href="/how-to/wikimedia/">Come scaricare molti file di '
                                 'Wikimedia in una volta</a></li></ul>',
-                                'I prezzi e il conteggio mensile dei link sono anche nella <a '
-                                'href="/pricing/">pagina dei prezzi</a>.']],
+                                'Tutti i limiti sono anche nella <a href="/limits/">pagina dei limiti</a>.']],
                   'faq': [('Che cosa fa Bulk Media Downloader?',
                            'È un sito che scarica un elenco di link pubblici come uno ZIP nel browser. Incolla i '
                            'link, tocca Scarica e salva i file che hanno funzionato.'),
@@ -1644,16 +1456,9 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                           ('È gratis?',
                            'Sì. La pagina gratuita consente 33 link alla volta, video fino a 720p e circa 10 '
                            'minuti per video. Le foto vengono salvate come immagini quando il sito le fornisce.'),
-                          ('Quanto costa Premium?',
-                           'Premium costa 28 $ al mese o 120 $ all’anno. Dodici mesi a 28 $ sarebbero 336 $, '
-                           'quindi il piano annuale è 120 $.'),
-                          ('Quanti link include Premium?',
-                           'Sia il piano mensile sia quello annuale includono 500 link ogni mese solare, '
-                           'conteggiati in UTC per l’account con accesso.'),
-                          ('Che succede dopo 500 link?',
-                           'I download continuano. Fino al reset del mese, il lotto usa i limiti gratuiti (33 link '
-                           'alla volta, 720p, circa 10 minuti). Gli annunci sono al momento disattivati per tutti '
-                           'i visitatori.'),
+                          
+                          
+                          
                           ('Devo installare qualcosa?',
                            'No. Apri il downloader nel browser del telefono o del computer.'),
                           ('Posso scaricare post privati?',
@@ -1706,11 +1511,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'MP3.</li><li>Tocca Scarica e tieni aperta la scheda finché il '
                                                 'browser non salva lo ZIP.</li></ol>'],
                                                ['Limiti da tenere presenti',
-                                                'Gratis: 720p, circa 10 minuti per video, 33 link, circa 120 link '
-                                                'all’ora da un indirizzo. Premium (28 $ al mese o 120 $ all’anno): '
-                                                '1080p, circa 60 minuti, 100 link alla volta, 500 link ogni mese '
-                                                'solare per l’account con accesso. Post privati, Stories e video '
-                                                'che richiedono l’accesso vengono saltati in entrambi i piani.',
+                                                'Gratis: 720p, circa 10 minuti per video, 33 link, circa 120 link all’ora da un indirizzo. Post privati, Stories e video che richiedono l’accesso vengono saltati in entrambi i piani.',
                                                 'Guide per sito: <a href="/how-to/youtube/">YouTube</a>, <a '
                                                 'href="/how-to/instagram/">Instagram</a>, <a '
                                                 'href="/how-to/tiktok/">TikTok</a>, <a '
@@ -1768,7 +1569,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'immagini, album e video pubblici.</li><li><a '
                                             'href="/flickr-downloader/">Flickr</a> — foto pubbliche, anche con i '
                                             'link corti flic.kr.</li></ul>'],
-                                           ['Cosa nessun piano può aggiungere',
+                                           ['Cosa questo sito non può aggiungere',
                                             'Il sito non effettua l’accesso, quindi post privati, video solo per i '
                                             'membri e Stories restano fuori portata. Altri link pubblici possono '
                                             'comunque funzionare se il downloader riesce a leggerli, ma l’elenco '
@@ -1838,7 +1639,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                            'No. TikTok è una delle dodici reti documentate e puoi mescolarle nello '
                                            'stesso lotto.'),
                                           ('Quanti link posso incollare?',
-                                           '33 nella pagina gratuita, 100 con Premium, in uno ZIP.'),
+                                           'Fino a 33, in uno ZIP.'),
                                           ('Sostenete di essere più veloci di qualsiasi altro sito?',
                                            'No. La velocità dipende dalla rete di origine e dal file. La '
                                            'differenza che documentiamo è l’elenco: molti link, più reti, uno '
@@ -1874,14 +1675,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'tidak didukung. Gunakan tautan publik yang terbuka di jendela pribadi '
                                             'browser, tanpa akun.'],
                                            ['Durasi, kualitas, dan batas per jam',
-                                            'Di halaman gratis, video yang lebih panjang dari sekitar 10 menit '
-                                            'ditolak, dan kualitas berhenti di 720p (720×1280 untuk Short '
-                                            'vertikal). Satu batch berhenti di 33 tautan. Dari satu alamat Anda '
-                                            'dapat memulai sekitar 120 tautan per jam. Premium mengizinkan sekitar '
-                                            '60 menit, 1080p, dan 100 tautan sekaligus, dengan 500 tautan setiap '
-                                            'bulan kalender (UTC) untuk akun yang sudah masuk. Setelah batas '
-                                            'bulanan itu Anda tetap dapat mengunduh, dengan batas gratis, sampai '
-                                            'bulan dimulai lagi.'],
+                                            'Di halaman gratis, video yang lebih panjang dari sekitar 10 menit ditolak, dan kualitas berhenti di 720p (720×1280 untuk Short vertikal). Satu batch berhenti di 33 tautan. Dari satu alamat Anda dapat memulai sekitar 120 tautan per jam.'],
                                            ['“Situs sedang membatasi unduhan saat ini”',
                                             'Instagram, dan kadang situs lain, memperlambat atau memblokir alamat '
                                             'pusat data. Tunggu beberapa menit dan coba lagi hanya baris yang '
@@ -1909,21 +1703,17 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                       ('Bisakah saya mengunduh Stories Instagram?',
                                        'Tidak. Situs ini tidak masuk, jadi Stories dan Highlights dilewati.'),
                                       ('Dailymotion terlihat kualitasnya rendah',
-                                       'Tanpa masuk ke Dailymotion, berkas publik sering hanya 288p. Itu batas '
-                                       'jaringan itu, bukan sakelar Premium yang hilang.'),
-                                      ('Kepada siapa saya meminta pengembalian dana?',
-                                       'Lihat <a href="/refund/">kebijakan pengembalian dana</a>. Pemroses '
-                                       'pembayaran pada tanda terima yang menangani pengembalian.')]},
-        '/limits/': {'title': 'Batas gratis dan Premium di situs ini',
-                     'desc': 'Batas yang benar-benar berlaku: 33 atau 100 tautan, 720p atau 1080p, 10 atau 60 '
-                             'menit, 120 tautan per jam, dan 500 per bulan.',
+                                       'Tanpa masuk ke Dailymotion, berkas publik sering hanya 288p. '),
+                                      ]},
+        '/limits/': {'title': 'Batas unduhan di situs ini',
+                     'desc': 'Batas yang benar-benar berlaku: 33 tautan sekaligus, 720p, sekitar 10 menit per video, dan sekitar 120 tautan per jam.',
                      'h1': 'Batas unduhan di situs ini',
                      'lead': 'Ini adalah batas yang benar-benar ditegakkan server. Berlaku untuk semua jaringan '
                              'yang didukung, termasuk daftar campuran.',
                      'crumb': 'Batas',
                      'tool': True,
                      'howto': [('Tempel tautannya',
-                                'Tambahkan hingga 33 tautan publik di halaman gratis, atau 100 dengan Premium.'),
+                                'Tambahkan hingga 33 tautan publik.'),
                                ('Periksa batasnya',
                                 'Video yang terlalu panjang atau terlalu besar ditolak; baris lain tetap selesai.'),
                                ('Unduh satu ZIP', 'Ketuk Unduh dan biarkan tab tetap terbuka.')],
@@ -1935,33 +1725,17 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                    'slide karusel disimpan sebagai gambar dalam mode Auto.</li><li>Tidak ada masuk '
                                    'ke Instagram, YouTube, atau situs lain, jadi postingan pribadi dan Stories '
                                    'dilewati.</li></ul>'],
-                                  ['Premium',
-                                   'Premium berharga US$28 per bulan atau US$120 per tahun. Mengizinkan 100 tautan '
-                                   'sekaligus, video hingga 1080p, dan sekitar 60 menit (3600 detik) per video. '
-                                   'Batch Anda berjalan mendahului batch gratis. Paket bulanan dan tahunan '
-                                   'mencakup 500 tautan setiap bulan kalender, dihitung dalam UTC untuk akun yang '
-                                   'sudah masuk. Setelah batas itu, unduhan berlanjut dengan batas gratis sampai '
-                                   'bulan dimulai lagi. Iklan saat ini dimatikan untuk semua pengunjung, termasuk '
-                                   'di halaman gratis.'],
-                                  ['Yang bukan batas paket',
-                                   'Sebuah situs tetap dapat menolak permintaan publik: pembatasan Instagram, '
-                                   'postingan yang dihapus, pemblokiran wilayah, atau berkas Dailymotion yang '
-                                   'tanpa masuk hanya 288p. Premium tidak menaikkan hambatan itu. Video YouTube '
-                                   'yang dibatasi usia dan membutuhkan akun Google tetap tidak tersedia di kedua '
-                                   'paket.',
-                                   'Lihat <a href="/pricing/">harga</a>, <a href="/troubleshooting/">error '
-                                   'unduhan</a>, dan <a href="/faq/">pertanyaan umum</a>.']],
-                     'faq': [('Apakah 500 tautan per bulan berlaku jika saya belum masuk?',
-                              'Batas 500 dihitung pada akun yang sudah masuk. Pengunjung yang belum masuk dibatasi '
-                              'oleh batch 33 tautan dan batas sekitar 120 tautan per jam.'),
+                                  
+                                  ['Yang bukan batas situs ini',
+                                   'Sebuah situs tetap dapat menolak permintaan publik: pembatasan Instagram, postingan yang dihapus, pemblokiran wilayah, atau berkas Dailymotion yang tanpa masuk hanya 288p. Video YouTube yang dibatasi usia dan membutuhkan akun Google tetap tidak tersedia.',
+                                   'Lihat <a href="/troubleshooting/">error unduhan</a> dan <a href="/faq/">pertanyaan umum</a>.']],
+                     'faq': [
                              ('Apakah 720p cukup untuk Shorts?',
                               'Short bersifat vertikal. Hingga 720p di situs ini berarti hingga 720×1280 di '
                               'halaman gratis, bukan kotak 360p.'),
-                             ('Apakah Premium membuka postingan pribadi?',
-                              'Tidak. Tidak ada paket yang masuk ke jejaring sosial.')]},
+                             ]},
         '/faq/': {'title': 'Pertanyaan umum | Bulk Media Downloader',
-                  'desc': 'Jawaban tentang situs yang didukung, batas gratis, Premium US$28 per bulan atau US$120 '
-                          'per tahun, dan batas 500 tautan per bulan.',
+                  'desc': 'Jawaban tentang situs yang didukung, batas, format, dan tempat ZIP disimpan.',
                   'h1': 'Pertanyaan yang sering diajukan',
                   'lead': 'Jawaban singkat tentang pengunduh massal. Kotak di bawah adalah alat yang sama seperti '
                           'di beranda: tambahkan hingga 33 tautan publik dan simpan satu ZIP.',
@@ -1988,8 +1762,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                 'berkas Imgur sekaligus</a></li><li><a href="/how-to/flickr/">Cara mengunduh '
                                 'banyak foto Flickr sekaligus</a></li><li><a href="/how-to/wikimedia/">Cara '
                                 'mengunduh banyak berkas Wikimedia sekaligus</a></li></ul>',
-                                'Harga dan jumlah tautan bulanan juga ada di <a href="/pricing/">halaman '
-                                'harga</a>.']],
+                                'Semua batas juga ada di <a href="/limits/">halaman batas</a>.']],
                   'faq': [('Apa yang dilakukan Bulk Media Downloader?',
                            'Ini adalah situs yang mengunduh daftar tautan publik sebagai satu ZIP di browser Anda. '
                            'Tempel tautannya, ketuk Unduh, dan simpan berkas yang berhasil.'),
@@ -2000,16 +1773,9 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                           ('Apakah ini gratis?',
                            'Ya. Halaman gratis mengizinkan 33 tautan sekaligus, video hingga 720p, dan sekitar 10 '
                            'menit per video. Foto disimpan sebagai gambar jika situs menyediakannya.'),
-                          ('Berapa harga Premium?',
-                           'Premium seharga US$28 per bulan atau US$120 per tahun. Dua belas bulan seharga US$28 '
-                           'akan menjadi US$336, jadi paket tahunan adalah US$120.'),
-                          ('Berapa banyak tautan yang termasuk Premium?',
-                           'Paket bulanan dan tahunan sama-sama mencakup 500 tautan setiap bulan kalender, '
-                           'dihitung dalam UTC untuk akun yang sudah masuk.'),
-                          ('Apa yang terjadi setelah 500 tautan?',
-                           'Unduhan tetap berlanjut. Sampai bulan dimulai lagi, batch menggunakan batas gratis (33 '
-                           'tautan sekaligus, 720p, sekitar 10 menit). Iklan saat ini dimatikan untuk semua '
-                           'pengunjung.'),
+                          
+                          
+                          
                           ('Apakah saya perlu memasang sesuatu?',
                            'Tidak. Buka pengunduh di browser ponsel atau komputer.'),
                           ('Bisakah saya mengunduh postingan pribadi?',
@@ -2063,12 +1829,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'hanya MP3.</li><li>Ketuk Unduh dan biarkan tab tetap terbuka '
                                                 'sampai browser menyimpan ZIP.</li></ol>'],
                                                ['Batas yang perlu direncanakan',
-                                                'Gratis: 720p, sekitar 10 menit per video, 33 tautan, sekitar 120 '
-                                                'tautan per jam dari satu alamat. Premium (US$28 per bulan atau '
-                                                'US$120 per tahun): 1080p, sekitar 60 menit, 100 tautan sekaligus, '
-                                                '500 tautan setiap bulan kalender untuk akun yang sudah masuk. '
-                                                'Postingan pribadi, Stories, dan video yang memerlukan masuk '
-                                                'dilewati di kedua paket.',
+                                                'Gratis: 720p, sekitar 10 menit per video, 33 tautan, sekitar 120 tautan per jam dari satu alamat. Postingan pribadi, Stories, dan video yang memerlukan masuk dilewati.',
                                                 'Panduan per situs: <a href="/how-to/youtube/">YouTube</a>, <a '
                                                 'href="/how-to/instagram/">Instagram</a>, <a '
                                                 'href="/how-to/tiktok/">TikTok</a>, <a '
@@ -2128,7 +1889,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'album, dan video publik.</li><li><a '
                                             'href="/flickr-downloader/">Flickr</a> — foto publik, termasuk tautan '
                                             'pendek flic.kr.</li></ul>'],
-                                           ['Yang tidak dapat ditambahkan paket mana pun',
+                                           ['Yang tidak dapat ditambahkan situs ini',
                                             'Situs ini tidak masuk, jadi postingan pribadi, video khusus anggota, '
                                             'dan Stories tetap di luar jangkauan. Tautan publik lain masih bisa '
                                             'berfungsi jika pengunduh dapat membacanya, tetapi daftar di atas '
@@ -2198,7 +1959,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                            'Tidak. TikTok adalah salah satu dari dua belas situs yang '
                                            'didokumentasikan, dan Anda dapat mencampurnya dalam satu batch.'),
                                           ('Berapa banyak tautan yang dapat saya tempel?',
-                                           '33 di halaman gratis, 100 dengan Premium, dalam satu ZIP.'),
+                                           'Hingga 33, dalam satu ZIP.'),
                                           ('Apakah Anda mengklaim lebih cepat daripada setiap situs lain?',
                                            'Tidak. Kecepatan tergantung pada situs sumber dan berkasnya. Perbedaan '
                                            'yang kami dokumentasikan adalah daftarnya: banyak tautan, beberapa '
@@ -2233,13 +1994,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             've Highlights desteklenmez. Hesapsız, gizli pencerede açılan herkese '
                                             'açık bir bağlantı kullanın.'],
                                            ['Süre, kalite ve saatlik sınır',
-                                            'Ücretsiz sayfada yaklaşık 10 dakikadan uzun bir video reddedilir ve '
-                                            'kalite 720p’de durur (dikey bir Short için 720×1280). Bir parti 33 '
-                                            'bağlantıda biter. Aynı adresten saatte yaklaşık 120 bağlantı '
-                                            'başlatabilirsiniz. Premium yaklaşık 60 dakikaya, 1080p’ye ve bir '
-                                            'seferde 100 bağlantıya izin verir; oturum açık hesap için her takvim '
-                                            'ayında (UTC) 500 bağlantı vardır. Bu aylık tavanın ardından, ay '
-                                            'yenilenene kadar ücretsiz sınırlarla indirmeye devam edebilirsiniz.'],
+                                            'Ücretsiz sayfada yaklaşık 10 dakikadan uzun bir video reddedilir ve kalite 720p’de durur (dikey bir Short için 720×1280). Bir parti 33 bağlantıda biter. Aynı adresten saatte yaklaşık 120 bağlantı başlatabilirsiniz.'],
                                            ['“Site şu anda indirmeleri kısıtlıyor”',
                                             'Instagram ve bazen diğer siteler, veri merkezi adreslerini yavaşlatır '
                                             'veya engeller. Birkaç dakika bekleyin ve yalnızca başarısız satırları '
@@ -2268,21 +2023,17 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                       ('Instagram Stories indirebilir miyim?',
                                        'Hayır. Site giriş yapmaz, bu yüzden Stories ve Highlights atlanır.'),
                                       ('Dailymotion düşük kaliteli görünüyor',
-                                       'Dailymotion’a giriş olmadan herkese açık dosya çoğu zaman yalnızca '
-                                       '288p’dir. Bu o ağın sınırıdır, eksik bir Premium anahtarı değildir.'),
-                                      ('İadeyi kime sorabilirim?',
-                                       '<a href="/refund/">İade politikasına</a> bakın. Makbuzdaki ödeme işlemcisi '
-                                       'iadeleri yürütür.')]},
-        '/limits/': {'title': 'Bu sitedeki ücretsiz ve Premium sınırlar',
-                     'desc': 'Gerçek sınırlar: 33 veya 100 bağlantı, 720p veya 1080p, 10 veya 60 dakika, saatte '
-                             '120 bağlantı ve hesapta ayda 500.',
+                                       'Dailymotion’a giriş olmadan herkese açık dosya çoğu zaman yalnızca 288p’dir. '),
+                                      ]},
+        '/limits/': {'title': 'Bu sitedeki indirme sınırları',
+                     'desc': 'Gerçek sınırlar: bir seferde 33 bağlantı, 720p, video başına yaklaşık 10 dakika ve saatte yaklaşık 120 bağlantı.',
                      'h1': 'Bu sitedeki indirme sınırları',
                      'lead': 'Bunlar sunucunun gerçekten uyguladığı sınırlardır. Desteklenen her ağ için, karışık '
                              'bir listede de geçerlidir.',
                      'crumb': 'Sınırlar',
                      'tool': True,
                      'howto': [('Bağlantıları yapıştırın',
-                                'Ücretsiz sayfada en fazla 33 herkese açık bağlantı ekleyin, Premium ile 100.'),
+                                'En fazla 33 herkese açık bağlantı ekleyin.'),
                                ('Sınırları kontrol edin',
                                 'Çok uzun veya çok büyük bir video reddedilir; diğer satırlar yine biter.'),
                                ('Bir ZIP indirin', 'İndir’e dokunun ve sekmeyi açık tutun.')],
@@ -2294,31 +2045,17 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                    'slaytları Auto kipinde resim olarak kaydedilir.</li><li>Instagram, YouTube '
                                    'veya diğer sitelere giriş yoktur, bu yüzden özel gönderiler ve Stories '
                                    'atlanır.</li></ul>'],
-                                  ['Premium',
-                                   'Premium ayda 28 $ veya yılda 120 $ tutar. Bir seferde 100 bağlantıya, 1080p '
-                                   'videoya ve video başına yaklaşık 60 dakikaya (3600 saniye) izin verir. '
-                                   'Partiniz ücretsiz partilerden önce çalışır. Aylık ve yıllık plan, oturum açık '
-                                   'hesap için her takvim ayında UTC ile sayılan 500 bağlantı içerir. Bu tavandan '
-                                   'sonra indirmeler, ay yenilenene kadar ücretsiz sınırlarla sürer. Reklamlar şu '
-                                   'anda tüm ziyaretçiler için, ücretsiz sayfa dahil, kapalıdır.'],
-                                  ['Plan sınırı olmayan şeyler',
-                                   'Bir site yine de herkese açık bir isteği reddedebilir: Instagram hız sınırı, '
-                                   'silinmiş bir gönderi, bölge engeli veya giriş olmadan yalnızca 288p olan bir '
-                                   'Dailymotion dosyası. Premium bu engelleri yükseltmez. Google hesabı isteyen '
-                                   'yaş sınırlı YouTube videoları her iki planda da kullanılamaz.',
-                                   '<a href="/pricing/">Fiyatlara</a>, <a href="/troubleshooting/">indirme '
-                                   'hatalarına</a> ve <a href="/faq/">sık sorulan sorulara</a> bakın.']],
-                     'faq': [('Ayda 500 bağlantı, oturum açık değilken de geçerli midir?',
-                              '500’lük tavan, oturum açık hesapta sayılır. Oturum açmamış bir ziyaretçi 33’lük '
-                              'parti ve saatte yaklaşık 120 bağlantı tavanıyla sınırlıdır.'),
+                                  
+                                  ['Site sınırı olmayan şeyler',
+                                   'Bir site yine de herkese açık bir isteği reddedebilir: Instagram hız sınırı, silinmiş bir gönderi, bölge engeli veya giriş olmadan yalnızca 288p olan bir Dailymotion dosyası. Google hesabı isteyen yaş sınırlı YouTube videoları kullanılamaz.',
+                                   '<a href="/troubleshooting/">İndirme hatalarına</a> ve <a href="/faq/">sık sorulan sorulara</a> bakın.']],
+                     'faq': [
                              ('Shorts için 720p yeterli midir?',
                               'Short dikeydir. Bu sitede 720p’ye kadar, ücretsiz sayfada 720×1280’e kadar '
                               'demektir; 360p’lik bir kare değil.'),
-                             ('Premium özel gönderileri açar mı?',
-                              'Hayır. Hiçbir plan sosyal ağlara giriş yapmaz.')]},
+                             ]},
         '/faq/': {'title': 'Sık sorulan sorular | Bulk Media Downloader',
-                  'desc': 'Desteklenen siteler, ücretsiz sınırlar, ayda 28 $ veya yılda 120 $ tutan Premium ve '
-                          'ayda 500 bağlantılık tavan hakkında yanıtlar.',
+                  'desc': 'Desteklenen siteler, sınırlar, biçimler ve ZIP’in nereye kaydedildiği hakkında yanıtlar.',
                   'h1': 'Sık sorulan sorular',
                   'lead': 'Toplu indirici hakkında kısa yanıtlar. Aşağıdaki kutu, ana sayfadakiyle aynı araçtır: '
                           'en fazla 33 herkese açık bağlantı ekleyin ve bir ZIP kaydedin.',
@@ -2346,8 +2083,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                 'kerede indirme</a></li><li><a href="/how-to/flickr/">Birden fazla Flickr '
                                 'fotoğrafını bir kerede indirme</a></li><li><a href="/how-to/wikimedia/">Birden '
                                 'fazla Wikimedia dosyasını bir kerede indirme</a></li></ul>',
-                                'Fiyatlar ve aylık bağlantı sayısı <a href="/pricing/">fiyat sayfasında</a> da '
-                                'vardır.']],
+                                'Tüm sınırlar <a href="/limits/">sınırlar sayfasında</a> da vardır.']],
                   'faq': [('Bulk Media Downloader ne yapar?',
                            'Tarayıcınızda herkese açık bağlantılardan oluşan bir listeyi tek ZIP olarak indiren '
                            'bir sitedir. Bağlantıları yapıştırın, İndir’e dokunun ve çalışan dosyaları kaydedin.'),
@@ -2359,16 +2095,9 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                            'Evet. Ücretsiz sayfa bir seferde 33 bağlantıya, 720p’ye kadar videoya ve video başına '
                            'yaklaşık 10 dakikaya izin verir. Siteler sunduğunda fotoğraflar resim olarak '
                            'kaydedilir.'),
-                          ('Premium ne kadar tutar?',
-                           'Premium ayda 28 $ veya yılda 120 $ tutar. 28 $’dan on iki ay 336 $ eder, bu yüzden '
-                           'yıllık plan 120 $’dır.'),
-                          ('Premium kaç bağlantı içerir?',
-                           'Hem aylık hem yıllık plan, oturum açık hesap için her takvim ayında UTC ile sayılan '
-                           '500 bağlantı içerir.'),
-                          ('500 bağlantıdan sonra ne olur?',
-                           'İndirmeler sürer. Ay yenilenene kadar parti ücretsiz sınırları kullanır (bir seferde '
-                           '33 bağlantı, 720p, yaklaşık 10 dakika). Reklamlar şu anda tüm ziyaretçiler için '
-                           'kapalıdır.'),
+                          
+                          
+                          
                           ('Bir şey yüklemem gerekir mi?',
                            'Hayır. İndiriciyi telefon veya bilgisayar tarayıcısında açın.'),
                           ('Özel gönderi indirebilir miyim?',
@@ -2420,13 +2149,8 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'verir.</li><li>Yalnızca MP4 veya yalnızca MP3 istemiyorsanız '
                                                 'Auto’yu bırakın.</li><li>İndir’e dokunun ve tarayıcı ZIP’i '
                                                 'kaydedene kadar sekmeyi açık tutun.</li></ol>'],
-                                               ['Planlamanız gereken sınırlar',
-                                                'Ücretsiz: 720p, video başına yaklaşık 10 dakika, 33 bağlantı, bir '
-                                                'adresten saatte yaklaşık 120 bağlantı. Premium (ayda 28 $ veya '
-                                                'yılda 120 $): 1080p, yaklaşık 60 dakika, bir seferde 100 '
-                                                'bağlantı, oturum açık hesap için her takvim ayında 500 bağlantı. '
-                                                'Özel gönderiler, Stories ve giriş isteyen videolar her iki planda '
-                                                'da atlanır.',
+                                               ['Akılda tutulması gereken sınırlar',
+                                                'Ücretsiz: 720p, video başına yaklaşık 10 dakika, 33 bağlantı, bir adresten saatte yaklaşık 120 bağlantı. Özel gönderiler, Stories ve giriş isteyen videolar atlanır.',
                                                 'Site kılavuzları: <a href="/how-to/youtube/">YouTube</a>, <a '
                                                 'href="/how-to/instagram/">Instagram</a>, <a '
                                                 'href="/how-to/tiktok/">TikTok</a>, <a '
@@ -2487,7 +2211,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'görseller, albümler ve videolar.</li><li><a '
                                             'href="/flickr-downloader/">Flickr</a> — herkese açık fotoğraflar, '
                                             'kısa flic.kr bağlantıları dahil.</li></ul>'],
-                                           ['Hiçbir planın ekleyemeyeceği şeyler',
+                                           ['Bu sitenin ekleyemeyeceği şeyler',
                                             'Site giriş yapmaz, bu yüzden özel gönderiler, yalnızca üyelere açık '
                                             'videolar ve Stories erişimin dışında kalır. İndirici okuyabildiğinde '
                                             'diğer herkese açık bağlantılar yine de çalışabilir, ancak yukarıdaki '
@@ -2558,7 +2282,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                            'Hayır. TikTok, belgelenen on iki siteden biridir ve bunları aynı '
                                            'partide karıştırabilirsiniz.'),
                                           ('Kaç bağlantı yapıştırabilirim?',
-                                           'Ücretsiz sayfada 33, Premium ile 100, tek ZIP’te.'),
+                                           'En fazla 33, tek ZIP’te.'),
                                           ('Her siteden daha hızlı olduğunuzu mu iddia ediyorsunuz?',
                                            'Hayır. Hız, kaynak siteye ve dosyaya bağlıdır. Belgelediğimiz fark '
                                            'listedir: birçok bağlantı, birkaç ağ, bir ZIP.')]}},
@@ -2593,13 +2317,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'Используйте открытую ссылку, которая открывается в приватном окне '
                                             'браузера без аккаунта.'],
                                            ['Длительность, качество и лимит в час',
-                                            'На бесплатной странице видео длиннее примерно 10 минут отклоняется, а '
-                                            'качество останавливается на 720p (720×1280 для вертикального Short). '
-                                            'Пакет ограничен 33 ссылками. С одного адреса можно начать примерно '
-                                            '120 ссылок в час. Premium позволяет около 60 минут, 1080p и 100 '
-                                            'ссылок за раз, а также 500 ссылок каждый календарный месяц (UTC) для '
-                                            'аккаунта со входом. После этого месячного потолка можно продолжать '
-                                            'скачивать по бесплатным лимитам, пока месяц не начнётся заново.'],
+                                            'На бесплатной странице видео длиннее примерно 10 минут отклоняется, а качество останавливается на 720p (720×1280 для вертикального Short). Пакет ограничен 33 ссылками. С одного адреса можно начать примерно 120 ссылок в час.'],
                                            ['«Сайт сейчас ограничивает загрузки»',
                                             'Instagram и иногда другие сайты замедляют или блокируют адреса '
                                             'центров обработки данных. Подождите несколько минут и повторите '
@@ -2626,21 +2344,17 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                       ('Можно ли скачать Stories из Instagram?',
                                        'Нет. Сайт не входит в аккаунт, поэтому Stories и Highlights пропускаются.'),
                                       ('У Dailymotion низкое качество',
-                                       'Без входа в Dailymotion открытый файл часто бывает только 288p. Это '
-                                       'ограничение самой сети, а не отсутствующий переключатель Premium.'),
-                                      ('К кому обращаться за возвратом?',
-                                       'См. <a href="/refund/">политику возврата</a>. Возвратами занимается '
-                                       'платёжный сервис, указанный в квитанции.')]},
-        '/limits/': {'title': 'Бесплатные и Premium-лимиты этого сайта',
-                     'desc': 'Реальные лимиты: 33 или 100 ссылок, 720p или 1080p, 10 или 60 минут, 120 ссылок в '
-                             'час и 500 в месяц на аккаунте со входом.',
+                                       'Без входа в Dailymotion открытый файл часто бывает только 288p. '),
+                                      ]},
+        '/limits/': {'title': 'Лимиты загрузки на этом сайте',
+                     'desc': 'Реальные лимиты: 33 ссылки за раз, 720p, около 10 минут на видео и около 120 ссылок в час.',
                      'h1': 'Лимиты загрузки на этом сайте',
                      'lead': 'Это лимиты, которые сервер действительно применяет. Они действуют для всех '
                              'поддерживаемых сетей, в том числе в смешанном списке.',
                      'crumb': 'Лимиты',
                      'tool': True,
                      'howto': [('Вставьте ссылки',
-                                'Добавьте до 33 открытых ссылок на бесплатной странице или 100 с Premium.'),
+                                'Добавьте до 33 открытых ссылок.'),
                                ('Проверьте лимиты',
                                 'Слишком длинное или тяжёлое видео отклоняется; остальные строки всё равно '
                                 'завершаются.'),
@@ -2652,33 +2366,17 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                    'ссылок в час с одного адреса.</li><li>Фото и слайды карусели сохраняются как '
                                    'изображения в режиме «Авто».</li><li>Входа в Instagram, YouTube и другие сайты '
                                    'нет, поэтому закрытые посты и Stories пропускаются.</li></ul>'],
-                                  ['Premium',
-                                   'Premium стоит 28 $ в месяц или 120 $ в год. Он позволяет 100 ссылок за раз, '
-                                   'видео до 1080p и около 60 минут (3600 секунд) на видео. Ваш пакет запускается '
-                                   'раньше бесплатных. И месячный, и годовой тариф включают 500 ссылок каждый '
-                                   'календарный месяц, которые считаются по UTC для аккаунта со входом. После '
-                                   'этого потолка загрузки продолжаются по бесплатным лимитам, пока месяц не '
-                                   'начнётся заново. Реклама сейчас отключена для всех посетителей, в том числе на '
-                                   'бесплатной странице.'],
-                                  ['Что не является лимитом тарифа',
-                                   'Сайт всё равно может отклонить открытый запрос: ограничение частоты Instagram, '
-                                   'удалённый пост, региональная блокировка или файл Dailymotion, который без '
-                                   'входа бывает только 288p. Premium эти барьеры не поднимает. Видео YouTube с '
-                                   'возрастным ограничением, для которых нужен аккаунт Google, недоступны в обоих '
-                                   'тарифах.',
-                                   'См. <a href="/pricing/">цены</a>, <a href="/troubleshooting/">ошибки '
-                                   'загрузки</a> и <a href="/faq/">часто задаваемые вопросы</a>.']],
-                     'faq': [('Действуют ли 500 ссылок в месяц, если я не вошёл?',
-                              'Потолок в 500 считается на аккаунте со входом. Посетитель без входа ограничен '
-                              'пакетом из 33 ссылок и потолком около 120 ссылок в час.'),
+                                  
+                                  ['Что не является лимитом сайта',
+                                   'Сайт всё равно может отклонить открытый запрос: ограничение частоты Instagram, удалённый пост, региональная блокировка или файл Dailymotion, который без входа бывает только 288p. Видео YouTube с возрастным ограничением, для которых нужен аккаунт Google, недоступны.',
+                                   'См. ']],
+                     'faq': [
                              ('Хватает ли 720p для Shorts?',
                               'Short вертикальный. «До 720p» на этом сайте означает до 720×1280 на бесплатной '
                               'странице, а не квадрат 360p.'),
-                             ('Открывает ли Premium закрытые посты?',
-                              'Нет. Ни один тариф не входит в социальные сети.')]},
+                             ]},
         '/faq/': {'title': 'Частые вопросы | Bulk Media Downloader',
-                  'desc': 'Ответы о поддерживаемых сайтах, бесплатных лимитах, Premium за 28 $ в месяц или 120 $ в '
-                          'год и потолке 500 ссылок в месяц.',
+                  'desc': 'Ответы о поддерживаемых сайтах, лимитах, форматах и о том, куда сохраняется ZIP.',
                   'h1': 'Часто задаваемые вопросы',
                   'lead': 'Короткие ответы о массовом загрузчике. Поле ниже — тот же инструмент, что на главной: '
                           'добавьте до 33 открытых ссылок и сохраните один ZIP.',
@@ -2704,8 +2402,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                 'Imgur</a></li><li><a href="/how-to/flickr/">Как скачать сразу много фото с '
                                 'Flickr</a></li><li><a href="/how-to/wikimedia/">Как скачать сразу много файлов с '
                                 'Wikimedia</a></li></ul>',
-                                'Цены и месячный счётчик ссылок также есть на <a href="/pricing/">странице '
-                                'тарифов</a>.']],
+                                'Все лимиты также есть на <a href="/limits/">странице лимитов</a>.']],
                   'faq': [('Что делает Bulk Media Downloader?',
                            'Это сайт, который скачивает список открытых ссылок одним ZIP в вашем браузере. '
                            'Вставьте ссылки, нажмите «Скачать» и сохраните файлы, которые удалось получить.'),
@@ -2716,15 +2413,9 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                           ('Это бесплатно?',
                            'Да. Бесплатная страница позволяет 33 ссылки за раз, видео до 720p и около 10 минут на '
                            'видео. Фото сохраняются как изображения, если сайт их отдаёт.'),
-                          ('Сколько стоит Premium?',
-                           'Premium стоит 28 $ в месяц или 120 $ в год. Двенадцать месяцев по 28 $ были бы 336 $, '
-                           'поэтому годовой тариф — 120 $.'),
-                          ('Сколько ссылок включает Premium?',
-                           'И месячный, и годовой тариф включают 500 ссылок каждый календарный месяц, которые '
-                           'считаются по UTC для аккаунта со входом.'),
-                          ('Что происходит после 500 ссылок?',
-                           'Загрузки продолжаются. До начала нового месяца пакет идёт по бесплатным лимитам (33 '
-                           'ссылки за раз, 720p, около 10 минут). Реклама сейчас отключена для всех посетителей.'),
+                          
+                          
+                          
                           ('Нужно ли что-то устанавливать?',
                            'Нет. Откройте загрузчик в браузере телефона или компьютера.'),
                           ('Можно ли скачивать закрытые посты?',
@@ -2778,11 +2469,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'только MP3.</li><li>Нажмите «Скачать» и не закрывайте вкладку, '
                                                 'пока браузер не сохранит ZIP.</li></ol>'],
                                                ['Какие лимиты закладывать',
-                                                'Бесплатно: 720p, около 10 минут на видео, 33 ссылки, около 120 '
-                                                'ссылок в час с одного адреса. Premium (28 $ в месяц или 120 $ в '
-                                                'год): 1080p, около 60 минут, 100 ссылок за раз, 500 ссылок каждый '
-                                                'календарный месяц для аккаунта со входом. Закрытые посты, Stories '
-                                                'и видео, для которых нужен вход, пропускаются в обоих тарифах.',
+                                                'Бесплатно: 720p, около 10 минут на видео, 33 ссылки, около 120 ссылок в час с одного адреса. Закрытые посты, Stories и видео, для которых нужен вход, пропускаются.',
                                                 'Руководства по сайтам: <a href="/how-to/youtube/">YouTube</a>, <a '
                                                 'href="/how-to/instagram/">Instagram</a>, <a '
                                                 'href="/how-to/tiktok/">TikTok</a>, <a '
@@ -2841,7 +2528,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'изображения, альбомы и видео.</li><li><a '
                                             'href="/flickr-downloader/">Flickr</a> — открытые фото, в том числе '
                                             'короткие ссылки flic.kr.</li></ul>'],
-                                           ['Чего не добавит ни один тариф',
+                                           ['Чего не добавит этот сайт',
                                             'Сайт не входит в аккаунты, поэтому закрытые посты, видео только для '
                                             'участников и Stories остаются недоступны. Другие открытые ссылки всё '
                                             'же могут сработать, если загрузчик их читает, но список выше — это '
@@ -2912,7 +2599,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                            'Нет. TikTok — одна из двенадцати документированных сетей, и их можно '
                                            'смешивать в одном пакете.'),
                                           ('Сколько ссылок можно вставить?',
-                                           '33 на бесплатной странице, 100 с Premium, в одном ZIP.'),
+                                           'До 33, в одном ZIP.'),
                                           ('Вы утверждаете, что быстрее любого другого сайта?',
                                            'Нет. Скорость зависит от исходного сайта и файла. Разница, которую мы '
                                            'фиксируем, — это список: много ссылок, несколько сетей, один ZIP.')]}},
@@ -2932,7 +2619,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                          'जो फ़ाइलें बन गईं उन्हें ZIP से निकाल लें। केवल बची लिंक नई सूची में '
                                          'चिपकाएँ।'),
                                         ('सीमा या लॉग इन जाँचें',
-                                         'वीडियो आपके प्लान से लंबा तो हो सकता है, या साइट लॉग इन माँगती हो। निजी '
+                                         'वीडियो सीमा से लंबा तो हो सकता है, या साइट लॉग इन माँगती हो। निजी '
                                          'पोस्ट यहाँ नहीं खुलते।')],
                               'sections': [['एक पंक्ति असफल, बाकी पूरा',
                                             'यह डाउनलोडर सूची को एक काम मानता है। जो फ़ाइलें बनती हैं वे एक ZIP '
@@ -2944,10 +2631,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'छूट जाते हैं। Stories और हाइलाइट्स समर्थित नहीं हैं। अगर बिना खाते '
                                             'ब्राउज़र पोस्ट न खोले, तो यह टूल भी नहीं खोलेगा।'],
                                            ['समय, गुणवत्ता और घंटे की सीमा',
-                                            'मुफ़्त पेज पर वीडियो लगभग 10 मिनट और 720p तक है, एक बैच में 33 लिंक, '
-                                            'और एक पते से लगभग 120 लिंक प्रति घंटा। उससे लंबा या बड़ा वीडियो केवल '
-                                            'उसी पंक्ति में अस्वीकृत होता है। प्रीमियम सीमाएँ बढ़ाता है: देखें <a '
-                                            'href="/limits/">सीमाएँ</a> और <a href="/pricing/">कीमतें</a>।'],
+                                            'मुफ़्त पेज पर वीडियो लगभग 10 मिनट और 720p तक है, एक बैच में 33 लिंक, और एक पते से लगभग 120 लिंक प्रति घंटा। उससे लंबा या बड़ा वीडियो केवल उसी पंक्ति में अस्वीकृत होता है। '],
                                            ['Facebook और डेटा-सेंटर पते',
                                             'Facebook अक्सर डेटा-सेंटर पते को मना कर देता है। यह वास्तविक सीमा है। '
                                             'पंक्ति पर कारण दिखता है। थोड़ी देर बाद केवल वे लिंक दोहराना कभी-कभी '
@@ -2974,13 +2658,10 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                       ('Facebook बार-बार क्यों रुकता है?',
                                        'Facebook अक्सर डेटा-सेंटर पते रोकता है। कारण पंक्ति पर लिखा होता है; थोड़ी '
                                        'देर बाद केवल वे लिंक दोहराएँ।')]},
-        '/limits/': {'title': 'सीमाएँ: मुफ़्त और प्रीमियम प्लान',
-                     'desc': 'मुफ़्त: 33 लिंक, 720p, लगभग 10 मिनट, घंटे में लगभग 120। प्रीमियम 28 $ प्रति माह या '
-                             '120 $ प्रति वर्ष: 100 लिंक, 1080p, 60 मिनट, महीने में 500।',
-                     'h1': 'मुफ़्त और प्रीमियम सीमाएँ',
-                     'lead': 'मुफ़्त पेज पर एक साथ 33 लिंक, वीडियो 720p और लगभग 10 मिनट तक, एक पते से लगभग 120 '
-                             'लिंक प्रति घंटा। प्रीमियम 28 $ प्रति माह या 120 $ प्रति वर्ष है। नीचे की तालिका वही '
-                             'है जो अन्य पेजों पर है।',
+        '/limits/': {'title': 'इस साइट की डाउनलोड सीमाएँ',
+                     'desc': 'मुफ़्त: 33 लिंक, 720p, लगभग 10 मिनट, घंटे में लगभग 120। ',
+                     'h1': 'डाउनलोड सीमाएँ',
+                     'lead': 'मुफ़्त पेज पर एक साथ 33 लिंक, वीडियो 720p और लगभग 10 मिनट तक, एक पते से लगभग 120 लिंक प्रति घंटा। नीचे की तालिका वही है जो अन्य पेजों पर है।',
                      'crumb': 'सीमाएँ',
                      'tool': True,
                      'howto': [],
@@ -2989,33 +2670,19 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                    'है (720×1280)। हर वीडियो लगभग 10 मिनट तक। एक नेटवर्क पते से लगभग 120 लिंक '
                                    'प्रति घंटा। फ़ोटो और कैरसेल ऑटो पर चित्र बनते हैं। खाता ज़रूरी नहीं। इस समय '
                                    'विज्ञापन बंद हैं।'],
-                                  ['प्रीमियम क्या बदलता है',
-                                   'एक साथ 100 लिंक, वीडियो 1080p तक, लगभग 60 मिनट, और आपका बैच मुफ़्त बैचों से '
-                                   'पहले चलता है। साइन-इन खाते के लिए प्रत्येक कैलेंडर माह (UTC) में 500 लिंक। उस '
-                                   'सीमा के बाद भी आप डाउनलोड कर सकते हैं, मुफ़्त सीमाओं पर, जब तक महीना रीसेट न '
-                                   'हो। मासिक योजना 28 $ प्रति माह है, वार्षिक 120 $ प्रति वर्ष (10 $ प्रति माह, '
-                                   '64% बचत)।',
-                                   'प्रीमियम निजी पोस्ट, Stories या लॉग इन नहीं खोलता। Dailymotion पर वह तेज़ '
-                                   'स्रोत नहीं गढ़ता, अगर सार्वजनिक फ़ाइल केवल 288p हो।'],
-                                  ['जो दोनों प्लान नहीं करते',
+                                  
+                                  ['जो यह साइट नहीं करती',
                                    'साइट लॉग इन नहीं करती। प्लेलिस्ट, बोर्ड, प्रोफ़ाइल या फ़ोटोस्ट्रीम एक लिंक से '
                                    'नहीं घूमते (Imgur एल्बम अपवाद है: हर सार्वजनिक छवि एक फ़ाइल)। Wikimedia पर '
                                    'केवल वर्तमान फ़ाइल बचती है, पुराने संस्करण नहीं। Facebook वीडियो से एक सबसे '
                                    'अच्छी फ़ाइल बचती है, HD अगर हो।',
-                                   'देखें <a href="/pricing/">कीमतें</a>, <a '
-                                   'href="/troubleshooting/">त्रुटियाँ</a>, <a href="/faq/">प्रश्न</a>।']],
-                     'faq': [('500 मासिक लिंक खत्म होने पर?',
-                              'आप तब भी डाउनलोड कर सकते हैं, मुफ़्त बैच आकार, गुणवत्ता और अवधि पर, जब तक कैलेंडर '
-                              'माह (UTC) रीसेट न हो।'),
-                             ('क्या प्रीमियम निजी पोस्ट खोलता है?',
-                              'नहीं। दोनों प्लान में लॉग इन नहीं है, इसलिए निजी पोस्ट, Stories और हाइलाइट्स छूटते '
-                              'हैं।'),
+                                   'देखें <a href="/troubleshooting/">त्रुटियाँ</a>, <a href="/faq/">प्रश्न</a>।']],
+                     'faq': [
+                             
                              ('घंटे की सीमा किसे लगती है?',
-                              'मुफ़्त पते पर लगभग 120 लिंक प्रति घंटा। प्रीमियम बैच मुफ़्त बैचों से पहले चलता है; '
-                              'मासिक 500 की टोपी साइन-इन खाते पर लगती है।')]},
+                              'मुफ़्त पते पर लगभग 120 लिंक प्रति घंटा। ')]},
         '/faq/': {'title': 'अक्सर पूछे प्रश्न | Bulk Media Downloader',
-                  'desc': 'समर्थित साइटें, मुफ़्त सीमाएँ, प्रीमियम 28 $ प्रति माह या 120 $ प्रति वर्ष, और कैलेंडर '
-                          'माह में 500 लिंक की टोपी — छोटे उत्तर।',
+                  'desc': 'समर्थित साइटें, सीमाएँ, फ़ॉर्मैट और ZIP कहाँ सेव होता है — छोटे उत्तर।',
                   'h1': 'अक्सर पूछे जाने वाले प्रश्न',
                   'lead': 'बल्क डाउनलोडर पर छोटे उत्तर। नीचे वही बॉक्स है जो होम पेज पर है: लिंक चिपकाएँ और एक ZIP '
                           'सहेजें।',
@@ -3025,10 +2692,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                             ('प्रारूप चुनें', 'मिश्रित सूची पर ऑटो रखें। केवल ध्वनि हो तो ऑडियो (MP3)।'),
                             ('ZIP सहेजें', 'डाउनलोड दबाएँ और टैब खुला रखें जब तक ब्राउज़र फ़ाइल न सहेज ले।')],
                   'sections': [['सबसे पहले यही जानना उपयोगी है',
-                                'यह साइट एक बल्क मीडिया डाउनलोडर है: कई सार्वजनिक लिंक, बारह नेटवर्क तक, एक ZIP। '
-                                'यह एक्सटेंशन या ऐप नहीं है। यह लॉग इन नहीं करता। मुफ़्त सीमाएँ और प्रीमियम कीमतें '
-                                '<a href="/limits/">सीमाएँ</a> और <a href="/pricing/">कीमतें</a> पर पूरी हैं। नीचे '
-                                'बार-बार आने वाले प्रश्न हैं।']],
+                                'यह साइट एक बल्क मीडिया डाउनलोडर है: कई सार्वजनिक लिंक, बारह नेटवर्क तक, एक ZIP। यह एक्सटेंशन या ऐप नहीं है। यह लॉग इन नहीं करता। नीचे बार-बार आने वाले प्रश्न हैं।']],
                   'faq': [('कौन सी साइटें समर्थित हैं?',
                            'YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion, '
                            'Wikimedia, Imgur और Flickr। उन्हें एक सूची में मिलाया जा सकता है। विवरण: <a '
@@ -3036,9 +2700,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                           ('क्या यह मुफ़्त है?',
                            'हाँ। मुफ़्त पेज पर 33 लिंक, वीडियो 720p और लगभग 10 मिनट, एक पते से लगभग 120 लिंक प्रति '
                            'घंटा। खाता नहीं चाहिए।'),
-                          ('प्रीमियम की कीमत?',
-                           '28 $ प्रति माह या 120 $ प्रति वर्ष। एक साथ 100 लिंक, 1080p, लगभग 60 मिनट, प्राथमिकता '
-                           'कतार, और साइन-इन खाते के लिए प्रत्येक कैलेंडर माह (UTC) में 500 लिंक।'),
+                          
                           ('क्या एक्सटेंशन या ऐप चाहिए?',
                            'नहीं। यह वेबपेज ब्राउज़र में चलता है, फ़ोन या कंप्यूटर पर। कुछ इंस्टॉल नहीं करना।'),
                           ('निजी पोस्ट या Stories?',
@@ -3073,11 +2735,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                              'डाउनलोड दबाएँ। सफल फ़ाइलें एक संग्रह में आती हैं; असफल लिंक '
                                              'failures.txt में।')],
                                   'sections': [['सूची ही काम है',
-                                                'एक-लिंक वाले डाउनलोडर हर पते पर पेस्ट और इंतज़ार दोहराते हैं। '
-                                                'यहाँ आप 33 तक लिंक जोड़ते हैं (प्रीमियम पर 100) और एक बार डाउनलोड '
-                                                'दबाते हैं। जब होस्ट अनुमति दे, ब्राउज़र फ़ाइल सीधे लाता है। जब '
-                                                'नहीं, सर्वर स्ट्रीम करता है या चित्र और ध्वनि जोड़ता है; ZIP फिर '
-                                                'भी ब्राउज़र में बनता है।'],
+                                                'एक-लिंक वाले डाउनलोडर हर पते पर पेस्ट और इंतज़ार दोहराते हैं। यहाँ आप 33 तक लिंक जोड़ते हैं और एक बार डाउनलोड दबाते हैं। जब होस्ट अनुमति दे, ब्राउज़र फ़ाइल सीधे लाता है। जब नहीं, सर्वर स्ट्रीम करता है या चित्र और ध्वनि जोड़ता है; ZIP फिर भी ब्राउज़र में बनता है।'],
                                                ['नेटवर्क मिलाना',
                                                 'YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, '
                                                 'Vimeo, Dailymotion, Wikimedia, Imgur और Flickr एक सूची में बैठ '
@@ -3096,8 +2754,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'href="/how-to/youtube/">नेटवर्क गाइड</a>, <a '
                                                 'href="/compare-downloaders/">अन्य टूल से अंतर</a>।']],
                                   'faq': [('एक ZIP में कितने लिंक?',
-                                           'मुफ़्त पेज पर 33, प्रीमियम पर 100। साइन-इन प्रीमियम खाते की मासिक टोपी '
-                                           '500 लिंक प्रति कैलेंडर माह (UTC) है।'),
+                                           'एक बार में 33 लिंक तक।'),
                                           ('क्या मैं साइटें मिला सकता हूँ?',
                                            'हाँ। बारह समर्थित नेटवर्क एक बैच में आ सकते हैं।'),
                                           ('असफल लिंक ZIP में?',
@@ -3117,11 +2774,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                          'विभिन्न साइटों की लिंक एक सूची में आ सकती हैं, मुफ़्त पेज पर 33 तक।'),
                                         ('एक ZIP सहेजें', 'ऑटो मिश्रित प्रकारों को सही फ़ाइल में रखता है।')],
                               'sections': [['वीडियो और मिश्रित नेटवर्क',
-                                            'YouTube: वीडियो और Shorts, MP4 या MP3; प्लेलिस्ट क्रॉल नहीं; '
-                                            'आयु-सीमित वीडियो जिनके लिए लॉग इन चाहिए, छूटते हैं। TikTok: वीडियो '
-                                            'अक्सर बिना वॉटरमार्क प्लेयर फ़ाइल के, और फ़ोटो स्लाइडशो; Stories '
-                                            'नहीं। Vimeo: केवल खुले वीडियो, पासवर्ड नहीं। Dailymotion: खुले '
-                                            'वीडियो; बिना लॉग इन अक्सर 288p, और प्रीमियम तेज़ स्रोत नहीं गढ़ता।'],
+                                            'YouTube: वीडियो और Shorts, MP4 या MP3; प्लेलिस्ट क्रॉल नहीं; आयु-सीमित वीडियो जिनके लिए लॉग इन चाहिए, छूटते हैं। TikTok: वीडियो अक्सर बिना वॉटरमार्क प्लेयर फ़ाइल के, और फ़ोटो स्लाइडशो; Stories नहीं। Vimeo: केवल खुले वीडियो, पासवर्ड नहीं। '],
                                            ['फ़ोटो, कैरसेल और एल्बम',
                                             'Instagram: Reels, वीडियो, फ़ोटो, कैरसेल; Stories और हाइलाइट्स नहीं। '
                                             'Facebook: खुले वीडियो और फ़ोटो; एक वीडियो से एक सबसे अच्छी फ़ाइल; '
@@ -3166,12 +2819,8 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'हैं, बाकी सूची पूरी होती है। साइट लॉग इन नहीं करती, इसलिए निजी '
                                                 'पोस्ट और Stories नहीं मिलते — यह सीमा साफ़ कही जाती है, छिपी '
                                                 'सफलता नहीं।'],
-                                               ['विज्ञापन और कीमत',
-                                                'इस समय हर आगंतुक के लिए विज्ञापन बंद हैं। मुफ़्त सीमाएँ 33 लिंक, '
-                                                '720p और लगभग 10 मिनट हैं। प्रीमियम 28 $ प्रति माह या 120 $ प्रति '
-                                                'वर्ष पर अधिक लिंक और 1080p देता है। हम प्रतियोगियों के स्कोर नहीं '
-                                                'गढ़ते, और यह नहीं कहते कि यह पृष्ठ हर दूसरी साइट से तेज़ है। '
-                                                'YouTube जैसे कुछ स्रोत प्रॉक्सी के कारण धीमे हो सकते हैं।'],
+                                               ['विज्ञापन',
+                                                'इस समय हर आगंतुक के लिए विज्ञापन बंद हैं। मुफ़्त सीमाएँ 33 लिंक, 720p और लगभग 10 मिनट हैं। हम प्रतियोगियों के स्कोर नहीं गढ़ते, और यह नहीं कहते कि यह पृष्ठ हर दूसरी साइट से तेज़ है। YouTube जैसे कुछ स्रोत प्रॉक्सी के कारण धीमे हो सकते हैं।'],
                                                ['कब दूसरा टूल ठीक हो',
                                                 'अगर आपको एक ही TikTok लिंक चाहिए और आप उस साइट के इंटरफ़ेस से '
                                                 'परिचित हैं, तो एक-लिंक टूल काफ़ी हो सकता है। अगर आपको कई नेटवर्क '
@@ -3204,7 +2853,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                          'Lấy các tệp đã tạo ra khỏi ZIP. Chỉ dán các liên kết còn lại vào danh '
                                          'sách mới.'),
                                         ('Kiểm tra giới hạn hoặc đăng nhập',
-                                         'Video có thể dài hơn gói của bạn, hoặc trang yêu cầu đăng nhập. Bài '
+                                         'Video có thể dài hơn giới hạn, hoặc trang yêu cầu đăng nhập. Bài '
                                          'riêng tư không mở được ở đây.')],
                               'sections': [['Một dòng thất bại, phần còn lại hoàn tất',
                                             'Trình tải này coi danh sách là một việc. Các tệp tạo được vào một '
@@ -3217,10 +2866,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'trợ. Nếu trình duyệt không mở bài khi chưa có tài khoản, công cụ này '
                                             'cũng không mở được.'],
                                            ['Giới hạn thời lượng, chất lượng và theo giờ',
-                                            'Trên trang miễn phí, video khoảng 10 phút và tối đa 720p, 33 liên kết '
-                                            'mỗi lô, và khoảng 120 liên kết mỗi giờ từ một địa chỉ. Video dài hơn '
-                                            'hoặc lớn hơn chỉ bị từ chối trên dòng đó. Premium nâng giới hạn: xem '
-                                            '<a href="/limits/">giới hạn</a> và <a href="/pricing/">giá</a>.'],
+                                            'Trên trang miễn phí, video khoảng 10 phút và tối đa 720p, 33 liên kết mỗi lô, và khoảng 120 liên kết mỗi giờ từ một địa chỉ. Video dài hơn hoặc lớn hơn chỉ bị từ chối trên dòng đó. '],
                                            ['Facebook và địa chỉ trung tâm dữ liệu',
                                             'Facebook thường từ chối địa chỉ trung tâm dữ liệu. Đó là giới hạn '
                                             'thật. Lý do hiện trên dòng. Đợi rồi chỉ thử lại các liên kết đó đôi '
@@ -3248,13 +2894,10 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                       ('Vì sao Facebook thường dừng?',
                                        'Facebook thường chặn địa chỉ trung tâm dữ liệu. Lý do nằm trên dòng; đợi '
                                        'rồi chỉ thử lại các liên kết đó.')]},
-        '/limits/': {'title': 'Giới hạn: gói miễn phí và Premium',
-                     'desc': 'Miễn phí: 33 liên kết, 720p, khoảng 10 phút, khoảng 120 mỗi giờ. Premium 28 $ mỗi '
-                             'tháng hoặc 120 $ mỗi năm: 100 liên kết, 1080p, 60 phút, 500 mỗi tháng.',
-                     'h1': 'Giới hạn miễn phí và Premium',
-                     'lead': 'Trên trang miễn phí: 33 liên kết một lúc, video tối đa 720p và khoảng 10 phút, '
-                             'khoảng 120 liên kết mỗi giờ từ một địa chỉ. Premium là 28 $ mỗi tháng hoặc 120 $ mỗi '
-                             'năm. Bảng dưới đây giống các trang khác.',
+        '/limits/': {'title': 'Giới hạn tải xuống trên trang này',
+                     'desc': 'Miễn phí: 33 liên kết, 720p, khoảng 10 phút, khoảng 120 mỗi giờ. ',
+                     'h1': 'Giới hạn tải xuống',
+                     'lead': 'Trên trang miễn phí: 33 liên kết một lúc, video tối đa 720p và khoảng 10 phút, khoảng 120 liên kết mỗi giờ từ một địa chỉ. Bảng dưới đây giống các trang khác.',
                      'crumb': 'Giới hạn',
                      'tool': True,
                      'howto': [],
@@ -3263,33 +2906,19 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                    'hạn là cạnh ngắn hơn (720×1280). Mỗi video khoảng 10 phút. Khoảng 120 liên kết '
                                    'mỗi giờ từ một địa chỉ mạng. Ảnh và carousel thành hình khi để Tự động. Không '
                                    'cần tài khoản. Quảng cáo hiện đang tắt.'],
-                                  ['Premium thay đổi gì',
-                                   '100 liên kết một lúc, video tối đa 1080p, khoảng 60 phút, và lô của bạn chạy '
-                                   'trước các lô miễn phí. Với tài khoản đã đăng nhập: 500 liên kết mỗi tháng lịch '
-                                   '(UTC). Sau giới hạn đó bạn vẫn tải được, với giới hạn miễn phí, cho đến khi '
-                                   'tháng đặt lại. Gói tháng là 28 $ mỗi tháng, gói năm là 120 $ mỗi năm (10 $ mỗi '
-                                   'tháng, tiết kiệm 64%).',
-                                   'Premium không mở bài riêng tư, Stories hay đăng nhập. Trên Dailymotion, '
-                                   'Premium không tạo ra nguồn sắc hơn nếu tệp công khai chỉ là 288p.'],
-                                  ['Điều cả hai gói đều không làm',
+                                  
+                                  ['Điều trang này không làm',
                                    'Trang không đăng nhập. Danh sách phát, bảng, hồ sơ hoặc photostream không bị '
                                    'quét từ một liên kết (album Imgur là ngoại lệ: mỗi hình công khai một tệp). '
                                    'Trên Wikimedia chỉ tệp hiện tại được lưu, không phải bản cũ. Từ video Facebook '
                                    'chỉ lưu một tệp tốt nhất, HD nếu có.',
-                                   'Xem <a href="/pricing/">giá</a>, <a href="/troubleshooting/">lỗi</a>, <a '
-                                   'href="/faq/">câu hỏi</a>.']],
-                     'faq': [('Hết 500 liên kết tháng thì sao?',
-                              'Bạn vẫn tải được, với kích thước lô, chất lượng và thời lượng miễn phí, cho đến khi '
-                              'tháng lịch (UTC) đặt lại.'),
-                             ('Premium có mở bài riêng tư không?',
-                              'Không. Cả hai gói đều không đăng nhập, nên bài riêng tư, Stories và Highlights bị '
-                              'bỏ qua.'),
+                                   'Xem <a href="/troubleshooting/">lỗi</a>, <a href="/faq/">câu hỏi</a>.']],
+                     'faq': [
+                             
                              ('Giới hạn theo giờ áp dụng cho ai?',
-                              'Khoảng 120 liên kết mỗi giờ trên địa chỉ miễn phí. Lô Premium chạy trước các lô '
-                              'miễn phí; trần 500 mỗi tháng áp dụng cho tài khoản đã đăng nhập.')]},
+                              'Khoảng 120 liên kết mỗi giờ trên địa chỉ miễn phí. ')]},
         '/faq/': {'title': 'Câu hỏi thường gặp | Bulk Media Downloader',
-                  'desc': 'Câu trả lời ngắn về các trang được hỗ trợ, giới hạn miễn phí, Premium 28 $ mỗi tháng '
-                          'hoặc 120 $ mỗi năm, và trần 500 liên kết mỗi tháng lịch.',
+                  'desc': 'Câu trả lời ngắn về các trang được hỗ trợ, giới hạn, định dạng và nơi lưu tệp ZIP.',
                   'h1': 'Câu hỏi thường gặp',
                   'lead': 'Câu trả lời ngắn về trình tải hàng loạt. Ô bên dưới giống trang chủ: dán liên kết và '
                           'lưu một ZIP.',
@@ -3300,10 +2929,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                              'Để Tự động với danh sách hỗn hợp. Chỉ cần tiếng thì chọn Âm thanh (MP3).'),
                             ('Lưu ZIP', 'Nhấn Tải xuống và để tab mở cho đến khi trình duyệt lưu tệp.')],
                   'sections': [['Những điều hữu ích cần biết trước',
-                                'Đây là trình tải phương tiện hàng loạt: nhiều liên kết công khai, tối đa mười hai '
-                                'mạng, một ZIP. Đây không phải tiện ích hay ứng dụng. Trang không đăng nhập. Giới '
-                                'hạn miễn phí và giá Premium nằm đủ ở <a href="/limits/">giới hạn</a> và <a '
-                                'href="/pricing/">giá</a>. Dưới đây là các câu hỏi thường gặp.']],
+                                'Đây là trình tải phương tiện hàng loạt: nhiều liên kết công khai, tối đa mười hai mạng, một ZIP. Đây không phải tiện ích hay ứng dụng. Trang không đăng nhập. Dưới đây là các câu hỏi thường gặp.']],
                   'faq': [('Những trang nào được hỗ trợ?',
                            'YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion, '
                            'Wikimedia, Imgur và Flickr. Chúng có thể chung một danh sách. Chi tiết: <a '
@@ -3311,9 +2937,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                           ('Có miễn phí không?',
                            'Có. Trên trang miễn phí: 33 liên kết, video 720p và khoảng 10 phút, khoảng 120 liên '
                            'kết mỗi giờ từ một địa chỉ. Không cần tài khoản.'),
-                          ('Giá Premium?',
-                           '28 $ mỗi tháng hoặc 120 $ mỗi năm. 100 liên kết một lúc, 1080p, khoảng 60 phút, hàng '
-                           'đợi ưu tiên, và 500 liên kết mỗi tháng lịch (UTC) với tài khoản đã đăng nhập.'),
+                          
                           ('Có cần tiện ích hay ứng dụng không?',
                            'Không. Đây là trang web chạy trong trình duyệt, trên điện thoại hoặc máy tính. Không '
                            'cần cài gì.'),
@@ -3350,11 +2974,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                              'Nhấn Tải xuống. Các tệp thành công vào một kho lưu trữ; liên kết '
                                              'thất bại vào failures.txt.')],
                                   'sections': [['Danh sách chính là công việc',
-                                                'Trình tải một liên kết bắt bạn dán và chờ từng địa chỉ. Ở đây bạn '
-                                                'thêm tối đa 33 liên kết (100 với Premium) và nhấn Tải xuống một '
-                                                'lần. Khi máy chủ tệp cho phép, trình duyệt tải trực tiếp. Khi '
-                                                'không, máy chủ truyền hoặc ghép hình và tiếng; ZIP vẫn được tạo '
-                                                'trong trình duyệt.'],
+                                                'Trình tải một liên kết bắt bạn dán và chờ từng địa chỉ. Ở đây bạn thêm tối đa 33 liên kết và nhấn Tải xuống một lần. Khi máy chủ tệp cho phép, trình duyệt tải trực tiếp. Khi không, máy chủ truyền hoặc ghép hình và tiếng; ZIP vẫn được tạo trong trình duyệt.'],
                                                ['Trộn mạng',
                                                 'YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, '
                                                 'Vimeo, Dailymotion, Wikimedia, Imgur và Flickr có thể chung một '
@@ -3375,8 +2995,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'href="/compare-downloaders/">khác gì các công cụ một liên '
                                                 'kết</a>.']],
                                   'faq': [('Bao nhiêu liên kết trong một ZIP?',
-                                           '33 trên trang miễn phí, 100 với Premium. Trần tháng của tài khoản '
-                                           'Premium đã đăng nhập là 500 liên kết mỗi tháng lịch (UTC).'),
+                                           'Tối đa 33 liên kết mỗi lần.'),
                                           ('Tôi có trộn các trang được không?',
                                            'Có. Mười hai mạng được hỗ trợ có thể chung một lô.'),
                                           ('Liên kết thất bại có trong ZIP không?',
@@ -3397,12 +3016,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                          'trên trang miễn phí.'),
                                         ('Lưu một ZIP', 'Tự động giữ mỗi loại đúng tệp.')],
                               'sections': [['Video và mạng hỗn hợp',
-                                            'YouTube: video và Shorts, MP4 hoặc MP3; không quét danh sách phát; '
-                                            'video giới hạn độ tuổi cần đăng nhập bị bỏ qua. TikTok: video thường '
-                                            'từ tệp trình phát không thủy ấn, và trình chiếu ảnh; không gồm '
-                                            'Stories. Vimeo: chỉ video mở, không mật khẩu. Dailymotion: video mở; '
-                                            'không đăng nhập thường chỉ 288p, và Premium không tạo ra nguồn sắc '
-                                            'hơn.'],
+                                            'YouTube: video và Shorts, MP4 hoặc MP3; không quét danh sách phát; video giới hạn độ tuổi cần đăng nhập bị bỏ qua. TikTok: video thường từ tệp trình phát không thủy ấn, và trình chiếu ảnh; không gồm Stories. Vimeo: chỉ video mở, không mật khẩu. Dailymotion: video mở.'],
                                            ['Ảnh, carousel và album',
                                             'Instagram: Reels, video, ảnh, carousel; không gồm Stories và '
                                             'Highlights. Facebook: video và ảnh mở; một tệp tốt nhất mỗi video; '
@@ -3450,12 +3064,8 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'failures.txt, phần còn lại của danh sách hoàn tất. Trang không '
                                                 'đăng nhập, nên bài riêng tư và Stories không có — giới hạn này '
                                                 'được nói rõ, không phải thành công giấu.'],
-                                               ['Quảng cáo và giá',
-                                                'Hiện quảng cáo đang tắt với mọi khách. Giới hạn miễn phí là 33 '
-                                                'liên kết, 720p và khoảng 10 phút. Premium với 28 $ mỗi tháng hoặc '
-                                                '120 $ mỗi năm cho nhiều liên kết hơn và 1080p. Chúng tôi không '
-                                                'bịa điểm số đối thủ, và không nói rằng trang này nhanh hơn mọi '
-                                                'trang khác. Một số nguồn như YouTube có thể chậm hơn vì proxy.'],
+                                               ['Quảng cáo',
+                                                'Hiện quảng cáo đang tắt với mọi khách. Giới hạn miễn phí là 33 liên kết, 720p và khoảng 10 phút. Chúng tôi không bịa điểm số đối thủ, và không nói rằng trang này nhanh hơn mọi trang khác. Một số nguồn như YouTube có thể chậm hơn vì proxy.'],
                                                ['Khi nào công cụ khác vẫn ổn',
                                                 'Nếu bạn chỉ cần một liên kết TikTok và đã quen giao diện trang '
                                                 'đó, công cụ một liên kết có thể đủ. Nếu bạn cần một danh sách '
@@ -3500,10 +3110,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'فقط. Stories وHighlights غير مدعومة. إذا لم يفتح المتصفح المنشور بلا '
                                             'حساب فلن تفتحه هذه الأداة أيضًا.'],
                                            ['حدود المدة والجودة والساعة',
-                                            'في الصفحة المجانية الفيديو نحو 10 دقائق وحتى 720p، و33 رابطًا في '
-                                            'الدفعة، ونحو 120 رابطًا في الساعة من عنوان واحد. يُرفض الفيديو الأطول '
-                                            'أو الأكبر في ذلك الصف فقط. ترفع Premium الحدود: انظر <a '
-                                            'href="/limits/">الحدود</a> و<a href="/pricing/">الأسعار</a>.'],
+                                            'في الصفحة المجانية الفيديو نحو 10 دقائق وحتى 720p، و33 رابطًا في الدفعة، ونحو 120 رابطًا في الساعة من عنوان واحد. يُرفض الفيديو الأطول أو الأكبر في ذلك الصف فقط. '],
                                            ['Facebook وعناوين مراكز البيانات',
                                             'كثيرًا ما يرفض Facebook عناوين مراكز البيانات. هذا حد حقيقي. يظهر '
                                             'السبب في الصف. الانتظار ثم إعادة تلك الروابط فقط قد يساعد أحيانًا. '
@@ -3529,13 +3136,10 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                       ('لماذا يتوقف Facebook كثيرًا؟',
                                        'غالبًا ما يحجب Facebook عناوين مراكز البيانات. السبب في الصف؛ انتظر ثم أعد '
                                        'تلك الروابط فقط.')]},
-        '/limits/': {'title': 'الحدود: الخطة المجانية وPremium',
-                     'desc': 'مجاني: 33 رابطًا و720p ونحو 10 دقائق ونحو 120 في الساعة. Premium بـ 28 $ شهريًا أو '
-                             '120 $ سنويًا: 100 رابط و1080p و60 دقيقة و500 في الشهر.',
-                     'h1': 'حدود المجاني وPremium',
-                     'lead': 'في الصفحة المجانية: 33 رابطًا دفعة واحدة، فيديو حتى 720p ونحو 10 دقائق، ونحو 120 '
-                             'رابطًا في الساعة من عنوان واحد. خطة Premium بـ 28 $ شهريًا أو 120 $ سنويًا. الجدول '
-                             'أدناه هو نفسه في الصفحات الأخرى.',
+        '/limits/': {'title': 'حدود التنزيل في هذا الموقع',
+                     'desc': 'مجاني: 33 رابطًا و720p ونحو 10 دقائق ونحو 120 في الساعة. ',
+                     'h1': 'حدود التنزيل',
+                     'lead': 'في الصفحة المجانية: 33 رابطًا دفعة واحدة، فيديو حتى 720p ونحو 10 دقائق، ونحو 120 رابطًا في الساعة من عنوان واحد. الجدول أدناه هو نفسه في الصفحات الأخرى.',
                      'crumb': 'الحدود',
                      'tool': True,
                      'howto': [],
@@ -3544,31 +3148,19 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                    'الأقصر (720×1280). كل فيديو نحو 10 دقائق. نحو 120 رابطًا في الساعة من عنوان '
                                    'شبكة واحد. تصبح الصور والـ carousel صورًا مع «تلقائي». لا يلزم حساب. الإعلانات '
                                    'متوقفة حاليًا.'],
-                                  ['ماذا تغيّر Premium',
-                                   '100 رابط دفعة واحدة، فيديو حتى 1080p، نحو 60 دقيقة، ودفعتك تسبق الدفعات '
-                                   'المجانية. للحساب المسجّل الدخول: 500 رابط في كل شهر ميلادي (UTC). بعد ذلك الحد '
-                                   'ما زلت تستطيع التنزيل بالحدود المجانية إلى أن يُعاد تعيين الشهر. الخطة الشهرية '
-                                   '28 $ شهريًا، والسنوية 120 $ سنويًا (10 $ شهريًا، توفير 64%).',
-                                   'لا تفتح Premium منشورات خاصة أو Stories أو تسجيل دخول. على Dailymotion لا '
-                                   'تخترع مصدرًا أحدّ إذا كان الملف العام 288p فقط.'],
+                                  
                                   ['ما لا تفعله الخطتان',
                                    'الموقع لا يسجّل الدخول. لا زحف إلى قوائم التشغيل أو اللوحات أو الملفات الشخصية '
                                    'أو تدفق الصور من رابط واحد (ألبوم Imgur استثناء: كل صورة عامة ملف). على '
                                    'Wikimedia يُحفظ الملف الحالي فقط لا النسخ القديمة. من فيديو Facebook يُحفظ ملف '
                                    'واحد أفضل، بدقة HD إن وُجدت.',
-                                   'انظر <a href="/pricing/">الأسعار</a> و<a href="/troubleshooting/">الأخطاء</a> '
-                                   'و<a href="/faq/">الأسئلة</a>.']],
-                     'faq': [('ماذا بعد نفاد 500 رابط شهريًا؟',
-                              'ما زلت تستطيع التنزيل بحجم الدفعة والجودة والمدة المجانية إلى أن يُعاد تعيين الشهر '
-                              'الميلادي (UTC).'),
-                             ('هل تفتح Premium منشورات خاصة؟',
-                              'لا. الخطتان بلا تسجيل دخول، لذلك تُتخطى المنشورات الخاصة وStories وHighlights.'),
+                                   'انظر <a href="/troubleshooting/">الأخطاء</a> و<a href="/faq/">الأسئلة</a>.']],
+                     'faq': [
+                             
                              ('على من ينطبق حد الساعة؟',
-                              'نحو 120 رابطًا في الساعة على العنوان المجاني. تسبق دفعات Premium الدفعات المجانية؛ '
-                              'وينطبق سقف الـ 500 الشهري على الحساب المسجّل الدخول.')]},
+                              'نحو 120 رابطًا في الساعة على العنوان المجاني. ')]},
         '/faq/': {'title': 'أسئلة شائعة | Bulk Media Downloader',
-                  'desc': 'إجابات قصيرة عن المواقع المدعومة والحدود المجانية وPremium بـ 28 $ شهريًا أو 120 $ '
-                          'سنويًا وسقف 500 رابط في الشهر الميلادي.',
+                  'desc': 'إجابات قصيرة عن المواقع المدعومة والحدود والصيغ ومكان حفظ ملف ZIP.',
                   'h1': 'أسئلة شائعة',
                   'lead': 'إجابات قصيرة عن المنزّل الجماعي. المربع أدناه هو نفسه في الصفحة الرئيسية: الصق الروابط '
                           'واحفظ ZIP.',
@@ -3578,10 +3170,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                             ('اختر التنسيق', 'اترك «تلقائي» للقائمة المختلطة. للصوت فقط اختر صوت (MP3).'),
                             ('احفظ ZIP', 'اضغط تنزيل واترك التبويب مفتوحًا حتى يحفظ المتصفح الملف.')],
                   'sections': [['ما يفيد معرفته أولًا',
-                                'هذا منزّل وسائط جماعي: عدة روابط عامة، حتى اثنتي عشرة شبكة، في ZIP واحد. ليست '
-                                'إضافة ولا تطبيقًا. الموقع لا يسجّل الدخول. الحدود المجانية وأسعار Premium كاملة '
-                                'في <a href="/limits/">الحدود</a> و<a href="/pricing/">الأسعار</a>. أدناه أسئلة '
-                                'متكررة.']],
+                                'هذا منزّل وسائط جماعي: عدة روابط عامة، حتى اثنتي عشرة شبكة، في ZIP واحد. ليست إضافة ولا تطبيقًا. الموقع لا يسجّل الدخول. أدناه أسئلة متكررة.']],
                   'faq': [('أي مواقع مدعومة؟',
                            'YouTube وInstagram وTikTok وFacebook وX وPinterest وReddit وVimeo وDailymotion '
                            'وWikimedia وImgur وFlickr. يمكن أن تشترك في قائمة واحدة. التفاصيل: <a '
@@ -3589,9 +3178,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                           ('هل هو مجاني؟',
                            'نعم. في الصفحة المجانية: 33 رابطًا وفيديو 720p ونحو 10 دقائق ونحو 120 رابطًا في الساعة '
                            'من عنوان واحد. لا يلزم حساب.'),
-                          ('سعر Premium؟',
-                           '28 $ شهريًا أو 120 $ سنويًا. 100 رابط دفعة واحدة و1080p ونحو 60 دقيقة وطابور أولوية '
-                           'و500 رابط في كل شهر ميلادي (UTC) للحساب المسجّل الدخول.'),
+                          
                           ('هل أحتاج إضافة أو تطبيقًا؟',
                            'لا. هذه صفحة ويب تعمل في المتصفح على هاتف أو حاسوب. لا تثبّت شيئًا.'),
                           ('منشورات خاصة أو Stories؟',
@@ -3626,10 +3213,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                              'اضغط تنزيل. تدخل الملفات الناجحة أرشيفًا واحدًا؛ والروابط الفاشلة '
                                              'إلى failures.txt.')],
                                   'sections': [['القائمة هي المهمة',
-                                                'منزّل الرابط الواحد يجبرك على اللصق والانتظار لكل عنوان. هنا تضيف '
-                                                'حتى 33 رابطًا (100 مع Premium) وتضغط تنزيل مرة واحدة. عندما يسمح '
-                                                'مضيف الملف يجلبه المتصفح مباشرة. وإلا يبثّه الخادم أو يدمج الصورة '
-                                                'والصوت؛ ويُنشأ ZIP مع ذلك في المتصفح.'],
+                                                'منزّل الرابط الواحد يجبرك على اللصق والانتظار لكل عنوان. هنا تضيف حتى 33 رابطًا وتضغط تنزيل مرة واحدة. عندما يسمح مضيف الملف يجلبه المتصفح مباشرة. وإلا يبثّه الخادم أو يدمج الصورة والصوت؛ ويُنشأ ZIP مع ذلك في المتصفح.'],
                                                ['خلط الشبكات',
                                                 'يمكن أن تشترك YouTube وInstagram وTikTok وFacebook وX وPinterest '
                                                 'وReddit وVimeo وDailymotion وWikimedia وImgur وFlickr في قائمة '
@@ -3648,8 +3232,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'href="/how-to/youtube/">أدلة الشبكات</a> و<a '
                                                 'href="/compare-downloaders/">الفرق عن أدوات الرابط الواحد</a>.']],
                                   'faq': [('كم رابطًا في ZIP واحد؟',
-                                           '33 في الصفحة المجانية و100 مع Premium. سقف الشهر لحساب Premium المسجّل '
-                                           'الدخول هو 500 رابط في كل شهر ميلادي (UTC).'),
+                                           'حتى 33 رابطًا في المرة الواحدة.'),
                                           ('هل يمكنني خلط المواقع؟',
                                            'نعم. يمكن أن تشترك الشبكات الاثنتا عشرة المدعومة في دفعة واحدة.'),
                                           ('هل تدخل الروابط الفاشلة ZIP؟',
@@ -3671,11 +3254,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                          'المجانية.'),
                                         ('احفظ ZIP واحدًا', 'يبقي «تلقائي» كل نوع في الملف الصحيح.')],
                               'sections': [['فيديو وشبكات مختلطة',
-                                            'YouTube: فيديوهات وShorts، MP4 أو MP3؛ لا زحف إلى قوائم التشغيل؛ '
-                                            'تُتخطى الفيديوهات مقيدة العمر التي تحتاج تسجيل دخول. TikTok: فيديو '
-                                            'غالبًا من ملف مشغّل بلا علامة مائية، وعروض صور؛ بلا Stories. Vimeo: '
-                                            'فيديوهات مفتوحة فقط، بلا كلمة مرور. Dailymotion: فيديوهات مفتوحة؛ بلا '
-                                            'تسجيل دخول غالبًا 288p، وPremium لا تخترع مصدرًا أحدّ.'],
+                                            'YouTube: فيديوهات وShorts، MP4 أو MP3؛ لا زحف إلى قوائم التشغيل؛ تُتخطى الفيديوهات مقيدة العمر التي تحتاج تسجيل دخول. TikTok: فيديو غالبًا من ملف مشغّل بلا علامة مائية، وعروض صور؛ بلا Stories. Vimeo: فيديوهات مفتوحة فقط، بلا كلمة مرور. '],
                                            ['صور وcarousel وألبومات',
                                             'Instagram: Reels وفيديو وصور وcarousel؛ بلا Stories وHighlights. '
                                             'Facebook: فيديو وصور مفتوحة؛ ملف واحد أفضل لكل فيديو؛ غالبًا ما تُحجب '
@@ -3718,12 +3297,8 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'يُنشأ ZIP في المتصفح. تُكتب الروابط الفاشلة في failures.txt '
                                                 'وتكتمل بقية القائمة. الموقع لا يسجّل الدخول، لذلك لا منشورات خاصة '
                                                 'ولا Stories — يُقال هذا الحد بوضوح لا كنجاح مخفي.'],
-                                               ['الإعلانات والسعر',
-                                                'الإعلانات متوقفة حاليًا لكل زائر. الحدود المجانية 33 رابطًا و720p '
-                                                'ونحو 10 دقائق. تعطي Premium بـ 28 $ شهريًا أو 120 $ سنويًا المزيد '
-                                                'من الروابط و1080p. لا نختلق درجات للمنافسين، ولا نقول إن هذه '
-                                                'الصفحة أسرع من كل موقع آخر. قد تكون بعض المصادر مثل YouTube أبطأ '
-                                                'بسبب الوكيل.'],
+                                               ['الإعلانات',
+                                                'الإعلانات متوقفة حاليًا لكل زائر. الحدود المجانية 33 رابطًا و720p ونحو 10 دقائق. لا نختلق درجات للمنافسين، ولا نقول إن هذه الصفحة أسرع من كل موقع آخر. قد تكون بعض المصادر مثل YouTube أبطأ بسبب الوكيل.'],
                                                ['متى تظل أداة أخرى مناسبة',
                                                 'إذا كنت تحتاج رابط TikTok واحدًا وتعرف واجهة ذلك الموقع، فقد تكفي '
                                                 'أداة الرابط الواحد. إذا احتجت قائمة متعددة الشبكات وأرشيفًا '
@@ -3751,7 +3326,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                            ['非公開、ログイン、Stories',
                                             'このサイトはどのネットワークにも入りません。非公開、友だち限定、パスワード付き、保護されたアカウント、Googleログインが必要な年齢制限のYouTube、Stories、ハイライトは、やり直しても開きません。ブラウザのシークレットウィンドウで、アカウントなしに開くか確認してください。'],
                                            ['長さ、画質、件数',
-                                            '無料は約10分と720p、一度に33件、1つのアドレスから1時間あたり約120件です。それを超えるとその行、またはしばらくの間、拒否されます。Premiumは約60分、1080p（元にあれば）、一度に100件まで上がりますが、元にない画質は作りません。Dailymotionはログインなしで288pだけのことが多いです。'],
+                                            '無料は約10分と720p、一度に33件、1つのアドレスから1時間あたり約120件です。それを超えるとその行、またはしばらくの間、拒否されます。Dailymotionはログインなしで288pだけのことが多いです。'],
                                            ['特定のサイトで止まりやすいとき',
                                             'Facebookはデータセンターのアドレスを拒むことがよくあります。InstagramやTikTokも、短い間リクエストを制限することがあります。数分待って、失敗したリンクだけを再実行すると、通ることがあります。パスワードを入れても、ここの制限は解けません。'],
                                            ['ZIPとブラウザ',
@@ -3760,38 +3335,31 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                       ('パスワードを入れられますか？', 'いいえ。入力欄はありません。公開されているものだけです。'),
                                       ('なぜFacebookだけ失敗しやすいのですか？', 'データセンターのアドレスを拒むことが多いです。理由は行に出ます。'),
                                       ('ZIPが途中で止まりました。', 'ページを開いたままにして、もう一度試してください。サーバー上のコピーは、準備後約1時間で削除されます。')]},
-        '/limits/': {'title': '制限：無料とPremiumで違うもの',
-                     'desc': '無料は33件、720p、約10分、1時間あたり約120件。Premiumは28 $ 毎月、または 120 $ 毎年で、100件、1080p、約60分、暦月500件です。',
+        '/limits/': {'title': 'このサイトのダウンロード制限',
+                     'desc': '無料は33件、720p、約10分、1時間あたり約120件。',
                      'h1': 'このサイトの制限',
-                     'lead': '無料とPremiumの差は、1回の件数、画質、長さ、処理の順番、月間の件数です。どちらもログインせず、非公開投稿やStoriesは開きません。下の表がこのサイトの制限です。同じツールは上にあります。',
+                     'lead': 'このサイトはログインせず、非公開投稿やStoriesは開きません。下の表がこのサイトの制限です。同じツールは上にあります。',
                      'crumb': '制限',
                      'tool': True,
                      'sections': [['無料ページ',
-                                   '一度に33件のリンク、動画は最大720p（縦型のShortやReelは短い辺が上限で、720×1280）、長さは約10分、1つのアドレスから1時間あたり約120件です。アカウントは不要です。広告は現在オフです。月間の無料件数に別の上限はありませんが、1回の件数と時間あたりの制限は適用されます。'],
-                                  ['Premium',
-                                   '料金は28 $ 毎月、または 120 $ '
-                                   '毎年です。一度に100件、1080p（元のファイルにあれば）、約60分、無料の処理より先に進みます。サインインしたアカウントは暦月（UTC）ごとに500件、その後は月が変わるまで無料の制限です。年払いは10 '
-                                   '$ 毎月相当で、28 $ を12回払う336 $より64%少ない金額です。'],
-                                  ['Premiumでも変わらないこと',
-                                   '非公開、Stories、ハイライト、パスワード付き、Googleログインが必要な年齢制限は、どちらでも開きません。Dailymotionで元が288pだけなら、Premiumも1080pは作りません。再生リストやボード、プロフィールは、どちらでも全体をたどりません。'],
+                                   '一度に33件のリンク、動画は最大720p（縦型のShortやReelは短い辺が上限で、720×1280）、長さは約10分、1つのアドレスから1時間あたり約120件です。アカウントは不要です。広告は現在オフです。'],
+                                  
+                                  
                                   ['ZIPと保存期間',
                                    'ZIPはブラウザで作ります。失敗した行はfailures.txtに入ります。準備ができた約1時間後に、サーバー上のコピーは削除されます。']],
-                     'faq': [('無料だけでも使えますか？', 'はい。33件、720p、約10分、アカウントなしで使えます。'),
-                             ('500件を超えると？', 'その暦月（UTC）が終わるまで、無料の制限になります。'),
+                     'faq': [('無料で使えますか？', 'はい。33件、720p、約10分、アカウントなしで使えます。'),
                              ('広告はありますか？', '現在オフです。'),
-                             ('Premiumなら非公開も開きますか？', 'いいえ。どちらもログインしません。')]},
+                             ]},
         '/faq/': {'title': 'よくある質問：一括ダウンローダーについて',
-                  'desc': '件数、画質、MP3、Stories、再生リスト、ZIP、無料とPremiumなど、Bulk Media Downloaderについてのよくある質問に答えます。',
+                  'desc': '件数、画質、MP3、Stories、再生リスト、ZIPなど、Bulk Media Downloaderについてのよくある質問に答えます。',
                   'h1': 'よくある質問',
-                  'lead': '公開リンクをまとめて保存するときの、よくある質問です。下のツールで、今すぐリストを試せます。料金の詳細は料金ページ、失敗した行の直し方はトラブルシューティングにあります。',
+                  'lead': '公開リンクをまとめて保存するときの、よくある質問です。下のツールで、今すぐリストを試せます。失敗した行の直し方はトラブルシューティングにあります。',
                   'crumb': 'よくある質問',
                   'tool': True,
                   'sections': [['アカウントと件数',
-                                '無料ページにアカウントは不要です。一度に33件、1つのアドレスから1時間あたり約120件です。Premium（28 $ 毎月、または 120 $ '
-                                '毎年）は一度に100件、サインインすると暦月（UTC）500件です。'],
+                                '無料ページにアカウントは不要です。一度に33件、1つのアドレスから1時間あたり約120件です。'],
                                ['画質、長さ、MP3',
-                                '無料は720pと約10分、Premiumは元にあれば1080pと約60分です。音声（MP3）は公開トラックを192 '
-                                'kbpsで取ります。Dailymotionはログインなしで288pだけのことが多く、Premiumでもそれ以上は作りません。'],
+                                '音声（MP3）は公開トラックを192 kbpsで取ります。'],
                                ['対象外になるもの',
                                 '非公開、Stories、ハイライト、パスワード付き、Googleログインが必要な年齢制限のYouTubeは対象外です。再生リスト、ボード、プロフィール、フォトストリームは全体をたどりません。例外は公開のImgurアルバムです。Wikimediaは現在のファイルだけです。'],
                                ['ZIPの作り方', 'ZIPはブラウザで作ります。失敗はfailures.txtに入り、残りは続きます。準備後約1時間で、サーバー上のコピーは削除されます。']],
@@ -3812,12 +3380,11 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 '自動（動画または写真）は、動画をMP4、写真を画像のままにします。カルーセルやギャラリー、公開のImgurアルバムは、公開スライスごとにファイルになります。音声（MP3）は192 '
                                                 'kbpsの音だけを取り、静止画はスキップします。'],
                                                ['上限を超えないために',
-                                                '無料は720p、約10分、33件、1時間あたり約120件です。長い動画や件数の多いリストは、Premium（28 $ 毎月、または '
-                                                '120 $ 毎年）の100件、1080p、約60分が向きます。元にない画質は、どのプランでも作りません。'],
+                                                '無料は720p、約10分、33件、1時間あたり約120件です。元にない画質は作りません。'],
                                                ['終わったあと',
                                                 'ZIPはブラウザで作ります。準備ができた約1時間後に、サーバー上のコピーは削除されます。失敗したリンクだけを、新しいリストに貼ってやり直せます。']],
                                   'faq': [('何サイトを混ぜられますか？', '同じリストに12サイトまで入れられます。'),
-                                          ('無料は何件まで？', '一度に33件です。Premiumは100件です。'),
+                                          ('無料は何件まで？', '一度に33件です。'),
                                           ('失敗した行は？', 'failures.txtに入り、成功分はZIPに残ります。'),
                                           ('ページを閉じてもよいですか？', 'ZIPの作成中は開いたままにしてください。')],
                                   'howto': [('公開リンクを集める', '必要な各投稿や動画のアドレスをコピーします。再生リストやボードでは全体をたどりません。'),
@@ -3830,7 +3397,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                               'crumb': '対応サイト',
                               'tool': True,
                               'sections': [['動画と短い縦型',
-                                            'YouTubeの公開動画とShorts、Instagramの公開Reelsと動画、公開のTikTok、Facebook、X、Vimeo、Dailymotion、Pinterestの動画ピンが対象です。無料は720p（縦型は短い辺が上限）、Premiumは元にあれば1080pです。Dailymotionはログインなしで288pだけのことが多いです。'],
+                                            'YouTubeの公開動画とShorts、Instagramの公開Reelsと動画、公開のTikTok、Facebook、X、Vimeo、Dailymotion、Pinterestの動画ピンが対象です。Dailymotionはログインなしで288pだけのことが多いです。'],
                                            ['写真、カルーセル、アルバム',
                                             'Instagramの写真とカルーセル、TikTokのスライド、FacebookとXの公開写真、Pinterestのピン、Redditの画像とギャラリー、Flickrの個別写真、Imgurの画像と公開アルバム、Wikimediaの現在のファイルが対象です。公開のImgurアルバムだけが、リンク1本で中の公開画像を分けます。'],
                                            ['対象外',
@@ -3850,9 +3417,8 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 '1件ずつのツールでは、保存するたびに次のリンクを貼ります。ここではリストが1つの作業です。成功したファイルは1つのZIPに入り、失敗はfailures.txtに書かれ、残りは続きます。YouTubeとTikTokとInstagramを同じ書庫に入れられます。TikTokだけに特化したサイトでは、この混ぜ方はできません。'],
                                                ['ログインしない範囲',
                                                 'このサイトはアカウントに入りません。そのため非公開、Stories、ハイライト、パスワード付きは対象外です。それは欠点でもあり、あなたがパスワードを渡さなくてよい、という意味でもあります。公開されているものだけを保存します。'],
-                                               ['画質、料金、広告についての事実',
-                                                '無料は720pと約10分と33件、Premiumは28 $ 毎月、または 120 $ '
-                                                '毎年で、1080pと約60分と100件、暦月500件です。Dailymotionの公開ファイルが288pなら、それ以上は作りません。広告は現在オフです。他社より必ず速い、という数字は出しません。'],
+                                               ['画質と広告についての事実',
+                                                'Dailymotionの公開ファイルが288pなら、それ以上は作りません。広告は現在オフです。他社より必ず速い、という数字は出しません。'],
                                                ['ZIPの作り方と保存期間',
                                                 'ZIPはブラウザで作ります。準備ができた約1時間後に、サーバー上のコピーは削除されます。権利があるものだけ保存してください。公開されていることは、利用許諾そのものではありません。']],
                                   'faq': [('他のすべてのサイトより速いですか？', 'そのようには主張しません。違いは、複数サイトを1つのリストと1つのZIPにまとめられることです。'),
@@ -3876,9 +3442,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             '연령 제한 YouTube, 스토리, 하이라이트는 다시 시도해도 열리지 않습니다. 브라우저의 시크릿 창에서 계정 없이 열리는지 '
                                             '확인하세요.'],
                                            ['길이, 화질, 건수',
-                                            '무료는 약 10분과 720p, 한 번에 33개, 한 주소에서 시간당 약 120개입니다. 이를 넘으면 그 행이, 또는 잠시 '
-                                            '동안 거절됩니다. Premium은 약 60분, 1080p(원본이 있으면), 한 번에 100개까지 올라가지만, 원본에 없는 '
-                                            '화질은 만들지 않습니다. Dailymotion은 로그인 없이 288p만인 경우가 많습니다.'],
+                                            '무료는 약 10분과 720p, 한 번에 33개, 한 주소에서 시간당 약 120개입니다. 이를 넘으면 그 행이, 또는 잠시 동안 거절됩니다. Dailymotion은 로그인 없이 288p만인 경우가 많습니다.'],
                                            ['특정 사이트에서 자주 멈출 때',
                                             'Facebook은 데이터 센터 주소를 거절하는 일이 많습니다. Instagram이나 TikTok도 짧은 시간 요청을 제한할 '
                                             '수 있습니다. 몇 분 기다렸다가 실패한 링크만 다시 실행하면 통과되는 경우가 있습니다. 비밀번호를 넣어도 여기 한도는 풀리지 '
@@ -3890,45 +3454,32 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                       ('비밀번호를 넣을 수 있나요?', '아니요. 입력란은 없습니다. 공개된 것만입니다.'),
                                       ('왜 Facebook만 실패하기 쉬운가요?', '데이터 센터 주소를 거절하는 경우가 많습니다. 이유는 행에 나옵니다.'),
                                       ('ZIP이 중간에 멈췄습니다.', '페이지를 연 채로 두고 다시 시도하세요. 서버의 복사본은 준비 후 약 1시간 뒤에 삭제됩니다.')]},
-        '/limits/': {'title': '한도: 무료와 Premium에서 다른 점',
-                     'desc': '무료는 33개, 720p, 약 10분, 시간당 약 120개. Premium은 28 $ 매월 또는 120 $ 매년이며, 100개, 1080p, 약 '
-                             '60분, 역월 500개입니다.',
+        '/limits/': {'title': '이 사이트의 다운로드 한도',
+                     'desc': '무료는 33개, 720p, 약 10분, 시간당 약 120개. ',
                      'h1': '이 사이트의 한도',
-                     'lead': '무료와 Premium의 차이는 한 번의 건수, 화질, 길이, 처리 순서, 월간 건수입니다. 둘 다 로그인하지 않으며, 비공개 게시물이나 스토리는 열리지 '
-                             '않습니다. 아래 표가 이 사이트의 한도입니다. 같은 도구는 위에 있습니다.',
+                     'lead': '이 사이트는 로그인하지 않으며, 비공개 게시물이나 스토리는 열리지 않습니다. 아래 표가 이 사이트의 한도입니다. 같은 도구는 위에 있습니다.',
                      'crumb': '한도',
                      'tool': True,
                      'sections': [['무료 페이지',
-                                   '한 번에 링크 33개, 동영상은 최대 720p(세로 Short나 Reel은 짧은 변이 한도이며 720×1280), 길이는 약 10분, 한 '
-                                   '주소에서 시간당 약 120개입니다. 계정은 필요 없습니다. 광고는 현재 꺼져 있습니다. 월간 무료 건수에 별도의 한도는 없지만, 한 번의 '
-                                   '건수와 시간당 한도는 적용됩니다.'],
-                                  ['Premium',
-                                   '요금은 28 $ 매월 또는 120 $ 매년입니다. 한 번에 100개, 1080p(원본 파일에 있으면), 약 60분, 무료 작업보다 먼저 '
-                                   '처리됩니다. 로그인한 계정은 역월(UTC)마다 500개, 이후에는 달이 바뀔 때까지 무료 한도입니다. 연 결제는 매월 10 $에 해당하며, '
-                                   '28 $를 12번 내는 336 $보다 64% 적은 금액입니다.'],
-                                  ['Premium에서도 바뀌지 않는 것',
-                                   '비공개, 스토리, 하이라이트, 비밀번호, Google 로그인이 필요한 연령 제한은 어느 쪽에서도 열리지 않습니다. Dailymotion에서 '
-                                   '원본이 288p만이면 Premium도 1080p를 만들지 않습니다. 재생목록, 보드, 프로필은 어느 쪽에서도 전체를 따라가지 않습니다.'],
+                                   '한 번에 링크 33개, 동영상은 최대 720p(세로 Short나 Reel은 짧은 변이 한도이며 720×1280), 길이는 약 10분, 한 주소에서 시간당 약 120개입니다. 계정은 필요 없습니다. 광고는 현재 꺼져 있습니다.'],
+                                  
+                                  
                                   ['ZIP과 보관 기간',
                                    'ZIP은 브라우저에서 만듭니다. 실패한 행은 failures.txt에 들어갑니다. 준비가 된 뒤 약 1시간이 지나면 서버의 복사본은 '
                                    '삭제됩니다.']],
-                     'faq': [('무료만으로도 쓸 수 있나요?', '네. 33개, 720p, 약 10분, 계정 없이 쓸 수 있습니다.'),
-                             ('500개를 넘으면요?', '그 역월(UTC)이 끝날 때까지 무료 한도가 됩니다.'),
+                     'faq': [('무료로 쓸 수 있나요?', '네. 33개, 720p, 약 10분, 계정 없이 쓸 수 있습니다.'),
                              ('광고가 있나요?', '현재 꺼져 있습니다.'),
-                             ('Premium이면 비공유도 열리나요?', '아니요. 둘 다 로그인하지 않습니다.')]},
+                             ]},
         '/faq/': {'title': '자주 묻는 질문: 일괄 다운로더에 대해',
-                  'desc': '건수, 화질, MP3, 스토리, 재생목록, ZIP, 무료와 Premium 등 Bulk Media Downloader에 대한 자주 묻는 질문에 답합니다.',
+                  'desc': '건수, 화질, MP3, 스토리, 재생목록, ZIP 등 Bulk Media Downloader에 대한 자주 묻는 질문에 답합니다.',
                   'h1': '자주 묻는 질문',
-                  'lead': '공개 링크를 모아서 저장할 때 자주 나오는 질문입니다. 아래 도구로 지금 목록을 시험해 볼 수 있습니다. 요금의 자세한 내용은 요금 페이지에, 실패한 행을 '
-                          '고치는 방법은 문제 해결에 있습니다.',
+                  'lead': '공개 링크를 모아서 저장할 때 자주 나오는 질문입니다. 아래 도구로 지금 목록을 시험해 볼 수 있습니다. 실패한 행을 고치는 방법은 문제 해결에 있습니다.',
                   'crumb': '자주 묻는 질문',
                   'tool': True,
                   'sections': [['계정과 건수',
-                                '무료 페이지에는 계정이 필요 없습니다. 한 번에 33개, 한 주소에서 시간당 약 120개입니다. Premium(28 $ 매월 또는 120 $ '
-                                '매년)은 한 번에 100개, 로그인하면 역월(UTC) 500개입니다.'],
+                                '무료 페이지에는 계정이 필요 없습니다. 한 번에 33개, 한 주소에서 시간당 약 120개입니다. '],
                                ['화질, 길이, MP3',
-                                '무료는 720p와 약 10분, Premium은 원본이 있으면 1080p와 약 60분입니다. 오디오(MP3)는 공개 트랙을 192 kbps로 '
-                                '가져옵니다. Dailymotion은 로그인 없이 288p만인 경우가 많고, Premium도 그 이상은 만들지 않습니다.'],
+                                '오디오(MP3)는 공개 트랙을 192 kbps로 가져옵니다. '],
                                ['대상이 아닌 것',
                                 '비공개, 스토리, 하이라이트, 비밀번호, Google 로그인이 필요한 연령 제한 YouTube는 대상이 아닙니다. 재생목록, 보드, 프로필, '
                                 '포토스트림은 전체를 따라가지 않습니다. 예외는 공개 Imgur 앨범입니다. Wikimedia는 현재 파일만입니다.'],
@@ -3955,14 +3506,12 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 '자동(동영상 또는 사진)은 동영상을 MP4로, 사진은 이미지로 둡니다. 캐러셀이나 갤러리, 공개 Imgur 앨범은 '
                                                 '공개 슬라이스마다 파일이 됩니다. 오디오(MP3)는 192 kbps의 소리만 가져오며 정지 이미지는 건너뜁니다.'],
                                                ['한도를 넘지 않으려면',
-                                                '무료는 720p, 약 10분, 33개, 시간당 약 120개입니다. 긴 영상이나 건수가 많은 목록은 Premium(28 '
-                                                '$ 매월 또는 120 $ 매년)의 100개, 1080p, 약 60분이 맞습니다. 원본에 없는 화질은 어떤 요금제에서도 '
-                                                '만들지 않습니다.'],
+                                                '무료는 720p, 약 10분, 33개, 시간당 약 120개입니다. 원본에 없는 화질은 만들지 않습니다.'],
                                                ['끝난 뒤',
                                                 'ZIP은 브라우저에서 만듭니다. 준비가 된 뒤 약 1시간이 지나면 서버의 복사본은 삭제됩니다. 실패한 링크만 새 '
                                                 '목록에 붙여넣어 다시 시도할 수 있습니다.']],
                                   'faq': [('몇 개 사이트를 섞을 수 있나요?', '같은 목록에 12개 사이트까지 넣을 수 있습니다.'),
-                                          ('무료는 몇 개까지인가요?', '한 번에 33개입니다. Premium은 100개입니다.'),
+                                          ('무료는 몇 개까지인가요?', '한 번에 33개입니다. '),
                                           ('실패한 행은요?', 'failures.txt에 들어가고, 성공한 것은 ZIP에 남습니다.'),
                                           ('페이지를 닫아도 되나요?', 'ZIP을 만드는 동안은 열어 두세요.')],
                                   'howto': [('공개 링크를 모으세요', '필요한 각 게시물이나 동영상 주소를 복사합니다. 재생목록이나 보드는 전체를 따라가지 않습니다.'),
@@ -3978,10 +3527,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                               'crumb': '지원 사이트',
                               'tool': True,
                               'sections': [['동영상과 짧은 세로 영상',
-                                            'YouTube의 공개 동영상과 Shorts, Instagram의 공개 Reels와 동영상, 공개 TikTok, '
-                                            'Facebook, X, Vimeo, Dailymotion, Pinterest의 동영상 핀이 대상입니다. 무료는 '
-                                            '720p(세로는 짧은 변이 한도), Premium은 원본이 있으면 1080p입니다. Dailymotion은 로그인 없이 '
-                                            '288p만인 경우가 많습니다.'],
+                                            'YouTube의 공개 동영상과 Shorts, Instagram의 공개 Reels와 동영상, 공개 TikTok, Facebook, X, Vimeo, Dailymotion, Pinterest의 동영상 핀이 대상입니다. Dailymotion은 로그인 없이 288p만인 경우가 많습니다.'],
                                            ['사진, 캐러셀, 앨범',
                                             'Instagram 사진과 캐러셀, TikTok 슬라이드, Facebook과 X의 공개 사진, Pinterest 핀, '
                                             'Reddit 이미지와 갤러리, Flickr의 개별 사진, Imgur 이미지와 공개 앨범, Wikimedia의 현재 파일이 '
@@ -4011,10 +3557,8 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                ['로그인하지 않는 범위',
                                                 '이 사이트는 계정에 들어가지 않습니다. 그래서 비공개, 스토리, 하이라이트, 비밀번호가 걸린 것은 대상이 아닙니다. '
                                                 '그것은 단점이기도 하고, 비밀번호를 넘기지 않아도 된다는 뜻이기도 합니다. 공개된 것만 저장합니다.'],
-                                               ['화질, 요금, 광고에 대한 사실',
-                                                '무료는 720p와 약 10분과 33개, Premium은 28 $ 매월 또는 120 $ 매년이며 1080p와 약 '
-                                                '60분과 100개, 역월 500개입니다. Dailymotion의 공개 파일이 288p이면 그 이상은 만들지 않습니다. '
-                                                '광고는 현재 꺼져 있습니다. 다른 곳보다 반드시 빠르다는 숫자는 내지 않습니다.'],
+                                               ['화질과 광고에 대한 사실',
+                                                'Dailymotion의 공개 파일이 288p이면 그 이상은 만들지 않습니다. 광고는 현재 꺼져 있습니다. 다른 곳보다 반드시 빠르다는 숫자는 내지 않습니다.'],
                                                ['ZIP을 만드는 방법과 보관 기간',
                                                 'ZIP은 브라우저에서 만듭니다. 준비가 된 뒤 약 1시간이 지나면 서버의 복사본은 삭제됩니다. 권리가 있는 것만 '
                                                 '저장하세요. 공개되어 있다는 것은 이용 허락 그 자체가 아닙니다.']],
@@ -4044,11 +3588,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'też za drugim razem. W oknie incognito sprawdź, czy adres otwiera się '
                                             'bez konta.'],
                                            ['Długość, jakość, liczba',
-                                            'Darmowo około 10 minut i 720p, 33 naraz, około 120 linków na godzinę '
-                                            'z jednego adresu. Powyżej odrzucany jest ten wiersz albo następuje '
-                                            'krótka przerwa. Premium daje około 60 minut, 1080p (gdy jest w '
-                                            'źródle) i 100 naraz, ale jakości spoza źródła nie tworzy. Dailymotion '
-                                            'bez logowania często ma tylko 288p.'],
+                                            'Darmowo około 10 minut i 720p, 33 naraz, około 120 linków na godzinę z jednego adresu. Powyżej odrzucany jest ten wiersz albo następuje krótka przerwa. Dailymotion bez logowania często ma tylko 288p.'],
                                            ['Gdy jeden serwis często się zatrzymuje',
                                             'Facebook często odrzuca adresy centrów danych. Instagram i TikTok '
                                             'bywają przez chwilę ograniczać żądania. Poczekaj kilka minut i '
@@ -4068,57 +3608,33 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                       ('ZIP zatrzymał się w połowie.',
                                        'Zostaw stronę otwartą i spróbuj ponownie. Kopia na serwerze znika około '
                                        'godziny po przygotowaniu.')]},
-        '/limits/': {'title': 'Limity: czym różni się darmowe od Premium',
-                     'desc': 'Darmowo: 33 linki, 720p, ok. 10 min, ok. 120 na godzinę. Premium to 28 $ miesięcznie '
-                             'lub 120 $ rocznie: 100 linków, 1080p, ok. 60 min, 500 w miesiącu.',
+        '/limits/': {'title': 'Limity pobierania na tej stronie',
+                     'desc': 'Darmowo: 33 linki, 720p, ok. 10 min, ok. 120 na godzinę. ',
                      'h1': 'Limity na tej stronie',
-                     'lead': 'Różnica między darmowym a Premium to liczba w jednej paczce, jakość, długość, '
-                             'kolejka i limit miesięczny. Żaden plan się nie loguje i nie otwiera prywatnych '
-                             'postów ani Stories. Poniższa tabela to limity tej strony. To samo narzędzie jest '
-                             'powyżej.',
+                     'lead': 'Strona się nie loguje i nie otwiera prywatnych postów ani Stories. Poniższa tabela to limity tej strony. To samo narzędzie jest powyżej.',
                      'crumb': 'Limity',
                      'tool': True,
                      'sections': [['Darmowa strona',
-                                   '33 linki naraz, film do 720p (pionowy Short albo Reel ma limit na krótszym '
-                                   'boku, 720×1280), około 10 minut, około 120 linków na godzinę z jednego adresu. '
-                                   'Konto nie jest potrzebne. Reklamy są obecnie wyłączone. Nie ma osobnego limitu '
-                                   'darmowych linków w miesiącu, ale limity paczki i godzinowe nadal obowiązują.'],
-                                  ['Premium',
-                                   'Cena to 28 $ miesięcznie lub 120 $ rocznie. 100 linków naraz, 1080p (gdy jest '
-                                   'w źródle), około 60 minut, realizacja przed darmowymi paczkami. Zalogowane '
-                                   'konto ma 500 linków w miesiącu kalendarzowym (UTC), potem do zmiany miesiąca '
-                                   'obowiązują limity darmowe. Plan roczny to 10 $ miesięcznie, o 64% mniej niż '
-                                   '336 $ przy 28 $ przez 12 miesięcy.'],
-                                  ['Czego Premium nie zmienia',
-                                   'Prywatnych treści, Stories, Highlights, haseł i ograniczenia wieku '
-                                   'wymagającego logowania Google nie otworzy żaden plan. Jeśli Dailymotion daje '
-                                   'tylko 288p, Premium nie zrobi 1080p. Playlist, tablic i profili żaden plan nie '
-                                   'przegląda w całości.'],
+                                   '33 linki naraz, film do 720p (pionowy Short albo Reel ma limit na krótszym boku, 720×1280), około 10 minut, około 120 linków na godzinę z jednego adresu. Konto nie jest potrzebne. Reklamy są obecnie wyłączone.'],
+                                  
+                                  
                                   ['ZIP i czas przechowywania',
                                    'ZIP powstaje w przeglądarce. Nieudane wiersze trafiają do failures.txt. Około '
                                    'godziny po przygotowaniu kopia na serwerze jest usuwana.']],
                      'faq': [('Czy wystarczy wersja darmowa?', 'Tak. 33 linki, 720p, około 10 minut, bez konta.'),
-                             ('Co po przekroczeniu 500?',
-                              'Do końca tego miesiąca kalendarzowego (UTC) obowiązują limity darmowe.'),
+                             
                              ('Czy są reklamy?', 'Obecnie wyłączone.'),
-                             ('Czy Premium otworzy prywatne posty?', 'Nie. Żaden plan się nie loguje.')]},
+                             ]},
         '/faq/': {'title': 'Najczęstsze pytania o hurtowy downloader',
-                  'desc': 'Odpowiedzi o liczbie linków, jakości, MP3, Stories, playlistach, ZIP-ie oraz darmowym i '
-                          'Premium w Bulk Media Downloader.',
+                  'desc': 'Odpowiedzi o liczbie linków, jakości, MP3, Stories, playlistach i ZIP-ie w Bulk Media Downloader.',
                   'h1': 'Najczęstsze pytania',
-                  'lead': 'Pytania, które pojawiają się przy hurtowym zapisie publicznych linków. Poniższym '
-                          'narzędziem możesz od razu wypróbować listę. Szczegóły ceny są w cenniku, poprawianie '
-                          'nieudanych wierszy w rozwiązywaniu problemów.',
+                  'lead': 'Pytania, które pojawiają się przy hurtowym zapisie publicznych linków. Poniższym narzędziem możesz od razu wypróbować listę. Poprawianie nieudanych wierszy opisuje strona rozwiązywania problemów.',
                   'crumb': 'Najczęstsze pytania',
                   'tool': True,
                   'sections': [['Konto i liczba',
-                                'Na darmowej stronie konto nie jest potrzebne. 33 naraz, około 120 linków na '
-                                'godzinę z jednego adresu. Premium (28 $ miesięcznie lub 120 $ rocznie) daje 100 '
-                                'naraz, a po zalogowaniu 500 w miesiącu kalendarzowym (UTC).'],
+                                'Na darmowej stronie konto nie jest potrzebne. 33 naraz, około 120 linków na godzinę z jednego adresu. '],
                                ['Jakość, długość, MP3',
-                                'Darmowo 720p i około 10 minut, Premium 1080p i około 60 minut, gdy jest w źródle. '
-                                'Dźwięk (MP3) bierze publiczną ścieżkę w 192 kbps. Dailymotion bez logowania '
-                                'często ma tylko 288p i Premium więcej nie stworzy.'],
+                                'Dźwięk (MP3) bierze publiczną ścieżkę w 192 kbps. '],
                                ['Czego strona nie obsługuje',
                                 'Prywatne treści, Stories, Highlights, hasła i YouTube z ograniczeniem wieku '
                                 'wymagającym logowania Google odpadają. Playlist, tablic, profili i photostreamów '
@@ -4155,17 +3671,13 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'każdy publiczny slajd. Dźwięk (MP3) bierze tylko dźwięk w 192 '
                                                 'kbps i pomija nieruchome zdjęcia.'],
                                                ['Jak nie przekroczyć limitu',
-                                                'Darmowo 720p, około 10 minut, 33 pozycje, około 120 linków na '
-                                                'godzinę. Przy długich filmach albo większej liczbie lepiej pasuje '
-                                                'Premium (28 $ miesięcznie lub 120 $ rocznie): 100, 1080p, około '
-                                                '60 minut. Jakości, której nie ma w źródle, nie stworzy żaden '
-                                                'plan.'],
+                                                'Darmowo 720p, około 10 minut, 33 pozycje, około 120 linków na godzinę. Jakości, której nie ma w źródle, ta strona nie stworzy.'],
                                                ['Po zakończeniu',
                                                 'ZIP powstaje w przeglądarce. Około godziny po przygotowaniu kopia '
                                                 'na serwerze jest usuwana. Nieudane linki możesz wkleić do nowej '
                                                 'listy i spróbować ponownie.']],
                                   'faq': [('Ile serwisów mogę mieszać?', 'Do 12 na tej samej liście.'),
-                                          ('Ile pozycji darmowo?', '33 naraz. Premium daje 100.'),
+                                          ('Ile pozycji darmowo?', '33 naraz. '),
                                           ('Nieudany wiersz?',
                                            'Trafia do failures.txt, udane pliki zostają w ZIP-ie.'),
                                           ('Czy mogę zamknąć stronę?', 'Dopóki powstaje ZIP, zostaw ją otwartą.')],
@@ -4188,11 +3700,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                               'crumb': 'Obsługiwane serwisy',
                               'tool': True,
                               'sections': [['Filmy i krótkie pionowe rolki',
-                                            'Publiczne filmy i Shorts YouTube, publiczne Reels i filmy Instagrama, '
-                                            'publiczny TikTok, Facebook, X, Vimeo, Dailymotion i piny wideo '
-                                            'Pinteresta. Darmowo 720p (pionowe mają limit na krótszym boku), '
-                                            'Premium 1080p, gdy jest w źródle. Dailymotion bez logowania często ma '
-                                            'tylko 288p.'],
+                                            'Publiczne filmy i Shorts YouTube, publiczne Reels i filmy Instagrama, publiczny TikTok, Facebook, X, Vimeo, Dailymotion i piny wideo Pinteresta. Dailymotion bez logowania często ma tylko 288p.'],
                                            ['Zdjęcia, karuzele, albumy',
                                             'Zdjęcia i karuzele Instagrama, slajdy TikToka, publiczne zdjęcia '
                                             'Facebooka i X, piny Pinteresta, obrazy i galerie Reddita, pojedyncze '
@@ -4233,11 +3741,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'też znaczy, że nie przekazujesz hasła. Zapisujemy tylko to, co '
                                                 'jest publiczne.'],
                                                ['Fakty o jakości, cenie i reklamach',
-                                                'Darmowo 720p, około 10 minut i 33 pozycje. Premium to 28 $ '
-                                                'miesięcznie lub 120 $ rocznie: 1080p, około 60 minut, 100 pozycji '
-                                                'i 500 w miesiącu. Jeśli publiczny plik Dailymotion ma 288p, '
-                                                'więcej nie powstanie. Reklamy są obecnie wyłączone. Nie podajemy '
-                                                'liczb, że jesteśmy zawsze szybsi od innych.'],
+                                                'Darmowo 720p, około 10 minut i 33 pozycje. Jeśli publiczny plik Dailymotion ma 288p, więcej nie powstanie. Reklamy są obecnie wyłączone. Nie podajemy liczb, że jesteśmy zawsze szybsi od innych.'],
                                                ['Jak powstaje ZIP i jak długo jest trzymany',
                                                 'ZIP powstaje w przeglądarce. Około godziny po przygotowaniu kopia '
                                                 'na serwerze jest usuwana. Zapisuj tylko to, do czego masz prawo. '
@@ -4266,21 +3770,14 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'de mislukte links naar een nieuwe lijst; plak niet de hele batch '
                                             'opnieuw als het merendeel al is gelukt.'],
                                            ['De site logt niet in',
-                                            'Privéposts, content alleen voor vrienden, bestanden met een '
-                                            'wachtwoord, Stories, Highlights en YouTube-video’s met een '
-                                            'leeftijdsbeperking die een Google-aanmelding vragen, vallen af. Geen '
-                                            'plan, ook Premium niet, opent die items. Controleer of de link zonder '
-                                            'account in een privévenster opent.'],
+                                            'Privéposts, content alleen voor vrienden, bestanden met een wachtwoord, Stories, Highlights en YouTube-video’s met een leeftijdsbeperking die een Google-aanmelding vragen, vallen af. Controleer of de link zonder account in een privévenster opent.'],
                                            ['Collectielinks en uitzonderingen',
                                             'Een afspeellijst, kanaal, bord, profiel of fotostream loopt de site '
                                             'niet af. Plak elke itemlink. De enige collectie-uitzondering is een '
                                             'openbaar Imgur-album: één bestand per openbare afbeelding. Wikimedia '
                                             'levert alleen het huidige bestand, geen artikel of categorie.'],
                                            ['Kwaliteit die tegenvällt',
-                                            'Gratis is de limiet 720p (korte zijde, dus 720×1280 bij een verticale '
-                                            'Short). Dailymotion is zonder aanmelding vaak alleen 288p; Premium '
-                                            'verzint geen scherpere bron. Als je Audio (MP3) koos, worden '
-                                            'stilstaande foto’s bewust overgeslagen: zet Auto aan voor beelden.']],
+                                            'Gratis is de limiet 720p (korte zijde, dus 720×1280 bij een verticale Short). Dailymotion is zonder aanmelding vaak alleen 288p. Als je Audio (MP3) koos, worden stilstaande foto’s bewust overgeslagen: zet Auto aan voor beelden.']],
                               'faq': [('De ZIP mist een paar bestanden.',
                                        'Kijk in failures.txt. Die links kun je, als ze openbaar zijn, in een '
                                        'nieuwe lijst plakken.'),
@@ -4290,63 +3787,39 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                       ('Ik plakte een afspeellijst.',
                                        'Die wordt niet als collectie geopend. Plak elke videolink apart.'),
                                       ('Dailymotion is onscherp.',
-                                       'Zonder aanmelding is de bron vaak 288p. Premium maakt daar geen 1080p '
-                                       'van.'),
+                                       'Zonder aanmelding is de bron vaak 288p. '),
                                       ('MP3 en mijn foto’s zijn weg.',
                                        'In de MP3-modus worden stilstaande beelden overgeslagen. Gebruik Auto.')]},
-        '/limits/': {'title': 'Limieten van de gratis site en van Premium',
-                     'desc': '33 of 100 links, 720p of 1080p, ongeveer 10 of 60 minuten, ongeveer 120 per uur, en '
-                             '500 Premium-links per kalendermaand (UTC).',
+        '/limits/': {'title': 'Downloadlimieten van deze site',
+                     'desc': '33 links tegelijk, 720p, ongeveer 10 minuten per video en ongeveer 120 links per uur.',
                      'h1': 'Limieten',
-                     'lead': 'Hier staan de grenzen van de gratis site en van Premium, inclusief wat geen enkel '
-                             'plan opent. Het hulpmiddel hierboven werkt binnen de gratis limieten tot je bent '
-                             'aangemeld.',
+                     'lead': 'Het hulpmiddel hierboven werkt binnen de gratis limieten tot je bent aangemeld.',
                      'crumb': 'Limieten',
                      'tool': True,
                      'sections': [['Gratis limieten',
-                                   '33 links per taak, video tot 720p (bij een verticale Short of Reel op de korte '
-                                   'zijde, 720×1280), ongeveer 10 minuten, en ongeveer 120 links per uur vanaf één '
-                                   'adres. Een account is niet nodig. Advertenties staan momenteel uit. Er is geen '
-                                   'apart maandelijks maximum op de gratis site; de batch- en uurlimieten blijven '
-                                   'gelden.'],
-                                  ['Premium-limieten',
-                                   'Premium kost 28 $ per maand of 120 $ per jaar. Je krijgt 100 links per taak, '
-                                   '1080p als de bron dat heeft, ongeveer 60 minuten, en voorrang: jouw batch gaat '
-                                   'voor op gratis batches. Een aangemeld account heeft 500 links per '
-                                   'kalendermaand (UTC). Daarna gelden tot de maandwissel de gratis limieten voor '
-                                   'aantal, duur en kwaliteit.'],
+                                   '33 links per taak, video tot 720p (bij een verticale Short of Reel op de korte zijde, 720×1280), ongeveer 10 minuten, en ongeveer 120 links per uur vanaf één adres. Een account is niet nodig. Advertenties staan momenteel uit.'],
+                                  
                                   ['Wat nooit opengaat',
                                    'Privéberichten, Stories, Highlights, wachtwoordbestanden en leeftijdsbeperkte '
-                                   'YouTube-items die een Google-aanmelding vragen, opent geen enkel plan. De site '
+                                   'YouTube-items die een Google-aanmelding vragen, opent de site niet. De site '
                                    'logt niet in. Collectielinks (afspeellijst, bord, profiel, fotostream) worden '
                                    'niet als geheel afgelopen, op een openbaar Imgur-album na.']],
                      'faq': [('Telt een carrousel als één link?',
                               'Ja, de post telt als één link, ook als er meerdere bestanden in de ZIP komen.'),
-                             ('Wat gebeurt er na 500 Premium-links?',
-                              'Tot het einde van die kalendermaand (UTC) gelden de gratis limieten.'),
+                             
                              ('Is de uurlimiet per account?',
-                              'De gratis uurlimiet is ongeveer 120 links vanaf één adres. Premium-batches krijgen '
-                              'voorrang in de wachtrij.'),
-                             ('Geeft Premium altijd 1080p?',
-                              'Alleen als de openbare bron dat heeft. Bij Dailymotion is dat zonder aanmelding '
-                              'vaak 288p.')]},
+                              'De gratis uurlimiet is ongeveer 120 links vanaf één adres. '),
+                             ]},
         '/faq/': {'title': 'Veelgestelde vragen over de bulk-downloader',
-                  'desc': 'Antwoorden over het aantal links, kwaliteit, MP3, Stories, afspeellijsten, de ZIP, en '
-                          'over gratis en Premium bij Bulk Media Downloader.',
+                  'desc': 'Antwoorden over het aantal links, kwaliteit, MP3, Stories, afspeellijsten en de ZIP bij Bulk Media Downloader.',
                   'h1': 'Veelgestelde vragen',
-                  'lead': 'Vragen die vaak binnenkomen bij het in bulk opslaan van openbare links. Met het '
-                          'hulpmiddel hieronder kun je meteen een lijst proberen. Prijzen staan op de '
-                          'prijzenpagina, mislukte rijen bij het oplossen van problemen.',
+                  'lead': 'Vragen die vaak binnenkomen bij het in bulk opslaan van openbare links. Met het hulpmiddel hieronder kun je meteen een lijst proberen. Mislukte rijen staan bij het oplossen van problemen.',
                   'crumb': 'Veelgestelde vragen',
                   'tool': True,
                   'sections': [['Bulk en meerdere sites',
-                                'Je plakt tot 33 openbare links (100 met Premium) uit twaalf ondersteunde '
-                                'netwerken in één lijst en downloadt één ZIP in de browser. Dat is het verschil '
-                                'met een tool die telkens één link vraagt, of alleen TikTok opent.'],
-                               ['Account, prijzen en advertenties',
-                                'De gratis site heeft geen account nodig. Aanmelden is er voor de 500 '
-                                'Premium-links per kalendermaand. Premium kost 28 $ per maand of 120 $ per jaar. '
-                                'Advertenties staan momenteel uit.'],
+                                'Je plakt tot 33 openbare links uit twaalf ondersteunde netwerken in één lijst en downloadt één ZIP in de browser. Dat is het verschil met een tool die telkens één link vraagt, of alleen TikTok opent.'],
+                               ['Account en advertenties',
+                                'De gratis site heeft geen account nodig. Advertenties staan momenteel uit.'],
                                ['Wat we niet doen',
                                 'De site logt niet in, dus geen Stories, Highlights of privéposts. Een '
                                 'afspeellijst, bord of profiel wordt niet als collectie afgelopen, behalve een '
@@ -4355,8 +3828,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                 'De ZIP ontstaat in de browser. Ongeveer een uur nadat die klaar is, wordt de '
                                 'kopie op de server verwijderd. Mislukte links staan in failures.txt.']],
                   'faq': [('Heb ik een account nodig?',
-                           'Gratis niet. Alleen voor de maandlimiet van 500 Premium-links meld je je aan met het '
-                           'e-mailadres van je betaling.'),
+                           'Gratis niet. '),
                           ('Welke sites kan ik mengen?',
                            'YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion, Imgur, '
                            'Flickr en Wikimedia, in één ZIP.'),
@@ -4392,11 +3864,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'stopt de rest niet; de reden staat in de rij en in failures.txt. '
                                                 'Ongeveer een uur later verdwijnt de serverkopie.'],
                                                ['Limieten in het kort',
-                                                'Gratis 720p, ongeveer 10 minuten, ongeveer 120 links per uur '
-                                                'vanaf één adres. Premium (28 $ per maand of 120 $ per jaar) '
-                                                'verhoogt dat naar 100 links, 1080p als de bron het heeft, '
-                                                'ongeveer 60 minuten en voorrang, plus 500 links per kalendermaand '
-                                                'na aanmelden.']],
+                                                'Gratis 720p, ongeveer 10 minuten, ongeveer 120 links per uur vanaf één adres. ']],
                                   'faq': [('Kan ik sites mengen in één taak?',
                                            'Ja. Dat is juist het punt: één ZIP.'),
                                           ('Moet ik een account maken?', 'Niet voor de gratis site.'),
@@ -4424,10 +3892,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'geeft een bestand per foto), Flickr (losse foto’s, geen fotostream) '
                                             'en Wikimedia (alleen het huidige bestand).'],
                                            ['Wat voor alle sites geldt',
-                                            'Alleen wat zonder aanmelding openbaar is. Collecties worden niet '
-                                            'afgelopen, op een openbaar Imgur-album na. Gratis 33 links, 720p en '
-                                            'ongeveer 10 minuten; Premium verhoogt die limieten maar verzint geen '
-                                            'scherpere bron dan het openbare bestand.'],
+                                            'Alleen wat zonder aanmelding openbaar is. Collecties worden niet afgelopen, op een openbaar Imgur-album na. Gratis 33 links, 720p en ongeveer 10 minuten.'],
                                            ['Sites die we niet claimen',
                                             'Deze pagina is geen lijst van elke denkbare dienst. Als een netwerk '
                                             'hier niet staat, behandelt de site die link niet als ondersteund. We '
@@ -4450,36 +3915,22 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                   'crumb': 'Vergelijking',
                                   'tool': True,
                                   'sections': [['Wat je hier wél in één taak doet',
-                                                'Je plakt openbare links van YouTube, Instagram, TikTok, Facebook, '
-                                                'X, Pinterest, Reddit, Vimeo, Dailymotion, Imgur, Flickr en '
-                                                'Wikimedia in één lijst, tot 33 gratis of 100 met Premium, en je '
-                                                'bewaart geslaagde MP4-, MP3- en fotobestanden in één ZIP in de '
-                                                'browser. Een mislukte rij gaat naar failures.txt en stopt de rest '
-                                                'niet.'],
+                                                'Een mislukte rij gaat naar failures.txt en stopt de rest niet.'],
                                                ['Waar we niet omheen praten',
-                                                'De site logt niet in. Stories, Highlights, privéposts en '
-                                                'leeftijdsbeperkte YouTube-video’s die een Google-aanmelding '
-                                                'vragen, ontbreken hier bewust. Gratis kwaliteit is 720p en '
-                                                'ongeveer 10 minuten. Dailymotion is zonder aanmelding vaak 288p, '
-                                                'ook met Premium als dat de openbare bron is. Een playlist, bord '
-                                                'of profiel wordt niet als collectie afgelopen, op een openbaar '
-                                                'Imgur-album na.'],
+                                                'De site logt niet in. Stories, Highlights, privéposts en leeftijdsbeperkte YouTube-video’s die een Google-aanmelding vragen, ontbreken hier bewust. Gratis kwaliteit is 720p en ongeveer 10 minuten. Een playlist, bord of profiel wordt niet als collectie afgelopen, op een openbaar Imgur-album na.'],
                                                ['Snelheid en eerlijke vergelijking',
                                                 'Wachttijd hangt af van de bron, de lengte van de bestanden, de '
                                                 'wachtrij en je verbinding. We publiceren geen verzonnen scores '
                                                 'tegen genoemde concurrenten en we zeggen niet dat deze site '
                                                 'altijd de snelste is. Het verschil dat we wél hard maken, is de '
                                                 'combinatie van meerdere netwerken en één bulk-ZIP.'],
-                                               ['Prijs en advertenties',
-                                                'De gratis site heeft geen account nodig. Premium is 28 $ per '
-                                                'maand of 120 $ per jaar, met 1080p als de bron het heeft, '
-                                                'ongeveer 60 minuten, voorrang en 500 links per kalendermaand na '
-                                                'aanmelden. Advertenties staan momenteel uit.']],
+                                               ['Advertenties',
+                                                'De gratis site heeft geen account nodig. Advertenties staan momenteel uit.']],
                                   'faq': [('Zijn jullie sneller dan elke andere site?',
                                            'Dat beweren we niet. Het verschil is bulk plus meerdere netwerken in '
                                            'één ZIP.'),
                                           ('Is dit alleen een TikTok-site?',
                                            'Nee. TikTok is één van twaalf ondersteunde netwerken.'),
                                           ('Krijg ik privécontent als ik betaal?',
-                                           'Nee. Geen enkel plan logt in of opent Stories en Highlights.'),
-                                          ('Waar staan de limieten?', 'Op de pagina Limieten en bij Prijzen.')]}}}
+                                           'Nee. De site logt niet in en opent geen Stories of Highlights.'),
+                                          ('Waar staan de limieten?', 'Op de pagina Limieten.')]}}}

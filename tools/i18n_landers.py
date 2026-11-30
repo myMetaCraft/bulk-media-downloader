@@ -1,4 +1,4 @@
-"""Remaining network landers for the eight wave-1 locales (not home/pricing/main five)."""
+'Remaining network landers for the eight wave-1 locales.'
 
 LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pines, fotos y vídeos',
                                    'desc': 'Descarga pines públicos de Pinterest en lote: fotos, carruseles y '
@@ -98,9 +98,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              'Esta página no inicia sesión en Vimeo y no escribe contraseñas. Un '
                                              'vídeo privado, con contraseña o que solo se abre tras entrar en una '
                                              'cuenta se omite, con el motivo en esa fila.',
-                                             'En la página gratuita el vídeo llega hasta 720p y unos 10 minutos. '
-                                             'Premium permite 1080p y unos 60 minutos cuando existe un archivo '
-                                             'público de ese tamaño.'],
+                                             'En la página gratuita el vídeo llega hasta 720p y unos 10 minutos. '],
                                             ['Lo que esta página no hace',
                                              'No descarga un canal entero ni una carpeta de Vimeo con un solo '
                                              'enlace: copia cada vídeo. Si una fila falla, queda en failures.txt y '
@@ -132,13 +130,8 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                ('Descarga el ZIP',
                                                 'Auto o MP4 guarda el vídeo. MP3 guarda el sonido a 192 kbps.')],
                                      'sections': [['Una nota honesta sobre la calidad',
-                                                   'Sin iniciar sesión, Dailymotion a menudo solo ofrece un '
-                                                   'archivo público de unos 288p. Esta página no inventa una '
-                                                   'imagen más nítida. Premium sube el tope a 1080p, pero no crea '
-                                                   'una calidad que Dailymotion no sirva al público.',
-                                                   'Si existe un archivo público más nítido, se usará hasta el '
-                                                   'tope de tu plan (720p en la página gratuita). Un vídeo privado '
-                                                   'o eliminado falla solo en esa fila.'],
+                                                   'Sin iniciar sesión, Dailymotion a menudo solo ofrece un archivo público de unos 288p. Esta página no inventa una imagen más nítida. ',
+                                                   'Si existe un archivo público más nítido, se usará hasta el tope de este sitio (720p en la página gratuita). Un vídeo privado o eliminado falla solo en esa fila.'],
                                                   ['Lo que esta página no hace',
                                                    'No inicia sesión en Dailymotion. No descarga un canal entero '
                                                    'con un solo enlace. Las filas fallidas se listan en '
@@ -147,9 +140,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                    'Dailymotion</a>, <a href="/vimeo-downloader/">Vimeo</a>, <a '
                                                    'href="/mp3-downloader/">MP3</a>.']],
                                      'faq': [('¿Por qué el vídeo se ve en 288p?',
-                                              'Dailymotion suele ofrecer solo esa calidad pública sin iniciar '
-                                              'sesión. Esta página no inventa una resolución mayor. Premium '
-                                              'tampoco la inventa.'),
+                                              'Dailymotion suele ofrecer solo esa calidad pública sin iniciar sesión. Esta página no inventa una resolución mayor. '),
                                              ('¿Hace falta una cuenta?',
                                               'No. Solo se guardan vídeos que se abren sin iniciar sesión.'),
                                              ('¿Puedo mezclar Dailymotion con YouTube?',
@@ -368,9 +359,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              'Esta página não inicia sessão no Vimeo e não preenche senhas. Um '
                                              'vídeo privado, com senha ou que só abre após o login é omitido, com '
                                              'o motivo nessa linha.',
-                                             'Na página gratuita o vídeo vai até 720p e cerca de 10 minutos. O '
-                                             'Premium permite 1080p e cerca de 60 minutos quando existe um arquivo '
-                                             'público desse tamanho.'],
+                                             'Na página gratuita o vídeo vai até 720p e cerca de 10 minutos. '],
                                             ['O que esta página não faz',
                                              'Não baixa um canal inteiro nem uma pasta do Vimeo com um só link: '
                                              'copie cada vídeo. Se uma linha falhar, entra em failures.txt e o '
@@ -401,13 +390,8 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                ('Baixe o ZIP',
                                                 'Auto ou MP4 grava o vídeo. MP3 grava o som a 192 kbps.')],
                                      'sections': [['Uma nota honesta sobre a qualidade',
-                                                   'Sem iniciar sessão, o Dailymotion muitas vezes só oferece um '
-                                                   'arquivo público de cerca de 288p. Esta página não inventa uma '
-                                                   'imagem mais nítida. O Premium sobe o teto para 1080p, mas não '
-                                                   'cria uma qualidade que o Dailymotion não sirva ao público.',
-                                                   'Se existir um arquivo público mais nítido, ele será usado até '
-                                                   'o teto do seu plano (720p na página gratuita). Um vídeo '
-                                                   'privado ou apagado falha só nessa linha.'],
+                                                   'Sem iniciar sessão, o Dailymotion muitas vezes só oferece um arquivo público de cerca de 288p. Esta página não inventa uma imagem mais nítida. ',
+                                                   'Se existir um arquivo público mais nítido, ele será usado até o teto deste site (720p na página gratuita). Um vídeo privado ou apagado falha só nessa linha.'],
                                                   ['O que esta página não faz',
                                                    'Não inicia sessão no Dailymotion. Não baixa um canal inteiro '
                                                    'com um só link. As linhas com falha entram em failures.txt; o '
@@ -416,9 +400,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                    'Dailymotion</a>, <a href="/vimeo-downloader/">Vimeo</a>, <a '
                                                    'href="/mp3-downloader/">MP3</a>.']],
                                      'faq': [('Por que o vídeo aparece em 288p?',
-                                              'O Dailymotion costuma oferecer só essa qualidade pública sem login. '
-                                              'Esta página não inventa uma resolução maior. O Premium também não a '
-                                              'inventa.'),
+                                              'O Dailymotion costuma oferecer só essa qualidade pública sem login. Esta página não inventa uma resolução maior. '),
                                              ('Preciso de uma conta?',
                                               'Não. Só vídeos que abrem sem iniciar sessão podem ser gravados.'),
                                              ('Posso misturar Dailymotion com YouTube?',
@@ -643,9 +625,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              'Cette page ne se connecte pas à Vimeo et ne saisit aucun mot de '
                                              'passe. Une vidéo privée, protégée ou visible seulement après une '
                                              'connexion est ignorée, avec la raison sur cette ligne.',
-                                             'Sur la page gratuite, la vidéo va jusqu’à 720p et environ 10 '
-                                             'minutes. Premium permet 1080p et environ 60 minutes lorsqu’un '
-                                             'fichier public de cette taille existe.'],
+                                             'Sur la page gratuite, la vidéo va jusqu’à 720p et environ 10 minutes. '],
                                             ['Ce que cette page ne fait pas',
                                              'Elle ne télécharge pas toute une chaîne ni un dossier Vimeo avec un '
                                              'seul lien : copiez chaque vidéo. Si une ligne échoue, elle va dans '
@@ -680,10 +660,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                 'Auto ou MP4 enregistre la vidéo. MP3 enregistre le son à 192 '
                                                 'kbps.')],
                                      'sections': [['Une note honnête sur la qualité',
-                                                   'Sans connexion, Dailymotion n’offre souvent qu’un fichier '
-                                                   'public d’environ 288p. Cette page n’invente pas une image plus '
-                                                   'nette. Premium relève le plafond à 1080p, mais ne crée pas une '
-                                                   'qualité que Dailymotion ne sert pas au public.',
+                                                   'Sans connexion, Dailymotion n’offre souvent qu’un fichier public d’environ 288p. Cette page n’invente pas une image plus nette. ',
                                                    'S’il existe un fichier public plus net, il sera utilisé '
                                                    'jusqu’au plafond de votre offre (720p sur la page gratuite). '
                                                    'Une vidéo privée ou supprimée échoue seulement sur cette '
@@ -696,9 +673,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                    'en lot</a>, <a href="/vimeo-downloader/">Vimeo</a>, <a '
                                                    'href="/mp3-downloader/">MP3</a>.']],
                                      'faq': [('Pourquoi la vidéo est-elle en 288p ?',
-                                              'Dailymotion n’offre souvent que cette qualité publique sans '
-                                              'connexion. Cette page n’invente pas une résolution plus élevée. '
-                                              'Premium ne l’invente pas non plus.'),
+                                              'Dailymotion n’offre souvent que cette qualité publique sans connexion. Cette page n’invente pas une résolution plus élevée. '),
                                              ('Faut-il un compte ?',
                                               'Non. Seules les vidéos qui s’ouvrent sans connexion peuvent être '
                                               'enregistrées.'),
@@ -940,9 +915,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              'Diese Seite meldet sich nicht bei Vimeo an und gibt keine Passwörter '
                                              'ein. Ein privates, passwortgeschütztes oder nur nach Anmeldung '
                                              'sichtbares Video wird übersprungen, mit dem Grund in dieser Zeile.',
-                                             'Auf der kostenlosen Seite geht das Video bis 720p und etwa 10 '
-                                             'Minuten. Premium erlaubt 1080p und etwa 60 Minuten, wenn eine '
-                                             'öffentliche Datei dieser Größe existiert.'],
+                                             'Auf der kostenlosen Seite geht das Video bis 720p und etwa 10 Minuten. '],
                                             ['Was diese Seite nicht tut',
                                              'Sie lädt nicht einen ganzen Kanal oder einen Vimeo-Ordner mit einem '
                                              'Link herunter: Kopieren Sie jedes Video. Wenn eine Zeile '
@@ -977,15 +950,8 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                 'Auto oder MP4 speichert das Video. MP3 speichert den Ton mit 192 '
                                                 'kbps.')],
                                      'sections': [['Ein ehrlicher Hinweis zur Qualität',
-                                                   'Ohne Anmeldung bietet Dailymotion oft nur eine öffentliche '
-                                                   'Datei von etwa 288p. Diese Seite erfindet kein schärferes '
-                                                   'Bild. Premium hebt die Obergrenze auf 1080p, erzeugt aber '
-                                                   'keine Qualität, die Dailymotion der Öffentlichkeit nicht '
-                                                   'liefert.',
-                                                   'Gibt es eine schärfere öffentliche Datei, wird sie bis zur '
-                                                   'Grenze Ihres Tarifs genutzt (720p auf der kostenlosen Seite). '
-                                                   'Ein privates oder gelöschtes Video schlägt nur in dieser Zeile '
-                                                   'fehl.'],
+                                                   'Ohne Anmeldung bietet Dailymotion oft nur eine öffentliche Datei von etwa 288p. Diese Seite erfindet kein schärferes Bild. ',
+                                                   'Gibt es eine schärfere öffentliche Datei, wird sie bis zur Grenze dieser Seite genutzt (720p auf der kostenlosen Seite). Ein privates oder gelöschtes Video schlägt nur in dieser Zeile fehl.'],
                                                   ['Was diese Seite nicht tut',
                                                    'Sie meldet sich nicht bei Dailymotion an. Sie lädt nicht einen '
                                                    'ganzen Kanal mit einem Link herunter. Fehlgeschlagene Zeilen '
@@ -995,9 +961,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                    '<a href="/vimeo-downloader/">Vimeo</a>, <a '
                                                    'href="/mp3-downloader/">MP3</a>.']],
                                      'faq': [('Warum ist das Video in 288p?',
-                                              'Dailymotion bietet ohne Anmeldung oft nur diese öffentliche '
-                                              'Qualität. Diese Seite erfindet keine höhere Auflösung. Premium '
-                                              'erfindet sie ebenfalls nicht.'),
+                                              'Dailymotion bietet ohne Anmeldung oft nur diese öffentliche Qualität. Diese Seite erfindet keine höhere Auflösung. '),
                                              ('Brauche ich ein Konto?',
                                               'Nein. Es werden nur Videos gespeichert, die ohne Anmeldung zu '
                                               'öffnen sind.'),
@@ -1231,9 +1195,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              'Questa pagina non accede a Vimeo e non inserisce password. Un video '
                                              'privato, protetto da password o visibile solo dopo l’accesso viene '
                                              'saltato, con il motivo su quella riga.',
-                                             'Nella pagina gratuita il video arriva a 720p e circa 10 minuti. '
-                                             'Premium consente 1080p e circa 60 minuti quando esiste un file '
-                                             'pubblico di quelle dimensioni.'],
+                                             'Nella pagina gratuita il video arriva a 720p e circa 10 minuti. '],
                                             ['Cosa questa pagina non fa',
                                              'Non scarica un intero canale o una cartella Vimeo con un solo link: '
                                              'copia ogni video. Se una riga fallisce, va in failures.txt e il '
@@ -1264,13 +1226,8 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                ('Scarica lo ZIP',
                                                 'Auto o MP4 salva il video. MP3 salva l’audio a 192 kbps.')],
                                      'sections': [['Una nota onesta sulla qualità',
-                                                   'Senza accedere, Dailymotion spesso offre solo un file pubblico '
-                                                   'di circa 288p. Questa pagina non inventa un’immagine più '
-                                                   'nitida. Premium alza il tetto a 1080p, ma non crea una qualità '
-                                                   'che Dailymotion non fornisce al pubblico.',
-                                                   'Se esiste un file pubblico più nitido, verrà usato fino al '
-                                                   'tetto del tuo piano (720p nella pagina gratuita). Un video '
-                                                   'privato o cancellato fallisce solo su quella riga.'],
+                                                   'Senza accedere, Dailymotion spesso offre solo un file pubblico di circa 288p. Questa pagina non inventa un’immagine più nitida. ',
+                                                   'Se esiste un file pubblico più nitido, verrà usato fino al tetto di questo sito (720p nella pagina gratuita). Un video privato o cancellato fallisce solo su quella riga.'],
                                                   ['Cosa questa pagina non fa',
                                                    'Non accede a Dailymotion. Non scarica un intero canale con un '
                                                    'solo link. Le righe non riuscite vanno in failures.txt; il '
@@ -1279,9 +1236,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                    'Dailymotion</a>, <a href="/vimeo-downloader/">Vimeo</a>, <a '
                                                    'href="/mp3-downloader/">MP3</a>.']],
                                      'faq': [('Perché il video è a 288p?',
-                                              'Dailymotion spesso offre solo quella qualità pubblica senza '
-                                              'accesso. Questa pagina non inventa una risoluzione più alta. '
-                                              'Premium non la inventa nemmeno.'),
+                                              'Dailymotion spesso offre solo quella qualità pubblica senza accesso. Questa pagina non inventa una risoluzione più alta. '),
                                              ('Serve un account?',
                                               'No. Si salvano solo i video che si aprono senza accedere.'),
                                              ('Posso mescolare Dailymotion e YouTube?',
@@ -1504,9 +1459,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              'Halaman ini tidak masuk ke Vimeo dan tidak mengetik kata sandi. '
                                              'Video pribadi, berkata sandi, atau yang hanya terbuka setelah masuk '
                                              'dilewati, dengan alasan pada baris itu.',
-                                             'Di halaman gratis, video hingga 720p dan sekitar 10 menit. Premium '
-                                             'mengizinkan 1080p dan sekitar 60 menit jika ada berkas publik '
-                                             'sebesar itu.'],
+                                             'Di halaman gratis, video hingga 720p dan sekitar 10 menit. '],
                                             ['Yang tidak dilakukan halaman ini',
                                              'Tidak mengunduh seluruh saluran atau folder Vimeo dengan satu '
                                              'tautan: salin setiap video. Jika satu baris gagal, masuk ke '
@@ -1539,13 +1492,9 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                 'Auto atau MP4 menyimpan video. MP3 menyimpan suara pada 192 '
                                                 'kbps.')],
                                      'sections': [['Catatan jujur tentang kualitas',
-                                                   'Tanpa masuk, Dailymotion sering hanya menyediakan berkas '
-                                                   'publik sekitar 288p. Halaman ini tidak membuat gambar yang '
-                                                   'lebih tajam. Premium menaikkan batas hingga 1080p, tetapi '
-                                                   'tidak menciptakan kualitas yang tidak disajikan Dailymotion ke '
-                                                   'publik.',
+                                                   'Tanpa masuk, Dailymotion sering hanya menyediakan berkas publik sekitar 288p. Halaman ini tidak membuat gambar yang lebih tajam. ',
                                                    'Jika ada berkas publik yang lebih tajam, itu akan dipakai '
-                                                   'hingga batas paket Anda (720p di halaman gratis). Video '
+                                                   'hingga batas situs ini (720p di halaman gratis). Video '
                                                    'pribadi atau yang dihapus gagal hanya pada baris itu.'],
                                                   ['Yang tidak dilakukan halaman ini',
                                                    'Tidak masuk ke Dailymotion. Tidak mengunduh seluruh saluran '
@@ -1555,9 +1504,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                    'Dailymotion</a>, <a href="/vimeo-downloader/">Vimeo</a>, <a '
                                                    'href="/mp3-downloader/">MP3</a>.']],
                                      'faq': [('Mengapa videonya 288p?',
-                                              'Dailymotion sering hanya menawarkan kualitas publik itu tanpa '
-                                              'masuk. Halaman ini tidak membuat resolusi yang lebih tinggi. '
-                                              'Premium juga tidak membuatnya.'),
+                                              'Dailymotion sering hanya menawarkan kualitas publik itu tanpa masuk. Halaman ini tidak membuat resolusi yang lebih tinggi. '),
                                              ('Perlukah akun?',
                                               'Tidak. Hanya video yang terbuka tanpa masuk yang dapat disimpan.'),
                                              ('Bisakah saya mencampur Dailymotion dengan YouTube?',
@@ -1780,9 +1727,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              'Bu sayfa Vimeo’da oturum açmaz ve parola yazmaz. Özel, parolalı veya '
                                              'yalnızca girişten sonra görünen bir video atlanır; neden o satırda '
                                              'yazar.',
-                                             'Ücretsiz sayfada video 720p ve yaklaşık 10 dakikaya kadar gider. '
-                                             'Premium, bu boyutta herkese açık bir dosya varsa 1080p ve yaklaşık '
-                                             '60 dakikaya izin verir.'],
+                                             'Ücretsiz sayfada video 720p ve yaklaşık 10 dakikaya kadar gider. '],
                                             ['Bu sayfanın yapmadıkları',
                                              'Tek bağlantıyla tüm bir kanalı veya Vimeo klasörünü indirmez: her '
                                              'videoyu kopyalayın. Bir satır başarısız olursa failures.txt’ye '
@@ -1815,13 +1760,8 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                ('ZIP’i indirin',
                                                 'Auto veya MP4 videoyu kaydeder. MP3 sesi 192 kbps kaydeder.')],
                                      'sections': [['Kalite hakkında dürüst bir not',
-                                                   'Oturum olmadan Dailymotion çoğu kez yalnızca yaklaşık 288p '
-                                                   'herkese açık bir dosya sunar. Bu sayfa daha keskin bir görüntü '
-                                                   'uydurmaz. Premium tavanı 1080p’ye çıkarır ama Dailymotion’ın '
-                                                   'herkese sunmadığı bir kalite yaratmaz.',
-                                                   'Daha keskin herkese açık bir dosya varsa, planınızın tavanına '
-                                                   'kadar kullanılır (ücretsiz sayfada 720p). Özel veya silinmiş '
-                                                   'bir video yalnızca o satırda başarısız olur.'],
+                                                   'Oturum olmadan Dailymotion çoğu kez yalnızca yaklaşık 288p herkese açık bir dosya sunar. Bu sayfa daha keskin bir görüntü uydurmaz. ',
+                                                   'Daha keskin herkese açık bir dosya varsa, sitenin tavanına kadar kullanılır (ücretsiz sayfada 720p). Özel veya silinmiş bir video yalnızca o satırda başarısız olur.'],
                                                   ['Bu sayfanın yapmadıkları',
                                                    'Dailymotion’da oturum açmaz. Tek bağlantıyla tüm kanalı '
                                                    'indirmez. Başarısız satırlar failures.txt’dedir; gerisi biter.',
@@ -1829,9 +1769,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                    'rehberi</a>, <a href="/vimeo-downloader/">Vimeo</a>, <a '
                                                    'href="/mp3-downloader/">MP3</a>.']],
                                      'faq': [('Video neden 288p?',
-                                              'Dailymotion oturum olmadan çoğu kez yalnızca bu herkese açık '
-                                              'kaliteyi sunar. Bu sayfa daha yüksek çözünürlük uydurmaz. Premium '
-                                              'da uydurmaz.'),
+                                              'Dailymotion oturum olmadan çoğu kez yalnızca bu herkese açık kaliteyi sunar. Bu sayfa daha yüksek çözünürlük uydurmaz. '),
                                              ('Hesap gerekir mi?',
                                               'Hayır. Yalnızca oturum açmadan açılan videolar kaydedilir.'),
                                              ('Dailymotion’ı YouTube ile karıştırabilir miyim?',
@@ -2056,9 +1994,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              'Эта страница не входит в Vimeo и не вводит пароли. Частное, '
                                              'защищённое паролем или видимое только после входа видео '
                                              'пропускается, с причиной в этой строке.',
-                                             'На бесплатной странице видео до 720p и около 10 минут. Premium '
-                                             'позволяет 1080p и около 60 минут, если есть публичный файл такого '
-                                             'размера.'],
+                                             'На бесплатной странице видео до 720p и около 10 минут. '],
                                             ['Чего эта страница не делает',
                                              'Она не скачивает весь канал или папку Vimeo по одной ссылке: '
                                              'копируйте каждое видео. Если строка не удалась, она попадает в '
@@ -2090,10 +2026,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                 'Авто или MP4 сохраняет видео. MP3 сохраняет звук с битрейтом 192 '
                                                 'кбит/с.')],
                                      'sections': [['Честное замечание о качестве',
-                                                   'Без входа Dailymotion часто отдаёт только публичный файл '
-                                                   'примерно 288p. Эта страница не создаёт более чёткую картинку. '
-                                                   'Premium поднимает потолок до 1080p, но не изобретает качество, '
-                                                   'которое Dailymotion не отдаёт публично.',
+                                                   'Без входа Dailymotion часто отдаёт только публичный файл примерно 288p. Эта страница не создаёт более чёткую картинку. ',
                                                    'Если есть более чёткий публичный файл, он будет использован до '
                                                    'потолка вашего плана (720p на бесплатной странице). Частное '
                                                    'или удалённое видео не удаётся только в этой строке.'],
@@ -2105,9 +2038,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                    'по Dailymotion</a>, <a href="/vimeo-downloader/">Vimeo</a>, <a '
                                                    'href="/mp3-downloader/">MP3</a>.']],
                                      'faq': [('Почему видео в 288p?',
-                                              'Dailymotion без входа часто отдаёт только это публичное качество. '
-                                              'Эта страница не создаёт более высокое разрешение. Premium тоже его '
-                                              'не создаёт.'),
+                                              'Dailymotion без входа часто отдаёт только это публичное качество. Эта страница не создаёт более высокое разрешение. '),
                                              ('Нужен ли аккаунт?',
                                               'Нет. Сохраняются только видео, которые открываются без входа.'),
                                              ('Можно ли смешать Dailymotion с YouTube?',
@@ -2370,8 +2301,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                           'नहीं। अगर लिंक प्लेलिस्ट के अंदर एक वीडियो है, तो केवल वही बनेगा। हर '
                                           'चाहिए वीडियो कॉपी करें, मुफ़्त पेज पर 33 तक।'),
                                          ('मुफ़्त गुणवत्ता क्या है?',
-                                          'वीडियो 720p तक (Shorts पर छोटी भुजा 720; खड़े Short के लिए 720×1280)। '
-                                          'प्रीमियम 1080p तक।'),
+                                          'वीडियो 720p तक (Shorts पर छोटी भुजा 720; खड़े Short के लिए 720×1280)। '),
                                          ('आयु-सीमित वीडियो?',
                                           'जो वीडियो Google लॉग इन माँगते हैं, वे छूट जाते हैं। साइट लॉग इन नहीं '
                                           'करती।'),
@@ -2555,11 +2485,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              'साइट Vimeo में प्रवेश नहीं करती, इसलिए बंद या पासवर्ड-सुरक्षित '
                                              'वीडियो नहीं बचते।'],
                                             ['सीमाएँ और त्रुटियाँ',
-                                             'आपके प्लान से लंबा वीडियो (मुफ़्त पर लगभग 10 मिनट, प्रीमियम पर लगभग '
-                                             '60) केवल उसी पंक्ति में अस्वीकृत होता है। अगर Vimeo लॉग इन या '
-                                             'पासवर्ड माँगे, पंक्ति कारण दिखाती है और failures.txt में जाती है; '
-                                             'बाकी काम चलता है। ZIP सहेजें; सर्वर की प्रतियाँ लगभग एक घंटे बाद '
-                                             'हटती हैं।',
+                                             'सीमा से लंबा वीडियो केवल उसी पंक्ति में अस्वीकृत होता है। अगर Vimeo लॉग इन या पासवर्ड माँगे, पंक्ति कारण दिखाती है और failures.txt में जाती है; बाकी काम चलता है। ZIP सहेजें; सर्वर की प्रतियाँ लगभग एक घंटे बाद हटती हैं।',
                                              'देखें <a href="/vimeo-to-mp3/">Vimeo से MP3</a>, <a '
                                              'href="/how-to/vimeo/">Vimeo बल्क गाइड</a>।']],
                                'faq': [('बंद या पासवर्ड वाला वीडियो?',
@@ -2567,14 +2493,12 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                        ('केवल ध्वनि?', 'हाँ। ऑडियो (MP3) चुनें, 192 kbps।'),
                                        ('YouTube उसी ZIP में?', 'हाँ। दोनों चिपकाएँ।'),
                                        ('गुणवत्ता?',
-                                        'मुफ़्त पेज पर 720p तक। प्रीमियम 1080p तक, जब स्रोत में हो।')]},
+                                        'मुफ़्त पेज पर 720p तक। ')]},
         '/dailymotion-downloader/': {'title': 'Dailymotion डाउनलोडर: खुले वीडियो',
                                      'desc': 'सार्वजनिक Dailymotion वीडियो बल्क में डाउनलोड करें। 33 लिंक तक '
                                              'चिपकाएँ और एक ZIP सहेजें। बिना लॉग इन अक्सर 288p मिलता है।',
                                      'h1': 'Dailymotion डाउनलोडर <span class="m">कई खुले लिंक</span>',
-                                     'lead': 'सार्वजनिक Dailymotion वीडियो चिपकाएँ और एक ZIP में सहेजें, 33 लिंक '
-                                             'तक। बिना लॉग इन Dailymotion अक्सर 288p देता है। प्रीमियम तेज़ स्रोत '
-                                             'नहीं गढ़ता।',
+                                     'lead': 'सार्वजनिक Dailymotion वीडियो चिपकाएँ और एक ZIP में सहेजें, 33 लिंक तक। बिना लॉग इन Dailymotion अक्सर 288p देता है। ',
                                      'crumb': 'Dailymotion डाउनलोडर',
                                      'tool': True,
                                      'howto': [('हर खुली लिंक कॉपी करें',
@@ -2584,10 +2508,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                ('ZIP डाउनलोड करें',
                                                 'डाउनलोड दबाएँ। जो सार्वजनिक फ़ाइल मिलती है वह ZIP में जाती है।')],
                                      'sections': [['जो गुणवत्ता स्रोत देता है',
-                                                   'लॉग इन के बिना Dailymotion अक्सर 288p देता है। यह डाउनलोडर उसी '
-                                                   'खुली फ़ाइल को सहेजता है। मुफ़्त पेज 720p तक जाता है और '
-                                                   'प्रीमियम 1080p तक, लेकिन केवल जब स्रोत में वह गुणवत्ता हो। '
-                                                   'प्रीमियम तेज़ पिक्चर नहीं बनाता।',
+                                                   'लॉग इन के बिना Dailymotion अक्सर 288p देता है। यह डाउनलोडर उसी खुली फ़ाइल को सहेजता है। ',
                                                    'ऑडियो (MP3) खुली ध्वनि 192 kbps पर निकालता है। बंद या लॉग इन '
                                                    'वाले वीडियो छूटते हैं।'],
                                                   ['बल्क सूची, एक ZIP',
@@ -2597,8 +2518,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                    'देखें <a href="/how-to/dailymotion/">Dailymotion बल्क '
                                                    'गाइड</a>, <a href="/mp3-downloader/">MP3 डाउनलोडर</a>।']],
                                      'faq': [('मुझे 1080p क्यों नहीं मिला?',
-                                              'बिना लॉग इन Dailymotion अक्सर 288p ही देता है। प्रीमियम उस स्रोत से '
-                                              'बेहतर गुणवत्ता नहीं गढ़ता।'),
+                                              'बिना लॉग इन Dailymotion अक्सर 288p ही देता है। '),
                                              ('लॉग इन से बेहतर गुणवत्ता?',
                                               'यह साइट Dailymotion में लॉग इन नहीं करती, इसलिए वही सार्वजनिक फ़ाइल '
                                               'मिलती है।'),
@@ -2850,8 +2770,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                           'Không. Nếu liên kết là một video trong danh sách phát, chỉ video đó '
                                           'được lưu. Sao chép từng video bạn cần, tối đa 33 trên trang miễn phí.'),
                                          ('Chất lượng miễn phí là gì?',
-                                          'Video tối đa 720p (cạnh ngắn 720 với Shorts; Short dọc là 720×1280). '
-                                          'Premium tối đa 1080p.'),
+                                          'Video tối đa 720p (cạnh ngắn 720 với Shorts; Short dọc là 720×1280). '),
                                          ('Video giới hạn độ tuổi?',
                                           'Những video yêu cầu đăng nhập Google sẽ bị bỏ qua. Trang không đăng '
                                           'nhập.'),
@@ -3035,11 +2954,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              'Trang không vào Vimeo, nên video riêng tư hoặc có mật khẩu không '
                                              'được lưu.'],
                                             ['Giới hạn và lỗi',
-                                             'Video dài hơn gói của bạn (khoảng 10 phút trên trang miễn phí, '
-                                             'khoảng 60 với Premium) chỉ bị từ chối trên dòng đó. Nếu Vimeo yêu '
-                                             'cầu đăng nhập hoặc mật khẩu, dòng hiện lý do và vào failures.txt; '
-                                             'phần còn lại tiếp tục. Hãy lưu ZIP; bản sao trên máy chủ bị xóa '
-                                             'khoảng một giờ sau.',
+                                             'Video dài hơn giới hạn chỉ bị từ chối trên dòng đó. Nếu Vimeo yêu cầu đăng nhập hoặc mật khẩu, dòng hiện lý do và vào failures.txt; phần còn lại tiếp tục. Hãy lưu ZIP; bản sao trên máy chủ bị xóa khoảng một giờ sau.',
                                              'Xem <a href="/vimeo-to-mp3/">Vimeo sang MP3</a>, <a '
                                              'href="/how-to/vimeo/">hướng dẫn Vimeo hàng loạt</a>.']],
                                'faq': [('Video riêng tư hoặc có mật khẩu?',
@@ -3047,14 +2962,12 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                        ('Chỉ lấy tiếng?', 'Có. Chọn Âm thanh (MP3), 192 kbps.'),
                                        ('YouTube trong cùng ZIP?', 'Có. Dán cả hai.'),
                                        ('Chất lượng?',
-                                        'Tối đa 720p trên trang miễn phí. Premium tối đa 1080p khi nguồn có.')]},
+                                        'Tối đa 720p trên trang miễn phí. ')]},
         '/dailymotion-downloader/': {'title': 'Trình tải Dailymotion: video công khai',
                                      'desc': 'Tải video Dailymotion công khai theo lô. Dán tối đa 33 liên kết và '
                                              'lưu một ZIP. Không đăng nhập thường chỉ được 288p.',
                                      'h1': 'Trình tải Dailymotion cho <span class="m">nhiều liên kết mở</span>',
-                                     'lead': 'Dán video Dailymotion công khai và lưu trong một ZIP, tối đa 33 liên '
-                                             'kết. Không đăng nhập, Dailymotion thường chỉ đưa 288p. Premium không '
-                                             'tạo ra nguồn sắc hơn.',
+                                     'lead': 'Dán video Dailymotion công khai và lưu trong một ZIP, tối đa 33 liên kết. Không đăng nhập, Dailymotion thường chỉ đưa 288p. ',
                                      'crumb': 'Trình tải Dailymotion',
                                      'tool': True,
                                      'howto': [('Sao chép từng liên kết mở',
@@ -3063,10 +2976,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                 'Có thể trộn mạng khác. Để Tự động hoặc MP4.'),
                                                ('Tải ZIP', 'Nhấn Tải xuống. Tệp công khai nhận được sẽ vào ZIP.')],
                                      'sections': [['Chất lượng mà nguồn đưa ra',
-                                                   'Không đăng nhập, Dailymotion thường chỉ đưa 288p. Trình tải '
-                                                   'này lưu đúng tệp mở đó. Trang miễn phí có thể lên 720p và '
-                                                   'Premium lên 1080p, nhưng chỉ khi nguồn có chất lượng đó. '
-                                                   'Premium không tạo ra hình sắc hơn.',
+                                                   'Không đăng nhập, Dailymotion thường chỉ đưa 288p. Trình tải này lưu đúng tệp mở đó. ',
                                                    'Âm thanh (MP3) trích tiếng mở ở 192 kbps. Video riêng tư hoặc '
                                                    'cần đăng nhập bị bỏ qua.'],
                                                   ['Danh sách hàng loạt, một ZIP',
@@ -3076,8 +2986,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                    'Xem <a href="/how-to/dailymotion/">hướng dẫn Dailymotion hàng '
                                                    'loạt</a>, <a href="/mp3-downloader/">trình tải MP3</a>.']],
                                      'faq': [('Vì sao tôi không nhận 1080p?',
-                                              'Không đăng nhập, Dailymotion thường chỉ có 288p. Premium không tạo '
-                                              'chất lượng tốt hơn nguồn đó.'),
+                                              'Không đăng nhập, Dailymotion thường chỉ có 288p. '),
                                              ('Đăng nhập có được chất lượng cao hơn?',
                                               'Trang này không đăng nhập Dailymotion, nên bạn nhận đúng tệp công '
                                               'khai.'),
@@ -3316,8 +3225,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                           'لا. إذا كان الرابط فيديوًا داخل قائمة تشغيل يُحفظ ذلك الفيديو فقط. انسخ '
                                           'كل فيديو تحتاجه، حتى 33 في الصفحة المجانية.'),
                                          ('ما الجودة المجانية؟',
-                                          'فيديو حتى 720p (الضلع الأقصر 720 مع Shorts؛ للـ Short العمودي '
-                                          '720×1280). Premium حتى 1080p.'),
+                                          'فيديو حتى 720p (الضلع الأقصر 720 مع Shorts؛ للـ Short العمودي 720×1280). '),
                                          ('فيديوهات مقيدة العمر؟',
                                           'تُتخطى الفيديوهات التي تتطلب تسجيل دخول Google. الموقع لا يسجّل '
                                           'الدخول.'),
@@ -3487,10 +3395,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              'الموقع لا يدخل Vimeo، لذلك لا تُحفظ الفيديوهات الخاصة أو المحمية '
                                              'بكلمة مرور.'],
                                             ['الحدود والأخطاء',
-                                             'الفيديو الأطول من خطتك (نحو 10 دقائق في الصفحة المجانية، ونحو 60 مع '
-                                             'Premium) يُرفض في ذلك الصف فقط. إذا طلب Vimeo تسجيل دخول أو كلمة '
-                                             'مرور يظهر السبب في الصف ويدخل failures.txt؛ وتستمر بقية المهمة. احفظ '
-                                             'ZIP؛ تُحذف نسخ الخادم بعد نحو ساعة.',
+                                             'الفيديو الأطول من خطتك يُرفض في ذلك الصف فقط. إذا طلب Vimeo تسجيل دخول أو كلمة مرور يظهر السبب في الصف ويدخل failures.txt؛ وتستمر بقية المهمة. احفظ ZIP؛ تُحذف نسخ الخادم بعد نحو ساعة.',
                                              'انظر <a href="/vimeo-to-mp3/">Vimeo إلى MP3</a> و<a '
                                              'href="/how-to/vimeo/">دليل Vimeo الجماعي</a>.']],
                                'faq': [('فيديو خاص أو بكلمة مرور؟',
@@ -3498,14 +3403,12 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                        ('الصوت فقط؟', 'نعم. اختر صوت (MP3)، 192 kbps.'),
                                        ('YouTube في ZIP نفسه؟', 'نعم. الصق الاثنين.'),
                                        ('الجودة؟',
-                                        'حتى 720p في الصفحة المجانية. Premium حتى 1080p عندما يتوفر في المصدر.')]},
+                                        'حتى 720p في الصفحة المجانية. ')]},
         '/dailymotion-downloader/': {'title': 'منزّل Dailymotion: فيديوهات عامة',
                                      'desc': 'نزّل فيديوهات Dailymotion العامة دفعة. الصق حتى 33 رابطًا واحفظ ZIP. '
                                              'بلا تسجيل دخول غالبًا ما تكون الجودة 288p.',
                                      'h1': 'منزّل Dailymotion لـ<span class="m">عدة روابط مفتوحة</span>',
-                                     'lead': 'الصق فيديوهات Dailymotion العامة واحفظها في ZIP، حتى 33 رابطًا. بلا '
-                                             'تسجيل دخول غالبًا ما يقدّم Dailymotion 288p فقط. لا تخترع Premium '
-                                             'مصدرًا أحدّ.',
+                                     'lead': 'الصق فيديوهات Dailymotion العامة واحفظها في ZIP، حتى 33 رابطًا. بلا تسجيل دخول غالبًا ما يقدّم Dailymotion 288p فقط. ',
                                      'crumb': 'منزّل Dailymotion',
                                      'tool': True,
                                      'howto': [('انسخ كل رابط مفتوح', 'افتح فيديو Dailymotion عامًا وانسخ عنوانه.'),
@@ -3513,10 +3416,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                ('نزّل ZIP',
                                                 'اضغط تنزيل. يدخل الملف العام الذي يُحصل عليه إلى ZIP.')],
                                      'sections': [['الجودة التي يقدّمها المصدر',
-                                                   'بلا تسجيل دخول غالبًا ما يقدّم Dailymotion 288p فقط. تحفظ هذه '
-                                                   'الأداة ذلك الملف المفتوح. يمكن أن تصل الصفحة المجانية إلى 720p '
-                                                   'وPremium إلى 1080p، لكن فقط عندما تتوفر تلك الجودة في المصدر. '
-                                                   'لا تصنع Premium صورة أحدّ.',
+                                                   'بلا تسجيل دخول غالبًا ما يقدّم Dailymotion 288p فقط. تحفظ هذه الأداة ذلك الملف المفتوح. ',
                                                    'يستخرج صوت (MP3) الصوت المفتوح بمعدل 192 kbps. تُتخطى '
                                                    'الفيديوهات الخاصة أو التي تتطلب تسجيل الدخول.'],
                                                   ['قائمة جماعية، ZIP واحد',
@@ -3525,8 +3425,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                    'انظر <a href="/how-to/dailymotion/">دليل Dailymotion '
                                                    'الجماعي</a> و<a href="/mp3-downloader/">منزّل MP3</a>.']],
                                      'faq': [('لماذا لم أحصل على 1080p؟',
-                                              'بلا تسجيل دخول غالبًا ما يتوفر 288p فقط. لا تصنع Premium جودة أفضل '
-                                              'من ذلك المصدر.'),
+                                              'بلا تسجيل دخول غالبًا ما يتوفر 288p فقط. '),
                                              ('هل يعطي تسجيل الدخول جودة أعلى؟',
                                               'هذا الموقع لا يسجّل الدخول إلى Dailymotion، لذلك تحصل على الملف '
                                               'العام نفسه.'),
@@ -3638,8 +3537,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                    'sections': [['公開のReels、写真、カルーセル',
                                                  '開ける投稿だけが対象です。非公開、ログイン後だけ見える投稿、Stories、ハイライトはスキップされます。ブラウザでアカウントなしに開けないものは、このツールでも開きません。'],
                                                 ['形式と画質',
-                                                 '自動は種類に合わせてファイルを分けます。カルーセルは公開スライスごとに、並びのまま保存されます。音声（MP3）は動画の音だけを192 '
-                                                 'kbpsで取り、写真はスキップします。無料は動画720p・約10分、Premiumは元にあれば1080p・約60分までですが、非公開はどちらでも開きません。'],
+                                                 '自動は種類に合わせてファイルを分けます。カルーセルは公開スライスごとに、並びのまま保存されます。音声（MP3）は動画の音だけを192 kbpsで取り、写真はスキップします。'],
                                                 ['他のサイトと同じZIP',
                                                  'YouTube '
                                                  'ShortsやTikTokを同じリストに入れられます。1件ずつのInstagramツールでは、この混ぜ方はできません。']],
@@ -3680,7 +3578,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                  'sections': [['使えるYouTubeリンク',
                                                '公開のwatch、youtu.be、youtube.com/shortsが対象です。再生リスト内の1本なら、その動画だけが保存されます。チャンネルや再生リスト全体はたどりません。Googleログインが必要な年齢制限、メンバー限定、非公開はスキップされます。'],
                                               ['画質と長さ、Shorts',
-                                               '無料は720pまで。Shortsは縦のまま、上限は短い辺です。Premiumは元にあれば1080pまでです。無料は約10分、Premiumは約60分を超えると、その行だけが拒否されます。より小さいファイルには480pや360pも選べます。映像と音声が分かれている場合、このツールが1つのMP4にまとめます。'],
+                                               '無料は720pまで。Shortsは縦のまま、上限は短い辺です。より小さいファイルには480pや360pも選べます。映像と音声が分かれている場合、このツールが1つのMP4にまとめます。'],
                                               ['他のサイトと同じ作業',
                                                'TikTokやInstagram、Vimeoを同じZIPに入れられます。写真が混ざるときは自動のままにしてください。MP3は写真をスキップします。']],
                                  'faq': [('再生リストは1本のリンクで？', 'いいえ。必要な各動画のリンクを貼ってください。無料は最大33件です。'),
@@ -3767,29 +3665,28 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                          ('リストを作る', '最大33件。YouTubeも同じ作業に入れられます。'),
                                          ('ZIPを保存する', '自動またはMP4は映像、音声（MP3）は音だけ（192 kbps）です。')],
                                'sections': [['公開動画の画質と長さ',
-                                             '無料は720p・約10分、Premiumは元にあれば1080p・約60分です。制限を超える長さは、その行だけが拒否されます。このサイトはVimeoにログインしません。'],
+                                             '制限を超える長さは、その行だけが拒否されます。このサイトはVimeoにログインしません。'],
                                             ['MP3、他のサイト、権利',
                                              '音声（MP3）は公開トラックを192 '
                                              'kbpsで取り、映像は残しません。フレームの書き出しはありません。VimeoとYouTubeを同じZIPに入れられます。多くの作者はダウンロードを無効にしたり、ライセンスを制限したりします。権利があるものだけ保存してください。']],
                                'faq': [('パスワード付きの動画は？', 'いいえ。パスワードやログインの入力欄はありません。'),
                                        ('MP3の音質は？', '192 kbpsです。'),
                                        ('YouTubeも一緒に？', 'はい。リストは1つ、ZIPも1つです。'),
-                                       ('無料の長さは？', '1本あたり約10分です。Premiumは約60分です。')]},
+                                       ('無料の長さは？', '1本あたり約10分です。')]},
         '/dailymotion-downloader/': {'title': 'Dailymotionダウンローダー：公開動画を一括保存',
-                                     'desc': '公開のDailymotion動画を最大33件まとめてZIPに。ログインなしでは288pだけのことが多く、Premiumでもそれ以上の画質は作りません。',
+                                     'desc': '公開のDailymotion動画を最大33件まとめてZIPに。',
                                      'h1': 'Dailymotionダウンローダーで<span class="m">一度に複数のリンク</span>',
-                                     'lead': '公開のDailymotion動画のリストを貼り、ZIPで保存します。ログインなしでは、元が288pだけのことが多いです。Premiumは、その公開ファイルよりシャープな映像は作りません。上の同じツールです。',
+                                     'lead': '公開のDailymotion動画のリストを貼り、ZIPで保存します。ログインなしでは、元が288pだけのことが多いです。上の同じツールです。',
                                      'crumb': 'Dailymotionダウンローダー',
                                      'tool': True,
                                      'howto': [('公開リンクをコピーする', 'アカウントなしで開く動画のアドレスを取ります。'),
                                                ('リストを作る', '最大33件。他のサイトも入れられます。'),
                                                ('ZIPを保存する', '「ダウンロード」を押します。取れた公開ファイルがZIPに入ります。')],
                                      'sections': [['元が出す画質だけ',
-                                                   'ログインなしのDailymotionは、288pだけのことが多いです。このツールはその公開ファイルを保存します。無料は720p、Premiumは1080pまで上がれますが、元にその画質があるときに限ります。Premiumがより良いソースを作ることはありません。'],
+                                                   'ログインなしのDailymotionは、288pだけのことが多いです。このツールはその公開ファイルを保存します。'],
                                                   ['長さ、MP3、他のサイト',
-                                                   '非公開やログインが必要な動画はスキップされます。無料は約10分、Premiumは約60分です。音声（MP3）は192 '
-                                                   'kbpsです。YouTubeやVimeoも同じZIPに入れられます。']],
-                                     'faq': [('なぜ1080pがないのですか？', 'ログインなしでは288pだけのことが多いです。Premiumは、より良いソースを作りません。'),
+                                                   '非公開やログインが必要な動画はスキップされます。音声（MP3）は192 kbpsです。YouTubeやVimeoも同じZIPに入れられます。']],
+                                     'faq': [('なぜ1080pがないのですか？', 'ログインなしでは288pだけのことが多いです。'),
                                              ('ログインすれば画質は上がりますか？', 'このサイトはログインしません。'),
                                              ('他のサイトも？', 'はい。ZIPは1つです。'),
                                              ('MP3は？', '音声（MP3）を選んでください。192 kbpsです。')]},
@@ -3863,9 +3760,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                  '열 수 있는 게시물만 대상입니다. 비공개, 로그인 후에만 보이는 게시물, 스토리, 하이라이트는 건너뜁니다. '
                                                  '브라우저에서 계정 없이 열리지 않는 것은 이 도구로도 열리지 않습니다.'],
                                                 ['형식과 화질',
-                                                 '자동은 종류에 맞게 파일을 나눕니다. 캐러셀은 공개 슬라이스마다 원래 순서로 저장됩니다. 오디오(MP3)는 동영상의 '
-                                                 '소리만 192 kbps로 꺼내며 사진은 건너뜁니다. 무료는 동영상 720p·약 10분, Premium은 원본이 '
-                                                 '있으면 1080p·약 60분까지지만, 비공개는 어느 쪽에서도 열리지 않습니다.'],
+                                                 '자동은 종류에 맞게 파일을 나눕니다. 캐러셀은 공개 슬라이스마다 원래 순서로 저장됩니다. 오디오(MP3)는 동영상의 소리만 192 kbps로 꺼내며 사진은 건너뜁니다. '],
                                                 ['다른 사이트와 같은 ZIP',
                                                  'YouTube Shorts나 TikTok을 같은 목록에 넣을 수 있습니다. 한 건씩 다루는 Instagram '
                                                  '도구에서는 이렇게 섞을 수 없습니다.']],
@@ -3918,9 +3813,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                '동영상만 저장됩니다. 채널이나 재생목록 전체는 따라가지 않습니다. Google 로그인이 필요한 연령 제한, 멤버 전용, '
                                                '비공개는 건너뜁니다.'],
                                               ['화질과 길이, Shorts',
-                                               '무료는 720p까지입니다. Shorts는 세로를 유지하며, 한도는 짧은 변입니다. Premium은 원본이 있으면 '
-                                               '1080p까지입니다. 무료는 약 10분, Premium은 약 60분을 넘으면 그 행만 거절됩니다. 더 작은 파일은 '
-                                               '480p나 360p도 고를 수 있습니다. 영상과 소리가 나뉘어 있으면 이 도구가 하나의 MP4로 합칩니다.'],
+                                               '무료는 720p까지입니다. Shorts는 세로를 유지하며, 한도는 짧은 변입니다. 더 작은 파일은 480p나 360p도 고를 수 있습니다. 영상과 소리가 나뉘어 있으면 이 도구가 하나의 MP4로 합칩니다.'],
                                               ['다른 사이트와 같은 작업',
                                                'TikTok, Instagram, Vimeo를 같은 ZIP에 넣을 수 있습니다. 사진이 섞이면 자동을 유지하세요. '
                                                'MP3는 사진을 건너뜁니다.']],
@@ -4031,8 +3924,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                          ('목록을 만드세요', '최대 33개. YouTube도 같은 작업에 넣을 수 있습니다.'),
                                          ('ZIP을 저장하세요', '자동 또는 MP4는 영상, 오디오(MP3)는 소리만(192 kbps)입니다.')],
                                'sections': [['공개 동영상의 화질과 길이',
-                                             '무료는 720p·약 10분, Premium은 원본이 있으면 1080p·약 60분입니다. 한도를 넘는 길이는 그 행만 '
-                                             '거절됩니다. 이 사이트는 Vimeo에 로그인하지 않습니다.'],
+                                             '한도를 넘는 길이는 그 행만 거절됩니다. 이 사이트는 Vimeo에 로그인하지 않습니다.'],
                                             ['MP3, 다른 사이트, 권리',
                                              '오디오(MP3)는 공개 트랙을 192 kbps로 꺼내며 영상은 남기지 않습니다. 프레임 내보내기는 없습니다. Vimeo와 '
                                              'YouTube를 같은 ZIP에 넣을 수 있습니다. 많은 작가는 다운로드를 끄거나 라이선스를 제한합니다. 권리가 있는 것만 '
@@ -4040,27 +3932,22 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                'faq': [('비밀번호가 걸린 영상은요?', '아니요. 비밀번호나 로그인 입력란은 없습니다.'),
                                        ('MP3 음질은요?', '192 kbps입니다.'),
                                        ('YouTube도 함께요?', '네. 목록은 하나, ZIP도 하나입니다.'),
-                                       ('무료 길이는요?', '한 편당 약 10분입니다. Premium은 약 60분입니다.')]},
+                                       ('무료 길이는요?', '한 편당 약 10분입니다. ')]},
         '/dailymotion-downloader/': {'title': 'Dailymotion 다운로더: 공개 동영상을 한 번에',
-                                     'desc': '공개 Dailymotion 동영상을 최대 33개까지 ZIP으로 저장하세요. 로그인 없이는 288p만 나오는 경우가 많고, '
-                                             'Premium도 그 이상의 화질은 만들지 않습니다.',
+                                     'desc': '공개 Dailymotion 동영상을 최대 33개까지 ZIP으로 저장하세요. ',
                                      'h1': 'Dailymotion 다운로더로 <span class="m">한 번에 여러 링크</span>',
-                                     'lead': '공개 Dailymotion 동영상 목록을 붙여넣고 ZIP으로 저장합니다. 로그인 없이는 원본이 288p만인 경우가 '
-                                             '많습니다. Premium은 그 공개 파일보다 선명한 영상을 만들지 않습니다. 위의 같은 도구입니다.',
+                                     'lead': '공개 Dailymotion 동영상 목록을 붙여넣고 ZIP으로 저장합니다. 로그인 없이는 원본이 288p만인 경우가 많습니다. 위의 같은 도구입니다.',
                                      'crumb': 'Dailymotion 다운로더',
                                      'tool': True,
                                      'howto': [('공개 링크를 복사하세요', '계정 없이 열리는 동영상 주소를 가져옵니다.'),
                                                ('목록을 만드세요', '최대 33개. 다른 사이트도 넣을 수 있습니다.'),
                                                ('ZIP을 저장하세요', '"다운로드"를 누릅니다. 받은 공개 파일이 ZIP에 들어갑니다.')],
                                      'sections': [['원본이 주는 화질만',
-                                                   '로그인 없는 Dailymotion은 288p만인 경우가 많습니다. 이 도구는 그 공개 파일을 저장합니다. 무료는 '
-                                                   '720p, Premium은 1080p까지 올라갈 수 있지만, 원본에 그 화질이 있을 때만입니다. Premium이 '
-                                                   '더 좋은 소스를 만들지는 않습니다.'],
+                                                   '로그인 없는 Dailymotion은 288p만인 경우가 많습니다. 이 도구는 그 공개 파일을 저장합니다. '],
                                                   ['길이, MP3, 다른 사이트',
-                                                   '비공개나 로그인이 필요한 영상은 건너뜁니다. 무료는 약 10분, Premium은 약 60분입니다. '
-                                                   '오디오(MP3)는 192 kbps입니다. YouTube나 Vimeo도 같은 ZIP에 넣을 수 있습니다.']],
+                                                   '비공개나 로그인이 필요한 영상은 건너뜁니다. 오디오(MP3)는 192 kbps입니다. YouTube나 Vimeo도 같은 ZIP에 넣을 수 있습니다.']],
                                      'faq': [('왜 1080p가 없나요?',
-                                              '로그인 없이는 288p만인 경우가 많습니다. Premium은 더 좋은 소스를 만들지 않습니다.'),
+                                              '로그인 없이는 288p만인 경우가 많습니다. '),
                                              ('로그인하면 화질이 올라가나요?', '이 사이트는 로그인하지 않습니다.'),
                                              ('다른 사이트도요?', '네. ZIP은 하나입니다.'),
                                              ('MP3는요?', '오디오(MP3)를 선택하세요. 192 kbps입니다.')]},
@@ -4152,11 +4039,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                  'przeglądarka nie otworzy bez konta, tego nie otworzy też to '
                                                  'narzędzie.'],
                                                 ['Format i jakość',
-                                                 'Auto dzieli pliki według rodzaju. Karuzela zapisuje publiczne '
-                                                 'slajdy w oryginalnej kolejności. Dźwięk (MP3) bierze tylko '
-                                                 'dźwięk filmu w 192 kbps i pomija zdjęcia. Darmowo film ma 720p i '
-                                                 'około 10 minut, Premium dochodzi do 1080p i około 60 minut, gdy '
-                                                 'jest w źródle, ale prywatnych postów nie otworzy żaden plan.'],
+                                                 'Auto dzieli pliki według rodzaju. Karuzela zapisuje publiczne slajdy w oryginalnej kolejności. Dźwięk (MP3) bierze tylko dźwięk filmu w 192 kbps i pomija zdjęcia. '],
                                                 ['Inne serwisy w tym samym ZIP-ie',
                                                  'Możesz dodać YouTube Shorts albo TikToka. Downloader Instagrama '
                                                  'na jeden link tego nie pozwala.']],
@@ -4224,11 +4107,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                'przegląda. Ograniczenie wieku wymagające logowania Google, treści '
                                                'dla członków i prywatne filmy są pomijane.'],
                                               ['Jakość, długość, Shorts',
-                                               'Darmowo do 720p. Shorts zostaje pionowy, limit to krótszy bok. '
-                                               'Premium dochodzi do 1080p, gdy jest w źródle. Powyżej około 10 '
-                                               'minut za darmo albo około 60 w Premium odrzucany jest tylko ten '
-                                               'wiersz. Możesz też wybrać 480p albo 360p. Gdy obraz i dźwięk są '
-                                               'osobno, narzędzie składa jeden MP4.'],
+                                               'Darmowo do 720p. Shorts zostaje pionowy, limit to krótszy bok. Możesz też wybrać 480p albo 360p. Gdy obraz i dźwięk są osobno, narzędzie składa jeden MP4.'],
                                               ['Inne serwisy w tym samym zadaniu',
                                                'TikTok, Instagram i Vimeo mogą być w tym samym ZIP-ie. Gdy są '
                                                'zdjęcia, zostaw Auto. MP3 pomija zdjęcia.']],
@@ -4373,9 +4252,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                          ('Zapisz ZIP',
                                           'Auto albo MP4 to obraz, Dźwięk (MP3) to tylko dźwięk (192 kbps).')],
                                'sections': [['Jakość i długość publicznych filmów',
-                                             'Darmowo 720p i około 10 minut, Premium 1080p i około 60 minut, gdy '
-                                             'jest w źródle. Dłuższy film odrzuca tylko ten wiersz. Strona nie '
-                                             'loguje się do Vimeo.'],
+                                             'Dłuższy film odrzuca tylko ten wiersz. Strona nie loguje się do Vimeo.'],
                                             ['MP3, inne serwisy, prawa',
                                              'Dźwięk (MP3) wyciąga publiczną ścieżkę w 192 kbps i nie zostawia '
                                              'obrazu. Klatek nie eksportujemy. Vimeo i YouTube mogą być w jednym '
@@ -4384,14 +4261,11 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                'faq': [('Film z hasłem?', 'Nie. Nie ma pola na hasło ani logowanie.'),
                                        ('Jakość MP3?', '192 kbps.'),
                                        ('YouTube razem?', 'Tak. Jedna lista, jeden ZIP.'),
-                                       ('Darmowa długość?', 'Około 10 minut na film. Premium około 60.')]},
+                                       ('Darmowa długość?', 'Około 10 minut na film. ')]},
         '/dailymotion-downloader/': {'title': 'Downloader Dailymotion: publiczne filmy hurtowo',
-                                     'desc': 'Publiczne filmy Dailymotion, do 33 w ZIP-ie. Bez logowania często '
-                                             'jest tylko 288p, a Premium ostrego źródła nie wymyśla.',
+                                     'desc': 'Publiczne filmy Dailymotion, do 33 w ZIP-ie. ',
                                      'h1': 'Downloader Dailymotion do <span class="m">wielu linków naraz</span>',
-                                     'lead': 'Wklej listę publicznych filmów Dailymotion i zapisz ZIP. Bez '
-                                             'logowania źródło często daje tylko 288p. Premium nie zrobi ostrego '
-                                             'obrazu ponad ten publiczny plik. To samo narzędzie jest powyżej.',
+                                     'lead': 'Wklej listę publicznych filmów Dailymotion i zapisz ZIP. Bez logowania źródło często daje tylko 288p. To samo narzędzie jest powyżej.',
                                      'crumb': 'Downloader Dailymotion',
                                      'tool': True,
                                      'howto': [('Skopiuj publiczny link',
@@ -4400,17 +4274,11 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                ('Zapisz ZIP',
                                                 'Naciśnij „Pobierz”. Do ZIP-a trafia otrzymany publiczny plik.')],
                                      'sections': [['Tylko jakość ze źródła',
-                                                   'Bez logowania Dailymotion często daje tylko 288p. To narzędzie '
-                                                   'zapisuje ten publiczny plik. Darmowo można dojść do 720p, w '
-                                                   'Premium do 1080p, ale tylko gdy taka jakość jest w źródle. '
-                                                   'Premium lepszego źródła nie tworzy.'],
+                                                   'Bez logowania Dailymotion często daje tylko 288p. To narzędzie zapisuje ten publiczny plik. '],
                                                   ['Długość, MP3, inne serwisy',
-                                                   'Prywatne i wymagające logowania filmy są pomijane. Darmowo '
-                                                   'około 10 minut, Premium około 60. Dźwięk (MP3) to 192 kbps. '
-                                                   'YouTube i Vimeo mogą być w tym samym ZIP-ie.']],
+                                                   'Prywatne i wymagające logowania filmy są pomijane. Dźwięk (MP3) to 192 kbps. YouTube i Vimeo mogą być w tym samym ZIP-ie.']],
                                      'faq': [('Dlaczego nie ma 1080p?',
-                                              'Bez logowania często jest tylko 288p. Premium lepszego źródła nie '
-                                              'tworzy.'),
+                                              'Bez logowania często jest tylko 288p. '),
                                              ('Czy logowanie podniesie jakość?', 'Ta strona się nie loguje.'),
                                              ('Inne serwisy?', 'Tak. Jeden ZIP.'),
                                              ('MP3?', 'Wybierz Dźwięk (MP3), 192 kbps.')]},
@@ -4534,11 +4402,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                  'Geslaagde bestanden komen in één ZIP; een mislukte rij staat in '
                                                  'failures.txt.'],
                                                 ['Kwaliteit, formaat en limieten',
-                                                 'Gratis tot 720p en ongeveer 10 minuten. Kies Audio (MP3) alleen '
-                                                 'als je het openbare spoor van een video wilt; stilstaande foto’s '
-                                                 'en dia’s worden dan overgeslagen. Laat Auto aan als de lijst '
-                                                 'foto’s bevat. Premium verhoogt het aantal, 1080p en de duur; zie '
-                                                 'de prijzen.']],
+                                                 'Gratis tot 720p en ongeveer 10 minuten. Kies Audio (MP3) alleen als je het openbare spoor van een video wilt; stilstaande foto’s en dia’s worden dan overgeslagen. Laat Auto aan als de lijst foto’s bevat. ']],
                                    'faq': [('Werken Stories of Highlights?',
                                             'Nee. De site logt niet in, dus die opent ze niet.'),
                                            ('En een heel profiel?',
@@ -4610,10 +4474,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                'dezelfde 720p-limiet op de korte zijde: een verticale Short is tot '
                                                '720×1280.'],
                                               ['MP4 of MP3',
-                                               'Auto of Video (MP4) bewaart de video. Audio (MP3) haalt het '
-                                               'openbare spoor als 192 kbps. Gratis tot 720p en ongeveer 10 '
-                                               'minuten; Premium tot 1080p als de bron dat heeft, en ongeveer 60 '
-                                               'minuten.'],
+                                               'Auto of Video (MP4) bewaart de video. Audio (MP3) haalt het openbare spoor als 192 kbps. Gratis tot 720p en ongeveer 10 minuten.'],
                                               ['Wat de site overslaat',
                                                'Privévideo’s, betaalde content en video’s met een '
                                                'leeftijdsbeperking die een Google-aanmelding vragen, worden '
@@ -4664,7 +4525,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                            'Alleen als de link zonder aanmelding openbaar is. Anders valt de rij '
                                            'af.'),
                                           ('Foto’s ook?', 'Ja, openbare foto’s in Auto.'),
-                                          ('Stories?', 'Nee. Geen enkel plan opent Stories of Highlights.')]},
+                                          ('Stories?', 'Nee. De site opent geen Stories of Highlights.')]},
         '/twitter-downloader/': {'title': 'X-downloader: video’s en foto’s uit posts',
                                  'desc': 'Video’s en foto’s uit openbare posts op X, tot 33 in een ZIP. x.com en '
                                          'twitter.com werken allebei. Een profiel loopt de site niet af.',
@@ -4789,9 +4650,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              'teamvideo’s en alles achter een wachtwoord vallen af. De reden staat '
                                              'in de rij.'],
                                             ['MP4 en MP3',
-                                             'Auto of Video (MP4) bewaart de video. Audio (MP3) haalt het openbare '
-                                             'spoor als 192 kbps. Gratis tot 720p en ongeveer 10 minuten; Premium '
-                                             'tot 1080p als de bron dat heeft.'],
+                                             'Auto of Video (MP4) bewaart de video. Audio (MP3) haalt het openbare spoor als 192 kbps. Gratis tot 720p en ongeveer 10 minuten.'],
                                             ['Bulk in één ZIP',
                                              'Tot 33 Vimeo-links, eventueel gemengd met YouTube of andere '
                                              'ondersteunde sites, vormen één taak. Ongeveer een uur na de ZIP '
@@ -4801,14 +4660,10 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                        ('Een heel kanaal?', 'Nee. Plak elke videolink apart.'),
                                        ('Andere sites ernaast?', 'Ja. Eén ZIP.')]},
         '/dailymotion-downloader/': {'title': 'Dailymotion-downloader: openbare video’s in bulk',
-                                     'desc': 'Openbare Dailymotion-video’s, tot 33 in een ZIP. Zonder aanmelding '
-                                             'vaak alleen 288p; Premium verzint geen scherpere bron. Andere sites '
-                                             'kun je mengen.',
+                                     'desc': 'Openbare Dailymotion-video’s, tot 33 in een ZIP. Zonder aanmelding vaak alleen 288p. Andere sites kun je mengen.',
                                      'h1': 'Dailymotion-downloader voor <span class="m">meerdere video’s '
                                            'tegelijk</span>',
-                                     'lead': 'Plak openbare Dailymotion-video’s en sla ze op in één ZIP. Zonder '
-                                             'aanmelding geeft de bron vaak alleen 288p, en Premium maakt daar '
-                                             'geen 1080p van. Hetzelfde hulpmiddel staat hierboven.',
+                                     'lead': 'Plak openbare Dailymotion-video’s en sla ze op in één ZIP. Hetzelfde hulpmiddel staat hierboven.',
                                      'crumb': 'Dailymotion-downloader',
                                      'tool': True,
                                      'howto': [('Kopieer de openbare videolink',
@@ -4820,10 +4675,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                 'Laat Auto of Video (MP4) staan, of kies Audio (MP3), en druk op '
                                                 '“Downloaden”.')],
                                      'sections': [['Kwaliteit volgt de openbare bron',
-                                                   'Zonder aanmelding geeft Dailymotion vaak alleen 288p. Premium '
-                                                   'verhoogt de sitelimiet naar 1080p, maar verzint geen scherpere '
-                                                   'beelden dan wat de openbare bron aanbiedt. Reken dus niet op '
-                                                   'Full HD als de bron 288p is.'],
+                                                   'Zonder aanmelding geeft Dailymotion vaak alleen 288p. Reken dus niet op Full HD als de bron 288p is.'],
                                                   ['Wat je wel en niet krijgt',
                                                    'Openbare video’s kunnen als MP4 of als MP3 van 192 kbps. '
                                                    'Privévideo’s en content die een Dailymotion-account nodig '
@@ -4832,9 +4684,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                    'Gratis 33 links en ongeveer 10 minuten. Een mislukte rij stopt '
                                                    'de rest niet. Geslaagde bestanden, ook van andere sites in '
                                                    'dezelfde lijst, komen in één ZIP.']],
-                                     'faq': [('Krijg ik 1080p met Premium?',
-                                              'Alleen als de openbare bron dat al heeft. Vaak is het zonder '
-                                              'aanmelding 288p.'),
+                                     'faq': [
                                              ('Ook MP3?', 'Ja, van het openbare spoor, 192 kbps.'),
                                              ('Een heel kanaal?', 'Nee. Plak elke video apart.'),
                                              ('Andere sites in dezelfde lijst?', 'Ja.')]},

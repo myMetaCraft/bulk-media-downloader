@@ -123,7 +123,7 @@ def register(page, TOOL, LIMITS_TABLE):
             ('Can I paste a board link and get every pin?', 'No. Copy each public pin you want. A board link is not a list of files.'),
             ('Are image pins saved too?', 'Yes, if you leave Auto selected. Audio (MP3) skips pictures.'),
             ('Do I need a Pinterest account?', 'No. Only public pins that open without a login can be saved.'),
-            ('What quality is the video?', 'Up to 720p on the free page when Pinterest offers that size. Premium allows up to 1080p if a sharper public file exists.'),
+            ('What quality is the video?', 'Up to 720p on the free page when Pinterest offers that size. '),
         ],
         [
             ('Copy each video pin', 'Open the public pin and copy the pin link, not a board or a profile.'),
@@ -195,14 +195,7 @@ def register(page, TOOL, LIMITS_TABLE):
         'Vimeo to MP3 for <span class="m">a list of public videos</span>',
         'Paste public Vimeo links, choose Audio (MP3), and save the sound of many videos at once, at 192 kbps, in one ZIP.',
         'Vimeo to MP3',
-        """
-<h2>Sound only, from public Vimeo videos</h2>
-<p>Choose Audio (MP3) in the box at the top before you press Download. Each public Vimeo video becomes an MP3 at 192 kbps. Password-protected videos, private videos, and Vimeo pages that only open after a login cannot be saved, because this site never logs in to Vimeo.</p>
-<p>You can paste up to 33 links, or mix Vimeo addresses with YouTube or other supported links in the same MP3 batch. The box is the same tool as the <a href="/vimeo-downloader/">Vimeo downloader</a> and the general <a href="/mp3-downloader/">MP3 downloader</a>. If you want the picture as well, use Video (MP4) or Auto instead, and see the Vimeo video page.</p>
-<h2>Limits and failures</h2>
-<p>The free page still caps a video at about 10 minutes; a longer public video is refused on that row. Premium allows about 60 minutes. A failed row is listed in failures.txt, and the rest of the list finishes. Server copies of the files are deleted after about an hour, so keep the ZIP on your device.</p>
-<p>Related: <a href="/vimeo-downloader/">Vimeo videos</a>, <a href="/youtube-to-mp3/">YouTube to MP3</a>, <a href="/mp3-downloader/">MP3 downloader</a>, <a href="/how-to/vimeo/">bulk Vimeo guide</a>.</p>
-""",
+        '\n<h2>Sound only, from public Vimeo videos</h2>\n<p>Choose Audio (MP3) in the box at the top before you press Download. Each public Vimeo video becomes an MP3 at 192 kbps. Password-protected videos, private videos, and Vimeo pages that only open after a login cannot be saved, because this site never logs in to Vimeo.</p>\n<p>You can paste up to 33 links, or mix Vimeo addresses with YouTube or other supported links in the same MP3 batch. The box is the same tool as the <a href="/vimeo-downloader/">Vimeo downloader</a> and the general <a href="/mp3-downloader/">MP3 downloader</a>. If you want the picture as well, use Video (MP4) or Auto instead, and see the Vimeo video page.</p>\n<h2>Limits and failures</h2>\n<p>The free page still caps a video at about 10 minutes; a longer public video is refused on that row. A failed row is listed in failures.txt, and the rest of the list finishes. Server copies of the files are deleted after about an hour, so keep the ZIP on your device.</p>\n<p>Related: <a href="/vimeo-downloader/">Vimeo videos</a>, <a href="/youtube-to-mp3/">YouTube to MP3</a>, <a href="/mp3-downloader/">MP3 downloader</a>, <a href="/how-to/vimeo/">bulk Vimeo guide</a>.</p>\n',
         [
             ('What bitrate is the MP3?', '192 kbps, from the public sound track Vimeo serves.'),
             ('Do password-protected Vimeo videos work?', 'No. This site never enters a Vimeo password or a login.'),
@@ -251,14 +244,7 @@ def register(page, TOOL, LIMITS_TABLE):
         'Facebook to MP3 for <span class="m">public videos</span>',
         'Paste public Facebook video links, choose Audio (MP3), and save the sound at 192 kbps in one ZIP, with no Facebook login.',
         'Facebook to MP3',
-        """
-<h2>Sound from public Facebook videos</h2>
-<p>Choose Audio (MP3) before you press Download. Each public Facebook video becomes an MP3 at 192 kbps. Photo posts have no sound track and are skipped in this mode; use Auto on the <a href="/facebook-photo-downloader/">Facebook photo downloader</a> if you want pictures.</p>
-<p>The box is the same tool as the <a href="/facebook-downloader/">Facebook downloader</a>. You can mix Facebook video links with YouTube or other supported sites in one MP3 batch, up to 33 links on the free page. The site never logs in to Facebook, so friends-only videos, private groups, and posts that only appear after a login cannot be saved.</p>
-<h2>Limits and failures</h2>
-<p>Facebook often refuses visitors from a data-center address. When that happens the row shows the reason, the address is listed in failures.txt, and the rest of the batch continues. The free page caps each video at about 10 minutes. Premium allows about 60 minutes. Keep the ZIP; server copies are deleted after about an hour.</p>
-<p>Related: <a href="/facebook-downloader/">Facebook videos</a>, <a href="/facebook-photo-downloader/">Facebook photos</a>, <a href="/mp3-downloader/">MP3 downloader</a>, <a href="/how-to/facebook/">bulk Facebook guide</a>.</p>
-""",
+        '\n<h2>Sound from public Facebook videos</h2>\n<p>Choose Audio (MP3) before you press Download. Each public Facebook video becomes an MP3 at 192 kbps. Photo posts have no sound track and are skipped in this mode; use Auto on the <a href="/facebook-photo-downloader/">Facebook photo downloader</a> if you want pictures.</p>\n<p>The box is the same tool as the <a href="/facebook-downloader/">Facebook downloader</a>. You can mix Facebook video links with YouTube or other supported sites in one MP3 batch, up to 33 links on the free page. The site never logs in to Facebook, so friends-only videos, private groups, and posts that only appear after a login cannot be saved.</p>\n<h2>Limits and failures</h2>\n<p>Facebook often refuses visitors from a data-center address. When that happens the row shows the reason, the address is listed in failures.txt, and the rest of the batch continues. The free page caps each video at about 10 minutes. Keep the ZIP; server copies are deleted after about an hour.</p>\n<p>Related: <a href="/facebook-downloader/">Facebook videos</a>, <a href="/facebook-photo-downloader/">Facebook photos</a>, <a href="/mp3-downloader/">MP3 downloader</a>, <a href="/how-to/facebook/">bulk Facebook guide</a>.</p>\n',
         [
             ('What bitrate is the MP3?', '192 kbps, from the public sound track of the video.'),
             ('Can I convert a private Facebook video?', 'No. There is no private-video mode and no Facebook login.'),

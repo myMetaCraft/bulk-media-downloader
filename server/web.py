@@ -934,16 +934,8 @@ def config_public(limits=None):
         'turnstile_required': False,
         'plans': {
             'free': {'price': '0', 'max_links': MAX_LINKS, 'max_quality': _cap(), 'max_duration': MAX_DURATION, 'ads': True},
-            'premium': {'price_monthly': tiers.PREMIUM['price_monthly'], 'price_yearly': tiers.PREMIUM['price_yearly'],
-                        'max_links': tiers.PREMIUM['max_links'], 'max_quality': tiers.PREMIUM['max_quality'],
-                        'max_duration': tiers.PREMIUM['max_duration'], 'ads': True, 'fewer_ads': True},
         },
-        'fastspring': {
-            'store': os.environ.get('FASTSPRING_STORE', '').strip() or None,
-            'monthly': os.environ.get('FASTSPRING_PRODUCT_MONTHLY', '').strip() or None,
-            'yearly': os.environ.get('FASTSPRING_PRODUCT_YEARLY', '').strip() or None,
-        },
-        'payment': {'provider': stripepay.provider(), 'configured': stripepay.configured()},
+        'premium_sales': os.environ.get('PREMIUM_SALES', '').strip() == '1',
     }
 
 
@@ -1235,6 +1227,9 @@ class H(BaseHTTPRequestHandler):
             account['ok'] = True
             return self.send_json(200, account, auth.cookie_header(session, auth.use_secure(self.headers)))
         if path == '/api/checkout':
+            # Premium is no longer sold. Existing licences keep working; nothing new can be bought.
+            if os.environ.get('PREMIUM_SALES', '').strip() != '1':
+                return self.send_json(410, {'error': 'Premium is no longer sold. The downloader is free.'})
             if stripepay.provider() != 'stripe':
                 return self.send_json(409, {'error': 'Checkout is not using Stripe.'})
             if not stripepay.secret_key():
