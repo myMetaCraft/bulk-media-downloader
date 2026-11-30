@@ -1785,7 +1785,571 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                ('Et les vidéos avec restriction d’âge ?',
                                                 'Elles ne peuvent pas être téléchargées. Ce site ne se connecte '
                                                 'pas à Google.')],
-                                       'tool': True}},
+                                       'tool': True},
+        '/mp3-downloader/': {'title': 'Téléchargeur MP3 : le son de plusieurs vidéos',
+                             'desc': 'Extrayez le MP3 de plusieurs vidéos publiques à la fois. Mélangez YouTube, '
+                                     'TikTok, Instagram et plus, jusqu’à 33 liens, dans un ZIP.',
+                             'h1': 'Téléchargeur MP3 pour <span class="m">plusieurs liens à la fois</span>',
+                             'lead': 'Choisissez Audio (MP3) et collez une liste de vidéos publiques. Le son est '
+                                     'enregistré en MP3, jusqu’à 33 liens à la fois, dans un ZIP. Vous pouvez '
+                                     'mélanger YouTube, TikTok, Instagram, Facebook, X, Vimeo et Dailymotion dans '
+                                     'la même liste.',
+                             'crumb': 'Téléchargeur MP3',
+                             'tool': True,
+                             'howto': [('Copiez les liens des vidéos',
+                                        'Copiez les adresses de vidéos publiques depuis YouTube, TikTok ou un '
+                                        'autre réseau pris en charge.'),
+                                       ('Choisissez Audio (MP3)',
+                                        'Ajoutez chaque lien ou collez une liste dans un champ. Réglez le format '
+                                        'sur Audio (MP3).'),
+                                       ('Téléchargez un ZIP',
+                                        'Appuyez sur Télécharger. Le navigateur enregistre un ZIP des MP3 qui ont '
+                                        'fonctionné.')],
+                             'sections': [['Audio en lot, pas une conversion à la fois',
+                                           'Les sites « YouTube vers MP3 » à un seul lien vous font répéter les '
+                                           'mêmes étapes pour chaque adresse. Cette page est un téléchargeur MP3 '
+                                           'en lot : vous ajoutez de nombreux liens publics, appuyez une fois sur '
+                                           'Télécharger et obtenez un ZIP de fichiers MP3. Un lien sans son, privé '
+                                           'ou plus long que votre offre figure dans failures.txt ; le reste se '
+                                           'termine.',
+                                           'Le réglage de format est le même que sur la page d’accueil. Audio '
+                                           '(MP3) demande au serveur de garder le son et d’écarter l’image. Cela '
+                                           'fonctionne sur les vidéos publiques des réseaux ci-dessus. Cela ne '
+                                           'débloque pas un audio payant, réservé aux membres ou privé. Cela ne '
+                                           'télécharge pas des podcasts ni des boutiques de musique qui exigent '
+                                           'une connexion.'],
+                                          ['Quand utiliser Auto à la place',
+                                           'Si la liste mélange des vidéos et des publications photo, laissez '
+                                           'Auto. Auto enregistre les vidéos en MP4 (ou en images s’il s’agit de '
+                                           'photos). Le mode MP3 ignore les images fixes, donc une photo Flickr ou '
+                                           'Instagram dans un lot MP3 ne produit pas de fichier image.',
+                                           'Voir aussi : <a href="/youtube-to-mp3/">YouTube vers MP3</a>, <a '
+                                           'href="/tiktok-to-mp3/">TikTok vers MP3</a>, <a '
+                                           'href="/limits/">limites</a>, <a href="/">téléchargeur vidéo en '
+                                           'lot</a>.']],
+                             'faq': [('Quels sites puis-je utiliser pour le MP3 ?',
+                                      'Les vidéos publiques de YouTube, TikTok, Instagram, Facebook, X, Vimeo, '
+                                      'Dailymotion et d’autres réseaux que ce téléchargeur peut lire. Mélangez-les '
+                                      'dans une seule liste.'),
+                                     ('Quelle est la qualité du MP3 ?',
+                                      'Le serveur extrait l’audio en MP3 à 192 kbps.'),
+                                     ('Puis-je convertir 33 liens YouTube à la fois ?',
+                                      'Oui, sur la page gratuite. Premium permet 100 liens à la fois, dans la '
+                                      'limite de 500 liens par mois civil pour un compte connecté.'),
+                                     ('Pourquoi une publication photo a-t-elle été ignorée ?',
+                                      'Audio (MP3) conserve le son et ignore les images fixes. Utilisez Auto si la '
+                                      'liste contient des photos.')]},
+        '/youtube-to-mp3/': {'title': 'YouTube vers MP3 : convertir plusieurs vidéos',
+                             'desc': 'Convertissez plusieurs vidéos YouTube publiques en MP3 à la fois. Collez '
+                                     'jusqu’à 33 liens, ou mélangez TikTok et d’autres, et enregistrez un ZIP.',
+                             'h1': 'YouTube vers MP3 pour <span class="m">toute une liste à la fois</span>',
+                             'lead': 'Collez une liste de liens YouTube ou Shorts publics, choisissez Audio (MP3) '
+                                     'et enregistrez un ZIP de fichiers son. Vous pouvez aussi ajouter des vidéos '
+                                     'TikTok ou Instagram publiques dans le même lot.',
+                             'crumb': 'YouTube vers MP3',
+                             'tool': True,
+                             'howto': [('Copiez chaque lien public',
+                                        'Copiez une adresse watch, youtu.be ou Shorts pour chaque vidéo publique.'),
+                                       ('Choisissez Audio (MP3)',
+                                        'Ajoutez jusqu’à 33 liens, ou mélangez d’autres réseaux, et réglez le '
+                                        'format sur Audio (MP3).'),
+                                       ('Téléchargez le ZIP',
+                                        'Appuyez sur Télécharger. Le son est enregistré en MP3 à 192 kbps dans un '
+                                        'seul ZIP.')],
+                             'sections': [['Une liste de liens YouTube, un ZIP de MP3',
+                                           'Copiez chaque lien watch ou Shorts (youtube.com/watch, youtu.be ou '
+                                           'youtube.com/shorts). Appuyez sur Ajouter un lien, ou collez plusieurs '
+                                           'adresses dans un champ : elles se séparent en lignes. Réglez le format '
+                                           'sur Audio (MP3) et appuyez sur Télécharger. L’image est écartée ; le '
+                                           'son est enregistré en MP3 à 192 kbps.',
+                                           'Les vidéos réservées aux membres, les vidéos privées et les vidéos '
+                                           'avec limite d’âge qui exigent une connexion Google ne peuvent pas être '
+                                           'converties ici. Le site ne se connecte jamais à YouTube. Une vidéo '
+                                           'plus longue que votre offre est refusée uniquement sur cette ligne.'],
+                                          ['Pas seulement YouTube',
+                                           'Contrairement à un convertisseur uniquement YouTube, ce téléchargeur '
+                                           'peut inclure des liens TikTok, Instagram ou Vimeo dans le même lot '
+                                           'MP3. C’est le principe en lot et multi-réseau : une liste, un ZIP. Si '
+                                           'vous voulez aussi les images ou les MP4, utilisez le <a '
+                                           'href="/youtube-downloader/">téléchargeur de vidéos YouTube</a> avec '
+                                           'Auto ou Vidéo (MP4).',
+                                           'Voir aussi : <a href="/mp3-downloader/">téléchargeur MP3</a>, <a '
+                                           'href="/how-to/youtube/">guide YouTube en lot</a>, <a '
+                                           'href="/troubleshooting/">erreurs de téléchargement</a>.']],
+                             'faq': [('Quelle est la qualité du MP3 ?',
+                                      '192 kbps, à partir de la piste sonore publique de la vidéo.'),
+                                     ('Un lien de playlist convertit-il toutes les vidéos ?',
+                                      'Non. Si le lien est une vidéo dans une playlist, seule cette vidéo est '
+                                      'convertie. Copiez chaque vidéo voulue, jusqu’à 33 sur la page gratuite.'),
+                                     ('Puis-je mélanger TikTok ou Instagram dans le même ZIP MP3 ?',
+                                      'Oui. Collez les deux et choisissez Audio (MP3).'),
+                                     ('Pourquoi une vidéo a-t-elle échoué ?',
+                                      'Elle peut être privée, réservée aux membres, avec limite d’âge ou trop '
+                                      'longue pour votre offre. Lisez cette ligne et failures.txt.')]},
+        '/tiktok-to-mp3/': {'title': 'TikTok vers MP3 : le son de plusieurs vidéos',
+                            'desc': 'Enregistrez le son de plusieurs vidéos TikTok publiques en MP3 à la fois. '
+                                    'Collez jusqu’à 33 liens, ou mélangez d’autres réseaux, dans un ZIP.',
+                            'h1': 'TikTok vers MP3 pour <span class="m">plusieurs vidéos à la fois</span>',
+                            'lead': 'Collez des liens de vidéos TikTok publiques, choisissez Audio (MP3) et '
+                                    'enregistrez le son à 192 kbps dans un ZIP. Vous pouvez mélanger YouTube ou '
+                                    'd’autres réseaux dans le même lot. Ce n’est pas une page uniquement TikTok.',
+                            'crumb': 'TikTok vers MP3',
+                            'tool': True,
+                            'howto': [('Copiez chaque vidéo publique',
+                                       'Dans l’application, touchez Partager puis Copier le lien. Un lien court '
+                                       'vm.tiktok.com convient aussi.'),
+                                      ('Choisissez Audio (MP3)',
+                                       'Collez jusqu’à 33 liens dans le téléchargeur ou sur la page d’accueil et '
+                                       'réglez le format sur Audio (MP3).'),
+                                      ('Téléchargez le ZIP',
+                                       'Appuyez sur Télécharger et laissez l’onglet ouvert jusqu’à ce que le '
+                                       'navigateur enregistre le ZIP.')],
+                            'sections': [['De nombreux liens TikTok, un ZIP de MP3',
+                                          'Ouvrez le convertisseur TikTok vers MP3 ou la <a href="/">page '
+                                          'd’accueil</a>, collez jusqu’à 33 liens et choisissez Audio (MP3). Le '
+                                          'son est enregistré à 192 kbps. Les diaporamas photo sont ignorés dans '
+                                          'ce mode ; pour eux, utilisez Auto sur le <a '
+                                          'href="/tiktok-photo-downloader/">téléchargeur de photos TikTok</a>.',
+                                          'Une page uniquement TikTok vous ferait répéter la même étape pour '
+                                          'chaque adresse. Ici, le travail c’est la liste, et une ligne en échec '
+                                          'n’arrête pas le reste. Les Stories TikTok ne sont pas prises en charge, '
+                                          'car le site ne se connecte pas.'],
+                                         ['Mélanger les réseaux et les limites',
+                                          'Vous pouvez ajouter YouTube, Instagram ou d’autres réseaux au même ZIP '
+                                          'MP3. Sur la page gratuite : 33 liens et environ 10 minutes par vidéo. '
+                                          'Premium (28 $ par mois ou 120 $ par an) permet 100 liens, environ 60 '
+                                          'minutes et 500 liens par mois civil avec un compte connecté.',
+                                          'Voir aussi : <a href="/tiktok-downloader/">téléchargeur de vidéos '
+                                          'TikTok</a>, <a href="/mp3-downloader/">téléchargeur MP3</a>, <a '
+                                          'href="/how-to/tiktok/">guide TikTok en lot</a>, <a '
+                                          'href="/compare-downloaders/">en quoi cela diffère des outils à un seul '
+                                          'lien</a>.']],
+                            'faq': [('Est-ce une page uniquement TikTok ?',
+                                     'Non. TikTok est l’un des douze réseaux, et vous pouvez les mélanger dans un '
+                                     'même lot MP3.'),
+                                    ('Quelle est la qualité du MP3 ?',
+                                     '192 kbps, à partir de la piste publique de la vidéo.'),
+                                    ('Puis-je mélanger des liens YouTube ?',
+                                     'Oui. Collez les deux et choisissez Audio (MP3) ; vous obtenez un seul ZIP.'),
+                                    ('Et un diaporama photo ?',
+                                     'Le mode MP3 ignore les images fixes. Utilisez Auto sur la page des photos '
+                                     'TikTok.')]},
+        '/vimeo-to-mp3/': {'title': 'Vimeo vers MP3 : le son de plusieurs vidéos',
+                           'desc': 'Convertissez des vidéos Vimeo publiques en MP3 à 192 kbps. Collez jusqu’à 33 '
+                                   'liens et enregistrez le son dans un ZIP.',
+                           'h1': 'Vimeo vers MP3 pour <span class="m">une liste de vidéos publiques</span>',
+                           'lead': 'Collez des liens Vimeo publics, choisissez Audio (MP3) et enregistrez le son à '
+                                   '192 kbps dans un ZIP. Les vidéos privées ou protégées par mot de passe sont '
+                                   'ignorées, car le site ne se connecte pas. YouTube peut figurer dans la même '
+                                   'liste.',
+                           'crumb': 'Vimeo vers MP3',
+                           'tool': True,
+                           'howto': [('Copiez chaque lien Vimeo public',
+                                      'Ouvrez la vidéo publique et copiez l’adresse vimeo.com.'),
+                                     ('Choisissez Audio (MP3)',
+                                      'Collez jusqu’à 33 liens et réglez le format sur Audio (MP3). Vous pouvez '
+                                      'mélanger d’autres réseaux.'),
+                                     ('Téléchargez le ZIP',
+                                      'Appuyez sur Télécharger. Chaque vidéo publique devient un MP3 à 192 kbps.')],
+                           'sections': [['Le son seulement, à partir de vidéos Vimeo publiques',
+                                         'Cette page extrait la piste sonore des vidéos Vimeo publiques et '
+                                         'l’enregistre en MP3 à 192 kbps. Elle n’exporte pas d’image fixe. Auto ou '
+                                         'Vidéo (MP4) sur le <a href="/vimeo-downloader/">téléchargeur Vimeo</a> '
+                                         'conserve l’image si vous en avez besoin.',
+                                         'La zone est le même outil en lot. Vous pouvez mélanger des liens Vimeo '
+                                         'avec YouTube ou d’autres réseaux dans un lot MP3, jusqu’à 33 sur la page '
+                                         'gratuite. Le site ne se connecte pas à Vimeo, donc les vidéos privées ou '
+                                         'protégées par mot de passe ne peuvent pas être enregistrées.'],
+                                        ['Limites et erreurs',
+                                         'Une vidéo plus longue que votre offre (environ 10 minutes sur la page '
+                                         'gratuite, environ 60 avec Premium) est refusée uniquement sur cette '
+                                         'ligne. Si Vimeo demande une connexion ou un mot de passe, cette ligne '
+                                         'indique le motif et figure dans failures.txt ; le reste du lot continue. '
+                                         'Conservez le ZIP ; les copies sur le serveur sont supprimées au bout '
+                                         'd’environ une heure.',
+                                         'Voir aussi : <a href="/vimeo-downloader/">vidéos Vimeo</a>, <a '
+                                         'href="/mp3-downloader/">téléchargeur MP3</a>, <a '
+                                         'href="/how-to/vimeo/">guide Vimeo en lot</a>.']],
+                           'faq': [('Quelle est la qualité du MP3 ?',
+                                    '192 kbps, à partir de la piste publique de la vidéo.'),
+                                   ('Puis-je convertir une vidéo privée ou protégée par mot de passe ?',
+                                    'Non. Il n’y a pas de mode vidéo privée ni de connexion à Vimeo.'),
+                                   ('Y a-t-il un export d’image fixe ?',
+                                    'Non. Cette page enregistre seulement le son en MP3. Utilisez Auto ou MP4 si '
+                                    'vous voulez la vidéo.'),
+                                   ('Puis-je mélanger YouTube dans le même ZIP MP3 ?',
+                                    'Oui. Collez les deux et choisissez Audio (MP3).')]},
+        '/instagram-to-mp3/': {'title': 'Instagram vers MP3 : le son des Reels et vidéos',
+                               'desc': 'Enregistrez le son des Reels et vidéos Instagram publics en MP3 à 192 '
+                                       'kbps. Collez jusqu’à 33 liens et téléchargez un ZIP.',
+                               'h1': 'Instagram vers MP3 pour <span class="m">les Reels et vidéos publics</span>',
+                               'lead': 'Collez des Reels ou des publications vidéo publics, choisissez Audio (MP3) '
+                                       'et enregistrez le son à 192 kbps dans un ZIP. Les photos sont ignorées '
+                                       'dans ce mode. Le site ne se connecte pas, donc il ne convertit ni les '
+                                       'Stories ni les Stories à la une.',
+                               'crumb': 'Instagram vers MP3',
+                               'tool': True,
+                               'howto': [('Copiez chaque Reel ou vidéo public',
+                                          'Dans l’application, touchez l’avion en papier ou les trois points, puis '
+                                          'Copier le lien.'),
+                                         ('Choisissez Audio (MP3)',
+                                          'Collez jusqu’à 33 liens et réglez le format sur Audio (MP3). Les photos '
+                                          'seront ignorées.'),
+                                         ('Téléchargez le ZIP',
+                                          'Appuyez sur Télécharger. Chaque vidéo publique devient un MP3 à 192 '
+                                          'kbps.')],
+                               'sections': [['Le son des Reels et publications vidéo publics',
+                                             'Audio (MP3) extrait la piste d’un Reel ou d’une vidéo publique et '
+                                             'l’enregistre à 192 kbps. Il ignore les photos et les diapositives '
+                                             'fixes d’un carrousel. Si la liste contient aussi des photos, '
+                                             'utilisez Auto sur le <a href="/instagram-downloader/">téléchargeur '
+                                             'Instagram</a> ou sur la page des <a '
+                                             'href="/instagram-photo-downloader/">photos</a>.',
+                                             'Vous pouvez mélanger des Reels avec des vidéos YouTube ou TikTok '
+                                             'dans le même lot MP3, jusqu’à 33 sur la page gratuite. Le site ne se '
+                                             'connecte pas à Instagram. Les Stories, les Stories à la une et les '
+                                             'comptes privés ne sont pas convertis.'],
+                                            ['Limites et erreurs',
+                                             'Si Instagram limite les demandes, cette ligne indique le motif ; '
+                                             'attendez quelques minutes et réessayez seulement les liens en échec. '
+                                             'Une vidéo plus longue que votre offre est refusée sur cette ligne. '
+                                             'Le reste du lot continue. Conservez le ZIP ; les copies sur le '
+                                             'serveur sont supprimées au bout d’environ une heure.',
+                                             'Voir aussi : <a href="/instagram-reels-downloader/">Reels</a>, <a '
+                                             'href="/mp3-downloader/">téléchargeur MP3</a>, <a '
+                                             'href="/how-to/instagram/">guide Instagram en lot</a>.']],
+                               'faq': [('Quelle est la qualité du MP3 ?',
+                                        '192 kbps, à partir de la piste publique du Reel ou de la vidéo.'),
+                                       ('Puis-je convertir des Stories ou des Stories à la une ?',
+                                        'Non. Le site ne se connecte pas à Instagram, donc elles sont ignorées.'),
+                                       ('Et une photo ou un carrousel ?',
+                                        'Le mode MP3 ignore les images fixes. Utilisez Auto pour enregistrer les '
+                                        'diapositives.'),
+                                       ('Puis-je mélanger YouTube dans le même ZIP ?',
+                                        'Oui. Collez les deux et choisissez Audio (MP3).')]},
+        '/facebook-to-mp3/': {'title': 'Facebook vers MP3 : le son des vidéos publiques',
+                              'desc': 'Enregistrez le son des vidéos Facebook publiques en MP3 à 192 kbps. Collez '
+                                      'jusqu’à 33 liens et téléchargez un ZIP. Sans connexion.',
+                              'h1': 'Facebook vers MP3 pour <span class="m">les vidéos publiques</span>',
+                              'lead': 'Collez des vidéos Facebook publiques, choisissez Audio (MP3) et enregistrez '
+                                      'le son à 192 kbps dans un ZIP. Le site ne se connecte pas, donc les vidéos '
+                                      'réservées aux amis ou d’un groupe fermé sont ignorées. Vous pouvez mélanger '
+                                      'YouTube dans la même liste.',
+                              'crumb': 'Facebook vers MP3',
+                              'tool': True,
+                              'howto': [('Copiez chaque vidéo publique',
+                                         'Utilisez Partager sur une vidéo que tout le monde peut ouvrir, puis '
+                                         'Copier le lien (facebook.com ou fb.watch).'),
+                                        ('Choisissez Audio (MP3)',
+                                         'Collez jusqu’à 33 liens, mélangés avec d’autres réseaux si vous voulez, '
+                                         'et réglez MP3.'),
+                                        ('Téléchargez le ZIP',
+                                         'Chaque vidéo publique devient un MP3 à 192 kbps dans une seule '
+                                         'archive.')],
+                              'sections': [['Le son des vidéos Facebook publiques',
+                                            'Audio (MP3) extrait la piste d’une vidéo Facebook publique et '
+                                            'l’enregistre à 192 kbps. Il ignore les publications photo ; pour '
+                                            'celles-ci, utilisez Auto sur le <a '
+                                            'href="/facebook-photo-downloader/">téléchargeur de photos '
+                                            'Facebook</a>.',
+                                            'La zone est le même outil que le <a '
+                                            'href="/facebook-downloader/">téléchargeur Facebook</a>. Vous pouvez '
+                                            'mélanger des liens vidéo Facebook avec YouTube ou d’autres réseaux '
+                                            'dans un lot MP3, jusqu’à 33 sur la page gratuite. Le site ne se '
+                                            'connecte jamais à Facebook, donc les vidéos réservées aux amis, les '
+                                            'groupes privés et les publications visibles seulement après connexion '
+                                            'ne peuvent pas être enregistrés.'],
+                                           ['Limites et erreurs',
+                                            'Facebook refuse souvent les visites depuis une adresse de centre de '
+                                            'données. Dans ce cas, la ligne indique le motif, l’adresse figure '
+                                            'dans failures.txt et le reste du lot continue. La page gratuite '
+                                            'limite chaque vidéo à environ 10 minutes. Premium permet environ 60 '
+                                            'minutes. Conservez le ZIP ; les copies sur le serveur sont supprimées '
+                                            'au bout d’environ une heure.',
+                                            'Voir aussi : <a href="/facebook-downloader/">vidéos Facebook</a>, <a '
+                                            'href="/facebook-photo-downloader/">photos Facebook</a>, <a '
+                                            'href="/mp3-downloader/">téléchargeur MP3</a>, <a '
+                                            'href="/how-to/facebook/">guide Facebook en lot</a>.']],
+                              'faq': [('Quelle est la qualité du MP3 ?',
+                                       '192 kbps, à partir de la piste sonore publique de la vidéo.'),
+                                      ('Puis-je convertir une vidéo Facebook privée ?',
+                                       'Non. Il n’y a pas de mode vidéo privée ni de connexion à Facebook.'),
+                                      ('Et les publications photo ?',
+                                       'Le mode MP3 ignore les images. Utilisez Auto sur la page des photos '
+                                       'Facebook.'),
+                                      ('Puis-je mélanger Facebook et YouTube dans un ZIP MP3 ?',
+                                       'Oui. Collez les deux et choisissez Audio (MP3).')]},
+        '/facebook-photo-downloader/': {'title': 'Télécharger des photos Facebook publiques en lot',
+                                        'desc': 'Téléchargez des publications photo Facebook publiques en lot. '
+                                                'Collez jusqu’à 33 liens et enregistrez les images dans un ZIP, '
+                                                'sans connexion.',
+                                        'h1': 'Téléchargeur de photos Facebook pour <span class="m">les images '
+                                              'publiques</span>',
+                                        'lead': 'Collez des publications photo Facebook publiques et enregistrez '
+                                                'les images dans un ZIP, jusqu’à 33 liens. Vous pouvez les '
+                                                'mélanger avec des vidéos ou d’autres réseaux. Le site ne se '
+                                                'connecte pas.',
+                                        'crumb': 'Photos Facebook',
+                                        'tool': True,
+                                        'howto': [('Copiez chaque publication photo publique',
+                                                   'Ouvrez la photo publique et copiez le lien (Partager et Copier '
+                                                   'le lien, ou la barre : facebook.com).'),
+                                                  ('Ajoutez jusqu’à 33 liens',
+                                                   'Collez-les dans le téléchargeur ou sur la page d’accueil. Vous '
+                                                   'pouvez mélanger d’autres réseaux. Laissez Auto.'),
+                                                  ('Téléchargez le ZIP',
+                                                   'Appuyez sur Télécharger. Chaque photo publique est enregistrée '
+                                                   'comme image dans un ZIP.')],
+                                        'sections': [['Publications photo publiques, un ZIP',
+                                                      'Cette page enregistre les publications photo Facebook '
+                                                      'publiques comme images. Laissez Auto, pour que les photos '
+                                                      'restent des photos. Si un lien est une vidéo, Auto '
+                                                      'l’enregistre en MP4 ; le mode Audio (MP3) ignore les '
+                                                      'images, donc ne l’utilisez pas pour un lot de photos.',
+                                                      'La zone est le même outil en lot que le <a '
+                                                      'href="/facebook-downloader/">téléchargeur Facebook</a>. '
+                                                      'Vous pouvez mélanger des photos Facebook avec Instagram, '
+                                                      'Flickr ou d’autres réseaux, jusqu’à 33 sur la page '
+                                                      'gratuite.'],
+                                                     ['Comment copier le lien',
+                                                      'Ouvrez la publication publique et copiez l’adresse. Dans '
+                                                      'l’application, utilisez Partager et Copier le lien. '
+                                                      'Vérifiez le lien dans une fenêtre privée : si Facebook '
+                                                      'demande une connexion, ce site ne peut pas l’ouvrir non '
+                                                      'plus. Les publications réservées aux amis ou d’un groupe '
+                                                      'fermé sont ignorées.'],
+                                                     ['Ce que cette page ne fait pas',
+                                                      'Elle ne se connecte pas à Facebook. Elle n’ouvre pas un '
+                                                      'album entier ni un profil à partir d’un seul lien : copiez '
+                                                      'chaque publication voulue. Elle ne fournit pas une copie SD '
+                                                      'et une copie HD d’une vidéo ; pour une vidéo publique, elle '
+                                                      'enregistre un seul fichier, le meilleur, en HD s’il existe.',
+                                                      'Voir aussi : <a href="/facebook-downloader/">vidéos '
+                                                      'Facebook</a>, <a href="/facebook-to-mp3/">Facebook vers '
+                                                      'MP3</a>, <a href="/how-to/facebook/">guide Facebook en '
+                                                      'lot</a>.']],
+                                        'faq': [('Faut-il un compte Facebook ?',
+                                                 'Non. Seules les photos qui s’ouvrent sans connexion sont '
+                                                 'enregistrées.'),
+                                                ('Puis-je télécharger un album entier avec un lien ?',
+                                                 'Non. Ajoutez le lien de chaque publication publique, jusqu’à 33 '
+                                                 'sur la page gratuite.'),
+                                                ('Puis-je mélanger des vidéos ou Instagram dans le même ZIP ?',
+                                                 'Oui. Laissez Auto pour que les photos restent des images et les '
+                                                 'vidéos des MP4.'),
+                                                ('Pourquoi une photo a-t-elle été ignorée ?',
+                                                 'Elle peut être réservée aux amis, dans un groupe fermé, ou '
+                                                 'exiger une connexion. Lisez cette ligne et failures.txt.')]},
+        '/reddit-image-downloader/': {'title': 'Télécharger des images Reddit et des galeries',
+                                      'desc': 'Téléchargez des images Reddit publiques et des diapositives de '
+                                              'galerie en lot. Collez jusqu’à 33 liens et enregistrez les images '
+                                              'dans un ZIP.',
+                                      'h1': 'Téléchargeur d’images Reddit pour <span class="m">publications et '
+                                            'galeries</span>',
+                                      'lead': 'Enregistrez des images Reddit publiques et chaque élément d’une '
+                                              'galerie dans un ZIP, jusqu’à 33 liens, sans connexion. Les '
+                                              'publications uniquement textuelles n’ont pas de fichier. Vous '
+                                              'pouvez mélanger YouTube ou Imgur dans la même liste.',
+                                      'crumb': 'Images Reddit',
+                                      'tool': True,
+                                      'howto': [('Copiez chaque publication publique',
+                                                 'Ouvrez la publication et copiez l’adresse reddit.com (ou le lien '
+                                                 'court affiché par Reddit).'),
+                                                ('Collez jusqu’à 33 liens',
+                                                 'Vous pouvez mélanger galeries, photos isolées et d’autres '
+                                                 'réseaux. Laissez Auto.'),
+                                                ('Téléchargez le ZIP',
+                                                 'Chaque image publique et chaque diapositive de galerie est '
+                                                 'enregistrée comme fichier distinct.')],
+                                      'sections': [['Images et galeries, pas les publications textuelles',
+                                                    'Cette page enregistre les images des publications Reddit '
+                                                    'publiques. Une galerie est enregistrée comme un fichier par '
+                                                    'élément, dans l’ordre, si vous laissez Auto. Une publication '
+                                                    'uniquement textuelle ne produit pas de fichier et cette ligne '
+                                                    'va dans failures.txt ; le reste du lot continue.',
+                                                    'La zone est le même outil que le <a '
+                                                    'href="/reddit-downloader/">téléchargeur Reddit</a>. Vous '
+                                                    'pouvez mélanger des images Reddit avec Imgur, Flickr ou des '
+                                                    'vidéos YouTube, jusqu’à 33 sur la page gratuite. Un compte '
+                                                    'Reddit n’est pas nécessaire.'],
+                                                   ['Ce que cette page ne fait pas',
+                                                    'Elle ne se connecte pas à Reddit. Elle ne parcourt pas tout '
+                                                    'un subreddit et n’enregistre pas les commentaires. Si une '
+                                                    'publication est privée, a été supprimée ou si Reddit demande '
+                                                    'une connexion, cette ligne indique le motif.',
+                                                    'Voir aussi : <a href="/reddit-downloader/">vidéos Reddit</a>, '
+                                                    '<a href="/how-to/reddit/">guide Reddit en lot</a>, <a '
+                                                    'href="/troubleshooting/">erreurs de téléchargement</a>.']],
+                                      'faq': [('Faut-il un compte Reddit ?',
+                                               'Non. Seules les publications qui s’ouvrent sans connexion sont '
+                                               'enregistrées.'),
+                                              ('Et une galerie ?',
+                                               'Chaque image ou vidéo de la galerie publique est enregistrée comme '
+                                               'fichier distinct, dans l’ordre.'),
+                                              ('Et si la publication est uniquement textuelle ?',
+                                               'Il n’y a alors pas de fichier à enregistrer. Cette ligne va dans '
+                                               'failures.txt ; le reste se termine.'),
+                                              ('Puis-je mélanger Imgur ou YouTube ?',
+                                               'Oui. Laissez Auto pour que chaque type de fichier soit conservé '
+                                               'correctement, dans un ZIP.')]},
+        '/pinterest-video-downloader/': {'title': 'Télécharger des vidéos Pinterest : épingles vidéo',
+                                         'desc': 'Téléchargez des épingles vidéo Pinterest publiques en lot. '
+                                                 'Collez jusqu’à 33 liens d’épingles et enregistrez les vidéos en '
+                                                 'MP4 dans un ZIP.',
+                                         'h1': 'Téléchargeur de vidéos Pinterest pour <span class="m">les épingles '
+                                               'vidéo publiques</span>',
+                                         'lead': 'Collez des épingles vidéo Pinterest publiques et enregistrez-les '
+                                                 'en MP4 dans un ZIP, jusqu’à 33 liens. Un lien de tableau ou de '
+                                                 'profil ne télécharge pas toutes les épingles. Vous pouvez '
+                                                 'mélanger YouTube ou d’autres réseaux.',
+                                         'crumb': 'Vidéos Pinterest',
+                                         'tool': True,
+                                         'howto': [('Copiez le lien de chaque épingle vidéo',
+                                                    'Ouvrez l’épingle publique et copiez son adresse, pas celle du '
+                                                    'tableau ni du profil.'),
+                                                   ('Ajoutez jusqu’à 33 liens',
+                                                    'Collez-les dans le téléchargeur. Vous pouvez mélanger '
+                                                    'd’autres réseaux. Laissez Auto ou Vidéo (MP4).'),
+                                                   ('Téléchargez le ZIP',
+                                                    'Chaque épingle vidéo publique est enregistrée en MP4 dans un '
+                                                    'seul ZIP.')],
+                                         'sections': [['Des épingles vidéo, pas tout un tableau',
+                                                       'Cette page enregistre les épingles vidéo publiques en MP4. '
+                                                       'Laissez Auto ou choisissez Vidéo (MP4). Si vous choisissez '
+                                                       'Audio (MP3), seul le son est enregistré à 192 kbps. Un '
+                                                       'tableau, un profil ou une recherche n’est pas parcouru : '
+                                                       'copiez chaque épingle voulue, jusqu’à 33 sur la page '
+                                                       'gratuite.',
+                                                       'La zone est le même outil que le <a '
+                                                       'href="/pinterest-downloader/">téléchargeur Pinterest</a>. '
+                                                       'Vous pouvez mélanger des épingles vidéo avec des épingles '
+                                                       'photo, Flickr ou YouTube dans le même ZIP.'],
+                                                      ['Ce que cette page ne fait pas',
+                                                       'Elle ne se connecte pas à Pinterest. Si Pinterest demande '
+                                                       'une connexion pour voir l’épingle, ce site ne l’ouvre pas '
+                                                       'non plus. « Public » n’est pas une autorisation de '
+                                                       'republication. Téléchargez seulement ce que vous avez le '
+                                                       'droit d’enregistrer.',
+                                                       'Voir aussi : <a href="/pinterest-downloader/">téléchargeur '
+                                                       'Pinterest</a>, <a href="/how-to/pinterest/">guide '
+                                                       'Pinterest en lot</a>, <a href="/terms/">conditions</a>.']],
+                                         'faq': [('Puis-je télécharger tout un tableau avec un lien ?',
+                                                  'Non. Ajoutez le lien de chaque épingle publique, jusqu’à 33 sur '
+                                                  'la page gratuite.'),
+                                                 ('Les épingles photo conviennent-elles aussi ?',
+                                                  'Oui, si vous laissez Auto. Cette page est conçue pour les '
+                                                  'épingles vidéo ; les photos sont enregistrées comme images.'),
+                                                 ('Puis-je enregistrer seulement le son d’une épingle vidéo ?',
+                                                  'Oui. Choisissez Audio (MP3) ; le son est enregistré à 192 '
+                                                  'kbps.'),
+                                                 ('Pourquoi une épingle a-t-elle été ignorée ?',
+                                                  'Elle peut être privée, avoir été supprimée, ou le lien pointait '
+                                                  'vers un tableau. Lisez cette ligne et failures.txt.')]},
+        '/twitter-photo-downloader/': {'title': 'Télécharger des photos X (Twitter) de posts publics',
+                                       'desc': 'Téléchargez des images de posts X (Twitter) publics en lot. Collez '
+                                               'jusqu’à 33 liens et enregistrez les photos dans un ZIP.',
+                                       'h1': 'Téléchargeur de photos X pour <span class="m">les posts '
+                                             'publics</span>',
+                                       'lead': 'Enregistrez les images de posts X (Twitter) publics dans un ZIP, '
+                                               'jusqu’à 33 liens. Si un post a plusieurs images, chacune est '
+                                               'enregistrée comme fichier distinct. Les adresses x.com et '
+                                               'twitter.com conviennent. Le site ne se connecte pas.',
+                                       'crumb': 'Photos X',
+                                       'tool': True,
+                                       'howto': [('Copiez chaque post public',
+                                                  'Dans l’application, touchez Partager puis Copier le lien, ou '
+                                                  'copiez l’adresse x.com ou twitter.com.'),
+                                                 ('Collez jusqu’à 33 liens',
+                                                  'Vous pouvez mélanger photos, vidéos et d’autres réseaux. '
+                                                  'Laissez Auto.'),
+                                                 ('Téléchargez le ZIP',
+                                                  'Chaque image publique est enregistrée comme fichier distinct '
+                                                  'dans un seul ZIP.')],
+                                       'sections': [['Images des posts publics',
+                                                     'Cette page enregistre les images des posts X publics. Si un '
+                                                     'post a plusieurs photos, chacune devient un fichier, dans '
+                                                     'l’ordre, si vous laissez Auto. Une vidéo du même post est '
+                                                     'enregistrée en MP4. Le mode Audio (MP3) ignore les images '
+                                                     'fixes.',
+                                                     'La zone est le même outil que le <a '
+                                                     'href="/twitter-downloader/">téléchargeur X</a>. Les adresses '
+                                                     'x.com et twitter.com conviennent. Vous pouvez mélanger des '
+                                                     'posts X avec Instagram ou Reddit, jusqu’à 33 sur la page '
+                                                     'gratuite. Un fil ou un profil n’est pas parcouru en entier : '
+                                                     'copiez chaque post voulu.'],
+                                                    ['Ce que cette page ne fait pas',
+                                                     'Elle ne se connecte pas. Elle n’ouvre pas les comptes '
+                                                     'protégés. Elle ne télécharge pas un profil ni tout un fil à '
+                                                     'partir d’un seul lien. Si un navigateur sans compte n’ouvre '
+                                                     'pas le post, ce téléchargeur ne le peut pas non plus.',
+                                                     'Voir aussi : <a href="/twitter-downloader/">vidéos X</a>, <a '
+                                                     'href="/how-to/x/">guide X en lot</a>, <a '
+                                                     'href="/troubleshooting/">erreurs de téléchargement</a>.']],
+                                       'faq': [('Les liens x.com et twitter.com conviennent-ils ?',
+                                                'Oui. Les deux pointent vers le même post public et sont '
+                                                'acceptés.'),
+                                               ('Et si un post a plusieurs images ?',
+                                                'Chaque image publique est enregistrée comme fichier distinct dans '
+                                                'le ZIP.'),
+                                               ('Puis-je télécharger un compte protégé ?',
+                                                'Non. Le site ne se connecte pas, donc seuls les posts qui '
+                                                's’ouvrent sans compte sont enregistrés.'),
+                                               ('Puis-je mélanger Instagram ou Reddit ?',
+                                                'Oui. Laissez Auto pour que les photos restent des images, dans un '
+                                                'ZIP.')]},
+        '/tiktok-photo-downloader/': {'title': 'Télécharger des photos TikTok : diaporamas publics',
+                                      'desc': 'Téléchargez des diaporamas photo TikTok publics en lot. Collez '
+                                              'jusqu’à 33 liens et enregistrez chaque image dans un ZIP.',
+                                      'h1': 'Téléchargeur de photos TikTok pour <span class="m">les diaporamas '
+                                            'publics</span>',
+                                      'lead': 'Enregistrez chaque image d’une publication photo TikTok publique. '
+                                              'Collez jusqu’à 33 liens et obtenez les diapositives dans un ZIP, '
+                                              'seules ou mélangées avec des vidéos.',
+                                      'crumb': 'Photos TikTok',
+                                      'tool': True,
+                                      'howto': [('Copiez chaque publication photo',
+                                                 'Touchez Partager puis Copier le lien. Les liens courts '
+                                                 'vm.tiktok.com conviennent aussi.'),
+                                                ('Collez jusqu’à 33 liens',
+                                                 'Les publications photo peuvent partager un lot avec des vidéos '
+                                                 'TikTok ou d’autres réseaux.'),
+                                                ('Téléchargez le ZIP',
+                                                 'Laissez Auto pour que chaque diapositive publique soit conservée '
+                                                 'comme image.')],
+                                      'sections': [['Publications photo, diapositive par diapositive',
+                                                    'Certaines publications TikTok publiques sont des diaporamas '
+                                                    'photo, pas des vidéos. Cette page enregistre chaque image '
+                                                    'comme fichier distinct, dans l’ordre du diaporama, lorsque '
+                                                    'TikTok affiche la publication sans connexion. Laissez Auto. '
+                                                    'Audio (MP3) ignore les images fixes, ce n’est donc pas le bon '
+                                                    'format pour une publication photo.',
+                                                    'La zone est le même outil en lot que le <a '
+                                                    'href="/tiktok-downloader/">téléchargeur TikTok</a>. Vous '
+                                                    'pouvez mélanger des publications photo avec des vidéos TikTok '
+                                                    'habituelles, ou avec Instagram et YouTube, jusqu’à 33 sur la '
+                                                    'page gratuite. Les liens courts vm.tiktok.com fonctionnent '
+                                                    'comme les adresses complètes.'],
+                                                   ['Ce que cette page ne fait pas',
+                                                    'Elle ne se connecte pas à TikTok. Les publications privées et '
+                                                    'supprimées sont ignorées. Elle ne télécharge pas tout un '
+                                                    'profil. Si TikTok masque un diaporama jusqu’à une connexion, '
+                                                    'cette ligne indique le motif et figure dans failures.txt ; '
+                                                    'les autres se terminent.',
+                                                    'Voir aussi : <a href="/tiktok-downloader/">vidéos TikTok</a>, '
+                                                    '<a href="/tiktok-to-mp3/">TikTok vers MP3</a>, <a '
+                                                    'href="/how-to/tiktok/">guide TikTok en lot</a>.']],
+                                      'faq': [('Les diapositives sont-elles enregistrées séparément ?',
+                                               'Oui. Chaque diapositive publique devient son propre fichier, dans '
+                                               'l’ordre.'),
+                                              ('Puis-je mélanger des publications photo avec des vidéos TikTok ?',
+                                               'Oui. Laissez Auto pour que les images restent des photos et les '
+                                               'vidéos des MP4.'),
+                                              ('Les liens courts vm.tiktok.com conviennent-ils ?',
+                                               'Oui. Les liens courts et les liens complets sont tous les deux '
+                                               'acceptés.'),
+                                              ('Puis-je utiliser Audio (MP3) sur une publication photo ?',
+                                               'Non. Le mode MP3 ignore les images fixes. Utilisez Auto pour les '
+                                               'diaporamas photo.')]}},
  'de': {'/instagram-reels-downloader/': {'title': 'Instagram-Reels herunterladen: viele auf einmal',
                                          'desc': 'Laden Sie öffentliche Instagram-Reels gesammelt herunter. Bis zu '
                                                  '33 Links, jedes Reel als MP4 in einer ZIP-Datei, ohne Anmeldung.',
