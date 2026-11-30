@@ -6,9 +6,10 @@ The generator skips missing packs and only emits hreflang for pages that exist.
 
 from i18n_landers import LANDERS as _LANDERS
 from i18n_types import TYPES as _TYPES
+from i18n_guides import GUIDES as _GUIDES
 
-# Later batches (guides, how-tos) are merged here as they are added.
-_PACKS = (_LANDERS, _TYPES)
+# Later batches (how-tos, remaining types) are merged here as they are added.
+_PACKS = (_LANDERS, _TYPES, _GUIDES)
 
 
 def get(lang, slug):

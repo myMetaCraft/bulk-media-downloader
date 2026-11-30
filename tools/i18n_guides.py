@@ -1,0 +1,2918 @@
+"""Guide translations for the eight wave-1 locales.
+
+Pages: troubleshooting, limits, FAQ, bulk-download guide, supported sites,
+and compare-downloaders. Facts match the English originals: no Stories or
+Highlights, no login, mixed-network batches, one ZIP, ads currently off.
+"""
+
+GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga en lote',
+                              'desc': 'Qué hacer si falla un enlace: posts privados, límites de duración, '
+                                      'bloqueos, filas fallidas y el ZIP. Explicado para este sitio.',
+                              'h1': 'Solucionar errores de descarga en lote',
+                              'lead': 'Si un enlace de la lista falla, los demás deberían terminarse igual. El '
+                                      'motivo aparece en esa fila y en failures.txt dentro del ZIP. Esta página '
+                                      'recoge los mensajes que este sitio muestra de verdad.',
+                              'crumb': 'Errores de descarga',
+                              'tool': True,
+                              'howto': [('Pegue los enlaces públicos',
+                                         'Añada o pegue las direcciones que fallaron, o una lista nueva, hasta 33 '
+                                         'en la página gratuita.'),
+                                        ('Descargue de nuevo',
+                                         'Pulse Descargar y no cierre la pestaña. Si ya tiene la mayoría de los '
+                                         'archivos, reintente solo las filas fallidas.'),
+                                        ('Lea la fila y failures.txt',
+                                         'El motivo está en esa fila y en failures.txt dentro del ZIP.')],
+                              'sections': [['Lea la fila, no solo el ZIP',
+                                            'Cada enlace tiene su propio estado. Una fila fallida no cancela el '
+                                            'lote. Cuando el ZIP está listo, failures.txt lista las direcciones '
+                                            'que no funcionaron. Reintente solo esos enlaces, o espere si el sitio '
+                                            'está limitando las descargas.'],
+                                           ['Publicaciones privadas, con inicio de sesión o con restricción de '
+                                            'edad',
+                                            'Este sitio nunca inicia sesión en YouTube, Instagram, TikTok ni en '
+                                            'las demás redes. Si una publicación es privada, solo para amigos, '
+                                            'solo para miembros o se muestra tras iniciar sesión, no se puede '
+                                            'guardar. Los vídeos de YouTube con restricción de edad que piden una '
+                                            'cuenta de Google se omiten por la misma razón. Las Stories y los '
+                                            'Highlights no están admitidos. Use un enlace público que se abra en '
+                                            'una ventana privada del navegador, sin cuenta.'],
+                                           ['Duración, calidad y límite por hora',
+                                            'En la página gratuita se rechaza un vídeo de más de unos 10 minutos, '
+                                            'y la calidad llega hasta 720p (720×1280 en un Short vertical). Un '
+                                            'lote se detiene en 33 enlaces. Desde una misma dirección puede '
+                                            'iniciar unos 120 enlaces por hora. Premium permite unos 60 minutos, '
+                                            '1080p y 100 enlaces a la vez, con 500 enlaces cada mes natural (UTC) '
+                                            'en la cuenta con sesión iniciada. Tras ese tope mensual puede seguir '
+                                            'descargando, con los límites gratuitos, hasta que el mes se '
+                                            'reinicie.'],
+                                           ['«El sitio está limitando las descargas ahora mismo»',
+                                            'Instagram, y a veces otras redes, ralentizan o bloquean direcciones '
+                                            'de centros de datos. Espere unos minutos y reintente solo las filas '
+                                            'fallidas. No reenvíe toda la lista una y otra vez: también alcanzará '
+                                            'el tope horario.'],
+                                           ['«No se encontró nada para descargar en esta publicación»',
+                                            'Puede que el post no tenga un archivo público, que el sitio haya '
+                                            'cambiado la página, o que haya habido un fallo breve en YouTube. '
+                                            'Reintente ese único enlace. Si sigue fallando, el archivo no está '
+                                            'disponible para un visitante sin sesión.'],
+                                           ['El ZIP no aparece',
+                                            'Mantenga la pestaña abierta hasta que el navegador guarde el archivo. '
+                                            'En un ordenador suele ir a Descargas. En iPhone, mire en Archivos. Si '
+                                            'no se pudo crear el ZIP, la página lo indica; pulse Descargar otra '
+                                            'vez. Los archivos que el servidor tuvo que guardar se borran '
+                                            'aproximadamente una hora después de que el ZIP esté listo, así que '
+                                            'guárdelo antes.',
+                                            'Más detalle: <a href="/limits/">límites</a>, <a '
+                                            'href="/how-to/youtube/">YouTube</a>, <a '
+                                            'href="/how-to/instagram/">Instagram</a>, <a '
+                                            'href="/how-to/tiktok/">TikTok</a>, <a href="/faq/">preguntas '
+                                            'frecuentes</a>.']],
+                              'faq': [('¿Por qué solo fallaron algunos enlaces?',
+                                       'Cada enlace se trata por separado. Los posts privados, demasiado largos o '
+                                       'bloqueados fallan; el resto entra en el ZIP.'),
+                                      ('¿Puedo descargar Stories de Instagram?',
+                                       'No. El sitio no inicia sesión, así que las Stories y los Highlights se '
+                                       'omiten.'),
+                                      ('Dailymotion se ve en baja calidad',
+                                       'Sin iniciar sesión en Dailymotion, el archivo público suele ser de 288p. '
+                                       'Es un límite de esa red, no un interruptor que falte en Premium.'),
+                                      ('¿A quién pido un reembolso?',
+                                       'Consulte la <a href="/refund/">política de reembolso</a>. El procesador de '
+                                       'pagos del recibo gestiona los reembolsos.')]},
+        '/limits/': {'title': 'Límites gratis y Premium de este sitio',
+                     'desc': 'Límites reales: 33 o 100 enlaces, 720p o 1080p, 10 o 60 minutos, 120 enlaces por '
+                             'hora y 500 al mes en la cuenta con sesión.',
+                     'h1': 'Límites de descarga en este sitio',
+                     'lead': 'Estos son los límites que el servidor aplica de verdad. Valen para todas las redes '
+                             'admitidas, también en una lista mezclada.',
+                     'crumb': 'Límites',
+                     'tool': True,
+                     'howto': [('Pegue los enlaces',
+                                'Añada hasta 33 enlaces públicos en la página gratuita, o 100 con Premium.'),
+                               ('Revise los límites',
+                                'Un vídeo demasiado largo o pesado se rechaza; el resto de filas sigue.'),
+                               ('Descargue un ZIP', 'Pulse Descargar y no cierre la pestaña.')],
+                     'sections': [['Gratis, sin cuenta',
+                                   '<ul><li>Hasta 33 enlaces en un lote.</li><li>Vídeo hasta 720p. En un vídeo '
+                                   'vertical, como un Short de YouTube, eso son hasta 720×1280 (el tope es el lado '
+                                   'más corto).</li><li>Unos 10 minutos por vídeo (600 segundos).</li><li>Unos 120 '
+                                   'enlaces por hora desde una dirección.</li><li>Las fotos y las diapositivas de '
+                                   'un carrusel se guardan como imágenes en modo Auto.</li><li>No hay inicio de '
+                                   'sesión en Instagram, YouTube ni en las otras redes, así que las publicaciones '
+                                   'privadas y las Stories se omiten.</li></ul>'],
+                                  ['Premium',
+                                   'Premium cuesta 28 $ al mes o 120 $ al año. Permite 100 enlaces a la vez, vídeo '
+                                   'hasta 1080p y unos 60 minutos (3600 segundos) por vídeo. Su lote se ejecuta '
+                                   'antes que los lotes gratuitos. El plan mensual y el anual incluyen 500 enlaces '
+                                   'cada mes natural, contados en UTC en la cuenta con sesión iniciada. Tras ese '
+                                   'tope, las descargas siguen con los límites gratuitos hasta que el mes se '
+                                   'reinicie. Los anuncios están ahora apagados para todos los visitantes, también '
+                                   'en la página gratuita.'],
+                                  ['Lo que no es un límite del plan',
+                                   'Una red puede seguir rechazando una petición pública: un rate limit de '
+                                   'Instagram, un post borrado, un bloqueo por región o un archivo de Dailymotion '
+                                   'que, sin iniciar sesión, es solo 288p. Premium no sube esas barreras. Los '
+                                   'vídeos de YouTube con restricción de edad que piden una cuenta de Google '
+                                   'siguen sin estar disponibles en ambos planes.',
+                                   'Vea <a href="/pricing/">precios</a>, <a href="/troubleshooting/">errores de '
+                                   'descarga</a> y las <a href="/faq/">preguntas frecuentes</a>.']],
+                     'faq': [('¿Los 500 enlaces al mes valen si no he iniciado sesión?',
+                              'El tope de 500 se cuenta en la cuenta con sesión. Un visitante sin sesión está '
+                              'limitado por el lote de 33 y por el tope de unos 120 enlaces por hora.'),
+                             ('¿Basta 720p para los Shorts?',
+                              'Un Short es vertical. Hasta 720p en este sitio significa hasta 720×1280 en la '
+                              'página gratuita, no un cuadrado a 360p.'),
+                             ('¿Premium abre publicaciones privadas?',
+                              'No. Ningún plan inicia sesión en las redes sociales.')]},
+        '/faq/': {'title': 'Preguntas frecuentes | Bulk Media Downloader',
+                  'desc': 'Respuestas sobre sitios compatibles, límites gratis, Premium a 28 $ al mes o 120 $ al '
+                          'año, y el tope de 500 enlaces al mes.',
+                  'h1': 'Preguntas frecuentes',
+                  'lead': 'Respuestas cortas sobre el descargador en lote. El recuadro de abajo es el mismo de la '
+                          'página de inicio: añada hasta 33 enlaces públicos y guarde un ZIP.',
+                  'crumb': 'Preguntas frecuentes',
+                  'tool': True,
+                  'howto': [('Pegue los enlaces',
+                             'Añada enlaces públicos de YouTube, Instagram, TikTok u otras redes admitidas, hasta '
+                             '33 en la página gratuita.'),
+                            ('Elija un formato', 'Deje Auto en una lista mezclada, o elija MP4 o MP3.'),
+                            ('Descargue un ZIP',
+                             'Pulse Descargar y no cierre la pestaña hasta que el navegador guarde el ZIP.')],
+                  'sections': [['Guías por red',
+                                '<ul><li><a href="/how-to/youtube/">Cómo descargar muchos vídeos de YouTube a la '
+                                'vez</a></li><li><a href="/how-to/instagram/">Cómo descargar muchos vídeos y fotos '
+                                'de Instagram a la vez</a></li><li><a href="/how-to/tiktok/">Cómo descargar muchos '
+                                'vídeos de TikTok a la vez</a></li><li><a href="/how-to/facebook/">Cómo descargar '
+                                'muchos vídeos de Facebook a la vez</a></li><li><a href="/how-to/x/">Cómo '
+                                'descargar muchos vídeos de X a la vez</a></li><li><a '
+                                'href="/how-to/pinterest/">Cómo descargar muchos pines de Pinterest a la '
+                                'vez</a></li><li><a href="/how-to/reddit/">Cómo descargar muchos vídeos de Reddit '
+                                'a la vez</a></li><li><a href="/how-to/vimeo/">Cómo descargar muchos vídeos de '
+                                'Vimeo a la vez</a></li><li><a href="/how-to/dailymotion/">Cómo descargar muchos '
+                                'vídeos de Dailymotion a la vez</a></li><li><a href="/how-to/imgur/">Cómo '
+                                'descargar muchos archivos de Imgur a la vez</a></li><li><a '
+                                'href="/how-to/flickr/">Cómo descargar muchas fotos de Flickr a la '
+                                'vez</a></li><li><a href="/how-to/wikimedia/">Cómo descargar muchos archivos de '
+                                'Wikimedia a la vez</a></li></ul>',
+                                'Los precios y el recuento mensual de enlaces también están en la <a '
+                                'href="/pricing/">página de precios</a>.']],
+                  'faq': [('¿Qué hace Bulk Media Downloader?',
+                           'Es un sitio que descarga una lista de enlaces públicos como un ZIP en su navegador. '
+                           'Pegue los enlaces, pulse Descargar y guarde los archivos que funcionaron.'),
+                          ('¿Qué sitios puedo usar?',
+                           'YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion, '
+                           'Wikimedia, Imgur y Flickr. También se aceptan otros enlaces públicos cuando el '
+                           'descargador puede leerlos.'),
+                          ('¿Es gratis?',
+                           'Sí. La página gratuita permite 33 enlaces a la vez, vídeo hasta 720p y unos 10 minutos '
+                           'por vídeo. Las fotos se guardan como imágenes cuando el sitio las ofrece.'),
+                          ('¿Cuánto cuesta Premium?',
+                           'Premium cuesta 28 $ al mes o 120 $ al año. Doce meses a 28 $ serían 336 $, así que el '
+                           'plan anual es 120 $.'),
+                          ('¿Cuántos enlaces incluye Premium?',
+                           'Tanto el plan mensual como el anual incluyen 500 enlaces cada mes natural, contados en '
+                           'UTC en la cuenta con sesión iniciada.'),
+                          ('¿Qué ocurre después de 500 enlaces?',
+                           'Las descargas siguen. Hasta que el mes se reinicie, el lote usa los límites gratuitos '
+                           '(33 enlaces a la vez, 720p, unos 10 minutos). Los anuncios están ahora apagados para '
+                           'todos los visitantes.'),
+                          ('¿Tengo que instalar algo?',
+                           'No. Abra el descargador en el navegador del teléfono o del ordenador.'),
+                          ('¿Puedo descargar publicaciones privadas?',
+                           'No. El sitio no inicia sesión. Las Stories y los posts que solo aparecen tras iniciar '
+                           'sesión se omiten.'),
+                          ('¿Qué estoy autorizado a descargar?',
+                           'Solo el contenido que ha creado o que tiene derecho a guardar. Usted responde de lo '
+                           'que descarga.'),
+                          ('¿Dónde se guarda el ZIP?',
+                           'Lo guarda su navegador, casi siempre en Descargas. En un iPhone se abre desde '
+                           'Archivos.')]},
+        '/bulk-download-guide/': {'title': 'Cómo descargar muchos vídeos a la vez',
+                                  'desc': 'Cómo descargar muchos vídeos a la vez de YouTube, Instagram, TikTok y '
+                                          'más: hasta 33 enlaces, varias redes y un solo ZIP.',
+                                  'h1': 'Cómo descargar muchos vídeos a la vez',
+                                  'lead': 'Este sitio es un descargador en lote para varias redes sociales, no una '
+                                          'herramienta de un solo enlace ni una página solo de TikTok. Pegue hasta '
+                                          '33 enlaces públicos, mezcle las redes y guarde un ZIP.',
+                                  'crumb': 'Guía de descarga en lote',
+                                  'tool': True,
+                                  'howto': [('Copie enlaces públicos',
+                                             'Use Compartir y Copiar enlace, o la barra de direcciones, en cada '
+                                             'sitio.'),
+                                            ('Monte la lista',
+                                             'Añada hasta 33 enlaces, de una red o de varias, en cualquier orden.'),
+                                            ('Descargue un ZIP',
+                                             'Pulse Descargar. Los archivos correctos y failures.txt van en un '
+                                             'solo ZIP.')],
+                                  'sections': [['Por qué una lista gana a un enlace cada vez',
+                                                'La mayoría de los descargadores, incluidos sitios conocidos solo '
+                                                'de TikTok, toman una sola dirección y le dan un solo archivo. Si '
+                                                'tiene veinte Reels, veinte TikToks y unos vídeos de YouTube, '
+                                                'repetiría los mismos pasos decenas de veces. Aquí el trabajo es '
+                                                'la lista: añada cada enlace, o pegue un bloque en un campo, y '
+                                                'pulse Descargar una vez.'],
+                                               ['Mezcle redes en el mismo ZIP',
+                                                'Un lote puede incluir YouTube (vídeos y Shorts), Instagram '
+                                                '(Reels, vídeos, fotos y carruseles), TikTok (vídeos y pases de '
+                                                'fotos), Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion, '
+                                                'Wikimedia, Imgur y Flickr. Auto deja los vídeos en MP4 y las '
+                                                'fotos como imágenes. Llega un ZIP a su navegador; las direcciones '
+                                                'fallidas se listan en failures.txt.'],
+                                               ['Pasos',
+                                                '<ol><li>En cada sitio, abra la publicación pública y copie el '
+                                                'enlace (Compartir y luego Copiar enlace, o la barra de '
+                                                'direcciones).</li><li>Pegue el primer enlace. Pulse Añadir enlace '
+                                                'para el siguiente, o pegue varios a la vez para que se separen en '
+                                                'filas. La página gratuita admite 33 filas.</li><li>Deje Auto '
+                                                'salvo que quiera solo MP4 o solo MP3.</li><li>Pulse Descargar y '
+                                                'no cierre la pestaña hasta que el navegador guarde el '
+                                                'ZIP.</li></ol>'],
+                                               ['Límites que conviene tener en cuenta',
+                                                'Gratis: 720p, unos 10 minutos por vídeo, 33 enlaces, unos 120 '
+                                                'enlaces por hora desde una dirección. Premium (28 $ al mes o 120 '
+                                                '$ al año): 1080p, unos 60 minutos, 100 enlaces a la vez, 500 '
+                                                'enlaces cada mes natural en la cuenta con sesión. Las '
+                                                'publicaciones privadas, las Stories y los vídeos que exigen '
+                                                'inicio de sesión se omiten en ambos planes.',
+                                                'Guías por sitio: <a href="/how-to/youtube/">YouTube</a>, <a '
+                                                'href="/how-to/instagram/">Instagram</a>, <a '
+                                                'href="/how-to/tiktok/">TikTok</a>, <a '
+                                                'href="/how-to/facebook/">Facebook</a>, <a '
+                                                'href="/how-to/x/">X</a>. También <a '
+                                                'href="/supported-sites/">sitios compatibles</a> y <a '
+                                                'href="/compare-downloaders/">cómo se compara con las herramientas '
+                                                'de un solo enlace</a>.']],
+                                  'faq': [('¿Puedo mezclar Instagram y YouTube en un mismo trabajo?',
+                                           'Sí. Esa es la diferencia principal frente a un descargador de una sola '
+                                           'red o de un solo enlace.'),
+                                          ('¿Qué hay en el ZIP?',
+                                           'Los archivos que funcionaron, con un nombre para distinguirlos, y '
+                                           'failures.txt para las filas que no.'),
+                                          ('¿Necesito una extensión?',
+                                           'No. El recuadro de esta página es el descargador.')]},
+        '/supported-sites/': {'title': 'Sitios compatibles para descarga en lote',
+                              'desc': 'Sitios de este descargador: YouTube, Instagram, TikTok, Facebook, X, '
+                                      'Pinterest, Reddit, Vimeo, Dailymotion, Wikimedia, Imgur y Flickr.',
+                              'h1': 'Sitios compatibles para la descarga en lote',
+                              'lead': 'Cada sitio de abajo puede compartir una misma lista, hasta 33 enlaces en la '
+                                      'página gratuita, y terminar en un ZIP. Esto es un descargador en lote para '
+                                      'varias redes, no una página solo de TikTok.',
+                              'crumb': 'Sitios compatibles',
+                              'tool': True,
+                              'howto': [('Copie un enlace público',
+                                         'Use un enlace de cualquier sitio de la lista de esta página.'),
+                                        ('Pegue hasta 33 enlaces', 'Puede mezclar redes en un mismo lote.'),
+                                        ('Descargue un ZIP', 'Pulse Descargar en el recuadro de arriba.')],
+                              'sections': [['Redes de vídeo y foto',
+                                            '<ul><li><a href="/youtube-downloader/">YouTube</a> — vídeos y Shorts '
+                                            'públicos en MP4, o MP3. Un enlace de lista de reproducción guarda ese '
+                                            'vídeo, no toda la lista. Se omiten los vídeos con restricción de edad '
+                                            'que piden iniciar sesión.</li><li><a '
+                                            'href="/instagram-downloader/">Instagram</a> — Reels, vídeos, fotos y '
+                                            'diapositivas de carrusel públicos. No Stories, Highlights ni cuentas '
+                                            'privadas.</li><li><a href="/tiktok-downloader/">TikTok</a> — vídeos '
+                                            'públicos, casi siempre sin marca de agua cuando TikTok sirve ese '
+                                            'archivo, y pases de fotos. No Stories.</li><li><a '
+                                            'href="/facebook-downloader/">Facebook</a> — vídeos públicos (un solo '
+                                            'archivo, HD si existe) y fotos públicas.</li><li><a '
+                                            'href="/twitter-downloader/">X (Twitter)</a> — vídeos e imágenes '
+                                            'públicos.</li><li><a href="/pinterest-downloader/">Pinterest</a> — '
+                                            'pines públicos: imagen, diapositivas de carrusel o vídeo.</li><li><a '
+                                            'href="/reddit-downloader/">Reddit</a> — vídeos, imágenes y galerías '
+                                            'públicos, sin iniciar sesión en Reddit.</li><li><a '
+                                            'href="/vimeo-downloader/">Vimeo</a> — vídeos públicos en MP4 o MP3. '
+                                            'Se omiten los vídeos de Vimeo que exigen inicio de sesión.</li><li><a '
+                                            'href="/dailymotion-downloader/">Dailymotion</a> — vídeos públicos. '
+                                            'Sin iniciar sesión en Dailymotion, el archivo público suele ser solo '
+                                            '288p.</li></ul>'],
+                                           ['Bibliotecas de imágenes',
+                                            '<ul><li><a href="/wikimedia-downloader/">Wikimedia</a> — el archivo '
+                                            'actual de una página de archivo pública de Commons o Wikipedia, no '
+                                            'revisiones antiguas.</li><li><a href="/imgur-downloader/">Imgur</a> — '
+                                            'imágenes, álbumes y vídeos públicos.</li><li><a '
+                                            'href="/flickr-downloader/">Flickr</a> — fotos públicas, también con '
+                                            'enlaces cortos flic.kr.</li></ul>'],
+                                           ['Lo que ningún plan puede añadir',
+                                            'El sitio no inicia sesión, así que las publicaciones privadas, los '
+                                            'vídeos solo para miembros y las Stories quedan fuera de alcance. '
+                                            'Otros enlaces públicos pueden funcionar si el descargador puede '
+                                            'leerlos, pero la lista de arriba es lo que probamos y documentamos. '
+                                            'Descargue solo lo que tiene derecho a guardar.',
+                                            '<a href="/bulk-download-guide/">Guía de descarga en lote</a> · <a '
+                                            'href="/limits/">límites</a> · <a href="/how-to/youtube/">guías por '
+                                            'sitio</a>']],
+                              'faq': [('¿Puedo mezclar las doce redes en una lista?',
+                                       'Sí. Hasta 33 enlaces en la página gratuita, de cualquier mezcla de sitios '
+                                       'documentados, en un ZIP.'),
+                                      ('¿Un enlace de lista, tablero o perfil descarga todo?',
+                                       'No. Solo se guarda el archivo de esa dirección. Copie cada publicación o '
+                                       'archivo que quiera.'),
+                                      ('¿Están admitidas las Stories?',
+                                       'No. El sitio no inicia sesión, así que las Stories, los Highlights y los '
+                                       'posts privados se omiten.')]},
+        '/compare-downloaders/': {'title': 'Descarga en lote frente a un solo enlace',
+                                  'desc': 'En qué se diferencia este descargador de varias redes de las '
+                                          'herramientas de un solo enlace o solo TikTok: 33 enlaces, redes '
+                                          'mezcladas y un ZIP.',
+                                  'h1': 'En lote y en varias redes, frente a un enlace cada vez',
+                                  'lead': 'Muchos descargadores conocidos toman un solo enlace de una sola red. '
+                                          'Este sitio está hecho para una lista: hasta 33 enlaces públicos, de '
+                                          'varias redes sociales, guardados en un ZIP.',
+                                  'crumb': 'Comparar descargadores',
+                                  'tool': True,
+                                  'howto': [('Pegue una lista, no un solo enlace',
+                                             'Añada enlaces públicos de una o más redes admitidas, hasta 33 en la '
+                                             'página gratuita.'),
+                                            ('Descargue un ZIP',
+                                             'Pulse Descargar. Las redes mezcladas siguen yendo a un solo '
+                                             'archivo.')],
+                                  'sections': [['Para qué sirve este sitio',
+                                                'Si suele guardar muchos vídeos o fotos públicos —una carpeta de '
+                                                'Reels, una mezcla de TikToks y clips de YouTube, un conjunto de '
+                                                'archivos de Reddit o Flickr—, una herramienta de un solo enlace '
+                                                'le hace repetir los mismos pasos de pegar y esperar en cada '
+                                                'dirección. Aquí monta la lista una vez. Se admiten redes '
+                                                'mezcladas. Las filas fallidas se informan; el resto termina '
+                                                'igual.'],
+                                               ['Lo que un sitio solo de TikTok hace bien',
+                                                'Un descargador solo de TikTok puede ser una buena opción cuando '
+                                                'tiene exactamente una dirección de TikTok y solo le importa esa '
+                                                'red. Este sitio también guarda vídeos públicos de TikTok (y puede '
+                                                'tomar muchos a la vez), pero no se limita a TikTok. Si necesita '
+                                                'Instagram, YouTube, Facebook, X o una mezcla en el mismo trabajo, '
+                                                'una página solo de TikTok no hará ese trabajo.'],
+                                               ['Límites con franqueza',
+                                                'Este sitio no inicia sesión, así que no puede guardar '
+                                                'publicaciones privadas, Stories ni vídeos de YouTube con '
+                                                'restricción de edad que piden una cuenta de Google. Algunos '
+                                                'sitios de un solo enlace pueden parecer capaces de abrir un post '
+                                                'protegido si usan cuentas propias; aquí no lo hacemos. '
+                                                'Dailymotion suele ofrecer solo 288p sin iniciar sesión. La '
+                                                'calidad gratuita se detiene en 720p y unos 10 minutos. Esas '
+                                                'restricciones están documentadas en <a '
+                                                'href="/limits/">límites</a> y en <a '
+                                                'href="/troubleshooting/">errores de descarga</a>.'],
+                                               ['Anuncios y extensiones',
+                                                'Los anuncios están ahora apagados en todas las páginas. No hay '
+                                                'redirección al cargar ni un intersticial a pantalla completa. No '
+                                                'instala ninguna extensión del navegador. El ZIP se crea en su '
+                                                'navegador.',
+                                                'Abra el <a href="/">descargador en lote</a>, lea la <a '
+                                                'href="/bulk-download-guide/">guía</a> o vaya a una página de red '
+                                                'como <a href="/tiktok-downloader/">TikTok</a>, <a '
+                                                'href="/instagram-downloader/">Instagram</a> o <a '
+                                                'href="/youtube-downloader/">YouTube</a>.']],
+                                  'faq': [('¿Esto es solo para TikTok?',
+                                           'No. TikTok es una de las doce redes documentadas, y puede mezclarlas '
+                                           'en un mismo lote.'),
+                                          ('¿Cuántos enlaces puedo pegar?',
+                                           '33 en la página gratuita, 100 con Premium, en un ZIP.'),
+                                          ('¿Afirman ser más rápidos que cualquier otro sitio?',
+                                           'No. La velocidad depende de la red de origen y del archivo. La '
+                                           'diferencia que documentamos es la lista: muchos enlaces, varias redes, '
+                                           'un ZIP.')]}},
+ 'pt': {'/troubleshooting/': {'title': 'Corrigir erros de download em lote',
+                              'desc': 'O que fazer quando um link falha: posts privados, limites de duração, '
+                                      'bloqueios, linhas com erro e o ZIP. Explicado para este site.',
+                              'h1': 'Corrigir erros de download em lote',
+                              'lead': 'Quando um link da lista falha, os outros ainda devem terminar. O motivo '
+                                      'aparece nessa linha e no failures.txt dentro do ZIP. Esta página lista as '
+                                      'mensagens que este site realmente mostra.',
+                              'crumb': 'Erros de download',
+                              'tool': True,
+                              'howto': [('Cole os links públicos',
+                                         'Adicione ou cole os endereços que falharam, ou uma lista nova, até 33 na '
+                                         'página gratuita.'),
+                                        ('Baixe de novo',
+                                         'Toque em Baixar e mantenha a aba aberta. Se você já tem a maioria dos '
+                                         'arquivos, tente de novo só as linhas que falharam.'),
+                                        ('Leia a linha e o failures.txt',
+                                         'O motivo está nessa linha e no failures.txt dentro do ZIP.')],
+                              'sections': [['Leia a linha, não só o ZIP',
+                                            'Cada link tem o próprio status. Uma linha com erro não cancela o '
+                                            'lote. Quando o ZIP fica pronto, o failures.txt lista os endereços que '
+                                            'não funcionaram. Tente de novo só esses links, ou espere se o site '
+                                            'estiver limitando as transferências.'],
+                                           ['Posts privados, com login ou com restrição de idade',
+                                            'Este site nunca entra no YouTube, no Instagram, no TikTok nem nas '
+                                            'outras redes. Se um post é privado, só para amigos, só para membros '
+                                            'ou aparece depois do login, ele não pode ser salvo. Vídeos do YouTube '
+                                            'com restrição de idade que pedem uma conta Google são pulados pelo '
+                                            'mesmo motivo. Stories e Highlights não são suportados. Use um link '
+                                            'público que abra numa janela anônima, sem conta.'],
+                                           ['Duração, qualidade e limite por hora',
+                                            'Na página gratuita, um vídeo com mais de cerca de 10 minutos é '
+                                            'recusado, e a qualidade vai até 720p (720×1280 num Short vertical). '
+                                            'Um lote para em 33 links. De um mesmo endereço você pode iniciar '
+                                            'cerca de 120 links por hora. O Premium permite cerca de 60 minutos, '
+                                            '1080p e 100 links de uma vez, com 500 links em cada mês civil (UTC) '
+                                            'na conta com login. Depois desse teto mensal você ainda pode baixar, '
+                                            'nos limites gratuitos, até o mês reiniciar.'],
+                                           ['“O site está limitando os downloads agora”',
+                                            'O Instagram, e às vezes outros sites, atrasam ou bloqueiam endereços '
+                                            'de data center. Espere alguns minutos e tente de novo só as linhas '
+                                            'que falharam. Não reenvie a lista inteira várias vezes, ou você '
+                                            'também bate no teto por hora.'],
+                                           ['“Nada para baixar foi encontrado neste post”',
+                                            'O post pode não ter um arquivo público, o site pode ter mudado a '
+                                            'página, ou pode ter ocorrido um erro curto no YouTube. Tente de novo '
+                                            'só esse link. Se continuar falhando, o arquivo não está disponível '
+                                            'para um visitante sem login.'],
+                                           ['O ZIP não aparece',
+                                            'Mantenha a aba aberta até o navegador salvar o arquivo. No computador '
+                                            'ele costuma ir para Downloads. No iPhone, olhe em Arquivos. Se o ZIP '
+                                            'não puder ser montado, a página avisa; toque em Baixar outra vez. Os '
+                                            'arquivos que o servidor precisou guardar são apagados cerca de uma '
+                                            'hora depois de o ZIP ficar pronto, então salve-o antes disso.',
+                                            'Mais detalhes: <a href="/limits/">limites</a>, <a '
+                                            'href="/how-to/youtube/">YouTube</a>, <a '
+                                            'href="/how-to/instagram/">Instagram</a>, <a '
+                                            'href="/how-to/tiktok/">TikTok</a>, <a href="/faq/">perguntas '
+                                            'frequentes</a>.']],
+                              'faq': [('Por que só alguns links falharam?',
+                                       'Cada link é tratado sozinho. Posts privados, longos demais ou bloqueados '
+                                       'falham; o resto ainda entra no ZIP.'),
+                                      ('Posso baixar Stories do Instagram?',
+                                       'Não. O site não faz login, então Stories e Highlights são pulados.'),
+                                      ('O Dailymotion parece ter qualidade baixa',
+                                       'Sem login no Dailymotion, o arquivo público costuma ser 288p. Isso é um '
+                                       'limite da rede, não um ajuste que falte no Premium.'),
+                                      ('A quem peço um reembolso?',
+                                       'Veja a <a href="/refund/">política de reembolso</a>. O processador de '
+                                       'pagamento do recibo trata dos reembolsos.')]},
+        '/limits/': {'title': 'Limites grátis e Premium deste site',
+                     'desc': 'Limites reais: 33 ou 100 links, 720p ou 1080p, 10 ou 60 minutos, 120 links por hora '
+                             'e 500 por mês na conta com login.',
+                     'h1': 'Limites de download neste site',
+                     'lead': 'Estes são os limites que o servidor realmente aplica. Valem para todas as redes '
+                             'suportadas, inclusive numa lista misturada.',
+                     'crumb': 'Limites',
+                     'tool': True,
+                     'howto': [('Cole os links',
+                                'Adicione até 33 links públicos na página gratuita, ou 100 com Premium.'),
+                               ('Confira os limites',
+                                'Um vídeo longo ou pesado demais é recusado; as outras linhas continuam.'),
+                               ('Baixe um ZIP', 'Toque em Baixar e mantenha a aba aberta.')],
+                     'sections': [['Grátis, sem conta',
+                                   '<ul><li>Até 33 links num lote.</li><li>Vídeo até 720p. Num vídeo vertical, '
+                                   'como um Short do YouTube, isso significa até 720×1280 (o teto é o lado mais '
+                                   'curto).</li><li>Cerca de 10 minutos por vídeo (600 segundos).</li><li>Cerca de '
+                                   '120 links por hora a partir de um endereço.</li><li>Fotos e slides de '
+                                   'carrossel são salvos como imagens no modo Auto.</li><li>Não há login no '
+                                   'Instagram, no YouTube nem nas outras redes, então posts privados e Stories são '
+                                   'pulados.</li></ul>'],
+                                  ['Premium',
+                                   'O Premium custa US$ 28 por mês ou US$ 120 por ano. Permite 100 links de uma '
+                                   'vez, vídeo até 1080p e cerca de 60 minutos (3600 segundos) por vídeo. Seu lote '
+                                   'roda na frente dos lotes gratuitos. Os planos mensal e anual incluem 500 links '
+                                   'em cada mês civil, contados em UTC na conta com login. Depois desse teto, os '
+                                   'downloads continuam nos limites gratuitos até o mês reiniciar. Os anúncios '
+                                   'estão desligados no momento para todos os visitantes, inclusive na página '
+                                   'gratuita.'],
+                                  ['O que não é limite do plano',
+                                   'Um site ainda pode recusar um pedido público: limite de taxa do Instagram, um '
+                                   'post apagado, um bloqueio por região ou um arquivo do Dailymotion que, sem '
+                                   'login, é só 288p. O Premium não sobe essas barreiras. Vídeos do YouTube com '
+                                   'restrição de idade que pedem login no Google continuam indisponíveis nos dois '
+                                   'planos.',
+                                   'Veja <a href="/pricing/">preços</a>, <a href="/troubleshooting/">erros de '
+                                   'download</a> e as <a href="/faq/">perguntas frequentes</a>.']],
+                     'faq': [('Os 500 links mensais valem se eu não estiver com login?',
+                              'O teto de 500 é contado na conta com login. Um visitante sem login fica limitado '
+                              'pelo lote de 33 e pelo teto de cerca de 120 links por hora.'),
+                             ('720p chega para Shorts?',
+                              'Um Short é vertical. Até 720p neste site significa até 720×1280 na página gratuita, '
+                              'não um quadrado em 360p.'),
+                             ('O Premium libera posts privados?',
+                              'Não. Nenhum dos planos entra nas redes sociais.')]},
+        '/faq/': {'title': 'Perguntas frequentes | Bulk Media Downloader',
+                  'desc': 'Respostas sobre sites suportados, limites grátis, Premium a US$ 28 por mês ou US$ 120 '
+                          'por ano, e o teto de 500 links por mês.',
+                  'h1': 'Perguntas frequentes',
+                  'lead': 'Respostas curtas sobre o downloader em lote. A caixa abaixo é a mesma da página '
+                          'inicial: adicione até 33 links públicos e salve um ZIP.',
+                  'crumb': 'Perguntas frequentes',
+                  'tool': True,
+                  'howto': [('Cole os links',
+                             'Adicione links públicos do YouTube, Instagram, TikTok ou outras redes suportadas, '
+                             'até 33 na página gratuita.'),
+                            ('Escolha um formato', 'Deixe Auto numa lista misturada, ou escolha MP4 ou MP3.'),
+                            ('Baixe um ZIP',
+                             'Toque em Baixar e mantenha a aba aberta até o navegador salvar o ZIP.')],
+                  'sections': [['Guias por rede',
+                                '<ul><li><a href="/how-to/youtube/">Como baixar muitos vídeos do YouTube de uma '
+                                'vez</a></li><li><a href="/how-to/instagram/">Como baixar muitos vídeos e fotos do '
+                                'Instagram de uma vez</a></li><li><a href="/how-to/tiktok/">Como baixar muitos '
+                                'vídeos do TikTok de uma vez</a></li><li><a href="/how-to/facebook/">Como baixar '
+                                'muitos vídeos do Facebook de uma vez</a></li><li><a href="/how-to/x/">Como baixar '
+                                'muitos vídeos do X de uma vez</a></li><li><a href="/how-to/pinterest/">Como '
+                                'baixar muitos pins do Pinterest de uma vez</a></li><li><a '
+                                'href="/how-to/reddit/">Como baixar muitos vídeos do Reddit de uma '
+                                'vez</a></li><li><a href="/how-to/vimeo/">Como baixar muitos vídeos do Vimeo de '
+                                'uma vez</a></li><li><a href="/how-to/dailymotion/">Como baixar muitos vídeos do '
+                                'Dailymotion de uma vez</a></li><li><a href="/how-to/imgur/">Como baixar muitos '
+                                'arquivos do Imgur de uma vez</a></li><li><a href="/how-to/flickr/">Como baixar '
+                                'muitas fotos do Flickr de uma vez</a></li><li><a href="/how-to/wikimedia/">Como '
+                                'baixar muitos arquivos do Wikimedia de uma vez</a></li></ul>',
+                                'Os preços e a contagem mensal de links também estão na <a href="/pricing/">página '
+                                'de preços</a>.']],
+                  'faq': [('O que o Bulk Media Downloader faz?',
+                           'É um site que baixa uma lista de links públicos como um ZIP no seu navegador. Cole os '
+                           'links, toque em Baixar e salve os arquivos que funcionaram.'),
+                          ('Quais sites posso usar?',
+                           'YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion, '
+                           'Wikimedia, Imgur e Flickr. Outros links públicos são aceitos quando o downloader '
+                           'consegue lê-los.'),
+                          ('É grátis?',
+                           'Sim. A página gratuita permite 33 links de uma vez, vídeo até 720p e cerca de 10 '
+                           'minutos por vídeo. As fotos são salvas como imagens quando o site as oferece.'),
+                          ('Quanto custa o Premium?',
+                           'O Premium custa US$ 28 por mês ou US$ 120 por ano. Doze meses a US$ 28 seriam US$ 336, '
+                           'então o plano anual é US$ 120.'),
+                          ('Quantos links o Premium inclui?',
+                           'Tanto o plano mensal quanto o anual incluem 500 links em cada mês civil, contados em '
+                           'UTC na conta com login.'),
+                          ('O que acontece depois de 500 links?',
+                           'Os downloads continuam. Até o mês reiniciar, o lote usa os limites gratuitos (33 links '
+                           'de uma vez, 720p, cerca de 10 minutos). Os anúncios estão desligados no momento para '
+                           'todos os visitantes.'),
+                          ('Preciso instalar alguma coisa?',
+                           'Não. Abra o downloader no navegador do celular ou do computador.'),
+                          ('Posso baixar posts privados?',
+                           'Não. O site não faz login. Stories e posts que só aparecem depois do login são '
+                           'pulados.'),
+                          ('O que tenho permissão para baixar?',
+                           'Só o conteúdo que você criou ou tem o direito de guardar. Você é responsável pelo que '
+                           'baixa.'),
+                          ('Onde o ZIP é salvo?',
+                           'O navegador salva, em geral em Downloads. No iPhone ele abre pelo app Arquivos.')]},
+        '/bulk-download-guide/': {'title': 'Como baixar muitos vídeos de uma vez',
+                                  'desc': 'Como baixar muitos vídeos de uma vez do YouTube, Instagram, TikTok e '
+                                          'mais: até 33 links, várias redes e um único ZIP.',
+                                  'h1': 'Como baixar muitos vídeos de uma vez',
+                                  'lead': 'Este site é um downloader em lote para várias redes sociais, não uma '
+                                          'ferramenta de um link só e não uma página só de TikTok. Cole até 33 '
+                                          'links públicos, misture as redes e salve um ZIP.',
+                                  'crumb': 'Guia de download em lote',
+                                  'tool': True,
+                                  'howto': [('Copie links públicos',
+                                             'Use Compartilhar e Copiar link, ou a barra de endereços, em cada '
+                                             'site.'),
+                                            ('Monte a lista',
+                                             'Adicione até 33 links, de uma rede ou de várias, em qualquer ordem.'),
+                                            ('Baixe um ZIP',
+                                             'Toque em Baixar. Os arquivos que deram certo e o failures.txt vão '
+                                             'para um único ZIP.')],
+                                  'sections': [['Por que uma lista ganha de um link de cada vez',
+                                                'A maioria dos downloaders, inclusive sites conhecidos só de '
+                                                'TikTok, pega um único endereço e devolve um único arquivo. Se '
+                                                'você tem vinte Reels, vinte TikToks e alguns vídeos do YouTube, '
+                                                'repetiria os mesmos passos dezenas de vezes. Aqui o trabalho é a '
+                                                'lista: adicione cada link, ou cole um bloco num campo, e toque em '
+                                                'Baixar uma vez.'],
+                                               ['Misture redes no mesmo ZIP',
+                                                'Um lote pode incluir YouTube (vídeos e Shorts), Instagram (Reels, '
+                                                'vídeos, fotos e carrosséis), TikTok (vídeos e sequências de '
+                                                'fotos), Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion, '
+                                                'Wikimedia, Imgur e Flickr. O Auto deixa os vídeos em MP4 e as '
+                                                'fotos como imagens. Um ZIP chega no seu navegador; os endereços '
+                                                'que falharam entram no failures.txt.'],
+                                               ['Passos',
+                                                '<ol><li>Em cada site, abra o post público e copie o link '
+                                                '(Compartilhar e depois Copiar link, ou a barra de '
+                                                'endereços).</li><li>Cole o primeiro link. Toque em Adicionar link '
+                                                'para o próximo, ou cole vários de uma vez para que se separem em '
+                                                'linhas. A página gratuita aceita 33 linhas.</li><li>Deixe Auto, a '
+                                                'menos que queira só MP4 ou só MP3.</li><li>Toque em Baixar e '
+                                                'mantenha a aba aberta até o navegador salvar o ZIP.</li></ol>'],
+                                               ['Limites para se planejar',
+                                                'Grátis: 720p, cerca de 10 minutos por vídeo, 33 links, cerca de '
+                                                '120 links por hora a partir de um endereço. Premium (US$ 28 por '
+                                                'mês ou US$ 120 por ano): 1080p, cerca de 60 minutos, 100 links de '
+                                                'uma vez, 500 links em cada mês civil na conta com login. Posts '
+                                                'privados, Stories e vídeos que exigem login são pulados nos dois '
+                                                'planos.',
+                                                'Guias por site: <a href="/how-to/youtube/">YouTube</a>, <a '
+                                                'href="/how-to/instagram/">Instagram</a>, <a '
+                                                'href="/how-to/tiktok/">TikTok</a>, <a '
+                                                'href="/how-to/facebook/">Facebook</a>, <a '
+                                                'href="/how-to/x/">X</a>. Também <a href="/supported-sites/">sites '
+                                                'suportados</a> e <a href="/compare-downloaders/">como isto se '
+                                                'compara com ferramentas de um link só</a>.']],
+                                  'faq': [('Posso misturar Instagram e YouTube no mesmo trabalho?',
+                                           'Sim. Essa é a diferença principal em relação a um downloader de uma só '
+                                           'rede ou de um só link.'),
+                                          ('O que vai no ZIP?',
+                                           'Os arquivos que funcionaram, com nomes para distingui-los, e o '
+                                           'failures.txt para as linhas que não.'),
+                                          ('Preciso de uma extensão?',
+                                           'Não. A caixa nesta página é o downloader.')]},
+        '/supported-sites/': {'title': 'Sites suportados para download em lote',
+                              'desc': 'Sites deste downloader: YouTube, Instagram, TikTok, Facebook, X, Pinterest, '
+                                      'Reddit, Vimeo, Dailymotion, Wikimedia, Imgur e Flickr.',
+                              'h1': 'Sites suportados para download em lote',
+                              'lead': 'Cada site abaixo pode dividir a mesma lista, até 33 links na página '
+                                      'gratuita, e terminar num ZIP. Isto é um downloader em lote para várias '
+                                      'redes, não uma página só de TikTok.',
+                              'crumb': 'Sites suportados',
+                              'tool': True,
+                              'howto': [('Copie um link público',
+                                         'Use um link de qualquer site da lista desta página.'),
+                                        ('Cole até 33 links', 'Você pode misturar redes num mesmo lote.'),
+                                        ('Baixe um ZIP', 'Toque em Baixar na caixa acima.')],
+                              'sections': [['Redes de vídeo e foto',
+                                            '<ul><li><a href="/youtube-downloader/">YouTube</a> — vídeos e Shorts '
+                                            'públicos em MP4, ou MP3. Um link de playlist salva aquele vídeo, não '
+                                            'a playlist inteira. Vídeos com restrição de idade que pedem login são '
+                                            'pulados.</li><li><a href="/instagram-downloader/">Instagram</a> — '
+                                            'Reels, vídeos, fotos e slides de carrossel públicos. Sem Stories, '
+                                            'Highlights ou contas privadas.</li><li><a '
+                                            'href="/tiktok-downloader/">TikTok</a> — vídeos públicos, em geral sem '
+                                            'marca d’água quando o TikTok serve esse arquivo, e sequências de '
+                                            'fotos. Sem Stories.</li><li><a '
+                                            'href="/facebook-downloader/">Facebook</a> — vídeos públicos (um '
+                                            'arquivo, HD quando existe) e fotos públicas.</li><li><a '
+                                            'href="/twitter-downloader/">X (Twitter)</a> — vídeos e imagens '
+                                            'públicos.</li><li><a href="/pinterest-downloader/">Pinterest</a> — '
+                                            'pins públicos: imagem, slides de carrossel ou vídeo.</li><li><a '
+                                            'href="/reddit-downloader/">Reddit</a> — vídeos, imagens e galerias '
+                                            'públicos, sem login no Reddit.</li><li><a '
+                                            'href="/vimeo-downloader/">Vimeo</a> — vídeos públicos em MP4 ou MP3. '
+                                            'Vídeos do Vimeo que exigem login são pulados.</li><li><a '
+                                            'href="/dailymotion-downloader/">Dailymotion</a> — vídeos públicos. '
+                                            'Sem login no Dailymotion, o arquivo público costuma ser só '
+                                            '288p.</li></ul>'],
+                                           ['Bibliotecas de imagens',
+                                            '<ul><li><a href="/wikimedia-downloader/">Wikimedia</a> — o arquivo '
+                                            'atual de uma página de arquivo pública do Commons ou da Wikipedia, '
+                                            'não revisões antigas.</li><li><a href="/imgur-downloader/">Imgur</a> '
+                                            '— imagens, álbuns e vídeos públicos.</li><li><a '
+                                            'href="/flickr-downloader/">Flickr</a> — fotos públicas, inclusive '
+                                            'links curtos flic.kr.</li></ul>'],
+                                           ['O que nenhum plano consegue acrescentar',
+                                            'O site não faz login, então posts privados, vídeos só para membros e '
+                                            'Stories ficam fora de alcance. Outros links públicos ainda podem '
+                                            'funcionar quando o downloader consegue lê-los, mas a lista acima é o '
+                                            'que testamos e documentamos. Baixe só o que você tem o direito de '
+                                            'guardar.',
+                                            '<a href="/bulk-download-guide/">Guia de download em lote</a> · <a '
+                                            'href="/limits/">limites</a> · <a href="/how-to/youtube/">guias por '
+                                            'site</a>']],
+                              'faq': [('Posso misturar as doze redes numa lista?',
+                                       'Sim. Até 33 links na página gratuita, de qualquer mistura dos sites '
+                                       'documentados, num ZIP.'),
+                                      ('Um link de playlist, board ou perfil baixa tudo?',
+                                       'Não. Só o arquivo daquele endereço é salvo. Copie cada post ou arquivo que '
+                                       'você quiser.'),
+                                      ('Stories são suportados?',
+                                       'Não. O site não faz login, então Stories, Highlights e posts privados são '
+                                       'pulados.')]},
+        '/compare-downloaders/': {'title': 'Download em lote versus um único link',
+                                  'desc': 'Como este downloader de várias redes difere das ferramentas de um link '
+                                          'só ou só de TikTok: 33 links, redes misturadas e um ZIP.',
+                                  'h1': 'Em lote e em várias redes, versus um link de cada vez',
+                                  'lead': 'Muitos downloaders conhecidos pegam um único link de uma única rede. '
+                                          'Este site foi feito para uma lista: até 33 links públicos, de várias '
+                                          'redes sociais, salvos num ZIP.',
+                                  'crumb': 'Comparar downloaders',
+                                  'tool': True,
+                                  'howto': [('Cole uma lista, não um link só',
+                                             'Adicione links públicos de um ou mais sites suportados, até 33 na '
+                                             'página gratuita.'),
+                                            ('Baixe um ZIP',
+                                             'Toque em Baixar. Redes misturadas ainda entram num único arquivo.')],
+                                  'sections': [['Para que este site serve',
+                                                'Se você costuma guardar muitos vídeos ou fotos públicos — uma '
+                                                'pasta de Reels, uma mistura de TikToks e cortes do YouTube, um '
+                                                'conjunto de arquivos do Reddit ou do Flickr —, uma ferramenta de '
+                                                'um link só faz você repetir os mesmos passos de colar e esperar '
+                                                'em cada endereço. Aqui você monta a lista uma vez. Redes '
+                                                'misturadas são permitidas. As linhas com erro são informadas; o '
+                                                'resto termina do mesmo jeito.'],
+                                               ['O que um site só de TikTok faz bem',
+                                                'Um downloader só de TikTok pode ser uma boa escolha quando você '
+                                                'tem exatamente um endereço do TikTok e só se importa com essa '
+                                                'rede. Este site também salva vídeos públicos do TikTok (e pode '
+                                                'pegar muitos de uma vez), mas não se limita ao TikTok. Se você '
+                                                'precisa de Instagram, YouTube, Facebook, X ou uma mistura no '
+                                                'mesmo trabalho, uma página só de TikTok não faz esse trabalho.'],
+                                               ['Limites com honestidade',
+                                                'Este site não faz login, então não consegue salvar posts '
+                                                'privados, Stories nem vídeos do YouTube com restrição de idade '
+                                                'que pedem uma conta Google. Alguns sites de um link só podem '
+                                                'parecer capazes de abrir um post protegido se usam contas '
+                                                'próprias; aqui não fazemos isso. O Dailymotion costuma oferecer '
+                                                'só 288p sem login. A qualidade gratuita para em 720p e cerca de '
+                                                '10 minutos. Essas restrições estão em <a '
+                                                'href="/limits/">limites</a> e em <a '
+                                                'href="/troubleshooting/">erros de download</a>.'],
+                                               ['Anúncios e extensões',
+                                                'Os anúncios estão desligados no momento em todas as páginas. Não '
+                                                'há redirecionamento ao carregar nem um intersticial em tela '
+                                                'cheia. Você não instala extensão no navegador. O ZIP é montado no '
+                                                'seu navegador.',
+                                                'Abra o <a href="/">downloader em lote</a>, leia o <a '
+                                                'href="/bulk-download-guide/">guia</a> ou vá a uma página de rede '
+                                                'como <a href="/tiktok-downloader/">TikTok</a>, <a '
+                                                'href="/instagram-downloader/">Instagram</a> ou <a '
+                                                'href="/youtube-downloader/">YouTube</a>.']],
+                                  'faq': [('Isto é só para TikTok?',
+                                           'Não. O TikTok é uma das doze redes documentadas, e você pode '
+                                           'misturá-las no mesmo lote.'),
+                                          ('Quantos links posso colar?',
+                                           '33 na página gratuita, 100 com Premium, num ZIP.'),
+                                          ('Vocês afirmam ser mais rápidos que qualquer outro site?',
+                                           'Não. A velocidade depende da rede de origem e do arquivo. A diferença '
+                                           'que documentamos é a lista: muitos links, várias redes, um ZIP.')]}},
+ 'fr': {'/troubleshooting/': {'title': 'Corriger les erreurs de téléchargement par lots',
+                              'desc': 'Que faire si un lien échoue : publications privées, limites de durée, '
+                                      'blocages, lignes en échec et le ZIP. Propre à ce site.',
+                              'h1': 'Corriger les erreurs de téléchargement par lots',
+                              'lead': 'Quand un lien de la liste échoue, les autres doivent quand même se '
+                                      'terminer. La raison figure sur cette ligne et dans failures.txt, à '
+                                      'l’intérieur du ZIP. Cette page reprend les messages que ce site affiche '
+                                      'réellement.',
+                              'crumb': 'Erreurs de téléchargement',
+                              'tool': True,
+                              'howto': [('Collez les liens publics',
+                                         'Ajoutez ou collez les adresses en échec, ou une nouvelle liste, jusqu’à '
+                                         '33 sur la page gratuite.'),
+                                        ('Téléchargez à nouveau',
+                                         'Appuyez sur Télécharger et laissez l’onglet ouvert. Si vous avez déjà la '
+                                         'plupart des fichiers, réessayez seulement les lignes en échec.'),
+                                        ('Lisez la ligne et failures.txt',
+                                         'La raison est sur cette ligne et dans failures.txt, à l’intérieur du '
+                                         'ZIP.')],
+                              'sections': [['Lisez la ligne, pas seulement le ZIP',
+                                            'Chaque lien a son propre état. Une ligne en échec n’annule pas le '
+                                            'lot. Quand le ZIP est prêt, failures.txt liste les adresses qui n’ont '
+                                            'pas fonctionné. Réessayez uniquement ces liens, ou attendez si le '
+                                            'site limite les téléchargements.'],
+                                           ['Publications privées, avec connexion ou à restriction d’âge',
+                                            'Ce site ne se connecte jamais à YouTube, Instagram, TikTok ni aux '
+                                            'autres réseaux. Si une publication est privée, réservée aux amis, aux '
+                                            'membres, ou visible seulement après une connexion, elle ne peut pas '
+                                            'être enregistrée. Les vidéos YouTube à restriction d’âge qui '
+                                            'demandent un compte Google sont ignorées pour la même raison. Les '
+                                            'Stories et les Highlights ne sont pas pris en charge. Utilisez un '
+                                            'lien public qui s’ouvre dans une fenêtre de navigation privée, sans '
+                                            'compte.'],
+                                           ['Durée, qualité et limite horaire',
+                                            'Sur la page gratuite, une vidéo de plus d’environ 10 minutes est '
+                                            'refusée, et la qualité s’arrête à 720p (720×1280 pour un Short '
+                                            'vertical). Un lot s’arrête à 33 liens. Depuis une même adresse, vous '
+                                            'pouvez lancer environ 120 liens par heure. Premium permet environ 60 '
+                                            'minutes, la 1080p et 100 liens à la fois, avec 500 liens par mois '
+                                            'civil (UTC) pour le compte connecté. Après ce plafond mensuel, vous '
+                                            'pouvez encore télécharger, aux limites gratuites, jusqu’au changement '
+                                            'de mois.'],
+                                           ['« Le site limite les téléchargements en ce moment »',
+                                            'Instagram, et parfois d’autres sites, ralentissent ou bloquent les '
+                                            'adresses de centres de données. Attendez quelques minutes et '
+                                            'réessayez seulement les lignes en échec. Ne renvoyez pas toute la '
+                                            'liste encore et encore, sinon vous atteindrez aussi le plafond '
+                                            'horaire.'],
+                                           ['« Rien à télécharger n’a été trouvé dans cette publication »',
+                                            'La publication peut n’avoir aucun fichier public, le site peut avoir '
+                                            'changé la page, ou un court incident YouTube peut s’être produit. '
+                                            'Réessayez ce seul lien. S’il échoue encore, le fichier n’est pas '
+                                            'disponible pour un visiteur non connecté.'],
+                                           ['Le ZIP n’apparaît pas',
+                                            'Laissez l’onglet ouvert jusqu’à ce que le navigateur enregistre le '
+                                            'fichier. Sur un ordinateur, il arrive en général dans '
+                                            'Téléchargements. Sur iPhone, cherchez dans Fichiers. Si le ZIP n’a '
+                                            'pas pu être créé, la page l’indique ; appuyez à nouveau sur '
+                                            'Télécharger. Les fichiers que le serveur a dû conserver sont '
+                                            'supprimés environ une heure après que le ZIP est prêt : '
+                                            'enregistrez-le avant.',
+                                            'Plus de détail : <a href="/limits/">limites</a>, <a '
+                                            'href="/how-to/youtube/">YouTube</a>, <a '
+                                            'href="/how-to/instagram/">Instagram</a>, <a '
+                                            'href="/how-to/tiktok/">TikTok</a>, <a href="/faq/">questions '
+                                            'fréquentes</a>.']],
+                              'faq': [('Pourquoi seuls certains liens ont échoué ?',
+                                       'Chaque lien est traité à part. Les publications privées, trop longues ou '
+                                       'bloquées échouent ; le reste entre dans le ZIP.'),
+                                      ('Puis-je télécharger des Stories Instagram ?',
+                                       'Non. Le site ne se connecte pas, donc les Stories et les Highlights sont '
+                                       'ignorés.'),
+                                      ('Dailymotion semble de mauvaise qualité',
+                                       'Sans connexion Dailymotion, le fichier public est souvent en 288p. C’est '
+                                       'une limite de ce réseau, pas un réglage manquant de Premium.'),
+                                      ('À qui demander un remboursement ?',
+                                       'Voir la <a href="/refund/">politique de remboursement</a>. Le prestataire '
+                                       'de paiement indiqué sur le reçu traite les remboursements.')]},
+        '/limits/': {'title': 'Limites gratuites et Premium de ce site',
+                     'desc': 'Limites réelles : 33 ou 100 liens, 720p ou 1080p, 10 ou 60 minutes, 120 liens par '
+                             'heure et 500 par mois sur le compte connecté.',
+                     'h1': 'Limites de téléchargement sur ce site',
+                     'lead': 'Voici les limites que le serveur applique réellement. Elles valent pour tous les '
+                             'réseaux pris en charge, y compris une liste mélangée.',
+                     'crumb': 'Limites',
+                     'tool': True,
+                     'howto': [('Collez les liens',
+                                'Ajoutez jusqu’à 33 liens publics sur la page gratuite, ou 100 avec Premium.'),
+                               ('Vérifiez les limites',
+                                'Une vidéo trop longue ou trop lourde est refusée ; les autres lignes se terminent '
+                                'quand même.'),
+                               ('Téléchargez un ZIP', 'Appuyez sur Télécharger et laissez l’onglet ouvert.')],
+                     'sections': [['Gratuit, sans compte',
+                                   '<ul><li>Jusqu’à 33 liens dans un lot.</li><li>Vidéo jusqu’en 720p. Pour une '
+                                   'vidéo verticale, comme un Short YouTube, cela signifie jusqu’à 720×1280 (le '
+                                   'plafond porte sur le petit côté).</li><li>Environ 10 minutes par vidéo (600 '
+                                   'secondes).</li><li>Environ 120 liens par heure depuis une adresse.</li><li>Les '
+                                   'photos et les diapositives d’un carrousel sont enregistrées comme images en '
+                                   'mode Auto.</li><li>Pas de connexion à Instagram, YouTube ni aux autres sites, '
+                                   'donc les publications privées et les Stories sont ignorées.</li></ul>'],
+                                  ['Premium',
+                                   'Premium coûte 28 $ par mois ou 120 $ par an. Il permet 100 liens à la fois, la '
+                                   'vidéo jusqu’en 1080p, et environ 60 minutes (3600 secondes) par vidéo. Votre '
+                                   'lot passe avant les lots gratuits. Les formules mensuelle et annuelle incluent '
+                                   '500 liens par mois civil, comptés en UTC pour le compte connecté. Après ce '
+                                   'plafond, les téléchargements continuent aux limites gratuites jusqu’au '
+                                   'changement de mois. Les publicités sont actuellement désactivées pour tous les '
+                                   'visiteurs, y compris sur la page gratuite.'],
+                                  ['Ce qui n’est pas une limite du forfait',
+                                   'Un site peut encore refuser une demande publique : limitation d’Instagram, '
+                                   'publication supprimée, blocage régional, ou fichier Dailymotion qui, sans '
+                                   'connexion, n’est qu’en 288p. Premium n’élève pas ces barrières. Les vidéos '
+                                   'YouTube à restriction d’âge qui exigent un compte Google restent indisponibles '
+                                   'sur les deux formules.',
+                                   'Voir <a href="/pricing/">les tarifs</a>, <a href="/troubleshooting/">les '
+                                   'erreurs de téléchargement</a> et la <a href="/faq/">FAQ</a>.']],
+                     'faq': [('Les 500 liens mensuels s’appliquent-ils sans connexion ?',
+                              'Le plafond de 500 est compté sur le compte connecté. Un visiteur non connecté est '
+                              'limité par le lot de 33 et par le plafond d’environ 120 liens par heure.'),
+                             ('720p suffit-il pour les Shorts ?',
+                              'Un Short est vertical. Jusqu’en 720p sur ce site, cela signifie jusqu’à 720×1280 '
+                              'sur la page gratuite, pas un carré en 360p.'),
+                             ('Premium débloque-t-il les publications privées ?',
+                              'Non. Aucune formule ne se connecte aux réseaux sociaux.')]},
+        '/faq/': {'title': 'Questions fréquentes | Bulk Media Downloader',
+                  'desc': 'Réponses sur les sites pris en charge, les limites gratuites, Premium à 28 $ par mois '
+                          'ou 120 $ par an, et le plafond de 500 liens par mois.',
+                  'h1': 'Questions fréquentes',
+                  'lead': 'Réponses courtes sur le téléchargeur par lots. Le cadre ci-dessous est le même outil '
+                          'que sur la page d’accueil : ajoutez jusqu’à 33 liens publics et enregistrez un ZIP.',
+                  'crumb': 'Questions fréquentes',
+                  'tool': True,
+                  'howto': [('Collez les liens',
+                             'Ajoutez des liens publics YouTube, Instagram, TikTok ou d’autres réseaux pris en '
+                             'charge, jusqu’à 33 sur la page gratuite.'),
+                            ('Choisissez un format',
+                             'Laissez Auto pour une liste mélangée, ou choisissez MP4 ou MP3.'),
+                            ('Téléchargez un ZIP',
+                             'Appuyez sur Télécharger et laissez l’onglet ouvert jusqu’à ce que le navigateur '
+                             'enregistre le ZIP.')],
+                  'sections': [['Guides par réseau',
+                                '<ul><li><a href="/how-to/youtube/">Comment télécharger plusieurs vidéos YouTube à '
+                                'la fois</a></li><li><a href="/how-to/instagram/">Comment télécharger plusieurs '
+                                'vidéos et photos Instagram à la fois</a></li><li><a '
+                                'href="/how-to/tiktok/">Comment télécharger plusieurs vidéos TikTok à la '
+                                'fois</a></li><li><a href="/how-to/facebook/">Comment télécharger plusieurs vidéos '
+                                'Facebook à la fois</a></li><li><a href="/how-to/x/">Comment télécharger plusieurs '
+                                'vidéos X à la fois</a></li><li><a href="/how-to/pinterest/">Comment télécharger '
+                                'plusieurs épingles Pinterest à la fois</a></li><li><a '
+                                'href="/how-to/reddit/">Comment télécharger plusieurs vidéos Reddit à la '
+                                'fois</a></li><li><a href="/how-to/vimeo/">Comment télécharger plusieurs vidéos '
+                                'Vimeo à la fois</a></li><li><a href="/how-to/dailymotion/">Comment télécharger '
+                                'plusieurs vidéos Dailymotion à la fois</a></li><li><a '
+                                'href="/how-to/imgur/">Comment télécharger plusieurs fichiers Imgur à la '
+                                'fois</a></li><li><a href="/how-to/flickr/">Comment télécharger plusieurs photos '
+                                'Flickr à la fois</a></li><li><a href="/how-to/wikimedia/">Comment télécharger '
+                                'plusieurs fichiers Wikimedia à la fois</a></li></ul>',
+                                'Les tarifs et le nombre mensuel de liens figurent aussi sur la <a '
+                                'href="/pricing/">page des tarifs</a>.']],
+                  'faq': [('Que fait Bulk Media Downloader ?',
+                           'C’est un site qui télécharge une liste de liens publics sous forme d’un ZIP dans votre '
+                           'navigateur. Collez les liens, appuyez sur Télécharger et enregistrez les fichiers qui '
+                           'ont fonctionné.'),
+                          ('Quels sites puis-je utiliser ?',
+                           'YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion, '
+                           'Wikimedia, Imgur et Flickr. D’autres liens publics sont acceptés lorsque le '
+                           'téléchargeur peut les lire.'),
+                          ('Est-ce gratuit ?',
+                           'Oui. La page gratuite permet 33 liens à la fois, la vidéo jusqu’en 720p, et environ 10 '
+                           'minutes par vidéo. Les photos sont enregistrées comme images lorsque le site les '
+                           'fournit.'),
+                          ('Combien coûte Premium ?',
+                           'Premium coûte 28 $ par mois ou 120 $ par an. Douze mois à 28 $ feraient 336 $, donc la '
+                           'formule annuelle est à 120 $.'),
+                          ('Combien de liens Premium inclut-il ?',
+                           'La formule mensuelle et la formule annuelle incluent 500 liens par mois civil, comptés '
+                           'en UTC pour le compte connecté.'),
+                          ('Que se passe-t-il après 500 liens ?',
+                           'Les téléchargements continuent. Jusqu’au changement de mois, le lot utilise les '
+                           'limites gratuites (33 liens à la fois, 720p, environ 10 minutes). Les publicités sont '
+                           'actuellement désactivées pour tous les visiteurs.'),
+                          ('Faut-il un logiciel à part ?',
+                           'Non. Ouvrez le téléchargeur dans le navigateur du téléphone ou de l’ordinateur.'),
+                          ('Puis-je télécharger des publications privées ?',
+                           'Non. Le site ne se connecte pas. Les Stories et les publications visibles seulement '
+                           'après une connexion sont ignorées.'),
+                          ('Que puis-je télécharger ?',
+                           'Uniquement le contenu que vous avez créé ou que vous avez le droit d’enregistrer. Vous '
+                           'êtes responsable de ce que vous téléchargez.'),
+                          ('Où le ZIP est-il enregistré ?',
+                           'Votre navigateur l’enregistre, en général dans Téléchargements. Sur iPhone, il s’ouvre '
+                           'via Fichiers.')]},
+        '/bulk-download-guide/': {'title': 'Comment télécharger plusieurs vidéos à la fois',
+                                  'desc': 'Comment télécharger plusieurs vidéos à la fois depuis YouTube, '
+                                          'Instagram, TikTok et d’autres : jusqu’à 33 liens, plusieurs réseaux, un '
+                                          'ZIP.',
+                                  'h1': 'Comment télécharger plusieurs vidéos à la fois',
+                                  'lead': 'Ce site est un téléchargeur par lots pour plusieurs réseaux sociaux, '
+                                          'pas un outil à un lien et pas une page réservée à TikTok. Collez '
+                                          'jusqu’à 33 liens publics, mélangez les réseaux et enregistrez un ZIP.',
+                                  'crumb': 'Guide de téléchargement par lots',
+                                  'tool': True,
+                                  'howto': [('Copiez des liens publics',
+                                             'Utilisez Partager puis Copier le lien, ou la barre d’adresse, sur '
+                                             'chaque site.'),
+                                            ('Constituez la liste',
+                                             'Ajoutez jusqu’à 33 liens, d’un seul réseau ou de plusieurs, dans '
+                                             'n’importe quel ordre.'),
+                                            ('Téléchargez un ZIP',
+                                             'Appuyez sur Télécharger. Les fichiers réussis et failures.txt vont '
+                                             'dans un seul ZIP.')],
+                                  'sections': [['Pourquoi une liste vaut mieux qu’un lien à la fois',
+                                                'La plupart des téléchargeurs, y compris des sites connus réservés '
+                                                'à TikTok, prennent une seule adresse et vous remettent un seul '
+                                                'fichier. Si vous avez vingt Reels, vingt TikTok et quelques '
+                                                'vidéos YouTube, vous répéteriez les mêmes gestes des dizaines de '
+                                                'fois. Ici, le travail c’est la liste : ajoutez chaque lien, ou '
+                                                'collez un bloc dans un champ, et appuyez une fois sur '
+                                                'Télécharger.'],
+                                               ['Mélangez les réseaux dans le même ZIP',
+                                                'Un lot peut inclure YouTube (vidéos et Shorts), Instagram (Reels, '
+                                                'vidéos, photos, carrousels), TikTok (vidéos et diaporamas photo), '
+                                                'Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion, Wikimedia, '
+                                                'Imgur et Flickr. Auto garde les vidéos en MP4 et les photos comme '
+                                                'images. Un ZIP arrive dans votre navigateur ; les adresses en '
+                                                'échec sont listées dans failures.txt.'],
+                                               ['Étapes',
+                                                '<ol><li>Sur chaque site, ouvrez la publication publique et copiez '
+                                                'le lien (Partager puis Copier le lien, ou la barre '
+                                                'd’adresse).</li><li>Collez le premier lien. Appuyez sur Ajouter '
+                                                'un lien pour le suivant, ou collez plusieurs liens d’un coup pour '
+                                                'qu’ils se séparent en lignes. La page gratuite accepte 33 '
+                                                'lignes.</li><li>Laissez Auto, sauf si vous voulez uniquement du '
+                                                'MP4 ou uniquement du MP3.</li><li>Appuyez sur Télécharger et '
+                                                'laissez l’onglet ouvert jusqu’à ce que le navigateur enregistre '
+                                                'le ZIP.</li></ol>'],
+                                               ['Limites à prévoir',
+                                                'Gratuit : 720p, environ 10 minutes par vidéo, 33 liens, environ '
+                                                '120 liens par heure depuis une adresse. Premium (28 $ par mois ou '
+                                                '120 $ par an) : 1080p, environ 60 minutes, 100 liens à la fois, '
+                                                '500 liens par mois civil pour le compte connecté. Les '
+                                                'publications privées, les Stories et les vidéos qui exigent une '
+                                                'connexion sont ignorées sur les deux formules.',
+                                                'Guides par site : <a href="/how-to/youtube/">YouTube</a>, <a '
+                                                'href="/how-to/instagram/">Instagram</a>, <a '
+                                                'href="/how-to/tiktok/">TikTok</a>, <a '
+                                                'href="/how-to/facebook/">Facebook</a>, <a '
+                                                'href="/how-to/x/">X</a>. Aussi <a href="/supported-sites/">les '
+                                                'sites pris en charge</a> et <a href="/compare-downloaders/">la '
+                                                'comparaison avec les outils à un seul lien</a>.']],
+                                  'faq': [('Puis-je mélanger Instagram et YouTube dans le même travail ?',
+                                           'Oui. C’est la principale différence avec un téléchargeur limité à un '
+                                           'réseau ou à un seul lien.'),
+                                          ('Que contient le ZIP ?',
+                                           'Les fichiers qui ont fonctionné, nommés pour les distinguer, et '
+                                           'failures.txt pour les lignes en échec.'),
+                                          ('Faut-il une extension ?',
+                                           'Non. Le cadre de cette page est le téléchargeur.')]},
+        '/supported-sites/': {'title': 'Sites pris en charge pour le téléchargement par lots',
+                              'desc': 'Sites de ce téléchargeur : YouTube, Instagram, TikTok, Facebook, X, '
+                                      'Pinterest, Reddit, Vimeo, Dailymotion, Wikimedia, Imgur et Flickr.',
+                              'h1': 'Sites pris en charge pour le téléchargement par lots',
+                              'lead': 'Chaque site ci-dessous peut partager une même liste, jusqu’à 33 liens sur '
+                                      'la page gratuite, et aboutir dans un ZIP. C’est un téléchargeur par lots '
+                                      'multi-réseaux, pas une page réservée à TikTok.',
+                              'crumb': 'Sites pris en charge',
+                              'tool': True,
+                              'howto': [('Copiez un lien public',
+                                         'Utilisez un lien de n’importe quel site de la liste de cette page.'),
+                                        ('Collez jusqu’à 33 liens',
+                                         'Vous pouvez mélanger les réseaux dans un même lot.'),
+                                        ('Téléchargez un ZIP', 'Appuyez sur Télécharger dans le cadre ci-dessus.')],
+                              'sections': [['Réseaux vidéo et photo',
+                                            '<ul><li><a href="/youtube-downloader/">YouTube</a> — vidéos et Shorts '
+                                            'publics en MP4, ou en MP3. Un lien de playlist enregistre cette '
+                                            'vidéo, pas toute la liste. Les vidéos à restriction d’âge qui exigent '
+                                            'une connexion sont ignorées.</li><li><a '
+                                            'href="/instagram-downloader/">Instagram</a> — Reels, vidéos, photos '
+                                            'et diapositives de carrousel publics. Pas de Stories, de Highlights '
+                                            'ni de comptes privés.</li><li><a '
+                                            'href="/tiktok-downloader/">TikTok</a> — vidéos publiques, en général '
+                                            'sans filigrane lorsque TikTok sert ce fichier, et diaporamas photo. '
+                                            'Pas de Stories.</li><li><a href="/facebook-downloader/">Facebook</a> '
+                                            '— vidéos publiques (un seul fichier, HD s’il existe) et photos '
+                                            'publiques.</li><li><a href="/twitter-downloader/">X (Twitter)</a> — '
+                                            'vidéos et images publiques.</li><li><a '
+                                            'href="/pinterest-downloader/">Pinterest</a> — épingles publiques : '
+                                            'image, diapositives de carrousel ou vidéo.</li><li><a '
+                                            'href="/reddit-downloader/">Reddit</a> — vidéos, images et galeries '
+                                            'publiques, sans connexion Reddit.</li><li><a '
+                                            'href="/vimeo-downloader/">Vimeo</a> — vidéos publiques en MP4 ou MP3. '
+                                            'Les vidéos Vimeo qui exigent une connexion sont ignorées.</li><li><a '
+                                            'href="/dailymotion-downloader/">Dailymotion</a> — vidéos publiques. '
+                                            'Sans connexion Dailymotion, le fichier public est souvent seulement '
+                                            'en 288p.</li></ul>'],
+                                           ['Bibliothèques d’images',
+                                            '<ul><li><a href="/wikimedia-downloader/">Wikimedia</a> — le fichier '
+                                            'actuel d’une page de fichier publique de Commons ou de Wikipédia, pas '
+                                            'les anciennes révisions.</li><li><a '
+                                            'href="/imgur-downloader/">Imgur</a> — images, albums et vidéos '
+                                            'publics.</li><li><a href="/flickr-downloader/">Flickr</a> — photos '
+                                            'publiques, y compris les liens courts flic.kr.</li></ul>'],
+                                           ['Ce qu’aucune formule ne peut ajouter',
+                                            'Le site ne se connecte pas, donc les publications privées, les vidéos '
+                                            'réservées aux membres et les Stories restent hors de portée. D’autres '
+                                            'liens publics peuvent encore fonctionner si le téléchargeur peut les '
+                                            'lire, mais la liste ci-dessus est ce que nous testons et documentons. '
+                                            'Ne téléchargez que ce que vous avez le droit d’enregistrer.',
+                                            '<a href="/bulk-download-guide/">Guide de téléchargement par lots</a> '
+                                            '· <a href="/limits/">limites</a> · <a href="/how-to/youtube/">guides '
+                                            'par site</a>']],
+                              'faq': [('Puis-je mélanger les douze réseaux dans une liste ?',
+                                       'Oui. Jusqu’à 33 liens sur la page gratuite, de n’importe quel mélange des '
+                                       'sites documentés, dans un ZIP.'),
+                                      ['Un lien de playlist, de tableau ou de profil télécharge-t-il tout ?',
+                                       'Non. Seul le fichier de cette adresse est enregistré. Copiez chaque '
+                                       'publication ou fichier voulu.'],
+                                      ('Les Stories sont-elles prises en charge ?',
+                                       'Non. Le site ne se connecte pas, donc les Stories, les Highlights et les '
+                                       'publications privées sont ignorés.')]},
+        '/compare-downloaders/': {'title': 'Téléchargement par lots ou lien unique',
+                                  'desc': 'Ce qui distingue ce téléchargeur multi-réseaux des outils à un lien ou '
+                                          'réservés à TikTok : 33 liens, réseaux mélangés, un ZIP.',
+                                  'h1': 'Par lots et multi-réseaux, face à un lien à la fois',
+                                  'lead': 'Beaucoup de téléchargeurs connus prennent un seul lien d’un seul '
+                                          'réseau. Ce site est conçu pour une liste : jusqu’à 33 liens publics, '
+                                          'issus de plusieurs réseaux sociaux, enregistrés dans un ZIP.',
+                                  'crumb': 'Comparer les téléchargeurs',
+                                  'tool': True,
+                                  'howto': [('Collez une liste, pas un seul lien',
+                                             'Ajoutez des liens publics d’un ou plusieurs sites pris en charge, '
+                                             'jusqu’à 33 sur la page gratuite.'),
+                                            ('Téléchargez un ZIP',
+                                             'Appuyez sur Télécharger. Les réseaux mélangés aboutissent quand même '
+                                             'dans une seule archive.')],
+                                  'sections': [['À quoi sert ce site',
+                                                'Si vous enregistrez souvent beaucoup de vidéos ou de photos '
+                                                'publiques — un dossier de Reels, un mélange de TikTok et '
+                                                'd’extraits YouTube, un ensemble de fichiers Reddit ou Flickr —, '
+                                                'un outil à un seul lien vous fait répéter les mêmes gestes de '
+                                                'collage et d’attente pour chaque adresse. Ici, vous constituez la '
+                                                'liste une fois. Les réseaux mélangés sont autorisés. Les lignes '
+                                                'en échec sont signalées ; le reste se termine quand même.'],
+                                               ['Ce qu’un site réservé à TikTok fait bien',
+                                                'Un téléchargeur réservé à TikTok peut convenir quand vous avez '
+                                                'exactement une adresse TikTok et que seul ce réseau vous '
+                                                'intéresse. Ce site enregistre aussi les vidéos TikTok publiques '
+                                                '(et peut en prendre plusieurs à la fois), mais il ne se limite '
+                                                'pas à TikTok. Si vous avez besoin d’Instagram, de YouTube, de '
+                                                'Facebook, de X ou d’un mélange dans le même travail, une page '
+                                                'réservée à TikTok ne fera pas ce travail.'],
+                                               ['Des limites franches',
+                                                'Ce site ne se connecte pas, il ne peut donc pas enregistrer les '
+                                                'publications privées, les Stories, ni les vidéos YouTube à '
+                                                'restriction d’âge qui exigent un compte Google. Certains sites à '
+                                                'un lien peuvent sembler ouvrir une publication protégée s’ils '
+                                                'utilisent leurs propres comptes ; nous ne le faisons pas ici. '
+                                                'Dailymotion fournit souvent seulement de la 288p sans connexion. '
+                                                'La qualité gratuite s’arrête à 720p et environ 10 minutes. Ces '
+                                                'contraintes sont documentées dans <a href="/limits/">limites</a> '
+                                                'et <a href="/troubleshooting/">erreurs de téléchargement</a>.'],
+                                               ['Publicités et extensions',
+                                                'Les publicités sont actuellement désactivées sur toutes les '
+                                                'pages. Il n’y a pas de redirection au chargement ni '
+                                                'd’interstitiel plein écran. Vous n’installez pas d’extension de '
+                                                'navigateur. Le ZIP est créé dans votre navigateur.',
+                                                'Ouvrez le <a href="/">téléchargeur par lots</a>, lisez le <a '
+                                                'href="/bulk-download-guide/">guide</a>, ou allez sur une page '
+                                                'réseau comme <a href="/tiktok-downloader/">TikTok</a>, <a '
+                                                'href="/instagram-downloader/">Instagram</a> ou <a '
+                                                'href="/youtube-downloader/">YouTube</a>.']],
+                                  'faq': [('Est-ce uniquement pour TikTok ?',
+                                           'Non. TikTok est l’un des douze sites documentés, et vous pouvez les '
+                                           'mélanger dans un même lot.'),
+                                          ('Combien de liens puis-je coller ?',
+                                           '33 sur la page gratuite, 100 avec Premium, dans un ZIP.'),
+                                          ('Affirmez-vous être plus rapides que tous les autres sites ?',
+                                           'Non. La vitesse dépend du site source et du fichier. La différence que '
+                                           'nous documentons, c’est la liste : beaucoup de liens, plusieurs '
+                                           'réseaux, un ZIP.')]}},
+ 'de': {'/troubleshooting/': {'title': 'Fehler bei Sammeldownloads beheben',
+                              'desc': 'Was tun, wenn ein Link scheitert: private Beiträge, Längenlimits, Sperren, '
+                                      'fehlgeschlagene Zeilen und die ZIP. Genau für diese Seite.',
+                              'h1': 'Fehler bei Sammeldownloads beheben',
+                              'lead': 'Wenn ein Link in der Liste scheitert, sollen die anderen trotzdem fertig '
+                                      'werden. Der Grund steht in dieser Zeile und in failures.txt in der ZIP. '
+                                      'Diese Seite nennt die Meldungen, die diese Website wirklich zeigt.',
+                              'crumb': 'Download-Fehler',
+                              'tool': True,
+                              'howto': [('Öffentliche Links einfügen',
+                                         'Fügen Sie die gescheiterten Adressen oder eine neue Liste ein, bis zu 33 '
+                                         'auf der kostenlosen Seite.'),
+                                        ('Erneut herunterladen',
+                                         'Tippen Sie auf Herunterladen und lassen Sie den Tab offen. Wenn die '
+                                         'meisten Dateien schon da sind, versuchen Sie nur die fehlgeschlagenen '
+                                         'Zeilen erneut.'),
+                                        ('Zeile und failures.txt lesen',
+                                         'Der Grund steht in dieser Zeile und in failures.txt in der ZIP.')],
+                              'sections': [['Die Zeile lesen, nicht nur die ZIP',
+                                            'Jeder Link hat seinen eigenen Status. Eine fehlgeschlagene Zeile '
+                                            'bricht den Auftrag nicht ab. Wenn die ZIP fertig ist, listet '
+                                            'failures.txt die Adressen, die nicht funktioniert haben. Versuchen '
+                                            'Sie nur diese Links erneut, oder warten Sie, wenn die Seite Downloads '
+                                            'drosselt.'],
+                                           ['Private, anmeldepflichtige oder altersbeschränkte Beiträge',
+                                            'Diese Seite meldet sich nie bei YouTube, Instagram, TikTok oder den '
+                                            'anderen Netzen an. Ist ein Beitrag privat, nur für Freunde, nur für '
+                                            'Mitglieder oder erst nach einer Anmeldung sichtbar, kann er nicht '
+                                            'gespeichert werden. Altersbeschränkte YouTube-Videos, die ein '
+                                            'Google-Konto verlangen, werden aus demselben Grund übersprungen. '
+                                            'Stories und Highlights werden nicht unterstützt. Nutzen Sie einen '
+                                            'öffentlichen Link, der in einem privaten Browserfenster ohne Konto '
+                                            'öffnet.'],
+                                           ['Länge, Qualität und Stundenlimit',
+                                            'Auf der kostenlosen Seite wird ein Video länger als etwa 10 Minuten '
+                                            'abgelehnt, und die Qualität endet bei 720p (720×1280 bei einem '
+                                            'Hochformat-Short). Ein Auftrag endet bei 33 Links. Von einer Adresse '
+                                            'aus können Sie etwa 120 Links pro Stunde starten. Premium erlaubt '
+                                            'etwa 60 Minuten, 1080p und 100 Links auf einmal, mit 500 Links je '
+                                            'Kalendermonat (UTC) für das angemeldete Konto. Nach dieser '
+                                            'Monatskappe können Sie weiterladen, zu den kostenlosen Limits, bis '
+                                            'der Monat neu beginnt.'],
+                                           ['„Die Seite begrenzt Downloads gerade“',
+                                            'Instagram und manchmal andere Seiten verlangsamen oder sperren '
+                                            'Rechenzentrumsadressen. Warten Sie ein paar Minuten und versuchen Sie '
+                                            'nur die fehlgeschlagenen Zeilen erneut. Senden Sie nicht immer wieder '
+                                            'die ganze Liste, sonst erreichen Sie auch die Stundenkappe.'],
+                                           ['„In diesem Beitrag wurde nichts zum Download gefunden“',
+                                            'Der Beitrag hat vielleicht keine öffentliche Datei, die Seite hat '
+                                            'sich geändert, oder es gab eine kurze YouTube-Störung. Versuchen Sie '
+                                            'nur diesen Link erneut. Scheitert er weiter, ist die Datei für einen '
+                                            'nicht angemeldeten Besucher nicht erreichbar.'],
+                                           ['Die ZIP erscheint nicht',
+                                            'Lassen Sie den Tab offen, bis der Browser die Datei speichert. Am '
+                                            'Computer landet sie meist unter Downloads. Auf dem iPhone schauen Sie '
+                                            'in Dateien. Konnte die ZIP nicht erzeugt werden, sagt die Seite das; '
+                                            'tippen Sie erneut auf Herunterladen. Dateien, die der Server '
+                                            'zwischenspeichern musste, werden etwa eine Stunde nach fertiger ZIP '
+                                            'gelöscht — speichern Sie sie vorher.',
+                                            'Mehr dazu: <a href="/limits/">Limits</a>, <a '
+                                            'href="/how-to/youtube/">YouTube</a>, <a '
+                                            'href="/how-to/instagram/">Instagram</a>, <a '
+                                            'href="/how-to/tiktok/">TikTok</a>, <a href="/faq/">häufige '
+                                            'Fragen</a>.']],
+                              'faq': [('Warum sind nur einige Links gescheitert?',
+                                       'Jeder Link wird für sich behandelt. Private, zu lange oder gesperrte '
+                                       'Beiträge scheitern; der Rest landet trotzdem in der ZIP.'),
+                                      ('Kann ich Instagram-Stories herunterladen?',
+                                       'Nein. Die Seite meldet sich nicht an, deshalb werden Stories und '
+                                       'Highlights übersprungen.'),
+                                      ('Dailymotion wirkt schlecht in der Qualität',
+                                       'Ohne Dailymotion-Anmeldung ist die öffentliche Datei oft nur 288p. Das ist '
+                                       'ein Limit dieses Netzes, kein fehlender Premium-Schalter.'),
+                                      ('Wen frage ich nach einer Erstattung?',
+                                       'Siehe die <a href="/refund/">Erstattungsrichtlinie</a>. Der '
+                                       'Zahlungsanbieter auf der Quittung bearbeitet Erstattungen.')]},
+        '/limits/': {'title': 'Kostenlose und Premium-Limits dieser Seite',
+                     'desc': 'Tatsächliche Limits: 33 oder 100 Links, 720p oder 1080p, 10 oder 60 Minuten, 120 '
+                             'Links pro Stunde und 500 im Monat am Konto.',
+                     'h1': 'Download-Limits auf dieser Seite',
+                     'lead': 'Das sind die Limits, die der Server wirklich durchsetzt. Sie gelten für jedes '
+                             'unterstützte Netz, auch in einer gemischten Liste.',
+                     'crumb': 'Limits',
+                     'tool': True,
+                     'howto': [('Links einfügen',
+                                'Fügen Sie auf der kostenlosen Seite bis zu 33 öffentliche Links hinzu, oder 100 '
+                                'mit Premium.'),
+                               ('Limits prüfen',
+                                'Ein zu langes oder zu großes Video wird abgelehnt; die anderen Zeilen werden '
+                                'trotzdem fertig.'),
+                               ('Eine ZIP herunterladen',
+                                'Tippen Sie auf Herunterladen und lassen Sie den Tab offen.')],
+                     'sections': [['Kostenlos, ohne Konto',
+                                   '<ul><li>Bis zu 33 Links in einem Auftrag.</li><li>Video bis 720p. Bei einem '
+                                   'Hochformat-Video wie einem YouTube-Short heißt das bis zu 720×1280 (die Kappe '
+                                   'gilt für die kürzere Seite).</li><li>Etwa 10 Minuten pro Video (600 '
+                                   'Sekunden).</li><li>Etwa 120 Links pro Stunde von einer Adresse.</li><li>Fotos '
+                                   'und Karussell-Folien werden im Auto-Modus als Bilder '
+                                   'gespeichert.</li><li>Keine Anmeldung bei Instagram, YouTube oder den anderen '
+                                   'Seiten, deshalb werden private Beiträge und Stories übersprungen.</li></ul>'],
+                                  ['Premium',
+                                   'Premium kostet 28 $ im Monat oder 120 $ im Jahr. Es erlaubt 100 Links auf '
+                                   'einmal, Video bis 1080p und etwa 60 Minuten (3600 Sekunden) pro Video. Ihr '
+                                   'Auftrag läuft vor kostenlosen Aufträgen. Der Monats- und der Jahresplan '
+                                   'enthalten 500 Links je Kalendermonat, gezählt in UTC für das angemeldete '
+                                   'Konto. Nach dieser Kappe laufen Downloads zu den kostenlosen Limits weiter, '
+                                   'bis der Monat neu beginnt. Werbung ist derzeit für alle Besucher aus, auch auf '
+                                   'der kostenlosen Seite.'],
+                                  ['Was kein Tarif-Limit ist',
+                                   'Eine Seite kann eine öffentliche Anfrage trotzdem ablehnen: '
+                                   'Instagram-Drosselung, ein gelöschter Beitrag, eine Regionssperre oder eine '
+                                   'Dailymotion-Datei, die ohne Anmeldung nur 288p ist. Premium hebt diese Hürden '
+                                   'nicht. Altersbeschränkte YouTube-Videos, die ein Google-Konto brauchen, '
+                                   'bleiben in beiden Tarifen unerreichbar.',
+                                   'Siehe <a href="/pricing/">Preise</a>, <a '
+                                   'href="/troubleshooting/">Download-Fehler</a> und die <a href="/faq/">häufigen '
+                                   'Fragen</a>.']],
+                     'faq': [('Gelten die 500 Monatslinks ohne Anmeldung?',
+                              'Die Kappe von 500 wird am angemeldeten Konto gezählt. Ein nicht angemeldeter '
+                              'Besucher ist durch den 33-Link-Auftrag und die Kappe von etwa 120 Links pro Stunde '
+                              'begrenzt.'),
+                             ('Reicht 720p für Shorts?',
+                              'Ein Short ist hochkant. Bis 720p heißt auf dieser Seite bis zu 720×1280 auf der '
+                              'kostenlosen Seite, nicht ein 360p-Quadrat.'),
+                             ('Schaltet Premium private Beiträge frei?',
+                              'Nein. Kein Tarif meldet sich bei den sozialen Netzen an.')]},
+        '/faq/': {'title': 'Häufige Fragen | Bulk Media Downloader',
+                  'desc': 'Antworten zu unterstützten Seiten, kostenlosen Limits, Premium für 28 $ im Monat oder '
+                          '120 $ im Jahr und der Kappe von 500 Links im Monat.',
+                  'h1': 'Häufig gestellte Fragen',
+                  'lead': 'Kurze Antworten zum Sammel-Downloader. Das Feld unten ist dasselbe Werkzeug wie auf der '
+                          'Startseite: fügen Sie bis zu 33 öffentliche Links hinzu und speichern Sie eine ZIP.',
+                  'crumb': 'Häufige Fragen',
+                  'tool': True,
+                  'howto': [('Links einfügen',
+                             'Fügen Sie öffentliche YouTube-, Instagram-, TikTok- oder andere unterstützte Links '
+                             'hinzu, bis zu 33 auf der kostenlosen Seite.'),
+                            ('Ein Format wählen',
+                             'Lassen Sie Auto bei einer gemischten Liste, oder wählen Sie MP4 oder MP3.'),
+                            ('Eine ZIP herunterladen',
+                             'Tippen Sie auf Herunterladen und lassen Sie den Tab offen, bis der Browser die ZIP '
+                             'speichert.')],
+                  'sections': [['Anleitungen nach Netz',
+                                '<ul><li><a href="/how-to/youtube/">Mehrere YouTube-Videos auf einmal '
+                                'herunterladen</a></li><li><a href="/how-to/instagram/">Mehrere Instagram-Videos '
+                                'und -Fotos auf einmal herunterladen</a></li><li><a href="/how-to/tiktok/">Mehrere '
+                                'TikTok-Videos auf einmal herunterladen</a></li><li><a '
+                                'href="/how-to/facebook/">Mehrere Facebook-Videos auf einmal '
+                                'herunterladen</a></li><li><a href="/how-to/x/">Mehrere X-Videos auf einmal '
+                                'herunterladen</a></li><li><a href="/how-to/pinterest/">Mehrere Pinterest-Pins auf '
+                                'einmal herunterladen</a></li><li><a href="/how-to/reddit/">Mehrere Reddit-Videos '
+                                'auf einmal herunterladen</a></li><li><a href="/how-to/vimeo/">Mehrere '
+                                'Vimeo-Videos auf einmal herunterladen</a></li><li><a '
+                                'href="/how-to/dailymotion/">Mehrere Dailymotion-Videos auf einmal '
+                                'herunterladen</a></li><li><a href="/how-to/imgur/">Mehrere Imgur-Dateien auf '
+                                'einmal herunterladen</a></li><li><a href="/how-to/flickr/">Mehrere Flickr-Fotos '
+                                'auf einmal herunterladen</a></li><li><a href="/how-to/wikimedia/">Mehrere '
+                                'Wikimedia-Dateien auf einmal herunterladen</a></li></ul>',
+                                'Preise und die monatliche Linkzahl stehen auch auf der <a '
+                                'href="/pricing/">Preisseite</a>.']],
+                  'faq': [('Was macht Bulk Media Downloader?',
+                           'Es ist eine Website, die eine Liste öffentlicher Links als eine ZIP in Ihrem Browser '
+                           'herunterlädt. Fügen Sie die Links ein, tippen Sie auf Herunterladen und speichern Sie '
+                           'die Dateien, die funktioniert haben.'),
+                          ('Welche Seiten kann ich nutzen?',
+                           'YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion, '
+                           'Wikimedia, Imgur und Flickr. Andere öffentliche Links werden angenommen, wenn der '
+                           'Downloader sie lesen kann.'),
+                          ('Ist es kostenlos?',
+                           'Ja. Die kostenlose Seite erlaubt 33 Links auf einmal, Video bis 720p und etwa 10 '
+                           'Minuten pro Video. Fotos werden als Bilder gespeichert, wenn die Seite sie liefert.'),
+                          ('Was kostet Premium?',
+                           'Premium kostet 28 $ im Monat oder 120 $ im Jahr. Zwölf Monate zu 28 $ wären 336 $, der '
+                           'Jahresplan kostet also 120 $.'),
+                          ('Wie viele Links enthält Premium?',
+                           'Sowohl der Monats- als auch der Jahresplan enthalten 500 Links je Kalendermonat, '
+                           'gezählt in UTC für das angemeldete Konto.'),
+                          ('Was passiert nach 500 Links?',
+                           'Downloads laufen weiter. Bis der Monat neu beginnt, nutzt der Auftrag die kostenlosen '
+                           'Limits (33 Links auf einmal, 720p, etwa 10 Minuten). Werbung ist derzeit für alle '
+                           'Besucher aus.'),
+                          ('Muss ich etwas installieren?',
+                           'Nein. Öffnen Sie den Downloader im Browser des Telefons oder Computers.'),
+                          ('Kann ich private Beiträge herunterladen?',
+                           'Nein. Die Seite meldet sich nicht an. Stories und Beiträge, die erst nach einer '
+                           'Anmeldung erscheinen, werden übersprungen.'),
+                          ('Was darf ich herunterladen?',
+                           'Nur Inhalte, die Sie erstellt haben oder die Sie speichern dürfen. Sie verantworten, '
+                           'was Sie herunterladen.'),
+                          ('Wo wird die ZIP gespeichert?',
+                           'Ihr Browser speichert sie, meist unter Downloads. Auf einem iPhone öffnet sie sich '
+                           'über Dateien.')]},
+        '/bulk-download-guide/': {'title': 'Viele Videos auf einmal herunterladen',
+                                  'desc': 'So laden Sie viele Videos auf einmal von YouTube, Instagram, TikTok und '
+                                          'mehr: bis zu 33 Links, gemischte Netze, eine ZIP.',
+                                  'h1': 'Viele Videos auf einmal herunterladen',
+                                  'lead': 'Diese Seite ist ein Sammel-Downloader für mehrere soziale Netze, kein '
+                                          'Einzellink-Werkzeug und keine reine TikTok-Seite. Fügen Sie bis zu 33 '
+                                          'öffentliche Links ein, mischen Sie die Netze und speichern Sie eine '
+                                          'ZIP.',
+                                  'crumb': 'Leitfaden zum Sammeldownload',
+                                  'tool': True,
+                                  'howto': [('Öffentliche Links kopieren',
+                                             'Nutzen Sie Teilen und Link kopieren oder die Adressleiste, auf jeder '
+                                             'Seite.'),
+                                            ('Die Liste aufbauen',
+                                             'Fügen Sie bis zu 33 Links hinzu, von einem Netz oder von mehreren, '
+                                             'in beliebiger Reihenfolge.'),
+                                            ('Eine ZIP herunterladen',
+                                             'Tippen Sie auf Herunterladen. Erfolgreiche Dateien und failures.txt '
+                                             'landen in einer ZIP.')],
+                                  'sections': [['Warum eine Liste besser ist als ein Link nach dem anderen',
+                                                'Die meisten Downloader, auch bekannte reine TikTok-Seiten, nehmen '
+                                                'eine einzige Adresse und geben eine einzige Datei zurück. Haben '
+                                                'Sie zwanzig Reels, zwanzig TikToks und ein paar YouTube-Videos, '
+                                                'wiederholen Sie dieselben Schritte dutzendfach. Hier ist die '
+                                                'Liste die Aufgabe: fügen Sie jeden Link hinzu oder einen Block in '
+                                                'ein Feld, und tippen Sie einmal auf Herunterladen.'],
+                                               ['Netze in derselben ZIP mischen',
+                                                'Ein Auftrag kann YouTube (Videos und Shorts), Instagram (Reels, '
+                                                'Videos, Fotos, Karussells), TikTok (Videos und Foto-Diashows), '
+                                                'Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion, Wikimedia, '
+                                                'Imgur und Flickr enthalten. Auto lässt Videos als MP4 und Fotos '
+                                                'als Bilder. Eine ZIP kommt in Ihrem Browser an; gescheiterte '
+                                                'Adressen stehen in failures.txt.'],
+                                               ['Schritte',
+                                                '<ol><li>Öffnen Sie auf jeder Seite den öffentlichen Beitrag und '
+                                                'kopieren Sie den Link (Teilen, dann Link kopieren, oder die '
+                                                'Adressleiste).</li><li>Fügen Sie den ersten Link ein. Tippen Sie '
+                                                'auf Link hinzufügen für den nächsten, oder fügen Sie mehrere '
+                                                'Links auf einmal ein, damit sie sich in Zeilen teilen. Die '
+                                                'kostenlose Seite erlaubt 33 Zeilen.</li><li>Lassen Sie Auto, '
+                                                'außer Sie wollen nur MP4 oder nur MP3.</li><li>Tippen Sie auf '
+                                                'Herunterladen und lassen Sie den Tab offen, bis der Browser die '
+                                                'ZIP speichert.</li></ol>'],
+                                               ['Limits, die Sie einplanen sollten',
+                                                'Kostenlos: 720p, etwa 10 Minuten pro Video, 33 Links, etwa 120 '
+                                                'Links pro Stunde von einer Adresse. Premium (28 $ im Monat oder '
+                                                '120 $ im Jahr): 1080p, etwa 60 Minuten, 100 Links auf einmal, 500 '
+                                                'Links je Kalendermonat für das angemeldete Konto. Private '
+                                                'Beiträge, Stories und Videos, die eine Anmeldung verlangen, '
+                                                'werden in beiden Tarifen übersprungen.',
+                                                'Anleitungen nach Seite: <a href="/how-to/youtube/">YouTube</a>, '
+                                                '<a href="/how-to/instagram/">Instagram</a>, <a '
+                                                'href="/how-to/tiktok/">TikTok</a>, <a '
+                                                'href="/how-to/facebook/">Facebook</a>, <a '
+                                                'href="/how-to/x/">X</a>. Auch <a '
+                                                'href="/supported-sites/">unterstützte Seiten</a> und <a '
+                                                'href="/compare-downloaders/">der Vergleich mit '
+                                                'Einzellink-Tools</a>.']],
+                                  'faq': [('Kann ich Instagram und YouTube in einem Auftrag mischen?',
+                                           'Ja. Das ist der Hauptunterschied zu einem Downloader für nur ein Netz '
+                                           'oder nur einen Link.'),
+                                          ('Was steckt in der ZIP?',
+                                           'Die Dateien, die funktioniert haben, so benannt, dass Sie sie '
+                                           'unterscheiden können, plus failures.txt für die Zeilen, die nicht '
+                                           'geklappt haben.'),
+                                          ('Brauche ich eine Erweiterung?',
+                                           'Nein. Das Feld auf dieser Seite ist der Downloader.')]},
+        '/supported-sites/': {'title': 'Unterstützte Seiten für den Sammeldownload',
+                              'desc': 'Seiten dieses Downloaders: YouTube, Instagram, TikTok, Facebook, X, '
+                                      'Pinterest, Reddit, Vimeo, Dailymotion, Wikimedia, Imgur und Flickr.',
+                              'h1': 'Unterstützte Seiten für den Sammeldownload',
+                              'lead': 'Jede Seite unten kann dieselbe Liste teilen, bis zu 33 Links auf der '
+                                      'kostenlosen Seite, und in einer ZIP landen. Das ist ein Sammel-Downloader '
+                                      'für mehrere Netze, keine reine TikTok-Seite.',
+                              'crumb': 'Unterstützte Seiten',
+                              'tool': True,
+                              'howto': [('Einen öffentlichen Link kopieren',
+                                         'Nutzen Sie einen Link von einer unterstützten Seite aus der Liste auf '
+                                         'dieser Seite.'),
+                                        ('Bis zu 33 Links einfügen', 'Sie können Netze in einem Auftrag mischen.'),
+                                        ('Eine ZIP herunterladen', 'Tippen Sie oben im Feld auf Herunterladen.')],
+                              'sections': [['Video- und Foto-Netze',
+                                            '<ul><li><a href="/youtube-downloader/">YouTube</a> — öffentliche '
+                                            'Videos und Shorts als MP4 oder MP3. Ein Playlist-Link speichert '
+                                            'dieses eine Video, nicht die ganze Liste. Altersbeschränkte Videos, '
+                                            'die eine Anmeldung verlangen, werden übersprungen.</li><li><a '
+                                            'href="/instagram-downloader/">Instagram</a> — öffentliche Reels, '
+                                            'Videobeiträge, Fotos und Karussell-Folien. Keine Stories, Highlights '
+                                            'oder privaten Konten.</li><li><a '
+                                            'href="/tiktok-downloader/">TikTok</a> — öffentliche Videos, meist '
+                                            'ohne Wasserzeichen, wenn TikTok diese Datei ausliefert, und '
+                                            'Foto-Diashows. Keine Stories.</li><li><a '
+                                            'href="/facebook-downloader/">Facebook</a> — öffentliche Videos (eine '
+                                            'Datei, HD wenn vorhanden) und öffentliche Fotos.</li><li><a '
+                                            'href="/twitter-downloader/">X (Twitter)</a> — öffentliche Videos und '
+                                            'Bilder.</li><li><a href="/pinterest-downloader/">Pinterest</a> — '
+                                            'öffentliche Pins: Bild, Karussell-Folien oder Video.</li><li><a '
+                                            'href="/reddit-downloader/">Reddit</a> — öffentliche Videos, Bilder '
+                                            'und Galerien, ohne Reddit-Anmeldung.</li><li><a '
+                                            'href="/vimeo-downloader/">Vimeo</a> — öffentliche Videos als MP4 oder '
+                                            'MP3. Nur nach Anmeldung sichtbare Vimeo-Videos werden '
+                                            'übersprungen.</li><li><a '
+                                            'href="/dailymotion-downloader/">Dailymotion</a> — öffentliche Videos. '
+                                            'Ohne Dailymotion-Anmeldung ist die öffentliche Datei oft nur '
+                                            '288p.</li></ul>'],
+                                           ['Bildarchive',
+                                            '<ul><li><a href="/wikimedia-downloader/">Wikimedia</a> — die aktuelle '
+                                            'öffentliche Datei einer Commons- oder Wikipedia-Dateiseite, keine '
+                                            'alten Versionen.</li><li><a href="/imgur-downloader/">Imgur</a> — '
+                                            'öffentliche Bilder, Alben und Videos.</li><li><a '
+                                            'href="/flickr-downloader/">Flickr</a> — öffentliche Fotos, auch mit '
+                                            'kurzen flic.kr-Links.</li></ul>'],
+                                           ['Was kein Tarif ergänzen kann',
+                                            'Die Seite meldet sich nicht an, deshalb bleiben private Beiträge, '
+                                            'Mitglieder-Videos und Stories unerreichbar. Andere öffentliche Links '
+                                            'können trotzdem funktionieren, wenn der Downloader sie lesen kann, '
+                                            'aber die Liste oben ist das, was wir testen und dokumentieren. Laden '
+                                            'Sie nur herunter, was Sie speichern dürfen.',
+                                            '<a href="/bulk-download-guide/">Leitfaden zum Sammeldownload</a> · <a '
+                                            'href="/limits/">Limits</a> · <a href="/how-to/youtube/">Anleitungen '
+                                            'nach Seite</a>']],
+                              'faq': [('Kann ich alle zwölf Netze in einer Liste mischen?',
+                                       'Ja. Bis zu 33 Links auf der kostenlosen Seite, aus jeder Mischung der '
+                                       'dokumentierten Seiten, in einer ZIP.'),
+                                      ('Lädt ein Playlist-, Board- oder Profil-Link alles herunter?',
+                                       'Nein. Es wird nur die Datei dieser Adresse gespeichert. Kopieren Sie jeden '
+                                       'gewünschten Beitrag oder jede Datei.'),
+                                      ('Werden Stories unterstützt?',
+                                       'Nein. Die Seite meldet sich nicht an, deshalb werden Stories, Highlights '
+                                       'und private Beiträge übersprungen.')]},
+        '/compare-downloaders/': {'title': 'Sammeldownload im Vergleich zum Einzellink',
+                                  'desc': 'Worin sich dieser Multi-Netz-Downloader von Einzellink- oder reinen '
+                                          'TikTok-Tools unterscheidet: 33 Links, gemischte Netze, eine ZIP.',
+                                  'h1': 'Sammeldownload und mehrere Netze, statt eines Links nach dem anderen',
+                                  'lead': 'Viele bekannte Downloader nehmen einen einzigen Link aus einem einzigen '
+                                          'Netz. Diese Seite ist für eine Liste gebaut: bis zu 33 öffentliche '
+                                          'Links, aus mehreren sozialen Netzen, gespeichert als eine ZIP.',
+                                  'crumb': 'Downloader vergleichen',
+                                  'tool': True,
+                                  'howto': [('Eine Liste einfügen, nicht einen Link',
+                                             'Fügen Sie öffentliche Links von einer oder mehreren unterstützten '
+                                             'Seiten hinzu, bis zu 33 auf der kostenlosen Seite.'),
+                                            ('Eine ZIP herunterladen',
+                                             'Tippen Sie auf Herunterladen. Gemischte Netze landen trotzdem in '
+                                             'einem Archiv.')],
+                                  'sections': [['Wofür diese Seite da ist',
+                                                'Wenn Sie regelmäßig viele öffentliche Videos oder Fotos speichern '
+                                                '— einen Ordner voll Reels, eine Mischung aus TikToks und '
+                                                'YouTube-Clips, eine Reihe Reddit- oder Flickr-Dateien — zwingt '
+                                                'Sie ein Einzellink-Tool, dieselben Schritte aus Einfügen und '
+                                                'Warten für jede Adresse zu wiederholen. Hier bauen Sie die Liste '
+                                                'einmal. Gemischte Netze sind erlaubt. Fehlgeschlagene Zeilen '
+                                                'werden gemeldet; der Rest wird trotzdem fertig.'],
+                                               ['Was eine reine TikTok-Seite gut kann',
+                                                'Ein reiner TikTok-Downloader kann passen, wenn Sie genau eine '
+                                                'TikTok-Adresse haben und nur dieses Netz brauchen. Diese Seite '
+                                                'speichert öffentliche TikTok-Videos ebenfalls (und kann viele auf '
+                                                'einmal nehmen), ist aber nicht auf TikTok beschränkt. Wenn Sie '
+                                                'Instagram, YouTube, Facebook, X oder eine Mischung im selben '
+                                                'Auftrag brauchen, erledigt eine reine TikTok-Seite diese Aufgabe '
+                                                'nicht.'],
+                                               ['Ehrlich benannte Limits',
+                                                'Diese Seite meldet sich nicht an und kann deshalb keine privaten '
+                                                'Beiträge, keine Stories und keine altersbeschränkten '
+                                                'YouTube-Videos speichern, die ein Google-Konto brauchen. Manche '
+                                                'Einzellink-Seiten scheinen einen geschützten Beitrag zu öffnen, '
+                                                'wenn sie eigene Konten nutzen; das tun wir hier nicht. '
+                                                'Dailymotion liefert ohne Anmeldung oft nur 288p. Die kostenlose '
+                                                'Qualität endet bei 720p und etwa 10 Minuten. Diese Grenzen stehen '
+                                                'unter <a href="/limits/">Limits</a> und <a '
+                                                'href="/troubleshooting/">Download-Fehler</a>.'],
+                                               ['Werbung und Erweiterungen',
+                                                'Werbung ist derzeit auf allen Seiten aus. Es gibt keine '
+                                                'Weiterleitung beim Laden und kein vollflächiges Interstitial. Sie '
+                                                'installieren keine Browser-Erweiterung. Die ZIP entsteht in Ihrem '
+                                                'Browser.',
+                                                'Öffnen Sie den <a href="/">Sammel-Downloader</a>, lesen Sie den '
+                                                '<a href="/bulk-download-guide/">Leitfaden</a> oder gehen Sie zu '
+                                                'einer Netzseite wie <a href="/tiktok-downloader/">TikTok</a>, <a '
+                                                'href="/instagram-downloader/">Instagram</a> oder <a '
+                                                'href="/youtube-downloader/">YouTube</a>.']],
+                                  'faq': [('Ist das nur für TikTok?',
+                                           'Nein. TikTok ist eines von zwölf dokumentierten Netzen, und Sie können '
+                                           'sie in einem Auftrag mischen.'),
+                                          ('Wie viele Links kann ich einfügen?',
+                                           '33 auf der kostenlosen Seite, 100 mit Premium, in einer ZIP.'),
+                                          ('Behaupten Sie, schneller als jede andere Seite zu sein?',
+                                           'Nein. Die Geschwindigkeit hängt vom Quellnetz und von der Datei ab. '
+                                           'Der Unterschied, den wir festhalten, ist die Liste: viele Links, '
+                                           'mehrere Netze, eine ZIP.')]}},
+ 'it': {'/troubleshooting/': {'title': 'Risolvere gli errori di download in blocco',
+                              'desc': 'Cosa fare se un link non va: post privati, limiti di durata, blocchi, righe '
+                                      'non riuscite e lo ZIP. Spiegato per questo sito.',
+                              'h1': 'Risolvere gli errori di download in blocco',
+                              'lead': 'Quando un link dell’elenco non va a buon fine, gli altri devono comunque '
+                                      'terminare. Il motivo è su quella riga e in failures.txt dentro lo ZIP. '
+                                      'Questa pagina elenca i messaggi che questo sito mostra davvero.',
+                              'crumb': 'Errori di download',
+                              'tool': True,
+                              'howto': [('Incolla i link pubblici',
+                                         'Aggiungi o incolla gli indirizzi che non hanno funzionato, o un elenco '
+                                         'nuovo, fino a 33 nella pagina gratuita.'),
+                                        ('Scarica di nuovo',
+                                         'Tocca Scarica e tieni aperta la scheda. Se hai già la maggior parte dei '
+                                         'file, riprova solo le righe non riuscite.'),
+                                        ('Leggi la riga e failures.txt',
+                                         'Il motivo è su quella riga e in failures.txt dentro lo ZIP.')],
+                              'sections': [['Leggi la riga, non solo lo ZIP',
+                                            'Ogni link ha un proprio stato. Una riga non riuscita non annulla il '
+                                            'lotto. Quando lo ZIP è pronto, failures.txt elenca gli indirizzi che '
+                                            'non hanno funzionato. Riprova solo quei link, oppure aspetta se il '
+                                            'sito sta limitando i download.'],
+                                           ['Post privati, con accesso o con limite di età',
+                                            'Questo sito non accede mai a YouTube, Instagram, TikTok o alle altre '
+                                            'reti. Se un post è privato, solo per gli amici, solo per i membri o '
+                                            'visibile dopo l’accesso, non si può salvare. I video YouTube con '
+                                            'limite di età che chiedono un account Google vengono saltati per lo '
+                                            'stesso motivo. Stories e Highlights non sono supportati. Usa un link '
+                                            'pubblico che si apre in una finestra privata del browser, senza '
+                                            'account.'],
+                                           ['Durata, qualità e limite orario',
+                                            'Nella pagina gratuita un video più lungo di circa 10 minuti viene '
+                                            'rifiutato e la qualità arriva fino a 720p (720×1280 per uno Short '
+                                            'verticale). Un lotto si ferma a 33 link. Dallo stesso indirizzo puoi '
+                                            'avviare circa 120 link all’ora. Premium consente circa 60 minuti, '
+                                            '1080p e 100 link alla volta, con 500 link ogni mese solare (UTC) per '
+                                            'l’account con accesso. Dopo quel tetto mensile puoi continuare a '
+                                            'scaricare, con i limiti gratuiti, fino al reset del mese.'],
+                                           ['«Il sito sta limitando i download in questo momento»',
+                                            'Instagram, e a volte altri siti, rallentano o bloccano gli indirizzi '
+                                            'dei data center. Aspetta qualche minuto e riprova solo le righe non '
+                                            'riuscite. Non reinviare tutto l’elenco più e più volte, altrimenti '
+                                            'raggiungerai anche il tetto orario.'],
+                                           ['«In questo post non è stato trovato nulla da scaricare»',
+                                            'Il post potrebbe non avere un file pubblico, il sito potrebbe aver '
+                                            'cambiato la pagina, oppure si è verificato un breve problema su '
+                                            'YouTube. Riprova solo quel link. Se continua a fallire, il file non è '
+                                            'disponibile per un visitatore senza accesso.'],
+                                           ['Lo ZIP non compare',
+                                            'Tieni aperta la scheda finché il browser non salva il file. Sul '
+                                            'computer di solito finisce in Download. Su iPhone, guarda in File. Se '
+                                            'lo ZIP non può essere creato, la pagina lo indica; tocca di nuovo '
+                                            'Scarica. I file che il server ha dovuto tenere vengono cancellati '
+                                            'circa un’ora dopo che lo ZIP è pronto, quindi salvalo prima.',
+                                            'Più dettagli: <a href="/limits/">limiti</a>, <a '
+                                            'href="/how-to/youtube/">YouTube</a>, <a '
+                                            'href="/how-to/instagram/">Instagram</a>, <a '
+                                            'href="/how-to/tiktok/">TikTok</a>, <a href="/faq/">domande '
+                                            'frequenti</a>.']],
+                              'faq': [('Perché sono falliti solo alcuni link?',
+                                       'Ogni link viene trattato da solo. I post privati, troppo lunghi o bloccati '
+                                       'falliscono; il resto entra comunque nello ZIP.'),
+                                      ('Posso scaricare le Stories di Instagram?',
+                                       'No. Il sito non effettua l’accesso, quindi Stories e Highlights vengono '
+                                       'saltati.'),
+                                      ('Dailymotion si vede in bassa qualità',
+                                       'Senza accesso a Dailymotion il file pubblico è spesso a 288p. È un limite '
+                                       'di quella rete, non un’opzione Premium mancante.'),
+                                      ('A chi chiedo un rimborso?',
+                                       'Vedi la <a href="/refund/">politica di rimborso</a>. Il gestore dei '
+                                       'pagamenti indicato sulla ricevuta si occupa dei rimborsi.')]},
+        '/limits/': {'title': 'Limiti gratuiti e Premium di questo sito',
+                     'desc': 'Limiti reali: 33 o 100 link, 720p o 1080p, 10 o 60 minuti, 120 link all’ora e 500 al '
+                             'mese sull’account con accesso.',
+                     'h1': 'Limiti di download su questo sito',
+                     'lead': 'Questi sono i limiti che il server applica davvero. Valgono per tutte le reti '
+                             'supportate, anche in un elenco misto.',
+                     'crumb': 'Limiti',
+                     'tool': True,
+                     'howto': [('Incolla i link',
+                                'Aggiungi fino a 33 link pubblici nella pagina gratuita, o 100 con Premium.'),
+                               ('Controlla i limiti',
+                                'Un video troppo lungo o troppo pesante viene rifiutato; le altre righe finiscono '
+                                'lo stesso.'),
+                               ('Scarica uno ZIP', 'Tocca Scarica e tieni aperta la scheda.')],
+                     'sections': [['Gratuito, senza account',
+                                   '<ul><li>Fino a 33 link in un lotto.</li><li>Video fino a 720p. Per un video '
+                                   'verticale, come uno Short di YouTube, significa fino a 720×1280 (il tetto è il '
+                                   'lato più corto).</li><li>Circa 10 minuti per video (600 '
+                                   'secondi).</li><li>Circa 120 link all’ora da un indirizzo.</li><li>Foto e '
+                                   'diapositive di un carosello vengono salvate come immagini in modalità '
+                                   'Auto.</li><li>Nessun accesso a Instagram, YouTube o agli altri siti, quindi i '
+                                   'post privati e le Stories vengono saltati.</li></ul>'],
+                                  ['Premium',
+                                   'Premium costa 28 $ al mese o 120 $ all’anno. Consente 100 link alla volta, '
+                                   'video fino a 1080p e circa 60 minuti (3600 secondi) per video. Il tuo lotto '
+                                   'parte prima dei lotti gratuiti. Il piano mensile e quello annuale includono '
+                                   '500 link ogni mese solare, conteggiati in UTC per l’account con accesso. Dopo '
+                                   'quel tetto i download continuano con i limiti gratuiti fino al reset del mese. '
+                                   'Gli annunci sono al momento disattivati per tutti i visitatori, anche nella '
+                                   'pagina gratuita.'],
+                                  ['Cosa non è un limite del piano',
+                                   'Un sito può comunque rifiutare una richiesta pubblica: un limite di frequenza '
+                                   'di Instagram, un post cancellato, un blocco regionale o un file Dailymotion '
+                                   'che, senza accesso, è solo a 288p. Premium non alza queste barriere. I video '
+                                   'YouTube con limite di età che richiedono un account Google restano '
+                                   'indisponibili in entrambi i piani.',
+                                   'Vedi <a href="/pricing/">prezzi</a>, <a href="/troubleshooting/">errori di '
+                                   'download</a> e le <a href="/faq/">domande frequenti</a>.']],
+                     'faq': [('I 500 link mensili valgono se non ho fatto l’accesso?',
+                              'Il tetto di 500 si conta sull’account con accesso. Un visitatore senza accesso è '
+                              'limitato dal lotto di 33 e dal tetto di circa 120 link all’ora.'),
+                             ('720p basta per gli Short?',
+                              'Uno Short è verticale. Fino a 720p su questo sito significa fino a 720×1280 nella '
+                              'pagina gratuita, non un quadrato a 360p.'),
+                             ('Premium sblocca i post privati?', 'No. Nessun piano accede ai social network.')]},
+        '/faq/': {'title': 'Domande frequenti | Bulk Media Downloader',
+                  'desc': 'Risposte su siti supportati, limiti gratuiti, Premium a 28 $ al mese o 120 $ all’anno e '
+                          'il tetto di 500 link al mese.',
+                  'h1': 'Domande frequenti',
+                  'lead': 'Risposte brevi sul downloader in blocco. Il riquadro qui sotto è lo stesso della pagina '
+                          'iniziale: aggiungi fino a 33 link pubblici e salva uno ZIP.',
+                  'crumb': 'Domande frequenti',
+                  'tool': True,
+                  'howto': [('Incolla i link',
+                             'Aggiungi link pubblici di YouTube, Instagram, TikTok o altre reti supportate, fino a '
+                             '33 nella pagina gratuita.'),
+                            ('Scegli un formato', 'Lascia Auto in un elenco misto, oppure scegli MP4 o MP3.'),
+                            ('Scarica uno ZIP',
+                             'Tocca Scarica e tieni aperta la scheda finché il browser non salva lo ZIP.')],
+                  'sections': [['Guide per rete',
+                                '<ul><li><a href="/how-to/youtube/">Come scaricare molti video di YouTube in una '
+                                'volta</a></li><li><a href="/how-to/instagram/">Come scaricare molti video e foto '
+                                'di Instagram in una volta</a></li><li><a href="/how-to/tiktok/">Come scaricare '
+                                'molti video di TikTok in una volta</a></li><li><a href="/how-to/facebook/">Come '
+                                'scaricare molti video di Facebook in una volta</a></li><li><a '
+                                'href="/how-to/x/">Come scaricare molti video di X in una volta</a></li><li><a '
+                                'href="/how-to/pinterest/">Come scaricare molti pin di Pinterest in una '
+                                'volta</a></li><li><a href="/how-to/reddit/">Come scaricare molti video di Reddit '
+                                'in una volta</a></li><li><a href="/how-to/vimeo/">Come scaricare molti video di '
+                                'Vimeo in una volta</a></li><li><a href="/how-to/dailymotion/">Come scaricare '
+                                'molti video di Dailymotion in una volta</a></li><li><a href="/how-to/imgur/">Come '
+                                'scaricare molti file di Imgur in una volta</a></li><li><a '
+                                'href="/how-to/flickr/">Come scaricare molte foto di Flickr in una '
+                                'volta</a></li><li><a href="/how-to/wikimedia/">Come scaricare molti file di '
+                                'Wikimedia in una volta</a></li></ul>',
+                                'I prezzi e il conteggio mensile dei link sono anche nella <a '
+                                'href="/pricing/">pagina dei prezzi</a>.']],
+                  'faq': [('Che cosa fa Bulk Media Downloader?',
+                           'È un sito che scarica un elenco di link pubblici come uno ZIP nel browser. Incolla i '
+                           'link, tocca Scarica e salva i file che hanno funzionato.'),
+                          ('Quali siti posso usare?',
+                           'YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion, '
+                           'Wikimedia, Imgur e Flickr. Altri link pubblici vengono accettati quando il downloader '
+                           'riesce a leggerli.'),
+                          ('È gratis?',
+                           'Sì. La pagina gratuita consente 33 link alla volta, video fino a 720p e circa 10 '
+                           'minuti per video. Le foto vengono salvate come immagini quando il sito le fornisce.'),
+                          ('Quanto costa Premium?',
+                           'Premium costa 28 $ al mese o 120 $ all’anno. Dodici mesi a 28 $ sarebbero 336 $, '
+                           'quindi il piano annuale è 120 $.'),
+                          ('Quanti link include Premium?',
+                           'Sia il piano mensile sia quello annuale includono 500 link ogni mese solare, '
+                           'conteggiati in UTC per l’account con accesso.'),
+                          ('Che succede dopo 500 link?',
+                           'I download continuano. Fino al reset del mese, il lotto usa i limiti gratuiti (33 link '
+                           'alla volta, 720p, circa 10 minuti). Gli annunci sono al momento disattivati per tutti '
+                           'i visitatori.'),
+                          ('Devo installare qualcosa?',
+                           'No. Apri il downloader nel browser del telefono o del computer.'),
+                          ('Posso scaricare post privati?',
+                           'No. Il sito non effettua l’accesso. Le Stories e i post che compaiono solo dopo '
+                           'l’accesso vengono saltati.'),
+                          ('Che cosa ho il diritto di scaricare?',
+                           'Solo i contenuti che hai creato o che hai il diritto di conservare. Sei responsabile '
+                           'di ciò che scarichi.'),
+                          ('Dove viene salvato lo ZIP?',
+                           'Lo salva il browser, di solito in Download. Su iPhone si apre da File.')]},
+        '/bulk-download-guide/': {'title': 'Come scaricare molti video in una volta',
+                                  'desc': 'Come scaricare molti video in una volta da YouTube, Instagram, TikTok e '
+                                          'altri: fino a 33 link, più reti e un solo ZIP.',
+                                  'h1': 'Come scaricare molti video in una volta',
+                                  'lead': 'Questo sito è un downloader in blocco per diverse reti sociali, non uno '
+                                          'strumento da un solo link e non una pagina solo per TikTok. Incolla '
+                                          'fino a 33 link pubblici, mescola le reti e salva uno ZIP.',
+                                  'crumb': 'Guida al download in blocco',
+                                  'tool': True,
+                                  'howto': [('Copia link pubblici',
+                                             'Usa Condividi e Copia link, oppure la barra degli indirizzi, su ogni '
+                                             'sito.'),
+                                            ('Prepara l’elenco',
+                                             'Aggiungi fino a 33 link, di una rete o di più reti, in qualsiasi '
+                                             'ordine.'),
+                                            ('Scarica uno ZIP',
+                                             'Tocca Scarica. I file riusciti e failures.txt finiscono in un solo '
+                                             'ZIP.')],
+                                  'sections': [['Perché un elenco batte un link alla volta',
+                                                'La maggior parte dei downloader, compresi siti noti solo per '
+                                                'TikTok, prende un solo indirizzo e ti consegna un solo file. Se '
+                                                'hai venti Reel, venti TikTok e alcuni video di YouTube, '
+                                                'ripeteresti gli stessi passaggi decine di volte. Qui il lavoro è '
+                                                'l’elenco: aggiungi ogni link, o incolla un blocco in un campo, e '
+                                                'tocca Scarica una volta.'],
+                                               ['Mescola le reti nello stesso ZIP',
+                                                'Un lotto può includere YouTube (video e Shorts), Instagram (Reel, '
+                                                'video, foto, caroselli), TikTok (video e sequenze di foto), '
+                                                'Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion, Wikimedia, '
+                                                'Imgur e Flickr. Auto lascia i video in MP4 e le foto come '
+                                                'immagini. Uno ZIP arriva nel browser; gli indirizzi non riusciti '
+                                                'sono elencati in failures.txt.'],
+                                               ['Passaggi',
+                                                '<ol><li>Su ogni sito, apri il post pubblico e copia il link '
+                                                '(Condividi e poi Copia link, o la barra degli '
+                                                'indirizzi).</li><li>Incolla il primo link. Tocca Aggiungi link '
+                                                'per il successivo, oppure incolla più link insieme perché si '
+                                                'dividano in righe. La pagina gratuita accetta 33 '
+                                                'righe.</li><li>Lascia Auto, a meno che tu voglia solo MP4 o solo '
+                                                'MP3.</li><li>Tocca Scarica e tieni aperta la scheda finché il '
+                                                'browser non salva lo ZIP.</li></ol>'],
+                                               ['Limiti da tenere presenti',
+                                                'Gratis: 720p, circa 10 minuti per video, 33 link, circa 120 link '
+                                                'all’ora da un indirizzo. Premium (28 $ al mese o 120 $ all’anno): '
+                                                '1080p, circa 60 minuti, 100 link alla volta, 500 link ogni mese '
+                                                'solare per l’account con accesso. Post privati, Stories e video '
+                                                'che richiedono l’accesso vengono saltati in entrambi i piani.',
+                                                'Guide per sito: <a href="/how-to/youtube/">YouTube</a>, <a '
+                                                'href="/how-to/instagram/">Instagram</a>, <a '
+                                                'href="/how-to/tiktok/">TikTok</a>, <a '
+                                                'href="/how-to/facebook/">Facebook</a>, <a '
+                                                'href="/how-to/x/">X</a>. Anche <a href="/supported-sites/">siti '
+                                                'supportati</a> e <a href="/compare-downloaders/">il confronto con '
+                                                'gli strumenti da un solo link</a>.']],
+                                  'faq': [('Posso mescolare Instagram e YouTube nello stesso lavoro?',
+                                           'Sì. Questa è la differenza principale rispetto a un downloader di una '
+                                           'sola rete o di un solo link.'),
+                                          ('Che c’è nello ZIP?',
+                                           'I file che hanno funzionato, con un nome per distinguerli, e '
+                                           'failures.txt per le righe che non sono andate a buon fine.'),
+                                          ('Serve un’estensione?',
+                                           'No. Il riquadro in questa pagina è il downloader.')]},
+        '/supported-sites/': {'title': 'Siti supportati per il download in blocco',
+                              'desc': 'Siti di questo downloader: YouTube, Instagram, TikTok, Facebook, X, '
+                                      'Pinterest, Reddit, Vimeo, Dailymotion, Wikimedia, Imgur e Flickr.',
+                              'h1': 'Siti supportati per il download in blocco',
+                              'lead': 'Ogni sito qui sotto può condividere lo stesso elenco, fino a 33 link nella '
+                                      'pagina gratuita, e finire in uno ZIP. Questo è un downloader in blocco per '
+                                      'più reti, non una pagina solo per TikTok.',
+                              'crumb': 'Siti supportati',
+                              'tool': True,
+                              'howto': [('Copia un link pubblico',
+                                         'Usa un link di qualsiasi sito dell’elenco in questa pagina.'),
+                                        ('Incolla fino a 33 link', 'Puoi mescolare le reti in un solo lotto.'),
+                                        ('Scarica uno ZIP', 'Tocca Scarica nel riquadro qui sopra.')],
+                              'sections': [['Reti di video e foto',
+                                            '<ul><li><a href="/youtube-downloader/">YouTube</a> — video e Shorts '
+                                            'pubblici in MP4, o MP3. Un link a una playlist salva quel video, non '
+                                            'l’intera lista. I video con limite di età che richiedono l’accesso '
+                                            'vengono saltati.</li><li><a '
+                                            'href="/instagram-downloader/">Instagram</a> — Reel, post video, foto '
+                                            'e diapositive di carosello pubblici. Non Stories, Highlights o '
+                                            'account privati.</li><li><a href="/tiktok-downloader/">TikTok</a> — '
+                                            'video pubblici, in genere senza filigrana quando TikTok fornisce quel '
+                                            'file, e sequenze di foto. Non Stories.</li><li><a '
+                                            'href="/facebook-downloader/">Facebook</a> — video pubblici (un solo '
+                                            'file, HD se esiste) e foto pubbliche.</li><li><a '
+                                            'href="/twitter-downloader/">X (Twitter)</a> — video e immagini '
+                                            'pubblici.</li><li><a href="/pinterest-downloader/">Pinterest</a> — '
+                                            'pin pubblici: immagine, diapositive di carosello o video.</li><li><a '
+                                            'href="/reddit-downloader/">Reddit</a> — video, immagini e gallerie '
+                                            'pubblici, senza accesso a Reddit.</li><li><a '
+                                            'href="/vimeo-downloader/">Vimeo</a> — video pubblici in MP4 o MP3. I '
+                                            'video Vimeo che richiedono l’accesso vengono saltati.</li><li><a '
+                                            'href="/dailymotion-downloader/">Dailymotion</a> — video pubblici. '
+                                            'Senza accesso a Dailymotion il file pubblico è spesso solo a '
+                                            '288p.</li></ul>'],
+                                           ['Archivi di immagini',
+                                            '<ul><li><a href="/wikimedia-downloader/">Wikimedia</a> — il file '
+                                            'attuale di una pagina file pubblica di Commons o Wikipedia, non le '
+                                            'revisioni vecchie.</li><li><a href="/imgur-downloader/">Imgur</a> — '
+                                            'immagini, album e video pubblici.</li><li><a '
+                                            'href="/flickr-downloader/">Flickr</a> — foto pubbliche, anche con i '
+                                            'link corti flic.kr.</li></ul>'],
+                                           ['Cosa nessun piano può aggiungere',
+                                            'Il sito non effettua l’accesso, quindi post privati, video solo per i '
+                                            'membri e Stories restano fuori portata. Altri link pubblici possono '
+                                            'comunque funzionare se il downloader riesce a leggerli, ma l’elenco '
+                                            'qui sopra è ciò che testiamo e documentiamo. Scarica solo ciò che hai '
+                                            'il diritto di conservare.',
+                                            '<a href="/bulk-download-guide/">Guida al download in blocco</a> · <a '
+                                            'href="/limits/">limiti</a> · <a href="/how-to/youtube/">guide per '
+                                            'sito</a>']],
+                              'faq': [('Posso mescolare le dodici reti in un elenco?',
+                                       'Sì. Fino a 33 link nella pagina gratuita, da qualsiasi mix dei siti '
+                                       'documentati, in uno ZIP.'),
+                                      ('Un link a playlist, bacheca o profilo scarica tutto?',
+                                       'No. Viene salvato solo il file di quell’indirizzo. Copia ogni post o file '
+                                       'che vuoi.'),
+                                      ('Le Stories sono supportate?',
+                                       'No. Il sito non effettua l’accesso, quindi Stories, Highlights e post '
+                                       'privati vengono saltati.')]},
+        '/compare-downloaders/': {'title': 'Download in blocco rispetto a un solo link',
+                                  'desc': 'Come questo downloader multi-rete differisce dagli strumenti da un solo '
+                                          'link o solo TikTok: 33 link, reti miste, uno ZIP.',
+                                  'h1': 'In blocco e su più reti, rispetto a un link alla volta',
+                                  'lead': 'Molti downloader noti prendono un solo link da una sola rete. Questo '
+                                          'sito è pensato per un elenco: fino a 33 link pubblici, da diverse reti '
+                                          'sociali, salvati in uno ZIP.',
+                                  'crumb': 'Confronta i downloader',
+                                  'tool': True,
+                                  'howto': [('Incolla un elenco, non un solo link',
+                                             'Aggiungi link pubblici da uno o più siti supportati, fino a 33 nella '
+                                             'pagina gratuita.'),
+                                            ('Scarica uno ZIP',
+                                             'Tocca Scarica. Le reti miste finiscono comunque in un solo '
+                                             'archivio.')],
+                                  'sections': [['A che cosa serve questo sito',
+                                                'Se salvi spesso molti video o foto pubblici — una cartella di '
+                                                'Reel, un mix di TikTok e clip di YouTube, un insieme di file di '
+                                                'Reddit o Flickr — uno strumento da un solo link ti fa ripetere '
+                                                'gli stessi passaggi di incolla e attesa per ogni indirizzo. Qui '
+                                                'prepari l’elenco una volta. Le reti miste sono ammesse. Le righe '
+                                                'non riuscite vengono segnalate; il resto termina lo stesso.'],
+                                               ['Che cosa fa bene un sito solo per TikTok',
+                                                'Un downloader solo per TikTok può essere una buona scelta quando '
+                                                'hai esattamente un indirizzo TikTok e ti interessa solo quella '
+                                                'rete. Questo sito salva anche i video TikTok pubblici (e può '
+                                                'prenderne molti alla volta), ma non è limitato a TikTok. Se ti '
+                                                'servono Instagram, YouTube, Facebook, X o un mix nello stesso '
+                                                'lavoro, una pagina solo per TikTok non fa quel lavoro.'],
+                                               ['Limiti detti con chiarezza',
+                                                'Questo sito non effettua l’accesso, quindi non può salvare post '
+                                                'privati, Stories o video YouTube con limite di età che richiedono '
+                                                'un account Google. Alcuni siti da un solo link possono sembrare '
+                                                'in grado di aprire un post protetto se usano account propri; qui '
+                                                'non lo facciamo. Dailymotion offre spesso solo 288p senza '
+                                                'accesso. La qualità gratuita si ferma a 720p e circa 10 minuti. '
+                                                'Queste restrizioni sono in <a href="/limits/">limiti</a> e in <a '
+                                                'href="/troubleshooting/">errori di download</a>.'],
+                                               ['Annunci ed estensioni',
+                                                'Gli annunci sono al momento disattivati su tutte le pagine. Non '
+                                                'c’è un reindirizzamento al caricamento né un interstiziale a '
+                                                'tutto schermo. Non installi un’estensione del browser. Lo ZIP '
+                                                'viene creato nel tuo browser.',
+                                                'Apri il <a href="/">downloader in blocco</a>, leggi la <a '
+                                                'href="/bulk-download-guide/">guida</a> oppure vai a una pagina di '
+                                                'rete come <a href="/tiktok-downloader/">TikTok</a>, <a '
+                                                'href="/instagram-downloader/">Instagram</a> o <a '
+                                                'href="/youtube-downloader/">YouTube</a>.']],
+                                  'faq': [('È solo per TikTok?',
+                                           'No. TikTok è una delle dodici reti documentate e puoi mescolarle nello '
+                                           'stesso lotto.'),
+                                          ('Quanti link posso incollare?',
+                                           '33 nella pagina gratuita, 100 con Premium, in uno ZIP.'),
+                                          ('Sostenete di essere più veloci di qualsiasi altro sito?',
+                                           'No. La velocità dipende dalla rete di origine e dal file. La '
+                                           'differenza che documentiamo è l’elenco: molti link, più reti, uno '
+                                           'ZIP.')]}},
+ 'id': {'/troubleshooting/': {'title': 'Memperbaiki error unduhan massal',
+                              'desc': 'Yang harus dilakukan jika tautan gagal: postingan pribadi, batas durasi, '
+                                      'pembatasan, baris gagal, dan ZIP. Khusus untuk situs ini.',
+                              'h1': 'Memperbaiki error unduhan massal',
+                              'lead': 'Jika satu tautan dalam daftar gagal, yang lain tetap harus selesai. '
+                                      'Alasannya ada di baris itu dan di failures.txt di dalam ZIP. Halaman ini '
+                                      'mencantumkan pesan yang benar-benar ditampilkan situs ini.',
+                              'crumb': 'Error unduhan',
+                              'tool': True,
+                              'howto': [('Tempel tautan publik',
+                                         'Tambahkan atau tempel alamat yang gagal, atau daftar baru, hingga 33 di '
+                                         'halaman gratis.'),
+                                        ('Unduh lagi',
+                                         'Ketuk Unduh dan biarkan tab tetap terbuka. Jika sebagian besar berkas '
+                                         'sudah ada, coba lagi hanya baris yang gagal.'),
+                                        ('Baca baris dan failures.txt',
+                                         'Alasannya ada di baris itu dan di failures.txt di dalam ZIP.')],
+                              'sections': [['Baca barisnya, bukan hanya ZIP-nya',
+                                            'Setiap tautan punya status sendiri. Baris yang gagal tidak '
+                                            'membatalkan batch. Saat ZIP siap, failures.txt mencantumkan alamat '
+                                            'yang tidak berhasil. Coba lagi hanya tautan itu, atau tunggu jika '
+                                            'situs sedang membatasi unduhan.'],
+                                           ['Postingan pribadi, yang perlu masuk, atau yang dibatasi usia',
+                                            'Situs ini tidak pernah masuk ke YouTube, Instagram, TikTok, atau '
+                                            'jaringan lain. Jika postingan bersifat pribadi, hanya untuk teman, '
+                                            'hanya untuk anggota, atau hanya muncul setelah masuk, berkas itu '
+                                            'tidak dapat disimpan. Video YouTube yang dibatasi usia dan meminta '
+                                            'akun Google dilewati karena alasan yang sama. Stories dan Highlights '
+                                            'tidak didukung. Gunakan tautan publik yang terbuka di jendela pribadi '
+                                            'browser, tanpa akun.'],
+                                           ['Durasi, kualitas, dan batas per jam',
+                                            'Di halaman gratis, video yang lebih panjang dari sekitar 10 menit '
+                                            'ditolak, dan kualitas berhenti di 720p (720×1280 untuk Short '
+                                            'vertikal). Satu batch berhenti di 33 tautan. Dari satu alamat Anda '
+                                            'dapat memulai sekitar 120 tautan per jam. Premium mengizinkan sekitar '
+                                            '60 menit, 1080p, dan 100 tautan sekaligus, dengan 500 tautan setiap '
+                                            'bulan kalender (UTC) untuk akun yang sudah masuk. Setelah batas '
+                                            'bulanan itu Anda tetap dapat mengunduh, dengan batas gratis, sampai '
+                                            'bulan dimulai lagi.'],
+                                           ['“Situs sedang membatasi unduhan saat ini”',
+                                            'Instagram, dan kadang situs lain, memperlambat atau memblokir alamat '
+                                            'pusat data. Tunggu beberapa menit dan coba lagi hanya baris yang '
+                                            'gagal. Jangan kirim ulang seluruh daftar berulang-ulang, atau Anda '
+                                            'juga akan mencapai batas per jam.'],
+                                           ['“Tidak ada yang dapat diunduh di postingan ini”',
+                                            'Postingan itu mungkin tidak punya berkas publik, situsnya mungkin '
+                                            'sudah berubah, atau terjadi gangguan singkat di YouTube. Coba lagi '
+                                            'tautan itu saja. Jika terus gagal, berkas itu tidak tersedia bagi '
+                                            'pengunjung yang tidak masuk.'],
+                                           ['ZIP tidak muncul',
+                                            'Biarkan tab tetap terbuka sampai browser menyimpan berkasnya. Di '
+                                            'komputer biasanya masuk ke Downloads. Di iPhone, lihat di File. Jika '
+                                            'ZIP tidak dapat dibuat, halaman akan mengatakannya; ketuk Unduh lagi. '
+                                            'Berkas yang harus disimpan server dihapus sekitar satu jam setelah '
+                                            'ZIP siap, jadi simpan ZIP-nya sebelumnya.',
+                                            'Detail lainnya: <a href="/limits/">batas</a>, <a '
+                                            'href="/how-to/youtube/">YouTube</a>, <a '
+                                            'href="/how-to/instagram/">Instagram</a>, <a '
+                                            'href="/how-to/tiktok/">TikTok</a>, <a href="/faq/">pertanyaan '
+                                            'umum</a>.']],
+                              'faq': [('Mengapa hanya sebagian tautan yang gagal?',
+                                       'Setiap tautan ditangani sendiri. Postingan pribadi, terlalu panjang, atau '
+                                       'yang diblokir gagal; yang lain tetap masuk ke ZIP.'),
+                                      ('Bisakah saya mengunduh Stories Instagram?',
+                                       'Tidak. Situs ini tidak masuk, jadi Stories dan Highlights dilewati.'),
+                                      ('Dailymotion terlihat kualitasnya rendah',
+                                       'Tanpa masuk ke Dailymotion, berkas publik sering hanya 288p. Itu batas '
+                                       'jaringan itu, bukan sakelar Premium yang hilang.'),
+                                      ('Kepada siapa saya meminta pengembalian dana?',
+                                       'Lihat <a href="/refund/">kebijakan pengembalian dana</a>. Pemroses '
+                                       'pembayaran pada tanda terima yang menangani pengembalian.')]},
+        '/limits/': {'title': 'Batas gratis dan Premium di situs ini',
+                     'desc': 'Batas yang benar-benar berlaku: 33 atau 100 tautan, 720p atau 1080p, 10 atau 60 '
+                             'menit, 120 tautan per jam, dan 500 per bulan.',
+                     'h1': 'Batas unduhan di situs ini',
+                     'lead': 'Ini adalah batas yang benar-benar ditegakkan server. Berlaku untuk semua jaringan '
+                             'yang didukung, termasuk daftar campuran.',
+                     'crumb': 'Batas',
+                     'tool': True,
+                     'howto': [('Tempel tautannya',
+                                'Tambahkan hingga 33 tautan publik di halaman gratis, atau 100 dengan Premium.'),
+                               ('Periksa batasnya',
+                                'Video yang terlalu panjang atau terlalu besar ditolak; baris lain tetap selesai.'),
+                               ('Unduh satu ZIP', 'Ketuk Unduh dan biarkan tab tetap terbuka.')],
+                     'sections': [['Gratis, tanpa akun',
+                                   '<ul><li>Hingga 33 tautan dalam satu batch.</li><li>Video hingga 720p. Untuk '
+                                   'video vertikal seperti YouTube Short, itu berarti hingga 720×1280 (batasnya '
+                                   'adalah sisi yang lebih pendek).</li><li>Sekitar 10 menit per video (600 '
+                                   'detik).</li><li>Sekitar 120 tautan per jam dari satu alamat.</li><li>Foto dan '
+                                   'slide karusel disimpan sebagai gambar dalam mode Auto.</li><li>Tidak ada masuk '
+                                   'ke Instagram, YouTube, atau situs lain, jadi postingan pribadi dan Stories '
+                                   'dilewati.</li></ul>'],
+                                  ['Premium',
+                                   'Premium berharga US$28 per bulan atau US$120 per tahun. Mengizinkan 100 tautan '
+                                   'sekaligus, video hingga 1080p, dan sekitar 60 menit (3600 detik) per video. '
+                                   'Batch Anda berjalan mendahului batch gratis. Paket bulanan dan tahunan '
+                                   'mencakup 500 tautan setiap bulan kalender, dihitung dalam UTC untuk akun yang '
+                                   'sudah masuk. Setelah batas itu, unduhan berlanjut dengan batas gratis sampai '
+                                   'bulan dimulai lagi. Iklan saat ini dimatikan untuk semua pengunjung, termasuk '
+                                   'di halaman gratis.'],
+                                  ['Yang bukan batas paket',
+                                   'Sebuah situs tetap dapat menolak permintaan publik: pembatasan Instagram, '
+                                   'postingan yang dihapus, pemblokiran wilayah, atau berkas Dailymotion yang '
+                                   'tanpa masuk hanya 288p. Premium tidak menaikkan hambatan itu. Video YouTube '
+                                   'yang dibatasi usia dan membutuhkan akun Google tetap tidak tersedia di kedua '
+                                   'paket.',
+                                   'Lihat <a href="/pricing/">harga</a>, <a href="/troubleshooting/">error '
+                                   'unduhan</a>, dan <a href="/faq/">pertanyaan umum</a>.']],
+                     'faq': [('Apakah 500 tautan per bulan berlaku jika saya belum masuk?',
+                              'Batas 500 dihitung pada akun yang sudah masuk. Pengunjung yang belum masuk dibatasi '
+                              'oleh batch 33 tautan dan batas sekitar 120 tautan per jam.'),
+                             ('Apakah 720p cukup untuk Shorts?',
+                              'Short bersifat vertikal. Hingga 720p di situs ini berarti hingga 720×1280 di '
+                              'halaman gratis, bukan kotak 360p.'),
+                             ('Apakah Premium membuka postingan pribadi?',
+                              'Tidak. Tidak ada paket yang masuk ke jejaring sosial.')]},
+        '/faq/': {'title': 'Pertanyaan umum | Bulk Media Downloader',
+                  'desc': 'Jawaban tentang situs yang didukung, batas gratis, Premium US$28 per bulan atau US$120 '
+                          'per tahun, dan batas 500 tautan per bulan.',
+                  'h1': 'Pertanyaan yang sering diajukan',
+                  'lead': 'Jawaban singkat tentang pengunduh massal. Kotak di bawah adalah alat yang sama seperti '
+                          'di beranda: tambahkan hingga 33 tautan publik dan simpan satu ZIP.',
+                  'crumb': 'Pertanyaan umum',
+                  'tool': True,
+                  'howto': [('Tempel tautannya',
+                             'Tambahkan tautan publik YouTube, Instagram, TikTok, atau jaringan lain yang '
+                             'didukung, hingga 33 di halaman gratis.'),
+                            ('Pilih format', 'Biarkan Auto untuk daftar campuran, atau pilih MP4 atau MP3.'),
+                            ('Unduh satu ZIP',
+                             'Ketuk Unduh dan biarkan tab tetap terbuka sampai browser menyimpan ZIP.')],
+                  'sections': [['Panduan per jaringan',
+                                '<ul><li><a href="/how-to/youtube/">Cara mengunduh banyak video YouTube '
+                                'sekaligus</a></li><li><a href="/how-to/instagram/">Cara mengunduh banyak video '
+                                'dan foto Instagram sekaligus</a></li><li><a href="/how-to/tiktok/">Cara mengunduh '
+                                'banyak video TikTok sekaligus</a></li><li><a href="/how-to/facebook/">Cara '
+                                'mengunduh banyak video Facebook sekaligus</a></li><li><a href="/how-to/x/">Cara '
+                                'mengunduh banyak video X sekaligus</a></li><li><a href="/how-to/pinterest/">Cara '
+                                'mengunduh banyak pin Pinterest sekaligus</a></li><li><a '
+                                'href="/how-to/reddit/">Cara mengunduh banyak video Reddit '
+                                'sekaligus</a></li><li><a href="/how-to/vimeo/">Cara mengunduh banyak video Vimeo '
+                                'sekaligus</a></li><li><a href="/how-to/dailymotion/">Cara mengunduh banyak video '
+                                'Dailymotion sekaligus</a></li><li><a href="/how-to/imgur/">Cara mengunduh banyak '
+                                'berkas Imgur sekaligus</a></li><li><a href="/how-to/flickr/">Cara mengunduh '
+                                'banyak foto Flickr sekaligus</a></li><li><a href="/how-to/wikimedia/">Cara '
+                                'mengunduh banyak berkas Wikimedia sekaligus</a></li></ul>',
+                                'Harga dan jumlah tautan bulanan juga ada di <a href="/pricing/">halaman '
+                                'harga</a>.']],
+                  'faq': [('Apa yang dilakukan Bulk Media Downloader?',
+                           'Ini adalah situs yang mengunduh daftar tautan publik sebagai satu ZIP di browser Anda. '
+                           'Tempel tautannya, ketuk Unduh, dan simpan berkas yang berhasil.'),
+                          ('Situs mana yang dapat saya gunakan?',
+                           'YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion, '
+                           'Wikimedia, Imgur, dan Flickr. Tautan publik lain diterima jika pengunduh dapat '
+                           'membacanya.'),
+                          ('Apakah ini gratis?',
+                           'Ya. Halaman gratis mengizinkan 33 tautan sekaligus, video hingga 720p, dan sekitar 10 '
+                           'menit per video. Foto disimpan sebagai gambar jika situs menyediakannya.'),
+                          ('Berapa harga Premium?',
+                           'Premium seharga US$28 per bulan atau US$120 per tahun. Dua belas bulan seharga US$28 '
+                           'akan menjadi US$336, jadi paket tahunan adalah US$120.'),
+                          ('Berapa banyak tautan yang termasuk Premium?',
+                           'Paket bulanan dan tahunan sama-sama mencakup 500 tautan setiap bulan kalender, '
+                           'dihitung dalam UTC untuk akun yang sudah masuk.'),
+                          ('Apa yang terjadi setelah 500 tautan?',
+                           'Unduhan tetap berlanjut. Sampai bulan dimulai lagi, batch menggunakan batas gratis (33 '
+                           'tautan sekaligus, 720p, sekitar 10 menit). Iklan saat ini dimatikan untuk semua '
+                           'pengunjung.'),
+                          ('Apakah saya perlu memasang sesuatu?',
+                           'Tidak. Buka pengunduh di browser ponsel atau komputer.'),
+                          ('Bisakah saya mengunduh postingan pribadi?',
+                           'Tidak. Situs ini tidak masuk. Stories dan postingan yang hanya muncul setelah masuk '
+                           'dilewati.'),
+                          ('Apa yang boleh saya unduh?',
+                           'Hanya konten yang Anda buat atau yang berhak Anda simpan. Anda bertanggung jawab atas '
+                           'apa yang Anda unduh.'),
+                          ('ZIP disimpan di mana?',
+                           'Browser Anda yang menyimpannya, biasanya di Downloads. Di iPhone, buka lewat File.')]},
+        '/bulk-download-guide/': {'title': 'Cara mengunduh banyak video sekaligus',
+                                  'desc': 'Cara mengunduh banyak video sekaligus dari YouTube, Instagram, TikTok, '
+                                          'dan lainnya: hingga 33 tautan, banyak jaringan, satu ZIP.',
+                                  'h1': 'Cara mengunduh banyak video sekaligus',
+                                  'lead': 'Situs ini adalah pengunduh massal untuk beberapa jejaring sosial, bukan '
+                                          'alat satu tautan dan bukan halaman khusus TikTok. Tempel hingga 33 '
+                                          'tautan publik, campur jaringannya, dan simpan satu ZIP.',
+                                  'crumb': 'Panduan unduhan massal',
+                                  'tool': True,
+                                  'howto': [('Salin tautan publik',
+                                             'Gunakan Bagikan lalu Salin tautan, atau bilah alamat, di setiap '
+                                             'situs.'),
+                                            ('Susun daftarnya',
+                                             'Tambahkan hingga 33 tautan, dari satu jaringan atau beberapa, dalam '
+                                             'urutan apa pun.'),
+                                            ('Unduh satu ZIP',
+                                             'Ketuk Unduh. Berkas yang berhasil dan failures.txt masuk ke satu '
+                                             'ZIP.')],
+                                  'sections': [['Mengapa daftar lebih baik daripada satu tautan demi satu tautan',
+                                                'Sebagian besar pengunduh, termasuk situs terkenal yang hanya '
+                                                'untuk TikTok, mengambil satu alamat dan memberikan satu berkas. '
+                                                'Jika Anda punya dua puluh Reel, dua puluh TikTok, dan beberapa '
+                                                'video YouTube, Anda akan mengulang langkah yang sama puluhan '
+                                                'kali. Di sini, daftar itulah pekerjaannya: tambahkan setiap '
+                                                'tautan, atau tempel satu blok ke satu kolom, lalu ketuk Unduh '
+                                                'sekali.'],
+                                               ['Campur jaringan dalam ZIP yang sama',
+                                                'Satu batch dapat mencakup YouTube (video dan Shorts), Instagram '
+                                                '(Reel, video, foto, karusel), TikTok (video dan rangkaian foto), '
+                                                'Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion, Wikimedia, '
+                                                'Imgur, dan Flickr. Auto menjaga video sebagai MP4 dan foto '
+                                                'sebagai gambar. Satu ZIP tiba di browser Anda; alamat yang gagal '
+                                                'tercantum di failures.txt.'],
+                                               ['Langkah-langkah',
+                                                '<ol><li>Di setiap situs, buka postingan publik dan salin '
+                                                'tautannya (Bagikan lalu Salin tautan, atau bilah '
+                                                'alamat).</li><li>Tempel tautan pertama. Ketuk Tambah tautan untuk '
+                                                'yang berikutnya, atau tempel beberapa tautan sekaligus agar '
+                                                'terbagi menjadi baris. Halaman gratis memungkinkan 33 '
+                                                'baris.</li><li>Biarkan Auto, kecuali Anda hanya ingin MP4 atau '
+                                                'hanya MP3.</li><li>Ketuk Unduh dan biarkan tab tetap terbuka '
+                                                'sampai browser menyimpan ZIP.</li></ol>'],
+                                               ['Batas yang perlu direncanakan',
+                                                'Gratis: 720p, sekitar 10 menit per video, 33 tautan, sekitar 120 '
+                                                'tautan per jam dari satu alamat. Premium (US$28 per bulan atau '
+                                                'US$120 per tahun): 1080p, sekitar 60 menit, 100 tautan sekaligus, '
+                                                '500 tautan setiap bulan kalender untuk akun yang sudah masuk. '
+                                                'Postingan pribadi, Stories, dan video yang memerlukan masuk '
+                                                'dilewati di kedua paket.',
+                                                'Panduan per situs: <a href="/how-to/youtube/">YouTube</a>, <a '
+                                                'href="/how-to/instagram/">Instagram</a>, <a '
+                                                'href="/how-to/tiktok/">TikTok</a>, <a '
+                                                'href="/how-to/facebook/">Facebook</a>, <a '
+                                                'href="/how-to/x/">X</a>. Juga <a href="/supported-sites/">situs '
+                                                'yang didukung</a> dan <a '
+                                                'href="/compare-downloaders/">perbandingan dengan alat satu '
+                                                'tautan</a>.']],
+                                  'faq': [('Bisakah saya mencampur Instagram dan YouTube dalam satu pekerjaan?',
+                                           'Ya. Itulah perbedaan utama dibanding pengunduh satu jaringan atau satu '
+                                           'tautan.'),
+                                          ('Apa isi ZIP-nya?',
+                                           'Berkas yang berhasil, diberi nama agar mudah dibedakan, plus '
+                                           'failures.txt untuk baris yang gagal.'),
+                                          ('Apakah saya perlu ekstensi?',
+                                           'Tidak. Kotak di halaman ini adalah pengunduhnya.')]},
+        '/supported-sites/': {'title': 'Situs yang didukung untuk unduhan massal',
+                              'desc': 'Situs pengunduh ini: YouTube, Instagram, TikTok, Facebook, X, Pinterest, '
+                                      'Reddit, Vimeo, Dailymotion, Wikimedia, Imgur, dan Flickr.',
+                              'h1': 'Situs yang didukung untuk unduhan massal',
+                              'lead': 'Setiap situs di bawah dapat berbagi satu daftar, hingga 33 tautan di '
+                                      'halaman gratis, dan masuk ke satu ZIP. Ini pengunduh massal multi-jaringan, '
+                                      'bukan halaman khusus TikTok.',
+                              'crumb': 'Situs yang didukung',
+                              'tool': True,
+                              'howto': [('Salin tautan publik',
+                                         'Gunakan tautan dari salah satu situs dalam daftar di halaman ini.'),
+                                        ('Tempel hingga 33 tautan',
+                                         'Anda dapat mencampur jaringan dalam satu batch.'),
+                                        ('Unduh satu ZIP', 'Ketuk Unduh di kotak di atas.')],
+                              'sections': [['Jaringan video dan foto',
+                                            '<ul><li><a href="/youtube-downloader/">YouTube</a> — video dan Shorts '
+                                            'publik sebagai MP4, atau MP3. Tautan playlist menyimpan video itu '
+                                            'saja, bukan seluruh daftar. Video yang dibatasi usia dan memerlukan '
+                                            'masuk dilewati.</li><li><a '
+                                            'href="/instagram-downloader/">Instagram</a> — Reel, postingan video, '
+                                            'foto, dan slide karusel publik. Bukan Stories, Highlights, atau akun '
+                                            'pribadi.</li><li><a href="/tiktok-downloader/">TikTok</a> — video '
+                                            'publik, biasanya tanpa tanda air ketika TikTok menyajikan berkas itu, '
+                                            'dan rangkaian foto. Bukan Stories.</li><li><a '
+                                            'href="/facebook-downloader/">Facebook</a> — video publik (satu '
+                                            'berkas, HD jika ada) dan foto publik.</li><li><a '
+                                            'href="/twitter-downloader/">X (Twitter)</a> — video dan gambar '
+                                            'publik.</li><li><a href="/pinterest-downloader/">Pinterest</a> — pin '
+                                            'publik: gambar, slide karusel, atau video.</li><li><a '
+                                            'href="/reddit-downloader/">Reddit</a> — video, gambar, dan galeri '
+                                            'publik, tanpa masuk ke Reddit.</li><li><a '
+                                            'href="/vimeo-downloader/">Vimeo</a> — video publik sebagai MP4 atau '
+                                            'MP3. Video Vimeo yang hanya bisa dibuka setelah masuk '
+                                            'dilewati.</li><li><a href="/dailymotion-downloader/">Dailymotion</a> '
+                                            '— video publik. Tanpa masuk ke Dailymotion, berkas publik sering '
+                                            'hanya 288p.</li></ul>'],
+                                           ['Pustaka gambar',
+                                            '<ul><li><a href="/wikimedia-downloader/">Wikimedia</a> — berkas '
+                                            'terkini dari halaman berkas publik Commons atau Wikipedia, bukan '
+                                            'revisi lama.</li><li><a href="/imgur-downloader/">Imgur</a> — gambar, '
+                                            'album, dan video publik.</li><li><a '
+                                            'href="/flickr-downloader/">Flickr</a> — foto publik, termasuk tautan '
+                                            'pendek flic.kr.</li></ul>'],
+                                           ['Yang tidak dapat ditambahkan paket mana pun',
+                                            'Situs ini tidak masuk, jadi postingan pribadi, video khusus anggota, '
+                                            'dan Stories tetap di luar jangkauan. Tautan publik lain masih bisa '
+                                            'berfungsi jika pengunduh dapat membacanya, tetapi daftar di atas '
+                                            'adalah yang kami uji dan dokumentasikan. Unduh hanya yang berhak Anda '
+                                            'simpan.',
+                                            '<a href="/bulk-download-guide/">Panduan unduhan massal</a> · <a '
+                                            'href="/limits/">batas</a> · <a href="/how-to/youtube/">panduan per '
+                                            'situs</a>']],
+                              'faq': [('Bisakah saya mencampur dua belas jaringan dalam satu daftar?',
+                                       'Ya. Hingga 33 tautan di halaman gratis, dari campuran situs yang '
+                                       'didokumentasikan, dalam satu ZIP.'),
+                                      ('Apakah tautan playlist, papan, atau profil mengunduh semuanya?',
+                                       'Tidak. Hanya berkas dari alamat itu yang disimpan. Salin setiap postingan '
+                                       'atau berkas yang Anda inginkan.'),
+                                      ('Apakah Stories didukung?',
+                                       'Tidak. Situs ini tidak masuk, jadi Stories, Highlights, dan postingan '
+                                       'pribadi dilewati.')]},
+        '/compare-downloaders/': {'title': 'Unduhan massal versus satu tautan',
+                                  'desc': 'Perbedaan pengunduh multi-jaringan ini dari alat satu tautan atau '
+                                          'khusus TikTok: 33 tautan, jaringan campuran, satu ZIP.',
+                                  'h1': 'Massal dan multi-jaringan, versus satu tautan demi satu tautan',
+                                  'lead': 'Banyak pengunduh populer mengambil satu tautan dari satu jaringan. '
+                                          'Situs ini dibuat untuk sebuah daftar: hingga 33 tautan publik, dari '
+                                          'beberapa jejaring sosial, disimpan sebagai satu ZIP.',
+                                  'crumb': 'Bandingkan pengunduh',
+                                  'tool': True,
+                                  'howto': [('Tempel sebuah daftar, bukan satu tautan',
+                                             'Tambahkan tautan publik dari satu atau beberapa situs yang didukung, '
+                                             'hingga 33 di halaman gratis.'),
+                                            ('Unduh satu ZIP',
+                                             'Ketuk Unduh. Jaringan campuran tetap masuk ke satu arsip.')],
+                                  'sections': [['Untuk apa situs ini',
+                                                'Jika Anda sering menyimpan banyak video atau foto publik — folder '
+                                                'Reel, campuran TikTok dan klip YouTube, kumpulan berkas Reddit '
+                                                'atau Flickr — alat satu tautan membuat Anda mengulang langkah '
+                                                'tempel-dan-tunggu yang sama untuk setiap alamat. Di sini Anda '
+                                                'menyusun daftar sekali. Jaringan campuran diperbolehkan. Baris '
+                                                'yang gagal dilaporkan; yang lain tetap selesai.'],
+                                               ['Yang dilakukan dengan baik oleh situs khusus TikTok',
+                                                'Pengunduh khusus TikTok bisa menjadi pilihan tepat jika Anda '
+                                                'punya tepat satu alamat TikTok dan hanya peduli pada jaringan '
+                                                'itu. Situs ini juga menyimpan video TikTok publik (dan dapat '
+                                                'mengambil banyak sekaligus), tetapi tidak terbatas pada TikTok. '
+                                                'Jika Anda membutuhkan Instagram, YouTube, Facebook, X, atau '
+                                                'campuran dalam pekerjaan yang sama, halaman khusus TikTok tidak '
+                                                'akan mengerjakan itu.'],
+                                               ['Batas yang jujur',
+                                                'Situs ini tidak masuk, jadi tidak dapat menyimpan postingan '
+                                                'pribadi, Stories, atau video YouTube yang dibatasi usia dan '
+                                                'membutuhkan akun Google. Beberapa situs satu tautan mungkin '
+                                                'tampak mampu membuka postingan yang terkunci jika mereka memakai '
+                                                'akun sendiri; kami tidak melakukan itu di sini. Dailymotion '
+                                                'sering hanya menyediakan 288p tanpa masuk. Kualitas gratis '
+                                                'berhenti di 720p dan sekitar 10 menit. Batasan itu '
+                                                'didokumentasikan di <a href="/limits/">batas</a> dan <a '
+                                                'href="/troubleshooting/">error unduhan</a>.'],
+                                               ['Iklan dan ekstensi',
+                                                'Iklan saat ini dimatikan di setiap halaman. Tidak ada pengalihan '
+                                                'saat memuat dan tidak ada iklan layar penuh. Anda tidak memasang '
+                                                'ekstensi browser. ZIP dibuat di browser Anda.',
+                                                'Buka <a href="/">pengunduh massal</a>, baca <a '
+                                                'href="/bulk-download-guide/">panduannya</a>, atau buka halaman '
+                                                'jaringan seperti <a href="/tiktok-downloader/">TikTok</a>, <a '
+                                                'href="/instagram-downloader/">Instagram</a>, atau <a '
+                                                'href="/youtube-downloader/">YouTube</a>.']],
+                                  'faq': [('Apakah ini hanya untuk TikTok?',
+                                           'Tidak. TikTok adalah salah satu dari dua belas situs yang '
+                                           'didokumentasikan, dan Anda dapat mencampurnya dalam satu batch.'),
+                                          ('Berapa banyak tautan yang dapat saya tempel?',
+                                           '33 di halaman gratis, 100 dengan Premium, dalam satu ZIP.'),
+                                          ('Apakah Anda mengklaim lebih cepat daripada setiap situs lain?',
+                                           'Tidak. Kecepatan tergantung pada situs sumber dan berkasnya. Perbedaan '
+                                           'yang kami dokumentasikan adalah daftarnya: banyak tautan, beberapa '
+                                           'jaringan, satu ZIP.')]}},
+ 'tr': {'/troubleshooting/': {'title': 'Toplu indirme hatalarını giderme',
+                              'desc': 'Bir bağlantı başarısız olursa ne yapmalı: özel gönderiler, süre sınırları, '
+                                      'engeller, başarısız satırlar ve ZIP. Bu siteye özel.',
+                              'h1': 'Toplu indirme hatalarını giderme',
+                              'lead': 'Listedeki bir bağlantı başarısız olsa da diğerleri yine de bitmelidir. '
+                                      'Nedeni o satırda ve ZIP içindeki failures.txt dosyasında yazar. Bu sayfa, '
+                                      'bu sitenin gerçekten gösterdiği iletileri listeler.',
+                              'crumb': 'İndirme hataları',
+                              'tool': True,
+                              'howto': [('Herkese açık bağlantıları yapıştırın',
+                                         'Başarısız adresleri veya yeni bir listeyi ekleyin; ücretsiz sayfada en '
+                                         'fazla 33 bağlantı.'),
+                                        ('Yeniden indirin',
+                                         'İndir’e dokunun ve sekmeyi açık tutun. Dosyaların çoğu zaten elinizdeyse '
+                                         'yalnızca başarısız satırları yeniden deneyin.'),
+                                        ('Satırı ve failures.txt dosyasını okuyun',
+                                         'Neden o satırda ve ZIP içindeki failures.txt dosyasında yazar.')],
+                              'sections': [['Yalnızca ZIP’e değil, satıra bakın',
+                                            'Her bağlantının kendi durumu vardır. Başarısız bir satır parti işini '
+                                            'iptal etmez. ZIP hazır olduğunda failures.txt, çalışmayan adresleri '
+                                            'listeler. Yalnızca o bağlantıları yeniden deneyin veya site '
+                                            'indirmeleri kısıtlıyorsa bekleyin.'],
+                                           ['Özel, giriş gerektiren veya yaş sınırlı gönderiler',
+                                            'Bu site YouTube, Instagram, TikTok veya diğer ağlara asla giriş '
+                                            'yapmaz. Bir gönderi özelse, yalnızca arkadaşlara veya üyelere açıksa '
+                                            'ya da yalnızca girişten sonra görünüyorsa kaydedilemez. Google hesabı '
+                                            'isteyen yaş sınırlı YouTube videoları aynı nedenle atlanır. Stories '
+                                            've Highlights desteklenmez. Hesapsız, gizli pencerede açılan herkese '
+                                            'açık bir bağlantı kullanın.'],
+                                           ['Süre, kalite ve saatlik sınır',
+                                            'Ücretsiz sayfada yaklaşık 10 dakikadan uzun bir video reddedilir ve '
+                                            'kalite 720p’de durur (dikey bir Short için 720×1280). Bir parti 33 '
+                                            'bağlantıda biter. Aynı adresten saatte yaklaşık 120 bağlantı '
+                                            'başlatabilirsiniz. Premium yaklaşık 60 dakikaya, 1080p’ye ve bir '
+                                            'seferde 100 bağlantıya izin verir; oturum açık hesap için her takvim '
+                                            'ayında (UTC) 500 bağlantı vardır. Bu aylık tavanın ardından, ay '
+                                            'yenilenene kadar ücretsiz sınırlarla indirmeye devam edebilirsiniz.'],
+                                           ['“Site şu anda indirmeleri kısıtlıyor”',
+                                            'Instagram ve bazen diğer siteler, veri merkezi adreslerini yavaşlatır '
+                                            'veya engeller. Birkaç dakika bekleyin ve yalnızca başarısız satırları '
+                                            'yeniden deneyin. Tüm listeyi tekrar tekrar göndermeyin; saatlik '
+                                            'tavana da çarparsınız.'],
+                                           ['“Bu gönderide indirilecek bir şey bulunamadı”',
+                                            'Gönderide herkese açık bir dosya olmayabilir, site sayfayı '
+                                            'değiştirmiş olabilir veya kısa bir YouTube aksaklığı olmuş olabilir. '
+                                            'Yalnızca o bağlantıyı yeniden deneyin. Sürekli başarısız olursa, '
+                                            'dosya oturum açmamış bir ziyaretçi için kullanılabilir değildir.'],
+                                           ['ZIP görünmüyor',
+                                            'Tarayıcı dosyayı kaydedene kadar sekmeyi açık tutun. Bilgisayarda '
+                                            'genellikle İndirilenler klasörüne düşer. iPhone’da Dosyalar’a bakın. '
+                                            'ZIP oluşturulamazsa sayfa bunu söyler; İndir’e yeniden dokunun. '
+                                            'Sunucunun tutmak zorunda kaldığı dosyalar, ZIP hazır olduktan '
+                                            'yaklaşık bir saat sonra silinir; bu yüzden ZIP’i o zamandan önce '
+                                            'kaydedin.',
+                                            'Daha fazla ayrıntı: <a href="/limits/">sınırlar</a>, <a '
+                                            'href="/how-to/youtube/">YouTube</a>, <a '
+                                            'href="/how-to/instagram/">Instagram</a>, <a '
+                                            'href="/how-to/tiktok/">TikTok</a>, <a href="/faq/">sık sorulan '
+                                            'sorular</a>.']],
+                              'faq': [('Neden yalnızca bazı bağlantılar başarısız oldu?',
+                                       'Her bağlantı kendi başına işlenir. Özel, fazla uzun veya engellenmiş '
+                                       'gönderiler başarısız olur; gerisi yine ZIP’e girer.'),
+                                      ('Instagram Stories indirebilir miyim?',
+                                       'Hayır. Site giriş yapmaz, bu yüzden Stories ve Highlights atlanır.'),
+                                      ('Dailymotion düşük kaliteli görünüyor',
+                                       'Dailymotion’a giriş olmadan herkese açık dosya çoğu zaman yalnızca '
+                                       '288p’dir. Bu o ağın sınırıdır, eksik bir Premium anahtarı değildir.'),
+                                      ('İadeyi kime sorabilirim?',
+                                       '<a href="/refund/">İade politikasına</a> bakın. Makbuzdaki ödeme işlemcisi '
+                                       'iadeleri yürütür.')]},
+        '/limits/': {'title': 'Bu sitedeki ücretsiz ve Premium sınırlar',
+                     'desc': 'Gerçek sınırlar: 33 veya 100 bağlantı, 720p veya 1080p, 10 veya 60 dakika, saatte '
+                             '120 bağlantı ve hesapta ayda 500.',
+                     'h1': 'Bu sitedeki indirme sınırları',
+                     'lead': 'Bunlar sunucunun gerçekten uyguladığı sınırlardır. Desteklenen her ağ için, karışık '
+                             'bir listede de geçerlidir.',
+                     'crumb': 'Sınırlar',
+                     'tool': True,
+                     'howto': [('Bağlantıları yapıştırın',
+                                'Ücretsiz sayfada en fazla 33 herkese açık bağlantı ekleyin, Premium ile 100.'),
+                               ('Sınırları kontrol edin',
+                                'Çok uzun veya çok büyük bir video reddedilir; diğer satırlar yine biter.'),
+                               ('Bir ZIP indirin', 'İndir’e dokunun ve sekmeyi açık tutun.')],
+                     'sections': [['Ücretsiz, hesapsız',
+                                   '<ul><li>Bir partide en fazla 33 bağlantı.</li><li>Video en fazla 720p. YouTube '
+                                   'Short gibi dikey bir videoda bu, en fazla 720×1280 demektir (tavan kısa '
+                                   'kenardadır).</li><li>Video başına yaklaşık 10 dakika (600 saniye).</li><li>Bir '
+                                   'adresten saatte yaklaşık 120 bağlantı.</li><li>Fotoğraflar ve karusel '
+                                   'slaytları Auto kipinde resim olarak kaydedilir.</li><li>Instagram, YouTube '
+                                   'veya diğer sitelere giriş yoktur, bu yüzden özel gönderiler ve Stories '
+                                   'atlanır.</li></ul>'],
+                                  ['Premium',
+                                   'Premium ayda 28 $ veya yılda 120 $ tutar. Bir seferde 100 bağlantıya, 1080p '
+                                   'videoya ve video başına yaklaşık 60 dakikaya (3600 saniye) izin verir. '
+                                   'Partiniz ücretsiz partilerden önce çalışır. Aylık ve yıllık plan, oturum açık '
+                                   'hesap için her takvim ayında UTC ile sayılan 500 bağlantı içerir. Bu tavandan '
+                                   'sonra indirmeler, ay yenilenene kadar ücretsiz sınırlarla sürer. Reklamlar şu '
+                                   'anda tüm ziyaretçiler için, ücretsiz sayfa dahil, kapalıdır.'],
+                                  ['Plan sınırı olmayan şeyler',
+                                   'Bir site yine de herkese açık bir isteği reddedebilir: Instagram hız sınırı, '
+                                   'silinmiş bir gönderi, bölge engeli veya giriş olmadan yalnızca 288p olan bir '
+                                   'Dailymotion dosyası. Premium bu engelleri yükseltmez. Google hesabı isteyen '
+                                   'yaş sınırlı YouTube videoları her iki planda da kullanılamaz.',
+                                   '<a href="/pricing/">Fiyatlara</a>, <a href="/troubleshooting/">indirme '
+                                   'hatalarına</a> ve <a href="/faq/">sık sorulan sorulara</a> bakın.']],
+                     'faq': [('Ayda 500 bağlantı, oturum açık değilken de geçerli midir?',
+                              '500’lük tavan, oturum açık hesapta sayılır. Oturum açmamış bir ziyaretçi 33’lük '
+                              'parti ve saatte yaklaşık 120 bağlantı tavanıyla sınırlıdır.'),
+                             ('Shorts için 720p yeterli midir?',
+                              'Short dikeydir. Bu sitede 720p’ye kadar, ücretsiz sayfada 720×1280’e kadar '
+                              'demektir; 360p’lik bir kare değil.'),
+                             ('Premium özel gönderileri açar mı?',
+                              'Hayır. Hiçbir plan sosyal ağlara giriş yapmaz.')]},
+        '/faq/': {'title': 'Sık sorulan sorular | Bulk Media Downloader',
+                  'desc': 'Desteklenen siteler, ücretsiz sınırlar, ayda 28 $ veya yılda 120 $ tutan Premium ve '
+                          'ayda 500 bağlantılık tavan hakkında yanıtlar.',
+                  'h1': 'Sık sorulan sorular',
+                  'lead': 'Toplu indirici hakkında kısa yanıtlar. Aşağıdaki kutu, ana sayfadakiyle aynı araçtır: '
+                          'en fazla 33 herkese açık bağlantı ekleyin ve bir ZIP kaydedin.',
+                  'crumb': 'Sık sorulan sorular',
+                  'tool': True,
+                  'howto': [('Bağlantıları yapıştırın',
+                             'YouTube, Instagram, TikTok veya diğer desteklenen herkese açık bağlantıları ekleyin; '
+                             'ücretsiz sayfada en fazla 33.'),
+                            ('Bir biçim seçin', 'Karışık bir listede Auto’yu bırakın veya MP4 ya da MP3 seçin.'),
+                            ('Bir ZIP indirin',
+                             'İndir’e dokunun ve tarayıcı ZIP’i kaydedene kadar sekmeyi açık tutun.')],
+                  'sections': [['Ağa göre kılavuzlar',
+                                '<ul><li><a href="/how-to/youtube/">Birden fazla YouTube videosunu bir kerede '
+                                'indirme</a></li><li><a href="/how-to/instagram/">Birden fazla Instagram videosunu '
+                                've fotoğrafını bir kerede indirme</a></li><li><a href="/how-to/tiktok/">Birden '
+                                'fazla TikTok videosunu bir kerede indirme</a></li><li><a '
+                                'href="/how-to/facebook/">Birden fazla Facebook videosunu bir kerede '
+                                'indirme</a></li><li><a href="/how-to/x/">Birden fazla X videosunu bir kerede '
+                                'indirme</a></li><li><a href="/how-to/pinterest/">Birden fazla Pinterest pinini '
+                                'bir kerede indirme</a></li><li><a href="/how-to/reddit/">Birden fazla Reddit '
+                                'videosunu bir kerede indirme</a></li><li><a href="/how-to/vimeo/">Birden fazla '
+                                'Vimeo videosunu bir kerede indirme</a></li><li><a '
+                                'href="/how-to/dailymotion/">Birden fazla Dailymotion videosunu bir kerede '
+                                'indirme</a></li><li><a href="/how-to/imgur/">Birden fazla Imgur dosyasını bir '
+                                'kerede indirme</a></li><li><a href="/how-to/flickr/">Birden fazla Flickr '
+                                'fotoğrafını bir kerede indirme</a></li><li><a href="/how-to/wikimedia/">Birden '
+                                'fazla Wikimedia dosyasını bir kerede indirme</a></li></ul>',
+                                'Fiyatlar ve aylık bağlantı sayısı <a href="/pricing/">fiyat sayfasında</a> da '
+                                'vardır.']],
+                  'faq': [('Bulk Media Downloader ne yapar?',
+                           'Tarayıcınızda herkese açık bağlantılardan oluşan bir listeyi tek ZIP olarak indiren '
+                           'bir sitedir. Bağlantıları yapıştırın, İndir’e dokunun ve çalışan dosyaları kaydedin.'),
+                          ('Hangi siteleri kullanabilirim?',
+                           'YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion, '
+                           'Wikimedia, Imgur ve Flickr. İndirici okuyabildiğinde diğer herkese açık bağlantılar da '
+                           'kabul edilir.'),
+                          ('Ücretsiz midir?',
+                           'Evet. Ücretsiz sayfa bir seferde 33 bağlantıya, 720p’ye kadar videoya ve video başına '
+                           'yaklaşık 10 dakikaya izin verir. Siteler sunduğunda fotoğraflar resim olarak '
+                           'kaydedilir.'),
+                          ('Premium ne kadar tutar?',
+                           'Premium ayda 28 $ veya yılda 120 $ tutar. 28 $’dan on iki ay 336 $ eder, bu yüzden '
+                           'yıllık plan 120 $’dır.'),
+                          ('Premium kaç bağlantı içerir?',
+                           'Hem aylık hem yıllık plan, oturum açık hesap için her takvim ayında UTC ile sayılan '
+                           '500 bağlantı içerir.'),
+                          ('500 bağlantıdan sonra ne olur?',
+                           'İndirmeler sürer. Ay yenilenene kadar parti ücretsiz sınırları kullanır (bir seferde '
+                           '33 bağlantı, 720p, yaklaşık 10 dakika). Reklamlar şu anda tüm ziyaretçiler için '
+                           'kapalıdır.'),
+                          ('Bir şey yüklemem gerekir mi?',
+                           'Hayır. İndiriciyi telefon veya bilgisayar tarayıcısında açın.'),
+                          ('Özel gönderi indirebilir miyim?',
+                           'Hayır. Site giriş yapmaz. Stories ve yalnızca girişten sonra görünen gönderiler '
+                           'atlanır.'),
+                          ('Neleri indirme hakkım var?',
+                           'Yalnızca sizin oluşturduğunuz veya saklama hakkınız olan içerik. İndirdiğiniz '
+                           'şeylerden siz sorumlusunuz.'),
+                          ('ZIP nereye kaydedilir?',
+                           'Tarayıcınız kaydeder, genellikle İndirilenler’e. iPhone’da Dosyalar üzerinden '
+                           'açılır.')]},
+        '/bulk-download-guide/': {'title': 'Birden fazla videoyu bir kerede indirme',
+                                  'desc': 'YouTube, Instagram, TikTok ve daha fazlasından birden fazla videoyu bir '
+                                          'kerede indirme: 33 bağlantıya kadar, karışık ağlar, tek ZIP.',
+                                  'h1': 'Birden fazla videoyu bir kerede indirme',
+                                  'lead': 'Bu site birkaç sosyal ağ için toplu bir indiricidir; tek bağlantılı bir '
+                                          'araç veya yalnızca TikTok sayfası değildir. En fazla 33 herkese açık '
+                                          'bağlantı yapıştırın, ağları karıştırın ve bir ZIP kaydedin.',
+                                  'crumb': 'Toplu indirme kılavuzu',
+                                  'tool': True,
+                                  'howto': [('Herkese açık bağlantıları kopyalayın',
+                                             'Her sitede Paylaş ve Bağlantıyı kopyala’yı veya adres çubuğunu '
+                                             'kullanın.'),
+                                            ('Listeyi oluşturun',
+                                             'Bir veya birkaç ağdan, herhangi bir sırayla, en fazla 33 bağlantı '
+                                             'ekleyin.'),
+                                            ('Bir ZIP indirin',
+                                             'İndir’e dokunun. Başarılı dosyalar ve failures.txt tek ZIP’e '
+                                             'girer.')],
+                                  'sections': [['Neden bir liste, tek tek bağlantıdan iyidir',
+                                                'Çoğu indirici, bilinen yalnızca TikTok siteleri dahil, tek bir '
+                                                'adres alır ve size tek bir dosya verir. Yirmi Reel, yirmi TikTok '
+                                                've birkaç YouTube videonuz varsa aynı adımları onlarca kez '
+                                                'tekrarlarsınız. Burada iş listedir: her bağlantıyı ekleyin veya '
+                                                'bir alana bir blok yapıştırın ve bir kez İndir’e dokunun.'],
+                                               ['Ağları aynı ZIP’te karıştırın',
+                                                'Bir parti YouTube (videolar ve Shorts), Instagram (Reel, '
+                                                'videolar, fotoğraflar, karuseller), TikTok (videolar ve fotoğraf '
+                                                'gösterileri), Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion, '
+                                                'Wikimedia, Imgur ve Flickr içerebilir. Auto, videoları MP4, '
+                                                'fotoğrafları resim olarak bırakır. Tarayıcınıza bir ZIP gelir; '
+                                                'başarısız adresler failures.txt içinde listelenir.'],
+                                               ['Adımlar',
+                                                '<ol><li>Her sitede herkese açık gönderiyi açın ve bağlantıyı '
+                                                'kopyalayın (Paylaş, sonra Bağlantıyı kopyala veya adres '
+                                                'çubuğu).</li><li>İlk bağlantıyı yapıştırın. Sonraki için Bağlantı '
+                                                'ekle’ye dokunun veya birkaç bağlantıyı birden yapıştırın ki '
+                                                'satırlara ayrılsın. Ücretsiz sayfa 33 satıra izin '
+                                                'verir.</li><li>Yalnızca MP4 veya yalnızca MP3 istemiyorsanız '
+                                                'Auto’yu bırakın.</li><li>İndir’e dokunun ve tarayıcı ZIP’i '
+                                                'kaydedene kadar sekmeyi açık tutun.</li></ol>'],
+                                               ['Planlamanız gereken sınırlar',
+                                                'Ücretsiz: 720p, video başına yaklaşık 10 dakika, 33 bağlantı, bir '
+                                                'adresten saatte yaklaşık 120 bağlantı. Premium (ayda 28 $ veya '
+                                                'yılda 120 $): 1080p, yaklaşık 60 dakika, bir seferde 100 '
+                                                'bağlantı, oturum açık hesap için her takvim ayında 500 bağlantı. '
+                                                'Özel gönderiler, Stories ve giriş isteyen videolar her iki planda '
+                                                'da atlanır.',
+                                                'Site kılavuzları: <a href="/how-to/youtube/">YouTube</a>, <a '
+                                                'href="/how-to/instagram/">Instagram</a>, <a '
+                                                'href="/how-to/tiktok/">TikTok</a>, <a '
+                                                'href="/how-to/facebook/">Facebook</a>, <a '
+                                                'href="/how-to/x/">X</a>. Ayrıca <a '
+                                                'href="/supported-sites/">desteklenen siteler</a> ve <a '
+                                                'href="/compare-downloaders/">tek bağlantılı araçlarla '
+                                                'karşılaştırma</a>.']],
+                                  'faq': [('Instagram ile YouTube’u aynı işte karıştırabilir miyim?',
+                                           'Evet. Tek ağlı veya tek bağlantılı bir indiriciden asıl fark budur.'),
+                                          ('ZIP’te ne vardır?',
+                                           'Çalışan dosyalar, ayırt edebileceğiniz adlarla, ve başarısız satırlar '
+                                           'için failures.txt.'),
+                                          ('Bir eklenti gerekir mi?',
+                                           'Hayır. Bu sayfadaki kutu indiricinin kendisidir.')]},
+        '/supported-sites/': {'title': 'Toplu indirme için desteklenen siteler',
+                              'desc': 'Bu indiricinin siteleri: YouTube, Instagram, TikTok, Facebook, X, '
+                                      'Pinterest, Reddit, Vimeo, Dailymotion, Wikimedia, Imgur ve Flickr.',
+                              'h1': 'Toplu indirme için desteklenen siteler',
+                              'lead': 'Aşağıdaki her site aynı listeyi paylaşabilir, ücretsiz sayfada en fazla 33 '
+                                      'bağlantı, ve tek ZIP’te toplanır. Bu, çok ağlı bir toplu indiricidir; '
+                                      'yalnızca TikTok sayfası değildir.',
+                              'crumb': 'Desteklenen siteler',
+                              'tool': True,
+                              'howto': [('Herkese açık bir bağlantı kopyalayın',
+                                         'Bu sayfadaki listeden desteklenen herhangi bir sitenin bağlantısını '
+                                         'kullanın.'),
+                                        ('En fazla 33 bağlantı yapıştırın',
+                                         'Ağları aynı partide karıştırabilirsiniz.'),
+                                        ('Bir ZIP indirin', 'Yukarıdaki kutuda İndir’e dokunun.')],
+                              'sections': [['Video ve fotoğraf ağları',
+                                            '<ul><li><a href="/youtube-downloader/">YouTube</a> — herkese açık '
+                                            'videolar ve Shorts, MP4 veya MP3 olarak. Bir oynatma listesi '
+                                            'bağlantısı o videoyu kaydeder, listenin tamamını değil. Giriş isteyen '
+                                            'yaş sınırlı videolar atlanır.</li><li><a '
+                                            'href="/instagram-downloader/">Instagram</a> — herkese açık Reel’ler, '
+                                            'video gönderileri, fotoğraflar ve karusel slaytları. Stories, '
+                                            'Highlights veya özel hesaplar yok.</li><li><a '
+                                            'href="/tiktok-downloader/">TikTok</a> — herkese açık videolar, TikTok '
+                                            'o dosyayı sunduğunda genellikle filigransız, ve fotoğraf gösterileri. '
+                                            'Stories yok.</li><li><a href="/facebook-downloader/">Facebook</a> — '
+                                            'herkese açık videolar (varsa HD, tek dosya) ve herkese açık '
+                                            'fotoğraflar.</li><li><a href="/twitter-downloader/">X (Twitter)</a> — '
+                                            'herkese açık videolar ve görseller.</li><li><a '
+                                            'href="/pinterest-downloader/">Pinterest</a> — herkese açık pinler: '
+                                            'resim, karusel slaytları veya video.</li><li><a '
+                                            'href="/reddit-downloader/">Reddit</a> — herkese açık videolar, '
+                                            'görseller ve galeriler, Reddit’e giriş olmadan.</li><li><a '
+                                            'href="/vimeo-downloader/">Vimeo</a> — herkese açık videolar, MP4 veya '
+                                            'MP3. Yalnızca girişle açılan Vimeo videoları atlanır.</li><li><a '
+                                            'href="/dailymotion-downloader/">Dailymotion</a> — herkese açık '
+                                            'videolar. Dailymotion’a giriş olmadan herkese açık dosya çoğu zaman '
+                                            'yalnızca 288p’dir.</li></ul>'],
+                                           ['Görsel arşivleri',
+                                            '<ul><li><a href="/wikimedia-downloader/">Wikimedia</a> — Commons veya '
+                                            'Wikipedia dosya sayfasındaki güncel herkese açık dosya, eski sürümler '
+                                            'değil.</li><li><a href="/imgur-downloader/">Imgur</a> — herkese açık '
+                                            'görseller, albümler ve videolar.</li><li><a '
+                                            'href="/flickr-downloader/">Flickr</a> — herkese açık fotoğraflar, '
+                                            'kısa flic.kr bağlantıları dahil.</li></ul>'],
+                                           ['Hiçbir planın ekleyemeyeceği şeyler',
+                                            'Site giriş yapmaz, bu yüzden özel gönderiler, yalnızca üyelere açık '
+                                            'videolar ve Stories erişimin dışında kalır. İndirici okuyabildiğinde '
+                                            'diğer herkese açık bağlantılar yine de çalışabilir, ancak yukarıdaki '
+                                            'liste test edip belgelediğimiz listedir. Yalnızca saklama hakkınız '
+                                            'olanı indirin.',
+                                            '<a href="/bulk-download-guide/">Toplu indirme kılavuzu</a> · <a '
+                                            'href="/limits/">sınırlar</a> · <a href="/how-to/youtube/">site '
+                                            'kılavuzları</a>']],
+                              'faq': [('On iki ağı bir listede karıştırabilir miyim?',
+                                       'Evet. Ücretsiz sayfada, belgelenen sitelerin herhangi bir karışımından, en '
+                                       'fazla 33 bağlantı, tek ZIP’te.'),
+                                      ('Oynatma listesi, pano veya profil bağlantısı her şeyi indirir mi?',
+                                       'Hayır. Yalnızca o adresin dosyası kaydedilir. İstediğiniz her gönderiyi '
+                                       'veya dosyayı kopyalayın.'),
+                                      ('Stories desteklenir mi?',
+                                       'Hayır. Site giriş yapmaz, bu yüzden Stories, Highlights ve özel gönderiler '
+                                       'atlanır.')]},
+        '/compare-downloaders/': {'title': 'Toplu indirme ile tek bağlantının farkı',
+                                  'desc': 'Bu çok ağlı toplu indiricinin tek bağlantılı veya yalnızca TikTok '
+                                          'araçlarından farkı: 33 bağlantı, karışık ağlar, tek ZIP.',
+                                  'h1': 'Toplu ve çok ağlı indirme, tek tek bağlantıya karşı',
+                                  'lead': 'Birçok tanınmış indirici, tek bir ağdan tek bir bağlantı alır. Bu site '
+                                          'bir liste için kurulmuştur: birkaç sosyal ağdan en fazla 33 herkese '
+                                          'açık bağlantı, tek ZIP olarak kaydedilir.',
+                                  'crumb': 'İndiricileri karşılaştırın',
+                                  'tool': True,
+                                  'howto': [('Tek bağlantı değil, bir liste yapıştırın',
+                                             'Bir veya daha fazla desteklenen siteden herkese açık bağlantı '
+                                             'ekleyin; ücretsiz sayfada en fazla 33.'),
+                                            ('Bir ZIP indirin',
+                                             'İndir’e dokunun. Karışık ağlar yine tek arşive girer.')],
+                                  'sections': [['Bu site ne işe yarar',
+                                                'Herkese açık birçok videoyu veya fotoğrafı düzenli '
+                                                'kaydediyorsanız — bir Reel klasörü, TikTok ve YouTube kliplerinin '
+                                                'karışımı, bir dizi Reddit veya Flickr dosyası — tek bağlantılı '
+                                                'bir araç, her adres için aynı yapıştır-bekle adımlarını '
+                                                'tekrarlamanızı ister. Burada listeyi bir kez kurarsınız. Karışık '
+                                                'ağlara izin vardır. Başarısız satırlar bildirilir; gerisi yine '
+                                                'biter.'],
+                                               ['Yalnızca TikTok sitesinin iyi yaptığı şey',
+                                                'Yalnızca TikTok indiricisi, tam olarak bir TikTok adresiniz varsa '
+                                                've yalnızca o ağı önemsiyorsanız iyi bir seçim olabilir. Bu site '
+                                                'de herkese açık TikTok videolarını kaydeder (ve bir kerede '
+                                                'birçoğunu alabilir) ama TikTok ile sınırlı değildir. Aynı işte '
+                                                'Instagram, YouTube, Facebook, X veya bir karışım gerekiyorsa, '
+                                                'yalnızca TikTok sayfası o işi yapmaz.'],
+                                               ['Dürüst sınırlar',
+                                                'Bu site giriş yapmaz, bu yüzden özel gönderileri, Stories’i veya '
+                                                'Google hesabı isteyen yaş sınırlı YouTube videolarını kaydedemez. '
+                                                'Bazı tek bağlantılı siteler, kendi hesaplarını kullanıyorlarsa '
+                                                'korumalı bir gönderiyi açıyor gibi görünebilir; biz burada bunu '
+                                                'yapmayız. Dailymotion giriş olmadan çoğu zaman yalnızca 288p '
+                                                'sunar. Ücretsiz kalite 720p ve yaklaşık 10 dakikada durur. Bu '
+                                                'kısıtlar <a href="/limits/">sınırlar</a> ve <a '
+                                                'href="/troubleshooting/">indirme hataları</a> sayfalarında '
+                                                'belgelenir.'],
+                                               ['Reklamlar ve eklentiler',
+                                                'Reklamlar şu anda her sayfada kapalıdır. Yüklemede yönlendirme ve '
+                                                'tam ekran geçiş reklamı yoktur. Bir tarayıcı eklentisi '
+                                                'yüklemezsiniz. ZIP tarayıcınızda oluşturulur.',
+                                                '<a href="/">Toplu indiriciyi</a> açın, <a '
+                                                'href="/bulk-download-guide/">kılavuzu</a> okuyun veya <a '
+                                                'href="/tiktok-downloader/">TikTok</a>, <a '
+                                                'href="/instagram-downloader/">Instagram</a> ya da <a '
+                                                'href="/youtube-downloader/">YouTube</a> gibi bir ağ sayfasına '
+                                                'gidin.']],
+                                  'faq': [('Bu yalnızca TikTok için midir?',
+                                           'Hayır. TikTok, belgelenen on iki siteden biridir ve bunları aynı '
+                                           'partide karıştırabilirsiniz.'),
+                                          ('Kaç bağlantı yapıştırabilirim?',
+                                           'Ücretsiz sayfada 33, Premium ile 100, tek ZIP’te.'),
+                                          ('Her siteden daha hızlı olduğunuzu mu iddia ediyorsunuz?',
+                                           'Hayır. Hız, kaynak siteye ve dosyaya bağlıdır. Belgelediğimiz fark '
+                                           'listedir: birçok bağlantı, birkaç ağ, bir ZIP.')]}},
+ 'ru': {'/troubleshooting/': {'title': 'Как исправить ошибки массовой загрузки',
+                              'desc': 'Что делать, если ссылка не сработала: закрытые посты, лимит длительности, '
+                                      'ограничения, неудачные строки и ZIP. Именно для этого сайта.',
+                              'h1': 'Как исправить ошибки массовой загрузки',
+                              'lead': 'Если одна ссылка в списке не сработала, остальные всё равно должны '
+                                      'завершиться. Причина указана в этой строке и в failures.txt внутри ZIP. На '
+                                      'этой странице собраны сообщения, которые сайт действительно показывает.',
+                              'crumb': 'Ошибки загрузки',
+                              'tool': True,
+                              'howto': [('Вставьте открытые ссылки',
+                                         'Добавьте или вставьте адреса, которые не сработали, или новый список — '
+                                         'до 33 на бесплатной странице.'),
+                                        ('Скачайте снова',
+                                         'Нажмите «Скачать» и не закрывайте вкладку. Если большая часть файлов уже '
+                                         'есть, повторите только неудачные строки.'),
+                                        ('Прочитайте строку и failures.txt',
+                                         'Причина указана в этой строке и в failures.txt внутри ZIP.')],
+                              'sections': [['Смотрите строку, а не только ZIP',
+                                            'У каждой ссылки свой статус. Неудачная строка не отменяет пакет. '
+                                            'Когда ZIP готов, в failures.txt перечислены адреса, которые не '
+                                            'сработали. Повторите только эти ссылки или подождите, если сайт '
+                                            'ограничивает загрузки.'],
+                                           ['Закрытые посты, вход в аккаунт и возрастное ограничение',
+                                            'Этот сайт никогда не входит в YouTube, Instagram, TikTok и другие '
+                                            'сети. Если пост закрытый, только для друзей, только для участников '
+                                            'или виден после входа, его нельзя сохранить. Видео YouTube с '
+                                            'возрастным ограничением, которые просят аккаунт Google, пропускаются '
+                                            'по той же причине. Stories и Highlights не поддерживаются. '
+                                            'Используйте открытую ссылку, которая открывается в приватном окне '
+                                            'браузера без аккаунта.'],
+                                           ['Длительность, качество и лимит в час',
+                                            'На бесплатной странице видео длиннее примерно 10 минут отклоняется, а '
+                                            'качество останавливается на 720p (720×1280 для вертикального Short). '
+                                            'Пакет ограничен 33 ссылками. С одного адреса можно начать примерно '
+                                            '120 ссылок в час. Premium позволяет около 60 минут, 1080p и 100 '
+                                            'ссылок за раз, а также 500 ссылок каждый календарный месяц (UTC) для '
+                                            'аккаунта со входом. После этого месячного потолка можно продолжать '
+                                            'скачивать по бесплатным лимитам, пока месяц не начнётся заново.'],
+                                           ['«Сайт сейчас ограничивает загрузки»',
+                                            'Instagram и иногда другие сайты замедляют или блокируют адреса '
+                                            'центров обработки данных. Подождите несколько минут и повторите '
+                                            'только неудачные строки. Не отправляйте весь список снова и снова — '
+                                            'иначе вы упрётесь ещё и в часовой лимит.'],
+                                           ['«В этом посте нечего скачивать»',
+                                            'В посте может не быть открытого файла, сайт мог изменить страницу, '
+                                            'или произошёл короткий сбой YouTube. Повторите только эту ссылку. '
+                                            'Если она снова не срабатывает, файл недоступен посетителю без входа.'],
+                                           ['ZIP не появляется',
+                                            'Не закрывайте вкладку, пока браузер не сохранит файл. На компьютере '
+                                            'он обычно попадает в «Загрузки». На iPhone смотрите в «Файлы». Если '
+                                            'ZIP не удалось собрать, страница об этом напишет; нажмите «Скачать» '
+                                            'ещё раз. Файлы, которые сервер должен был хранить, удаляются примерно '
+                                            'через час после готовности ZIP, поэтому сохраните архив заранее.',
+                                            'Подробнее: <a href="/limits/">лимиты</a>, <a '
+                                            'href="/how-to/youtube/">YouTube</a>, <a '
+                                            'href="/how-to/instagram/">Instagram</a>, <a '
+                                            'href="/how-to/tiktok/">TikTok</a>, <a href="/faq/">часто задаваемые '
+                                            'вопросы</a>.']],
+                              'faq': [('Почему не сработали только некоторые ссылки?',
+                                       'Каждая ссылка обрабатывается отдельно. Закрытые, слишком длинные или '
+                                       'заблокированные посты не проходят; остальные всё равно попадают в ZIP.'),
+                                      ('Можно ли скачать Stories из Instagram?',
+                                       'Нет. Сайт не входит в аккаунт, поэтому Stories и Highlights пропускаются.'),
+                                      ('У Dailymotion низкое качество',
+                                       'Без входа в Dailymotion открытый файл часто бывает только 288p. Это '
+                                       'ограничение самой сети, а не отсутствующий переключатель Premium.'),
+                                      ('К кому обращаться за возвратом?',
+                                       'См. <a href="/refund/">политику возврата</a>. Возвратами занимается '
+                                       'платёжный сервис, указанный в квитанции.')]},
+        '/limits/': {'title': 'Бесплатные и Premium-лимиты этого сайта',
+                     'desc': 'Реальные лимиты: 33 или 100 ссылок, 720p или 1080p, 10 или 60 минут, 120 ссылок в '
+                             'час и 500 в месяц на аккаунте со входом.',
+                     'h1': 'Лимиты загрузки на этом сайте',
+                     'lead': 'Это лимиты, которые сервер действительно применяет. Они действуют для всех '
+                             'поддерживаемых сетей, в том числе в смешанном списке.',
+                     'crumb': 'Лимиты',
+                     'tool': True,
+                     'howto': [('Вставьте ссылки',
+                                'Добавьте до 33 открытых ссылок на бесплатной странице или 100 с Premium.'),
+                               ('Проверьте лимиты',
+                                'Слишком длинное или тяжёлое видео отклоняется; остальные строки всё равно '
+                                'завершаются.'),
+                               ('Скачайте один ZIP', 'Нажмите «Скачать» и не закрывайте вкладку.')],
+                     'sections': [['Бесплатно, без аккаунта',
+                                   '<ul><li>До 33 ссылок в одном пакете.</li><li>Видео до 720p. Для вертикального '
+                                   'ролика, например YouTube Short, это до 720×1280 (ограничение по короткой '
+                                   'стороне).</li><li>Около 10 минут на видео (600 секунд).</li><li>Около 120 '
+                                   'ссылок в час с одного адреса.</li><li>Фото и слайды карусели сохраняются как '
+                                   'изображения в режиме «Авто».</li><li>Входа в Instagram, YouTube и другие сайты '
+                                   'нет, поэтому закрытые посты и Stories пропускаются.</li></ul>'],
+                                  ['Premium',
+                                   'Premium стоит 28 $ в месяц или 120 $ в год. Он позволяет 100 ссылок за раз, '
+                                   'видео до 1080p и около 60 минут (3600 секунд) на видео. Ваш пакет запускается '
+                                   'раньше бесплатных. И месячный, и годовой тариф включают 500 ссылок каждый '
+                                   'календарный месяц, которые считаются по UTC для аккаунта со входом. После '
+                                   'этого потолка загрузки продолжаются по бесплатным лимитам, пока месяц не '
+                                   'начнётся заново. Реклама сейчас отключена для всех посетителей, в том числе на '
+                                   'бесплатной странице.'],
+                                  ['Что не является лимитом тарифа',
+                                   'Сайт всё равно может отклонить открытый запрос: ограничение частоты Instagram, '
+                                   'удалённый пост, региональная блокировка или файл Dailymotion, который без '
+                                   'входа бывает только 288p. Premium эти барьеры не поднимает. Видео YouTube с '
+                                   'возрастным ограничением, для которых нужен аккаунт Google, недоступны в обоих '
+                                   'тарифах.',
+                                   'См. <a href="/pricing/">цены</a>, <a href="/troubleshooting/">ошибки '
+                                   'загрузки</a> и <a href="/faq/">часто задаваемые вопросы</a>.']],
+                     'faq': [('Действуют ли 500 ссылок в месяц, если я не вошёл?',
+                              'Потолок в 500 считается на аккаунте со входом. Посетитель без входа ограничен '
+                              'пакетом из 33 ссылок и потолком около 120 ссылок в час.'),
+                             ('Хватает ли 720p для Shorts?',
+                              'Short вертикальный. «До 720p» на этом сайте означает до 720×1280 на бесплатной '
+                              'странице, а не квадрат 360p.'),
+                             ('Открывает ли Premium закрытые посты?',
+                              'Нет. Ни один тариф не входит в социальные сети.')]},
+        '/faq/': {'title': 'Частые вопросы | Bulk Media Downloader',
+                  'desc': 'Ответы о поддерживаемых сайтах, бесплатных лимитах, Premium за 28 $ в месяц или 120 $ в '
+                          'год и потолке 500 ссылок в месяц.',
+                  'h1': 'Часто задаваемые вопросы',
+                  'lead': 'Короткие ответы о массовом загрузчике. Поле ниже — тот же инструмент, что на главной: '
+                          'добавьте до 33 открытых ссылок и сохраните один ZIP.',
+                  'crumb': 'Частые вопросы',
+                  'tool': True,
+                  'howto': [('Вставьте ссылки',
+                             'Добавьте открытые ссылки YouTube, Instagram, TikTok или других поддерживаемых сетей '
+                             '— до 33 на бесплатной странице.'),
+                            ('Выберите формат', 'Оставьте «Авто» для смешанного списка или выберите MP4 или MP3.'),
+                            ('Скачайте один ZIP',
+                             'Нажмите «Скачать» и не закрывайте вкладку, пока браузер не сохранит ZIP.')],
+                  'sections': [['Руководства по сетям',
+                                '<ul><li><a href="/how-to/youtube/">Как скачать сразу много видео с '
+                                'YouTube</a></li><li><a href="/how-to/instagram/">Как скачать сразу много видео и '
+                                'фото из Instagram</a></li><li><a href="/how-to/tiktok/">Как скачать сразу много '
+                                'видео с TikTok</a></li><li><a href="/how-to/facebook/">Как скачать сразу много '
+                                'видео с Facebook</a></li><li><a href="/how-to/x/">Как скачать сразу много видео с '
+                                'X</a></li><li><a href="/how-to/pinterest/">Как скачать сразу много пинов с '
+                                'Pinterest</a></li><li><a href="/how-to/reddit/">Как скачать сразу много видео с '
+                                'Reddit</a></li><li><a href="/how-to/vimeo/">Как скачать сразу много видео с '
+                                'Vimeo</a></li><li><a href="/how-to/dailymotion/">Как скачать сразу много видео с '
+                                'Dailymotion</a></li><li><a href="/how-to/imgur/">Как скачать сразу много файлов с '
+                                'Imgur</a></li><li><a href="/how-to/flickr/">Как скачать сразу много фото с '
+                                'Flickr</a></li><li><a href="/how-to/wikimedia/">Как скачать сразу много файлов с '
+                                'Wikimedia</a></li></ul>',
+                                'Цены и месячный счётчик ссылок также есть на <a href="/pricing/">странице '
+                                'тарифов</a>.']],
+                  'faq': [('Что делает Bulk Media Downloader?',
+                           'Это сайт, который скачивает список открытых ссылок одним ZIP в вашем браузере. '
+                           'Вставьте ссылки, нажмите «Скачать» и сохраните файлы, которые удалось получить.'),
+                          ('Какие сайты можно использовать?',
+                           'YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion, '
+                           'Wikimedia, Imgur и Flickr. Другие открытые ссылки принимаются, если загрузчик может их '
+                           'прочитать.'),
+                          ('Это бесплатно?',
+                           'Да. Бесплатная страница позволяет 33 ссылки за раз, видео до 720p и около 10 минут на '
+                           'видео. Фото сохраняются как изображения, если сайт их отдаёт.'),
+                          ('Сколько стоит Premium?',
+                           'Premium стоит 28 $ в месяц или 120 $ в год. Двенадцать месяцев по 28 $ были бы 336 $, '
+                           'поэтому годовой тариф — 120 $.'),
+                          ('Сколько ссылок включает Premium?',
+                           'И месячный, и годовой тариф включают 500 ссылок каждый календарный месяц, которые '
+                           'считаются по UTC для аккаунта со входом.'),
+                          ('Что происходит после 500 ссылок?',
+                           'Загрузки продолжаются. До начала нового месяца пакет идёт по бесплатным лимитам (33 '
+                           'ссылки за раз, 720p, около 10 минут). Реклама сейчас отключена для всех посетителей.'),
+                          ('Нужно ли что-то устанавливать?',
+                           'Нет. Откройте загрузчик в браузере телефона или компьютера.'),
+                          ('Можно ли скачивать закрытые посты?',
+                           'Нет. Сайт не входит в аккаунт. Stories и посты, которые видны только после входа, '
+                           'пропускаются.'),
+                          ('Что мне разрешено скачивать?',
+                           'Только контент, который вы создали или имеете право сохранять. Вы отвечаете за то, что '
+                           'скачиваете.'),
+                          ('Куда сохраняется ZIP?',
+                           'Его сохраняет браузер, обычно в папку «Загрузки». На iPhone он открывается через '
+                           '«Файлы».')]},
+        '/bulk-download-guide/': {'title': 'Как скачать сразу много видео',
+                                  'desc': 'Как скачать сразу много видео с YouTube, Instagram, TikTok и других '
+                                          'сетей: до 33 ссылок, смешанные сети, один ZIP.',
+                                  'h1': 'Как скачать сразу много видео',
+                                  'lead': 'Этот сайт — массовый загрузчик для нескольких социальных сетей, а не '
+                                          'инструмент на одну ссылку и не страница только для TikTok. Вставьте до '
+                                          '33 открытых ссылок, смешайте сети и сохраните один ZIP.',
+                                  'crumb': 'Руководство по массовой загрузке',
+                                  'tool': True,
+                                  'howto': [('Скопируйте открытые ссылки',
+                                             'На каждом сайте используйте «Поделиться» и «Копировать ссылку» или '
+                                             'адресную строку.'),
+                                            ('Соберите список',
+                                             'Добавьте до 33 ссылок — из одной сети или из нескольких, в любом '
+                                             'порядке.'),
+                                            ('Скачайте один ZIP',
+                                             'Нажмите «Скачать». Удачные файлы и failures.txt попадут в один '
+                                             'ZIP.')],
+                                  'sections': [['Почему список удобнее, чем по одной ссылке',
+                                                'Большинство загрузчиков, в том числе известные сайты только для '
+                                                'TikTok, берут один адрес и отдают один файл. Если у вас двадцать '
+                                                'Reels, двадцать TikTok и несколько роликов YouTube, те же шаги '
+                                                'пришлось бы повторять десятки раз. Здесь работа — это список: '
+                                                'добавьте каждую ссылку или вставьте блок в одно поле и нажмите '
+                                                '«Скачать» один раз.'],
+                                               ['Смешивайте сети в одном ZIP',
+                                                'В пакет можно включить YouTube (видео и Shorts), Instagram '
+                                                '(Reels, видео, фото, карусели), TikTok (видео и фотослайды), '
+                                                'Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion, Wikimedia, '
+                                                'Imgur и Flickr. «Авто» оставляет видео как MP4, а фото как '
+                                                'изображения. ZIP приходит в браузер; неудачные адреса перечислены '
+                                                'в failures.txt.'],
+                                               ['Шаги',
+                                                '<ol><li>На каждом сайте откройте открытый пост и скопируйте '
+                                                'ссылку («Поделиться», затем «Копировать ссылку», или адресная '
+                                                'строка).</li><li>Вставьте первую ссылку. Нажмите «Добавить '
+                                                'ссылку» для следующей или вставьте сразу несколько, чтобы они '
+                                                'разделились на строки. Бесплатная страница допускает 33 '
+                                                'строки.</li><li>Оставьте «Авто», если вам не нужны только MP4 или '
+                                                'только MP3.</li><li>Нажмите «Скачать» и не закрывайте вкладку, '
+                                                'пока браузер не сохранит ZIP.</li></ol>'],
+                                               ['Какие лимиты закладывать',
+                                                'Бесплатно: 720p, около 10 минут на видео, 33 ссылки, около 120 '
+                                                'ссылок в час с одного адреса. Premium (28 $ в месяц или 120 $ в '
+                                                'год): 1080p, около 60 минут, 100 ссылок за раз, 500 ссылок каждый '
+                                                'календарный месяц для аккаунта со входом. Закрытые посты, Stories '
+                                                'и видео, для которых нужен вход, пропускаются в обоих тарифах.',
+                                                'Руководства по сайтам: <a href="/how-to/youtube/">YouTube</a>, <a '
+                                                'href="/how-to/instagram/">Instagram</a>, <a '
+                                                'href="/how-to/tiktok/">TikTok</a>, <a '
+                                                'href="/how-to/facebook/">Facebook</a>, <a '
+                                                'href="/how-to/x/">X</a>. Также <a '
+                                                'href="/supported-sites/">поддерживаемые сайты</a> и <a '
+                                                'href="/compare-downloaders/">сравнение с инструментами на одну '
+                                                'ссылку</a>.']],
+                                  'faq': [('Можно ли смешать Instagram и YouTube в одном задании?',
+                                           'Да. В этом и главное отличие от загрузчика одной сети или одной '
+                                           'ссылки.'),
+                                          ('Что внутри ZIP?',
+                                           'Файлы, которые удалось получить, с именами, по которым их можно '
+                                           'отличить, и failures.txt для строк, которые не сработали.'),
+                                          ('Нужно ли расширение?',
+                                           'Нет. Поле на этой странице и есть загрузчик.')]},
+        '/supported-sites/': {'title': 'Поддерживаемые сайты для массовой загрузки',
+                              'desc': 'Сайты этого загрузчика: YouTube, Instagram, TikTok, Facebook, X, Pinterest, '
+                                      'Reddit, Vimeo, Dailymotion, Wikimedia, Imgur и Flickr.',
+                              'h1': 'Поддерживаемые сайты для массовой загрузки',
+                              'lead': 'Каждый сайт ниже может быть в одном списке — до 33 ссылок на бесплатной '
+                                      'странице — и попасть в один ZIP. Это массовый загрузчик для нескольких '
+                                      'сетей, а не страница только для TikTok.',
+                              'crumb': 'Поддерживаемые сайты',
+                              'tool': True,
+                              'howto': [('Скопируйте открытую ссылку',
+                                         'Возьмите ссылку с любого сайта из списка на этой странице.'),
+                                        ('Вставьте до 33 ссылок', 'Сети можно смешивать в одном пакете.'),
+                                        ('Скачайте один ZIP', 'Нажмите «Скачать» в поле выше.')],
+                              'sections': [['Сети видео и фото',
+                                            '<ul><li><a href="/youtube-downloader/">YouTube</a> — открытые видео и '
+                                            'Shorts в MP4 или MP3. Ссылка на видео в плейлисте сохраняет только '
+                                            'это видео, не весь список. Видео с возрастным ограничением, которые '
+                                            'требуют входа, пропускаются.</li><li><a '
+                                            'href="/instagram-downloader/">Instagram</a> — открытые Reels, '
+                                            'видеопосты, фото и слайды карусели. Не Stories, Highlights и не '
+                                            'закрытые аккаунты.</li><li><a href="/tiktok-downloader/">TikTok</a> — '
+                                            'открытые видео, обычно без водяного знака, если TikTok отдаёт такой '
+                                            'файл, и фотослайды. Не Stories.</li><li><a '
+                                            'href="/facebook-downloader/">Facebook</a> — открытые видео (один '
+                                            'файл, HD если есть) и открытые фото.</li><li><a '
+                                            'href="/twitter-downloader/">X (Twitter)</a> — открытые видео и '
+                                            'изображения.</li><li><a href="/pinterest-downloader/">Pinterest</a> — '
+                                            'открытые пины: картинка, слайды карусели или видео.</li><li><a '
+                                            'href="/reddit-downloader/">Reddit</a> — открытые видео, изображения и '
+                                            'галереи без входа в Reddit.</li><li><a '
+                                            'href="/vimeo-downloader/">Vimeo</a> — открытые видео в MP4 или MP3. '
+                                            'Видео Vimeo, доступные только после входа, пропускаются.</li><li><a '
+                                            'href="/dailymotion-downloader/">Dailymotion</a> — открытые видео. Без '
+                                            'входа в Dailymotion открытый файл часто бывает только '
+                                            '288p.</li></ul>'],
+                                           ['Библиотеки изображений',
+                                            '<ul><li><a href="/wikimedia-downloader/">Wikimedia</a> — текущий '
+                                            'открытый файл со страницы файла Commons или Википедии, не старые '
+                                            'версии.</li><li><a href="/imgur-downloader/">Imgur</a> — открытые '
+                                            'изображения, альбомы и видео.</li><li><a '
+                                            'href="/flickr-downloader/">Flickr</a> — открытые фото, в том числе '
+                                            'короткие ссылки flic.kr.</li></ul>'],
+                                           ['Чего не добавит ни один тариф',
+                                            'Сайт не входит в аккаунты, поэтому закрытые посты, видео только для '
+                                            'участников и Stories остаются недоступны. Другие открытые ссылки всё '
+                                            'же могут сработать, если загрузчик их читает, но список выше — это '
+                                            'то, что мы проверяем и документируем. Скачивайте только то, что '
+                                            'имеете право сохранять.',
+                                            '<a href="/bulk-download-guide/">Руководство по массовой загрузке</a> '
+                                            '· <a href="/limits/">лимиты</a> · <a '
+                                            'href="/how-to/youtube/">руководства по сайтам</a>']],
+                              'faq': [('Можно ли смешать все двенадцать сетей в одном списке?',
+                                       'Да. До 33 ссылок на бесплатной странице, из любой смеси документированных '
+                                       'сайтов, в одном ZIP.'),
+                                      ('Скачивает ли ссылка на плейлист, доску или профиль всё сразу?',
+                                       'Нет. Сохраняется только файл по этому адресу. Скопируйте каждый нужный '
+                                       'пост или файл.'),
+                                      ('Поддерживаются ли Stories?',
+                                       'Нет. Сайт не входит в аккаунт, поэтому Stories, Highlights и закрытые '
+                                       'посты пропускаются.')]},
+        '/compare-downloaders/': {'title': 'Массовая загрузка и загрузка по одной ссылке',
+                                  'desc': 'Чем этот загрузчик нескольких сетей отличается от инструментов на одну '
+                                          'ссылку или только TikTok: 33 ссылки, смесь сетей, один ZIP.',
+                                  'h1': 'Массово и из нескольких сетей, а не по одной ссылке',
+                                  'lead': 'Многие известные загрузчики берут одну ссылку из одной сети. Этот сайт '
+                                          'сделан для списка: до 33 открытых ссылок из нескольких социальных '
+                                          'сетей, сохранённых одним ZIP.',
+                                  'crumb': 'Сравнение загрузчиков',
+                                  'tool': True,
+                                  'howto': [('Вставьте список, а не одну ссылку',
+                                             'Добавьте открытые ссылки с одного или нескольких поддерживаемых '
+                                             'сайтов — до 33 на бесплатной странице.'),
+                                            ('Скачайте один ZIP',
+                                             'Нажмите «Скачать». Смешанные сети всё равно попадут в один архив.')],
+                                  'sections': [['Для чего этот сайт',
+                                                'Если вы регулярно сохраняете много открытых видео или фото — '
+                                                'папку Reels, смесь TikTok и роликов YouTube, набор файлов с '
+                                                'Reddit или Flickr, — инструмент на одну ссылку заставляет '
+                                                'повторять одни и те же шаги «вставить и ждать» для каждого '
+                                                'адреса. Здесь вы собираете список один раз. Смешанные сети '
+                                                'разрешены. Неудачные строки отмечаются; остальные всё равно '
+                                                'завершаются.'],
+                                               ['Что хорошо делает сайт только для TikTok',
+                                                'Загрузчик только для TikTok может подойти, если у вас ровно один '
+                                                'адрес TikTok и вас интересует только эта сеть. Этот сайт тоже '
+                                                'сохраняет открытые видео TikTok (и может взять много сразу), но '
+                                                'не ограничен TikTok. Если в одном задании нужны Instagram, '
+                                                'YouTube, Facebook, X или смесь, страница только для TikTok эту '
+                                                'работу не сделает.'],
+                                               ['Честные ограничения',
+                                                'Этот сайт не входит в аккаунты, поэтому не может сохранять '
+                                                'закрытые посты, Stories и видео YouTube с возрастным '
+                                                'ограничением, для которых нужен аккаунт Google. Некоторые сайты '
+                                                'на одну ссылку могут выглядеть так, будто открывают защищённый '
+                                                'пост, если используют собственные аккаунты; здесь мы этого не '
+                                                'делаем. Dailymotion без входа часто даёт только 288p. Бесплатное '
+                                                'качество останавливается на 720p и примерно 10 минутах. Эти '
+                                                'ограничения описаны в разделах <a href="/limits/">лимиты</a> и <a '
+                                                'href="/troubleshooting/">ошибки загрузки</a>.'],
+                                               ['Реклама и расширения',
+                                                'Реклама сейчас отключена на всех страницах. Нет перенаправления '
+                                                'при загрузке и нет полноэкранного межстраничного объявления. '
+                                                'Расширение браузера ставить не нужно. ZIP собирается в вашем '
+                                                'браузере.',
+                                                'Откройте <a href="/">массовый загрузчик</a>, прочитайте <a '
+                                                'href="/bulk-download-guide/">руководство</a> или перейдите на '
+                                                'страницу сети, например <a href="/tiktok-downloader/">TikTok</a>, '
+                                                '<a href="/instagram-downloader/">Instagram</a> или <a '
+                                                'href="/youtube-downloader/">YouTube</a>.']],
+                                  'faq': [('Это только для TikTok?',
+                                           'Нет. TikTok — одна из двенадцати документированных сетей, и их можно '
+                                           'смешивать в одном пакете.'),
+                                          ('Сколько ссылок можно вставить?',
+                                           '33 на бесплатной странице, 100 с Premium, в одном ZIP.'),
+                                          ('Вы утверждаете, что быстрее любого другого сайта?',
+                                           'Нет. Скорость зависит от исходного сайта и файла. Разница, которую мы '
+                                           'фиксируем, — это список: много ссылок, несколько сетей, один ZIP.')]}}}

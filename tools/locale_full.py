@@ -223,10 +223,16 @@ def limits_html(lang, existing=None):
 
 def render_tool_page(lang, data, tool, limits, pages=None):
     steps = ''.join(f'<li><h3>{t}</h3>{d}</li>' for t, d in data.get('howto') or [])
+    def _chunk(p):
+        s = (p or '').lstrip()
+        if s.startswith(('<ul', '<ol', '<table', '<div')):
+            return s + '\n'
+        return f'<p>{p}</p>\n'
+
     sections = []
     for block in data.get('sections') or []:
         heading, paras = block[0], block[1:]
-        sections.append(f'<h2>{heading}</h2>\n' + ''.join(f'<p>{p}</p>\n' for p in paras))
+        sections.append(f'<h2>{heading}</h2>\n' + ''.join(_chunk(p) for p in paras))
     related = data.get('related') or ''
     body = f'''
 <section class="hero">
