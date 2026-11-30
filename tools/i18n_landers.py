@@ -1,3 +1,2710 @@
 """Remaining network landers for the eight wave-1 locales (not home/pricing/main five)."""
 
-LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pines, fotos y vídeos', 'desc': 'Descarga pines públicos de Pinterest en lote: fotos, carruseles y vídeos. Hasta 33 enlaces y un ZIP, sin iniciar sesión.', 'h1': 'Descargador de Pinterest para <span class="m">muchos pines a la vez</span>', 'lead': 'Pega enlaces de pines públicos de Pinterest —fotos, carruseles o vídeos— hasta 33, y guarda un ZIP. Puedes mezclarlos con otras redes en la misma lista.', 'crumb': 'Descargador de Pinterest', 'howto': [('Copia el enlace del pin', 'Abre el pin público y copia la dirección del pin, no un tablero ni un perfil.'), ('Añade hasta 33 enlaces', 'Los pines pueden ir en el mismo lote que YouTube o Instagram.'), ('Descarga el ZIP', 'Deja Auto para guardar la foto, el carrusel o el vídeo MP4.')], 'sections': [['Pines, no un tablero entero', 'Esta página guarda pines públicos. Cada pin es un archivo (o varios, si es un carrusel). Un enlace de tablero, de perfil o de búsqueda no descarga todos los pines: copia cada pin que quieras.', 'La caja de arriba es la misma herramienta masiva que en la <a href="/">página de inicio</a>. En Auto, una foto se queda en imagen, un vídeo en MP4 y un carrusel en un archivo por diapositiva. Audio (MP3) solo guarda el sonido de un pin de vídeo a 192 kbps y omite las fotos.'], ['Lo que esta página no hace', 'No inicia sesión en Pinterest. Los pines secretos o los que solo se ven al entrar en una cuenta no se pueden guardar. Si un pin no está disponible, esa fila muestra el motivo y queda en failures.txt; el resto del lote sigue.', 'Relacionado: <a href="/pinterest-video-downloader/">vídeos de Pinterest</a>, <a href="/how-to/pinterest/">guía masiva de Pinterest</a>, <a href="/mp3-downloader/">MP3</a>.']], 'faq': [('¿Puedo pegar un tablero y obtener todos los pines?', 'No. Copia cada pin público. Un tablero no es una lista de archivos.'), ('¿También se guardan las fotos?', 'Sí, si dejas Auto. El modo MP3 omite las imágenes.'), ('¿Hace falta una cuenta de Pinterest?', 'No. Solo se guardan pines públicos que se abren sin iniciar sesión.'), ('¿Puedo mezclar Pinterest con YouTube?', 'Sí. Hasta 33 enlaces en la página gratuita, en un solo ZIP.')], 'tool': True}, '/reddit-downloader/': {'title': 'Descargar Reddit: vídeos públicos y galerías', 'desc': 'Descarga vídeos e imágenes públicos de Reddit en lote. Pega hasta 33 enlaces y guarda un ZIP, sin iniciar sesión.', 'h1': 'Descargador de Reddit para <span class="m">vídeos y galerías</span>', 'lead': 'Guarda vídeos públicos de Reddit como MP4 y las diapositivas de una galería como fotos. Pega hasta 33 enlaces y descarga un ZIP.', 'crumb': 'Descargador de Reddit', 'howto': [('Copia el enlace público', 'Usa un enlace reddit.com, redd.it o v.redd.it que se abra sin iniciar sesión.'), ('Pega la lista', 'Hasta 33 enlaces, mezclados con otros sitios si quieres.'), ('Descarga el ZIP', 'Auto guarda MP4 y las fotos de la galería.')], 'sections': [['Vídeos y galerías, no posts de texto', 'Un vídeo público se guarda como MP4. Una galería se guarda diapositiva a diapositiva, en el mismo orden. Un post solo de texto no tiene archivo y queda como error. Los cruces (cross-posts) pueden funcionar si el archivo original es público.', 'No hace falta una cuenta. Los posts que Reddit oculta hasta que entras, incluido mucho contenido marcado como NSFW, no se pueden guardar aquí.'], ['Lo que esta página no hace', 'No inicia sesión. No guarda comentarios ni un subreddit entero. Si una fila falla, el motivo aparece y se escribe en failures.txt; las demás filas terminan.', 'Relacionado: <a href="/reddit-image-downloader/">imágenes de Reddit</a>, <a href="/how-to/reddit/">guía masiva de Reddit</a>, <a href="/imgur-downloader/">Imgur</a>.']], 'faq': [('¿Se guardan las diapositivas de una galería?', 'Sí. Cada diapositiva pública es su propio archivo, en orden.'), ('¿Qué pasa con un post de texto?', 'Esa fila no genera archivo y se lista en failures.txt. El resto sigue.'), ('¿Hace falta una cuenta de Reddit?', 'No. Solo se guardan posts que se abren sin iniciar sesión.'), ('¿Puedo mezclar Reddit con YouTube?', 'Sí. Hasta 33 enlaces en la página gratuita, en un ZIP.')], 'tool': True}, '/vimeo-downloader/': {'title': 'Descargar Vimeo: vídeos públicos a MP4', 'desc': 'Descarga vídeos públicos de Vimeo en lote, en MP4 o MP3. Hasta 33 enlaces y un ZIP. Sin contraseña ni inicio de sesión.', 'h1': 'Descargador de Vimeo para <span class="m">vídeos públicos</span>', 'lead': 'Pega enlaces públicos de Vimeo, hasta 33, y guarda cada vídeo como MP4 o solo el sonido como MP3 a 192 kbps, en un ZIP.', 'crumb': 'Descargador de Vimeo', 'howto': [('Copia el enlace de Vimeo', 'Abre el vídeo público y copia la dirección vimeo.com. Las páginas con contraseña no sirven.'), ('Añade hasta 33 enlaces', 'Puedes mezclarlos con YouTube u otras redes.'), ('Descarga el ZIP', 'Auto o Vídeo (MP4) guarda la imagen. Audio (MP3) guarda el sonido a 192 kbps.')], 'sections': [['Solo vídeos públicos', 'Esta página no inicia sesión en Vimeo y no escribe contraseñas. Un vídeo privado, con contraseña o que solo se abre tras entrar en una cuenta se omite, con el motivo en esa fila.', 'En la página gratuita el vídeo llega hasta 720p y unos 10 minutos. Premium permite 1080p y unos 60 minutos cuando existe un archivo público de ese tamaño.'], ['Lo que esta página no hace', 'No descarga un canal entero ni una carpeta de Vimeo con un solo enlace: copia cada vídeo. Si una fila falla, queda en failures.txt y el resto del lote sigue.', 'Relacionado: <a href="/vimeo-to-mp3/">Vimeo a MP3</a>, <a href="/how-to/vimeo/">guía masiva de Vimeo</a>, <a href="/mp3-downloader/">MP3</a>.']], 'faq': [('¿Funcionan los vídeos con contraseña?', 'No. El sitio nunca introduce una contraseña ni inicia sesión.'), ('¿Puedo guardar solo el sonido?', 'Sí. Elige Audio (MP3); la calidad es 192 kbps.'), ('¿Puedo mezclar Vimeo y YouTube?', 'Sí. Hasta 33 enlaces en un ZIP.'), ('¿Se descarga un canal entero?', 'No. Pega el enlace de cada vídeo público.')], 'tool': True}, '/dailymotion-downloader/': {'title': 'Descargar Dailymotion: vídeos públicos en MP4', 'desc': 'Descarga vídeos públicos de Dailymotion en lote. Hasta 33 enlaces y un ZIP. Sin inicio de sesión; a menudo la calidad pública es 288p.', 'h1': 'Descargador de Dailymotion para <span class="m">vídeos públicos</span>', 'lead': 'Pega enlaces públicos de Dailymotion y guarda MP4 o MP3 en un ZIP. Sin inicio de sesión, la calidad que ofrece Dailymotion suele ser 288p.', 'crumb': 'Descargador de Dailymotion', 'howto': [('Copia el enlace público', 'Abre el vídeo en Dailymotion y copia la dirección de la página del vídeo.'), ('Pega hasta 33 enlaces', 'Puedes mezclarlos con otras redes en el mismo lote.'), ('Descarga el ZIP', 'Auto o MP4 guarda el vídeo. MP3 guarda el sonido a 192 kbps.')], 'sections': [['Una nota honesta sobre la calidad', 'Sin iniciar sesión, Dailymotion a menudo solo ofrece un archivo público de unos 288p. Esta página no inventa una imagen más nítida. Premium sube el tope a 1080p, pero no crea una calidad que Dailymotion no sirva al público.', 'Si existe un archivo público más nítido, se usará hasta el tope de tu plan (720p en la página gratuita). Un vídeo privado o eliminado falla solo en esa fila.'], ['Lo que esta página no hace', 'No inicia sesión en Dailymotion. No descarga un canal entero con un solo enlace. Las filas fallidas se listan en failures.txt; el resto termina.', 'Relacionado: <a href="/how-to/dailymotion/">guía masiva de Dailymotion</a>, <a href="/vimeo-downloader/">Vimeo</a>, <a href="/mp3-downloader/">MP3</a>.']], 'faq': [('¿Por qué el vídeo se ve en 288p?', 'Dailymotion suele ofrecer solo esa calidad pública sin iniciar sesión. Esta página no inventa una resolución mayor. Premium tampoco la inventa.'), ('¿Hace falta una cuenta?', 'No. Solo se guardan vídeos que se abren sin iniciar sesión.'), ('¿Puedo mezclar Dailymotion con YouTube?', 'Sí. Hasta 33 enlaces en un ZIP.'), ('¿Se descarga un canal entero?', 'No. Copia cada vídeo que quieras.')], 'tool': True}, '/imgur-downloader/': {'title': 'Descargar Imgur: imágenes y álbumes públicos', 'desc': 'Descarga imágenes, álbumes y vídeos públicos de Imgur en lote. Hasta 33 enlaces y un ZIP, sin iniciar sesión.', 'h1': 'Descargador de Imgur para <span class="m">muchos archivos públicos</span>', 'lead': 'Pega enlaces públicos de Imgur —una imagen, un álbum o un vídeo— hasta 33, y guarda un ZIP. Puedes mezclarlos con otras redes.', 'crumb': 'Descargador de Imgur', 'howto': [('Copia el enlace de Imgur', 'Abre la imagen, el álbum o el vídeo y copia la dirección, o usa Compartir si aparece.'), ('Añade hasta 33 enlaces', 'Los enlaces de Imgur pueden ir junto a YouTube o Instagram.'), ('Descarga el ZIP', 'Auto guarda las fotos como fotos. Un álbum es un archivo por imagen.')], 'sections': [['Álbumes, imágenes y vídeos', 'Un álbum público se guarda como un archivo por imagen, en orden. Un vídeo público de Imgur se guarda como MP4. Auto es la opción correcta si la lista mezcla fotos y vídeos; MP3 omite las imágenes.', 'Si Imgur limita el ritmo de las peticiones, esa fila muestra el motivo. Espera unos minutos y reintenta ese enlace. El resto del lote puede terminar.'], ['Lo que esta página no hace', 'No inicia sesión en Imgur. Las imágenes privadas o no publicadas se omiten. Descarga solo archivos que hayas creado o que tengas derecho a guardar.', 'Relacionado: <a href="/flickr-downloader/">Flickr</a>, <a href="/wikimedia-downloader/">Wikimedia</a>, <a href="/how-to/imgur/">guía masiva de Imgur</a>.']], 'faq': [('¿Un álbum se convierte en un solo archivo?', 'No. Cada imagen de un álbum público se guarda por separado, en orden, dentro del ZIP.'), ('¿Hace falta una cuenta de Imgur?', 'No. Solo se guardan páginas públicas que se abren sin iniciar sesión.'), ('¿Qué hago si Imgur bloquea la descarga?', 'Esa fila muestra el motivo y va a failures.txt. Espera unos minutos y reintenta ese enlace.'), ('¿Puedo mezclar Imgur con YouTube?', 'Sí. Hasta 33 enlaces en la página gratuita, en un ZIP.')], 'tool': True}, '/flickr-downloader/': {'title': 'Descargar Flickr: fotos públicas en lote', 'desc': 'Descarga fotos públicas de Flickr en lote. Pega hasta 33 enlaces de fotos y guarda un ZIP, solo o mezclado con otras redes.', 'h1': 'Descargador de Flickr para <span class="m">muchas fotos públicas</span>', 'lead': 'Pega enlaces públicos de fotos de Flickr, hasta 33, y guarda las imágenes en un ZIP. También valen los enlaces cortos flic.kr.', 'crumb': 'Descargador de Flickr', 'howto': [('Copia el enlace de la foto', 'Abre la página de la foto y copia la dirección, incluidos los enlaces cortos flic.kr.'), ('Añade hasta 33 enlaces', 'Puedes mezclarlos con otras redes en el mismo lote.'), ('Descarga el ZIP', 'Cada foto pública se guarda como imagen. Auto es la opción correcta.')], 'sections': [['Fotos públicas, un ZIP', 'Esta página guarda la foto de cada enlace público que pegues. Un enlace de álbum o de perfil no descarga automáticamente todas las fotos: copia cada foto que quieras, hasta 33 en la página gratuita.', 'El sitio no inicia sesión en Flickr. Las fotos privadas o que solo se ven al entrar en una cuenta se omiten.'], ['Lo que esta página no hace', 'No ignora las licencias: descarga solo lo que hayas creado o tengas derecho a guardar. Si una fila falla, el motivo queda en failures.txt y el resto sigue.', 'Relacionado: <a href="/imgur-downloader/">Imgur</a>, <a href="/wikimedia-downloader/">Wikimedia</a>, <a href="/how-to/flickr/">guía masiva de Flickr</a>.']], 'faq': [('¿Valen los enlaces flic.kr?', 'Sí. Los enlaces cortos y las páginas completas de una foto pública funcionan.'), ('¿Un álbum se descarga entero con un enlace?', 'No. Copia cada foto que quieras.'), ('¿Hace falta una cuenta de Flickr?', 'No. Solo se guardan fotos públicas que se abren sin iniciar sesión.'), ('¿Puedo mezclar Flickr con YouTube?', 'Sí. Hasta 33 enlaces en un ZIP.')], 'tool': True}, '/wikimedia-downloader/': {'title': 'Descargar Wikimedia: el archivo actual en lote', 'desc': 'Descarga archivos públicos actuales de Wikimedia Commons o Wikipedia. Hasta 33 enlaces y un ZIP; no se incluyen revisiones antiguas.', 'h1': 'Descargador de Wikimedia para <span class="m">el archivo actual</span>', 'lead': 'Pega enlaces a la página de un archivo público de Wikimedia Commons o Wikipedia y guarda la versión actual, no las revisiones antiguas, en un ZIP.', 'crumb': 'Descargador de Wikimedia', 'howto': [('Copia la página del archivo', 'Usa la dirección de la página actual del archivo, no un enlace a una revisión antigua.'), ('Añade hasta 33 enlaces', 'Puedes mezclarlos con otras redes en el mismo lote.'), ('Descarga el ZIP', 'Se guarda el archivo actual. Auto mantiene imágenes y vídeos.')], 'sections': [['Solo la versión actual', 'Esta página guarda el archivo que se muestra ahora en la página del fichero, no una revisión antigua. Si el enlace apunta a una versión histórica, se omite o se guarda solo el archivo actual, no el historial completo.', 'Muchos archivos de Commons tienen una licencia que permite reutilizarlos; no todos. Revisa la licencia en la página del archivo y descarga solo lo que tengas derecho a usar.'], ['Lo que esta página no hace', 'No descarga una categoría entera ni una galería de Wikipedia con un solo enlace. Copia cada archivo. Las filas fallidas van a failures.txt.', 'Relacionado: <a href="/how-to/wikimedia/">guía masiva de Wikimedia</a>, <a href="/imgur-downloader/">Imgur</a>, <a href="/flickr-downloader/">Flickr</a>.']], 'faq': [('¿Se descargan las revisiones antiguas?', 'No. Solo se guarda el archivo actual de esa página.'), ('¿Puedo pegar una categoría de Commons?', 'No. Copia la página de cada archivo que quieras.'), ('¿Todos los archivos se pueden reutilizar?', 'No. Mira la licencia en la página del archivo antes de usar el fichero.'), ('¿Puedo mezclar Wikimedia con YouTube?', 'Sí. Hasta 33 enlaces en un ZIP.')], 'tool': True}}, 'pt': {'/pinterest-downloader/': {'title': 'Baixar Pinterest: pins, fotos e vídeos', 'desc': 'Baixe pins públicos do Pinterest em lote: fotos, carrosséis e vídeos. Até 33 links e um ZIP, sem iniciar sessão.', 'h1': 'Downloader de Pinterest para <span class="m">muitos pins de uma vez</span>', 'lead': 'Cole links de pins públicos do Pinterest — fotos, carrosséis ou vídeos — até 33, e grave um ZIP. Você pode misturá-los com outras redes na mesma lista.', 'crumb': 'Downloader de Pinterest', 'howto': [('Copie o link do pin', 'Abra o pin público e copie o endereço do pin, não um quadro nem um perfil.'), ('Adicione até 33 links', 'Os pins podem ir no mesmo lote que YouTube ou Instagram.'), ('Baixe o ZIP', 'Deixe Auto para gravar a foto, o carrossel ou o vídeo MP4.')], 'sections': [['Pins, não um quadro inteiro', 'Esta página grava pins públicos. Cada pin vira um arquivo (ou vários, se for um carrossel). Um link de quadro, perfil ou busca não baixa todos os pins: copie cada pin que quiser.', 'A caixa acima é a mesma ferramenta em lote da <a href="/">página inicial</a>. Em Auto, uma foto continua imagem, um vídeo vira MP4 e um carrossel vira um arquivo por slide. Áudio (MP3) guarda só o som de um pin de vídeo a 192 kbps e ignora as fotos.'], ['O que esta página não faz', 'Não inicia sessão no Pinterest. Pins secretos ou visíveis só após o login não podem ser gravados. Se um pin estiver indisponível, essa linha mostra o motivo e vai para failures.txt; o resto do lote continua.', 'Relacionado: <a href="/pinterest-video-downloader/">vídeos do Pinterest</a>, <a href="/how-to/pinterest/">guia em lote do Pinterest</a>, <a href="/mp3-downloader/">MP3</a>.']], 'faq': [('Posso colar um quadro e obter todos os pins?', 'Não. Copie cada pin público. Um quadro não é uma lista de arquivos.'), ('As fotos também são gravadas?', 'Sim, se você deixar Auto. O modo MP3 ignora imagens.'), ('Preciso de uma conta no Pinterest?', 'Não. Só pins públicos que abrem sem login podem ser gravados.'), ('Posso misturar Pinterest com YouTube?', 'Sim. Até 33 links na página gratuita, num único ZIP.')], 'tool': True}, '/reddit-downloader/': {'title': 'Baixar Reddit: vídeos públicos e galerias', 'desc': 'Baixe vídeos e imagens públicos do Reddit em lote. Cole até 33 links e grave um ZIP, sem iniciar sessão.', 'h1': 'Downloader de Reddit para <span class="m">vídeos e galerias</span>', 'lead': 'Grave vídeos públicos do Reddit como MP4 e os slides de uma galeria como fotos. Cole até 33 links e baixe um ZIP.', 'crumb': 'Downloader de Reddit', 'howto': [('Copie o link público', 'Use um link reddit.com, redd.it ou v.redd.it que abra sem iniciar sessão.'), ('Cole a lista', 'Até 33 links, misturados com outros sites se quiser.'), ('Baixe o ZIP', 'Auto grava MP4 e as fotos da galeria.')], 'sections': [['Vídeos e galerias, não posts de texto', 'Um vídeo público é gravado como MP4. Uma galeria é gravada slide a slide, na mesma ordem. Um post só de texto não tem arquivo e fica como erro. Cross-posts podem funcionar se o arquivo original for público.', 'Não é preciso uma conta. Posts que o Reddit esconde até você entrar, inclusive muito conteúdo marcado como NSFW, não podem ser gravados aqui.'], ['O que esta página não faz', 'Não inicia sessão. Não grava comentários nem um subreddit inteiro. Se uma linha falhar, o motivo aparece e vai para failures.txt; as outras terminam.', 'Relacionado: <a href="/reddit-image-downloader/">imagens do Reddit</a>, <a href="/how-to/reddit/">guia em lote do Reddit</a>, <a href="/imgur-downloader/">Imgur</a>.']], 'faq': [('Os slides de uma galeria são gravados?', 'Sim. Cada slide público vira o seu próprio arquivo, em ordem.'), ('E um post só de texto?', 'Essa linha não gera arquivo e entra em failures.txt. O resto continua.'), ('Preciso de uma conta no Reddit?', 'Não. Só posts que abrem sem login podem ser gravados.'), ('Posso misturar Reddit com YouTube?', 'Sim. Até 33 links na página gratuita, num ZIP.')], 'tool': True}, '/vimeo-downloader/': {'title': 'Baixar Vimeo: vídeos públicos em MP4', 'desc': 'Baixe vídeos públicos do Vimeo em lote, em MP4 ou MP3. Até 33 links e um ZIP. Sem senha e sem iniciar sessão.', 'h1': 'Downloader de Vimeo para <span class="m">vídeos públicos</span>', 'lead': 'Cole links públicos do Vimeo, até 33, e grave cada vídeo como MP4 ou só o som como MP3 a 192 kbps, num ZIP.', 'crumb': 'Downloader de Vimeo', 'howto': [('Copie o link do Vimeo', 'Abra o vídeo público e copie o endereço vimeo.com. Páginas com senha não funcionam.'), ('Adicione até 33 links', 'Você pode misturá-los com YouTube ou outras redes.'), ('Baixe o ZIP', 'Auto ou Vídeo (MP4) guarda a imagem. Áudio (MP3) guarda o som a 192 kbps.')], 'sections': [['Só vídeos públicos', 'Esta página não inicia sessão no Vimeo e não preenche senhas. Um vídeo privado, com senha ou que só abre após o login é omitido, com o motivo nessa linha.', 'Na página gratuita o vídeo vai até 720p e cerca de 10 minutos. O Premium permite 1080p e cerca de 60 minutos quando existe um arquivo público desse tamanho.'], ['O que esta página não faz', 'Não baixa um canal inteiro nem uma pasta do Vimeo com um só link: copie cada vídeo. Se uma linha falhar, entra em failures.txt e o resto do lote continua.', 'Relacionado: <a href="/vimeo-to-mp3/">Vimeo para MP3</a>, <a href="/how-to/vimeo/">guia em lote do Vimeo</a>, <a href="/mp3-downloader/">MP3</a>.']], 'faq': [('Vídeos com senha funcionam?', 'Não. O site nunca digita uma senha nem inicia sessão.'), ('Posso gravar só o som?', 'Sim. Escolha Áudio (MP3); a qualidade é 192 kbps.'), ('Posso misturar Vimeo e YouTube?', 'Sim. Até 33 links num ZIP.'), ('Um canal inteiro é baixado?', 'Não. Cole o link de cada vídeo público.')], 'tool': True}, '/dailymotion-downloader/': {'title': 'Baixar Dailymotion: vídeos públicos em MP4', 'desc': 'Baixe vídeos públicos do Dailymotion em lote. Até 33 links e um ZIP. Sem login; a qualidade pública costuma ser 288p.', 'h1': 'Downloader de Dailymotion para <span class="m">vídeos públicos</span>', 'lead': 'Cole links públicos do Dailymotion e grave MP4 ou MP3 num ZIP. Sem iniciar sessão, a qualidade que o Dailymotion oferece costuma ser 288p.', 'crumb': 'Downloader de Dailymotion', 'howto': [('Copie o link público', 'Abra o vídeo no Dailymotion e copie o endereço da página do vídeo.'), ('Cole até 33 links', 'Você pode misturá-los com outras redes no mesmo lote.'), ('Baixe o ZIP', 'Auto ou MP4 grava o vídeo. MP3 grava o som a 192 kbps.')], 'sections': [['Uma nota honesta sobre a qualidade', 'Sem iniciar sessão, o Dailymotion muitas vezes só oferece um arquivo público de cerca de 288p. Esta página não inventa uma imagem mais nítida. O Premium sobe o teto para 1080p, mas não cria uma qualidade que o Dailymotion não sirva ao público.', 'Se existir um arquivo público mais nítido, ele será usado até o teto do seu plano (720p na página gratuita). Um vídeo privado ou apagado falha só nessa linha.'], ['O que esta página não faz', 'Não inicia sessão no Dailymotion. Não baixa um canal inteiro com um só link. As linhas com falha entram em failures.txt; o resto termina.', 'Relacionado: <a href="/how-to/dailymotion/">guia em lote do Dailymotion</a>, <a href="/vimeo-downloader/">Vimeo</a>, <a href="/mp3-downloader/">MP3</a>.']], 'faq': [('Por que o vídeo aparece em 288p?', 'O Dailymotion costuma oferecer só essa qualidade pública sem login. Esta página não inventa uma resolução maior. O Premium também não a inventa.'), ('Preciso de uma conta?', 'Não. Só vídeos que abrem sem iniciar sessão podem ser gravados.'), ('Posso misturar Dailymotion com YouTube?', 'Sim. Até 33 links num ZIP.'), ('Um canal inteiro é baixado?', 'Não. Copie cada vídeo que quiser.')], 'tool': True}, '/imgur-downloader/': {'title': 'Baixar Imgur: imagens e álbuns públicos', 'desc': 'Baixe imagens, álbuns e vídeos públicos do Imgur em lote. Até 33 links e um ZIP, sem iniciar sessão.', 'h1': 'Downloader de Imgur para <span class="m">muitos arquivos públicos</span>', 'lead': 'Cole links públicos do Imgur — uma imagem, um álbum ou um vídeo — até 33, e grave um ZIP. Você pode misturá-los com outras redes.', 'crumb': 'Downloader de Imgur', 'howto': [('Copie o link do Imgur', 'Abra a imagem, o álbum ou o vídeo e copie o endereço, ou use Compartilhar se aparecer.'), ('Adicione até 33 links', 'Os links do Imgur podem ir junto com YouTube ou Instagram.'), ('Baixe o ZIP', 'Auto grava as fotos como fotos. Um álbum vira um arquivo por imagem.')], 'sections': [['Álbuns, imagens e vídeos', 'Um álbum público é gravado como um arquivo por imagem, em ordem. Um vídeo público do Imgur vira MP4. Auto é a escolha certa se a lista mistura fotos e vídeos; MP3 ignora as imagens.', 'Se o Imgur limitar o ritmo dos pedidos, essa linha mostra o motivo. Espere alguns minutos e tente de novo esse link. O resto do lote pode terminar.'], ['O que esta página não faz', 'Não inicia sessão no Imgur. Imagens privadas ou não publicadas são omitidas. Baixe só arquivos que você criou ou tem o direito de guardar.', 'Relacionado: <a href="/flickr-downloader/">Flickr</a>, <a href="/wikimedia-downloader/">Wikimedia</a>, <a href="/how-to/imgur/">guia em lote do Imgur</a>.']], 'faq': [('Um álbum vira um só arquivo?', 'Não. Cada imagem de um álbum público é gravada em separado, em ordem, dentro do ZIP.'), ('Preciso de uma conta no Imgur?', 'Não. Só páginas públicas que abrem sem login podem ser gravadas.'), ('E se o Imgur bloquear o download?', 'Essa linha mostra o motivo e vai para failures.txt. Espere alguns minutos e tente de novo esse link.'), ('Posso misturar Imgur com YouTube?', 'Sim. Até 33 links na página gratuita, num ZIP.')], 'tool': True}, '/flickr-downloader/': {'title': 'Baixar Flickr: fotos públicas em lote', 'desc': 'Baixe fotos públicas do Flickr em lote. Cole até 33 links de fotos e grave um ZIP, sozinho ou misturado com outras redes.', 'h1': 'Downloader de Flickr para <span class="m">muitas fotos públicas</span>', 'lead': 'Cole links públicos de fotos do Flickr, até 33, e grave as imagens num ZIP. Links curtos flic.kr também funcionam.', 'crumb': 'Downloader de Flickr', 'howto': [('Copie o link da foto', 'Abra a página da foto e copie o endereço, inclusive os links curtos flic.kr.'), ('Adicione até 33 links', 'Você pode misturá-los com outras redes no mesmo lote.'), ('Baixe o ZIP', 'Cada foto pública é gravada como imagem. Auto é a escolha certa.')], 'sections': [['Fotos públicas, um ZIP', 'Esta página grava a foto de cada link público que você colar. Um link de álbum ou de perfil não baixa automaticamente todas as fotos: copie cada foto que quiser, até 33 na página gratuita.', 'O site não inicia sessão no Flickr. Fotos privadas ou visíveis só após o login são omitidas.'], ['O que esta página não faz', 'Não ignora as licenças: baixe só o que você criou ou tem o direito de guardar. Se uma linha falhar, o motivo vai para failures.txt e o resto continua.', 'Relacionado: <a href="/imgur-downloader/">Imgur</a>, <a href="/wikimedia-downloader/">Wikimedia</a>, <a href="/how-to/flickr/">guia em lote do Flickr</a>.']], 'faq': [('Os links flic.kr funcionam?', 'Sim. Links curtos e páginas completas de uma foto pública são aceitos.'), ('Um álbum é baixado inteiro com um link?', 'Não. Copie cada foto que quiser.'), ('Preciso de uma conta no Flickr?', 'Não. Só fotos públicas que abrem sem login podem ser gravadas.'), ('Posso misturar Flickr com YouTube?', 'Sim. Até 33 links num ZIP.')], 'tool': True}, '/wikimedia-downloader/': {'title': 'Baixar Wikimedia: o arquivo atual em lote', 'desc': 'Baixe arquivos públicos atuais do Wikimedia Commons ou da Wikipédia. Até 33 links e um ZIP; revisões antigas não entram.', 'h1': 'Downloader de Wikimedia para <span class="m">o arquivo atual</span>', 'lead': 'Cole links da página de um arquivo público do Wikimedia Commons ou da Wikipédia e grave a versão atual, não as revisões antigas, num ZIP.', 'crumb': 'Downloader de Wikimedia', 'howto': [('Copie a página do arquivo', 'Use o endereço da página atual do arquivo, não um link para uma revisão antiga.'), ('Adicione até 33 links', 'Você pode misturá-los com outras redes no mesmo lote.'), ('Baixe o ZIP', 'É gravado o arquivo atual. Auto mantém imagens e vídeos.')], 'sections': [['Só a versão atual', 'Esta página grava o arquivo que aparece agora na página do ficheiro, não uma revisão antiga. Se o link apontar para uma versão histórica, ela é omitida ou só o arquivo atual é gravado, não o histórico completo.', 'Muitos arquivos do Commons têm uma licença que permite reutilizar; nem todos. Veja a licença na página do arquivo e baixe só o que você tem o direito de usar.'], ['O que esta página não faz', 'Não baixa uma categoria inteira nem uma galeria da Wikipédia com um só link. Copie cada arquivo. As linhas com falha vão para failures.txt.', 'Relacionado: <a href="/how-to/wikimedia/">guia em lote da Wikimedia</a>, <a href="/imgur-downloader/">Imgur</a>, <a href="/flickr-downloader/">Flickr</a>.']], 'faq': [('As revisões antigas são baixadas?', 'Não. Só o arquivo atual dessa página é gravado.'), ('Posso colar uma categoria do Commons?', 'Não. Copie a página de cada arquivo que quiser.'), ('Todos os arquivos podem ser reutilizados?', 'Não. Veja a licença na página do arquivo antes de usar o ficheiro.'), ('Posso misturar Wikimedia com YouTube?', 'Sim. Até 33 links num ZIP.')], 'tool': True}}, 'fr': {'/pinterest-downloader/': {'title': 'Télécharger Pinterest : épingles, photos, vidéos', 'desc': 'Téléchargez des épingles publiques Pinterest en lot : photos, carrousels et vidéos. Jusqu’à 33 liens et un ZIP, sans connexion.', 'h1': 'Téléchargeur Pinterest pour <span class="m">plusieurs épingles à la fois</span>', 'lead': 'Collez des liens d’épingles publiques Pinterest — photos, carrousels ou vidéos — jusqu’à 33, et enregistrez un ZIP. Vous pouvez les mélanger à d’autres réseaux dans la même liste.', 'crumb': 'Téléchargeur Pinterest', 'howto': [('Copiez le lien de l’épingle', 'Ouvrez l’épingle publique et copiez l’adresse de l’épingle, pas un tableau ni un profil.'), ('Ajoutez jusqu’à 33 liens', 'Les épingles peuvent partager un lot avec YouTube ou Instagram.'), ('Téléchargez le ZIP', 'Laissez Auto pour enregistrer la photo, le carrousel ou la vidéo MP4.')], 'sections': [['Des épingles, pas tout un tableau', 'Cette page enregistre des épingles publiques. Chaque épingle devient un fichier (ou plusieurs, pour un carrousel). Un lien de tableau, de profil ou de recherche ne télécharge pas toutes les épingles : copiez chaque épingle voulue.', 'La zone en haut est le même outil de lot que sur la <a href="/">page d’accueil</a>. En Auto, une photo reste une image, une vidéo devient un MP4 et un carrousel un fichier par diapositive. Audio (MP3) ne garde que le son d’une épingle vidéo à 192 kbps et ignore les photos.'], ['Ce que cette page ne fait pas', 'Elle ne se connecte pas à Pinterest. Les épingles secrètes, ou visibles seulement après une connexion, ne peuvent pas être enregistrées. Si une épingle est indisponible, la ligne indique la raison et va dans failures.txt ; le reste du lot continue.', 'Voir aussi : <a href="/pinterest-video-downloader/">vidéos Pinterest</a>, <a href="/how-to/pinterest/">guide Pinterest en lot</a>, <a href="/mp3-downloader/">MP3</a>.']], 'faq': [('Puis-je coller un tableau pour tout récupérer ?', 'Non. Copiez chaque épingle publique. Un tableau n’est pas une liste de fichiers.'), ('Les photos sont-elles aussi enregistrées ?', 'Oui, si vous laissez Auto. Le mode MP3 ignore les images.'), ('Faut-il un compte Pinterest ?', 'Non. Seules les épingles publiques qui s’ouvrent sans connexion peuvent être enregistrées.'), ('Puis-je mélanger Pinterest et YouTube ?', 'Oui. Jusqu’à 33 liens sur la page gratuite, dans un seul ZIP.')], 'tool': True}, '/reddit-downloader/': {'title': 'Télécharger Reddit : vidéos et galeries publiques', 'desc': 'Téléchargez des vidéos et des images publiques Reddit en lot. Collez jusqu’à 33 liens et enregistrez un ZIP, sans connexion.', 'h1': 'Téléchargeur Reddit pour <span class="m">vidéos et galeries</span>', 'lead': 'Enregistrez les vidéos publiques Reddit en MP4 et les diapositives d’une galerie en images. Collez jusqu’à 33 liens et téléchargez un ZIP.', 'crumb': 'Téléchargeur Reddit', 'howto': [('Copiez le lien public', 'Utilisez un lien reddit.com, redd.it ou v.redd.it qui s’ouvre sans connexion.'), ('Collez la liste', 'Jusqu’à 33 liens, mélangés à d’autres sites si vous voulez.'), ('Téléchargez le ZIP', 'Auto enregistre le MP4 et les photos de la galerie.')], 'sections': [['Vidéos et galeries, pas les posts texte', 'Une vidéo publique est enregistrée en MP4. Une galerie est enregistrée diapositive par diapositive, dans le même ordre. Un post uniquement textuel n’a pas de fichier et est signalé en échec. Les publications croisées peuvent fonctionner si le fichier d’origine est public.', 'Aucun compte n’est nécessaire. Les posts que Reddit masque jusqu’à une connexion, y compris beaucoup de contenus marqués NSFW, ne peuvent pas être enregistrés ici.'], ['Ce que cette page ne fait pas', 'Elle ne se connecte pas. Elle n’enregistre ni les commentaires ni tout un subreddit. Si une ligne échoue, la raison s’affiche et va dans failures.txt ; les autres lignes se terminent.', 'Voir aussi : <a href="/reddit-image-downloader/">images Reddit</a>, <a href="/how-to/reddit/">guide Reddit en lot</a>, <a href="/imgur-downloader/">Imgur</a>.']], 'faq': [('Les diapositives d’une galerie sont-elles enregistrées ?', 'Oui. Chaque diapositive publique devient son propre fichier, dans l’ordre.'), ('Que devient un post uniquement textuel ?', 'Cette ligne ne produit pas de fichier et figure dans failures.txt. Le reste continue.'), ('Faut-il un compte Reddit ?', 'Non. Seuls les posts qui s’ouvrent sans connexion peuvent être enregistrés.'), ('Puis-je mélanger Reddit et YouTube ?', 'Oui. Jusqu’à 33 liens sur la page gratuite, dans un ZIP.')], 'tool': True}, '/vimeo-downloader/': {'title': 'Télécharger Vimeo : vidéos publiques en MP4', 'desc': 'Téléchargez des vidéos publiques Vimeo en lot, en MP4 ou MP3. Jusqu’à 33 liens et un ZIP. Sans mot de passe ni connexion.', 'h1': 'Téléchargeur Vimeo pour <span class="m">vidéos publiques</span>', 'lead': 'Collez des liens Vimeo publics, jusqu’à 33, et enregistrez chaque vidéo en MP4, ou seulement le son en MP3 à 192 kbps, dans un ZIP.', 'crumb': 'Téléchargeur Vimeo', 'howto': [('Copiez le lien Vimeo', 'Ouvrez la vidéo publique et copiez l’adresse vimeo.com. Les pages protégées par mot de passe ne fonctionnent pas.'), ('Ajoutez jusqu’à 33 liens', 'Vous pouvez les mélanger à YouTube ou à d’autres réseaux.'), ('Téléchargez le ZIP', 'Auto ou Vidéo (MP4) garde l’image. Audio (MP3) garde le son à 192 kbps.')], 'sections': [['Uniquement des vidéos publiques', 'Cette page ne se connecte pas à Vimeo et ne saisit aucun mot de passe. Une vidéo privée, protégée ou visible seulement après une connexion est ignorée, avec la raison sur cette ligne.', 'Sur la page gratuite, la vidéo va jusqu’à 720p et environ 10 minutes. Premium permet 1080p et environ 60 minutes lorsqu’un fichier public de cette taille existe.'], ['Ce que cette page ne fait pas', 'Elle ne télécharge pas toute une chaîne ni un dossier Vimeo avec un seul lien : copiez chaque vidéo. Si une ligne échoue, elle va dans failures.txt et le reste du lot continue.', 'Voir aussi : <a href="/vimeo-to-mp3/">Vimeo vers MP3</a>, <a href="/how-to/vimeo/">guide Vimeo en lot</a>, <a href="/mp3-downloader/">MP3</a>.']], 'faq': [('Les vidéos avec mot de passe fonctionnent-elles ?', 'Non. Le site ne saisit jamais un mot de passe et ne se connecte pas.'), ('Puis-je n’enregistrer que le son ?', 'Oui. Choisissez Audio (MP3) ; le débit est de 192 kbps.'), ('Puis-je mélanger Vimeo et YouTube ?', 'Oui. Jusqu’à 33 liens dans un ZIP.'), ('Toute une chaîne est-elle téléchargée ?', 'Non. Collez le lien de chaque vidéo publique.')], 'tool': True}, '/dailymotion-downloader/': {'title': 'Télécharger Dailymotion : vidéos publiques en MP4', 'desc': 'Téléchargez des vidéos publiques Dailymotion en lot. Jusqu’à 33 liens et un ZIP. Sans connexion ; la qualité publique est souvent 288p.', 'h1': 'Téléchargeur Dailymotion pour <span class="m">vidéos publiques</span>', 'lead': 'Collez des liens Dailymotion publics et enregistrez des MP4 ou des MP3 dans un ZIP. Sans connexion, la qualité proposée par Dailymotion est souvent 288p.', 'crumb': 'Téléchargeur Dailymotion', 'howto': [('Copiez le lien public', 'Ouvrez la vidéo sur Dailymotion et copiez l’adresse de la page de la vidéo.'), ('Collez jusqu’à 33 liens', 'Vous pouvez les mélanger à d’autres réseaux dans le même lot.'), ('Téléchargez le ZIP', 'Auto ou MP4 enregistre la vidéo. MP3 enregistre le son à 192 kbps.')], 'sections': [['Une note honnête sur la qualité', 'Sans connexion, Dailymotion n’offre souvent qu’un fichier public d’environ 288p. Cette page n’invente pas une image plus nette. Premium relève le plafond à 1080p, mais ne crée pas une qualité que Dailymotion ne sert pas au public.', 'S’il existe un fichier public plus net, il sera utilisé jusqu’au plafond de votre offre (720p sur la page gratuite). Une vidéo privée ou supprimée échoue seulement sur cette ligne.'], ['Ce que cette page ne fait pas', 'Elle ne se connecte pas à Dailymotion. Elle ne télécharge pas toute une chaîne avec un seul lien. Les lignes en échec vont dans failures.txt ; le reste se termine.', 'Voir aussi : <a href="/how-to/dailymotion/">guide Dailymotion en lot</a>, <a href="/vimeo-downloader/">Vimeo</a>, <a href="/mp3-downloader/">MP3</a>.']], 'faq': [('Pourquoi la vidéo est-elle en 288p ?', 'Dailymotion n’offre souvent que cette qualité publique sans connexion. Cette page n’invente pas une résolution plus élevée. Premium ne l’invente pas non plus.'), ('Faut-il un compte ?', 'Non. Seules les vidéos qui s’ouvrent sans connexion peuvent être enregistrées.'), ('Puis-je mélanger Dailymotion et YouTube ?', 'Oui. Jusqu’à 33 liens dans un ZIP.'), ('Toute une chaîne est-elle téléchargée ?', 'Non. Copiez chaque vidéo voulue.')], 'tool': True}, '/imgur-downloader/': {'title': 'Télécharger Imgur : images et albums publics', 'desc': 'Téléchargez des images, albums et vidéos publics Imgur en lot. Jusqu’à 33 liens et un ZIP, sans connexion.', 'h1': 'Téléchargeur Imgur pour <span class="m">plusieurs fichiers publics</span>', 'lead': 'Collez des liens Imgur publics — une image, un album ou une vidéo — jusqu’à 33, et enregistrez un ZIP. Vous pouvez les mélanger à d’autres réseaux.', 'crumb': 'Téléchargeur Imgur', 'howto': [('Copiez le lien Imgur', 'Ouvrez l’image, l’album ou la vidéo et copiez l’adresse, ou utilisez Partager s’il apparaît.'), ('Ajoutez jusqu’à 33 liens', 'Les liens Imgur peuvent côtoyer YouTube ou Instagram.'), ('Téléchargez le ZIP', 'Auto enregistre les photos comme photos. Un album donne un fichier par image.')], 'sections': [['Albums, images et vidéos', 'Un album public est enregistré comme un fichier par image, dans l’ordre. Une vidéo publique Imgur est enregistrée en MP4. Auto convient si la liste mélange photos et vidéos ; MP3 ignore les images.', 'Si Imgur limite le rythme des requêtes, cette ligne indique la raison. Attendez quelques minutes et réessayez ce lien. Le reste du lot peut se terminer.'], ['Ce que cette page ne fait pas', 'Elle ne se connecte pas à Imgur. Les images privées ou non publiées sont ignorées. Ne téléchargez que des fichiers que vous avez créés ou que vous avez le droit de conserver.', 'Voir aussi : <a href="/flickr-downloader/">Flickr</a>, <a href="/wikimedia-downloader/">Wikimedia</a>, <a href="/how-to/imgur/">guide Imgur en lot</a>.']], 'faq': [('Un album devient-il un seul fichier ?', 'Non. Chaque image d’un album public est enregistrée séparément, dans l’ordre, dans le ZIP.'), ('Faut-il un compte Imgur ?', 'Non. Seules les pages publiques qui s’ouvrent sans connexion peuvent être enregistrées.'), ('Que faire si Imgur bloque le téléchargement ?', 'Cette ligne indique la raison et va dans failures.txt. Attendez quelques minutes et réessayez ce lien.'), ('Puis-je mélanger Imgur et YouTube ?', 'Oui. Jusqu’à 33 liens sur la page gratuite, dans un ZIP.')], 'tool': True}, '/flickr-downloader/': {'title': 'Télécharger Flickr : photos publiques en lot', 'desc': 'Téléchargez des photos publiques Flickr en lot. Collez jusqu’à 33 liens de photos et enregistrez un ZIP, seul ou mélangé à d’autres réseaux.', 'h1': 'Téléchargeur Flickr pour <span class="m">plusieurs photos publiques</span>', 'lead': 'Collez des liens de photos publiques Flickr, jusqu’à 33, et enregistrez les images dans un ZIP. Les liens courts flic.kr fonctionnent aussi.', 'crumb': 'Téléchargeur Flickr', 'howto': [('Copiez le lien de la photo', 'Ouvrez la page de la photo et copiez l’adresse, y compris les liens courts flic.kr.'), ('Ajoutez jusqu’à 33 liens', 'Vous pouvez les mélanger à d’autres réseaux dans le même lot.'), ('Téléchargez le ZIP', 'Chaque photo publique est enregistrée comme image. Auto est le bon choix.')], 'sections': [['Photos publiques, un ZIP', 'Cette page enregistre la photo de chaque lien public que vous collez. Un lien d’album ou de profil ne télécharge pas automatiquement toutes les photos : copiez chaque photo voulue, jusqu’à 33 sur la page gratuite.', 'Le site ne se connecte pas à Flickr. Les photos privées, ou visibles seulement après une connexion, sont ignorées.'], ['Ce que cette page ne fait pas', 'Il ne fait pas abstraction des licences : ne téléchargez que ce que vous avez créé ou que vous avez le droit de conserver. Si une ligne échoue, la raison va dans failures.txt et le reste continue.', 'Voir aussi : <a href="/imgur-downloader/">Imgur</a>, <a href="/wikimedia-downloader/">Wikimedia</a>, <a href="/how-to/flickr/">guide Flickr en lot</a>.']], 'faq': [('Les liens flic.kr fonctionnent-ils ?', 'Oui. Les liens courts et les pages complètes d’une photo publique sont acceptés.'), ('Un album entier se télécharge-t-il avec un lien ?', 'Non. Copiez chaque photo voulue.'), ('Faut-il un compte Flickr ?', 'Non. Seules les photos publiques qui s’ouvrent sans connexion peuvent être enregistrées.'), ('Puis-je mélanger Flickr et YouTube ?', 'Oui. Jusqu’à 33 liens dans un ZIP.')], 'tool': True}, '/wikimedia-downloader/': {'title': 'Télécharger Wikimedia : le fichier actuel en lot', 'desc': 'Téléchargez des fichiers publics actuels de Wikimedia Commons ou Wikipédia. Jusqu’à 33 liens et un ZIP ; pas d’anciennes révisions.', 'h1': 'Téléchargeur Wikimedia pour <span class="m">le fichier actuel</span>', 'lead': 'Collez des liens vers la page d’un fichier public de Wikimedia Commons ou Wikipédia et enregistrez la version actuelle, pas les anciennes révisions, dans un ZIP.', 'crumb': 'Téléchargeur Wikimedia', 'howto': [('Copiez la page du fichier', 'Utilisez l’adresse de la page actuelle du fichier, pas un lien vers une ancienne révision.'), ('Ajoutez jusqu’à 33 liens', 'Vous pouvez les mélanger à d’autres réseaux dans le même lot.'), ('Téléchargez le ZIP', 'Le fichier actuel est enregistré. Auto conserve images et vidéos.')], 'sections': [['Uniquement la version actuelle', 'Cette page enregistre le fichier affiché maintenant sur la page du fichier, pas une ancienne révision. Si le lien pointe vers une version historique, elle est ignorée ou seul le fichier actuel est enregistré, pas tout l’historique.', 'Beaucoup de fichiers de Commons ont une licence qui permet la réutilisation ; pas tous. Vérifiez la licence sur la page du fichier et ne téléchargez que ce que vous avez le droit d’utiliser.'], ['Ce que cette page ne fait pas', 'Elle ne télécharge pas toute une catégorie ni une galerie Wikipédia avec un seul lien. Copiez chaque fichier. Les lignes en échec vont dans failures.txt.', 'Voir aussi : <a href="/how-to/wikimedia/">guide Wikimedia en lot</a>, <a href="/imgur-downloader/">Imgur</a>, <a href="/flickr-downloader/">Flickr</a>.']], 'faq': [('Les anciennes révisions sont-elles téléchargées ?', 'Non. Seul le fichier actuel de cette page est enregistré.'), ('Puis-je coller une catégorie de Commons ?', 'Non. Copiez la page de chaque fichier voulu.'), ('Tous les fichiers sont-ils réutilisables ?', 'Non. Consultez la licence sur la page du fichier avant d’utiliser le fichier.'), ('Puis-je mélanger Wikimedia et YouTube ?', 'Oui. Jusqu’à 33 liens dans un ZIP.')], 'tool': True}}, 'de': {'/pinterest-downloader/': {'title': 'Pinterest-Downloader: Pins, Fotos und Videos', 'desc': 'Laden Sie öffentliche Pinterest-Pins gesammelt herunter: Fotos, Karussells und Videos. Bis zu 33 Links und eine ZIP-Datei, ohne Anmeldung.', 'h1': 'Pinterest-Downloader für <span class="m">viele Pins auf einmal</span>', 'lead': 'Fügen Sie Links zu öffentlichen Pinterest-Pins ein — Fotos, Karussells oder Videos — bis zu 33, und speichern Sie eine ZIP-Datei. Sie können sie in derselben Liste mit anderen Netzen mischen.', 'crumb': 'Pinterest-Downloader', 'howto': [('Kopieren Sie den Pin-Link', 'Öffnen Sie den öffentlichen Pin und kopieren Sie die Pin-Adresse, nicht ein Board oder ein Profil.'), ('Fügen Sie bis zu 33 Links hinzu', 'Pins können im selben Stapel wie YouTube oder Instagram stehen.'), ('Laden Sie die ZIP-Datei herunter', 'Lassen Sie Auto an, um das Foto, das Karussell oder das MP4-Video zu speichern.')], 'sections': [['Pins, nicht ein ganzes Board', 'Diese Seite speichert öffentliche Pins. Jeder Pin wird zu einer Datei (oder zu mehreren, bei einem Karussell). Ein Board-, Profil- oder Such-Link lädt nicht alle Pins herunter: Kopieren Sie jeden gewünschten Pin.', 'Das Feld oben ist dasselbe Sammel-Tool wie auf der <a href="/">Startseite</a>. Bei Auto bleibt ein Foto ein Bild, ein Video wird zu MP4 und ein Karussell zu einer Datei pro Folie. Audio (MP3) speichert nur den Ton eines Video-Pins mit 192 kbps und überspringt Fotos.'], ['Was diese Seite nicht tut', 'Sie meldet sich nicht bei Pinterest an. Geheime Pins oder Pins, die nur nach einer Anmeldung sichtbar sind, können nicht gespeichert werden. Wenn ein Pin nicht verfügbar ist, zeigt die Zeile den Grund und steht in failures.txt; der Rest des Stapels läuft weiter.', 'Siehe auch: <a href="/pinterest-video-downloader/">Pinterest-Videos</a>, <a href="/how-to/pinterest/">Pinterest-Sammelanleitung</a>, <a href="/mp3-downloader/">MP3</a>.']], 'faq': [('Kann ich einen Board-Link einfügen und alle Pins erhalten?', 'Nein. Kopieren Sie jeden öffentlichen Pin. Ein Board ist keine Dateiliste.'), ('Werden Fotos auch gespeichert?', 'Ja, wenn Auto ausgewählt bleibt. Der MP3-Modus überspringt Bilder.'), ('Brauche ich ein Pinterest-Konto?', 'Nein. Es werden nur öffentliche Pins gespeichert, die ohne Anmeldung zu öffnen sind.'), ('Kann ich Pinterest mit YouTube mischen?', 'Ja. Bis zu 33 Links auf der kostenlosen Seite, in einer ZIP-Datei.')], 'tool': True}, '/reddit-downloader/': {'title': 'Reddit-Downloader: Öffentliche Videos und Galerien', 'desc': 'Laden Sie öffentliche Reddit-Videos und -Bilder gesammelt herunter. Fügen Sie bis zu 33 Links ein und speichern Sie eine ZIP-Datei, ohne Anmeldung.', 'h1': 'Reddit-Downloader für <span class="m">Videos und Galerien</span>', 'lead': 'Speichern Sie öffentliche Reddit-Videos als MP4 und die Folien einer Galerie als Bilder. Fügen Sie bis zu 33 Links ein und laden Sie eine ZIP-Datei herunter.', 'crumb': 'Reddit-Downloader', 'howto': [('Kopieren Sie den öffentlichen Link', 'Verwenden Sie einen reddit.com-, redd.it- oder v.redd.it-Link, der ohne Anmeldung öffnet.'), ('Fügen Sie die Liste ein', 'Bis zu 33 Links, bei Bedarf gemischt mit anderen Seiten.'), ('Laden Sie die ZIP-Datei herunter', 'Auto speichert MP4 und die Galeriebilder.')], 'sections': [['Videos und Galerien, keine Textbeiträge', 'Ein öffentliches Video wird als MP4 gespeichert. Eine Galerie wird Folie für Folie in derselben Reihenfolge gespeichert. Ein reiner Textbeitrag hat keine Datei und gilt als Fehler. Cross-Posts können funktionieren, wenn die Originaldatei öffentlich ist.', 'Kein Konto nötig. Beiträge, die Reddit bis zur Anmeldung verbirgt, einschließlich vieler als NSFW markierter Inhalte, können hier nicht gespeichert werden.'], ['Was diese Seite nicht tut', 'Sie meldet sich nicht an. Sie speichert weder Kommentare noch ein ganzes Subreddit. Wenn eine Zeile fehlschlägt, erscheint der Grund in failures.txt; die anderen Zeilen werden fertig.', 'Siehe auch: <a href="/reddit-image-downloader/">Reddit-Bilder</a>, <a href="/how-to/reddit/">Reddit-Sammelanleitung</a>, <a href="/imgur-downloader/">Imgur</a>.']], 'faq': [('Werden Galerie-Folien gespeichert?', 'Ja. Jede öffentliche Folie wird zur eigenen Datei, in der ursprünglichen Reihenfolge.'), ('Was passiert mit einem Textbeitrag?', 'Diese Zeile erzeugt keine Datei und steht in failures.txt. Der Rest läuft weiter.'), ('Brauche ich ein Reddit-Konto?', 'Nein. Es werden nur Beiträge gespeichert, die ohne Anmeldung zu öffnen sind.'), ('Kann ich Reddit mit YouTube mischen?', 'Ja. Bis zu 33 Links auf der kostenlosen Seite, in einer ZIP-Datei.')], 'tool': True}, '/vimeo-downloader/': {'title': 'Vimeo-Downloader: Öffentliche Videos als MP4', 'desc': 'Laden Sie öffentliche Vimeo-Videos gesammelt als MP4 oder MP3 herunter. Bis zu 33 Links und eine ZIP-Datei. Ohne Passwort und ohne Anmeldung.', 'h1': 'Vimeo-Downloader für <span class="m">öffentliche Videos</span>', 'lead': 'Fügen Sie öffentliche Vimeo-Links ein, bis zu 33, und speichern Sie jedes Video als MP4 oder nur den Ton als MP3 mit 192 kbps, in einer ZIP-Datei.', 'crumb': 'Vimeo-Downloader', 'howto': [('Kopieren Sie den Vimeo-Link', 'Öffnen Sie das öffentliche Video und kopieren Sie die vimeo.com-Adresse. Seiten mit Passwort funktionieren nicht.'), ('Fügen Sie bis zu 33 Links hinzu', 'Sie können sie mit YouTube oder anderen Netzen mischen.'), ('Laden Sie die ZIP-Datei herunter', 'Auto oder Video (MP4) behält das Bild. Audio (MP3) speichert den Ton mit 192 kbps.')], 'sections': [['Nur öffentliche Videos', 'Diese Seite meldet sich nicht bei Vimeo an und gibt keine Passwörter ein. Ein privates, passwortgeschütztes oder nur nach Anmeldung sichtbares Video wird übersprungen, mit dem Grund in dieser Zeile.', 'Auf der kostenlosen Seite geht das Video bis 720p und etwa 10 Minuten. Premium erlaubt 1080p und etwa 60 Minuten, wenn eine öffentliche Datei dieser Größe existiert.'], ['Was diese Seite nicht tut', 'Sie lädt nicht einen ganzen Kanal oder einen Vimeo-Ordner mit einem Link herunter: Kopieren Sie jedes Video. Wenn eine Zeile fehlschlägt, steht sie in failures.txt und der Rest läuft weiter.', 'Siehe auch: <a href="/vimeo-to-mp3/">Vimeo zu MP3</a>, <a href="/how-to/vimeo/">Vimeo-Sammelanleitung</a>, <a href="/mp3-downloader/">MP3</a>.']], 'faq': [('Funktionieren Videos mit Passwort?', 'Nein. Die Seite gibt nie ein Passwort ein und meldet sich nicht an.'), ('Kann ich nur den Ton speichern?', 'Ja. Wählen Sie Audio (MP3); die Bitrate ist 192 kbps.'), ('Kann ich Vimeo und YouTube mischen?', 'Ja. Bis zu 33 Links in einer ZIP-Datei.'), ('Wird ein ganzer Kanal heruntergeladen?', 'Nein. Fügen Sie den Link jedes öffentlichen Videos ein.')], 'tool': True}, '/dailymotion-downloader/': {'title': 'Dailymotion-Downloader: Öffentliche Videos als MP4', 'desc': 'Laden Sie öffentliche Dailymotion-Videos gesammelt herunter. Bis zu 33 Links und eine ZIP-Datei. Ohne Anmeldung ist die öffentliche Qualität oft 288p.', 'h1': 'Dailymotion-Downloader für <span class="m">öffentliche Videos</span>', 'lead': 'Fügen Sie öffentliche Dailymotion-Links ein und speichern Sie MP4 oder MP3 in einer ZIP-Datei. Ohne Anmeldung bietet Dailymotion oft nur 288p.', 'crumb': 'Dailymotion-Downloader', 'howto': [('Kopieren Sie den öffentlichen Link', 'Öffnen Sie das Video auf Dailymotion und kopieren Sie die Adresse der Videoseite.'), ('Fügen Sie bis zu 33 Links ein', 'Sie können sie im selben Stapel mit anderen Netzen mischen.'), ('Laden Sie die ZIP-Datei herunter', 'Auto oder MP4 speichert das Video. MP3 speichert den Ton mit 192 kbps.')], 'sections': [['Ein ehrlicher Hinweis zur Qualität', 'Ohne Anmeldung bietet Dailymotion oft nur eine öffentliche Datei von etwa 288p. Diese Seite erfindet kein schärferes Bild. Premium hebt die Obergrenze auf 1080p, erzeugt aber keine Qualität, die Dailymotion der Öffentlichkeit nicht liefert.', 'Gibt es eine schärfere öffentliche Datei, wird sie bis zur Grenze Ihres Tarifs genutzt (720p auf der kostenlosen Seite). Ein privates oder gelöschtes Video schlägt nur in dieser Zeile fehl.'], ['Was diese Seite nicht tut', 'Sie meldet sich nicht bei Dailymotion an. Sie lädt nicht einen ganzen Kanal mit einem Link herunter. Fehlgeschlagene Zeilen stehen in failures.txt; der Rest wird fertig.', 'Siehe auch: <a href="/how-to/dailymotion/">Dailymotion-Sammelanleitung</a>, <a href="/vimeo-downloader/">Vimeo</a>, <a href="/mp3-downloader/">MP3</a>.']], 'faq': [('Warum ist das Video in 288p?', 'Dailymotion bietet ohne Anmeldung oft nur diese öffentliche Qualität. Diese Seite erfindet keine höhere Auflösung. Premium erfindet sie ebenfalls nicht.'), ('Brauche ich ein Konto?', 'Nein. Es werden nur Videos gespeichert, die ohne Anmeldung zu öffnen sind.'), ('Kann ich Dailymotion mit YouTube mischen?', 'Ja. Bis zu 33 Links in einer ZIP-Datei.'), ('Wird ein ganzer Kanal heruntergeladen?', 'Nein. Kopieren Sie jedes gewünschte Video.')], 'tool': True}, '/imgur-downloader/': {'title': 'Imgur-Downloader: Öffentliche Bilder und Alben', 'desc': 'Laden Sie öffentliche Imgur-Bilder, -Alben und -Videos gesammelt herunter. Bis zu 33 Links und eine ZIP-Datei, ohne Anmeldung.', 'h1': 'Imgur-Downloader für <span class="m">viele öffentliche Dateien</span>', 'lead': 'Fügen Sie öffentliche Imgur-Links ein — ein Bild, ein Album oder ein Video — bis zu 33, und speichern Sie eine ZIP-Datei. Sie können sie mit anderen Netzen mischen.', 'crumb': 'Imgur-Downloader', 'howto': [('Kopieren Sie den Imgur-Link', 'Öffnen Sie das Bild, das Album oder das Video und kopieren Sie die Adresse, oder nutzen Sie Teilen, falls angezeigt.'), ('Fügen Sie bis zu 33 Links hinzu', 'Imgur-Links können neben YouTube oder Instagram stehen.'), ('Laden Sie die ZIP-Datei herunter', 'Auto speichert Fotos als Bilder. Ein Album ergibt eine Datei pro Bild.')], 'sections': [['Alben, Bilder und Videos', 'Ein öffentliches Album wird als eine Datei pro Bild gespeichert, in der Reihenfolge. Ein öffentliches Imgur-Video wird als MP4 gespeichert. Auto ist richtig, wenn die Liste Fotos und Videos mischt; MP3 überspringt Bilder.', 'Wenn Imgur die Anfragerate begrenzt, zeigt diese Zeile den Grund. Warten Sie ein paar Minuten und versuchen Sie diesen Link erneut. Der Rest des Stapels kann fertig werden.'], ['Was diese Seite nicht tut', 'Sie meldet sich nicht bei Imgur an. Private oder unveröffentlichte Bilder werden übersprungen. Laden Sie nur Dateien herunter, die Sie erstellt haben oder die Sie behalten dürfen.', 'Siehe auch: <a href="/flickr-downloader/">Flickr</a>, <a href="/wikimedia-downloader/">Wikimedia</a>, <a href="/how-to/imgur/">Imgur-Sammelanleitung</a>.']], 'faq': [('Wird ein Album zu einer Datei?', 'Nein. Jedes Bild eines öffentlichen Albums wird einzeln, in der Reihenfolge, in der ZIP-Datei gespeichert.'), ('Brauche ich ein Imgur-Konto?', 'Nein. Es werden nur öffentliche Seiten gespeichert, die ohne Anmeldung zu öffnen sind.'), ('Was tun, wenn Imgur den Download blockiert?', 'Diese Zeile zeigt den Grund und steht in failures.txt. Warten Sie ein paar Minuten und versuchen Sie diesen Link erneut.'), ('Kann ich Imgur mit YouTube mischen?', 'Ja. Bis zu 33 Links auf der kostenlosen Seite, in einer ZIP-Datei.')], 'tool': True}, '/flickr-downloader/': {'title': 'Flickr-Downloader: Öffentliche Fotos gesammelt', 'desc': 'Laden Sie öffentliche Flickr-Fotos gesammelt herunter. Fügen Sie bis zu 33 Foto-Links ein und speichern Sie eine ZIP-Datei, allein oder mit anderen Netzen.', 'h1': 'Flickr-Downloader für <span class="m">viele öffentliche Fotos</span>', 'lead': 'Fügen Sie öffentliche Flickr-Foto-Links ein, bis zu 33, und speichern Sie die Bilder in einer ZIP-Datei. Kurze flic.kr-Links funktionieren ebenfalls.', 'crumb': 'Flickr-Downloader', 'howto': [('Kopieren Sie den Foto-Link', 'Öffnen Sie die Fotoseite und kopieren Sie die Adresse, einschließlich kurzer flic.kr-Links.'), ('Fügen Sie bis zu 33 Links hinzu', 'Sie können sie im selben Stapel mit anderen Netzen mischen.'), ('Laden Sie die ZIP-Datei herunter', 'Jedes öffentliche Foto wird als Bild gespeichert. Auto ist die richtige Wahl.')], 'sections': [['Öffentliche Fotos, eine ZIP-Datei', 'Diese Seite speichert das Foto jedes öffentlichen Links, den Sie einfügen. Ein Album- oder Profil-Link lädt nicht automatisch alle Fotos: Kopieren Sie jedes gewünschte Foto, bis zu 33 auf der kostenlosen Seite.', 'Die Seite meldet sich nicht bei Flickr an. Private Fotos oder Fotos, die nur nach einer Anmeldung sichtbar sind, werden übersprungen.'], ['Was diese Seite nicht tut', 'Sie ignoriert Lizenzen nicht: Laden Sie nur herunter, was Sie erstellt haben oder behalten dürfen. Wenn eine Zeile fehlschlägt, steht der Grund in failures.txt und der Rest läuft weiter.', 'Siehe auch: <a href="/imgur-downloader/">Imgur</a>, <a href="/wikimedia-downloader/">Wikimedia</a>, <a href="/how-to/flickr/">Flickr-Sammelanleitung</a>.']], 'faq': [('Funktionieren flic.kr-Links?', 'Ja. Kurze Links und vollständige Seiten eines öffentlichen Fotos werden akzeptiert.'), ('Wird ein ganzes Album mit einem Link heruntergeladen?', 'Nein. Kopieren Sie jedes gewünschte Foto.'), ('Brauche ich ein Flickr-Konto?', 'Nein. Es werden nur öffentliche Fotos gespeichert, die ohne Anmeldung zu öffnen sind.'), ('Kann ich Flickr mit YouTube mischen?', 'Ja. Bis zu 33 Links in einer ZIP-Datei.')], 'tool': True}, '/wikimedia-downloader/': {'title': 'Wikimedia-Downloader: Die aktuelle Datei im Stapel', 'desc': 'Laden Sie aktuelle öffentliche Dateien von Wikimedia Commons oder Wikipedia herunter. Bis zu 33 Links und eine ZIP-Datei; keine alten Versionen.', 'h1': 'Wikimedia-Downloader für <span class="m">die aktuelle Datei</span>', 'lead': 'Fügen Sie Links zur Dateiseite einer öffentlichen Datei auf Wikimedia Commons oder Wikipedia ein und speichern Sie die aktuelle Version, nicht alte Überarbeitungen, in einer ZIP-Datei.', 'crumb': 'Wikimedia-Downloader', 'howto': [('Kopieren Sie die Dateiseite', 'Verwenden Sie die Adresse der aktuellen Dateiseite, nicht einen Link zu einer alten Überarbeitung.'), ('Fügen Sie bis zu 33 Links hinzu', 'Sie können sie im selben Stapel mit anderen Netzen mischen.'), ('Laden Sie die ZIP-Datei herunter', 'Gespeichert wird die aktuelle Datei. Auto behält Bilder und Videos.')], 'sections': [['Nur die aktuelle Version', 'Diese Seite speichert die Datei, die jetzt auf der Dateiseite angezeigt wird, nicht eine alte Überarbeitung. Zeigt der Link auf eine historische Version, wird sie übersprungen oder nur die aktuelle Datei gespeichert, nicht die gesamte Geschichte.', 'Viele Commons-Dateien haben eine Lizenz, die die Weiterverwendung erlaubt; nicht alle. Prüfen Sie die Lizenz auf der Dateiseite und laden Sie nur herunter, was Sie nutzen dürfen.'], ['Was diese Seite nicht tut', 'Sie lädt nicht eine ganze Kategorie oder eine Wikipedia-Galerie mit einem Link herunter. Kopieren Sie jede Datei. Fehlgeschlagene Zeilen stehen in failures.txt.', 'Siehe auch: <a href="/how-to/wikimedia/">Wikimedia-Sammelanleitung</a>, <a href="/imgur-downloader/">Imgur</a>, <a href="/flickr-downloader/">Flickr</a>.']], 'faq': [('Werden alte Überarbeitungen heruntergeladen?', 'Nein. Nur die aktuelle Datei dieser Seite wird gespeichert.'), ('Kann ich eine Commons-Kategorie einfügen?', 'Nein. Kopieren Sie die Seite jeder gewünschten Datei.'), ('Dürfen alle Dateien weiterverwendet werden?', 'Nein. Lesen Sie die Lizenz auf der Dateiseite, bevor Sie die Datei nutzen.'), ('Kann ich Wikimedia mit YouTube mischen?', 'Ja. Bis zu 33 Links in einer ZIP-Datei.')], 'tool': True}}, 'it': {'/pinterest-downloader/': {'title': 'Scaricare Pinterest: pin, foto e video', 'desc': 'Scarica pin pubblici di Pinterest in blocco: foto, caroselli e video. Fino a 33 link e uno ZIP, senza accedere.', 'h1': 'Downloader di Pinterest per <span class="m">molti pin alla volta</span>', 'lead': 'Incolla link di pin pubblici di Pinterest — foto, caroselli o video — fino a 33, e salva uno ZIP. Puoi mescolarli con altre reti nella stessa lista.', 'crumb': 'Downloader di Pinterest', 'howto': [('Copia il link del pin', 'Apri il pin pubblico e copia l’indirizzo del pin, non una bacheca né un profilo.'), ('Aggiungi fino a 33 link', 'I pin possono stare nello stesso lotto di YouTube o Instagram.'), ('Scarica lo ZIP', 'Lascia Auto per salvare la foto, il carosello o il video MP4.')], 'sections': [['Pin, non un’intera bacheca', 'Questa pagina salva pin pubblici. Ogni pin diventa un file (o più file, se è un carosello). Un link di bacheca, profilo o ricerca non scarica tutti i pin: copia ogni pin che vuoi.', 'La casella in alto è lo stesso strumento collettivo della <a href="/">home</a>. In Auto una foto resta un’immagine, un video diventa MP4 e un carosello un file per diapositiva. Audio (MP3) tiene solo il suono di un pin video a 192 kbps e salta le foto.'], ['Cosa questa pagina non fa', 'Non accede a Pinterest. I pin segreti o visibili solo dopo l’accesso non si possono salvare. Se un pin non è disponibile, la riga mostra il motivo e va in failures.txt; il resto del lotto continua.', 'Vedi anche: <a href="/pinterest-video-downloader/">video di Pinterest</a>, <a href="/how-to/pinterest/">guida collettiva Pinterest</a>, <a href="/mp3-downloader/">MP3</a>.']], 'faq': [('Posso incollare una bacheca e ottenere tutti i pin?', 'No. Copia ogni pin pubblico. Una bacheca non è un elenco di file.'), ('Vengono salvate anche le foto?', 'Sì, se lasci Auto. La modalità MP3 salta le immagini.'), ('Serve un account Pinterest?', 'No. Si salvano solo i pin pubblici che si aprono senza accedere.'), ('Posso mescolare Pinterest e YouTube?', 'Sì. Fino a 33 link nella pagina gratuita, in un solo ZIP.')], 'tool': True}, '/reddit-downloader/': {'title': 'Scaricare Reddit: video pubblici e gallerie', 'desc': 'Scarica video e immagini pubblici di Reddit in blocco. Incolla fino a 33 link e salva uno ZIP, senza accedere.', 'h1': 'Downloader di Reddit per <span class="m">video e gallerie</span>', 'lead': 'Salva i video pubblici di Reddit come MP4 e le diapositive di una galleria come foto. Incolla fino a 33 link e scarica uno ZIP.', 'crumb': 'Downloader di Reddit', 'howto': [('Copia il link pubblico', 'Usa un link reddit.com, redd.it o v.redd.it che si apre senza accedere.'), ('Incolla l’elenco', 'Fino a 33 link, mescolati con altri siti se vuoi.'), ('Scarica lo ZIP', 'Auto salva MP4 e le foto della galleria.')], 'sections': [['Video e gallerie, non i post di testo', 'Un video pubblico viene salvato come MP4. Una galleria viene salvata diapositiva per diapositiva, nello stesso ordine. Un post solo di testo non ha file e risulta un errore. I cross-post possono funzionare se il file originale è pubblico.', 'Non serve un account. I post che Reddit nasconde fino all’accesso, incluso molto contenuto contrassegnato come NSFW, non si possono salvare qui.'], ['Cosa questa pagina non fa', 'Non accede. Non salva i commenti né un intero subreddit. Se una riga fallisce, il motivo compare e va in failures.txt; le altre righe finiscono.', 'Vedi anche: <a href="/reddit-image-downloader/">immagini di Reddit</a>, <a href="/how-to/reddit/">guida collettiva Reddit</a>, <a href="/imgur-downloader/">Imgur</a>.']], 'faq': [('Le diapositive di una galleria vengono salvate?', 'Sì. Ogni diapositiva pubblica diventa un file proprio, in ordine.'), ('Che succede a un post solo di testo?', 'Quella riga non produce un file e finisce in failures.txt. Il resto continua.'), ('Serve un account Reddit?', 'No. Si salvano solo i post che si aprono senza accedere.'), ('Posso mescolare Reddit e YouTube?', 'Sì. Fino a 33 link nella pagina gratuita, in uno ZIP.')], 'tool': True}, '/vimeo-downloader/': {'title': 'Scaricare Vimeo: video pubblici in MP4', 'desc': 'Scarica video pubblici di Vimeo in blocco, in MP4 o MP3. Fino a 33 link e uno ZIP. Senza password e senza accesso.', 'h1': 'Downloader di Vimeo per <span class="m">video pubblici</span>', 'lead': 'Incolla link pubblici di Vimeo, fino a 33, e salva ogni video come MP4 o solo l’audio come MP3 a 192 kbps, in uno ZIP.', 'crumb': 'Downloader di Vimeo', 'howto': [('Copia il link Vimeo', 'Apri il video pubblico e copia l’indirizzo vimeo.com. Le pagine con password non funzionano.'), ('Aggiungi fino a 33 link', 'Puoi mescolarli con YouTube o altre reti.'), ('Scarica lo ZIP', 'Auto o Video (MP4) tiene l’immagine. Audio (MP3) tiene il suono a 192 kbps.')], 'sections': [['Solo video pubblici', 'Questa pagina non accede a Vimeo e non inserisce password. Un video privato, protetto da password o visibile solo dopo l’accesso viene saltato, con il motivo su quella riga.', 'Nella pagina gratuita il video arriva a 720p e circa 10 minuti. Premium consente 1080p e circa 60 minuti quando esiste un file pubblico di quelle dimensioni.'], ['Cosa questa pagina non fa', 'Non scarica un intero canale o una cartella Vimeo con un solo link: copia ogni video. Se una riga fallisce, va in failures.txt e il resto del lotto continua.', 'Vedi anche: <a href="/vimeo-to-mp3/">Vimeo in MP3</a>, <a href="/how-to/vimeo/">guida collettiva Vimeo</a>, <a href="/mp3-downloader/">MP3</a>.']], 'faq': [('I video con password funzionano?', 'No. Il sito non inserisce mai una password e non accede.'), ('Posso salvare solo l’audio?', 'Sì. Scegli Audio (MP3); il bitrate è 192 kbps.'), ('Posso mescolare Vimeo e YouTube?', 'Sì. Fino a 33 link in uno ZIP.'), ('Si scarica un intero canale?', 'No. Incolla il link di ogni video pubblico.')], 'tool': True}, '/dailymotion-downloader/': {'title': 'Scaricare Dailymotion: video pubblici in MP4', 'desc': 'Scarica video pubblici di Dailymotion in blocco. Fino a 33 link e uno ZIP. Senza accesso; la qualità pubblica è spesso 288p.', 'h1': 'Downloader di Dailymotion per <span class="m">video pubblici</span>', 'lead': 'Incolla link pubblici di Dailymotion e salva MP4 o MP3 in uno ZIP. Senza accedere, la qualità offerta da Dailymotion è spesso 288p.', 'crumb': 'Downloader di Dailymotion', 'howto': [('Copia il link pubblico', 'Apri il video su Dailymotion e copia l’indirizzo della pagina del video.'), ('Incolla fino a 33 link', 'Puoi mescolarli con altre reti nello stesso lotto.'), ('Scarica lo ZIP', 'Auto o MP4 salva il video. MP3 salva l’audio a 192 kbps.')], 'sections': [['Una nota onesta sulla qualità', 'Senza accedere, Dailymotion spesso offre solo un file pubblico di circa 288p. Questa pagina non inventa un’immagine più nitida. Premium alza il tetto a 1080p, ma non crea una qualità che Dailymotion non fornisce al pubblico.', 'Se esiste un file pubblico più nitido, verrà usato fino al tetto del tuo piano (720p nella pagina gratuita). Un video privato o cancellato fallisce solo su quella riga.'], ['Cosa questa pagina non fa', 'Non accede a Dailymotion. Non scarica un intero canale con un solo link. Le righe non riuscite vanno in failures.txt; il resto termina.', 'Vedi anche: <a href="/how-to/dailymotion/">guida collettiva Dailymotion</a>, <a href="/vimeo-downloader/">Vimeo</a>, <a href="/mp3-downloader/">MP3</a>.']], 'faq': [('Perché il video è a 288p?', 'Dailymotion spesso offre solo quella qualità pubblica senza accesso. Questa pagina non inventa una risoluzione più alta. Premium non la inventa nemmeno.'), ('Serve un account?', 'No. Si salvano solo i video che si aprono senza accedere.'), ('Posso mescolare Dailymotion e YouTube?', 'Sì. Fino a 33 link in uno ZIP.'), ('Si scarica un intero canale?', 'No. Copia ogni video che vuoi.')], 'tool': True}, '/imgur-downloader/': {'title': 'Scaricare Imgur: immagini e album pubblici', 'desc': 'Scarica immagini, album e video pubblici di Imgur in blocco. Fino a 33 link e uno ZIP, senza accedere.', 'h1': 'Downloader di Imgur per <span class="m">molti file pubblici</span>', 'lead': 'Incolla link pubblici di Imgur — un’immagine, un album o un video — fino a 33, e salva uno ZIP. Puoi mescolarli con altre reti.', 'crumb': 'Downloader di Imgur', 'howto': [('Copia il link Imgur', 'Apri l’immagine, l’album o il video e copia l’indirizzo, oppure usa Condividi se compare.'), ('Aggiungi fino a 33 link', 'I link Imgur possono stare insieme a YouTube o Instagram.'), ('Scarica lo ZIP', 'Auto salva le foto come foto. Un album diventa un file per immagine.')], 'sections': [['Album, immagini e video', 'Un album pubblico viene salvato come un file per immagine, in ordine. Un video pubblico di Imgur viene salvato come MP4. Auto è la scelta giusta se l’elenco mescola foto e video; MP3 salta le immagini.', 'Se Imgur limita il ritmo delle richieste, quella riga mostra il motivo. Aspetta qualche minuto e riprova quel link. Il resto del lotto può terminare.'], ['Cosa questa pagina non fa', 'Non accede a Imgur. Le immagini private o non pubblicate vengono saltate. Scarica solo file che hai creato o che hai il diritto di conservare.', 'Vedi anche: <a href="/flickr-downloader/">Flickr</a>, <a href="/wikimedia-downloader/">Wikimedia</a>, <a href="/how-to/imgur/">guida collettiva Imgur</a>.']], 'faq': [('Un album diventa un solo file?', 'No. Ogni immagine di un album pubblico viene salvata a parte, in ordine, nello ZIP.'), ('Serve un account Imgur?', 'No. Si salvano solo le pagine pubbliche che si aprono senza accedere.'), ('E se Imgur blocca il download?', 'Quella riga mostra il motivo e va in failures.txt. Aspetta qualche minuto e riprova quel link.'), ('Posso mescolare Imgur e YouTube?', 'Sì. Fino a 33 link nella pagina gratuita, in uno ZIP.')], 'tool': True}, '/flickr-downloader/': {'title': 'Scaricare Flickr: foto pubbliche in blocco', 'desc': 'Scarica foto pubbliche di Flickr in blocco. Incolla fino a 33 link di foto e salva uno ZIP, da solo o mescolato con altre reti.', 'h1': 'Downloader di Flickr per <span class="m">molte foto pubbliche</span>', 'lead': 'Incolla link pubblici di foto Flickr, fino a 33, e salva le immagini in uno ZIP. Funzionano anche i link brevi flic.kr.', 'crumb': 'Downloader di Flickr', 'howto': [('Copia il link della foto', 'Apri la pagina della foto e copia l’indirizzo, compresi i link brevi flic.kr.'), ('Aggiungi fino a 33 link', 'Puoi mescolarli con altre reti nello stesso lotto.'), ('Scarica lo ZIP', 'Ogni foto pubblica viene salvata come immagine. Auto è la scelta giusta.')], 'sections': [['Foto pubbliche, uno ZIP', 'Questa pagina salva la foto di ogni link pubblico che incolli. Un link di album o di profilo non scarica automaticamente tutte le foto: copia ogni foto che vuoi, fino a 33 nella pagina gratuita.', 'Il sito non accede a Flickr. Le foto private o visibili solo dopo l’accesso vengono saltate.'], ['Cosa questa pagina non fa', 'Non ignora le licenze: scarica solo ciò che hai creato o che hai il diritto di conservare. Se una riga fallisce, il motivo va in failures.txt e il resto continua.', 'Vedi anche: <a href="/imgur-downloader/">Imgur</a>, <a href="/wikimedia-downloader/">Wikimedia</a>, <a href="/how-to/flickr/">guida collettiva Flickr</a>.']], 'faq': [('I link flic.kr funzionano?', 'Sì. I link brevi e le pagine complete di una foto pubblica sono accettati.'), ('Un album intero si scarica con un link?', 'No. Copia ogni foto che vuoi.'), ('Serve un account Flickr?', 'No. Si salvano solo le foto pubbliche che si aprono senza accedere.'), ('Posso mescolare Flickr e YouTube?', 'Sì. Fino a 33 link in uno ZIP.')], 'tool': True}, '/wikimedia-downloader/': {'title': 'Scaricare Wikimedia: il file attuale in blocco', 'desc': 'Scarica file pubblici attuali di Wikimedia Commons o Wikipedia. Fino a 33 link e uno ZIP; le revisioni vecchie non sono incluse.', 'h1': 'Downloader di Wikimedia per <span class="m">il file attuale</span>', 'lead': 'Incolla link alla pagina di un file pubblico di Wikimedia Commons o Wikipedia e salva la versione attuale, non le revisioni vecchie, in uno ZIP.', 'crumb': 'Downloader di Wikimedia', 'howto': [('Copia la pagina del file', 'Usa l’indirizzo della pagina attuale del file, non un link a una revisione vecchia.'), ('Aggiungi fino a 33 link', 'Puoi mescolarli con altre reti nello stesso lotto.'), ('Scarica lo ZIP', 'Viene salvato il file attuale. Auto mantiene immagini e video.')], 'sections': [['Solo la versione attuale', 'Questa pagina salva il file mostrato ora nella pagina del file, non una revisione vecchia. Se il link punta a una versione storica, viene saltata oppure si salva solo il file attuale, non tutta la cronologia.', 'Molti file di Commons hanno una licenza che ne consente il riutilizzo; non tutti. Controlla la licenza nella pagina del file e scarica solo ciò che hai il diritto di usare.'], ['Cosa questa pagina non fa', 'Non scarica un’intera categoria o una galleria di Wikipedia con un solo link. Copia ogni file. Le righe non riuscite vanno in failures.txt.', 'Vedi anche: <a href="/how-to/wikimedia/">guida collettiva Wikimedia</a>, <a href="/imgur-downloader/">Imgur</a>, <a href="/flickr-downloader/">Flickr</a>.']], 'faq': [('Vengono scaricate le revisioni vecchie?', 'No. Viene salvato solo il file attuale di quella pagina.'), ('Posso incollare una categoria di Commons?', 'No. Copia la pagina di ogni file che vuoi.'), ('Tutti i file si possono riutilizzare?', 'No. Leggi la licenza nella pagina del file prima di usare il file.'), ('Posso mescolare Wikimedia e YouTube?', 'Sì. Fino a 33 link in uno ZIP.')], 'tool': True}}, 'id': {'/pinterest-downloader/': {'title': 'Unduh Pinterest: pin, foto, dan video', 'desc': 'Unduh pin Pinterest publik sekaligus: foto, karousel, dan video. Hingga 33 tautan dan satu ZIP, tanpa masuk akun.', 'h1': 'Pengunduh Pinterest untuk <span class="m">banyak pin sekaligus</span>', 'lead': 'Tempel tautan pin Pinterest publik — foto, karousel, atau video — hingga 33, lalu simpan satu ZIP. Anda bisa mencampurnya dengan jaringan lain dalam daftar yang sama.', 'crumb': 'Pengunduh Pinterest', 'howto': [('Salin tautan pin', 'Buka pin publik dan salin alamat pin, bukan papan atau profil.'), ('Tambahkan hingga 33 tautan', 'Pin dapat berada dalam batch yang sama dengan YouTube atau Instagram.'), ('Unduh ZIP', 'Biarkan Auto untuk menyimpan foto, karousel, atau video MP4.')], 'sections': [['Pin, bukan seluruh papan', 'Halaman ini menyimpan pin publik. Setiap pin menjadi satu berkas (atau beberapa, jika karousel). Tautan papan, profil, atau pencarian tidak mengunduh semua pin: salin setiap pin yang Anda inginkan.', 'Kotak di atas adalah alat unduhan massal yang sama seperti di <a href="/">beranda</a>. Pada Auto, foto tetap gambar, video menjadi MP4, dan karousel menjadi satu berkas per slide. Audio (MP3) hanya menyimpan suara pin video pada 192 kbps dan melewati foto.'], ['Yang tidak dilakukan halaman ini', 'Halaman ini tidak masuk ke Pinterest. Pin rahasia atau yang hanya terlihat setelah masuk tidak dapat disimpan. Jika sebuah pin tidak tersedia, baris itu menampilkan alasan dan masuk ke failures.txt; sisa batch tetap berjalan.', 'Lihat juga: <a href="/pinterest-video-downloader/">video Pinterest</a>, <a href="/how-to/pinterest/">panduan massal Pinterest</a>, <a href="/mp3-downloader/">MP3</a>.']], 'faq': [('Bisakah saya menempel tautan papan dan mendapat semua pin?', 'Tidak. Salin setiap pin publik. Papan bukan daftar berkas.'), ('Apakah foto juga disimpan?', 'Ya, jika Auto dibiarkan. Mode MP3 melewati gambar.'), ('Perlukah akun Pinterest?', 'Tidak. Hanya pin publik yang terbuka tanpa masuk yang dapat disimpan.'), ('Bisakah saya mencampur Pinterest dengan YouTube?', 'Ya. Hingga 33 tautan di halaman gratis, dalam satu ZIP.')], 'tool': True}, '/reddit-downloader/': {'title': 'Unduh Reddit: video publik dan galeri', 'desc': 'Unduh video dan gambar Reddit publik sekaligus. Tempel hingga 33 tautan dan simpan satu ZIP, tanpa masuk akun.', 'h1': 'Pengunduh Reddit untuk <span class="m">video dan galeri</span>', 'lead': 'Simpan video Reddit publik sebagai MP4 dan slide galeri sebagai foto. Tempel hingga 33 tautan dan unduh satu ZIP.', 'crumb': 'Pengunduh Reddit', 'howto': [('Salin tautan publik', 'Gunakan tautan reddit.com, redd.it, atau v.redd.it yang terbuka tanpa masuk.'), ('Tempel daftar', 'Hingga 33 tautan, dicampur dengan situs lain jika ingin.'), ('Unduh ZIP', 'Auto menyimpan MP4 dan foto galeri.')], 'sections': [['Video dan galeri, bukan pos teks', 'Video publik disimpan sebagai MP4. Galeri disimpan slide demi slide, dalam urutan yang sama. Pos hanya teks tidak punya berkas dan dicatat sebagai gagal. Cross-post dapat berhasil jika berkas aslinya publik.', 'Tidak perlu akun. Pos yang disembunyikan Reddit sampai Anda masuk, termasuk banyak konten bertanda NSFW, tidak dapat disimpan di sini.'], ['Yang tidak dilakukan halaman ini', 'Halaman ini tidak masuk akun. Tidak menyimpan komentar atau seluruh subreddit. Jika satu baris gagal, alasannya muncul dan masuk ke failures.txt; baris lain tetap selesai.', 'Lihat juga: <a href="/reddit-image-downloader/">gambar Reddit</a>, <a href="/how-to/reddit/">panduan massal Reddit</a>, <a href="/imgur-downloader/">Imgur</a>.']], 'faq': [('Apakah slide galeri disimpan?', 'Ya. Setiap slide publik menjadi berkas sendiri, sesuai urutan.'), ('Bagaimana dengan pos hanya teks?', 'Baris itu tidak menghasilkan berkas dan masuk ke failures.txt. Sisanya tetap berjalan.'), ('Perlukah akun Reddit?', 'Tidak. Hanya pos yang terbuka tanpa masuk yang dapat disimpan.'), ('Bisakah saya mencampur Reddit dengan YouTube?', 'Ya. Hingga 33 tautan di halaman gratis, dalam satu ZIP.')], 'tool': True}, '/vimeo-downloader/': {'title': 'Unduh Vimeo: video publik menjadi MP4', 'desc': 'Unduh video Vimeo publik sekaligus, sebagai MP4 atau MP3. Hingga 33 tautan dan satu ZIP. Tanpa kata sandi dan tanpa masuk.', 'h1': 'Pengunduh Vimeo untuk <span class="m">video publik</span>', 'lead': 'Tempel tautan Vimeo publik, hingga 33, dan simpan setiap video sebagai MP4 atau hanya suaranya sebagai MP3 192 kbps, dalam satu ZIP.', 'crumb': 'Pengunduh Vimeo', 'howto': [('Salin tautan Vimeo', 'Buka video publik dan salin alamat vimeo.com. Halaman berkata sandi tidak berfungsi.'), ('Tambahkan hingga 33 tautan', 'Anda dapat mencampurnya dengan YouTube atau jaringan lain.'), ('Unduh ZIP', 'Auto atau Video (MP4) menyimpan gambar. Audio (MP3) menyimpan suara pada 192 kbps.')], 'sections': [['Hanya video publik', 'Halaman ini tidak masuk ke Vimeo dan tidak mengetik kata sandi. Video pribadi, berkata sandi, atau yang hanya terbuka setelah masuk dilewati, dengan alasan pada baris itu.', 'Di halaman gratis, video hingga 720p dan sekitar 10 menit. Premium mengizinkan 1080p dan sekitar 60 menit jika ada berkas publik sebesar itu.'], ['Yang tidak dilakukan halaman ini', 'Tidak mengunduh seluruh saluran atau folder Vimeo dengan satu tautan: salin setiap video. Jika satu baris gagal, masuk ke failures.txt dan sisa batch tetap berjalan.', 'Lihat juga: <a href="/vimeo-to-mp3/">Vimeo ke MP3</a>, <a href="/how-to/vimeo/">panduan massal Vimeo</a>, <a href="/mp3-downloader/">MP3</a>.']], 'faq': [('Apakah video berkata sandi berfungsi?', 'Tidak. Situs ini tidak pernah mengetik kata sandi dan tidak masuk akun.'), ('Bisakah saya hanya menyimpan suara?', 'Ya. Pilih Audio (MP3); bitrate-nya 192 kbps.'), ('Bisakah saya mencampur Vimeo dan YouTube?', 'Ya. Hingga 33 tautan dalam satu ZIP.'), ('Apakah seluruh saluran diunduh?', 'Tidak. Tempel tautan setiap video publik.')], 'tool': True}, '/dailymotion-downloader/': {'title': 'Unduh Dailymotion: video publik sebagai MP4', 'desc': 'Unduh video Dailymotion publik sekaligus. Hingga 33 tautan dan satu ZIP. Tanpa masuk; kualitas publik sering 288p.', 'h1': 'Pengunduh Dailymotion untuk <span class="m">video publik</span>', 'lead': 'Tempel tautan Dailymotion publik dan simpan MP4 atau MP3 dalam satu ZIP. Tanpa masuk, kualitas yang disediakan Dailymotion sering 288p.', 'crumb': 'Pengunduh Dailymotion', 'howto': [('Salin tautan publik', 'Buka video di Dailymotion dan salin alamat halaman video.'), ('Tempel hingga 33 tautan', 'Anda dapat mencampurnya dengan jaringan lain dalam batch yang sama.'), ('Unduh ZIP', 'Auto atau MP4 menyimpan video. MP3 menyimpan suara pada 192 kbps.')], 'sections': [['Catatan jujur tentang kualitas', 'Tanpa masuk, Dailymotion sering hanya menyediakan berkas publik sekitar 288p. Halaman ini tidak membuat gambar yang lebih tajam. Premium menaikkan batas hingga 1080p, tetapi tidak menciptakan kualitas yang tidak disajikan Dailymotion ke publik.', 'Jika ada berkas publik yang lebih tajam, itu akan dipakai hingga batas paket Anda (720p di halaman gratis). Video pribadi atau yang dihapus gagal hanya pada baris itu.'], ['Yang tidak dilakukan halaman ini', 'Tidak masuk ke Dailymotion. Tidak mengunduh seluruh saluran dengan satu tautan. Baris yang gagal masuk ke failures.txt; sisanya selesai.', 'Lihat juga: <a href="/how-to/dailymotion/">panduan massal Dailymotion</a>, <a href="/vimeo-downloader/">Vimeo</a>, <a href="/mp3-downloader/">MP3</a>.']], 'faq': [('Mengapa videonya 288p?', 'Dailymotion sering hanya menawarkan kualitas publik itu tanpa masuk. Halaman ini tidak membuat resolusi yang lebih tinggi. Premium juga tidak membuatnya.'), ('Perlukah akun?', 'Tidak. Hanya video yang terbuka tanpa masuk yang dapat disimpan.'), ('Bisakah saya mencampur Dailymotion dengan YouTube?', 'Ya. Hingga 33 tautan dalam satu ZIP.'), ('Apakah seluruh saluran diunduh?', 'Tidak. Salin setiap video yang Anda inginkan.')], 'tool': True}, '/imgur-downloader/': {'title': 'Unduh Imgur: gambar dan album publik', 'desc': 'Unduh gambar, album, dan video Imgur publik sekaligus. Hingga 33 tautan dan satu ZIP, tanpa masuk akun.', 'h1': 'Pengunduh Imgur untuk <span class="m">banyak berkas publik</span>', 'lead': 'Tempel tautan Imgur publik — satu gambar, album, atau video — hingga 33, lalu simpan satu ZIP. Anda dapat mencampurnya dengan jaringan lain.', 'crumb': 'Pengunduh Imgur', 'howto': [('Salin tautan Imgur', 'Buka gambar, album, atau video dan salin alamatnya, atau gunakan Bagikan jika muncul.'), ('Tambahkan hingga 33 tautan', 'Tautan Imgur dapat berada bersama YouTube atau Instagram.'), ('Unduh ZIP', 'Auto menyimpan foto sebagai foto. Album menjadi satu berkas per gambar.')], 'sections': [['Album, gambar, dan video', 'Album publik disimpan sebagai satu berkas per gambar, berurutan. Video Imgur publik disimpan sebagai MP4. Auto tepat jika daftar mencampur foto dan video; MP3 melewati gambar.', 'Jika Imgur membatasi laju permintaan, baris itu menampilkan alasan. Tunggu beberapa menit dan coba lagi tautan itu. Sisa batch dapat selesai.'], ['Yang tidak dilakukan halaman ini', 'Tidak masuk ke Imgur. Gambar pribadi atau yang belum diterbitkan dilewati. Unduh hanya berkas yang Anda buat atau yang berhak Anda simpan.', 'Lihat juga: <a href="/flickr-downloader/">Flickr</a>, <a href="/wikimedia-downloader/">Wikimedia</a>, <a href="/how-to/imgur/">panduan massal Imgur</a>.']], 'faq': [('Apakah album menjadi satu berkas?', 'Tidak. Setiap gambar album publik disimpan terpisah, berurutan, di dalam ZIP.'), ('Perlukah akun Imgur?', 'Tidak. Hanya halaman publik yang terbuka tanpa masuk yang dapat disimpan.'), ('Bagaimana jika Imgur memblokir unduhan?', 'Baris itu menampilkan alasan dan masuk ke failures.txt. Tunggu beberapa menit dan coba lagi tautan itu.'), ('Bisakah saya mencampur Imgur dengan YouTube?', 'Ya. Hingga 33 tautan di halaman gratis, dalam satu ZIP.')], 'tool': True}, '/flickr-downloader/': {'title': 'Unduh Flickr: foto publik sekaligus', 'desc': 'Unduh foto Flickr publik sekaligus. Tempel hingga 33 tautan foto dan simpan satu ZIP, sendiri atau dicampur dengan jaringan lain.', 'h1': 'Pengunduh Flickr untuk <span class="m">banyak foto publik</span>', 'lead': 'Tempel tautan foto Flickr publik, hingga 33, dan simpan gambarnya dalam satu ZIP. Tautan pendek flic.kr juga berfungsi.', 'crumb': 'Pengunduh Flickr', 'howto': [('Salin tautan foto', 'Buka halaman foto dan salin alamatnya, termasuk tautan pendek flic.kr.'), ('Tambahkan hingga 33 tautan', 'Anda dapat mencampurnya dengan jaringan lain dalam batch yang sama.'), ('Unduh ZIP', 'Setiap foto publik disimpan sebagai gambar. Auto adalah pilihan yang tepat.')], 'sections': [['Foto publik, satu ZIP', 'Halaman ini menyimpan foto dari setiap tautan publik yang Anda tempel. Tautan album atau profil tidak mengunduh semua foto secara otomatis: salin setiap foto yang Anda inginkan, hingga 33 di halaman gratis.', 'Situs ini tidak masuk ke Flickr. Foto pribadi atau yang hanya terlihat setelah masuk dilewati.'], ['Yang tidak dilakukan halaman ini', 'Tidak mengabaikan lisensi: unduh hanya yang Anda buat atau yang berhak Anda simpan. Jika satu baris gagal, alasannya masuk ke failures.txt dan sisanya tetap berjalan.', 'Lihat juga: <a href="/imgur-downloader/">Imgur</a>, <a href="/wikimedia-downloader/">Wikimedia</a>, <a href="/how-to/flickr/">panduan massal Flickr</a>.']], 'faq': [('Apakah tautan flic.kr berfungsi?', 'Ya. Tautan pendek dan halaman lengkap foto publik diterima.'), ('Apakah seluruh album terunduh dengan satu tautan?', 'Tidak. Salin setiap foto yang Anda inginkan.'), ('Perlukah akun Flickr?', 'Tidak. Hanya foto publik yang terbuka tanpa masuk yang dapat disimpan.'), ('Bisakah saya mencampur Flickr dengan YouTube?', 'Ya. Hingga 33 tautan dalam satu ZIP.')], 'tool': True}, '/wikimedia-downloader/': {'title': 'Unduh Wikimedia: berkas terkini sekaligus', 'desc': 'Unduh berkas publik terkini dari Wikimedia Commons atau Wikipedia. Hingga 33 tautan dan satu ZIP; revisi lama tidak disertakan.', 'h1': 'Pengunduh Wikimedia untuk <span class="m">berkas terkini</span>', 'lead': 'Tempel tautan ke halaman berkas publik di Wikimedia Commons atau Wikipedia dan simpan versi terkini, bukan revisi lama, dalam satu ZIP.', 'crumb': 'Pengunduh Wikimedia', 'howto': [('Salin halaman berkas', 'Gunakan alamat halaman berkas terkini, bukan tautan ke revisi lama.'), ('Tambahkan hingga 33 tautan', 'Anda dapat mencampurnya dengan jaringan lain dalam batch yang sama.'), ('Unduh ZIP', 'Berkas terkini yang disimpan. Auto menjaga gambar dan video.')], 'sections': [['Hanya versi terkini', 'Halaman ini menyimpan berkas yang tampil sekarang di halaman berkas, bukan revisi lama. Jika tautan mengarah ke versi lama, itu dilewati atau hanya berkas terkini yang disimpan, bukan seluruh riwayat.', 'Banyak berkas Commons memiliki lisensi yang memungkinkan penggunaan ulang; tidak semua. Periksa lisensi di halaman berkas dan unduh hanya yang berhak Anda gunakan.'], ['Yang tidak dilakukan halaman ini', 'Tidak mengunduh seluruh kategori atau galeri Wikipedia dengan satu tautan. Salin setiap berkas. Baris yang gagal masuk ke failures.txt.', 'Lihat juga: <a href="/how-to/wikimedia/">panduan massal Wikimedia</a>, <a href="/imgur-downloader/">Imgur</a>, <a href="/flickr-downloader/">Flickr</a>.']], 'faq': [('Apakah revisi lama diunduh?', 'Tidak. Hanya berkas terkini halaman itu yang disimpan.'), ('Bisakah saya menempel kategori Commons?', 'Tidak. Salin halaman setiap berkas yang Anda inginkan.'), ('Apakah semua berkas boleh digunakan ulang?', 'Tidak. Baca lisensi di halaman berkas sebelum memakai berkas itu.'), ('Bisakah saya mencampur Wikimedia dengan YouTube?', 'Ya. Hingga 33 tautan dalam satu ZIP.')], 'tool': True}}, 'tr': {'/pinterest-downloader/': {'title': 'Pinterest indirme: pinler, fotoğraflar, videolar', 'desc': 'Herkese açık Pinterest pinlerini toplu indirin: fotoğraflar, slaytlar ve videolar. 33 bağlantıya kadar, tek ZIP, oturum açmadan.', 'h1': 'Pinterest indirici: <span class="m">birden fazla pin birden</span>', 'lead': 'Herkese açık Pinterest pinlerinin — fotoğraf, slayt veya video — bağlantılarını, en fazla 33 tane, yapıştırın ve bir ZIP kaydedin. Aynı listede başka ağlarla karıştırabilirsiniz.', 'crumb': 'Pinterest indirici', 'howto': [('Pin bağlantısını kopyalayın', 'Herkese açık pini açın ve pinin adresini kopyalayın, bir panoyu veya profili değil.'), ('En fazla 33 bağlantı ekleyin', 'Pinler YouTube veya Instagram ile aynı grupta olabilir.'), ('ZIP’i indirin', 'Fotoğrafı, slaytları veya MP4 videoyu kaydetmek için Auto’yu bırakın.')], 'sections': [['Pinler, tüm pano değil', 'Bu sayfa herkese açık pinleri kaydeder. Her pin bir dosya olur (karuselse birkaç dosya). Pano, profil veya arama bağlantısı bütün pinleri indirmez: istediğiniz her pini kopyalayın.', 'Üstteki kutu, <a href="/">ana sayfadaki</a> ile aynı toplu araçtır. Auto’da fotoğraf görüntü kalır, video MP4 olur, karusel her slayt için bir dosya olur. Ses (MP3) yalnızca bir video pininin sesini 192 kbps olarak kaydeder ve fotoğrafları atlar.'], ['Bu sayfanın yapmadıkları', 'Pinterest’te oturum açmaz. Gizli pinler veya yalnızca girişten sonra görünen pinler kaydedilemez. Bir pin yoksa o satır nedeni gösterir ve failures.txt’ye yazılır; grubun geri kalanı devam eder.', 'İlgili: <a href="/pinterest-video-downloader/">Pinterest videoları</a>, <a href="/how-to/pinterest/">toplu Pinterest rehberi</a>, <a href="/mp3-downloader/">MP3</a>.']], 'faq': [('Bir pano yapıştırıp tüm pinleri alabilir miyim?', 'Hayır. Herkese açık her pini kopyalayın. Pano bir dosya listesi değildir.'), ('Fotoğraflar da kaydedilir mi?', 'Evet, Auto seçili kalırsa. MP3 kipi görüntüleri atlar.'), ('Pinterest hesabı gerekir mi?', 'Hayır. Yalnızca oturum açmadan açılan herkese açık pinler kaydedilir.'), ('Pinterest’i YouTube ile karıştırabilir miyim?', 'Evet. Ücretsiz sayfada en fazla 33 bağlantı, tek ZIP’te.')], 'tool': True}, '/reddit-downloader/': {'title': 'Reddit indirme: herkese açık videolar ve galeriler', 'desc': 'Herkese açık Reddit videolarını ve görsellerini toplu indirin. En fazla 33 bağlantı yapıştırın ve bir ZIP kaydedin, oturum açmadan.', 'h1': 'Reddit indirici: <span class="m">videolar ve galeriler</span>', 'lead': 'Herkese açık Reddit videolarını MP4, galeri slaytlarını fotoğraf olarak kaydedin. En fazla 33 bağlantı yapıştırın ve bir ZIP indirin.', 'crumb': 'Reddit indirici', 'howto': [('Herkese açık bağlantıyı kopyalayın', 'Oturum açmadan açılan reddit.com, redd.it veya v.redd.it bağlantısı kullanın.'), ('Listeyi yapıştırın', 'En fazla 33 bağlantı, isterseniz başka sitelerle karışık.'), ('ZIP’i indirin', 'Auto MP4 ve galeri fotoğraflarını kaydeder.')], 'sections': [['Videolar ve galeriler, metin gönderileri değil', 'Herkese açık bir video MP4 olarak kaydedilir. Galeri, aynı sırada slayt slayt kaydedilir. Yalnızca metin olan gönderinin dosyası yoktur ve hata sayılır. Asıl dosya herkese açıksa çapraz gönderiler çalışabilir.', 'Hesap gerekmez. Reddit’in girişe kadar gizlediği gönderiler, birçok NSFW işaretli içerik dahil, burada kaydedilemez.'], ['Bu sayfanın yapmadıkları', 'Oturum açmaz. Yorumları veya tüm bir subreddit’i kaydetmez. Bir satır başarısız olursa neden failures.txt’de yer alır; diğer satırlar biter.', 'İlgili: <a href="/reddit-image-downloader/">Reddit görselleri</a>, <a href="/how-to/reddit/">toplu Reddit rehberi</a>, <a href="/imgur-downloader/">Imgur</a>.']], 'faq': [('Galeri slaytları kaydedilir mi?', 'Evet. Herkese açık her slayt, sırayla kendi dosyası olur.'), ('Yalnızca metin olan gönderiye ne olur?', 'O satır dosya üretmez ve failures.txt’de listelenir. Gerisi devam eder.'), ('Reddit hesabı gerekir mi?', 'Hayır. Yalnızca oturum açmadan açılan gönderiler kaydedilir.'), ('Reddit’i YouTube ile karıştırabilir miyim?', 'Evet. Ücretsiz sayfada en fazla 33 bağlantı, bir ZIP’te.')], 'tool': True}, '/vimeo-downloader/': {'title': 'Vimeo indirme: herkese açık videolar MP4', 'desc': 'Herkese açık Vimeo videolarını toplu olarak MP4 veya MP3 indirin. 33 bağlantıya kadar, tek ZIP. Parola ve oturum yok.', 'h1': 'Vimeo indirici: <span class="m">herkese açık videolar</span>', 'lead': 'Herkese açık Vimeo bağlantılarını, en fazla 33, yapıştırın ve her videoyu MP4 ya da yalnızca sesi 192 kbps MP3 olarak bir ZIP’te kaydedin.', 'crumb': 'Vimeo indirici', 'howto': [('Vimeo bağlantısını kopyalayın', 'Herkese açık videoyu açın ve vimeo.com adresini kopyalayın. Parola sayfaları çalışmaz.'), ('En fazla 33 bağlantı ekleyin', 'Bunları YouTube veya başka ağlarla karıştırabilirsiniz.'), ('ZIP’i indirin', 'Auto veya Video (MP4) görüntüyü tutar. Ses (MP3) 192 kbps kaydeder.')], 'sections': [['Yalnızca herkese açık videolar', 'Bu sayfa Vimeo’da oturum açmaz ve parola yazmaz. Özel, parolalı veya yalnızca girişten sonra görünen bir video atlanır; neden o satırda yazar.', 'Ücretsiz sayfada video 720p ve yaklaşık 10 dakikaya kadar gider. Premium, bu boyutta herkese açık bir dosya varsa 1080p ve yaklaşık 60 dakikaya izin verir.'], ['Bu sayfanın yapmadıkları', 'Tek bağlantıyla tüm bir kanalı veya Vimeo klasörünü indirmez: her videoyu kopyalayın. Bir satır başarısız olursa failures.txt’ye yazılır, grubun gerisi devam eder.', 'İlgili: <a href="/vimeo-to-mp3/">Vimeo’dan MP3</a>, <a href="/how-to/vimeo/">toplu Vimeo rehberi</a>, <a href="/mp3-downloader/">MP3</a>.']], 'faq': [('Parolalı videolar çalışır mı?', 'Hayır. Site asla parola yazmaz ve oturum açmaz.'), ('Yalnızca sesi kaydedebilir miyim?', 'Evet. Ses (MP3) seçin; hız 192 kbps’dir.'), ('Vimeo ve YouTube’u karıştırabilir miyim?', 'Evet. Bir ZIP’te en fazla 33 bağlantı.'), ('Tüm kanal indirilir mi?', 'Hayır. Herkese açık her videonun bağlantısını yapıştırın.')], 'tool': True}, '/dailymotion-downloader/': {'title': 'Dailymotion indirme: herkese açık MP4 videolar', 'desc': 'Herkese açık Dailymotion videolarını toplu indirin. 33 bağlantıya kadar, tek ZIP. Oturum yok; herkese açık kalite çoğu kez 288p.', 'h1': 'Dailymotion indirici: <span class="m">herkese açık videolar</span>', 'lead': 'Herkese açık Dailymotion bağlantılarını yapıştırın ve MP4 veya MP3’ü bir ZIP’te kaydedin. Oturum olmadan Dailymotion’ın sunduğu kalite çoğu kez 288p’dir.', 'crumb': 'Dailymotion indirici', 'howto': [('Herkese açık bağlantıyı kopyalayın', 'Videoyu Dailymotion’da açın ve video sayfasının adresini kopyalayın.'), ('En fazla 33 bağlantı yapıştırın', 'Aynı grupta başka ağlarla karıştırabilirsiniz.'), ('ZIP’i indirin', 'Auto veya MP4 videoyu kaydeder. MP3 sesi 192 kbps kaydeder.')], 'sections': [['Kalite hakkında dürüst bir not', 'Oturum olmadan Dailymotion çoğu kez yalnızca yaklaşık 288p herkese açık bir dosya sunar. Bu sayfa daha keskin bir görüntü uydurmaz. Premium tavanı 1080p’ye çıkarır ama Dailymotion’ın herkese sunmadığı bir kalite yaratmaz.', 'Daha keskin herkese açık bir dosya varsa, planınızın tavanına kadar kullanılır (ücretsiz sayfada 720p). Özel veya silinmiş bir video yalnızca o satırda başarısız olur.'], ['Bu sayfanın yapmadıkları', 'Dailymotion’da oturum açmaz. Tek bağlantıyla tüm kanalı indirmez. Başarısız satırlar failures.txt’dedir; gerisi biter.', 'İlgili: <a href="/how-to/dailymotion/">toplu Dailymotion rehberi</a>, <a href="/vimeo-downloader/">Vimeo</a>, <a href="/mp3-downloader/">MP3</a>.']], 'faq': [('Video neden 288p?', 'Dailymotion oturum olmadan çoğu kez yalnızca bu herkese açık kaliteyi sunar. Bu sayfa daha yüksek çözünürlük uydurmaz. Premium da uydurmaz.'), ('Hesap gerekir mi?', 'Hayır. Yalnızca oturum açmadan açılan videolar kaydedilir.'), ('Dailymotion’ı YouTube ile karıştırabilir miyim?', 'Evet. Bir ZIP’te en fazla 33 bağlantı.'), ('Tüm kanal indirilir mi?', 'Hayır. İstediğiniz her videoyu kopyalayın.')], 'tool': True}, '/imgur-downloader/': {'title': 'Imgur indirme: herkese açık görseller ve albümler', 'desc': 'Herkese açık Imgur görsellerini, albümlerini ve videolarını toplu indirin. 33 bağlantıya kadar, tek ZIP, oturum açmadan.', 'h1': 'Imgur indirici: <span class="m">birçok herkese açık dosya</span>', 'lead': 'Herkese açık Imgur bağlantılarını — bir görsel, bir albüm veya bir video — en fazla 33, yapıştırın ve bir ZIP kaydedin. Başka ağlarla karıştırabilirsiniz.', 'crumb': 'Imgur indirici', 'howto': [('Imgur bağlantısını kopyalayın', 'Görseli, albümü veya videoyu açın ve adresi kopyalayın; varsa Paylaş’ı kullanın.'), ('En fazla 33 bağlantı ekleyin', 'Imgur bağlantıları YouTube veya Instagram’ın yanında durabilir.'), ('ZIP’i indirin', 'Auto fotoğrafları görsel olarak kaydeder. Bir albüm, görsel başına bir dosya olur.')], 'sections': [['Albümler, görseller ve videolar', 'Herkese açık bir albüm, sırayla görsel başına bir dosya olarak kaydedilir. Herkese açık bir Imgur videosu MP4 olur. Liste fotoğraf ve video karışıksa Auto doğrudur; MP3 görselleri atlar.', 'Imgur istek hızını sınırlarsa o satır nedeni gösterir. Birkaç dakika bekleyip o bağlantıyı yeniden deneyin. Grubun gerisi bitebilir.'], ['Bu sayfanın yapmadıkları', 'Imgur’da oturum açmaz. Özel veya yayımlanmamış görseller atlanır. Yalnızca oluşturduğunuz veya saklama hakkınız olan dosyaları indirin.', 'İlgili: <a href="/flickr-downloader/">Flickr</a>, <a href="/wikimedia-downloader/">Wikimedia</a>, <a href="/how-to/imgur/">toplu Imgur rehberi</a>.']], 'faq': [('Albüm tek dosya mı olur?', 'Hayır. Herkese açık albümdeki her görsel, sırayla, ZIP içinde ayrı kaydedilir.'), ('Imgur hesabı gerekir mi?', 'Hayır. Yalnızca oturum açmadan açılan herkese açık sayfalar kaydedilir.'), ('Imgur indirmeyi engellerse ne yapmalıyım?', 'O satır nedeni gösterir ve failures.txt’ye yazılır. Birkaç dakika bekleyip o bağlantıyı yeniden deneyin.'), ('Imgur’u YouTube ile karıştırabilir miyim?', 'Evet. Ücretsiz sayfada en fazla 33 bağlantı, bir ZIP’te.')], 'tool': True}, '/flickr-downloader/': {'title': 'Flickr indirme: herkese açık fotoğraflar toplu', 'desc': 'Herkese açık Flickr fotoğraflarını toplu indirin. En fazla 33 fotoğraf bağlantısı yapıştırın ve bir ZIP kaydedin, yalnız veya başka ağlarla.', 'h1': 'Flickr indirici: <span class="m">birçok herkese açık fotoğraf</span>', 'lead': 'Herkese açık Flickr fotoğraf bağlantılarını, en fazla 33, yapıştırın ve görselleri bir ZIP’te kaydedin. Kısa flic.kr bağlantıları da çalışır.', 'crumb': 'Flickr indirici', 'howto': [('Fotoğraf bağlantısını kopyalayın', 'Fotoğraf sayfasını açın ve adresi kopyalayın; kısa flic.kr bağlantıları dahildir.'), ('En fazla 33 bağlantı ekleyin', 'Aynı grupta başka ağlarla karıştırabilirsiniz.'), ('ZIP’i indirin', 'Herkese açık her fotoğraf görsel olarak kaydedilir. Auto doğru seçimdir.')], 'sections': [['Herkese açık fotoğraflar, bir ZIP', 'Bu sayfa yapıştırdığınız her herkese açık bağlantının fotoğrafını kaydeder. Albüm veya profil bağlantısı bütün fotoğrafları kendiliğinden indirmez: istediğiniz her fotoğrafı kopyalayın, ücretsiz sayfada en fazla 33.', 'Site Flickr’da oturum açmaz. Özel fotoğraflar veya yalnızca girişten sonra görünenler atlanır.'], ['Bu sayfanın yapmadıkları', 'Lisansları yok saymaz: yalnızca oluşturduğunuz veya saklama hakkınız olanı indirin. Bir satır başarısız olursa neden failures.txt’dedir, gerisi devam eder.', 'İlgili: <a href="/imgur-downloader/">Imgur</a>, <a href="/wikimedia-downloader/">Wikimedia</a>, <a href="/how-to/flickr/">toplu Flickr rehberi</a>.']], 'faq': [('flic.kr bağlantıları çalışır mı?', 'Evet. Kısa bağlantılar ve herkese açık bir fotoğrafın tam sayfası kabul edilir.'), ('Tek bağlantıyla tüm albüm iner mi?', 'Hayır. İstediğiniz her fotoğrafı kopyalayın.'), ('Flickr hesabı gerekir mi?', 'Hayır. Yalnızca oturum açmadan açılan herkese açık fotoğraflar kaydedilir.'), ('Flickr’ı YouTube ile karıştırabilir miyim?', 'Evet. Bir ZIP’te en fazla 33 bağlantı.')], 'tool': True}, '/wikimedia-downloader/': {'title': 'Wikimedia indirme: güncel dosya, toplu', 'desc': 'Wikimedia Commons veya Wikipedia’dan güncel herkese açık dosyaları indirin. 33 bağlantıya kadar, tek ZIP; eski sürümler dahil edilmez.', 'h1': 'Wikimedia indirici: <span class="m">güncel dosya</span>', 'lead': 'Wikimedia Commons veya Wikipedia’daki herkese açık bir dosya sayfasının bağlantısını yapıştırın ve eski revizyonları değil, güncel sürümü bir ZIP’te kaydedin.', 'crumb': 'Wikimedia indirici', 'howto': [('Dosya sayfasını kopyalayın', 'Eski bir revizyon bağlantısı değil, dosyanın güncel sayfa adresini kullanın.'), ('En fazla 33 bağlantı ekleyin', 'Aynı grupta başka ağlarla karıştırabilirsiniz.'), ('ZIP’i indirin', 'Güncel dosya kaydedilir. Auto görselleri ve videoları tutar.')], 'sections': [['Yalnızca güncel sürüm', 'Bu sayfa dosya sayfasında şu anda gösterilen dosyayı kaydeder, eski bir revizyonu değil. Bağlantı tarihî bir sürüme gidiyorsa atlanır veya yalnızca güncel dosya kaydedilir, tüm geçmiş değil.', 'Commons’taki birçok dosyanın yeniden kullanıma izin veren bir lisansı vardır; hepsinin değil. Dosya sayfasındaki lisansı kontrol edin ve yalnızca kullanma hakkınız olanı indirin.'], ['Bu sayfanın yapmadıkları', 'Tek bağlantıyla tüm bir kategoriyi veya Wikipedia galerisini indirmez. Her dosyayı kopyalayın. Başarısız satırlar failures.txt’dedir.', 'İlgili: <a href="/how-to/wikimedia/">toplu Wikimedia rehberi</a>, <a href="/imgur-downloader/">Imgur</a>, <a href="/flickr-downloader/">Flickr</a>.']], 'faq': [('Eski revizyonlar indirilir mi?', 'Hayır. Yalnızca o sayfanın güncel dosyası kaydedilir.'), ('Bir Commons kategorisi yapıştırabilir miyim?', 'Hayır. İstediğiniz her dosyanın sayfasını kopyalayın.'), ('Tüm dosyalar yeniden kullanılabilir mi?', 'Hayır. Dosyayı kullanmadan önce dosya sayfasındaki lisansa bakın.'), ('Wikimedia’yı YouTube ile karıştırabilir miyim?', 'Evet. Bir ZIP’te en fazla 33 bağlantı.')], 'tool': True}}, 'ru': {'/pinterest-downloader/': {'title': 'Скачать Pinterest: пины, фото и видео', 'desc': 'Скачивайте публичные пины Pinterest пакетом: фото, карусели и видео. До 33 ссылок и один ZIP, без входа в аккаунт.', 'h1': 'Загрузчик Pinterest для <span class="m">многих пинов сразу</span>', 'lead': 'Вставьте ссылки на публичные пины Pinterest — фото, карусели или видео — до 33 штук и сохраните один ZIP. Их можно смешать с другими сетями в том же списке.', 'crumb': 'Загрузчик Pinterest', 'howto': [('Скопируйте ссылку на пин', 'Откройте публичный пин и скопируйте адрес пина, а не доски или профиля.'), ('Добавьте до 33 ссылок', 'Пины могут быть в одном пакете с YouTube или Instagram.'), ('Скачайте ZIP', 'Оставьте Авто, чтобы сохранить фото, карусель или видео MP4.')], 'sections': [['Пины, а не вся доска', 'Эта страница сохраняет публичные пины. Каждый пин становится файлом (или несколькими, если это карусель). Ссылка на доску, профиль или поиск не скачивает все пины: копируйте каждый нужный пин.', 'Поле сверху — тот же пакетный инструмент, что и на <a href="/">главной</a>. В режиме Авто фото остаётся изображением, видео становится MP4, а карусель — по файлу на слайд. Аудио (MP3) сохраняет только звук видеопина с битрейтом 192 кбит/с и пропускает фото.'], ['Чего эта страница не делает', 'Она не входит в Pinterest. Секретные пины и пины, которые видны только после входа, сохранить нельзя. Если пин недоступен, строка показывает причину и попадает в failures.txt; остальной пакет продолжается.', 'См. также: <a href="/pinterest-video-downloader/">видео Pinterest</a>, <a href="/how-to/pinterest/">массовое руководство по Pinterest</a>, <a href="/mp3-downloader/">MP3</a>.']], 'faq': [('Можно ли вставить доску и получить все пины?', 'Нет. Копируйте каждый публичный пин. Доска — это не список файлов.'), ('Сохраняются ли фото?', 'Да, если оставить Авто. Режим MP3 пропускает изображения.'), ('Нужен ли аккаунт Pinterest?', 'Нет. Сохраняются только публичные пины, которые открываются без входа.'), ('Можно ли смешать Pinterest с YouTube?', 'Да. До 33 ссылок на бесплатной странице, в одном ZIP.')], 'tool': True}, '/reddit-downloader/': {'title': 'Скачать Reddit: публичные видео и галереи', 'desc': 'Скачивайте публичные видео и изображения Reddit пакетом. Вставьте до 33 ссылок и сохраните один ZIP, без входа в аккаунт.', 'h1': 'Загрузчик Reddit для <span class="m">видео и галерей</span>', 'lead': 'Сохраняйте публичные видео Reddit как MP4, а слайды галереи — как фото. Вставьте до 33 ссылок и скачайте один ZIP.', 'crumb': 'Загрузчик Reddit', 'howto': [('Скопируйте публичную ссылку', 'Используйте ссылку reddit.com, redd.it или v.redd.it, которая открывается без входа.'), ('Вставьте список', 'До 33 ссылок, при желании смешанных с другими сайтами.'), ('Скачайте ZIP', 'Авто сохраняет MP4 и фото галереи.')], 'sections': [['Видео и галереи, не текстовые посты', 'Публичное видео сохраняется как MP4. Галерея сохраняется слайд за слайдом в том же порядке. У текстового поста нет файла, это считается ошибкой. Кросс-посты могут сработать, если исходный файл публичный.', 'Аккаунт не нужен. Посты, которые Reddit скрывает до входа, включая многие материалы с пометкой NSFW, здесь сохранить нельзя.'], ['Чего эта страница не делает', 'Она не входит в аккаунт. Не сохраняет комментарии и не скачивает весь сабреддит. Если строка не удалась, причина попадает в failures.txt; остальные строки завершаются.', 'См. также: <a href="/reddit-image-downloader/">изображения Reddit</a>, <a href="/how-to/reddit/">массовое руководство по Reddit</a>, <a href="/imgur-downloader/">Imgur</a>.']], 'faq': [('Сохраняются ли слайды галереи?', 'Да. Каждый публичный слайд становится отдельным файлом, по порядку.'), ('Что с текстовым постом?', 'Эта строка не создаёт файл и попадает в failures.txt. Остальные продолжаются.'), ('Нужен ли аккаунт Reddit?', 'Нет. Сохраняются только посты, которые открываются без входа.'), ('Можно ли смешать Reddit с YouTube?', 'Да. До 33 ссылок на бесплатной странице, в одном ZIP.')], 'tool': True}, '/vimeo-downloader/': {'title': 'Скачать Vimeo: публичные видео в MP4', 'desc': 'Скачивайте публичные видео Vimeo пакетом, в MP4 или MP3. До 33 ссылок и один ZIP. Без пароля и без входа.', 'h1': 'Загрузчик Vimeo для <span class="m">публичных видео</span>', 'lead': 'Вставьте публичные ссылки Vimeo, до 33, и сохраните каждое видео как MP4 или только звук как MP3 с битрейтом 192 кбит/с, в одном ZIP.', 'crumb': 'Загрузчик Vimeo', 'howto': [('Скопируйте ссылку Vimeo', 'Откройте публичное видео и скопируйте адрес vimeo.com. Страницы с паролем не работают.'), ('Добавьте до 33 ссылок', 'Их можно смешать с YouTube или другими сетями.'), ('Скачайте ZIP', 'Авто или Видео (MP4) сохраняет изображение. Аудио (MP3) сохраняет звук с битрейтом 192 кбит/с.')], 'sections': [['Только публичные видео', 'Эта страница не входит в Vimeo и не вводит пароли. Частное, защищённое паролем или видимое только после входа видео пропускается, с причиной в этой строке.', 'На бесплатной странице видео до 720p и около 10 минут. Premium позволяет 1080p и около 60 минут, если есть публичный файл такого размера.'], ['Чего эта страница не делает', 'Она не скачивает весь канал или папку Vimeo по одной ссылке: копируйте каждое видео. Если строка не удалась, она попадает в failures.txt, остальной пакет продолжается.', 'См. также: <a href="/vimeo-to-mp3/">Vimeo в MP3</a>, <a href="/how-to/vimeo/">массовое руководство по Vimeo</a>, <a href="/mp3-downloader/">MP3</a>.']], 'faq': [('Работают ли видео с паролем?', 'Нет. Сайт никогда не вводит пароль и не входит в аккаунт.'), ('Можно ли сохранить только звук?', 'Да. Выберите Аудио (MP3); битрейт 192 кбит/с.'), ('Можно ли смешать Vimeo и YouTube?', 'Да. До 33 ссылок в одном ZIP.'), ('Скачивается ли весь канал?', 'Нет. Вставьте ссылку на каждое публичное видео.')], 'tool': True}, '/dailymotion-downloader/': {'title': 'Скачать Dailymotion: публичные видео в MP4', 'desc': 'Скачивайте публичные видео Dailymotion пакетом. До 33 ссылок и один ZIP. Без входа; публичное качество часто 288p.', 'h1': 'Загрузчик Dailymotion для <span class="m">публичных видео</span>', 'lead': 'Вставьте публичные ссылки Dailymotion и сохраните MP4 или MP3 в одном ZIP. Без входа качество, которое отдаёт Dailymotion, часто составляет 288p.', 'crumb': 'Загрузчик Dailymotion', 'howto': [('Скопируйте публичную ссылку', 'Откройте видео на Dailymotion и скопируйте адрес страницы видео.'), ('Вставьте до 33 ссылок', 'Их можно смешать с другими сетями в том же пакете.'), ('Скачайте ZIP', 'Авто или MP4 сохраняет видео. MP3 сохраняет звук с битрейтом 192 кбит/с.')], 'sections': [['Честное замечание о качестве', 'Без входа Dailymotion часто отдаёт только публичный файл примерно 288p. Эта страница не создаёт более чёткую картинку. Premium поднимает потолок до 1080p, но не изобретает качество, которое Dailymotion не отдаёт публично.', 'Если есть более чёткий публичный файл, он будет использован до потолка вашего плана (720p на бесплатной странице). Частное или удалённое видео не удаётся только в этой строке.'], ['Чего эта страница не делает', 'Она не входит в Dailymotion. Не скачивает весь канал по одной ссылке. Неудачные строки попадают в failures.txt; остальные завершаются.', 'См. также: <a href="/how-to/dailymotion/">массовое руководство по Dailymotion</a>, <a href="/vimeo-downloader/">Vimeo</a>, <a href="/mp3-downloader/">MP3</a>.']], 'faq': [('Почему видео в 288p?', 'Dailymotion без входа часто отдаёт только это публичное качество. Эта страница не создаёт более высокое разрешение. Premium тоже его не создаёт.'), ('Нужен ли аккаунт?', 'Нет. Сохраняются только видео, которые открываются без входа.'), ('Можно ли смешать Dailymotion с YouTube?', 'Да. До 33 ссылок в одном ZIP.'), ('Скачивается ли весь канал?', 'Нет. Копируйте каждое нужное видео.')], 'tool': True}, '/imgur-downloader/': {'title': 'Скачать Imgur: публичные изображения и альбомы', 'desc': 'Скачивайте публичные изображения, альбомы и видео Imgur пакетом. До 33 ссылок и один ZIP, без входа в аккаунт.', 'h1': 'Загрузчик Imgur для <span class="m">многих публичных файлов</span>', 'lead': 'Вставьте публичные ссылки Imgur — изображение, альбом или видео — до 33 штук и сохраните один ZIP. Их можно смешать с другими сетями.', 'crumb': 'Загрузчик Imgur', 'howto': [('Скопируйте ссылку Imgur', 'Откройте изображение, альбом или видео и скопируйте адрес, либо используйте «Поделиться», если оно есть.'), ('Добавьте до 33 ссылок', 'Ссылки Imgur могут стоять рядом с YouTube или Instagram.'), ('Скачайте ZIP', 'Авто сохраняет фото как изображения. Альбом даёт по файлу на изображение.')], 'sections': [['Альбомы, изображения и видео', 'Публичный альбом сохраняется как по файлу на изображение, по порядку. Публичное видео Imgur сохраняется как MP4. Авто подходит, если в списке есть и фото, и видео; MP3 пропускает изображения.', 'Если Imgur ограничивает частоту запросов, строка показывает причину. Подождите несколько минут и повторите эту ссылку. Остальной пакет может завершиться.'], ['Чего эта страница не делает', 'Она не входит в Imgur. Частные или неопубликованные изображения пропускаются. Скачивайте только файлы, которые вы создали или имеете право хранить.', 'См. также: <a href="/flickr-downloader/">Flickr</a>, <a href="/wikimedia-downloader/">Wikimedia</a>, <a href="/how-to/imgur/">массовое руководство по Imgur</a>.']], 'faq': [('Становится ли альбом одним файлом?', 'Нет. Каждое изображение публичного альбома сохраняется отдельно, по порядку, внутри ZIP.'), ('Нужен ли аккаунт Imgur?', 'Нет. Сохраняются только публичные страницы, которые открываются без входа.'), ('Что делать, если Imgur блокирует загрузку?', 'Эта строка показывает причину и попадает в failures.txt. Подождите несколько минут и повторите эту ссылку.'), ('Можно ли смешать Imgur с YouTube?', 'Да. До 33 ссылок на бесплатной странице, в одном ZIP.')], 'tool': True}, '/flickr-downloader/': {'title': 'Скачать Flickr: публичные фото пакетом', 'desc': 'Скачивайте публичные фото Flickr пакетом. Вставьте до 33 ссылок на фото и сохраните один ZIP, отдельно или вместе с другими сетями.', 'h1': 'Загрузчик Flickr для <span class="m">многих публичных фото</span>', 'lead': 'Вставьте публичные ссылки на фото Flickr, до 33, и сохраните изображения в одном ZIP. Короткие ссылки flic.kr тоже работают.', 'crumb': 'Загрузчик Flickr', 'howto': [('Скопируйте ссылку на фото', 'Откройте страницу фото и скопируйте адрес, включая короткие ссылки flic.kr.'), ('Добавьте до 33 ссылок', 'Их можно смешать с другими сетями в том же пакете.'), ('Скачайте ZIP', 'Каждое публичное фото сохраняется как изображение. Авто — правильный выбор.')], 'sections': [['Публичные фото, один ZIP', 'Эта страница сохраняет фото по каждой публичной ссылке, которую вы вставляете. Ссылка на альбом или профиль не скачивает все фото автоматически: копируйте каждое нужное фото, до 33 на бесплатной странице.', 'Сайт не входит в Flickr. Частные фото и фото, видимые только после входа, пропускаются.'], ['Чего эта страница не делает', 'Она не игнорирует лицензии: скачивайте только то, что вы создали или имеете право хранить. Если строка не удалась, причина попадает в failures.txt, остальные продолжаются.', 'См. также: <a href="/imgur-downloader/">Imgur</a>, <a href="/wikimedia-downloader/">Wikimedia</a>, <a href="/how-to/flickr/">массовое руководство по Flickr</a>.']], 'faq': [('Работают ли ссылки flic.kr?', 'Да. Короткие ссылки и полные страницы публичного фото принимаются.'), ('Скачивается ли весь альбом по одной ссылке?', 'Нет. Копируйте каждое нужное фото.'), ('Нужен ли аккаунт Flickr?', 'Нет. Сохраняются только публичные фото, которые открываются без входа.'), ('Можно ли смешать Flickr с YouTube?', 'Да. До 33 ссылок в одном ZIP.')], 'tool': True}, '/wikimedia-downloader/': {'title': 'Скачать Wikimedia: только актуальный файл', 'desc': 'Скачивайте актуальные публичные файлы Wikimedia Commons или Википедии. До 33 ссылок и один ZIP; старые версии не включаются.', 'h1': 'Загрузчик Wikimedia для <span class="m">актуального файла</span>', 'lead': 'Вставьте ссылки на страницу публичного файла Wikimedia Commons или Википедии и сохраните текущую версию, а не старые правки, в одном ZIP.', 'crumb': 'Загрузчик Wikimedia', 'howto': [('Скопируйте страницу файла', 'Используйте адрес текущей страницы файла, а не ссылку на старую правку.'), ('Добавьте до 33 ссылок', 'Их можно смешать с другими сетями в том же пакете.'), ('Скачайте ZIP', 'Сохраняется актуальный файл. Авто оставляет изображения и видео.')], 'sections': [['Только текущая версия', 'Эта страница сохраняет файл, который сейчас показан на странице файла, а не старую правку. Если ссылка ведёт на историческую версию, она пропускается или сохраняется только актуальный файл, а не вся история.', 'У многих файлов Commons есть лицензия, допускающая повторное использование; не у всех. Проверьте лицензию на странице файла и скачивайте только то, что имеете право использовать.'], ['Чего эта страница не делает', 'Она не скачивает целую категорию или галерею Википедии по одной ссылке. Копируйте каждый файл. Неудачные строки попадают в failures.txt.', 'См. также: <a href="/how-to/wikimedia/">массовое руководство по Wikimedia</a>, <a href="/imgur-downloader/">Imgur</a>, <a href="/flickr-downloader/">Flickr</a>.']], 'faq': [('Скачиваются ли старые правки?', 'Нет. Сохраняется только актуальный файл этой страницы.'), ('Можно ли вставить категорию Commons?', 'Нет. Копируйте страницу каждого нужного файла.'), ('Можно ли повторно использовать все файлы?', 'Нет. Прочитайте лицензию на странице файла, прежде чем использовать файл.'), ('Можно ли смешать Wikimedia с YouTube?', 'Да. До 33 ссылок в одном ZIP.')], 'tool': True}}}
+LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pines, fotos y vídeos',
+                                   'desc': 'Descarga pines públicos de Pinterest en lote: fotos, carruseles y '
+                                           'vídeos. Hasta 33 enlaces y un ZIP, sin iniciar sesión.',
+                                   'h1': 'Descargador de Pinterest para <span class="m">muchos pines a la '
+                                         'vez</span>',
+                                   'lead': 'Pega enlaces de pines públicos de Pinterest —fotos, carruseles o '
+                                           'vídeos— hasta 33, y guarda un ZIP. Puedes mezclarlos con otras redes '
+                                           'en la misma lista.',
+                                   'crumb': 'Descargador de Pinterest',
+                                   'howto': [('Copia el enlace del pin',
+                                              'Abre el pin público y copia la dirección del pin, no un tablero ni '
+                                              'un perfil.'),
+                                             ('Añade hasta 33 enlaces',
+                                              'Los pines pueden ir en el mismo lote que YouTube o Instagram.'),
+                                             ('Descarga el ZIP',
+                                              'Deja Auto para guardar la foto, el carrusel o el vídeo MP4.')],
+                                   'sections': [['Pines, no un tablero entero',
+                                                 'Esta página guarda pines públicos. Cada pin es un archivo (o '
+                                                 'varios, si es un carrusel). Un enlace de tablero, de perfil o de '
+                                                 'búsqueda no descarga todos los pines: copia cada pin que '
+                                                 'quieras.',
+                                                 'La caja de arriba es la misma herramienta masiva que en la <a '
+                                                 'href="/">página de inicio</a>. En Auto, una foto se queda en '
+                                                 'imagen, un vídeo en MP4 y un carrusel en un archivo por '
+                                                 'diapositiva. Audio (MP3) solo guarda el sonido de un pin de '
+                                                 'vídeo a 192 kbps y omite las fotos.'],
+                                                ['Lo que esta página no hace',
+                                                 'No inicia sesión en Pinterest. Los pines secretos o los que solo '
+                                                 'se ven al entrar en una cuenta no se pueden guardar. Si un pin '
+                                                 'no está disponible, esa fila muestra el motivo y queda en '
+                                                 'failures.txt; el resto del lote sigue.',
+                                                 'Relacionado: <a href="/pinterest-video-downloader/">vídeos de '
+                                                 'Pinterest</a>, <a href="/how-to/pinterest/">guía masiva de '
+                                                 'Pinterest</a>, <a href="/mp3-downloader/">MP3</a>.']],
+                                   'faq': [('¿Puedo pegar un tablero y obtener todos los pines?',
+                                            'No. Copia cada pin público. Un tablero no es una lista de archivos.'),
+                                           ('¿También se guardan las fotos?',
+                                            'Sí, si dejas Auto. El modo MP3 omite las imágenes.'),
+                                           ('¿Hace falta una cuenta de Pinterest?',
+                                            'No. Solo se guardan pines públicos que se abren sin iniciar sesión.'),
+                                           ('¿Puedo mezclar Pinterest con YouTube?',
+                                            'Sí. Hasta 33 enlaces en la página gratuita, en un solo ZIP.')],
+                                   'tool': True},
+        '/reddit-downloader/': {'title': 'Descargar Reddit: vídeos públicos y galerías',
+                                'desc': 'Descarga vídeos e imágenes públicos de Reddit en lote. Pega hasta 33 '
+                                        'enlaces y guarda un ZIP, sin iniciar sesión.',
+                                'h1': 'Descargador de Reddit para <span class="m">vídeos y galerías</span>',
+                                'lead': 'Guarda vídeos públicos de Reddit como MP4 y las diapositivas de una '
+                                        'galería como fotos. Pega hasta 33 enlaces y descarga un ZIP.',
+                                'crumb': 'Descargador de Reddit',
+                                'howto': [('Copia el enlace público',
+                                           'Usa un enlace reddit.com, redd.it o v.redd.it que se abra sin iniciar '
+                                           'sesión.'),
+                                          ('Pega la lista',
+                                           'Hasta 33 enlaces, mezclados con otros sitios si quieres.'),
+                                          ('Descarga el ZIP', 'Auto guarda MP4 y las fotos de la galería.')],
+                                'sections': [['Vídeos y galerías, no posts de texto',
+                                              'Un vídeo público se guarda como MP4. Una galería se guarda '
+                                              'diapositiva a diapositiva, en el mismo orden. Un post solo de texto '
+                                              'no tiene archivo y queda como error. Los cruces (cross-posts) '
+                                              'pueden funcionar si el archivo original es público.',
+                                              'No hace falta una cuenta. Los posts que Reddit oculta hasta que '
+                                              'entras, incluido mucho contenido marcado como NSFW, no se pueden '
+                                              'guardar aquí.'],
+                                             ['Lo que esta página no hace',
+                                              'No inicia sesión. No guarda comentarios ni un subreddit entero. Si '
+                                              'una fila falla, el motivo aparece y se escribe en failures.txt; las '
+                                              'demás filas terminan.',
+                                              'Relacionado: <a href="/reddit-image-downloader/">imágenes de '
+                                              'Reddit</a>, <a href="/how-to/reddit/">guía masiva de Reddit</a>, <a '
+                                              'href="/imgur-downloader/">Imgur</a>.']],
+                                'faq': [('¿Se guardan las diapositivas de una galería?',
+                                         'Sí. Cada diapositiva pública es su propio archivo, en orden.'),
+                                        ('¿Qué pasa con un post de texto?',
+                                         'Esa fila no genera archivo y se lista en failures.txt. El resto sigue.'),
+                                        ('¿Hace falta una cuenta de Reddit?',
+                                         'No. Solo se guardan posts que se abren sin iniciar sesión.'),
+                                        ('¿Puedo mezclar Reddit con YouTube?',
+                                         'Sí. Hasta 33 enlaces en la página gratuita, en un ZIP.')],
+                                'tool': True},
+        '/vimeo-downloader/': {'title': 'Descargar Vimeo: vídeos públicos a MP4',
+                               'desc': 'Descarga vídeos públicos de Vimeo en lote, en MP4 o MP3. Hasta 33 enlaces '
+                                       'y un ZIP. Sin contraseña ni inicio de sesión.',
+                               'h1': 'Descargador de Vimeo para <span class="m">vídeos públicos</span>',
+                               'lead': 'Pega enlaces públicos de Vimeo, hasta 33, y guarda cada vídeo como MP4 o '
+                                       'solo el sonido como MP3 a 192 kbps, en un ZIP.',
+                               'crumb': 'Descargador de Vimeo',
+                               'howto': [('Copia el enlace de Vimeo',
+                                          'Abre el vídeo público y copia la dirección vimeo.com. Las páginas con '
+                                          'contraseña no sirven.'),
+                                         ('Añade hasta 33 enlaces', 'Puedes mezclarlos con YouTube u otras redes.'),
+                                         ('Descarga el ZIP',
+                                          'Auto o Vídeo (MP4) guarda la imagen. Audio (MP3) guarda el sonido a 192 '
+                                          'kbps.')],
+                               'sections': [['Solo vídeos públicos',
+                                             'Esta página no inicia sesión en Vimeo y no escribe contraseñas. Un '
+                                             'vídeo privado, con contraseña o que solo se abre tras entrar en una '
+                                             'cuenta se omite, con el motivo en esa fila.',
+                                             'En la página gratuita el vídeo llega hasta 720p y unos 10 minutos. '
+                                             'Premium permite 1080p y unos 60 minutos cuando existe un archivo '
+                                             'público de ese tamaño.'],
+                                            ['Lo que esta página no hace',
+                                             'No descarga un canal entero ni una carpeta de Vimeo con un solo '
+                                             'enlace: copia cada vídeo. Si una fila falla, queda en failures.txt y '
+                                             'el resto del lote sigue.',
+                                             'Relacionado: <a href="/vimeo-to-mp3/">Vimeo a MP3</a>, <a '
+                                             'href="/how-to/vimeo/">guía masiva de Vimeo</a>, <a '
+                                             'href="/mp3-downloader/">MP3</a>.']],
+                               'faq': [('¿Funcionan los vídeos con contraseña?',
+                                        'No. El sitio nunca introduce una contraseña ni inicia sesión.'),
+                                       ('¿Puedo guardar solo el sonido?',
+                                        'Sí. Elige Audio (MP3); la calidad es 192 kbps.'),
+                                       ('¿Puedo mezclar Vimeo y YouTube?', 'Sí. Hasta 33 enlaces en un ZIP.'),
+                                       ('¿Se descarga un canal entero?',
+                                        'No. Pega el enlace de cada vídeo público.')],
+                               'tool': True},
+        '/dailymotion-downloader/': {'title': 'Descargar Dailymotion: vídeos públicos en MP4',
+                                     'desc': 'Descarga vídeos públicos de Dailymotion en lote. Hasta 33 enlaces y '
+                                             'un ZIP. Sin inicio de sesión; a menudo la calidad pública es 288p.',
+                                     'h1': 'Descargador de Dailymotion para <span class="m">vídeos públicos</span>',
+                                     'lead': 'Pega enlaces públicos de Dailymotion y guarda MP4 o MP3 en un ZIP. '
+                                             'Sin inicio de sesión, la calidad que ofrece Dailymotion suele ser '
+                                             '288p.',
+                                     'crumb': 'Descargador de Dailymotion',
+                                     'howto': [('Copia el enlace público',
+                                                'Abre el vídeo en Dailymotion y copia la dirección de la página '
+                                                'del vídeo.'),
+                                               ('Pega hasta 33 enlaces',
+                                                'Puedes mezclarlos con otras redes en el mismo lote.'),
+                                               ('Descarga el ZIP',
+                                                'Auto o MP4 guarda el vídeo. MP3 guarda el sonido a 192 kbps.')],
+                                     'sections': [['Una nota honesta sobre la calidad',
+                                                   'Sin iniciar sesión, Dailymotion a menudo solo ofrece un '
+                                                   'archivo público de unos 288p. Esta página no inventa una '
+                                                   'imagen más nítida. Premium sube el tope a 1080p, pero no crea '
+                                                   'una calidad que Dailymotion no sirva al público.',
+                                                   'Si existe un archivo público más nítido, se usará hasta el '
+                                                   'tope de tu plan (720p en la página gratuita). Un vídeo privado '
+                                                   'o eliminado falla solo en esa fila.'],
+                                                  ['Lo que esta página no hace',
+                                                   'No inicia sesión en Dailymotion. No descarga un canal entero '
+                                                   'con un solo enlace. Las filas fallidas se listan en '
+                                                   'failures.txt; el resto termina.',
+                                                   'Relacionado: <a href="/how-to/dailymotion/">guía masiva de '
+                                                   'Dailymotion</a>, <a href="/vimeo-downloader/">Vimeo</a>, <a '
+                                                   'href="/mp3-downloader/">MP3</a>.']],
+                                     'faq': [('¿Por qué el vídeo se ve en 288p?',
+                                              'Dailymotion suele ofrecer solo esa calidad pública sin iniciar '
+                                              'sesión. Esta página no inventa una resolución mayor. Premium '
+                                              'tampoco la inventa.'),
+                                             ('¿Hace falta una cuenta?',
+                                              'No. Solo se guardan vídeos que se abren sin iniciar sesión.'),
+                                             ('¿Puedo mezclar Dailymotion con YouTube?',
+                                              'Sí. Hasta 33 enlaces en un ZIP.'),
+                                             ('¿Se descarga un canal entero?',
+                                              'No. Copia cada vídeo que quieras.')],
+                                     'tool': True},
+        '/imgur-downloader/': {'title': 'Descargar Imgur: imágenes y álbumes públicos',
+                               'desc': 'Descarga imágenes, álbumes y vídeos públicos de Imgur en lote. Hasta 33 '
+                                       'enlaces y un ZIP, sin iniciar sesión.',
+                               'h1': 'Descargador de Imgur para <span class="m">muchos archivos públicos</span>',
+                               'lead': 'Pega enlaces públicos de Imgur —una imagen, un álbum o un vídeo— hasta 33, '
+                                       'y guarda un ZIP. Puedes mezclarlos con otras redes.',
+                               'crumb': 'Descargador de Imgur',
+                               'howto': [('Copia el enlace de Imgur',
+                                          'Abre la imagen, el álbum o el vídeo y copia la dirección, o usa '
+                                          'Compartir si aparece.'),
+                                         ('Añade hasta 33 enlaces',
+                                          'Los enlaces de Imgur pueden ir junto a YouTube o Instagram.'),
+                                         ('Descarga el ZIP',
+                                          'Auto guarda las fotos como fotos. Un álbum es un archivo por imagen.')],
+                               'sections': [['Álbumes, imágenes y vídeos',
+                                             'Un álbum público se guarda como un archivo por imagen, en orden. Un '
+                                             'vídeo público de Imgur se guarda como MP4. Auto es la opción '
+                                             'correcta si la lista mezcla fotos y vídeos; MP3 omite las imágenes.',
+                                             'Si Imgur limita el ritmo de las peticiones, esa fila muestra el '
+                                             'motivo. Espera unos minutos y reintenta ese enlace. El resto del '
+                                             'lote puede terminar.'],
+                                            ['Lo que esta página no hace',
+                                             'No inicia sesión en Imgur. Las imágenes privadas o no publicadas se '
+                                             'omiten. Descarga solo archivos que hayas creado o que tengas derecho '
+                                             'a guardar.',
+                                             'Relacionado: <a href="/flickr-downloader/">Flickr</a>, <a '
+                                             'href="/wikimedia-downloader/">Wikimedia</a>, <a '
+                                             'href="/how-to/imgur/">guía masiva de Imgur</a>.']],
+                               'faq': [('¿Un álbum se convierte en un solo archivo?',
+                                        'No. Cada imagen de un álbum público se guarda por separado, en orden, '
+                                        'dentro del ZIP.'),
+                                       ('¿Hace falta una cuenta de Imgur?',
+                                        'No. Solo se guardan páginas públicas que se abren sin iniciar sesión.'),
+                                       ('¿Qué hago si Imgur bloquea la descarga?',
+                                        'Esa fila muestra el motivo y va a failures.txt. Espera unos minutos y '
+                                        'reintenta ese enlace.'),
+                                       ('¿Puedo mezclar Imgur con YouTube?',
+                                        'Sí. Hasta 33 enlaces en la página gratuita, en un ZIP.')],
+                               'tool': True},
+        '/flickr-downloader/': {'title': 'Descargar Flickr: fotos públicas en lote',
+                                'desc': 'Descarga fotos públicas de Flickr en lote. Pega hasta 33 enlaces de fotos '
+                                        'y guarda un ZIP, solo o mezclado con otras redes.',
+                                'h1': 'Descargador de Flickr para <span class="m">muchas fotos públicas</span>',
+                                'lead': 'Pega enlaces públicos de fotos de Flickr, hasta 33, y guarda las imágenes '
+                                        'en un ZIP. También valen los enlaces cortos flic.kr.',
+                                'crumb': 'Descargador de Flickr',
+                                'howto': [('Copia el enlace de la foto',
+                                           'Abre la página de la foto y copia la dirección, incluidos los enlaces '
+                                           'cortos flic.kr.'),
+                                          ('Añade hasta 33 enlaces',
+                                           'Puedes mezclarlos con otras redes en el mismo lote.'),
+                                          ('Descarga el ZIP',
+                                           'Cada foto pública se guarda como imagen. Auto es la opción correcta.')],
+                                'sections': [['Fotos públicas, un ZIP',
+                                              'Esta página guarda la foto de cada enlace público que pegues. Un '
+                                              'enlace de álbum o de perfil no descarga automáticamente todas las '
+                                              'fotos: copia cada foto que quieras, hasta 33 en la página gratuita.',
+                                              'El sitio no inicia sesión en Flickr. Las fotos privadas o que solo '
+                                              'se ven al entrar en una cuenta se omiten.'],
+                                             ['Lo que esta página no hace',
+                                              'No ignora las licencias: descarga solo lo que hayas creado o tengas '
+                                              'derecho a guardar. Si una fila falla, el motivo queda en '
+                                              'failures.txt y el resto sigue.',
+                                              'Relacionado: <a href="/imgur-downloader/">Imgur</a>, <a '
+                                              'href="/wikimedia-downloader/">Wikimedia</a>, <a '
+                                              'href="/how-to/flickr/">guía masiva de Flickr</a>.']],
+                                'faq': [('¿Valen los enlaces flic.kr?',
+                                         'Sí. Los enlaces cortos y las páginas completas de una foto pública '
+                                         'funcionan.'),
+                                        ('¿Un álbum se descarga entero con un enlace?',
+                                         'No. Copia cada foto que quieras.'),
+                                        ('¿Hace falta una cuenta de Flickr?',
+                                         'No. Solo se guardan fotos públicas que se abren sin iniciar sesión.'),
+                                        ('¿Puedo mezclar Flickr con YouTube?', 'Sí. Hasta 33 enlaces en un ZIP.')],
+                                'tool': True},
+        '/wikimedia-downloader/': {'title': 'Descargar Wikimedia: el archivo actual en lote',
+                                   'desc': 'Descarga archivos públicos actuales de Wikimedia Commons o Wikipedia. '
+                                           'Hasta 33 enlaces y un ZIP; no se incluyen revisiones antiguas.',
+                                   'h1': 'Descargador de Wikimedia para <span class="m">el archivo actual</span>',
+                                   'lead': 'Pega enlaces a la página de un archivo público de Wikimedia Commons o '
+                                           'Wikipedia y guarda la versión actual, no las revisiones antiguas, en '
+                                           'un ZIP.',
+                                   'crumb': 'Descargador de Wikimedia',
+                                   'howto': [('Copia la página del archivo',
+                                              'Usa la dirección de la página actual del archivo, no un enlace a '
+                                              'una revisión antigua.'),
+                                             ('Añade hasta 33 enlaces',
+                                              'Puedes mezclarlos con otras redes en el mismo lote.'),
+                                             ('Descarga el ZIP',
+                                              'Se guarda el archivo actual. Auto mantiene imágenes y vídeos.')],
+                                   'sections': [['Solo la versión actual',
+                                                 'Esta página guarda el archivo que se muestra ahora en la página '
+                                                 'del fichero, no una revisión antigua. Si el enlace apunta a una '
+                                                 'versión histórica, se omite o se guarda solo el archivo actual, '
+                                                 'no el historial completo.',
+                                                 'Muchos archivos de Commons tienen una licencia que permite '
+                                                 'reutilizarlos; no todos. Revisa la licencia en la página del '
+                                                 'archivo y descarga solo lo que tengas derecho a usar.'],
+                                                ['Lo que esta página no hace',
+                                                 'No descarga una categoría entera ni una galería de Wikipedia con '
+                                                 'un solo enlace. Copia cada archivo. Las filas fallidas van a '
+                                                 'failures.txt.',
+                                                 'Relacionado: <a href="/how-to/wikimedia/">guía masiva de '
+                                                 'Wikimedia</a>, <a href="/imgur-downloader/">Imgur</a>, <a '
+                                                 'href="/flickr-downloader/">Flickr</a>.']],
+                                   'faq': [('¿Se descargan las revisiones antiguas?',
+                                            'No. Solo se guarda el archivo actual de esa página.'),
+                                           ('¿Puedo pegar una categoría de Commons?',
+                                            'No. Copia la página de cada archivo que quieras.'),
+                                           ('¿Todos los archivos se pueden reutilizar?',
+                                            'No. Mira la licencia en la página del archivo antes de usar el '
+                                            'fichero.'),
+                                           ('¿Puedo mezclar Wikimedia con YouTube?',
+                                            'Sí. Hasta 33 enlaces en un ZIP.')],
+                                   'tool': True}},
+ 'pt': {'/pinterest-downloader/': {'title': 'Baixar Pinterest: pins, fotos e vídeos',
+                                   'desc': 'Baixe pins públicos do Pinterest em lote: fotos, carrosséis e vídeos. '
+                                           'Até 33 links e um ZIP, sem iniciar sessão.',
+                                   'h1': 'Downloader de Pinterest para <span class="m">muitos pins de uma '
+                                         'vez</span>',
+                                   'lead': 'Cole links de pins públicos do Pinterest — fotos, carrosséis ou vídeos '
+                                           '— até 33, e grave um ZIP. Você pode misturá-los com outras redes na '
+                                           'mesma lista.',
+                                   'crumb': 'Downloader de Pinterest',
+                                   'howto': [('Copie o link do pin',
+                                              'Abra o pin público e copie o endereço do pin, não um quadro nem um '
+                                              'perfil.'),
+                                             ('Adicione até 33 links',
+                                              'Os pins podem ir no mesmo lote que YouTube ou Instagram.'),
+                                             ('Baixe o ZIP',
+                                              'Deixe Auto para gravar a foto, o carrossel ou o vídeo MP4.')],
+                                   'sections': [['Pins, não um quadro inteiro',
+                                                 'Esta página grava pins públicos. Cada pin vira um arquivo (ou '
+                                                 'vários, se for um carrossel). Um link de quadro, perfil ou busca '
+                                                 'não baixa todos os pins: copie cada pin que quiser.',
+                                                 'A caixa acima é a mesma ferramenta em lote da <a href="/">página '
+                                                 'inicial</a>. Em Auto, uma foto continua imagem, um vídeo vira '
+                                                 'MP4 e um carrossel vira um arquivo por slide. Áudio (MP3) guarda '
+                                                 'só o som de um pin de vídeo a 192 kbps e ignora as fotos.'],
+                                                ['O que esta página não faz',
+                                                 'Não inicia sessão no Pinterest. Pins secretos ou visíveis só '
+                                                 'após o login não podem ser gravados. Se um pin estiver '
+                                                 'indisponível, essa linha mostra o motivo e vai para '
+                                                 'failures.txt; o resto do lote continua.',
+                                                 'Relacionado: <a href="/pinterest-video-downloader/">vídeos do '
+                                                 'Pinterest</a>, <a href="/how-to/pinterest/">guia em lote do '
+                                                 'Pinterest</a>, <a href="/mp3-downloader/">MP3</a>.']],
+                                   'faq': [('Posso colar um quadro e obter todos os pins?',
+                                            'Não. Copie cada pin público. Um quadro não é uma lista de arquivos.'),
+                                           ('As fotos também são gravadas?',
+                                            'Sim, se você deixar Auto. O modo MP3 ignora imagens.'),
+                                           ('Preciso de uma conta no Pinterest?',
+                                            'Não. Só pins públicos que abrem sem login podem ser gravados.'),
+                                           ('Posso misturar Pinterest com YouTube?',
+                                            'Sim. Até 33 links na página gratuita, num único ZIP.')],
+                                   'tool': True},
+        '/reddit-downloader/': {'title': 'Baixar Reddit: vídeos públicos e galerias',
+                                'desc': 'Baixe vídeos e imagens públicos do Reddit em lote. Cole até 33 links e '
+                                        'grave um ZIP, sem iniciar sessão.',
+                                'h1': 'Downloader de Reddit para <span class="m">vídeos e galerias</span>',
+                                'lead': 'Grave vídeos públicos do Reddit como MP4 e os slides de uma galeria como '
+                                        'fotos. Cole até 33 links e baixe um ZIP.',
+                                'crumb': 'Downloader de Reddit',
+                                'howto': [('Copie o link público',
+                                           'Use um link reddit.com, redd.it ou v.redd.it que abra sem iniciar '
+                                           'sessão.'),
+                                          ('Cole a lista', 'Até 33 links, misturados com outros sites se quiser.'),
+                                          ('Baixe o ZIP', 'Auto grava MP4 e as fotos da galeria.')],
+                                'sections': [['Vídeos e galerias, não posts de texto',
+                                              'Um vídeo público é gravado como MP4. Uma galeria é gravada slide a '
+                                              'slide, na mesma ordem. Um post só de texto não tem arquivo e fica '
+                                              'como erro. Cross-posts podem funcionar se o arquivo original for '
+                                              'público.',
+                                              'Não é preciso uma conta. Posts que o Reddit esconde até você '
+                                              'entrar, inclusive muito conteúdo marcado como NSFW, não podem ser '
+                                              'gravados aqui.'],
+                                             ['O que esta página não faz',
+                                              'Não inicia sessão. Não grava comentários nem um subreddit inteiro. '
+                                              'Se uma linha falhar, o motivo aparece e vai para failures.txt; as '
+                                              'outras terminam.',
+                                              'Relacionado: <a href="/reddit-image-downloader/">imagens do '
+                                              'Reddit</a>, <a href="/how-to/reddit/">guia em lote do Reddit</a>, '
+                                              '<a href="/imgur-downloader/">Imgur</a>.']],
+                                'faq': [('Os slides de uma galeria são gravados?',
+                                         'Sim. Cada slide público vira o seu próprio arquivo, em ordem.'),
+                                        ('E um post só de texto?',
+                                         'Essa linha não gera arquivo e entra em failures.txt. O resto continua.'),
+                                        ('Preciso de uma conta no Reddit?',
+                                         'Não. Só posts que abrem sem login podem ser gravados.'),
+                                        ('Posso misturar Reddit com YouTube?',
+                                         'Sim. Até 33 links na página gratuita, num ZIP.')],
+                                'tool': True},
+        '/vimeo-downloader/': {'title': 'Baixar Vimeo: vídeos públicos em MP4',
+                               'desc': 'Baixe vídeos públicos do Vimeo em lote, em MP4 ou MP3. Até 33 links e um '
+                                       'ZIP. Sem senha e sem iniciar sessão.',
+                               'h1': 'Downloader de Vimeo para <span class="m">vídeos públicos</span>',
+                               'lead': 'Cole links públicos do Vimeo, até 33, e grave cada vídeo como MP4 ou só o '
+                                       'som como MP3 a 192 kbps, num ZIP.',
+                               'crumb': 'Downloader de Vimeo',
+                               'howto': [('Copie o link do Vimeo',
+                                          'Abra o vídeo público e copie o endereço vimeo.com. Páginas com senha '
+                                          'não funcionam.'),
+                                         ('Adicione até 33 links',
+                                          'Você pode misturá-los com YouTube ou outras redes.'),
+                                         ('Baixe o ZIP',
+                                          'Auto ou Vídeo (MP4) guarda a imagem. Áudio (MP3) guarda o som a 192 '
+                                          'kbps.')],
+                               'sections': [['Só vídeos públicos',
+                                             'Esta página não inicia sessão no Vimeo e não preenche senhas. Um '
+                                             'vídeo privado, com senha ou que só abre após o login é omitido, com '
+                                             'o motivo nessa linha.',
+                                             'Na página gratuita o vídeo vai até 720p e cerca de 10 minutos. O '
+                                             'Premium permite 1080p e cerca de 60 minutos quando existe um arquivo '
+                                             'público desse tamanho.'],
+                                            ['O que esta página não faz',
+                                             'Não baixa um canal inteiro nem uma pasta do Vimeo com um só link: '
+                                             'copie cada vídeo. Se uma linha falhar, entra em failures.txt e o '
+                                             'resto do lote continua.',
+                                             'Relacionado: <a href="/vimeo-to-mp3/">Vimeo para MP3</a>, <a '
+                                             'href="/how-to/vimeo/">guia em lote do Vimeo</a>, <a '
+                                             'href="/mp3-downloader/">MP3</a>.']],
+                               'faq': [('Vídeos com senha funcionam?',
+                                        'Não. O site nunca digita uma senha nem inicia sessão.'),
+                                       ('Posso gravar só o som?',
+                                        'Sim. Escolha Áudio (MP3); a qualidade é 192 kbps.'),
+                                       ('Posso misturar Vimeo e YouTube?', 'Sim. Até 33 links num ZIP.'),
+                                       ('Um canal inteiro é baixado?', 'Não. Cole o link de cada vídeo público.')],
+                               'tool': True},
+        '/dailymotion-downloader/': {'title': 'Baixar Dailymotion: vídeos públicos em MP4',
+                                     'desc': 'Baixe vídeos públicos do Dailymotion em lote. Até 33 links e um ZIP. '
+                                             'Sem login; a qualidade pública costuma ser 288p.',
+                                     'h1': 'Downloader de Dailymotion para <span class="m">vídeos públicos</span>',
+                                     'lead': 'Cole links públicos do Dailymotion e grave MP4 ou MP3 num ZIP. Sem '
+                                             'iniciar sessão, a qualidade que o Dailymotion oferece costuma ser '
+                                             '288p.',
+                                     'crumb': 'Downloader de Dailymotion',
+                                     'howto': [('Copie o link público',
+                                                'Abra o vídeo no Dailymotion e copie o endereço da página do '
+                                                'vídeo.'),
+                                               ('Cole até 33 links',
+                                                'Você pode misturá-los com outras redes no mesmo lote.'),
+                                               ('Baixe o ZIP',
+                                                'Auto ou MP4 grava o vídeo. MP3 grava o som a 192 kbps.')],
+                                     'sections': [['Uma nota honesta sobre a qualidade',
+                                                   'Sem iniciar sessão, o Dailymotion muitas vezes só oferece um '
+                                                   'arquivo público de cerca de 288p. Esta página não inventa uma '
+                                                   'imagem mais nítida. O Premium sobe o teto para 1080p, mas não '
+                                                   'cria uma qualidade que o Dailymotion não sirva ao público.',
+                                                   'Se existir um arquivo público mais nítido, ele será usado até '
+                                                   'o teto do seu plano (720p na página gratuita). Um vídeo '
+                                                   'privado ou apagado falha só nessa linha.'],
+                                                  ['O que esta página não faz',
+                                                   'Não inicia sessão no Dailymotion. Não baixa um canal inteiro '
+                                                   'com um só link. As linhas com falha entram em failures.txt; o '
+                                                   'resto termina.',
+                                                   'Relacionado: <a href="/how-to/dailymotion/">guia em lote do '
+                                                   'Dailymotion</a>, <a href="/vimeo-downloader/">Vimeo</a>, <a '
+                                                   'href="/mp3-downloader/">MP3</a>.']],
+                                     'faq': [('Por que o vídeo aparece em 288p?',
+                                              'O Dailymotion costuma oferecer só essa qualidade pública sem login. '
+                                              'Esta página não inventa uma resolução maior. O Premium também não a '
+                                              'inventa.'),
+                                             ('Preciso de uma conta?',
+                                              'Não. Só vídeos que abrem sem iniciar sessão podem ser gravados.'),
+                                             ('Posso misturar Dailymotion com YouTube?',
+                                              'Sim. Até 33 links num ZIP.'),
+                                             ('Um canal inteiro é baixado?', 'Não. Copie cada vídeo que quiser.')],
+                                     'tool': True},
+        '/imgur-downloader/': {'title': 'Baixar Imgur: imagens e álbuns públicos',
+                               'desc': 'Baixe imagens, álbuns e vídeos públicos do Imgur em lote. Até 33 links e '
+                                       'um ZIP, sem iniciar sessão.',
+                               'h1': 'Downloader de Imgur para <span class="m">muitos arquivos públicos</span>',
+                               'lead': 'Cole links públicos do Imgur — uma imagem, um álbum ou um vídeo — até 33, '
+                                       'e grave um ZIP. Você pode misturá-los com outras redes.',
+                               'crumb': 'Downloader de Imgur',
+                               'howto': [('Copie o link do Imgur',
+                                          'Abra a imagem, o álbum ou o vídeo e copie o endereço, ou use '
+                                          'Compartilhar se aparecer.'),
+                                         ('Adicione até 33 links',
+                                          'Os links do Imgur podem ir junto com YouTube ou Instagram.'),
+                                         ('Baixe o ZIP',
+                                          'Auto grava as fotos como fotos. Um álbum vira um arquivo por imagem.')],
+                               'sections': [['Álbuns, imagens e vídeos',
+                                             'Um álbum público é gravado como um arquivo por imagem, em ordem. Um '
+                                             'vídeo público do Imgur vira MP4. Auto é a escolha certa se a lista '
+                                             'mistura fotos e vídeos; MP3 ignora as imagens.',
+                                             'Se o Imgur limitar o ritmo dos pedidos, essa linha mostra o motivo. '
+                                             'Espere alguns minutos e tente de novo esse link. O resto do lote '
+                                             'pode terminar.'],
+                                            ['O que esta página não faz',
+                                             'Não inicia sessão no Imgur. Imagens privadas ou não publicadas são '
+                                             'omitidas. Baixe só arquivos que você criou ou tem o direito de '
+                                             'guardar.',
+                                             'Relacionado: <a href="/flickr-downloader/">Flickr</a>, <a '
+                                             'href="/wikimedia-downloader/">Wikimedia</a>, <a '
+                                             'href="/how-to/imgur/">guia em lote do Imgur</a>.']],
+                               'faq': [('Um álbum vira um só arquivo?',
+                                        'Não. Cada imagem de um álbum público é gravada em separado, em ordem, '
+                                        'dentro do ZIP.'),
+                                       ('Preciso de uma conta no Imgur?',
+                                        'Não. Só páginas públicas que abrem sem login podem ser gravadas.'),
+                                       ('E se o Imgur bloquear o download?',
+                                        'Essa linha mostra o motivo e vai para failures.txt. Espere alguns minutos '
+                                        'e tente de novo esse link.'),
+                                       ('Posso misturar Imgur com YouTube?',
+                                        'Sim. Até 33 links na página gratuita, num ZIP.')],
+                               'tool': True},
+        '/flickr-downloader/': {'title': 'Baixar Flickr: fotos públicas em lote',
+                                'desc': 'Baixe fotos públicas do Flickr em lote. Cole até 33 links de fotos e '
+                                        'grave um ZIP, sozinho ou misturado com outras redes.',
+                                'h1': 'Downloader de Flickr para <span class="m">muitas fotos públicas</span>',
+                                'lead': 'Cole links públicos de fotos do Flickr, até 33, e grave as imagens num '
+                                        'ZIP. Links curtos flic.kr também funcionam.',
+                                'crumb': 'Downloader de Flickr',
+                                'howto': [('Copie o link da foto',
+                                           'Abra a página da foto e copie o endereço, inclusive os links curtos '
+                                           'flic.kr.'),
+                                          ('Adicione até 33 links',
+                                           'Você pode misturá-los com outras redes no mesmo lote.'),
+                                          ('Baixe o ZIP',
+                                           'Cada foto pública é gravada como imagem. Auto é a escolha certa.')],
+                                'sections': [['Fotos públicas, um ZIP',
+                                              'Esta página grava a foto de cada link público que você colar. Um '
+                                              'link de álbum ou de perfil não baixa automaticamente todas as '
+                                              'fotos: copie cada foto que quiser, até 33 na página gratuita.',
+                                              'O site não inicia sessão no Flickr. Fotos privadas ou visíveis só '
+                                              'após o login são omitidas.'],
+                                             ['O que esta página não faz',
+                                              'Não ignora as licenças: baixe só o que você criou ou tem o direito '
+                                              'de guardar. Se uma linha falhar, o motivo vai para failures.txt e o '
+                                              'resto continua.',
+                                              'Relacionado: <a href="/imgur-downloader/">Imgur</a>, <a '
+                                              'href="/wikimedia-downloader/">Wikimedia</a>, <a '
+                                              'href="/how-to/flickr/">guia em lote do Flickr</a>.']],
+                                'faq': [('Os links flic.kr funcionam?',
+                                         'Sim. Links curtos e páginas completas de uma foto pública são aceitos.'),
+                                        ('Um álbum é baixado inteiro com um link?',
+                                         'Não. Copie cada foto que quiser.'),
+                                        ('Preciso de uma conta no Flickr?',
+                                         'Não. Só fotos públicas que abrem sem login podem ser gravadas.'),
+                                        ('Posso misturar Flickr com YouTube?', 'Sim. Até 33 links num ZIP.')],
+                                'tool': True},
+        '/wikimedia-downloader/': {'title': 'Baixar Wikimedia: o arquivo atual em lote',
+                                   'desc': 'Baixe arquivos públicos atuais do Wikimedia Commons ou da Wikipédia. '
+                                           'Até 33 links e um ZIP; revisões antigas não entram.',
+                                   'h1': 'Downloader de Wikimedia para <span class="m">o arquivo atual</span>',
+                                   'lead': 'Cole links da página de um arquivo público do Wikimedia Commons ou da '
+                                           'Wikipédia e grave a versão atual, não as revisões antigas, num ZIP.',
+                                   'crumb': 'Downloader de Wikimedia',
+                                   'howto': [('Copie a página do arquivo',
+                                              'Use o endereço da página atual do arquivo, não um link para uma '
+                                              'revisão antiga.'),
+                                             ('Adicione até 33 links',
+                                              'Você pode misturá-los com outras redes no mesmo lote.'),
+                                             ('Baixe o ZIP',
+                                              'É gravado o arquivo atual. Auto mantém imagens e vídeos.')],
+                                   'sections': [['Só a versão atual',
+                                                 'Esta página grava o arquivo que aparece agora na página do '
+                                                 'ficheiro, não uma revisão antiga. Se o link apontar para uma '
+                                                 'versão histórica, ela é omitida ou só o arquivo atual é gravado, '
+                                                 'não o histórico completo.',
+                                                 'Muitos arquivos do Commons têm uma licença que permite '
+                                                 'reutilizar; nem todos. Veja a licença na página do arquivo e '
+                                                 'baixe só o que você tem o direito de usar.'],
+                                                ['O que esta página não faz',
+                                                 'Não baixa uma categoria inteira nem uma galeria da Wikipédia com '
+                                                 'um só link. Copie cada arquivo. As linhas com falha vão para '
+                                                 'failures.txt.',
+                                                 'Relacionado: <a href="/how-to/wikimedia/">guia em lote da '
+                                                 'Wikimedia</a>, <a href="/imgur-downloader/">Imgur</a>, <a '
+                                                 'href="/flickr-downloader/">Flickr</a>.']],
+                                   'faq': [('As revisões antigas são baixadas?',
+                                            'Não. Só o arquivo atual dessa página é gravado.'),
+                                           ('Posso colar uma categoria do Commons?',
+                                            'Não. Copie a página de cada arquivo que quiser.'),
+                                           ('Todos os arquivos podem ser reutilizados?',
+                                            'Não. Veja a licença na página do arquivo antes de usar o ficheiro.'),
+                                           ('Posso misturar Wikimedia com YouTube?', 'Sim. Até 33 links num ZIP.')],
+                                   'tool': True}},
+ 'fr': {'/pinterest-downloader/': {'title': 'Télécharger Pinterest : épingles, photos, vidéos',
+                                   'desc': 'Téléchargez des épingles publiques Pinterest en lot : photos, '
+                                           'carrousels et vidéos. Jusqu’à 33 liens et un ZIP, sans connexion.',
+                                   'h1': 'Téléchargeur Pinterest pour <span class="m">plusieurs épingles à la '
+                                         'fois</span>',
+                                   'lead': 'Collez des liens d’épingles publiques Pinterest — photos, carrousels '
+                                           'ou vidéos — jusqu’à 33, et enregistrez un ZIP. Vous pouvez les '
+                                           'mélanger à d’autres réseaux dans la même liste.',
+                                   'crumb': 'Téléchargeur Pinterest',
+                                   'howto': [('Copiez le lien de l’épingle',
+                                              'Ouvrez l’épingle publique et copiez l’adresse de l’épingle, pas un '
+                                              'tableau ni un profil.'),
+                                             ('Ajoutez jusqu’à 33 liens',
+                                              'Les épingles peuvent partager un lot avec YouTube ou Instagram.'),
+                                             ('Téléchargez le ZIP',
+                                              'Laissez Auto pour enregistrer la photo, le carrousel ou la vidéo '
+                                              'MP4.')],
+                                   'sections': [['Des épingles, pas tout un tableau',
+                                                 'Cette page enregistre des épingles publiques. Chaque épingle '
+                                                 'devient un fichier (ou plusieurs, pour un carrousel). Un lien de '
+                                                 'tableau, de profil ou de recherche ne télécharge pas toutes les '
+                                                 'épingles : copiez chaque épingle voulue.',
+                                                 'La zone en haut est le même outil de lot que sur la <a '
+                                                 'href="/">page d’accueil</a>. En Auto, une photo reste une image, '
+                                                 'une vidéo devient un MP4 et un carrousel un fichier par '
+                                                 'diapositive. Audio (MP3) ne garde que le son d’une épingle vidéo '
+                                                 'à 192 kbps et ignore les photos.'],
+                                                ['Ce que cette page ne fait pas',
+                                                 'Elle ne se connecte pas à Pinterest. Les épingles secrètes, ou '
+                                                 'visibles seulement après une connexion, ne peuvent pas être '
+                                                 'enregistrées. Si une épingle est indisponible, la ligne indique '
+                                                 'la raison et va dans failures.txt ; le reste du lot continue.',
+                                                 'Voir aussi : <a href="/pinterest-video-downloader/">vidéos '
+                                                 'Pinterest</a>, <a href="/how-to/pinterest/">guide Pinterest en '
+                                                 'lot</a>, <a href="/mp3-downloader/">MP3</a>.']],
+                                   'faq': [('Puis-je coller un tableau pour tout récupérer ?',
+                                            'Non. Copiez chaque épingle publique. Un tableau n’est pas une liste '
+                                            'de fichiers.'),
+                                           ('Les photos sont-elles aussi enregistrées ?',
+                                            'Oui, si vous laissez Auto. Le mode MP3 ignore les images.'),
+                                           ('Faut-il un compte Pinterest ?',
+                                            'Non. Seules les épingles publiques qui s’ouvrent sans connexion '
+                                            'peuvent être enregistrées.'),
+                                           ('Puis-je mélanger Pinterest et YouTube ?',
+                                            'Oui. Jusqu’à 33 liens sur la page gratuite, dans un seul ZIP.')],
+                                   'tool': True},
+        '/reddit-downloader/': {'title': 'Télécharger Reddit : vidéos et galeries publiques',
+                                'desc': 'Téléchargez des vidéos et des images publiques Reddit en lot. Collez '
+                                        'jusqu’à 33 liens et enregistrez un ZIP, sans connexion.',
+                                'h1': 'Téléchargeur Reddit pour <span class="m">vidéos et galeries</span>',
+                                'lead': 'Enregistrez les vidéos publiques Reddit en MP4 et les diapositives d’une '
+                                        'galerie en images. Collez jusqu’à 33 liens et téléchargez un ZIP.',
+                                'crumb': 'Téléchargeur Reddit',
+                                'howto': [('Copiez le lien public',
+                                           'Utilisez un lien reddit.com, redd.it ou v.redd.it qui s’ouvre sans '
+                                           'connexion.'),
+                                          ('Collez la liste',
+                                           'Jusqu’à 33 liens, mélangés à d’autres sites si vous voulez.'),
+                                          ('Téléchargez le ZIP',
+                                           'Auto enregistre le MP4 et les photos de la galerie.')],
+                                'sections': [['Vidéos et galeries, pas les posts texte',
+                                              'Une vidéo publique est enregistrée en MP4. Une galerie est '
+                                              'enregistrée diapositive par diapositive, dans le même ordre. Un '
+                                              'post uniquement textuel n’a pas de fichier et est signalé en échec. '
+                                              'Les publications croisées peuvent fonctionner si le fichier '
+                                              'd’origine est public.',
+                                              'Aucun compte n’est nécessaire. Les posts que Reddit masque jusqu’à '
+                                              'une connexion, y compris beaucoup de contenus marqués NSFW, ne '
+                                              'peuvent pas être enregistrés ici.'],
+                                             ['Ce que cette page ne fait pas',
+                                              'Elle ne se connecte pas. Elle n’enregistre ni les commentaires ni '
+                                              'tout un subreddit. Si une ligne échoue, la raison s’affiche et va '
+                                              'dans failures.txt ; les autres lignes se terminent.',
+                                              'Voir aussi : <a href="/reddit-image-downloader/">images Reddit</a>, '
+                                              '<a href="/how-to/reddit/">guide Reddit en lot</a>, <a '
+                                              'href="/imgur-downloader/">Imgur</a>.']],
+                                'faq': [('Les diapositives d’une galerie sont-elles enregistrées ?',
+                                         'Oui. Chaque diapositive publique devient son propre fichier, dans '
+                                         'l’ordre.'),
+                                        ('Que devient un post uniquement textuel ?',
+                                         'Cette ligne ne produit pas de fichier et figure dans failures.txt. Le '
+                                         'reste continue.'),
+                                        ('Faut-il un compte Reddit ?',
+                                         'Non. Seuls les posts qui s’ouvrent sans connexion peuvent être '
+                                         'enregistrés.'),
+                                        ('Puis-je mélanger Reddit et YouTube ?',
+                                         'Oui. Jusqu’à 33 liens sur la page gratuite, dans un ZIP.')],
+                                'tool': True},
+        '/vimeo-downloader/': {'title': 'Télécharger Vimeo : vidéos publiques en MP4',
+                               'desc': 'Téléchargez des vidéos publiques Vimeo en lot, en MP4 ou MP3. Jusqu’à 33 '
+                                       'liens et un ZIP. Sans mot de passe ni connexion.',
+                               'h1': 'Téléchargeur Vimeo pour <span class="m">vidéos publiques</span>',
+                               'lead': 'Collez des liens Vimeo publics, jusqu’à 33, et enregistrez chaque vidéo en '
+                                       'MP4, ou seulement le son en MP3 à 192 kbps, dans un ZIP.',
+                               'crumb': 'Téléchargeur Vimeo',
+                               'howto': [('Copiez le lien Vimeo',
+                                          'Ouvrez la vidéo publique et copiez l’adresse vimeo.com. Les pages '
+                                          'protégées par mot de passe ne fonctionnent pas.'),
+                                         ('Ajoutez jusqu’à 33 liens',
+                                          'Vous pouvez les mélanger à YouTube ou à d’autres réseaux.'),
+                                         ('Téléchargez le ZIP',
+                                          'Auto ou Vidéo (MP4) garde l’image. Audio (MP3) garde le son à 192 '
+                                          'kbps.')],
+                               'sections': [['Uniquement des vidéos publiques',
+                                             'Cette page ne se connecte pas à Vimeo et ne saisit aucun mot de '
+                                             'passe. Une vidéo privée, protégée ou visible seulement après une '
+                                             'connexion est ignorée, avec la raison sur cette ligne.',
+                                             'Sur la page gratuite, la vidéo va jusqu’à 720p et environ 10 '
+                                             'minutes. Premium permet 1080p et environ 60 minutes lorsqu’un '
+                                             'fichier public de cette taille existe.'],
+                                            ['Ce que cette page ne fait pas',
+                                             'Elle ne télécharge pas toute une chaîne ni un dossier Vimeo avec un '
+                                             'seul lien : copiez chaque vidéo. Si une ligne échoue, elle va dans '
+                                             'failures.txt et le reste du lot continue.',
+                                             'Voir aussi : <a href="/vimeo-to-mp3/">Vimeo vers MP3</a>, <a '
+                                             'href="/how-to/vimeo/">guide Vimeo en lot</a>, <a '
+                                             'href="/mp3-downloader/">MP3</a>.']],
+                               'faq': [('Les vidéos avec mot de passe fonctionnent-elles ?',
+                                        'Non. Le site ne saisit jamais un mot de passe et ne se connecte pas.'),
+                                       ('Puis-je n’enregistrer que le son ?',
+                                        'Oui. Choisissez Audio (MP3) ; le débit est de 192 kbps.'),
+                                       ('Puis-je mélanger Vimeo et YouTube ?',
+                                        'Oui. Jusqu’à 33 liens dans un ZIP.'),
+                                       ('Toute une chaîne est-elle téléchargée ?',
+                                        'Non. Collez le lien de chaque vidéo publique.')],
+                               'tool': True},
+        '/dailymotion-downloader/': {'title': 'Télécharger Dailymotion : vidéos publiques en MP4',
+                                     'desc': 'Téléchargez des vidéos publiques Dailymotion en lot. Jusqu’à 33 '
+                                             'liens et un ZIP. Sans connexion ; la qualité publique est souvent '
+                                             '288p.',
+                                     'h1': 'Téléchargeur Dailymotion pour <span class="m">vidéos publiques</span>',
+                                     'lead': 'Collez des liens Dailymotion publics et enregistrez des MP4 ou des '
+                                             'MP3 dans un ZIP. Sans connexion, la qualité proposée par Dailymotion '
+                                             'est souvent 288p.',
+                                     'crumb': 'Téléchargeur Dailymotion',
+                                     'howto': [('Copiez le lien public',
+                                                'Ouvrez la vidéo sur Dailymotion et copiez l’adresse de la page de '
+                                                'la vidéo.'),
+                                               ('Collez jusqu’à 33 liens',
+                                                'Vous pouvez les mélanger à d’autres réseaux dans le même lot.'),
+                                               ('Téléchargez le ZIP',
+                                                'Auto ou MP4 enregistre la vidéo. MP3 enregistre le son à 192 '
+                                                'kbps.')],
+                                     'sections': [['Une note honnête sur la qualité',
+                                                   'Sans connexion, Dailymotion n’offre souvent qu’un fichier '
+                                                   'public d’environ 288p. Cette page n’invente pas une image plus '
+                                                   'nette. Premium relève le plafond à 1080p, mais ne crée pas une '
+                                                   'qualité que Dailymotion ne sert pas au public.',
+                                                   'S’il existe un fichier public plus net, il sera utilisé '
+                                                   'jusqu’au plafond de votre offre (720p sur la page gratuite). '
+                                                   'Une vidéo privée ou supprimée échoue seulement sur cette '
+                                                   'ligne.'],
+                                                  ['Ce que cette page ne fait pas',
+                                                   'Elle ne se connecte pas à Dailymotion. Elle ne télécharge pas '
+                                                   'toute une chaîne avec un seul lien. Les lignes en échec vont '
+                                                   'dans failures.txt ; le reste se termine.',
+                                                   'Voir aussi : <a href="/how-to/dailymotion/">guide Dailymotion '
+                                                   'en lot</a>, <a href="/vimeo-downloader/">Vimeo</a>, <a '
+                                                   'href="/mp3-downloader/">MP3</a>.']],
+                                     'faq': [('Pourquoi la vidéo est-elle en 288p ?',
+                                              'Dailymotion n’offre souvent que cette qualité publique sans '
+                                              'connexion. Cette page n’invente pas une résolution plus élevée. '
+                                              'Premium ne l’invente pas non plus.'),
+                                             ('Faut-il un compte ?',
+                                              'Non. Seules les vidéos qui s’ouvrent sans connexion peuvent être '
+                                              'enregistrées.'),
+                                             ('Puis-je mélanger Dailymotion et YouTube ?',
+                                              'Oui. Jusqu’à 33 liens dans un ZIP.'),
+                                             ('Toute une chaîne est-elle téléchargée ?',
+                                              'Non. Copiez chaque vidéo voulue.')],
+                                     'tool': True},
+        '/imgur-downloader/': {'title': 'Télécharger Imgur : images et albums publics',
+                               'desc': 'Téléchargez des images, albums et vidéos publics Imgur en lot. Jusqu’à 33 '
+                                       'liens et un ZIP, sans connexion.',
+                               'h1': 'Téléchargeur Imgur pour <span class="m">plusieurs fichiers publics</span>',
+                               'lead': 'Collez des liens Imgur publics — une image, un album ou une vidéo — '
+                                       'jusqu’à 33, et enregistrez un ZIP. Vous pouvez les mélanger à d’autres '
+                                       'réseaux.',
+                               'crumb': 'Téléchargeur Imgur',
+                               'howto': [('Copiez le lien Imgur',
+                                          'Ouvrez l’image, l’album ou la vidéo et copiez l’adresse, ou utilisez '
+                                          'Partager s’il apparaît.'),
+                                         ('Ajoutez jusqu’à 33 liens',
+                                          'Les liens Imgur peuvent côtoyer YouTube ou Instagram.'),
+                                         ('Téléchargez le ZIP',
+                                          'Auto enregistre les photos comme photos. Un album donne un fichier par '
+                                          'image.')],
+                               'sections': [['Albums, images et vidéos',
+                                             'Un album public est enregistré comme un fichier par image, dans '
+                                             'l’ordre. Une vidéo publique Imgur est enregistrée en MP4. Auto '
+                                             'convient si la liste mélange photos et vidéos ; MP3 ignore les '
+                                             'images.',
+                                             'Si Imgur limite le rythme des requêtes, cette ligne indique la '
+                                             'raison. Attendez quelques minutes et réessayez ce lien. Le reste du '
+                                             'lot peut se terminer.'],
+                                            ['Ce que cette page ne fait pas',
+                                             'Elle ne se connecte pas à Imgur. Les images privées ou non publiées '
+                                             'sont ignorées. Ne téléchargez que des fichiers que vous avez créés '
+                                             'ou que vous avez le droit de conserver.',
+                                             'Voir aussi : <a href="/flickr-downloader/">Flickr</a>, <a '
+                                             'href="/wikimedia-downloader/">Wikimedia</a>, <a '
+                                             'href="/how-to/imgur/">guide Imgur en lot</a>.']],
+                               'faq': [('Un album devient-il un seul fichier ?',
+                                        'Non. Chaque image d’un album public est enregistrée séparément, dans '
+                                        'l’ordre, dans le ZIP.'),
+                                       ('Faut-il un compte Imgur ?',
+                                        'Non. Seules les pages publiques qui s’ouvrent sans connexion peuvent être '
+                                        'enregistrées.'),
+                                       ('Que faire si Imgur bloque le téléchargement ?',
+                                        'Cette ligne indique la raison et va dans failures.txt. Attendez quelques '
+                                        'minutes et réessayez ce lien.'),
+                                       ('Puis-je mélanger Imgur et YouTube ?',
+                                        'Oui. Jusqu’à 33 liens sur la page gratuite, dans un ZIP.')],
+                               'tool': True},
+        '/flickr-downloader/': {'title': 'Télécharger Flickr : photos publiques en lot',
+                                'desc': 'Téléchargez des photos publiques Flickr en lot. Collez jusqu’à 33 liens '
+                                        'de photos et enregistrez un ZIP, seul ou mélangé à d’autres réseaux.',
+                                'h1': 'Téléchargeur Flickr pour <span class="m">plusieurs photos publiques</span>',
+                                'lead': 'Collez des liens de photos publiques Flickr, jusqu’à 33, et enregistrez '
+                                        'les images dans un ZIP. Les liens courts flic.kr fonctionnent aussi.',
+                                'crumb': 'Téléchargeur Flickr',
+                                'howto': [('Copiez le lien de la photo',
+                                           'Ouvrez la page de la photo et copiez l’adresse, y compris les liens '
+                                           'courts flic.kr.'),
+                                          ('Ajoutez jusqu’à 33 liens',
+                                           'Vous pouvez les mélanger à d’autres réseaux dans le même lot.'),
+                                          ('Téléchargez le ZIP',
+                                           'Chaque photo publique est enregistrée comme image. Auto est le bon '
+                                           'choix.')],
+                                'sections': [['Photos publiques, un ZIP',
+                                              'Cette page enregistre la photo de chaque lien public que vous '
+                                              'collez. Un lien d’album ou de profil ne télécharge pas '
+                                              'automatiquement toutes les photos : copiez chaque photo voulue, '
+                                              'jusqu’à 33 sur la page gratuite.',
+                                              'Le site ne se connecte pas à Flickr. Les photos privées, ou '
+                                              'visibles seulement après une connexion, sont ignorées.'],
+                                             ['Ce que cette page ne fait pas',
+                                              'Il ne fait pas abstraction des licences : ne téléchargez que ce que '
+                                              'vous avez créé ou que vous avez le droit de conserver. Si une ligne '
+                                              'échoue, la raison va dans failures.txt et le reste continue.',
+                                              'Voir aussi : <a href="/imgur-downloader/">Imgur</a>, <a '
+                                              'href="/wikimedia-downloader/">Wikimedia</a>, <a '
+                                              'href="/how-to/flickr/">guide Flickr en lot</a>.']],
+                                'faq': [('Les liens flic.kr fonctionnent-ils ?',
+                                         'Oui. Les liens courts et les pages complètes d’une photo publique sont '
+                                         'acceptés.'),
+                                        ('Un album entier se télécharge-t-il avec un lien ?',
+                                         'Non. Copiez chaque photo voulue.'),
+                                        ('Faut-il un compte Flickr ?',
+                                         'Non. Seules les photos publiques qui s’ouvrent sans connexion peuvent '
+                                         'être enregistrées.'),
+                                        ('Puis-je mélanger Flickr et YouTube ?',
+                                         'Oui. Jusqu’à 33 liens dans un ZIP.')],
+                                'tool': True},
+        '/wikimedia-downloader/': {'title': 'Télécharger Wikimedia : le fichier actuel en lot',
+                                   'desc': 'Téléchargez des fichiers publics actuels de Wikimedia Commons ou '
+                                           'Wikipédia. Jusqu’à 33 liens et un ZIP ; pas d’anciennes révisions.',
+                                   'h1': 'Téléchargeur Wikimedia pour <span class="m">le fichier actuel</span>',
+                                   'lead': 'Collez des liens vers la page d’un fichier public de Wikimedia Commons '
+                                           'ou Wikipédia et enregistrez la version actuelle, pas les anciennes '
+                                           'révisions, dans un ZIP.',
+                                   'crumb': 'Téléchargeur Wikimedia',
+                                   'howto': [('Copiez la page du fichier',
+                                              'Utilisez l’adresse de la page actuelle du fichier, pas un lien vers '
+                                              'une ancienne révision.'),
+                                             ('Ajoutez jusqu’à 33 liens',
+                                              'Vous pouvez les mélanger à d’autres réseaux dans le même lot.'),
+                                             ('Téléchargez le ZIP',
+                                              'Le fichier actuel est enregistré. Auto conserve images et vidéos.')],
+                                   'sections': [['Uniquement la version actuelle',
+                                                 'Cette page enregistre le fichier affiché maintenant sur la page '
+                                                 'du fichier, pas une ancienne révision. Si le lien pointe vers '
+                                                 'une version historique, elle est ignorée ou seul le fichier '
+                                                 'actuel est enregistré, pas tout l’historique.',
+                                                 'Beaucoup de fichiers de Commons ont une licence qui permet la '
+                                                 'réutilisation ; pas tous. Vérifiez la licence sur la page du '
+                                                 'fichier et ne téléchargez que ce que vous avez le droit '
+                                                 'd’utiliser.'],
+                                                ['Ce que cette page ne fait pas',
+                                                 'Elle ne télécharge pas toute une catégorie ni une galerie '
+                                                 'Wikipédia avec un seul lien. Copiez chaque fichier. Les lignes '
+                                                 'en échec vont dans failures.txt.',
+                                                 'Voir aussi : <a href="/how-to/wikimedia/">guide Wikimedia en '
+                                                 'lot</a>, <a href="/imgur-downloader/">Imgur</a>, <a '
+                                                 'href="/flickr-downloader/">Flickr</a>.']],
+                                   'faq': [('Les anciennes révisions sont-elles téléchargées ?',
+                                            'Non. Seul le fichier actuel de cette page est enregistré.'),
+                                           ('Puis-je coller une catégorie de Commons ?',
+                                            'Non. Copiez la page de chaque fichier voulu.'),
+                                           ('Tous les fichiers sont-ils réutilisables ?',
+                                            'Non. Consultez la licence sur la page du fichier avant d’utiliser le '
+                                            'fichier.'),
+                                           ('Puis-je mélanger Wikimedia et YouTube ?',
+                                            'Oui. Jusqu’à 33 liens dans un ZIP.')],
+                                   'tool': True}},
+ 'de': {'/pinterest-downloader/': {'title': 'Pinterest-Downloader: Pins, Fotos und Videos',
+                                   'desc': 'Laden Sie öffentliche Pinterest-Pins gesammelt herunter: Fotos, '
+                                           'Karussells und Videos. Bis zu 33 Links und eine ZIP-Datei, ohne '
+                                           'Anmeldung.',
+                                   'h1': 'Pinterest-Downloader für <span class="m">viele Pins auf einmal</span>',
+                                   'lead': 'Fügen Sie Links zu öffentlichen Pinterest-Pins ein — Fotos, Karussells '
+                                           'oder Videos — bis zu 33, und speichern Sie eine ZIP-Datei. Sie können '
+                                           'sie in derselben Liste mit anderen Netzen mischen.',
+                                   'crumb': 'Pinterest-Downloader',
+                                   'howto': [('Kopieren Sie den Pin-Link',
+                                              'Öffnen Sie den öffentlichen Pin und kopieren Sie die Pin-Adresse, '
+                                              'nicht ein Board oder ein Profil.'),
+                                             ('Fügen Sie bis zu 33 Links hinzu',
+                                              'Pins können im selben Stapel wie YouTube oder Instagram stehen.'),
+                                             ('Laden Sie die ZIP-Datei herunter',
+                                              'Lassen Sie Auto an, um das Foto, das Karussell oder das MP4-Video '
+                                              'zu speichern.')],
+                                   'sections': [['Pins, nicht ein ganzes Board',
+                                                 'Diese Seite speichert öffentliche Pins. Jeder Pin wird zu einer '
+                                                 'Datei (oder zu mehreren, bei einem Karussell). Ein Board-, '
+                                                 'Profil- oder Such-Link lädt nicht alle Pins herunter: Kopieren '
+                                                 'Sie jeden gewünschten Pin.',
+                                                 'Das Feld oben ist dasselbe Sammel-Tool wie auf der <a '
+                                                 'href="/">Startseite</a>. Bei Auto bleibt ein Foto ein Bild, ein '
+                                                 'Video wird zu MP4 und ein Karussell zu einer Datei pro Folie. '
+                                                 'Audio (MP3) speichert nur den Ton eines Video-Pins mit 192 kbps '
+                                                 'und überspringt Fotos.'],
+                                                ['Was diese Seite nicht tut',
+                                                 'Sie meldet sich nicht bei Pinterest an. Geheime Pins oder Pins, '
+                                                 'die nur nach einer Anmeldung sichtbar sind, können nicht '
+                                                 'gespeichert werden. Wenn ein Pin nicht verfügbar ist, zeigt die '
+                                                 'Zeile den Grund und steht in failures.txt; der Rest des Stapels '
+                                                 'läuft weiter.',
+                                                 'Siehe auch: <a '
+                                                 'href="/pinterest-video-downloader/">Pinterest-Videos</a>, <a '
+                                                 'href="/how-to/pinterest/">Pinterest-Sammelanleitung</a>, <a '
+                                                 'href="/mp3-downloader/">MP3</a>.']],
+                                   'faq': [('Kann ich einen Board-Link einfügen und alle Pins erhalten?',
+                                            'Nein. Kopieren Sie jeden öffentlichen Pin. Ein Board ist keine '
+                                            'Dateiliste.'),
+                                           ('Werden Fotos auch gespeichert?',
+                                            'Ja, wenn Auto ausgewählt bleibt. Der MP3-Modus überspringt Bilder.'),
+                                           ('Brauche ich ein Pinterest-Konto?',
+                                            'Nein. Es werden nur öffentliche Pins gespeichert, die ohne Anmeldung '
+                                            'zu öffnen sind.'),
+                                           ('Kann ich Pinterest mit YouTube mischen?',
+                                            'Ja. Bis zu 33 Links auf der kostenlosen Seite, in einer ZIP-Datei.')],
+                                   'tool': True},
+        '/reddit-downloader/': {'title': 'Reddit-Downloader: Öffentliche Videos und Galerien',
+                                'desc': 'Laden Sie öffentliche Reddit-Videos und -Bilder gesammelt herunter. Fügen '
+                                        'Sie bis zu 33 Links ein und speichern Sie eine ZIP-Datei, ohne Anmeldung.',
+                                'h1': 'Reddit-Downloader für <span class="m">Videos und Galerien</span>',
+                                'lead': 'Speichern Sie öffentliche Reddit-Videos als MP4 und die Folien einer '
+                                        'Galerie als Bilder. Fügen Sie bis zu 33 Links ein und laden Sie eine '
+                                        'ZIP-Datei herunter.',
+                                'crumb': 'Reddit-Downloader',
+                                'howto': [('Kopieren Sie den öffentlichen Link',
+                                           'Verwenden Sie einen reddit.com-, redd.it- oder v.redd.it-Link, der '
+                                           'ohne Anmeldung öffnet.'),
+                                          ('Fügen Sie die Liste ein',
+                                           'Bis zu 33 Links, bei Bedarf gemischt mit anderen Seiten.'),
+                                          ('Laden Sie die ZIP-Datei herunter',
+                                           'Auto speichert MP4 und die Galeriebilder.')],
+                                'sections': [['Videos und Galerien, keine Textbeiträge',
+                                              'Ein öffentliches Video wird als MP4 gespeichert. Eine Galerie wird '
+                                              'Folie für Folie in derselben Reihenfolge gespeichert. Ein reiner '
+                                              'Textbeitrag hat keine Datei und gilt als Fehler. Cross-Posts können '
+                                              'funktionieren, wenn die Originaldatei öffentlich ist.',
+                                              'Kein Konto nötig. Beiträge, die Reddit bis zur Anmeldung verbirgt, '
+                                              'einschließlich vieler als NSFW markierter Inhalte, können hier '
+                                              'nicht gespeichert werden.'],
+                                             ['Was diese Seite nicht tut',
+                                              'Sie meldet sich nicht an. Sie speichert weder Kommentare noch ein '
+                                              'ganzes Subreddit. Wenn eine Zeile fehlschlägt, erscheint der Grund '
+                                              'in failures.txt; die anderen Zeilen werden fertig.',
+                                              'Siehe auch: <a href="/reddit-image-downloader/">Reddit-Bilder</a>, '
+                                              '<a href="/how-to/reddit/">Reddit-Sammelanleitung</a>, <a '
+                                              'href="/imgur-downloader/">Imgur</a>.']],
+                                'faq': [('Werden Galerie-Folien gespeichert?',
+                                         'Ja. Jede öffentliche Folie wird zur eigenen Datei, in der ursprünglichen '
+                                         'Reihenfolge.'),
+                                        ('Was passiert mit einem Textbeitrag?',
+                                         'Diese Zeile erzeugt keine Datei und steht in failures.txt. Der Rest '
+                                         'läuft weiter.'),
+                                        ('Brauche ich ein Reddit-Konto?',
+                                         'Nein. Es werden nur Beiträge gespeichert, die ohne Anmeldung zu öffnen '
+                                         'sind.'),
+                                        ('Kann ich Reddit mit YouTube mischen?',
+                                         'Ja. Bis zu 33 Links auf der kostenlosen Seite, in einer ZIP-Datei.')],
+                                'tool': True},
+        '/vimeo-downloader/': {'title': 'Vimeo-Downloader: Öffentliche Videos als MP4',
+                               'desc': 'Laden Sie öffentliche Vimeo-Videos gesammelt als MP4 oder MP3 herunter. '
+                                       'Bis zu 33 Links und eine ZIP-Datei. Ohne Passwort und ohne Anmeldung.',
+                               'h1': 'Vimeo-Downloader für <span class="m">öffentliche Videos</span>',
+                               'lead': 'Fügen Sie öffentliche Vimeo-Links ein, bis zu 33, und speichern Sie jedes '
+                                       'Video als MP4 oder nur den Ton als MP3 mit 192 kbps, in einer ZIP-Datei.',
+                               'crumb': 'Vimeo-Downloader',
+                               'howto': [('Kopieren Sie den Vimeo-Link',
+                                          'Öffnen Sie das öffentliche Video und kopieren Sie die '
+                                          'vimeo.com-Adresse. Seiten mit Passwort funktionieren nicht.'),
+                                         ('Fügen Sie bis zu 33 Links hinzu',
+                                          'Sie können sie mit YouTube oder anderen Netzen mischen.'),
+                                         ('Laden Sie die ZIP-Datei herunter',
+                                          'Auto oder Video (MP4) behält das Bild. Audio (MP3) speichert den Ton '
+                                          'mit 192 kbps.')],
+                               'sections': [['Nur öffentliche Videos',
+                                             'Diese Seite meldet sich nicht bei Vimeo an und gibt keine Passwörter '
+                                             'ein. Ein privates, passwortgeschütztes oder nur nach Anmeldung '
+                                             'sichtbares Video wird übersprungen, mit dem Grund in dieser Zeile.',
+                                             'Auf der kostenlosen Seite geht das Video bis 720p und etwa 10 '
+                                             'Minuten. Premium erlaubt 1080p und etwa 60 Minuten, wenn eine '
+                                             'öffentliche Datei dieser Größe existiert.'],
+                                            ['Was diese Seite nicht tut',
+                                             'Sie lädt nicht einen ganzen Kanal oder einen Vimeo-Ordner mit einem '
+                                             'Link herunter: Kopieren Sie jedes Video. Wenn eine Zeile '
+                                             'fehlschlägt, steht sie in failures.txt und der Rest läuft weiter.',
+                                             'Siehe auch: <a href="/vimeo-to-mp3/">Vimeo zu MP3</a>, <a '
+                                             'href="/how-to/vimeo/">Vimeo-Sammelanleitung</a>, <a '
+                                             'href="/mp3-downloader/">MP3</a>.']],
+                               'faq': [('Funktionieren Videos mit Passwort?',
+                                        'Nein. Die Seite gibt nie ein Passwort ein und meldet sich nicht an.'),
+                                       ('Kann ich nur den Ton speichern?',
+                                        'Ja. Wählen Sie Audio (MP3); die Bitrate ist 192 kbps.'),
+                                       ('Kann ich Vimeo und YouTube mischen?',
+                                        'Ja. Bis zu 33 Links in einer ZIP-Datei.'),
+                                       ('Wird ein ganzer Kanal heruntergeladen?',
+                                        'Nein. Fügen Sie den Link jedes öffentlichen Videos ein.')],
+                               'tool': True},
+        '/dailymotion-downloader/': {'title': 'Dailymotion-Downloader: Öffentliche Videos als MP4',
+                                     'desc': 'Laden Sie öffentliche Dailymotion-Videos gesammelt herunter. Bis zu '
+                                             '33 Links und eine ZIP-Datei. Ohne Anmeldung ist die öffentliche '
+                                             'Qualität oft 288p.',
+                                     'h1': 'Dailymotion-Downloader für <span class="m">öffentliche Videos</span>',
+                                     'lead': 'Fügen Sie öffentliche Dailymotion-Links ein und speichern Sie MP4 '
+                                             'oder MP3 in einer ZIP-Datei. Ohne Anmeldung bietet Dailymotion oft '
+                                             'nur 288p.',
+                                     'crumb': 'Dailymotion-Downloader',
+                                     'howto': [('Kopieren Sie den öffentlichen Link',
+                                                'Öffnen Sie das Video auf Dailymotion und kopieren Sie die Adresse '
+                                                'der Videoseite.'),
+                                               ('Fügen Sie bis zu 33 Links ein',
+                                                'Sie können sie im selben Stapel mit anderen Netzen mischen.'),
+                                               ('Laden Sie die ZIP-Datei herunter',
+                                                'Auto oder MP4 speichert das Video. MP3 speichert den Ton mit 192 '
+                                                'kbps.')],
+                                     'sections': [['Ein ehrlicher Hinweis zur Qualität',
+                                                   'Ohne Anmeldung bietet Dailymotion oft nur eine öffentliche '
+                                                   'Datei von etwa 288p. Diese Seite erfindet kein schärferes '
+                                                   'Bild. Premium hebt die Obergrenze auf 1080p, erzeugt aber '
+                                                   'keine Qualität, die Dailymotion der Öffentlichkeit nicht '
+                                                   'liefert.',
+                                                   'Gibt es eine schärfere öffentliche Datei, wird sie bis zur '
+                                                   'Grenze Ihres Tarifs genutzt (720p auf der kostenlosen Seite). '
+                                                   'Ein privates oder gelöschtes Video schlägt nur in dieser Zeile '
+                                                   'fehl.'],
+                                                  ['Was diese Seite nicht tut',
+                                                   'Sie meldet sich nicht bei Dailymotion an. Sie lädt nicht einen '
+                                                   'ganzen Kanal mit einem Link herunter. Fehlgeschlagene Zeilen '
+                                                   'stehen in failures.txt; der Rest wird fertig.',
+                                                   'Siehe auch: <a '
+                                                   'href="/how-to/dailymotion/">Dailymotion-Sammelanleitung</a>, '
+                                                   '<a href="/vimeo-downloader/">Vimeo</a>, <a '
+                                                   'href="/mp3-downloader/">MP3</a>.']],
+                                     'faq': [('Warum ist das Video in 288p?',
+                                              'Dailymotion bietet ohne Anmeldung oft nur diese öffentliche '
+                                              'Qualität. Diese Seite erfindet keine höhere Auflösung. Premium '
+                                              'erfindet sie ebenfalls nicht.'),
+                                             ('Brauche ich ein Konto?',
+                                              'Nein. Es werden nur Videos gespeichert, die ohne Anmeldung zu '
+                                              'öffnen sind.'),
+                                             ('Kann ich Dailymotion mit YouTube mischen?',
+                                              'Ja. Bis zu 33 Links in einer ZIP-Datei.'),
+                                             ('Wird ein ganzer Kanal heruntergeladen?',
+                                              'Nein. Kopieren Sie jedes gewünschte Video.')],
+                                     'tool': True},
+        '/imgur-downloader/': {'title': 'Imgur-Downloader: Öffentliche Bilder und Alben',
+                               'desc': 'Laden Sie öffentliche Imgur-Bilder, -Alben und -Videos gesammelt herunter. '
+                                       'Bis zu 33 Links und eine ZIP-Datei, ohne Anmeldung.',
+                               'h1': 'Imgur-Downloader für <span class="m">viele öffentliche Dateien</span>',
+                               'lead': 'Fügen Sie öffentliche Imgur-Links ein — ein Bild, ein Album oder ein Video '
+                                       '— bis zu 33, und speichern Sie eine ZIP-Datei. Sie können sie mit anderen '
+                                       'Netzen mischen.',
+                               'crumb': 'Imgur-Downloader',
+                               'howto': [('Kopieren Sie den Imgur-Link',
+                                          'Öffnen Sie das Bild, das Album oder das Video und kopieren Sie die '
+                                          'Adresse, oder nutzen Sie Teilen, falls angezeigt.'),
+                                         ('Fügen Sie bis zu 33 Links hinzu',
+                                          'Imgur-Links können neben YouTube oder Instagram stehen.'),
+                                         ('Laden Sie die ZIP-Datei herunter',
+                                          'Auto speichert Fotos als Bilder. Ein Album ergibt eine Datei pro '
+                                          'Bild.')],
+                               'sections': [['Alben, Bilder und Videos',
+                                             'Ein öffentliches Album wird als eine Datei pro Bild gespeichert, in '
+                                             'der Reihenfolge. Ein öffentliches Imgur-Video wird als MP4 '
+                                             'gespeichert. Auto ist richtig, wenn die Liste Fotos und Videos '
+                                             'mischt; MP3 überspringt Bilder.',
+                                             'Wenn Imgur die Anfragerate begrenzt, zeigt diese Zeile den Grund. '
+                                             'Warten Sie ein paar Minuten und versuchen Sie diesen Link erneut. '
+                                             'Der Rest des Stapels kann fertig werden.'],
+                                            ['Was diese Seite nicht tut',
+                                             'Sie meldet sich nicht bei Imgur an. Private oder unveröffentlichte '
+                                             'Bilder werden übersprungen. Laden Sie nur Dateien herunter, die Sie '
+                                             'erstellt haben oder die Sie behalten dürfen.',
+                                             'Siehe auch: <a href="/flickr-downloader/">Flickr</a>, <a '
+                                             'href="/wikimedia-downloader/">Wikimedia</a>, <a '
+                                             'href="/how-to/imgur/">Imgur-Sammelanleitung</a>.']],
+                               'faq': [('Wird ein Album zu einer Datei?',
+                                        'Nein. Jedes Bild eines öffentlichen Albums wird einzeln, in der '
+                                        'Reihenfolge, in der ZIP-Datei gespeichert.'),
+                                       ('Brauche ich ein Imgur-Konto?',
+                                        'Nein. Es werden nur öffentliche Seiten gespeichert, die ohne Anmeldung zu '
+                                        'öffnen sind.'),
+                                       ('Was tun, wenn Imgur den Download blockiert?',
+                                        'Diese Zeile zeigt den Grund und steht in failures.txt. Warten Sie ein '
+                                        'paar Minuten und versuchen Sie diesen Link erneut.'),
+                                       ('Kann ich Imgur mit YouTube mischen?',
+                                        'Ja. Bis zu 33 Links auf der kostenlosen Seite, in einer ZIP-Datei.')],
+                               'tool': True},
+        '/flickr-downloader/': {'title': 'Flickr-Downloader: Öffentliche Fotos gesammelt',
+                                'desc': 'Laden Sie öffentliche Flickr-Fotos gesammelt herunter. Fügen Sie bis zu '
+                                        '33 Foto-Links ein und speichern Sie eine ZIP-Datei, allein oder mit '
+                                        'anderen Netzen.',
+                                'h1': 'Flickr-Downloader für <span class="m">viele öffentliche Fotos</span>',
+                                'lead': 'Fügen Sie öffentliche Flickr-Foto-Links ein, bis zu 33, und speichern Sie '
+                                        'die Bilder in einer ZIP-Datei. Kurze flic.kr-Links funktionieren '
+                                        'ebenfalls.',
+                                'crumb': 'Flickr-Downloader',
+                                'howto': [('Kopieren Sie den Foto-Link',
+                                           'Öffnen Sie die Fotoseite und kopieren Sie die Adresse, einschließlich '
+                                           'kurzer flic.kr-Links.'),
+                                          ('Fügen Sie bis zu 33 Links hinzu',
+                                           'Sie können sie im selben Stapel mit anderen Netzen mischen.'),
+                                          ('Laden Sie die ZIP-Datei herunter',
+                                           'Jedes öffentliche Foto wird als Bild gespeichert. Auto ist die '
+                                           'richtige Wahl.')],
+                                'sections': [['Öffentliche Fotos, eine ZIP-Datei',
+                                              'Diese Seite speichert das Foto jedes öffentlichen Links, den Sie '
+                                              'einfügen. Ein Album- oder Profil-Link lädt nicht automatisch alle '
+                                              'Fotos: Kopieren Sie jedes gewünschte Foto, bis zu 33 auf der '
+                                              'kostenlosen Seite.',
+                                              'Die Seite meldet sich nicht bei Flickr an. Private Fotos oder '
+                                              'Fotos, die nur nach einer Anmeldung sichtbar sind, werden '
+                                              'übersprungen.'],
+                                             ['Was diese Seite nicht tut',
+                                              'Sie ignoriert Lizenzen nicht: Laden Sie nur herunter, was Sie '
+                                              'erstellt haben oder behalten dürfen. Wenn eine Zeile fehlschlägt, '
+                                              'steht der Grund in failures.txt und der Rest läuft weiter.',
+                                              'Siehe auch: <a href="/imgur-downloader/">Imgur</a>, <a '
+                                              'href="/wikimedia-downloader/">Wikimedia</a>, <a '
+                                              'href="/how-to/flickr/">Flickr-Sammelanleitung</a>.']],
+                                'faq': [('Funktionieren flic.kr-Links?',
+                                         'Ja. Kurze Links und vollständige Seiten eines öffentlichen Fotos werden '
+                                         'akzeptiert.'),
+                                        ('Wird ein ganzes Album mit einem Link heruntergeladen?',
+                                         'Nein. Kopieren Sie jedes gewünschte Foto.'),
+                                        ('Brauche ich ein Flickr-Konto?',
+                                         'Nein. Es werden nur öffentliche Fotos gespeichert, die ohne Anmeldung zu '
+                                         'öffnen sind.'),
+                                        ('Kann ich Flickr mit YouTube mischen?',
+                                         'Ja. Bis zu 33 Links in einer ZIP-Datei.')],
+                                'tool': True},
+        '/wikimedia-downloader/': {'title': 'Wikimedia-Downloader: Die aktuelle Datei im Stapel',
+                                   'desc': 'Laden Sie aktuelle öffentliche Dateien von Wikimedia Commons oder '
+                                           'Wikipedia herunter. Bis zu 33 Links und eine ZIP-Datei; keine alten '
+                                           'Versionen.',
+                                   'h1': 'Wikimedia-Downloader für <span class="m">die aktuelle Datei</span>',
+                                   'lead': 'Fügen Sie Links zur Dateiseite einer öffentlichen Datei auf Wikimedia '
+                                           'Commons oder Wikipedia ein und speichern Sie die aktuelle Version, '
+                                           'nicht alte Überarbeitungen, in einer ZIP-Datei.',
+                                   'crumb': 'Wikimedia-Downloader',
+                                   'howto': [('Kopieren Sie die Dateiseite',
+                                              'Verwenden Sie die Adresse der aktuellen Dateiseite, nicht einen '
+                                              'Link zu einer alten Überarbeitung.'),
+                                             ('Fügen Sie bis zu 33 Links hinzu',
+                                              'Sie können sie im selben Stapel mit anderen Netzen mischen.'),
+                                             ('Laden Sie die ZIP-Datei herunter',
+                                              'Gespeichert wird die aktuelle Datei. Auto behält Bilder und '
+                                              'Videos.')],
+                                   'sections': [['Nur die aktuelle Version',
+                                                 'Diese Seite speichert die Datei, die jetzt auf der Dateiseite '
+                                                 'angezeigt wird, nicht eine alte Überarbeitung. Zeigt der Link '
+                                                 'auf eine historische Version, wird sie übersprungen oder nur die '
+                                                 'aktuelle Datei gespeichert, nicht die gesamte Geschichte.',
+                                                 'Viele Commons-Dateien haben eine Lizenz, die die '
+                                                 'Weiterverwendung erlaubt; nicht alle. Prüfen Sie die Lizenz auf '
+                                                 'der Dateiseite und laden Sie nur herunter, was Sie nutzen '
+                                                 'dürfen.'],
+                                                ['Was diese Seite nicht tut',
+                                                 'Sie lädt nicht eine ganze Kategorie oder eine Wikipedia-Galerie '
+                                                 'mit einem Link herunter. Kopieren Sie jede Datei. '
+                                                 'Fehlgeschlagene Zeilen stehen in failures.txt.',
+                                                 'Siehe auch: <a '
+                                                 'href="/how-to/wikimedia/">Wikimedia-Sammelanleitung</a>, <a '
+                                                 'href="/imgur-downloader/">Imgur</a>, <a '
+                                                 'href="/flickr-downloader/">Flickr</a>.']],
+                                   'faq': [('Werden alte Überarbeitungen heruntergeladen?',
+                                            'Nein. Nur die aktuelle Datei dieser Seite wird gespeichert.'),
+                                           ('Kann ich eine Commons-Kategorie einfügen?',
+                                            'Nein. Kopieren Sie die Seite jeder gewünschten Datei.'),
+                                           ('Dürfen alle Dateien weiterverwendet werden?',
+                                            'Nein. Lesen Sie die Lizenz auf der Dateiseite, bevor Sie die Datei '
+                                            'nutzen.'),
+                                           ('Kann ich Wikimedia mit YouTube mischen?',
+                                            'Ja. Bis zu 33 Links in einer ZIP-Datei.')],
+                                   'tool': True}},
+ 'it': {'/pinterest-downloader/': {'title': 'Scaricare Pinterest: pin, foto e video',
+                                   'desc': 'Scarica pin pubblici di Pinterest in blocco: foto, caroselli e video. '
+                                           'Fino a 33 link e uno ZIP, senza accedere.',
+                                   'h1': 'Downloader di Pinterest per <span class="m">molti pin alla volta</span>',
+                                   'lead': 'Incolla link di pin pubblici di Pinterest — foto, caroselli o video — '
+                                           'fino a 33, e salva uno ZIP. Puoi mescolarli con altre reti nella '
+                                           'stessa lista.',
+                                   'crumb': 'Downloader di Pinterest',
+                                   'howto': [('Copia il link del pin',
+                                              'Apri il pin pubblico e copia l’indirizzo del pin, non una bacheca '
+                                              'né un profilo.'),
+                                             ('Aggiungi fino a 33 link',
+                                              'I pin possono stare nello stesso lotto di YouTube o Instagram.'),
+                                             ('Scarica lo ZIP',
+                                              'Lascia Auto per salvare la foto, il carosello o il video MP4.')],
+                                   'sections': [['Pin, non un’intera bacheca',
+                                                 'Questa pagina salva pin pubblici. Ogni pin diventa un file (o '
+                                                 'più file, se è un carosello). Un link di bacheca, profilo o '
+                                                 'ricerca non scarica tutti i pin: copia ogni pin che vuoi.',
+                                                 'La casella in alto è lo stesso strumento collettivo della <a '
+                                                 'href="/">home</a>. In Auto una foto resta un’immagine, un video '
+                                                 'diventa MP4 e un carosello un file per diapositiva. Audio (MP3) '
+                                                 'tiene solo il suono di un pin video a 192 kbps e salta le foto.'],
+                                                ['Cosa questa pagina non fa',
+                                                 'Non accede a Pinterest. I pin segreti o visibili solo dopo '
+                                                 'l’accesso non si possono salvare. Se un pin non è disponibile, '
+                                                 'la riga mostra il motivo e va in failures.txt; il resto del '
+                                                 'lotto continua.',
+                                                 'Vedi anche: <a href="/pinterest-video-downloader/">video di '
+                                                 'Pinterest</a>, <a href="/how-to/pinterest/">guida collettiva '
+                                                 'Pinterest</a>, <a href="/mp3-downloader/">MP3</a>.']],
+                                   'faq': [('Posso incollare una bacheca e ottenere tutti i pin?',
+                                            'No. Copia ogni pin pubblico. Una bacheca non è un elenco di file.'),
+                                           ('Vengono salvate anche le foto?',
+                                            'Sì, se lasci Auto. La modalità MP3 salta le immagini.'),
+                                           ('Serve un account Pinterest?',
+                                            'No. Si salvano solo i pin pubblici che si aprono senza accedere.'),
+                                           ('Posso mescolare Pinterest e YouTube?',
+                                            'Sì. Fino a 33 link nella pagina gratuita, in un solo ZIP.')],
+                                   'tool': True},
+        '/reddit-downloader/': {'title': 'Scaricare Reddit: video pubblici e gallerie',
+                                'desc': 'Scarica video e immagini pubblici di Reddit in blocco. Incolla fino a 33 '
+                                        'link e salva uno ZIP, senza accedere.',
+                                'h1': 'Downloader di Reddit per <span class="m">video e gallerie</span>',
+                                'lead': 'Salva i video pubblici di Reddit come MP4 e le diapositive di una '
+                                        'galleria come foto. Incolla fino a 33 link e scarica uno ZIP.',
+                                'crumb': 'Downloader di Reddit',
+                                'howto': [('Copia il link pubblico',
+                                           'Usa un link reddit.com, redd.it o v.redd.it che si apre senza '
+                                           'accedere.'),
+                                          ('Incolla l’elenco', 'Fino a 33 link, mescolati con altri siti se vuoi.'),
+                                          ('Scarica lo ZIP', 'Auto salva MP4 e le foto della galleria.')],
+                                'sections': [['Video e gallerie, non i post di testo',
+                                              'Un video pubblico viene salvato come MP4. Una galleria viene '
+                                              'salvata diapositiva per diapositiva, nello stesso ordine. Un post '
+                                              'solo di testo non ha file e risulta un errore. I cross-post possono '
+                                              'funzionare se il file originale è pubblico.',
+                                              'Non serve un account. I post che Reddit nasconde fino all’accesso, '
+                                              'incluso molto contenuto contrassegnato come NSFW, non si possono '
+                                              'salvare qui.'],
+                                             ['Cosa questa pagina non fa',
+                                              'Non accede. Non salva i commenti né un intero subreddit. Se una '
+                                              'riga fallisce, il motivo compare e va in failures.txt; le altre '
+                                              'righe finiscono.',
+                                              'Vedi anche: <a href="/reddit-image-downloader/">immagini di '
+                                              'Reddit</a>, <a href="/how-to/reddit/">guida collettiva Reddit</a>, '
+                                              '<a href="/imgur-downloader/">Imgur</a>.']],
+                                'faq': [('Le diapositive di una galleria vengono salvate?',
+                                         'Sì. Ogni diapositiva pubblica diventa un file proprio, in ordine.'),
+                                        ('Che succede a un post solo di testo?',
+                                         'Quella riga non produce un file e finisce in failures.txt. Il resto '
+                                         'continua.'),
+                                        ('Serve un account Reddit?',
+                                         'No. Si salvano solo i post che si aprono senza accedere.'),
+                                        ('Posso mescolare Reddit e YouTube?',
+                                         'Sì. Fino a 33 link nella pagina gratuita, in uno ZIP.')],
+                                'tool': True},
+        '/vimeo-downloader/': {'title': 'Scaricare Vimeo: video pubblici in MP4',
+                               'desc': 'Scarica video pubblici di Vimeo in blocco, in MP4 o MP3. Fino a 33 link e '
+                                       'uno ZIP. Senza password e senza accesso.',
+                               'h1': 'Downloader di Vimeo per <span class="m">video pubblici</span>',
+                               'lead': 'Incolla link pubblici di Vimeo, fino a 33, e salva ogni video come MP4 o '
+                                       'solo l’audio come MP3 a 192 kbps, in uno ZIP.',
+                               'crumb': 'Downloader di Vimeo',
+                               'howto': [('Copia il link Vimeo',
+                                          'Apri il video pubblico e copia l’indirizzo vimeo.com. Le pagine con '
+                                          'password non funzionano.'),
+                                         ('Aggiungi fino a 33 link', 'Puoi mescolarli con YouTube o altre reti.'),
+                                         ('Scarica lo ZIP',
+                                          'Auto o Video (MP4) tiene l’immagine. Audio (MP3) tiene il suono a 192 '
+                                          'kbps.')],
+                               'sections': [['Solo video pubblici',
+                                             'Questa pagina non accede a Vimeo e non inserisce password. Un video '
+                                             'privato, protetto da password o visibile solo dopo l’accesso viene '
+                                             'saltato, con il motivo su quella riga.',
+                                             'Nella pagina gratuita il video arriva a 720p e circa 10 minuti. '
+                                             'Premium consente 1080p e circa 60 minuti quando esiste un file '
+                                             'pubblico di quelle dimensioni.'],
+                                            ['Cosa questa pagina non fa',
+                                             'Non scarica un intero canale o una cartella Vimeo con un solo link: '
+                                             'copia ogni video. Se una riga fallisce, va in failures.txt e il '
+                                             'resto del lotto continua.',
+                                             'Vedi anche: <a href="/vimeo-to-mp3/">Vimeo in MP3</a>, <a '
+                                             'href="/how-to/vimeo/">guida collettiva Vimeo</a>, <a '
+                                             'href="/mp3-downloader/">MP3</a>.']],
+                               'faq': [('I video con password funzionano?',
+                                        'No. Il sito non inserisce mai una password e non accede.'),
+                                       ('Posso salvare solo l’audio?',
+                                        'Sì. Scegli Audio (MP3); il bitrate è 192 kbps.'),
+                                       ('Posso mescolare Vimeo e YouTube?', 'Sì. Fino a 33 link in uno ZIP.'),
+                                       ('Si scarica un intero canale?',
+                                        'No. Incolla il link di ogni video pubblico.')],
+                               'tool': True},
+        '/dailymotion-downloader/': {'title': 'Scaricare Dailymotion: video pubblici in MP4',
+                                     'desc': 'Scarica video pubblici di Dailymotion in blocco. Fino a 33 link e '
+                                             'uno ZIP. Senza accesso; la qualità pubblica è spesso 288p.',
+                                     'h1': 'Downloader di Dailymotion per <span class="m">video pubblici</span>',
+                                     'lead': 'Incolla link pubblici di Dailymotion e salva MP4 o MP3 in uno ZIP. '
+                                             'Senza accedere, la qualità offerta da Dailymotion è spesso 288p.',
+                                     'crumb': 'Downloader di Dailymotion',
+                                     'howto': [('Copia il link pubblico',
+                                                'Apri il video su Dailymotion e copia l’indirizzo della pagina del '
+                                                'video.'),
+                                               ('Incolla fino a 33 link',
+                                                'Puoi mescolarli con altre reti nello stesso lotto.'),
+                                               ('Scarica lo ZIP',
+                                                'Auto o MP4 salva il video. MP3 salva l’audio a 192 kbps.')],
+                                     'sections': [['Una nota onesta sulla qualità',
+                                                   'Senza accedere, Dailymotion spesso offre solo un file pubblico '
+                                                   'di circa 288p. Questa pagina non inventa un’immagine più '
+                                                   'nitida. Premium alza il tetto a 1080p, ma non crea una qualità '
+                                                   'che Dailymotion non fornisce al pubblico.',
+                                                   'Se esiste un file pubblico più nitido, verrà usato fino al '
+                                                   'tetto del tuo piano (720p nella pagina gratuita). Un video '
+                                                   'privato o cancellato fallisce solo su quella riga.'],
+                                                  ['Cosa questa pagina non fa',
+                                                   'Non accede a Dailymotion. Non scarica un intero canale con un '
+                                                   'solo link. Le righe non riuscite vanno in failures.txt; il '
+                                                   'resto termina.',
+                                                   'Vedi anche: <a href="/how-to/dailymotion/">guida collettiva '
+                                                   'Dailymotion</a>, <a href="/vimeo-downloader/">Vimeo</a>, <a '
+                                                   'href="/mp3-downloader/">MP3</a>.']],
+                                     'faq': [('Perché il video è a 288p?',
+                                              'Dailymotion spesso offre solo quella qualità pubblica senza '
+                                              'accesso. Questa pagina non inventa una risoluzione più alta. '
+                                              'Premium non la inventa nemmeno.'),
+                                             ('Serve un account?',
+                                              'No. Si salvano solo i video che si aprono senza accedere.'),
+                                             ('Posso mescolare Dailymotion e YouTube?',
+                                              'Sì. Fino a 33 link in uno ZIP.'),
+                                             ('Si scarica un intero canale?', 'No. Copia ogni video che vuoi.')],
+                                     'tool': True},
+        '/imgur-downloader/': {'title': 'Scaricare Imgur: immagini e album pubblici',
+                               'desc': 'Scarica immagini, album e video pubblici di Imgur in blocco. Fino a 33 '
+                                       'link e uno ZIP, senza accedere.',
+                               'h1': 'Downloader di Imgur per <span class="m">molti file pubblici</span>',
+                               'lead': 'Incolla link pubblici di Imgur — un’immagine, un album o un video — fino a '
+                                       '33, e salva uno ZIP. Puoi mescolarli con altre reti.',
+                               'crumb': 'Downloader di Imgur',
+                               'howto': [('Copia il link Imgur',
+                                          'Apri l’immagine, l’album o il video e copia l’indirizzo, oppure usa '
+                                          'Condividi se compare.'),
+                                         ('Aggiungi fino a 33 link',
+                                          'I link Imgur possono stare insieme a YouTube o Instagram.'),
+                                         ('Scarica lo ZIP',
+                                          'Auto salva le foto come foto. Un album diventa un file per immagine.')],
+                               'sections': [['Album, immagini e video',
+                                             'Un album pubblico viene salvato come un file per immagine, in '
+                                             'ordine. Un video pubblico di Imgur viene salvato come MP4. Auto è la '
+                                             'scelta giusta se l’elenco mescola foto e video; MP3 salta le '
+                                             'immagini.',
+                                             'Se Imgur limita il ritmo delle richieste, quella riga mostra il '
+                                             'motivo. Aspetta qualche minuto e riprova quel link. Il resto del '
+                                             'lotto può terminare.'],
+                                            ['Cosa questa pagina non fa',
+                                             'Non accede a Imgur. Le immagini private o non pubblicate vengono '
+                                             'saltate. Scarica solo file che hai creato o che hai il diritto di '
+                                             'conservare.',
+                                             'Vedi anche: <a href="/flickr-downloader/">Flickr</a>, <a '
+                                             'href="/wikimedia-downloader/">Wikimedia</a>, <a '
+                                             'href="/how-to/imgur/">guida collettiva Imgur</a>.']],
+                               'faq': [('Un album diventa un solo file?',
+                                        'No. Ogni immagine di un album pubblico viene salvata a parte, in ordine, '
+                                        'nello ZIP.'),
+                                       ('Serve un account Imgur?',
+                                        'No. Si salvano solo le pagine pubbliche che si aprono senza accedere.'),
+                                       ('E se Imgur blocca il download?',
+                                        'Quella riga mostra il motivo e va in failures.txt. Aspetta qualche minuto '
+                                        'e riprova quel link.'),
+                                       ('Posso mescolare Imgur e YouTube?',
+                                        'Sì. Fino a 33 link nella pagina gratuita, in uno ZIP.')],
+                               'tool': True},
+        '/flickr-downloader/': {'title': 'Scaricare Flickr: foto pubbliche in blocco',
+                                'desc': 'Scarica foto pubbliche di Flickr in blocco. Incolla fino a 33 link di '
+                                        'foto e salva uno ZIP, da solo o mescolato con altre reti.',
+                                'h1': 'Downloader di Flickr per <span class="m">molte foto pubbliche</span>',
+                                'lead': 'Incolla link pubblici di foto Flickr, fino a 33, e salva le immagini in '
+                                        'uno ZIP. Funzionano anche i link brevi flic.kr.',
+                                'crumb': 'Downloader di Flickr',
+                                'howto': [('Copia il link della foto',
+                                           'Apri la pagina della foto e copia l’indirizzo, compresi i link brevi '
+                                           'flic.kr.'),
+                                          ('Aggiungi fino a 33 link',
+                                           'Puoi mescolarli con altre reti nello stesso lotto.'),
+                                          ('Scarica lo ZIP',
+                                           'Ogni foto pubblica viene salvata come immagine. Auto è la scelta '
+                                           'giusta.')],
+                                'sections': [['Foto pubbliche, uno ZIP',
+                                              'Questa pagina salva la foto di ogni link pubblico che incolli. Un '
+                                              'link di album o di profilo non scarica automaticamente tutte le '
+                                              'foto: copia ogni foto che vuoi, fino a 33 nella pagina gratuita.',
+                                              'Il sito non accede a Flickr. Le foto private o visibili solo dopo '
+                                              'l’accesso vengono saltate.'],
+                                             ['Cosa questa pagina non fa',
+                                              'Non ignora le licenze: scarica solo ciò che hai creato o che hai il '
+                                              'diritto di conservare. Se una riga fallisce, il motivo va in '
+                                              'failures.txt e il resto continua.',
+                                              'Vedi anche: <a href="/imgur-downloader/">Imgur</a>, <a '
+                                              'href="/wikimedia-downloader/">Wikimedia</a>, <a '
+                                              'href="/how-to/flickr/">guida collettiva Flickr</a>.']],
+                                'faq': [('I link flic.kr funzionano?',
+                                         'Sì. I link brevi e le pagine complete di una foto pubblica sono '
+                                         'accettati.'),
+                                        ('Un album intero si scarica con un link?',
+                                         'No. Copia ogni foto che vuoi.'),
+                                        ('Serve un account Flickr?',
+                                         'No. Si salvano solo le foto pubbliche che si aprono senza accedere.'),
+                                        ('Posso mescolare Flickr e YouTube?', 'Sì. Fino a 33 link in uno ZIP.')],
+                                'tool': True},
+        '/wikimedia-downloader/': {'title': 'Scaricare Wikimedia: il file attuale in blocco',
+                                   'desc': 'Scarica file pubblici attuali di Wikimedia Commons o Wikipedia. Fino a '
+                                           '33 link e uno ZIP; le revisioni vecchie non sono incluse.',
+                                   'h1': 'Downloader di Wikimedia per <span class="m">il file attuale</span>',
+                                   'lead': 'Incolla link alla pagina di un file pubblico di Wikimedia Commons o '
+                                           'Wikipedia e salva la versione attuale, non le revisioni vecchie, in '
+                                           'uno ZIP.',
+                                   'crumb': 'Downloader di Wikimedia',
+                                   'howto': [('Copia la pagina del file',
+                                              'Usa l’indirizzo della pagina attuale del file, non un link a una '
+                                              'revisione vecchia.'),
+                                             ('Aggiungi fino a 33 link',
+                                              'Puoi mescolarli con altre reti nello stesso lotto.'),
+                                             ('Scarica lo ZIP',
+                                              'Viene salvato il file attuale. Auto mantiene immagini e video.')],
+                                   'sections': [['Solo la versione attuale',
+                                                 'Questa pagina salva il file mostrato ora nella pagina del file, '
+                                                 'non una revisione vecchia. Se il link punta a una versione '
+                                                 'storica, viene saltata oppure si salva solo il file attuale, non '
+                                                 'tutta la cronologia.',
+                                                 'Molti file di Commons hanno una licenza che ne consente il '
+                                                 'riutilizzo; non tutti. Controlla la licenza nella pagina del '
+                                                 'file e scarica solo ciò che hai il diritto di usare.'],
+                                                ['Cosa questa pagina non fa',
+                                                 'Non scarica un’intera categoria o una galleria di Wikipedia con '
+                                                 'un solo link. Copia ogni file. Le righe non riuscite vanno in '
+                                                 'failures.txt.',
+                                                 'Vedi anche: <a href="/how-to/wikimedia/">guida collettiva '
+                                                 'Wikimedia</a>, <a href="/imgur-downloader/">Imgur</a>, <a '
+                                                 'href="/flickr-downloader/">Flickr</a>.']],
+                                   'faq': [('Vengono scaricate le revisioni vecchie?',
+                                            'No. Viene salvato solo il file attuale di quella pagina.'),
+                                           ('Posso incollare una categoria di Commons?',
+                                            'No. Copia la pagina di ogni file che vuoi.'),
+                                           ('Tutti i file si possono riutilizzare?',
+                                            'No. Leggi la licenza nella pagina del file prima di usare il file.'),
+                                           ('Posso mescolare Wikimedia e YouTube?',
+                                            'Sì. Fino a 33 link in uno ZIP.')],
+                                   'tool': True}},
+ 'id': {'/pinterest-downloader/': {'title': 'Unduh Pinterest: pin, foto, dan video',
+                                   'desc': 'Unduh pin Pinterest publik sekaligus: foto, karousel, dan video. '
+                                           'Hingga 33 tautan dan satu ZIP, tanpa masuk akun.',
+                                   'h1': 'Pengunduh Pinterest untuk <span class="m">banyak pin sekaligus</span>',
+                                   'lead': 'Tempel tautan pin Pinterest publik — foto, karousel, atau video — '
+                                           'hingga 33, lalu simpan satu ZIP. Anda bisa mencampurnya dengan '
+                                           'jaringan lain dalam daftar yang sama.',
+                                   'crumb': 'Pengunduh Pinterest',
+                                   'howto': [('Salin tautan pin',
+                                              'Buka pin publik dan salin alamat pin, bukan papan atau profil.'),
+                                             ('Tambahkan hingga 33 tautan',
+                                              'Pin dapat berada dalam batch yang sama dengan YouTube atau '
+                                              'Instagram.'),
+                                             ('Unduh ZIP',
+                                              'Biarkan Auto untuk menyimpan foto, karousel, atau video MP4.')],
+                                   'sections': [['Pin, bukan seluruh papan',
+                                                 'Halaman ini menyimpan pin publik. Setiap pin menjadi satu berkas '
+                                                 '(atau beberapa, jika karousel). Tautan papan, profil, atau '
+                                                 'pencarian tidak mengunduh semua pin: salin setiap pin yang Anda '
+                                                 'inginkan.',
+                                                 'Kotak di atas adalah alat unduhan massal yang sama seperti di <a '
+                                                 'href="/">beranda</a>. Pada Auto, foto tetap gambar, video '
+                                                 'menjadi MP4, dan karousel menjadi satu berkas per slide. Audio '
+                                                 '(MP3) hanya menyimpan suara pin video pada 192 kbps dan melewati '
+                                                 'foto.'],
+                                                ['Yang tidak dilakukan halaman ini',
+                                                 'Halaman ini tidak masuk ke Pinterest. Pin rahasia atau yang '
+                                                 'hanya terlihat setelah masuk tidak dapat disimpan. Jika sebuah '
+                                                 'pin tidak tersedia, baris itu menampilkan alasan dan masuk ke '
+                                                 'failures.txt; sisa batch tetap berjalan.',
+                                                 'Lihat juga: <a href="/pinterest-video-downloader/">video '
+                                                 'Pinterest</a>, <a href="/how-to/pinterest/">panduan massal '
+                                                 'Pinterest</a>, <a href="/mp3-downloader/">MP3</a>.']],
+                                   'faq': [('Bisakah saya menempel tautan papan dan mendapat semua pin?',
+                                            'Tidak. Salin setiap pin publik. Papan bukan daftar berkas.'),
+                                           ('Apakah foto juga disimpan?',
+                                            'Ya, jika Auto dibiarkan. Mode MP3 melewati gambar.'),
+                                           ('Perlukah akun Pinterest?',
+                                            'Tidak. Hanya pin publik yang terbuka tanpa masuk yang dapat '
+                                            'disimpan.'),
+                                           ('Bisakah saya mencampur Pinterest dengan YouTube?',
+                                            'Ya. Hingga 33 tautan di halaman gratis, dalam satu ZIP.')],
+                                   'tool': True},
+        '/reddit-downloader/': {'title': 'Unduh Reddit: video publik dan galeri',
+                                'desc': 'Unduh video dan gambar Reddit publik sekaligus. Tempel hingga 33 tautan '
+                                        'dan simpan satu ZIP, tanpa masuk akun.',
+                                'h1': 'Pengunduh Reddit untuk <span class="m">video dan galeri</span>',
+                                'lead': 'Simpan video Reddit publik sebagai MP4 dan slide galeri sebagai foto. '
+                                        'Tempel hingga 33 tautan dan unduh satu ZIP.',
+                                'crumb': 'Pengunduh Reddit',
+                                'howto': [('Salin tautan publik',
+                                           'Gunakan tautan reddit.com, redd.it, atau v.redd.it yang terbuka tanpa '
+                                           'masuk.'),
+                                          ('Tempel daftar',
+                                           'Hingga 33 tautan, dicampur dengan situs lain jika ingin.'),
+                                          ('Unduh ZIP', 'Auto menyimpan MP4 dan foto galeri.')],
+                                'sections': [['Video dan galeri, bukan pos teks',
+                                              'Video publik disimpan sebagai MP4. Galeri disimpan slide demi '
+                                              'slide, dalam urutan yang sama. Pos hanya teks tidak punya berkas '
+                                              'dan dicatat sebagai gagal. Cross-post dapat berhasil jika berkas '
+                                              'aslinya publik.',
+                                              'Tidak perlu akun. Pos yang disembunyikan Reddit sampai Anda masuk, '
+                                              'termasuk banyak konten bertanda NSFW, tidak dapat disimpan di '
+                                              'sini.'],
+                                             ['Yang tidak dilakukan halaman ini',
+                                              'Halaman ini tidak masuk akun. Tidak menyimpan komentar atau seluruh '
+                                              'subreddit. Jika satu baris gagal, alasannya muncul dan masuk ke '
+                                              'failures.txt; baris lain tetap selesai.',
+                                              'Lihat juga: <a href="/reddit-image-downloader/">gambar Reddit</a>, '
+                                              '<a href="/how-to/reddit/">panduan massal Reddit</a>, <a '
+                                              'href="/imgur-downloader/">Imgur</a>.']],
+                                'faq': [('Apakah slide galeri disimpan?',
+                                         'Ya. Setiap slide publik menjadi berkas sendiri, sesuai urutan.'),
+                                        ('Bagaimana dengan pos hanya teks?',
+                                         'Baris itu tidak menghasilkan berkas dan masuk ke failures.txt. Sisanya '
+                                         'tetap berjalan.'),
+                                        ('Perlukah akun Reddit?',
+                                         'Tidak. Hanya pos yang terbuka tanpa masuk yang dapat disimpan.'),
+                                        ('Bisakah saya mencampur Reddit dengan YouTube?',
+                                         'Ya. Hingga 33 tautan di halaman gratis, dalam satu ZIP.')],
+                                'tool': True},
+        '/vimeo-downloader/': {'title': 'Unduh Vimeo: video publik menjadi MP4',
+                               'desc': 'Unduh video Vimeo publik sekaligus, sebagai MP4 atau MP3. Hingga 33 tautan '
+                                       'dan satu ZIP. Tanpa kata sandi dan tanpa masuk.',
+                               'h1': 'Pengunduh Vimeo untuk <span class="m">video publik</span>',
+                               'lead': 'Tempel tautan Vimeo publik, hingga 33, dan simpan setiap video sebagai MP4 '
+                                       'atau hanya suaranya sebagai MP3 192 kbps, dalam satu ZIP.',
+                               'crumb': 'Pengunduh Vimeo',
+                               'howto': [('Salin tautan Vimeo',
+                                          'Buka video publik dan salin alamat vimeo.com. Halaman berkata sandi '
+                                          'tidak berfungsi.'),
+                                         ('Tambahkan hingga 33 tautan',
+                                          'Anda dapat mencampurnya dengan YouTube atau jaringan lain.'),
+                                         ('Unduh ZIP',
+                                          'Auto atau Video (MP4) menyimpan gambar. Audio (MP3) menyimpan suara '
+                                          'pada 192 kbps.')],
+                               'sections': [['Hanya video publik',
+                                             'Halaman ini tidak masuk ke Vimeo dan tidak mengetik kata sandi. '
+                                             'Video pribadi, berkata sandi, atau yang hanya terbuka setelah masuk '
+                                             'dilewati, dengan alasan pada baris itu.',
+                                             'Di halaman gratis, video hingga 720p dan sekitar 10 menit. Premium '
+                                             'mengizinkan 1080p dan sekitar 60 menit jika ada berkas publik '
+                                             'sebesar itu.'],
+                                            ['Yang tidak dilakukan halaman ini',
+                                             'Tidak mengunduh seluruh saluran atau folder Vimeo dengan satu '
+                                             'tautan: salin setiap video. Jika satu baris gagal, masuk ke '
+                                             'failures.txt dan sisa batch tetap berjalan.',
+                                             'Lihat juga: <a href="/vimeo-to-mp3/">Vimeo ke MP3</a>, <a '
+                                             'href="/how-to/vimeo/">panduan massal Vimeo</a>, <a '
+                                             'href="/mp3-downloader/">MP3</a>.']],
+                               'faq': [('Apakah video berkata sandi berfungsi?',
+                                        'Tidak. Situs ini tidak pernah mengetik kata sandi dan tidak masuk akun.'),
+                                       ('Bisakah saya hanya menyimpan suara?',
+                                        'Ya. Pilih Audio (MP3); bitrate-nya 192 kbps.'),
+                                       ('Bisakah saya mencampur Vimeo dan YouTube?',
+                                        'Ya. Hingga 33 tautan dalam satu ZIP.'),
+                                       ('Apakah seluruh saluran diunduh?',
+                                        'Tidak. Tempel tautan setiap video publik.')],
+                               'tool': True},
+        '/dailymotion-downloader/': {'title': 'Unduh Dailymotion: video publik sebagai MP4',
+                                     'desc': 'Unduh video Dailymotion publik sekaligus. Hingga 33 tautan dan satu '
+                                             'ZIP. Tanpa masuk; kualitas publik sering 288p.',
+                                     'h1': 'Pengunduh Dailymotion untuk <span class="m">video publik</span>',
+                                     'lead': 'Tempel tautan Dailymotion publik dan simpan MP4 atau MP3 dalam satu '
+                                             'ZIP. Tanpa masuk, kualitas yang disediakan Dailymotion sering 288p.',
+                                     'crumb': 'Pengunduh Dailymotion',
+                                     'howto': [('Salin tautan publik',
+                                                'Buka video di Dailymotion dan salin alamat halaman video.'),
+                                               ('Tempel hingga 33 tautan',
+                                                'Anda dapat mencampurnya dengan jaringan lain dalam batch yang '
+                                                'sama.'),
+                                               ('Unduh ZIP',
+                                                'Auto atau MP4 menyimpan video. MP3 menyimpan suara pada 192 '
+                                                'kbps.')],
+                                     'sections': [['Catatan jujur tentang kualitas',
+                                                   'Tanpa masuk, Dailymotion sering hanya menyediakan berkas '
+                                                   'publik sekitar 288p. Halaman ini tidak membuat gambar yang '
+                                                   'lebih tajam. Premium menaikkan batas hingga 1080p, tetapi '
+                                                   'tidak menciptakan kualitas yang tidak disajikan Dailymotion ke '
+                                                   'publik.',
+                                                   'Jika ada berkas publik yang lebih tajam, itu akan dipakai '
+                                                   'hingga batas paket Anda (720p di halaman gratis). Video '
+                                                   'pribadi atau yang dihapus gagal hanya pada baris itu.'],
+                                                  ['Yang tidak dilakukan halaman ini',
+                                                   'Tidak masuk ke Dailymotion. Tidak mengunduh seluruh saluran '
+                                                   'dengan satu tautan. Baris yang gagal masuk ke failures.txt; '
+                                                   'sisanya selesai.',
+                                                   'Lihat juga: <a href="/how-to/dailymotion/">panduan massal '
+                                                   'Dailymotion</a>, <a href="/vimeo-downloader/">Vimeo</a>, <a '
+                                                   'href="/mp3-downloader/">MP3</a>.']],
+                                     'faq': [('Mengapa videonya 288p?',
+                                              'Dailymotion sering hanya menawarkan kualitas publik itu tanpa '
+                                              'masuk. Halaman ini tidak membuat resolusi yang lebih tinggi. '
+                                              'Premium juga tidak membuatnya.'),
+                                             ('Perlukah akun?',
+                                              'Tidak. Hanya video yang terbuka tanpa masuk yang dapat disimpan.'),
+                                             ('Bisakah saya mencampur Dailymotion dengan YouTube?',
+                                              'Ya. Hingga 33 tautan dalam satu ZIP.'),
+                                             ('Apakah seluruh saluran diunduh?',
+                                              'Tidak. Salin setiap video yang Anda inginkan.')],
+                                     'tool': True},
+        '/imgur-downloader/': {'title': 'Unduh Imgur: gambar dan album publik',
+                               'desc': 'Unduh gambar, album, dan video Imgur publik sekaligus. Hingga 33 tautan '
+                                       'dan satu ZIP, tanpa masuk akun.',
+                               'h1': 'Pengunduh Imgur untuk <span class="m">banyak berkas publik</span>',
+                               'lead': 'Tempel tautan Imgur publik — satu gambar, album, atau video — hingga 33, '
+                                       'lalu simpan satu ZIP. Anda dapat mencampurnya dengan jaringan lain.',
+                               'crumb': 'Pengunduh Imgur',
+                               'howto': [('Salin tautan Imgur',
+                                          'Buka gambar, album, atau video dan salin alamatnya, atau gunakan '
+                                          'Bagikan jika muncul.'),
+                                         ('Tambahkan hingga 33 tautan',
+                                          'Tautan Imgur dapat berada bersama YouTube atau Instagram.'),
+                                         ('Unduh ZIP',
+                                          'Auto menyimpan foto sebagai foto. Album menjadi satu berkas per '
+                                          'gambar.')],
+                               'sections': [['Album, gambar, dan video',
+                                             'Album publik disimpan sebagai satu berkas per gambar, berurutan. '
+                                             'Video Imgur publik disimpan sebagai MP4. Auto tepat jika daftar '
+                                             'mencampur foto dan video; MP3 melewati gambar.',
+                                             'Jika Imgur membatasi laju permintaan, baris itu menampilkan alasan. '
+                                             'Tunggu beberapa menit dan coba lagi tautan itu. Sisa batch dapat '
+                                             'selesai.'],
+                                            ['Yang tidak dilakukan halaman ini',
+                                             'Tidak masuk ke Imgur. Gambar pribadi atau yang belum diterbitkan '
+                                             'dilewati. Unduh hanya berkas yang Anda buat atau yang berhak Anda '
+                                             'simpan.',
+                                             'Lihat juga: <a href="/flickr-downloader/">Flickr</a>, <a '
+                                             'href="/wikimedia-downloader/">Wikimedia</a>, <a '
+                                             'href="/how-to/imgur/">panduan massal Imgur</a>.']],
+                               'faq': [('Apakah album menjadi satu berkas?',
+                                        'Tidak. Setiap gambar album publik disimpan terpisah, berurutan, di dalam '
+                                        'ZIP.'),
+                                       ('Perlukah akun Imgur?',
+                                        'Tidak. Hanya halaman publik yang terbuka tanpa masuk yang dapat '
+                                        'disimpan.'),
+                                       ('Bagaimana jika Imgur memblokir unduhan?',
+                                        'Baris itu menampilkan alasan dan masuk ke failures.txt. Tunggu beberapa '
+                                        'menit dan coba lagi tautan itu.'),
+                                       ('Bisakah saya mencampur Imgur dengan YouTube?',
+                                        'Ya. Hingga 33 tautan di halaman gratis, dalam satu ZIP.')],
+                               'tool': True},
+        '/flickr-downloader/': {'title': 'Unduh Flickr: foto publik sekaligus',
+                                'desc': 'Unduh foto Flickr publik sekaligus. Tempel hingga 33 tautan foto dan '
+                                        'simpan satu ZIP, sendiri atau dicampur dengan jaringan lain.',
+                                'h1': 'Pengunduh Flickr untuk <span class="m">banyak foto publik</span>',
+                                'lead': 'Tempel tautan foto Flickr publik, hingga 33, dan simpan gambarnya dalam '
+                                        'satu ZIP. Tautan pendek flic.kr juga berfungsi.',
+                                'crumb': 'Pengunduh Flickr',
+                                'howto': [('Salin tautan foto',
+                                           'Buka halaman foto dan salin alamatnya, termasuk tautan pendek '
+                                           'flic.kr.'),
+                                          ('Tambahkan hingga 33 tautan',
+                                           'Anda dapat mencampurnya dengan jaringan lain dalam batch yang sama.'),
+                                          ('Unduh ZIP',
+                                           'Setiap foto publik disimpan sebagai gambar. Auto adalah pilihan yang '
+                                           'tepat.')],
+                                'sections': [['Foto publik, satu ZIP',
+                                              'Halaman ini menyimpan foto dari setiap tautan publik yang Anda '
+                                              'tempel. Tautan album atau profil tidak mengunduh semua foto secara '
+                                              'otomatis: salin setiap foto yang Anda inginkan, hingga 33 di '
+                                              'halaman gratis.',
+                                              'Situs ini tidak masuk ke Flickr. Foto pribadi atau yang hanya '
+                                              'terlihat setelah masuk dilewati.'],
+                                             ['Yang tidak dilakukan halaman ini',
+                                              'Tidak mengabaikan lisensi: unduh hanya yang Anda buat atau yang '
+                                              'berhak Anda simpan. Jika satu baris gagal, alasannya masuk ke '
+                                              'failures.txt dan sisanya tetap berjalan.',
+                                              'Lihat juga: <a href="/imgur-downloader/">Imgur</a>, <a '
+                                              'href="/wikimedia-downloader/">Wikimedia</a>, <a '
+                                              'href="/how-to/flickr/">panduan massal Flickr</a>.']],
+                                'faq': [('Apakah tautan flic.kr berfungsi?',
+                                         'Ya. Tautan pendek dan halaman lengkap foto publik diterima.'),
+                                        ('Apakah seluruh album terunduh dengan satu tautan?',
+                                         'Tidak. Salin setiap foto yang Anda inginkan.'),
+                                        ('Perlukah akun Flickr?',
+                                         'Tidak. Hanya foto publik yang terbuka tanpa masuk yang dapat disimpan.'),
+                                        ('Bisakah saya mencampur Flickr dengan YouTube?',
+                                         'Ya. Hingga 33 tautan dalam satu ZIP.')],
+                                'tool': True},
+        '/wikimedia-downloader/': {'title': 'Unduh Wikimedia: berkas terkini sekaligus',
+                                   'desc': 'Unduh berkas publik terkini dari Wikimedia Commons atau Wikipedia. '
+                                           'Hingga 33 tautan dan satu ZIP; revisi lama tidak disertakan.',
+                                   'h1': 'Pengunduh Wikimedia untuk <span class="m">berkas terkini</span>',
+                                   'lead': 'Tempel tautan ke halaman berkas publik di Wikimedia Commons atau '
+                                           'Wikipedia dan simpan versi terkini, bukan revisi lama, dalam satu ZIP.',
+                                   'crumb': 'Pengunduh Wikimedia',
+                                   'howto': [('Salin halaman berkas',
+                                              'Gunakan alamat halaman berkas terkini, bukan tautan ke revisi '
+                                              'lama.'),
+                                             ('Tambahkan hingga 33 tautan',
+                                              'Anda dapat mencampurnya dengan jaringan lain dalam batch yang '
+                                              'sama.'),
+                                             ('Unduh ZIP',
+                                              'Berkas terkini yang disimpan. Auto menjaga gambar dan video.')],
+                                   'sections': [['Hanya versi terkini',
+                                                 'Halaman ini menyimpan berkas yang tampil sekarang di halaman '
+                                                 'berkas, bukan revisi lama. Jika tautan mengarah ke versi lama, '
+                                                 'itu dilewati atau hanya berkas terkini yang disimpan, bukan '
+                                                 'seluruh riwayat.',
+                                                 'Banyak berkas Commons memiliki lisensi yang memungkinkan '
+                                                 'penggunaan ulang; tidak semua. Periksa lisensi di halaman berkas '
+                                                 'dan unduh hanya yang berhak Anda gunakan.'],
+                                                ['Yang tidak dilakukan halaman ini',
+                                                 'Tidak mengunduh seluruh kategori atau galeri Wikipedia dengan '
+                                                 'satu tautan. Salin setiap berkas. Baris yang gagal masuk ke '
+                                                 'failures.txt.',
+                                                 'Lihat juga: <a href="/how-to/wikimedia/">panduan massal '
+                                                 'Wikimedia</a>, <a href="/imgur-downloader/">Imgur</a>, <a '
+                                                 'href="/flickr-downloader/">Flickr</a>.']],
+                                   'faq': [('Apakah revisi lama diunduh?',
+                                            'Tidak. Hanya berkas terkini halaman itu yang disimpan.'),
+                                           ('Bisakah saya menempel kategori Commons?',
+                                            'Tidak. Salin halaman setiap berkas yang Anda inginkan.'),
+                                           ('Apakah semua berkas boleh digunakan ulang?',
+                                            'Tidak. Baca lisensi di halaman berkas sebelum memakai berkas itu.'),
+                                           ('Bisakah saya mencampur Wikimedia dengan YouTube?',
+                                            'Ya. Hingga 33 tautan dalam satu ZIP.')],
+                                   'tool': True}},
+ 'tr': {'/pinterest-downloader/': {'title': 'Pinterest indirme: pinler, fotoğraflar, videolar',
+                                   'desc': 'Herkese açık Pinterest pinlerini toplu indirin: fotoğraflar, slaytlar '
+                                           've videolar. 33 bağlantıya kadar, tek ZIP, oturum açmadan.',
+                                   'h1': 'Pinterest indirici: <span class="m">birden fazla pin birden</span>',
+                                   'lead': 'Herkese açık Pinterest pinlerinin — fotoğraf, slayt veya video — '
+                                           'bağlantılarını, en fazla 33 tane, yapıştırın ve bir ZIP kaydedin. Aynı '
+                                           'listede başka ağlarla karıştırabilirsiniz.',
+                                   'crumb': 'Pinterest indirici',
+                                   'howto': [('Pin bağlantısını kopyalayın',
+                                              'Herkese açık pini açın ve pinin adresini kopyalayın, bir panoyu '
+                                              'veya profili değil.'),
+                                             ('En fazla 33 bağlantı ekleyin',
+                                              'Pinler YouTube veya Instagram ile aynı grupta olabilir.'),
+                                             ('ZIP’i indirin',
+                                              'Fotoğrafı, slaytları veya MP4 videoyu kaydetmek için Auto’yu '
+                                              'bırakın.')],
+                                   'sections': [['Pinler, tüm pano değil',
+                                                 'Bu sayfa herkese açık pinleri kaydeder. Her pin bir dosya olur '
+                                                 '(karuselse birkaç dosya). Pano, profil veya arama bağlantısı '
+                                                 'bütün pinleri indirmez: istediğiniz her pini kopyalayın.',
+                                                 'Üstteki kutu, <a href="/">ana sayfadaki</a> ile aynı toplu '
+                                                 'araçtır. Auto’da fotoğraf görüntü kalır, video MP4 olur, karusel '
+                                                 'her slayt için bir dosya olur. Ses (MP3) yalnızca bir video '
+                                                 'pininin sesini 192 kbps olarak kaydeder ve fotoğrafları atlar.'],
+                                                ['Bu sayfanın yapmadıkları',
+                                                 'Pinterest’te oturum açmaz. Gizli pinler veya yalnızca girişten '
+                                                 'sonra görünen pinler kaydedilemez. Bir pin yoksa o satır nedeni '
+                                                 'gösterir ve failures.txt’ye yazılır; grubun geri kalanı devam '
+                                                 'eder.',
+                                                 'İlgili: <a href="/pinterest-video-downloader/">Pinterest '
+                                                 'videoları</a>, <a href="/how-to/pinterest/">toplu Pinterest '
+                                                 'rehberi</a>, <a href="/mp3-downloader/">MP3</a>.']],
+                                   'faq': [('Bir pano yapıştırıp tüm pinleri alabilir miyim?',
+                                            'Hayır. Herkese açık her pini kopyalayın. Pano bir dosya listesi '
+                                            'değildir.'),
+                                           ('Fotoğraflar da kaydedilir mi?',
+                                            'Evet, Auto seçili kalırsa. MP3 kipi görüntüleri atlar.'),
+                                           ('Pinterest hesabı gerekir mi?',
+                                            'Hayır. Yalnızca oturum açmadan açılan herkese açık pinler '
+                                            'kaydedilir.'),
+                                           ('Pinterest’i YouTube ile karıştırabilir miyim?',
+                                            'Evet. Ücretsiz sayfada en fazla 33 bağlantı, tek ZIP’te.')],
+                                   'tool': True},
+        '/reddit-downloader/': {'title': 'Reddit indirme: herkese açık videolar ve galeriler',
+                                'desc': 'Herkese açık Reddit videolarını ve görsellerini toplu indirin. En fazla '
+                                        '33 bağlantı yapıştırın ve bir ZIP kaydedin, oturum açmadan.',
+                                'h1': 'Reddit indirici: <span class="m">videolar ve galeriler</span>',
+                                'lead': 'Herkese açık Reddit videolarını MP4, galeri slaytlarını fotoğraf olarak '
+                                        'kaydedin. En fazla 33 bağlantı yapıştırın ve bir ZIP indirin.',
+                                'crumb': 'Reddit indirici',
+                                'howto': [('Herkese açık bağlantıyı kopyalayın',
+                                           'Oturum açmadan açılan reddit.com, redd.it veya v.redd.it bağlantısı '
+                                           'kullanın.'),
+                                          ('Listeyi yapıştırın',
+                                           'En fazla 33 bağlantı, isterseniz başka sitelerle karışık.'),
+                                          ('ZIP’i indirin', 'Auto MP4 ve galeri fotoğraflarını kaydeder.')],
+                                'sections': [['Videolar ve galeriler, metin gönderileri değil',
+                                              'Herkese açık bir video MP4 olarak kaydedilir. Galeri, aynı sırada '
+                                              'slayt slayt kaydedilir. Yalnızca metin olan gönderinin dosyası '
+                                              'yoktur ve hata sayılır. Asıl dosya herkese açıksa çapraz gönderiler '
+                                              'çalışabilir.',
+                                              'Hesap gerekmez. Reddit’in girişe kadar gizlediği gönderiler, birçok '
+                                              'NSFW işaretli içerik dahil, burada kaydedilemez.'],
+                                             ['Bu sayfanın yapmadıkları',
+                                              'Oturum açmaz. Yorumları veya tüm bir subreddit’i kaydetmez. Bir '
+                                              'satır başarısız olursa neden failures.txt’de yer alır; diğer '
+                                              'satırlar biter.',
+                                              'İlgili: <a href="/reddit-image-downloader/">Reddit görselleri</a>, '
+                                              '<a href="/how-to/reddit/">toplu Reddit rehberi</a>, <a '
+                                              'href="/imgur-downloader/">Imgur</a>.']],
+                                'faq': [('Galeri slaytları kaydedilir mi?',
+                                         'Evet. Herkese açık her slayt, sırayla kendi dosyası olur.'),
+                                        ('Yalnızca metin olan gönderiye ne olur?',
+                                         'O satır dosya üretmez ve failures.txt’de listelenir. Gerisi devam eder.'),
+                                        ('Reddit hesabı gerekir mi?',
+                                         'Hayır. Yalnızca oturum açmadan açılan gönderiler kaydedilir.'),
+                                        ('Reddit’i YouTube ile karıştırabilir miyim?',
+                                         'Evet. Ücretsiz sayfada en fazla 33 bağlantı, bir ZIP’te.')],
+                                'tool': True},
+        '/vimeo-downloader/': {'title': 'Vimeo indirme: herkese açık videolar MP4',
+                               'desc': 'Herkese açık Vimeo videolarını toplu olarak MP4 veya MP3 indirin. 33 '
+                                       'bağlantıya kadar, tek ZIP. Parola ve oturum yok.',
+                               'h1': 'Vimeo indirici: <span class="m">herkese açık videolar</span>',
+                               'lead': 'Herkese açık Vimeo bağlantılarını, en fazla 33, yapıştırın ve her videoyu '
+                                       'MP4 ya da yalnızca sesi 192 kbps MP3 olarak bir ZIP’te kaydedin.',
+                               'crumb': 'Vimeo indirici',
+                               'howto': [('Vimeo bağlantısını kopyalayın',
+                                          'Herkese açık videoyu açın ve vimeo.com adresini kopyalayın. Parola '
+                                          'sayfaları çalışmaz.'),
+                                         ('En fazla 33 bağlantı ekleyin',
+                                          'Bunları YouTube veya başka ağlarla karıştırabilirsiniz.'),
+                                         ('ZIP’i indirin',
+                                          'Auto veya Video (MP4) görüntüyü tutar. Ses (MP3) 192 kbps kaydeder.')],
+                               'sections': [['Yalnızca herkese açık videolar',
+                                             'Bu sayfa Vimeo’da oturum açmaz ve parola yazmaz. Özel, parolalı veya '
+                                             'yalnızca girişten sonra görünen bir video atlanır; neden o satırda '
+                                             'yazar.',
+                                             'Ücretsiz sayfada video 720p ve yaklaşık 10 dakikaya kadar gider. '
+                                             'Premium, bu boyutta herkese açık bir dosya varsa 1080p ve yaklaşık '
+                                             '60 dakikaya izin verir.'],
+                                            ['Bu sayfanın yapmadıkları',
+                                             'Tek bağlantıyla tüm bir kanalı veya Vimeo klasörünü indirmez: her '
+                                             'videoyu kopyalayın. Bir satır başarısız olursa failures.txt’ye '
+                                             'yazılır, grubun gerisi devam eder.',
+                                             'İlgili: <a href="/vimeo-to-mp3/">Vimeo’dan MP3</a>, <a '
+                                             'href="/how-to/vimeo/">toplu Vimeo rehberi</a>, <a '
+                                             'href="/mp3-downloader/">MP3</a>.']],
+                               'faq': [('Parolalı videolar çalışır mı?',
+                                        'Hayır. Site asla parola yazmaz ve oturum açmaz.'),
+                                       ('Yalnızca sesi kaydedebilir miyim?',
+                                        'Evet. Ses (MP3) seçin; hız 192 kbps’dir.'),
+                                       ('Vimeo ve YouTube’u karıştırabilir miyim?',
+                                        'Evet. Bir ZIP’te en fazla 33 bağlantı.'),
+                                       ('Tüm kanal indirilir mi?',
+                                        'Hayır. Herkese açık her videonun bağlantısını yapıştırın.')],
+                               'tool': True},
+        '/dailymotion-downloader/': {'title': 'Dailymotion indirme: herkese açık MP4 videolar',
+                                     'desc': 'Herkese açık Dailymotion videolarını toplu indirin. 33 bağlantıya '
+                                             'kadar, tek ZIP. Oturum yok; herkese açık kalite çoğu kez 288p.',
+                                     'h1': 'Dailymotion indirici: <span class="m">herkese açık videolar</span>',
+                                     'lead': 'Herkese açık Dailymotion bağlantılarını yapıştırın ve MP4 veya MP3’ü '
+                                             'bir ZIP’te kaydedin. Oturum olmadan Dailymotion’ın sunduğu kalite '
+                                             'çoğu kez 288p’dir.',
+                                     'crumb': 'Dailymotion indirici',
+                                     'howto': [('Herkese açık bağlantıyı kopyalayın',
+                                                'Videoyu Dailymotion’da açın ve video sayfasının adresini '
+                                                'kopyalayın.'),
+                                               ('En fazla 33 bağlantı yapıştırın',
+                                                'Aynı grupta başka ağlarla karıştırabilirsiniz.'),
+                                               ('ZIP’i indirin',
+                                                'Auto veya MP4 videoyu kaydeder. MP3 sesi 192 kbps kaydeder.')],
+                                     'sections': [['Kalite hakkında dürüst bir not',
+                                                   'Oturum olmadan Dailymotion çoğu kez yalnızca yaklaşık 288p '
+                                                   'herkese açık bir dosya sunar. Bu sayfa daha keskin bir görüntü '
+                                                   'uydurmaz. Premium tavanı 1080p’ye çıkarır ama Dailymotion’ın '
+                                                   'herkese sunmadığı bir kalite yaratmaz.',
+                                                   'Daha keskin herkese açık bir dosya varsa, planınızın tavanına '
+                                                   'kadar kullanılır (ücretsiz sayfada 720p). Özel veya silinmiş '
+                                                   'bir video yalnızca o satırda başarısız olur.'],
+                                                  ['Bu sayfanın yapmadıkları',
+                                                   'Dailymotion’da oturum açmaz. Tek bağlantıyla tüm kanalı '
+                                                   'indirmez. Başarısız satırlar failures.txt’dedir; gerisi biter.',
+                                                   'İlgili: <a href="/how-to/dailymotion/">toplu Dailymotion '
+                                                   'rehberi</a>, <a href="/vimeo-downloader/">Vimeo</a>, <a '
+                                                   'href="/mp3-downloader/">MP3</a>.']],
+                                     'faq': [('Video neden 288p?',
+                                              'Dailymotion oturum olmadan çoğu kez yalnızca bu herkese açık '
+                                              'kaliteyi sunar. Bu sayfa daha yüksek çözünürlük uydurmaz. Premium '
+                                              'da uydurmaz.'),
+                                             ('Hesap gerekir mi?',
+                                              'Hayır. Yalnızca oturum açmadan açılan videolar kaydedilir.'),
+                                             ('Dailymotion’ı YouTube ile karıştırabilir miyim?',
+                                              'Evet. Bir ZIP’te en fazla 33 bağlantı.'),
+                                             ('Tüm kanal indirilir mi?',
+                                              'Hayır. İstediğiniz her videoyu kopyalayın.')],
+                                     'tool': True},
+        '/imgur-downloader/': {'title': 'Imgur indirme: herkese açık görseller ve albümler',
+                               'desc': 'Herkese açık Imgur görsellerini, albümlerini ve videolarını toplu indirin. '
+                                       '33 bağlantıya kadar, tek ZIP, oturum açmadan.',
+                               'h1': 'Imgur indirici: <span class="m">birçok herkese açık dosya</span>',
+                               'lead': 'Herkese açık Imgur bağlantılarını — bir görsel, bir albüm veya bir video — '
+                                       'en fazla 33, yapıştırın ve bir ZIP kaydedin. Başka ağlarla '
+                                       'karıştırabilirsiniz.',
+                               'crumb': 'Imgur indirici',
+                               'howto': [('Imgur bağlantısını kopyalayın',
+                                          'Görseli, albümü veya videoyu açın ve adresi kopyalayın; varsa Paylaş’ı '
+                                          'kullanın.'),
+                                         ('En fazla 33 bağlantı ekleyin',
+                                          'Imgur bağlantıları YouTube veya Instagram’ın yanında durabilir.'),
+                                         ('ZIP’i indirin',
+                                          'Auto fotoğrafları görsel olarak kaydeder. Bir albüm, görsel başına bir '
+                                          'dosya olur.')],
+                               'sections': [['Albümler, görseller ve videolar',
+                                             'Herkese açık bir albüm, sırayla görsel başına bir dosya olarak '
+                                             'kaydedilir. Herkese açık bir Imgur videosu MP4 olur. Liste fotoğraf '
+                                             've video karışıksa Auto doğrudur; MP3 görselleri atlar.',
+                                             'Imgur istek hızını sınırlarsa o satır nedeni gösterir. Birkaç dakika '
+                                             'bekleyip o bağlantıyı yeniden deneyin. Grubun gerisi bitebilir.'],
+                                            ['Bu sayfanın yapmadıkları',
+                                             'Imgur’da oturum açmaz. Özel veya yayımlanmamış görseller atlanır. '
+                                             'Yalnızca oluşturduğunuz veya saklama hakkınız olan dosyaları '
+                                             'indirin.',
+                                             'İlgili: <a href="/flickr-downloader/">Flickr</a>, <a '
+                                             'href="/wikimedia-downloader/">Wikimedia</a>, <a '
+                                             'href="/how-to/imgur/">toplu Imgur rehberi</a>.']],
+                               'faq': [('Albüm tek dosya mı olur?',
+                                        'Hayır. Herkese açık albümdeki her görsel, sırayla, ZIP içinde ayrı '
+                                        'kaydedilir.'),
+                                       ('Imgur hesabı gerekir mi?',
+                                        'Hayır. Yalnızca oturum açmadan açılan herkese açık sayfalar kaydedilir.'),
+                                       ('Imgur indirmeyi engellerse ne yapmalıyım?',
+                                        'O satır nedeni gösterir ve failures.txt’ye yazılır. Birkaç dakika '
+                                        'bekleyip o bağlantıyı yeniden deneyin.'),
+                                       ('Imgur’u YouTube ile karıştırabilir miyim?',
+                                        'Evet. Ücretsiz sayfada en fazla 33 bağlantı, bir ZIP’te.')],
+                               'tool': True},
+        '/flickr-downloader/': {'title': 'Flickr indirme: herkese açık fotoğraflar toplu',
+                                'desc': 'Herkese açık Flickr fotoğraflarını toplu indirin. En fazla 33 fotoğraf '
+                                        'bağlantısı yapıştırın ve bir ZIP kaydedin, yalnız veya başka ağlarla.',
+                                'h1': 'Flickr indirici: <span class="m">birçok herkese açık fotoğraf</span>',
+                                'lead': 'Herkese açık Flickr fotoğraf bağlantılarını, en fazla 33, yapıştırın ve '
+                                        'görselleri bir ZIP’te kaydedin. Kısa flic.kr bağlantıları da çalışır.',
+                                'crumb': 'Flickr indirici',
+                                'howto': [('Fotoğraf bağlantısını kopyalayın',
+                                           'Fotoğraf sayfasını açın ve adresi kopyalayın; kısa flic.kr '
+                                           'bağlantıları dahildir.'),
+                                          ('En fazla 33 bağlantı ekleyin',
+                                           'Aynı grupta başka ağlarla karıştırabilirsiniz.'),
+                                          ('ZIP’i indirin',
+                                           'Herkese açık her fotoğraf görsel olarak kaydedilir. Auto doğru '
+                                           'seçimdir.')],
+                                'sections': [['Herkese açık fotoğraflar, bir ZIP',
+                                              'Bu sayfa yapıştırdığınız her herkese açık bağlantının fotoğrafını '
+                                              'kaydeder. Albüm veya profil bağlantısı bütün fotoğrafları '
+                                              'kendiliğinden indirmez: istediğiniz her fotoğrafı kopyalayın, '
+                                              'ücretsiz sayfada en fazla 33.',
+                                              'Site Flickr’da oturum açmaz. Özel fotoğraflar veya yalnızca '
+                                              'girişten sonra görünenler atlanır.'],
+                                             ['Bu sayfanın yapmadıkları',
+                                              'Lisansları yok saymaz: yalnızca oluşturduğunuz veya saklama '
+                                              'hakkınız olanı indirin. Bir satır başarısız olursa neden '
+                                              'failures.txt’dedir, gerisi devam eder.',
+                                              'İlgili: <a href="/imgur-downloader/">Imgur</a>, <a '
+                                              'href="/wikimedia-downloader/">Wikimedia</a>, <a '
+                                              'href="/how-to/flickr/">toplu Flickr rehberi</a>.']],
+                                'faq': [('flic.kr bağlantıları çalışır mı?',
+                                         'Evet. Kısa bağlantılar ve herkese açık bir fotoğrafın tam sayfası kabul '
+                                         'edilir.'),
+                                        ('Tek bağlantıyla tüm albüm iner mi?',
+                                         'Hayır. İstediğiniz her fotoğrafı kopyalayın.'),
+                                        ('Flickr hesabı gerekir mi?',
+                                         'Hayır. Yalnızca oturum açmadan açılan herkese açık fotoğraflar '
+                                         'kaydedilir.'),
+                                        ('Flickr’ı YouTube ile karıştırabilir miyim?',
+                                         'Evet. Bir ZIP’te en fazla 33 bağlantı.')],
+                                'tool': True},
+        '/wikimedia-downloader/': {'title': 'Wikimedia indirme: güncel dosya, toplu',
+                                   'desc': 'Wikimedia Commons veya Wikipedia’dan güncel herkese açık dosyaları '
+                                           'indirin. 33 bağlantıya kadar, tek ZIP; eski sürümler dahil edilmez.',
+                                   'h1': 'Wikimedia indirici: <span class="m">güncel dosya</span>',
+                                   'lead': 'Wikimedia Commons veya Wikipedia’daki herkese açık bir dosya '
+                                           'sayfasının bağlantısını yapıştırın ve eski revizyonları değil, güncel '
+                                           'sürümü bir ZIP’te kaydedin.',
+                                   'crumb': 'Wikimedia indirici',
+                                   'howto': [('Dosya sayfasını kopyalayın',
+                                              'Eski bir revizyon bağlantısı değil, dosyanın güncel sayfa adresini '
+                                              'kullanın.'),
+                                             ('En fazla 33 bağlantı ekleyin',
+                                              'Aynı grupta başka ağlarla karıştırabilirsiniz.'),
+                                             ('ZIP’i indirin',
+                                              'Güncel dosya kaydedilir. Auto görselleri ve videoları tutar.')],
+                                   'sections': [['Yalnızca güncel sürüm',
+                                                 'Bu sayfa dosya sayfasında şu anda gösterilen dosyayı kaydeder, '
+                                                 'eski bir revizyonu değil. Bağlantı tarihî bir sürüme gidiyorsa '
+                                                 'atlanır veya yalnızca güncel dosya kaydedilir, tüm geçmiş değil.',
+                                                 'Commons’taki birçok dosyanın yeniden kullanıma izin veren bir '
+                                                 'lisansı vardır; hepsinin değil. Dosya sayfasındaki lisansı '
+                                                 'kontrol edin ve yalnızca kullanma hakkınız olanı indirin.'],
+                                                ['Bu sayfanın yapmadıkları',
+                                                 'Tek bağlantıyla tüm bir kategoriyi veya Wikipedia galerisini '
+                                                 'indirmez. Her dosyayı kopyalayın. Başarısız satırlar '
+                                                 'failures.txt’dedir.',
+                                                 'İlgili: <a href="/how-to/wikimedia/">toplu Wikimedia '
+                                                 'rehberi</a>, <a href="/imgur-downloader/">Imgur</a>, <a '
+                                                 'href="/flickr-downloader/">Flickr</a>.']],
+                                   'faq': [('Eski revizyonlar indirilir mi?',
+                                            'Hayır. Yalnızca o sayfanın güncel dosyası kaydedilir.'),
+                                           ('Bir Commons kategorisi yapıştırabilir miyim?',
+                                            'Hayır. İstediğiniz her dosyanın sayfasını kopyalayın.'),
+                                           ('Tüm dosyalar yeniden kullanılabilir mi?',
+                                            'Hayır. Dosyayı kullanmadan önce dosya sayfasındaki lisansa bakın.'),
+                                           ('Wikimedia’yı YouTube ile karıştırabilir miyim?',
+                                            'Evet. Bir ZIP’te en fazla 33 bağlantı.')],
+                                   'tool': True}},
+ 'ru': {'/pinterest-downloader/': {'title': 'Скачать Pinterest: пины, фото и видео',
+                                   'desc': 'Скачивайте публичные пины Pinterest пакетом: фото, карусели и видео. '
+                                           'До 33 ссылок и один ZIP, без входа в аккаунт.',
+                                   'h1': 'Загрузчик Pinterest для <span class="m">многих пинов сразу</span>',
+                                   'lead': 'Вставьте ссылки на публичные пины Pinterest — фото, карусели или видео '
+                                           '— до 33 штук и сохраните один ZIP. Их можно смешать с другими сетями в '
+                                           'том же списке.',
+                                   'crumb': 'Загрузчик Pinterest',
+                                   'howto': [('Скопируйте ссылку на пин',
+                                              'Откройте публичный пин и скопируйте адрес пина, а не доски или '
+                                              'профиля.'),
+                                             ('Добавьте до 33 ссылок',
+                                              'Пины могут быть в одном пакете с YouTube или Instagram.'),
+                                             ('Скачайте ZIP',
+                                              'Оставьте Авто, чтобы сохранить фото, карусель или видео MP4.')],
+                                   'sections': [['Пины, а не вся доска',
+                                                 'Эта страница сохраняет публичные пины. Каждый пин становится '
+                                                 'файлом (или несколькими, если это карусель). Ссылка на доску, '
+                                                 'профиль или поиск не скачивает все пины: копируйте каждый нужный '
+                                                 'пин.',
+                                                 'Поле сверху — тот же пакетный инструмент, что и на <a '
+                                                 'href="/">главной</a>. В режиме Авто фото остаётся изображением, '
+                                                 'видео становится MP4, а карусель — по файлу на слайд. Аудио '
+                                                 '(MP3) сохраняет только звук видеопина с битрейтом 192 кбит/с и '
+                                                 'пропускает фото.'],
+                                                ['Чего эта страница не делает',
+                                                 'Она не входит в Pinterest. Секретные пины и пины, которые видны '
+                                                 'только после входа, сохранить нельзя. Если пин недоступен, '
+                                                 'строка показывает причину и попадает в failures.txt; остальной '
+                                                 'пакет продолжается.',
+                                                 'См. также: <a href="/pinterest-video-downloader/">видео '
+                                                 'Pinterest</a>, <a href="/how-to/pinterest/">массовое руководство '
+                                                 'по Pinterest</a>, <a href="/mp3-downloader/">MP3</a>.']],
+                                   'faq': [('Можно ли вставить доску и получить все пины?',
+                                            'Нет. Копируйте каждый публичный пин. Доска — это не список файлов.'),
+                                           ('Сохраняются ли фото?',
+                                            'Да, если оставить Авто. Режим MP3 пропускает изображения.'),
+                                           ('Нужен ли аккаунт Pinterest?',
+                                            'Нет. Сохраняются только публичные пины, которые открываются без '
+                                            'входа.'),
+                                           ('Можно ли смешать Pinterest с YouTube?',
+                                            'Да. До 33 ссылок на бесплатной странице, в одном ZIP.')],
+                                   'tool': True},
+        '/reddit-downloader/': {'title': 'Скачать Reddit: публичные видео и галереи',
+                                'desc': 'Скачивайте публичные видео и изображения Reddit пакетом. Вставьте до 33 '
+                                        'ссылок и сохраните один ZIP, без входа в аккаунт.',
+                                'h1': 'Загрузчик Reddit для <span class="m">видео и галерей</span>',
+                                'lead': 'Сохраняйте публичные видео Reddit как MP4, а слайды галереи — как фото. '
+                                        'Вставьте до 33 ссылок и скачайте один ZIP.',
+                                'crumb': 'Загрузчик Reddit',
+                                'howto': [('Скопируйте публичную ссылку',
+                                           'Используйте ссылку reddit.com, redd.it или v.redd.it, которая '
+                                           'открывается без входа.'),
+                                          ('Вставьте список',
+                                           'До 33 ссылок, при желании смешанных с другими сайтами.'),
+                                          ('Скачайте ZIP', 'Авто сохраняет MP4 и фото галереи.')],
+                                'sections': [['Видео и галереи, не текстовые посты',
+                                              'Публичное видео сохраняется как MP4. Галерея сохраняется слайд за '
+                                              'слайдом в том же порядке. У текстового поста нет файла, это '
+                                              'считается ошибкой. Кросс-посты могут сработать, если исходный файл '
+                                              'публичный.',
+                                              'Аккаунт не нужен. Посты, которые Reddit скрывает до входа, включая '
+                                              'многие материалы с пометкой NSFW, здесь сохранить нельзя.'],
+                                             ['Чего эта страница не делает',
+                                              'Она не входит в аккаунт. Не сохраняет комментарии и не скачивает '
+                                              'весь сабреддит. Если строка не удалась, причина попадает в '
+                                              'failures.txt; остальные строки завершаются.',
+                                              'См. также: <a href="/reddit-image-downloader/">изображения '
+                                              'Reddit</a>, <a href="/how-to/reddit/">массовое руководство по '
+                                              'Reddit</a>, <a href="/imgur-downloader/">Imgur</a>.']],
+                                'faq': [('Сохраняются ли слайды галереи?',
+                                         'Да. Каждый публичный слайд становится отдельным файлом, по порядку.'),
+                                        ('Что с текстовым постом?',
+                                         'Эта строка не создаёт файл и попадает в failures.txt. Остальные '
+                                         'продолжаются.'),
+                                        ('Нужен ли аккаунт Reddit?',
+                                         'Нет. Сохраняются только посты, которые открываются без входа.'),
+                                        ('Можно ли смешать Reddit с YouTube?',
+                                         'Да. До 33 ссылок на бесплатной странице, в одном ZIP.')],
+                                'tool': True},
+        '/vimeo-downloader/': {'title': 'Скачать Vimeo: публичные видео в MP4',
+                               'desc': 'Скачивайте публичные видео Vimeo пакетом, в MP4 или MP3. До 33 ссылок и '
+                                       'один ZIP. Без пароля и без входа.',
+                               'h1': 'Загрузчик Vimeo для <span class="m">публичных видео</span>',
+                               'lead': 'Вставьте публичные ссылки Vimeo, до 33, и сохраните каждое видео как MP4 '
+                                       'или только звук как MP3 с битрейтом 192 кбит/с, в одном ZIP.',
+                               'crumb': 'Загрузчик Vimeo',
+                               'howto': [('Скопируйте ссылку Vimeo',
+                                          'Откройте публичное видео и скопируйте адрес vimeo.com. Страницы с '
+                                          'паролем не работают.'),
+                                         ('Добавьте до 33 ссылок',
+                                          'Их можно смешать с YouTube или другими сетями.'),
+                                         ('Скачайте ZIP',
+                                          'Авто или Видео (MP4) сохраняет изображение. Аудио (MP3) сохраняет звук '
+                                          'с битрейтом 192 кбит/с.')],
+                               'sections': [['Только публичные видео',
+                                             'Эта страница не входит в Vimeo и не вводит пароли. Частное, '
+                                             'защищённое паролем или видимое только после входа видео '
+                                             'пропускается, с причиной в этой строке.',
+                                             'На бесплатной странице видео до 720p и около 10 минут. Premium '
+                                             'позволяет 1080p и около 60 минут, если есть публичный файл такого '
+                                             'размера.'],
+                                            ['Чего эта страница не делает',
+                                             'Она не скачивает весь канал или папку Vimeo по одной ссылке: '
+                                             'копируйте каждое видео. Если строка не удалась, она попадает в '
+                                             'failures.txt, остальной пакет продолжается.',
+                                             'См. также: <a href="/vimeo-to-mp3/">Vimeo в MP3</a>, <a '
+                                             'href="/how-to/vimeo/">массовое руководство по Vimeo</a>, <a '
+                                             'href="/mp3-downloader/">MP3</a>.']],
+                               'faq': [('Работают ли видео с паролем?',
+                                        'Нет. Сайт никогда не вводит пароль и не входит в аккаунт.'),
+                                       ('Можно ли сохранить только звук?',
+                                        'Да. Выберите Аудио (MP3); битрейт 192 кбит/с.'),
+                                       ('Можно ли смешать Vimeo и YouTube?', 'Да. До 33 ссылок в одном ZIP.'),
+                                       ('Скачивается ли весь канал?',
+                                        'Нет. Вставьте ссылку на каждое публичное видео.')],
+                               'tool': True},
+        '/dailymotion-downloader/': {'title': 'Скачать Dailymotion: публичные видео в MP4',
+                                     'desc': 'Скачивайте публичные видео Dailymotion пакетом. До 33 ссылок и один '
+                                             'ZIP. Без входа; публичное качество часто 288p.',
+                                     'h1': 'Загрузчик Dailymotion для <span class="m">публичных видео</span>',
+                                     'lead': 'Вставьте публичные ссылки Dailymotion и сохраните MP4 или MP3 в '
+                                             'одном ZIP. Без входа качество, которое отдаёт Dailymotion, часто '
+                                             'составляет 288p.',
+                                     'crumb': 'Загрузчик Dailymotion',
+                                     'howto': [('Скопируйте публичную ссылку',
+                                                'Откройте видео на Dailymotion и скопируйте адрес страницы видео.'),
+                                               ('Вставьте до 33 ссылок',
+                                                'Их можно смешать с другими сетями в том же пакете.'),
+                                               ('Скачайте ZIP',
+                                                'Авто или MP4 сохраняет видео. MP3 сохраняет звук с битрейтом 192 '
+                                                'кбит/с.')],
+                                     'sections': [['Честное замечание о качестве',
+                                                   'Без входа Dailymotion часто отдаёт только публичный файл '
+                                                   'примерно 288p. Эта страница не создаёт более чёткую картинку. '
+                                                   'Premium поднимает потолок до 1080p, но не изобретает качество, '
+                                                   'которое Dailymotion не отдаёт публично.',
+                                                   'Если есть более чёткий публичный файл, он будет использован до '
+                                                   'потолка вашего плана (720p на бесплатной странице). Частное '
+                                                   'или удалённое видео не удаётся только в этой строке.'],
+                                                  ['Чего эта страница не делает',
+                                                   'Она не входит в Dailymotion. Не скачивает весь канал по одной '
+                                                   'ссылке. Неудачные строки попадают в failures.txt; остальные '
+                                                   'завершаются.',
+                                                   'См. также: <a href="/how-to/dailymotion/">массовое руководство '
+                                                   'по Dailymotion</a>, <a href="/vimeo-downloader/">Vimeo</a>, <a '
+                                                   'href="/mp3-downloader/">MP3</a>.']],
+                                     'faq': [('Почему видео в 288p?',
+                                              'Dailymotion без входа часто отдаёт только это публичное качество. '
+                                              'Эта страница не создаёт более высокое разрешение. Premium тоже его '
+                                              'не создаёт.'),
+                                             ('Нужен ли аккаунт?',
+                                              'Нет. Сохраняются только видео, которые открываются без входа.'),
+                                             ('Можно ли смешать Dailymotion с YouTube?',
+                                              'Да. До 33 ссылок в одном ZIP.'),
+                                             ('Скачивается ли весь канал?', 'Нет. Копируйте каждое нужное видео.')],
+                                     'tool': True},
+        '/imgur-downloader/': {'title': 'Скачать Imgur: публичные изображения и альбомы',
+                               'desc': 'Скачивайте публичные изображения, альбомы и видео Imgur пакетом. До 33 '
+                                       'ссылок и один ZIP, без входа в аккаунт.',
+                               'h1': 'Загрузчик Imgur для <span class="m">многих публичных файлов</span>',
+                               'lead': 'Вставьте публичные ссылки Imgur — изображение, альбом или видео — до 33 '
+                                       'штук и сохраните один ZIP. Их можно смешать с другими сетями.',
+                               'crumb': 'Загрузчик Imgur',
+                               'howto': [('Скопируйте ссылку Imgur',
+                                          'Откройте изображение, альбом или видео и скопируйте адрес, либо '
+                                          'используйте «Поделиться», если оно есть.'),
+                                         ('Добавьте до 33 ссылок',
+                                          'Ссылки Imgur могут стоять рядом с YouTube или Instagram.'),
+                                         ('Скачайте ZIP',
+                                          'Авто сохраняет фото как изображения. Альбом даёт по файлу на '
+                                          'изображение.')],
+                               'sections': [['Альбомы, изображения и видео',
+                                             'Публичный альбом сохраняется как по файлу на изображение, по '
+                                             'порядку. Публичное видео Imgur сохраняется как MP4. Авто подходит, '
+                                             'если в списке есть и фото, и видео; MP3 пропускает изображения.',
+                                             'Если Imgur ограничивает частоту запросов, строка показывает причину. '
+                                             'Подождите несколько минут и повторите эту ссылку. Остальной пакет '
+                                             'может завершиться.'],
+                                            ['Чего эта страница не делает',
+                                             'Она не входит в Imgur. Частные или неопубликованные изображения '
+                                             'пропускаются. Скачивайте только файлы, которые вы создали или имеете '
+                                             'право хранить.',
+                                             'См. также: <a href="/flickr-downloader/">Flickr</a>, <a '
+                                             'href="/wikimedia-downloader/">Wikimedia</a>, <a '
+                                             'href="/how-to/imgur/">массовое руководство по Imgur</a>.']],
+                               'faq': [('Становится ли альбом одним файлом?',
+                                        'Нет. Каждое изображение публичного альбома сохраняется отдельно, по '
+                                        'порядку, внутри ZIP.'),
+                                       ('Нужен ли аккаунт Imgur?',
+                                        'Нет. Сохраняются только публичные страницы, которые открываются без '
+                                        'входа.'),
+                                       ('Что делать, если Imgur блокирует загрузку?',
+                                        'Эта строка показывает причину и попадает в failures.txt. Подождите '
+                                        'несколько минут и повторите эту ссылку.'),
+                                       ('Можно ли смешать Imgur с YouTube?',
+                                        'Да. До 33 ссылок на бесплатной странице, в одном ZIP.')],
+                               'tool': True},
+        '/flickr-downloader/': {'title': 'Скачать Flickr: публичные фото пакетом',
+                                'desc': 'Скачивайте публичные фото Flickr пакетом. Вставьте до 33 ссылок на фото и '
+                                        'сохраните один ZIP, отдельно или вместе с другими сетями.',
+                                'h1': 'Загрузчик Flickr для <span class="m">многих публичных фото</span>',
+                                'lead': 'Вставьте публичные ссылки на фото Flickr, до 33, и сохраните изображения '
+                                        'в одном ZIP. Короткие ссылки flic.kr тоже работают.',
+                                'crumb': 'Загрузчик Flickr',
+                                'howto': [('Скопируйте ссылку на фото',
+                                           'Откройте страницу фото и скопируйте адрес, включая короткие ссылки '
+                                           'flic.kr.'),
+                                          ('Добавьте до 33 ссылок',
+                                           'Их можно смешать с другими сетями в том же пакете.'),
+                                          ('Скачайте ZIP',
+                                           'Каждое публичное фото сохраняется как изображение. Авто — правильный '
+                                           'выбор.')],
+                                'sections': [['Публичные фото, один ZIP',
+                                              'Эта страница сохраняет фото по каждой публичной ссылке, которую вы '
+                                              'вставляете. Ссылка на альбом или профиль не скачивает все фото '
+                                              'автоматически: копируйте каждое нужное фото, до 33 на бесплатной '
+                                              'странице.',
+                                              'Сайт не входит в Flickr. Частные фото и фото, видимые только после '
+                                              'входа, пропускаются.'],
+                                             ['Чего эта страница не делает',
+                                              'Она не игнорирует лицензии: скачивайте только то, что вы создали '
+                                              'или имеете право хранить. Если строка не удалась, причина попадает '
+                                              'в failures.txt, остальные продолжаются.',
+                                              'См. также: <a href="/imgur-downloader/">Imgur</a>, <a '
+                                              'href="/wikimedia-downloader/">Wikimedia</a>, <a '
+                                              'href="/how-to/flickr/">массовое руководство по Flickr</a>.']],
+                                'faq': [('Работают ли ссылки flic.kr?',
+                                         'Да. Короткие ссылки и полные страницы публичного фото принимаются.'),
+                                        ('Скачивается ли весь альбом по одной ссылке?',
+                                         'Нет. Копируйте каждое нужное фото.'),
+                                        ('Нужен ли аккаунт Flickr?',
+                                         'Нет. Сохраняются только публичные фото, которые открываются без входа.'),
+                                        ('Можно ли смешать Flickr с YouTube?', 'Да. До 33 ссылок в одном ZIP.')],
+                                'tool': True},
+        '/wikimedia-downloader/': {'title': 'Скачать Wikimedia: только актуальный файл',
+                                   'desc': 'Скачивайте актуальные публичные файлы Wikimedia Commons или Википедии. '
+                                           'До 33 ссылок и один ZIP; старые версии не включаются.',
+                                   'h1': 'Загрузчик Wikimedia для <span class="m">актуального файла</span>',
+                                   'lead': 'Вставьте ссылки на страницу публичного файла Wikimedia Commons или '
+                                           'Википедии и сохраните текущую версию, а не старые правки, в одном ZIP.',
+                                   'crumb': 'Загрузчик Wikimedia',
+                                   'howto': [('Скопируйте страницу файла',
+                                              'Используйте адрес текущей страницы файла, а не ссылку на старую '
+                                              'правку.'),
+                                             ('Добавьте до 33 ссылок',
+                                              'Их можно смешать с другими сетями в том же пакете.'),
+                                             ('Скачайте ZIP',
+                                              'Сохраняется актуальный файл. Авто оставляет изображения и видео.')],
+                                   'sections': [['Только текущая версия',
+                                                 'Эта страница сохраняет файл, который сейчас показан на странице '
+                                                 'файла, а не старую правку. Если ссылка ведёт на историческую '
+                                                 'версию, она пропускается или сохраняется только актуальный файл, '
+                                                 'а не вся история.',
+                                                 'У многих файлов Commons есть лицензия, допускающая повторное '
+                                                 'использование; не у всех. Проверьте лицензию на странице файла и '
+                                                 'скачивайте только то, что имеете право использовать.'],
+                                                ['Чего эта страница не делает',
+                                                 'Она не скачивает целую категорию или галерею Википедии по одной '
+                                                 'ссылке. Копируйте каждый файл. Неудачные строки попадают в '
+                                                 'failures.txt.',
+                                                 'См. также: <a href="/how-to/wikimedia/">массовое руководство по '
+                                                 'Wikimedia</a>, <a href="/imgur-downloader/">Imgur</a>, <a '
+                                                 'href="/flickr-downloader/">Flickr</a>.']],
+                                   'faq': [('Скачиваются ли старые правки?',
+                                            'Нет. Сохраняется только актуальный файл этой страницы.'),
+                                           ('Можно ли вставить категорию Commons?',
+                                            'Нет. Копируйте страницу каждого нужного файла.'),
+                                           ('Можно ли повторно использовать все файлы?',
+                                            'Нет. Прочитайте лицензию на странице файла, прежде чем использовать '
+                                            'файл.'),
+                                           ('Можно ли смешать Wikimedia с YouTube?',
+                                            'Да. До 33 ссылок в одном ZIP.')],
+                                   'tool': True}},
+ 'hi': {'/instagram-downloader/': {'title': 'Instagram डाउनलोडर: वीडियो, फ़ोटो, Reels',
+                                   'desc': 'सार्वजनिक Instagram वीडियो, Reels, फ़ोटो और कैरसेल डाउनलोड करें। 33 '
+                                           'लिंक तक चिपकाएँ और एक ZIP सहेजें। लॉग इन नहीं, कुछ इंस्टॉल नहीं।',
+                                   'h1': 'Instagram डाउनलोडर <span class="m">कई लिंक एक साथ</span>',
+                                   'lead': 'Instagram के वीडियो, Reels, फ़ोटो और कैरसेल स्लाइड डाउनलोड करें। 33 '
+                                           'सार्वजनिक लिंक तक चिपकाएँ और एक ZIP सहेजें।',
+                                   'crumb': 'Instagram डाउनलोडर',
+                                   'tool': True,
+                                   'howto': [('URL कॉपी करें',
+                                              'Instagram खोलें। Reel या पोस्ट पर पेपर प्लेन या तीन बिंदु दबाएँ, '
+                                              'फिर लिंक कॉपी करें। पूरा instagram.com पता और छोटी लिंक दोनों चलते '
+                                              'हैं।'),
+                                             ('लिंक चिपकाएँ',
+                                              'हर पोस्ट के लिए “लिंक जोड़ें” दबाएँ, या एक फ़ील्ड में कई लिंक '
+                                              'चिपकाएँ। काउंटर 33 पर रुकता है। Reels और फ़ोटो मिलाने पर ऑटो रखें।'),
+                                             ('डाउनलोड करें',
+                                              'डाउनलोड दबाएँ। सार्वजनिक Reel या वीडियो MP4 बनता है, इस मुफ़्त पेज '
+                                              'पर 720p तक। फ़ोटो चित्र बनती है, कैरसेल की हर स्लाइड एक फ़ाइल। फिर '
+                                              'एक ZIP सहेजें।')],
+                                   'sections': [['वीडियो, फ़ोटो, Reels और कैरसेल',
+                                                 'सार्वजनिक वीडियो पोस्ट MP4 के रूप में सहेजती है। Instagram अक्सर '
+                                                 'चित्र और ध्वनि अलग रखता है; तब सर्वर ZIP से पहले उन्हें एक फ़ाइल '
+                                                 'में जोड़ता है। मुफ़्त पेज पर लगभग 10 मिनट से लंबे वीडियो '
+                                                 'अस्वीकृत होते हैं। केवल ध्वनि चाहिए तो ऑडियो (MP3) चुनें।',
+                                                 'सार्वजनिक फ़ोटो पोस्ट उसी आकार में चित्र बनती है जो बिना लॉग इन '
+                                                 'दिखता है। ऑटो रखें। MP3 फ़ोटो छोड़ देता है, क्योंकि MP3 काम केवल '
+                                                 'साउंडट्रैक है। Reels छोटे ऊर्ध्वाधर वीडियो हैं और उसी आकार में '
+                                                 'MP4, 720p तक, सहेजते हैं। Stories और हाइलाइट्स समर्थित नहीं हैं, '
+                                                 'क्योंकि साइट Instagram में लॉग इन नहीं करती।'],
+                                                ['कई लिंक, एक ZIP',
+                                                 'एक-लिंक वाला Instagram टूल हर पते पर वही कदम दोहराता है। यहाँ '
+                                                 'सूची एक काम है। आप Reels को YouTube या TikTok के साथ उसी बैच में '
+                                                 'मिला सकते हैं, मुफ़्त पेज पर 33 तक। जो पोस्ट निजी, हटाई हुई या '
+                                                 'लॉग इन के पीछे है, वह पंक्ति कारण दिखाती है और failures.txt में '
+                                                 'जाती है; बाकी पूरा होता है।',
+                                                 'ZIP ब्राउज़र में बनता है। जो फ़ाइलें सर्वर को रखनी पड़ती हैं, वे '
+                                                 'तैयार होने के लगभग एक घंटे बाद हट जाती हैं। केवल वही सहेजें '
+                                                 'जिसके अधिकार आपके पास हैं। देखें <a '
+                                                 'href="/instagram-reels-downloader/">Reels</a>, <a '
+                                                 'href="/instagram-photo-downloader/">फ़ोटो</a>, <a '
+                                                 'href="/how-to/instagram/">Instagram बल्क गाइड</a>।']],
+                                   'faq': [('क्या Instagram खाता चाहिए?',
+                                            'नहीं। केवल वे पोस्ट बचते हैं जो बिना लॉग इन खुलते हैं।'),
+                                           ('Stories या हाइलाइट्स?',
+                                            'नहीं। साइट लॉग इन नहीं करती, इसलिए वे छूट जाते हैं।'),
+                                           ('कैरसेल कैसे सहेजता है?',
+                                            'ऑटो पर हर सार्वजनिक स्लाइड अलग फ़ाइल बनती है, क्रम में — फ़ोटो चित्र, '
+                                            'वीडियो MP4।'),
+                                           ('अन्य नेटवर्क मिला सकते हैं?',
+                                            'हाँ। ऑटो रखें ताकि फ़ोटो चित्र रहें और वीडियो MP4, एक ही ZIP में।')]},
+        '/tiktok-downloader/': {'title': 'TikTok डाउनलोडर: वीडियो अक्सर बिना लोगो',
+                                'desc': 'सार्वजनिक TikTok वीडियो डाउनलोड करें। प्लेयर फ़ाइल अक्सर बिना वॉटरमार्क '
+                                        'MP4 होती है। 33 लिंक या स्लाइडशो चिपकाएँ, एक ZIP सहेजें।',
+                                'h1': 'TikTok वीडियो डाउनलोडर <span class="m">कई लिंक एक साथ</span>',
+                                'lead': 'जब TikTok वह प्लेयर फ़ाइल देता है, तो वीडियो अक्सर वॉटरमार्क के बिना '
+                                        'मिलते हैं। 33 लिंक तक चिपकाएँ और MP4, MP3 या स्लाइडशो फ़ोटो का एक ZIP '
+                                        'सहेजें।',
+                                'crumb': 'TikTok डाउनलोडर',
+                                'tool': True,
+                                'howto': [('वीडियो ढूँढें और लिंक कॉपी करें',
+                                           'TikTok खोलें, सही वीडियो चलाएँ, शेयर फिर लिंक कॉपी करें। vm.tiktok.com '
+                                           'जैसी छोटी लिंक और पूरी tiktok.com लिंक दोनों चलती हैं।'),
+                                          ('लिंक चिपकाएँ',
+                                           'इस पेज पर हर वीडियो के लिए “लिंक जोड़ें” दबाएँ, या एक फ़ील्ड में कई '
+                                           'लिंक चिपकाएँ, 33 तक। उपयोगकर्ता नाम नहीं लिखना, खाता नहीं जोड़ना।'),
+                                          ('फ़ाइल सहेजें',
+                                           'डाउनलोड दबाएँ। वीडियो MP4 बनता है, मुफ़्त पेज पर 720p तक। केवल ध्वनि '
+                                           'हो तो MP3 चुनें। फ़ोटो स्लाइडशो ऑटो पर चित्र बनते हैं। फिर एक ZIP '
+                                           'डाउनलोड करें।')],
+                                'sections': [['वॉटरमार्क के बिना, जब प्लेयर फ़ाइल साफ़ हो',
+                                              'TikTok ऐप में वीडियो पर लोगो दिखता है। जो फ़ाइल प्लेयर स्ट्रीम करता '
+                                              'है, वह अक्सर साफ़ MP4 होती है। यह डाउनलोडर उसी प्लेयर फ़ाइल माँगता '
+                                              'है। यह लोगो पर पेंट नहीं करता और अलग रिमूवर नहीं चलाता। अगर TikTok '
+                                              'केवल लोगो वाली फ़ाइल दे, तो वही मिलेगी। लोगो बनाम साफ़ का कोई स्विच '
+                                              'नहीं है।',
+                                              'वीडियो (MP4) चित्र और ध्वनि एक फ़ाइल में रखता है। ऑडियो (MP3) केवल '
+                                              'ध्वनि, 192 kbps। मुफ़्त सीमाएँ: लगभग 10 मिनट, वीडियो 720p। यह '
+                                              'असीमित HD का दावा नहीं है।'],
+                                             ['फ़ोटो स्लाइडशो और कई लिंक',
+                                              'कुछ सार्वजनिक TikTok पोस्ट वीडियो नहीं, फ़ोटो की श्रृंखला हैं। ऑटो '
+                                              'पर हर स्लाइड अलग चित्र बनती है। MP3 स्थिर चित्र छोड़ देता है, इसलिए '
+                                              'स्लाइडशो के लिए ऑटो रखें। Stories समर्थित नहीं हैं।',
+                                              'एक-लिंक वाला TikTok टूल हर पते पर दोहराव करता है। यहाँ सूची एक ZIP '
+                                              'है, और आप YouTube या Instagram मिला सकते हैं। देखें <a '
+                                              'href="/tiktok-photo-downloader/">TikTok फ़ोटो</a>, <a '
+                                              'href="/tiktok-to-mp3/">TikTok से MP3</a>, <a '
+                                              'href="/how-to/tiktok/">TikTok बल्क गाइड</a>।']],
+                                'faq': [('क्या हमेशा वॉटरमार्क हटता है?',
+                                         'नहीं। साइट प्लेयर फ़ाइल माँगती है, जो अक्सर साफ़ होती है। अगर TikTok '
+                                         'केवल लोगो वाली फ़ाइल दे, तो वही सहेजती है।'),
+                                        ('छोटी लिंक vm.tiktok.com चलेगी?',
+                                         'हाँ। छोटी और पूरी दोनों लिंक स्वीकार हैं।'),
+                                        ('फ़ोटो स्लाइडशो?',
+                                         'ऑटो पर हर सार्वजनिक स्लाइड अलग फ़ाइल बनती है। MP3 मोड चित्र छोड़ देता '
+                                         'है।'),
+                                        ('अन्य साइटें मिला सकते हैं?',
+                                         'हाँ। यह केवल TikTok का पेज नहीं है; 12 नेटवर्क एक बैच में आ सकते हैं।')]},
+        '/youtube-downloader/': {'title': 'YouTube डाउनलोडर: कई वीडियो MP4 में',
+                                 'desc': 'एक साथ कई YouTube लिंक डाउनलोड करें। MP4 720p तक, या MP3, एक ZIP में। '
+                                         'एक्सटेंशन नहीं। मुफ़्त पेज पर वीडियो लगभग 10 मिनट तक।',
+                                 'h1': 'YouTube वीडियो डाउनलोडर <span class="m">पूरी सूची एक साथ</span>',
+                                 'lead': 'YouTube वीडियो को MP4 या MP3 में डाउनलोड करें। 33 लिंक तक चिपकाएँ, '
+                                         'Shorts सहित, और एक ZIP सहेजें।',
+                                 'crumb': 'YouTube डाउनलोडर',
+                                 'tool': True,
+                                 'howto': [('वीडियो URL कॉपी करें',
+                                            'YouTube पर वीडियो खोलें। शेयर, फिर लिंक कॉपी करें। youtu.be, '
+                                            'youtube.com/watch और youtube.com/shorts यहाँ एक जैसी लिंक हैं।'),
+                                           ('सूची चिपकाएँ',
+                                            'हर वीडियो के लिए “लिंक जोड़ें” दबाएँ, या एक फ़ील्ड में कई लिंक '
+                                            'चिपकाएँ, 33 तक। प्लेलिस्ट में किसी एक वीडियो की लिंक केवल वही वीडियो '
+                                            'सहेजती है, पूरी प्लेलिस्ट नहीं।'),
+                                           ('MP4 या MP3 चुनें और डाउनलोड करें',
+                                            'ऑटो रखें, या वीडियो (MP4) या ऑडियो (MP3) चुनें। डाउनलोड दबाएँ। '
+                                            'पंक्तियाँ पूरी होने पर एक ZIP सहेजें। ब्राउज़र ऐड-ऑन नहीं चाहिए।')],
+                                 'sections': [['YouTube से MP4 और MP3',
+                                               'YouTube अक्सर चित्र और ध्वनि दो स्ट्रीम में रखता है। यह डाउनलोडर '
+                                               'उन्हें एक MP4 में जोड़ता है, ताकि सामान्य प्लेयर चला सके। मुफ़्त '
+                                               'पेज पर चित्र 720p पर रुकता है। छोटी फ़ाइल के लिए गुणवत्ता मेनू में '
+                                               '480p या 360p चुन सकते हैं। लगभग 10 मिनट से लंबे वीडियो यहाँ '
+                                               'अस्वीकृत होते हैं।',
+                                               'केवल साउंडट्रैक चाहिए तो ऑडियो (MP3) चुनें। सर्वर ध्वनि निकालता '
+                                               'है, 192 किबिट/सেকেंड, और ZIP में MP3 फ़ाइलें होती हैं। यह संगीत '
+                                               'स्टोर नहीं है, और कलाकार टैग उसी तक सीमित हैं जो स्रोत पहले से '
+                                               'जानता है।'],
+                                              ['Shorts, प्लेलिस्ट और सीमाएँ',
+                                               'Shorts ऊर्ध्वाधर रहते हैं। उन्हें सामान्य वीडियो के साथ उसी सूची '
+                                               'में चिपकाएँ। आयु-सीमित वीडियो जिनके लिए Google लॉग इन चाहिए, छूट '
+                                               'जाते हैं — साइट YouTube में कभी प्रवेश नहीं करती।',
+                                               'एक सामान्य YouTube डाउनलोडर एक वीडियो सहेजता है, फिर अगले के लिए '
+                                               'लौटना पड़ता है। यहाँ सूची एक काम है। TikTok या Instagram उसी ZIP '
+                                               'में मिल सकते हैं। देखें <a '
+                                               'href="/youtube-shorts-downloader/">Shorts</a>, <a '
+                                               'href="/youtube-to-mp3/">YouTube से MP3</a>, <a '
+                                               'href="/how-to/youtube/">YouTube बल्क गाइड</a>।']],
+                                 'faq': [('प्लेलिस्ट की लिंक सारे वीडियो लाएगी?',
+                                          'नहीं। अगर लिंक प्लेलिस्ट के अंदर एक वीडियो है, तो केवल वही बनेगा। हर '
+                                          'चाहिए वीडियो कॉपी करें, मुफ़्त पेज पर 33 तक।'),
+                                         ('मुफ़्त गुणवत्ता क्या है?',
+                                          'वीडियो 720p तक (Shorts पर छोटी भुजा 720; खड़े Short के लिए 720×1280)। '
+                                          'प्रीमियम 1080p तक।'),
+                                         ('आयु-सीमित वीडियो?',
+                                          'जो वीडियो Google लॉग इन माँगते हैं, वे छूट जाते हैं। साइट लॉग इन नहीं '
+                                          'करती।'),
+                                         ('अन्य नेटवर्क मिला सकते हैं?', 'हाँ। एक सूची, एक ZIP।')]},
+        '/facebook-downloader/': {'title': 'Facebook डाउनलोडर: सार्वजनिक वीडियो',
+                                  'desc': 'सार्वजनिक Facebook वीडियो और फ़ोटो पोस्ट डाउनलोड करें। 33 लिंक तक '
+                                          'चिपकाएँ और एक ZIP सहेजें। सॉफ़्टवेयर नहीं, Facebook लॉग इन नहीं।',
+                                  'h1': 'Facebook वीडियो डाउनलोडर <span class="m">खुली पोस्ट के लिए</span>',
+                                  'lead': 'सार्वजनिक Facebook वीडियो MP4 में और सार्वजनिक फ़ोटो पोस्ट चित्र के रूप '
+                                          'में डाउनलोड करें। 33 लिंक तक चिपकाएँ और एक ZIP सहेजें।',
+                                  'crumb': 'Facebook डाउनलोडर',
+                                  'tool': True,
+                                  'howto': [('वीडियो लिंक कॉपी करें',
+                                             'Facebook पर सार्वजनिक वीडियो या पोस्ट खोलें। शेयर, फिर लिंक कॉपी '
+                                             'करें (facebook.com या fb.watch)। अगर वीडियो केवल लॉग इन के बाद दिखे, '
+                                             'तो यह पेज भी उसे नहीं देख सकता।'),
+                                            ('अन्य लिंक के साथ चिपकाएँ',
+                                             'हर पोस्ट के लिए “लिंक जोड़ें” दबाएँ, या एक फ़ील्ड में कई लिंक '
+                                             'चिपकाएँ। Facebook लिंक उसी बैच में YouTube या Instagram के साथ बैठ '
+                                             'सकती हैं।'),
+                                            ('एक ZIP डाउनलोड करें',
+                                             'डाउनलोड दबाएँ। सार्वजनिक वीडियो MP4 बनता है, 720p और लगभग 10 मिनट '
+                                             'तक। सार्वजनिक फ़ोटो ऑटो पर चित्र बनती हैं। ब्राउज़र एक ZIP सहेजता '
+                                             'है।')],
+                                  'sections': [['सार्वजनिक वीडियो और फ़ोटो',
+                                                'वीडियो पोस्ट MP4 बनते हैं। जब Facebook चित्र और ध्वनि अलग रखता '
+                                                'है, सर्वर उन्हें एक फ़ाइल में जोड़ता है। एक खुले वीडियो से एक '
+                                                'सबसे अच्छी फ़ाइल बचती है, HD अगर वह मौजूद हो — SD और HD दोनों '
+                                                'नहीं। फ़ोटो पोस्ट हर चित्र की एक फ़ाइल बनती हैं। सार्वजनिक Reels '
+                                                'वीडियो की तरह चलते हैं।',
+                                                'साइट Facebook में कभी लॉग इन नहीं करती। केवल मित्रों वाली पोस्ट, '
+                                                'बंद समूह और लॉग इन के बाद दिखने वाली चीज़ें छूट जाती हैं। Stories '
+                                                'समर्थित नहीं हैं।'],
+                                               ['कई लिंक और वास्तविक सीमाएँ',
+                                                'एक-लिंक वाले टूल हर वीडियो पर दोहराव करते हैं। यहाँ सूची एक काम '
+                                                'है। Facebook अक्सर डेटा-सेंटर पते को मना कर देता है। यह वास्तविक '
+                                                'सीमा है, छिपी सफलता नहीं। कारण पंक्ति पर दिखता है; थोड़ी देर बाद '
+                                                'केवल असफल लिंक दोहराना कभी-कभी मदद करता है। पासवर्ड माँगना काम '
+                                                'नहीं करेगा — यह साइट उसे माँगती भी नहीं।',
+                                                'देखें <a href="/facebook-photo-downloader/">Facebook फ़ोटो</a>, '
+                                                '<a href="/facebook-to-mp3/">Facebook से MP3</a>, <a '
+                                                'href="/how-to/facebook/">Facebook बल्क गाइड</a>।']],
+                                  'faq': [('क्या Facebook खाता चाहिए?',
+                                           'नहीं। केवल वे पोस्ट बचती हैं जो बिना लॉग इन खुलती हैं।'),
+                                          ('एक वीडियो की SD और HD दोनों?',
+                                           'नहीं। एक सबसे अच्छी फ़ाइल बचती है, HD अगर उपलब्ध हो।'),
+                                          ('बंद समूह या केवल मित्र?', 'नहीं। साइट लॉग इन नहीं करती।'),
+                                          ('YouTube उसी ZIP में?', 'हाँ। दोनों चिपकाएँ और ऑटो या MP4 रखें।')]},
+        '/twitter-downloader/': {'title': 'X (Twitter) डाउनलोडर: खुली पोस्ट',
+                                 'desc': 'X की सार्वजनिक पोस्ट से वीडियो MP4 में या छवियाँ चित्र के रूप में '
+                                         'सहेजें। 33 लिंक तक चिपकाएँ और एक ZIP डाउनलोड करें।',
+                                 'h1': 'X वीडियो डाउनलोडर <span class="m">सार्वजनिक पोस्ट के लिए</span>',
+                                 'lead': 'X (पूर्व Twitter) की सार्वजनिक वीडियो और छवियाँ डाउनलोड करें। 33 पोस्ट '
+                                         'लिंक तक चिपकाएँ और एक ZIP सहेजें।',
+                                 'crumb': 'X डाउनलोडर',
+                                 'tool': True,
+                                 'howto': [('पोस्ट लिंक कॉपी करें',
+                                            'X पर पोस्ट खोलें। शेयर, फिर लिंक कॉपी करें। x.com और twitter.com '
+                                            'दोनों चलते हैं। केवल टेक्स्ट वाली पोस्ट में सहेजने को कुछ नहीं होता।'),
+                                           ('सूची चिपकाएँ',
+                                            'हर पोस्ट के लिए “लिंक जोड़ें” दबाएँ, या एक फ़ील्ड में कई लिंक '
+                                            'चिपकाएँ। ऑटो रखें ताकि वीडियो और पोस्ट की छवियाँ दोनों बचें।'),
+                                           ('ZIP डाउनलोड करें',
+                                            'डाउनलोड दबाएँ। सार्वजनिक वीडियो 720p तक MP4 बनता है। छवियाँ अलग फ़ाइल '
+                                            'बनती हैं। ब्राउज़र एक ZIP सहेजता है।')],
+                                 'sections': [['वीडियो और छवियाँ',
+                                               'वीडियो पोस्ट MP4 बनते हैं। छवि पोस्ट, और पोस्ट से जुड़े चित्र, छवि '
+                                               'फ़ाइलें बनते हैं — एक पोस्ट में कई चित्र हों तो हर एक अलग फ़ाइल, '
+                                               'क्रम में। ऑडियो (MP3) केवल वीडियो की ध्वनि रखता है और स्थिर चित्र '
+                                               'छोड़ देता है।',
+                                               'साइट खाते में प्रवेश नहीं करती। सुरक्षित प्रोफ़ाइल और केवल लॉग इन '
+                                               'पर दिखने वाली पोस्ट नहीं बचतीं। अगर बिना खाते ब्राउज़र पोस्ट न '
+                                               'खोले, तो यह डाउनलोडर भी नहीं खोल सकता।'],
+                                              ['कई पोस्ट, एक ZIP',
+                                               'जो थ्रेड या पोस्ट चाहिए उनकी लिंक चिपकाएँ, पूरा प्रोफ़ाइल नहीं। यह '
+                                               'पेज खाता क्रॉल नहीं करता। असफल पोस्ट सूची में रहती है, बाकी पूरे '
+                                               'होते हैं।',
+                                               'देखें <a href="/twitter-photo-downloader/">X फ़ोटो</a>, <a '
+                                               'href="/how-to/x/">X बल्क गाइड</a>, <a href="/terms/">नियम</a>।']],
+                                 'faq': [('x.com और twitter.com दोनों चलते हैं?',
+                                          'हाँ। दोनों एक ही सार्वजनिक पोस्ट की ओर जाते हैं और स्वीकार हैं।'),
+                                         ('पोस्ट में कई छवियाँ हों तो?',
+                                          'हर सार्वजनिक छवि ZIP में अलग फ़ाइल बनती है।'),
+                                         ('सुरक्षित खाते से?', 'नहीं। साइट लॉग इन नहीं करती।'),
+                                         ('Instagram या Reddit मिला सकते हैं?',
+                                          'हाँ। ऑटो रखें ताकि फ़ोटो चित्र रहें, एक ZIP में।')]},
+        '/pinterest-downloader/': {'title': 'Pinterest डाउनलोडर: पिन, फ़ोटो, वीडियो',
+                                   'desc': 'सार्वजनिक Pinterest पिन बल्क में डाउनलोड करें: फ़ोटो, कैरसेल और '
+                                           'वीडियो। 33 लिंक तक चिपकाएँ और एक ZIP सहेजें। बोर्ड क्रॉल नहीं।',
+                                   'h1': 'Pinterest डाउनलोडर <span class="m">कई पिन एक साथ</span>',
+                                   'lead': 'सार्वजनिक Pinterest पिन — फ़ोटो, कैरसेल या वीडियो — 33 तक चिपकाएँ और '
+                                           'एक ZIP सहेजें। बोर्ड या प्रोफ़ाइल की लिंक सभी पिन नहीं लाती।',
+                                   'crumb': 'Pinterest डाउनलोडर',
+                                   'tool': True,
+                                   'howto': [('हर पिन की लिंक कॉपी करें',
+                                              'खुला पिन खोलें और उसका पता कॉपी करें, बोर्ड या प्रोफ़ाइल का नहीं।'),
+                                             ('33 लिंक तक जोड़ें',
+                                              'उन्हें डाउनलोडर में चिपकाएँ। अन्य नेटवर्क भी जोड़ सकते हैं। ऑटो '
+                                              'रखें।'),
+                                             ('ZIP डाउनलोड करें',
+                                              'डाउनलोड दबाएँ। हर सार्वजनिक पिन अपनी तरह की फ़ाइल बनता है: चित्र, '
+                                              'स्लाइड या MP4।')],
+                                   'sections': [['पिन, पूरा बोर्ड नहीं',
+                                                 'यह पेज खुले पिन सहेजता है। ऑटो फ़ोटो को चित्र, वीडियो को MP4 '
+                                                 'रखता है। ऑडियो (MP3) केवल वीडियो पिन की ध्वनि, 192 kbps। बोर्ड, '
+                                                 'प्रोफ़ाइल या खोज क्रॉल नहीं होते: हर चाहिए पिन कॉपी करें, मुफ़्त '
+                                                 'पेज पर 33 तक।',
+                                                 'आप वीडियो पिन को Flickr या YouTube के साथ एक ZIP में मिला सकते '
+                                                 'हैं। “सार्वजनिक” का अर्थ दोबारा प्रकाशित करने की अनुमति नहीं है। '
+                                                 'केवल वही डाउनलोड करें जिसे सहेजने का अधिकार हो।'],
+                                                ['लॉग इन और सीमाएँ',
+                                                 'साइट Pinterest में प्रवेश नहीं करती। अगर पिन दिखाने के लिए '
+                                                 'Pinterest लॉग इन माँगे, तो यह साइट भी उसे नहीं खोलेगी। असफल '
+                                                 'पंक्ति failures.txt में जाती है; बाकी चलता रहता है।',
+                                                 'देखें <a href="/pinterest-video-downloader/">Pinterest '
+                                                 'वीडियो</a>, <a href="/how-to/pinterest/">Pinterest बल्क '
+                                                 'गाइड</a>।']],
+                                   'faq': [('पूरा बोर्ड एक लिंक से?',
+                                            'नहीं। हर खुले पिन की लिंक जोड़ें, मुफ़्त पेज पर 33 तक।'),
+                                           ('फ़ोटो और वीडियो दोनों?',
+                                            'हाँ, ऑटो पर। फ़ोटो चित्र रहती हैं, वीडियो MP4।'),
+                                           ('केवल ध्वनि?', 'हाँ। ऑडियो (MP3) चुनें; ध्वनि 192 kbps पर सहेजती है।'),
+                                           ('पिन क्यों छूटा?',
+                                            'वह बंद, हटाया हुआ हो सकता है, या लिंक बोर्ड की थी। वह पंक्ति और '
+                                            'failures.txt पढ़ें।')]},
+        '/reddit-downloader/': {'title': 'Reddit डाउनलोडर: वीडियो, छवियाँ, गैलरी',
+                                'desc': 'सार्वजनिक Reddit वीडियो, छवियाँ और गैलरी स्लाइड बल्क में डाउनलोड करें। 33 '
+                                        'पोस्ट लिंक तक चिपकाएँ और एक ZIP सहेजें।',
+                                'h1': 'Reddit डाउनलोडर <span class="m">पोस्ट और गैलरी के लिए</span>',
+                                'lead': 'सार्वजनिक Reddit वीडियो, छवियाँ और गैलरी के हर तत्व एक ZIP में सहेजें, 33 '
+                                        'लिंक तक, बिना लॉग इन। टेक्स्ट पोस्ट में फ़ाइल नहीं होती।',
+                                'crumb': 'Reddit डाउनलोडर',
+                                'tool': True,
+                                'howto': [('हर खुली पोस्ट कॉपी करें',
+                                           'पोस्ट खोलें और reddit.com पता कॉपी करें (या वह छोटी लिंक जो Reddit '
+                                           'दिखाए)।'),
+                                          ('33 लिंक तक चिपकाएँ',
+                                           'गैलरी, अकेली फ़ोटो, वीडियो और अन्य नेटवर्क मिला सकते हैं। ऑटो रखें।'),
+                                          ('ZIP डाउनलोड करें',
+                                           'हर सार्वजनिक छवि और गैलरी की हर स्लाइड अलग फ़ाइल बनती है; वीडियो '
+                                           'MP4।')],
+                                'sections': [['मीडिया पोस्ट, टेक्स्ट पोस्ट नहीं',
+                                              'यह पेज खुली Reddit पोस्ट का मीडिया सहेजता है। गैलरी ऑटो पर हर तत्व '
+                                              'की एक फ़ाइल, क्रम में। केवल टेक्स्ट वाली पोस्ट में सहेजने को कुछ '
+                                              'नहीं होता; वह पंक्ति failures.txt में जाती है, बाकी पूरा होता है।',
+                                              'आप Reddit छवियों को Imgur, Flickr या YouTube के साथ मिला सकते हैं, '
+                                              'मुफ़्त पेज पर 33 तक। Reddit खाता नहीं चाहिए।'],
+                                             ['क्या यह पेज नहीं करता',
+                                              'यह Reddit में लॉग इन नहीं करता। यह पूरे समुदाय को नहीं घूमता और '
+                                              'टिप्पणियाँ नहीं सहेजता। अगर पोस्ट बंद, हटाई हुई हो या Reddit लॉग इन '
+                                              'माँगे, पंक्ति कारण दिखाती है।',
+                                              'देखें <a href="/reddit-image-downloader/">Reddit छवियाँ</a>, <a '
+                                              'href="/how-to/reddit/">Reddit बल्क गाइड</a>।']],
+                                'faq': [('क्या Reddit खाता चाहिए?',
+                                         'नहीं। केवल वे पोस्ट बचती हैं जो बिना लॉग इन खुलती हैं।'),
+                                        ('गैलरी?', 'खुली गैलरी की हर छवि या वीडियो अलग फ़ाइल बनती है, क्रम में।'),
+                                        ('केवल टेक्स्ट हो तो?',
+                                         'सहेजने को कुछ नहीं। वह पंक्ति failures.txt में जाती है; बाकी पूरा होता '
+                                         'है।'),
+                                        ('Imgur या YouTube मिला सकते हैं?',
+                                         'हाँ। ऑटो रखें ताकि हर फ़ाइल सही प्रकार से, एक ZIP में बचे।')]},
+        '/vimeo-downloader/': {'title': 'Vimeo डाउनलोडर: खुले वीडियो एक साथ',
+                               'desc': 'सार्वजनिक Vimeo वीडियो बल्क में डाउनलोड करें। 33 लिंक तक चिपकाएँ और MP4 या '
+                                       'MP3 एक ZIP में सहेजें। पासवर्ड वाले वीडियो नहीं।',
+                               'h1': 'Vimeo डाउनलोडर <span class="m">खुली सूची के लिए</span>',
+                               'lead': 'सार्वजनिक Vimeo लिंक चिपकाएँ और MP4, मुफ़्त पेज पर 720p तक, एक ZIP में '
+                                       'सहेजें। बंद या पासवर्ड वाले वीडियो छूटते हैं, क्योंकि साइट लॉग इन नहीं '
+                                       'करती।',
+                               'crumb': 'Vimeo डाउनलोडर',
+                               'tool': True,
+                               'howto': [('हर खुली Vimeo लिंक कॉपी करें',
+                                          'खुला वीडियो खोलें और vimeo.com पता कॉपी करें।'),
+                                         ('33 लिंक तक चिपकाएँ',
+                                          'प्रारूप ऑटो या वीडियो (MP4) रखें। अन्य नेटवर्क भी जोड़ सकते हैं।'),
+                                         ('ZIP डाउनलोड करें',
+                                          'डाउनलोड दबाएँ। हर खुला वीडियो MP4 बनता है, मुफ़्त सीमाओं के भीतर।')],
+                               'sections': [['केवल खुले Vimeo वीडियो',
+                                             'यह पेज सार्वजनिक Vimeo वीडियो सहेजता है। ऑटो या MP4 चित्र रखता है। '
+                                             'ऑडियो (MP3) ध्वनि 192 kbps पर निकालता है। आप Vimeo को YouTube के साथ '
+                                             'उसी बैच में मिला सकते हैं, मुफ़्त पेज पर 33 तक।',
+                                             'साइट Vimeo में प्रवेश नहीं करती, इसलिए बंद या पासवर्ड-सुरक्षित '
+                                             'वीडियो नहीं बचते।'],
+                                            ['सीमाएँ और त्रुटियाँ',
+                                             'आपके प्लान से लंबा वीडियो (मुफ़्त पर लगभग 10 मिनट, प्रीमियम पर लगभग '
+                                             '60) केवल उसी पंक्ति में अस्वीकृत होता है। अगर Vimeo लॉग इन या '
+                                             'पासवर्ड माँगे, पंक्ति कारण दिखाती है और failures.txt में जाती है; '
+                                             'बाकी काम चलता है। ZIP सहेजें; सर्वर की प्रतियाँ लगभग एक घंटे बाद '
+                                             'हटती हैं।',
+                                             'देखें <a href="/vimeo-to-mp3/">Vimeo से MP3</a>, <a '
+                                             'href="/how-to/vimeo/">Vimeo बल्क गाइड</a>।']],
+                               'faq': [('बंद या पासवर्ड वाला वीडियो?',
+                                        'नहीं। बंद वीडियो का मोड नहीं है, Vimeo लॉग इन भी नहीं।'),
+                                       ('केवल ध्वनि?', 'हाँ। ऑडियो (MP3) चुनें, 192 kbps।'),
+                                       ('YouTube उसी ZIP में?', 'हाँ। दोनों चिपकाएँ।'),
+                                       ('गुणवत्ता?',
+                                        'मुफ़्त पेज पर 720p तक। प्रीमियम 1080p तक, जब स्रोत में हो।')]},
+        '/dailymotion-downloader/': {'title': 'Dailymotion डाउनलोडर: खुले वीडियो',
+                                     'desc': 'सार्वजनिक Dailymotion वीडियो बल्क में डाउनलोड करें। 33 लिंक तक '
+                                             'चिपकाएँ और एक ZIP सहेजें। बिना लॉग इन अक्सर 288p मिलता है।',
+                                     'h1': 'Dailymotion डाउनलोडर <span class="m">कई खुले लिंक</span>',
+                                     'lead': 'सार्वजनिक Dailymotion वीडियो चिपकाएँ और एक ZIP में सहेजें, 33 लिंक '
+                                             'तक। बिना लॉग इन Dailymotion अक्सर 288p देता है। प्रीमियम तेज़ स्रोत '
+                                             'नहीं गढ़ता।',
+                                     'crumb': 'Dailymotion डाउनलोडर',
+                                     'tool': True,
+                                     'howto': [('हर खुली लिंक कॉपी करें',
+                                                'खुला Dailymotion वीडियो खोलें और उसका पता कॉपी करें।'),
+                                               ('33 लिंक तक चिपकाएँ',
+                                                'अन्य नेटवर्क मिला सकते हैं। ऑटो या MP4 रखें।'),
+                                               ('ZIP डाउनलोड करें',
+                                                'डाउनलोड दबाएँ। जो सार्वजनिक फ़ाइल मिलती है वह ZIP में जाती है।')],
+                                     'sections': [['जो गुणवत्ता स्रोत देता है',
+                                                   'लॉग इन के बिना Dailymotion अक्सर 288p देता है। यह डाउनलोडर उसी '
+                                                   'खुली फ़ाइल को सहेजता है। मुफ़्त पेज 720p तक जाता है और '
+                                                   'प्रीमियम 1080p तक, लेकिन केवल जब स्रोत में वह गुणवत्ता हो। '
+                                                   'प्रीमियम तेज़ पिक्चर नहीं बनाता।',
+                                                   'ऑडियो (MP3) खुली ध्वनि 192 kbps पर निकालता है। बंद या लॉग इन '
+                                                   'वाले वीडियो छूटते हैं।'],
+                                                  ['बल्क सूची, एक ZIP',
+                                                   'आप Dailymotion को YouTube या Vimeo के साथ मिला सकते हैं, '
+                                                   'मुफ़्त पेज पर 33 तक। असफल पंक्ति कारण दिखाती है; बाकी पूरा '
+                                                   'होता है।',
+                                                   'देखें <a href="/how-to/dailymotion/">Dailymotion बल्क '
+                                                   'गाइड</a>, <a href="/mp3-downloader/">MP3 डाउनलोडर</a>।']],
+                                     'faq': [('मुझे 1080p क्यों नहीं मिला?',
+                                              'बिना लॉग इन Dailymotion अक्सर 288p ही देता है। प्रीमियम उस स्रोत से '
+                                              'बेहतर गुणवत्ता नहीं गढ़ता।'),
+                                             ('लॉग इन से बेहतर गुणवत्ता?',
+                                              'यह साइट Dailymotion में लॉग इन नहीं करती, इसलिए वही सार्वजनिक फ़ाइल '
+                                              'मिलती है।'),
+                                             ('अन्य नेटवर्क?', 'हाँ। एक सूची, एक ZIP।'),
+                                             ('केवल ध्वनि?', 'ऑडियो (MP3) चुनें, 192 kbps।')]},
+        '/imgur-downloader/': {'title': 'Imgur डाउनलोडर: छवियाँ और एल्बम',
+                               'desc': 'सार्वजनिक Imgur छवियाँ, एल्बम और वीडियो बल्क में डाउनलोड करें। 33 लिंक तक '
+                                       'चिपकाएँ। खुले एल्बम की हर छवि एक फ़ाइल बनती है।',
+                               'h1': 'Imgur डाउनलोडर <span class="m">छवियाँ और एल्बम</span>',
+                               'lead': 'सार्वजनिक Imgur छवियाँ, वीडियो और एल्बम सहेजें। खुले एल्बम की हर सार्वजनिक '
+                                       'छवि अलग फ़ाइल बनती है। 33 लिंक तक, एक ZIP।',
+                               'crumb': 'Imgur डाउनलोडर',
+                               'tool': True,
+                               'howto': [('हर खुली Imgur लिंक कॉपी करें',
+                                          'छवि, वीडियो या एल्बम का सार्वजनिक पता कॉपी करें।'),
+                                         ('33 लिंक तक चिपकाएँ',
+                                          'एल्बम और अकेली फ़ाइलें, साथ में अन्य नेटवर्क, एक सूची में आ सकते हैं। '
+                                          'ऑटो रखें।'),
+                                         ('ZIP डाउनलोड करें',
+                                          'डाउनलोड दबाएँ। खुले एल्बम का हर तत्व अलग फ़ाइल बनता है, क्रम में।')],
+                               'sections': [['एल्बम अपवाद: हर छवि एक फ़ाइल',
+                                             'ज़्यादातर साइटों पर प्रोफ़ाइल या बोर्ड की लिंक पूरी संग्रह नहीं '
+                                             'घूमती। Imgur एल्बम अपवाद है: एक सार्वजनिक एल्बम लिंक उसकी हर खुली '
+                                             'छवि या वीडियो को, क्रम में, अलग फ़ाइल बनाती है। अकेली छवि या वीडियो '
+                                             'एक फ़ाइल बनती है।',
+                                             'आप Imgur को Reddit या Flickr के साथ मिला सकते हैं, मुफ़्त पेज पर 33 '
+                                             'तक। साइट Imgur में लॉग इन नहीं करती, इसलिए छिपे या हटाए आइटम छूटते '
+                                             'हैं।'],
+                                            ['सीमाएँ',
+                                             'ऑडियो (MP3) स्थिर छवियाँ छोड़ देता है। एल्बम या फ़ोटो के लिए ऑटो '
+                                             'रखें। ZIP ब्राउज़र में बनता है; सर्वर प्रतियाँ लगभग एक घंटे बाद हटती '
+                                             'हैं।',
+                                             'देखें <a href="/how-to/imgur/">Imgur बल्क गाइड</a>, <a '
+                                             'href="/reddit-image-downloader/">Reddit छवियाँ</a>।']],
+                               'faq': [('एक एल्बम लिंक सारी छवियाँ लाएगी?',
+                                        'हाँ, अगर एल्बम बिना लॉग इन खुलता है। हर सार्वजनिक छवि या वीडियो अलग फ़ाइल '
+                                        'बनती है।'),
+                                       ('छिपा एल्बम?', 'नहीं। साइट लॉग इन नहीं करती।'),
+                                       ('Reddit मिला सकते हैं?', 'हाँ। ऑटो रखें, एक ZIP।'),
+                                       ('MP3 मोड?',
+                                        'स्थिर छवियाँ छूट जाती हैं। फ़ोटो या एल्बम के लिए ऑटो इस्तेमाल करें।')]},
+        '/flickr-downloader/': {'title': 'Flickr डाउनलोडर: सार्वजनिक फ़ोटो',
+                                'desc': 'सार्वजनिक Flickr फ़ोटो बल्क में डाउनलोड करें। 33 लिंक तक चिपकाएँ और चित्र '
+                                        'एक ZIP में सहेजें। फ़ोटोस्ट्रीम या एल्बम क्रॉल नहीं होते।',
+                                'h1': 'Flickr डाउनलोडर <span class="m">खुली फ़ोटो के लिए</span>',
+                                'lead': 'सार्वजनिक Flickr फ़ोटो चिपकाएँ और उन्हें चित्र के रूप में एक ZIP में '
+                                        'सहेजें, 33 लिंक तक। फ़ोटोस्ट्रीम या प्रोफ़ाइल की एक लिंक सारी फ़ोटो नहीं '
+                                        'लाती।',
+                                'crumb': 'Flickr डाउनलोडर',
+                                'tool': True,
+                                'howto': [('हर खुली फ़ोटो की लिंक कॉपी करें',
+                                           'फ़ोटो खोलें और उसका flickr.com पता कॉपी करें, सेट या प्रोफ़ाइल का '
+                                           'नहीं।'),
+                                          ('33 लिंक तक जोड़ें', 'अन्य नेटवर्क मिला सकते हैं। ऑटो रखें।'),
+                                          ('ZIP डाउनलोड करें',
+                                           'डाउनलोड दबाएँ। हर सार्वजनिक फ़ोटो एक चित्र फ़ाइल बनती है।')],
+                                'sections': [['अलग फ़ोटो, पूरा स्ट्रीम नहीं',
+                                              'यह पेज खुली Flickr फ़ोटो सहेजता है। ऑटो चित्र रखता है। '
+                                              'फ़ोटोस्ट्रीम, एल्बम या प्रोफ़ाइल क्रॉल नहीं होते: हर चाहिए फ़ोटो '
+                                              'कॉपी करें, मुफ़्त पेज पर 33 तक।',
+                                              'ऑडियो (MP3) स्थिर छवियाँ छोड़ देता है, इसलिए फ़ोटो सूची पर MP3 न '
+                                              'चुनें। आप Flickr को Imgur या Instagram के साथ मिला सकते हैं।'],
+                                             ['अधिकार और सीमाएँ',
+                                              'साइट Flickr में लॉग इन नहीं करती। निजी, मित्र-केवल या परिवार-केवल '
+                                              'फ़ोटो छूटती हैं। “सार्वजनिक” का अर्थ यह नहीं कि लाइसेंस किसी भी '
+                                              'उपयोग की अनुमति देता है। केवल वही सहेजें जिसका अधिकार हो।',
+                                              'देखें <a href="/how-to/flickr/">Flickr बल्क गाइड</a>, <a '
+                                              'href="/imgur-downloader/">Imgur</a>।']],
+                                'faq': [('पूरा फ़ोटोस्ट्रीम एक लिंक से?',
+                                         'नहीं। हर खुली फ़ोटो की लिंक जोड़ें, मुफ़्त पेज पर 33 तक।'),
+                                        ('क्या Flickr खाता चाहिए?',
+                                         'नहीं। केवल वे फ़ोटो बचती हैं जो बिना लॉग इन खुलती हैं।'),
+                                        ('MP3 मोड?', 'स्थिर छवियाँ छूट जाती हैं। फ़ोटो के लिए ऑटो रखें।'),
+                                        ('Instagram मिला सकते हैं?', 'हाँ। ऑटो, एक ZIP।')]},
+        '/wikimedia-downloader/': {'title': 'Wikimedia डाउनलोडर: वर्तमान फ़ाइलें',
+                                   'desc': 'Wikimedia Commons और Wikipedia की वर्तमान सार्वजनिक फ़ाइलें बल्क में '
+                                           'डाउनलोड करें। 33 लिंक तक। पुराने संस्करण या श्रेणियाँ नहीं।',
+                                   'h1': 'Wikimedia डाउनलोडर <span class="m">वर्तमान फ़ाइलों के लिए</span>',
+                                   'lead': 'Wikimedia Commons या Wikipedia की वर्तमान सार्वजनिक फ़ाइलें चिपकाएँ और '
+                                           'एक ZIP में सहेजें, 33 लिंक तक। यह पुराने संस्करण, लेख या पूरी श्रेणी '
+                                           'नहीं लाता।',
+                                   'crumb': 'Wikimedia डाउनलोडर',
+                                   'tool': True,
+                                   'howto': [('फ़ाइल पृष्ठ की लिंक कॉपी करें',
+                                              'Commons या Wikipedia पर वर्तमान फ़ाइल का पृष्ठ खोलें और उसका पता '
+                                              'कॉपी करें, श्रेणी या लेख का नहीं।'),
+                                             ('33 लिंक तक चिपकाएँ', 'अन्य नेटवर्क मिला सकते हैं। ऑटो रखें।'),
+                                             ('ZIP डाउनलोड करें',
+                                              'डाउनलोड दबाएँ। हर लिंक की वर्तमान फ़ाइल ZIP में जाती है।')],
+                                   'sections': [['वर्तमान फ़ाइल, इतिहास नहीं',
+                                                 'यह पेज वही वर्तमान सार्वजनिक फ़ाइल सहेजता है जो फ़ाइल पृष्ठ बिना '
+                                                 'लॉग इन दिखाता है। यह पुराने संशोधन नहीं लाता, और लेख या श्रेणी '
+                                                 'की लिंक संग्रह नहीं घूमती। हर चाहिए फ़ाइल की लिंक चिपकाएँ, '
+                                                 'मुफ़्त पेज पर 33 तक।',
+                                                 'छवियाँ चित्र बनती हैं; जहाँ वीडियो उपलब्ध हो, ऑटो उसे वीडियो '
+                                                 'फ़ाइल रख सकता है।'],
+                                                ['लाइसेंस और सीमाएँ',
+                                                 'कई Commons फ़ाइलें मुक्त लाइसेंस पर हैं, लेकिन लाइसेंस के साथ '
+                                                 'श्रेय और शर्तें पढ़ें। यह साइट लाइसेंस का काम आपके स्थान पर नहीं '
+                                                 'करती। ZIP ब्राउज़र में बनता है।',
+                                                 'देखें <a href="/how-to/wikimedia/">Wikimedia बल्क गाइड</a>, <a '
+                                                 'href="/supported-sites/">समर्थित साइटें</a>।']],
+                                   'faq': [('श्रेणी की लिंक सारी फ़ाइलें लाएगी?',
+                                            'नहीं। हर चाहिए फ़ाइल के पृष्ठ की लिंक जोड़ें।'),
+                                           ('पुराना संस्करण?',
+                                            'नहीं। केवल वर्तमान फ़ाइल बचती है, पुराने संशोधन नहीं।'),
+                                           ('लेख की लिंक?',
+                                            'लेख क्रॉल नहीं होता। फ़ाइल पृष्ठ की लिंक इस्तेमाल करें।'),
+                                           ('अन्य नेटवर्क?', 'हाँ। ऑटो, एक ZIP।')]}}}

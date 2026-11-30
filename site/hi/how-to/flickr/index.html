@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flickr की कई फ़ोटो एक साथ कैसे डाउनलोड करें</title>
+<meta name="description" content="कई सार्वजनिक Flickr फ़ोटो एक साथ डाउनलोड करें। 33 लिंक तक चिपकाएँ। फ़ोटोस्ट्रीम या एल्बम एक लिंक से नहीं घूमते।">
+<link rel="canonical" href="https://bulkmediadownloader.com/hi/how-to/flickr/">
+<link rel="alternate" hreflang="en" href="https://bulkmediadownloader.com/how-to/flickr/">
+<link rel="alternate" hreflang="x-default" href="https://bulkmediadownloader.com/how-to/flickr/">
+<link rel="alternate" hreflang="es" href="https://bulkmediadownloader.com/es/how-to/flickr/">
+<link rel="alternate" hreflang="pt" href="https://bulkmediadownloader.com/pt/how-to/flickr/">
+<link rel="alternate" hreflang="fr" href="https://bulkmediadownloader.com/fr/how-to/flickr/">
+<link rel="alternate" hreflang="de" href="https://bulkmediadownloader.com/de/how-to/flickr/">
+<link rel="alternate" hreflang="it" href="https://bulkmediadownloader.com/it/how-to/flickr/">
+<link rel="alternate" hreflang="id" href="https://bulkmediadownloader.com/id/how-to/flickr/">
+<link rel="alternate" hreflang="tr" href="https://bulkmediadownloader.com/tr/how-to/flickr/">
+<link rel="alternate" hreflang="ru" href="https://bulkmediadownloader.com/ru/how-to/flickr/">
+<link rel="alternate" hreflang="hi" href="https://bulkmediadownloader.com/hi/how-to/flickr/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="hi_IN">
+<meta property="og:site_name" content="Bulk Media Downloader">
+<meta property="og:title" content="Flickr की कई फ़ोटो एक साथ कैसे डाउनलोड करें">
+<meta property="og:description" content="कई सार्वजनिक Flickr फ़ोटो एक साथ डाउनलोड करें। 33 लिंक तक चिपकाएँ। फ़ोटोस्ट्रीम या एल्बम एक लिंक से नहीं घूमते।">
+<meta property="og:url" content="https://bulkmediadownloader.com/hi/how-to/flickr/">
+<meta property="og:image" content="https://bulkmediadownloader.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Flickr की कई फ़ोटो एक साथ कैसे डाउनलोड करें">
+<meta name="twitter:description" content="कई सार्वजनिक Flickr फ़ोटो एक साथ डाउनलोड करें। 33 लिंक तक चिपकाएँ। फ़ोटोस्ट्रीम या एल्बम एक लिंक से नहीं घूमते।">
+<meta name="theme-color" content="#2346d9">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  analytics_storage: 'denied',
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+  wait_for_update: 500
+});
+</script>
+<style>
+:root{--paper:#eef1f6;--card:#fff;--ink:#0e1b2e;--muted:#55657c;--line:#d5dce7;--cobalt:#2346d9;--cobalt-dark:#1a36ad;--marker:#f6d743}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--cobalt);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.top{display:flex;align-items:center;gap:12px;padding:18px 0}
+.top a.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:650}
+.top img{width:32px;height:32px;border-radius:8px}
+.top nav{margin-left:auto;display:flex;gap:18px;font-size:15px;flex-wrap:wrap}
+.top nav a{color:var(--muted);text-decoration:none}
+.top nav a:hover{color:var(--ink)}
+.langs{display:flex;flex-wrap:wrap;gap:4px 2px;margin:0;padding:0 0 10px;list-style:none;font-size:13px;align-items:center}
+.langs span{color:var(--muted);margin-right:6px}
+.langs a{color:var(--muted);text-decoration:none;padding:4px 7px;border-radius:8px}
+.langs a:hover{color:var(--ink)}
+.langs a[aria-current="true"]{color:var(--ink);font-weight:650;background:#fff;border:1px solid var(--line)}
+html[dir="rtl"] .top nav{margin-left:0;margin-right:auto}
+html[dir="rtl"] .langs{flex-direction:row;direction:rtl}
+html[dir="rtl"] .langs span{margin-right:0;margin-left:6px}
+html[dir="rtl"]{text-align:right}
+html[dir="rtl"] table.limits th,html[dir="rtl"] table.limits td{text-align:right}
+html[dir="rtl"] ol.steps,html[dir="rtl"] .prose,html[dir="rtl"] .lead,html[dir="rtl"] .hero,html[dir="rtl"] .crumbs,html[dir="rtl"] footer,html[dir="rtl"] .end,html[dir="rtl"] .note,html[dir="rtl"] .small,html[dir="rtl"] .faq,html[dir="rtl"] caption{text-align:right}
+html[dir="rtl"] .plans,html[dir="rtl"] .platforms,html[dir="rtl"] ul.related,html[dir="rtl"] footer nav{direction:rtl}
+html[dir="rtl"] .tool input,html[dir="rtl"] .tool textarea,html[dir="rtl"] .tool select{text-align:right}
+.link-icon{width:32px;height:32px;border-radius:8px}
+@media(max-width:700px){.top{flex-wrap:wrap}.top nav{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap;gap:16px;font-size:14px;white-space:nowrap;padding-bottom:4px}}
+h1,h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.15;letter-spacing:-.015em}
+h1{font-size:clamp(32px,4.4vw,46px);margin:12px 0 8px;font-weight:750;max-width:18em}
+h1 .m{background:linear-gradient(transparent 60%,var(--marker) 60% 92%,transparent 92%)}
+.sub h1{font-size:clamp(30px,4vw,42px);margin:8px 0 8px}
+h2{font-size:clamp(26px,3.4vw,34px);margin:64px 0 14px;font-weight:700}
+h3{font-size:19px;margin:0 0 6px;font-weight:650}
+p.lead{font-size:20px;color:var(--muted);max-width:36em;margin:0 0 26px}
+.cta{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--cobalt);color:#fff;text-decoration:none;font-weight:650;padding:15px 26px;border-radius:12px;font-size:18px}
+.btn[hidden],button[hidden]{display:none !important}
+.btn:hover{background:var(--cobalt-dark)}
+.small{font-size:14px;color:var(--muted)}
+.hero{padding:0 0 8px}
+.hero .lead{font-size:18px;margin:0 0 14px;max-width:40em}
+.prose h3{margin:22px 0 6px}
+.related{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;padding:0;list-style:none}
+.related a{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none;font-size:14px}
+.demo{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;font:13px/1.9 Consolas,"Cascadia Mono",ui-monospace,monospace}
+.demo .col{background:#f6f8fb;border-radius:10px;padding:10px 12px;overflow:hidden}
+.demo .col div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo .arrow{font:700 26px system-ui;color:var(--cobalt)}
+.demo .files div::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--cobalt);margin-right:8px}
+.demo .files div.ph::before{background:var(--marker)}
+.cap{grid-column:1/-1;font:13px/1.4 system-ui;color:var(--muted);margin:2px 2px 0}
+ol.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+@media(max-width:780px){ol.steps{grid-template-columns:1fr}}
+ol.steps li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;counter-increment:s}
+ol.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;margin-bottom:10px}
+table.limits{width:100%;border-collapse:collapse;margin:18px 0 24px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px}
+table.limits th,table.limits td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.limits th{background:#f6f8fb;font-weight:650}
+table.limits tr:last-child td,table.limits tr:last-child th{border-bottom:0}
+table.limits caption{text-align:left;font-weight:650;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card a.more{font-size:15px}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px 34px}
+.why p{margin:4px 0 14px;color:var(--muted)}
+.why h3{margin-top:8px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{margin:10px 0 2px;color:var(--muted)}
+.note{border-left:4px solid var(--marker);background:#fff;padding:14px 18px;border-radius:0 12px 12px 0;margin:28px 0}
+.prose{max-width:46em}
+.prose p,.prose li{color:#24344b}
+.crumbs{font-size:14px;color:var(--muted);margin-top:10px}
+.crumbs a{color:var(--muted)}
+.end{background:var(--ink);color:#fff;border-radius:20px;padding:34px;margin:70px 0 30px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.end h2{margin:0;color:#fff;font-size:28px}
+.end .btn{background:var(--marker);color:var(--ink);margin-left:auto}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color:var(--muted)}
+footer nav{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+footer a,footer .text-link{color:var(--muted)}
+footer .text-link{background:none;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.consent{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(14,27,46,.08)}
+.consent[hidden]{display:none}
+.consent .bar{max-width:1080px;margin:0 auto;padding:12px 24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.consent p{margin:0;flex:1 1 220px;font-size:14.5px;line-height:1.45}
+.consent .actions{display:flex;gap:8px;flex:1 1 220px}
+.consent button{flex:1;min-height:44px;border-radius:10px;padding:10px 16px;font:650 15px/1 system-ui,sans-serif;cursor:pointer}
+.consent .no{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.consent .yes{background:var(--cobalt);color:#fff;border:2px solid var(--cobalt)}
+body.consent-open{padding-bottom:8.5rem}
+@media(max-width:600px){.consent .actions{flex-basis:100%}}
+.ad-slot{margin:18px 0;min-height:90px;display:flex;align-items:center;justify-content:center;background:#f3f5f8;border:1px dashed #c5ceda;border-radius:12px;color:#7b8798;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.platforms{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.plat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px}
+.plat h3{margin:0 0 8px}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:700;letter-spacing:.02em;padding:3px 8px;border-radius:999px}
+.badge.v{background:#e7eefe;color:#2346d9}
+.badge.p{background:#fff4c8;color:#6a4e00}
+.plat p{margin:8px 0 0;color:var(--muted);font-size:14px}
+.ad-slot .ad-placeholder{padding:28px 12px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:20px 0 28px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.plan h2{margin:0 0 8px;font-size:28px}
+.plan.featured{border-color:var(--cobalt);box-shadow:0 0 0 1px var(--cobalt)}
+.plan .price{font:750 36px/1 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;margin:8px 0}
+.plan button[disabled]{background:#9aa7bd;color:#fff;border:0;border-radius:12px;padding:12px 18px;font:650 16px/1 system-ui,sans-serif;width:100%}
+.plan .btn, .plan button.btn{display:block;width:100%;text-align:center;border:0;cursor:pointer}
+.save{display:inline-block;background:#e7f6ee;color:#0d6b3d;font-size:13px;font-weight:700;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+html.no-ads .ad-slot{display:none !important}
+.ad-slot[hidden]{display:none !important}
+
+.tool{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 1px 0 var(--line)}
+.tool .cnt{display:flex;align-items:baseline;gap:10px;min-height:40px;margin-bottom:8px}
+.tool .cnt b{font:750 34px/1 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;background:linear-gradient(transparent 58%,var(--marker) 58% 92%,transparent 92%);padding:0 4px}
+.tool .cnt span{color:var(--muted);font-size:15px}
+.link-rows{display:flex;flex-direction:column;gap:8px}
+.link-row{display:flex;gap:8px;align-items:center}
+.link-row input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#f8fafc;font:16px/1.4 Consolas,"Cascadia Mono",ui-monospace,monospace;color:var(--ink)}
+.link-row button{flex:0 0 auto;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;font:600 14px/1 system-ui,sans-serif;cursor:pointer;color:var(--ink)}
+#add-link{margin-top:8px;min-height:44px;border:1px dashed var(--line);background:#fff;border-radius:12px;padding:12px 14px;font:650 16px/1 system-ui,sans-serif;cursor:pointer;color:var(--cobalt)}
+#add-link:disabled{color:var(--muted);cursor:not-allowed}
+@media(max-width:600px){.link-row{flex-wrap:wrap}.link-row input{flex:1 1 100%}}
+.tool .row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.tool select{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;font:inherit;font-size:16px;color:var(--ink)}
+.tool button.go{flex:1;min-width:180px;border:0;border-radius:12px;padding:14px;background:var(--cobalt);color:#fff;font:650 17px/1 system-ui,sans-serif;cursor:pointer}
+.tool button.go:hover{background:var(--cobalt-dark)}
+.tool button.go:disabled{background:#9aa7bd;cursor:not-allowed}
+.tool .err{color:#c23b3b;font-size:14px;margin-top:8px;min-height:1em}
+.tool .hint{font-size:13.5px;color:var(--muted);margin-top:8px}
+.res{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.res .it>div{min-width:0}
+.res .it{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #edf0f5;font-size:14px}
+.res .it:last-child{border-bottom:0}
+.res .src{font-size:12px;color:var(--muted)}
+.res .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.res .e{color:#c23b3b;font-size:13px}
+.res .st{font-size:13px;white-space:nowrap;color:var(--muted)}
+.res .st.done{color:#148a5b}
+.res .bar{height:5px;background:#e7ebf2;border-radius:3px;overflow:hidden;margin-top:4px}
+.res .bar i{display:block;height:100%;background:var(--cobalt);transition:width .4s}
+.res .files a{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zip{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#f6f8fb;border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.zip a{background:var(--ink);color:#fff;text-decoration:none;font-weight:650;padding:11px 18px;border-radius:10px}
+.zip span{font-size:13.5px;color:var(--muted)}
+.zip button{background:var(--ink);color:#fff;border:0;font-weight:650;padding:11px 18px;border-radius:10px;cursor:pointer;font-size:16px}
+.zip button:hover{background:#000}
+@media(max-width:600px){.tool button.go,.tool select{width:100%}.res .it{grid-template-columns:minmax(0,1fr) auto}}
+html.ads-fewer [data-ad="banner-rect"]{display:none !important}
+@media(prefers-reduced-motion:reduce){.res .bar i{transition:none}}
+</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bulkmediadownloader.com/#organization","name":"Bulk Media Downloader","url":"https://bulkmediadownloader.com/","logo":{"@type":"ImageObject","url":"https://bulkmediadownloader.com/icon-512.png"}},{"@type":"WebSite","@id":"https://bulkmediadownloader.com/#website","name":"Bulk Media Downloader","url":"https://bulkmediadownloader.com/","inLanguage":"hi","publisher":{"@id":"https://bulkmediadownloader.com/#organization"}},{"@type":"WebPage","@id":"https://bulkmediadownloader.com/hi/how-to/flickr/#webpage","url":"https://bulkmediadownloader.com/hi/how-to/flickr/","name":"Flickr \u0915\u0940 \u0915\u0908 \u092b\u093c\u094b\u091f\u094b \u090f\u0915 \u0938\u093e\u0925 \u0915\u0948\u0938\u0947 \u0921\u093e\u0909\u0928\u0932\u094b\u0921 \u0915\u0930\u0947\u0902","description":"\u0915\u0908 \u0938\u093e\u0930\u094d\u0935\u091c\u0928\u093f\u0915 Flickr \u092b\u093c\u094b\u091f\u094b \u090f\u0915 \u0938\u093e\u0925 \u0921\u093e\u0909\u0928\u0932\u094b\u0921 \u0915\u0930\u0947\u0902\u0964 33 \u0932\u093f\u0902\u0915 \u0924\u0915 \u091a\u093f\u092a\u0915\u093e\u090f\u0901\u0964 \u092b\u093c\u094b\u091f\u094b\u0938\u094d\u091f\u094d\u0930\u0940\u092e \u092f\u093e \u090f\u0932\u094d\u092c\u092e \u090f\u0915 \u0932\u093f\u0902\u0915 \u0938\u0947 \u0928\u0939\u0940\u0902 \u0918\u0942\u092e\u0924\u0947\u0964","inLanguage":"hi","isPartOf":{"@id":"https://bulkmediadownloader.com/#website"}},{"@type":"WebApplication","@id":"https://bulkmediadownloader.com/#webapp","name":"Bulk Media Downloader","url":"https://bulkmediadownloader.com/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript. Works in a phone or computer browser.","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD","description":"Up to 33 links at once, video up to 720p, about 10 minutes."},{"@type":"Offer","name":"Premium monthly","price":"28.00","priceCurrency":"USD","description":"$28 a month. 500 links each calendar month, up to 100 at once, up to 1080p."},{"@type":"Offer","name":"Premium yearly","price":"120.00","priceCurrency":"USD","description":"$120 a year. Same 500 links each calendar month as the monthly plan."}],"description":"Paste public links and download the videos and photos as one ZIP."},{"@type":"HowTo","name":"Flickr \u0915\u0940 \u0915\u0908 \u092b\u093c\u094b\u091f\u094b \u090f\u0915 \u0938\u093e\u0925 \u0915\u0948\u0938\u0947 \u0921\u093e\u0909\u0928\u0932\u094b\u0921 \u0915\u0930\u0947\u0902","totalTime":"PT2M","tool":{"@type":"HowToTool","name":"Bulk Media Downloader"},"step":[{"@type":"HowToStep","position":1,"name":"\u0939\u0930 \u092b\u093c\u094b\u091f\u094b \u0915\u0940 \u0932\u093f\u0902\u0915 \u0915\u0949\u092a\u0940 \u0915\u0930\u0947\u0902","text":"\u092b\u093c\u094b\u091f\u094b \u0915\u093e flickr.com \u092a\u0924\u093e \u0932\u0947\u0902, \u0938\u0947\u091f \u092f\u093e \u092a\u094d\u0930\u094b\u092b\u093c\u093e\u0907\u0932 \u0915\u093e \u0928\u0939\u0940\u0902\u0964"},{"@type":"HowToStep","position":2,"name":"\u0938\u0942\u091a\u0940 \u092c\u0928\u093e\u090f\u0901","text":"33 \u0924\u0915 \u091c\u094b\u0921\u093c\u0947\u0902, \u0905\u0928\u094d\u092f \u0928\u0947\u091f\u0935\u0930\u094d\u0915 \u0938\u0939\u093f\u0924\u0964 \u0911\u091f\u094b \u0930\u0916\u0947\u0902\u0964"},{"@type":"HowToStep","position":3,"name":"ZIP \u0938\u0939\u0947\u091c\u0947\u0902","text":"\u0921\u093e\u0909\u0928\u0932\u094b\u0921 \u0926\u092c\u093e\u090f\u0901\u0964 \u0939\u0930 \u0916\u0941\u0932\u0940 \u092b\u093c\u094b\u091f\u094b \u090f\u0915 \u091a\u093f\u0924\u094d\u0930 \u092b\u093c\u093e\u0907\u0932 \u092c\u0928\u0924\u0940 \u0939\u0948\u0964"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"\u092a\u0942\u0930\u093e \u092b\u093c\u094b\u091f\u094b\u0938\u094d\u091f\u094d\u0930\u0940\u092e?","acceptedAnswer":{"@type":"Answer","text":"\u0928\u0939\u0940\u0902\u0964 \u0939\u0930 \u092b\u093c\u094b\u091f\u094b \u0915\u0940 \u0932\u093f\u0902\u0915 \u091a\u093f\u092a\u0915\u093e\u090f\u0901\u0964"}},{"@type":"Question","name":"\u0916\u093e\u0924\u093e \u091a\u093e\u0939\u093f\u090f?","acceptedAnswer":{"@type":"Answer","text":"\u0928\u0939\u0940\u0902\u0964 \u0915\u0947\u0935\u0932 \u0916\u0941\u0932\u0940 \u092b\u093c\u094b\u091f\u094b\u0964"}},{"@type":"Question","name":"MP3?","acceptedAnswer":{"@type":"Answer","text":"\u091a\u093f\u0924\u094d\u0930 \u091b\u0942\u091f \u091c\u093e\u0924\u0947 \u0939\u0948\u0902\u0964 \u0911\u091f\u094b \u0930\u0916\u0947\u0902\u0964"}},{"@type":"Question","name":"Instagram \u0938\u093e\u0925 \u092e\u0947\u0902?","acceptedAnswer":{"@type":"Answer","text":"\u0939\u093e\u0901\u0964 \u090f\u0915 ZIP\u0964"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bulk Media Downloader","item":"https://bulkmediadownloader.com/hi/"},{"@type":"ListItem","position":2,"name":"Flickr","item":"https://bulkmediadownloader.com/hi/how-to/flickr/"}]}]}]</script>
+</head>
+<body class="sub">
+<div class="wrap">
+<header class="top"><a class="brand" href="/hi/"><img src="/favicon-32.png" alt="" width="32" height="32">Bulk Media Downloader</a><nav aria-label="Downloaders"><a href="/hi/youtube-downloader/" data-i18n="nav_yt">YouTube</a><a href="/hi/instagram-downloader/" data-i18n="nav_ig">Instagram</a><a href="/hi/tiktok-downloader/" data-i18n="nav_tt">TikTok</a><a href="/hi/facebook-downloader/" data-i18n="nav_fb">Facebook</a><a href="/hi/pricing/">कीमतें</a><a href="/login/" id="nav-account">साइन इन</a></nav></header>
+<ul class="langs" aria-label="Language"><span>Language</span><li><a href="/how-to/flickr/" hreflang="en" lang="en">English</a></li><li><a href="/es/how-to/flickr/" hreflang="es" lang="es">Español</a></li><li><a href="/pt/how-to/flickr/" hreflang="pt" lang="pt">Português</a></li><li><a href="/id/how-to/flickr/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/fr/how-to/flickr/" hreflang="fr" lang="fr">Français</a></li><li><a href="/de/how-to/flickr/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/how-to/flickr/" hreflang="it" lang="it">Italiano</a></li><li><a href="/tr/how-to/flickr/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/how-to/flickr/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/hi/how-to/flickr/" hreflang="hi" lang="hi" aria-current="true">हिन्दी</a></li></ul>
+<div class="crumbs"><a href="/hi/">Bulk Media Downloader</a> / Flickr</div>
+<main>
+
+<section class="hero">
+<h1>Flickr की कई फ़ोटो एक साथ कैसे डाउनलोड करें</h1>
+<p class="lead">खुली Flickr फ़ोटो की लिंक चिपकाएँ और चित्र एक ZIP में सहेजें। फ़ोटोस्ट्रीम, सेट या प्रोफ़ाइल की एक लिंक सारी फ़ोटो नहीं लाती। ऊपर वही टूल है।</p>
+<div class="tool" id="tool">
+  <div class="cnt" aria-live="polite"><b id="n">0</b><span id="kinds">links. Add one below.</span></div>
+  <p id="links-label" class="small" data-i18n="links_label" style="margin:0 0 6px">Links from YouTube, Instagram, TikTok, X, Facebook and more</p>
+  <div id="link-rows" role="group" aria-labelledby="links-label"></div>
+  <button type="button" id="add-link" data-i18n="add_link">+ Add link</button>
+  <div class="row">
+    <select id="format" data-i18n-label="fmt_label" aria-label="Format"><option value="auto" data-i18n="fmt_auto">Auto (video or photos)</option><option value="mp4" data-i18n="fmt_mp4">Video (MP4)</option><option value="mp3" data-i18n="fmt_mp3">Audio (MP3)</option></select>
+    <select id="quality" data-i18n-label="q_label" aria-label="Quality"><option value="720" data-i18n="q720">Up to 720p</option><option value="480" data-i18n="q480">Up to 480p</option><option value="360" data-i18n="q360">Up to 360p</option></select>
+    <button class="go" id="go" type="button" disabled data-i18n="download">Download</button>
+  </div>
+  <p class="hint" id="yt-cap">YouTube above 720p is for Premium.</p>
+  <div id="turnstile" hidden></div>
+  <div class="err" id="err" role="alert"></div>
+  <div class="hint" data-i18n="hint">Up to 33 links at once. Auto saves the video, the photos, or both. When a site allows it, the file downloads in your browser; otherwise the server streams or prepares it.</div>
+  <div class="res" id="res" hidden></div>
+</div>
+
+</section>
+
+<table class="limits">
+  <caption>इस साइट की सीमाएँ</caption>
+  <thead><tr><th></th><th>मुफ़्त</th><th>प्रीमियम</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">एक बैच में लिंक</th><td>33</td><td>100</td></tr>
+    <tr><th scope="row">वीडियो गुणवत्ता</th><td>720p (खड़े Short के लिए 720×1280; सीमा छोटी भुजा पर है)</td><td>1080p</td></tr>
+    <tr><th scope="row">वीडियो की लंबाई</th><td>लगभग 10 मिनट</td><td>लगभग 60 मिनट</td></tr>
+    <tr><th scope="row">प्रति घंटे लिंक</th><td>एक पते से लगभग 120</td><td>आपका बैच मुफ़्त बैचों से पहले चलता है</td></tr>
+    <tr><th scope="row">मासिक लिंक</th><td>कोई मासिक ऊपरी सीमा नहीं (बैच और घंटे की सीमाएँ लागू रहती हैं)</td><td>साइन-इन खाते के लिए प्रत्येक कैलेंडर माह (UTC) में 500, फिर महीने रीसेट होने तक मुफ़्त सीमाएँ</td></tr>
+    <tr><th scope="row">विज्ञापन</th><td>इस समय बंद</td><td>इस समय बंद</td></tr>
+    <tr><th scope="row">निजी पोस्ट, Stories, Highlights</th><td>समर्थित नहीं (साइट लॉग इन नहीं करती)</td><td>समर्थित नहीं</td></tr>
+  </tbody>
+</table>
+
+<ol class="steps"><li><h3>हर फ़ोटो की लिंक कॉपी करें</h3>फ़ोटो का flickr.com पता लें, सेट या प्रोफ़ाइल का नहीं।</li><li><h3>सूची बनाएँ</h3>33 तक जोड़ें, अन्य नेटवर्क सहित। ऑटो रखें।</li><li><h3>ZIP सहेजें</h3>डाउनलोड दबाएँ। हर खुली फ़ोटो एक चित्र फ़ाइल बनती है।</li></ol>
+<div class="prose">
+<h2>अलग फ़ोटो, स्ट्रीम नहीं</h2>
+<p>हर चाहिए फ़ोटो कॉपी करें। फ़ोटोस्ट्रीम, एल्बम और प्रोफ़ाइल क्रॉल नहीं होते। निजी, मित्र-केवल या परिवार-केवल फ़ोटो छूटती हैं, क्योंकि साइट Flickr में प्रवेश नहीं करती।</p>
+<h2>प्रारूप</h2>
+<p>ऑटो चित्र रखता है। MP3 स्थिर छवियाँ छोड़ देता है — फ़ोटो सूची पर उसे न चुनें।</p>
+<h2>कई फ़ोटो, एक ZIP</h2>
+<p>एक-लिंक वाला Flickr टूल हर फ़ोटो पर दोहराव करता है। यहाँ 33 लिंक एक काम हैं।</p>
+<h2>अन्य नेटवर्क</h2>
+<p>Flickr को Imgur या Instagram के साथ मिला सकते हैं, एक ZIP में।</p>
+<h2>लाइसेंस</h2>
+<p>कुछ Flickr फ़ोटो Creative Commons पर हैं, कुछ सभी अधिकार सुरक्षित रखती हैं। लाइसेंस पढ़ें। “सार्वजनिक” अपने आप हर उपयोग की अनुमति नहीं है।</p>
+<h2>जब कोई फ़ोटो असफल हो</h2>
+<p>वह निजी या हटाई हो सकती है, या लिंक सेट की थी। कारण पंक्ति पर है। देखें <a href="/hi/flickr-downloader/">Flickr डाउनलोडर</a>, <a href="/hi/imgur-downloader/">Imgur</a>, <a href="/hi/troubleshooting/">त्रुटियाँ</a>।</p>
+
+
+</div>
+
+
+<h2 id="faq">Frequently asked questions</h2><div class="prose"><h3>पूरा फ़ोटोस्ट्रीम?</h3><p>नहीं। हर फ़ोटो की लिंक चिपकाएँ।</p><h3>खाता चाहिए?</h3><p>नहीं। केवल खुली फ़ोटो।</p><h3>MP3?</h3><p>चित्र छूट जाते हैं। ऑटो रखें।</p><h3>Instagram साथ में?</h3><p>हाँ। एक ZIP।</p></div>
+
+<section class="end"><h2 data-i18n="end_h_plain">Paste the links. Get the files.</h2><a class="btn" data-i18n="end_btn" href="/hi/">Open the downloader</a></section>
+</main>
+<footer>
+<nav><a href="/hi/" data-i18n="nav_home">Home</a><a href="/hi/youtube-downloader/" data-i18n="nav_yt">YouTube</a><a href="/hi/instagram-downloader/" data-i18n="nav_ig">Instagram</a><a href="/hi/tiktok-downloader/" data-i18n="nav_tt">TikTok</a><a href="/hi/facebook-downloader/" data-i18n="nav_fb">Facebook</a><a href="/hi/pricing/">कीमतें</a><a href="/hi/instagram-downloader/">Instagram</a><a href="/hi/tiktok-downloader/">TikTok</a><a href="/hi/youtube-downloader/">YouTube</a><a href="/hi/twitter-downloader/">X</a><a href="/hi/pinterest-downloader/">Pinterest</a><a href="/hi/imgur-downloader/">Imgur</a><a href="/hi/flickr-downloader/">Flickr</a><a href="/hi/wikimedia-downloader/">Wikimedia</a><a href="/privacy/" data-i18n="nav_privacy">Privacy</a><a href="/terms/" data-i18n="nav_terms">Terms</a><a href="/refund/">Refunds</a><a href="/hi/troubleshooting/">Help</a><button type="button" class="text-link" id="cookie-settings" data-i18n="cookie_settings">Cookie settings</button></nav>
+<p data-i18n="footer_note">केवल वही डाउनलोड करें जो आपने बनाया है या जिसके उपयोग की अनुमति आपके पास है। Bulk Media Downloader Instagram, Meta, TikTok, YouTube, X, Facebook, Pinterest या Reddit से जुड़ा नहीं है; उनके नाम केवल यह बताने के लिए हैं कि साइट कौन से लिंक पढ़ती है।</p>
+</footer>
+</div>
+<div id="consent" class="consent" hidden>
+  <div class="bar">
+    <p data-i18n="consent_text">Cookies for analytics stay off until you press Accept. Reject leaves them off.</p>
+    <div class="actions">
+      <button type="button" class="no" id="consent-no" data-i18n="consent_no">Reject</button>
+      <button type="button" class="yes" id="consent-yes" data-i18n="consent_yes">Accept</button>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var KEY = 'bmd-consent';
+  var GID = "G-F0VVLE71P2";
+  var bar = document.getElementById('consent');
+  function read() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+  function save(value) { try { localStorage.setItem(KEY, value); } catch (e) {} }
+  function loadGa() {
+    if (window.__bmdGaLoaded) return;
+    window.__bmdGaLoaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GID;
+    s.onload = function () {
+      gtag('js', new Date());
+      gtag('config', GID);
+    };
+    document.head.appendChild(s);
+  }
+  function apply(granted) {
+    var state = granted ? 'granted' : 'denied';
+    gtag('consent', 'update', {
+      analytics_storage: state,
+      ad_storage: state,
+      ad_user_data: state,
+      ad_personalization: state
+    });
+    save(state);
+    if (granted) loadGa();
+    if (bar) bar.hidden = true;
+    document.body.classList.remove('consent-open');
+  }
+  function openBar() {
+    if (!bar) return;
+    bar.hidden = false;
+    document.body.classList.add('consent-open');
+  }
+  if (read() === 'granted') loadGa();
+  else if (!read()) openBar();
+  var yes = document.getElementById('consent-yes');
+  var no = document.getElementById('consent-no');
+  if (yes) yes.addEventListener('click', function () { apply(true); });
+  if (no) no.addEventListener('click', function () { apply(false); });
+  var settings = document.getElementById('cookie-settings');
+  if (settings) settings.addEventListener('click', openBar);
+})();
+window.bmdTrack = function (name, params) {
+  if (typeof gtag !== 'function') return;
+  var allowed = {platform: 1, quality: 1, error_type: 1, limit_type: 1, value: 1, currency: 1, transaction_id: 1};
+  var clean = {};
+  params = params || {};
+  Object.keys(allowed).forEach(function (key) {
+    if (params[key] == null || params[key] === '') return;
+    var value = params[key];
+    if (typeof value === 'string' && (value.indexOf('http') >= 0 || value.indexOf('@') >= 0 || value.indexOf('://') >= 0)) return;
+    clean[key] = value;
+  });
+  gtag('event', name, clean);
+};
+</script>
+<script src="/config.js"></script>
+
+<script src="/auth.js"></script>
+
+<script>
+(function () {
+  var STR = {"nav_home":"होम","nav_yt":"YouTube","nav_ig":"Instagram","nav_tt":"TikTok","nav_fb":"Facebook","nav_reels":"Instagram Reels","nav_photos":"Instagram फ़ोटो","nav_tiktok":"TikTok","nav_shorts":"YouTube Shorts","nav_videos":"YouTube वीडियो","nav_privacy":"गोपनीयता","nav_terms":"नियम","cookie_settings":"कुकी सेटिंग","consent_text":"एनालिटिक्स कुकीज़ तब तक बंद रहती हैं जब तक आप स्वीकार दबाते नहीं। अस्वीकार करने पर वे बंद रहती हैं।","consent_yes":"स्वीकार करें","consent_no":"अस्वीकार करें","end_h_tool":"लिंक चिपकाएँ। फ़ाइलें पाएँ।","end_h_plain":"लिंक चिपकाएँ। फ़ाइलें पाएँ।","end_btn":"डाउनलोडर खोलें","footer_note":"केवल वही डाउनलोड करें जो आपने बनाया है या जिसके उपयोग की अनुमति आपके पास है। Bulk Media Downloader Instagram, Meta, TikTok, YouTube, X, Facebook, Pinterest या Reddit से जुड़ा नहीं है; उनके नाम केवल यह बताने के लिए हैं कि साइट कौन से लिंक पढ़ती है।","ad_label":"विज्ञापन","ad_title":"विज्ञापन","continue_zip":"ZIP पर जारी रखें","links_label":"YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion और अन्य से वीडियो और फ़ोटो","links_ph":"https://www.youtube.com/watch?v=...\nhttps://www.instagram.com/p/...\nhttps://www.pinterest.com/pin/...","fmt_label":"फ़ॉर्मैट","q_label":"गुणवत्ता","fmt_auto":"ऑटो (वीडियो या फ़ोटो)","fmt_mp4":"वीडियो (MP4)","fmt_mp3":"ऑडियो (MP3)","q1080":"1080p तक","q720":"720p तक","q480":"480p तक","q360":"360p तक","yt_hd_note":"{n}p से ऊपर YouTube प्रीमियम के लिए है।","hint":"एक लिंक से शुरू करें। “लिंक जोड़ें” एक और पंक्ति बनाता है, अधिकतम 33। एक फ़ील्ड में कई लिंक चिपकाने पर वे पंक्तियों में बँट जाते हैं। ऑटो वीडियो, फ़ोटो, या दोनों सहेजता है।","path_direct":"आपका ब्राउज़र","path_link":"सीधा लिंक","path_tunnel":"स्ट्रीम","path_server":"सर्वर","path_mixed":"ब्राउज़र + सर्वर","building":"आपके ब्राउज़र में ZIP बन रहा है…","zip_fail":"ब्राउज़र में ZIP नहीं बन सका। फिर कोशिश करें।","kinds_empty":"लिंक। नीचे एक जोड़ें।","download":"डाउनलोड","add_link":"+ लिंक जोड़ें","paste_link":"चिपकाएँ","remove_link":"हटाएँ","link_label":"लिंक {n}","paste_label":"लिंक {n} में चिपकाएँ","remove_label":"लिंक {n} हटाएँ","one_link":"लिंक","few_links":"लिंक","many_links":"लिंक","over_max":"यहाँ एक साथ अधिकतम {n}।","name_instagram":"Instagram","name_tiktok":"TikTok","name_youtube":"YouTube","name_x":"X","name_facebook":"Facebook","name_vimeo":"Vimeo","name_other":"लिंक","state_queued":"कतार में","state_extracting":"जाँच","state_downloading":"डाउनलोड हो रहा है","state_done":"हो गया","state_error":"त्रुटि","of":"में से","done_word":"हो गया","keep_open":"इस पेज को खुला रखें।","packing":"ZIP तैयार हो रहा है…","downloaded_hour":"डाउनलोड हुआ। एक घंटे तक उपलब्ध।","nothing":"इन लिंक से कुछ भी डाउनलोड नहीं हो सका।","zip_btn":"सभी डाउनलोड करें (ZIP)","server_down":"सर्वर ने जवाब नहीं दिया। फिर कोशिश करें।","turnstile_wait":"ऊपर की जाँच पूरा करें, फिर डाउनलोड दबाएँ।","name_pinterest":"Pinterest","name_reddit":"Reddit","name_dailymotion":"Dailymotion","name_imgur":"Imgur","name_flickr":"Flickr","name_wikimedia":"Wikimedia","nav_pricing":"कीमतें","nav_signin":"साइन इन"};
+  window.bmdT = function (k) { return STR[k] || ''; };
+  function apply() {
+    document.documentElement.lang = "hi";
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var v = window.bmdT(el.getAttribute('data-i18n'));
+      if (v) el.textContent = v;
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+      var v = window.bmdT(el.getAttribute('data-i18n-placeholder'));
+      if (v) el.setAttribute('placeholder', v);
+    });
+    document.querySelectorAll('[data-i18n-label]').forEach(function (el) {
+      var v = window.bmdT(el.getAttribute('data-i18n-label'));
+      if (v) el.setAttribute('aria-label', v);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
+  else apply();
+})();
+</script>
+<script>
+(function () {
+  var DEFAULT_API = 'https://api.bulkmediadownloader.com', FALLBACK = 'https://bulk-media-downloader-production.up.railway.app';
+  var params = new URLSearchParams(location.search);
+  var override = params.get('api') || '';
+  var base = String(override || window.BMD_API || DEFAULT_API).replace(/\/$/, '');
+  var canFallback = !override;
+  var MAX = 33, turnstileKey = null, pendingZip = null;
+  var $ = function (id) { return document.getElementById(id); };
+  var job = null, timer = null;
+  function t(k) { return (window.bmdT && window.bmdT(k)) || k; }
+  function plural(n) { return n === 1 ? t('one_link') : t('many_links'); }
+  function pname(p) { return t('name_' + p) || t('name_other'); }
+  function once(url, path, opt) {
+    return fetch(url + path, opt).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok) {
+          var err = new Error(j.error || t('server_down'));
+          err.turnstile = !!j.turnstile_required;
+          throw err;
+        }
+        return j;
+      });
+    });
+  }
+  function call(path, opt) {
+    opt = opt || {};
+    opt.credentials = 'include';
+    opt.headers = opt.headers || {};
+    return once(base, path, opt).catch(function (e) {
+      if (canFallback && base !== FALLBACK && e instanceof TypeError) {
+        base = FALLBACK; canFallback = false;
+        return once(base, path, opt);
+      }
+      throw e;
+    });
+  }
+  function platformOf(u) {
+    var h = u.toLowerCase().replace(/^https?:\/\//, '').split('/')[0].split(':')[0];
+    if (/(^|\.)instagram\.com$/.test(h) || h === 'instagr.am') return 'instagram';
+    if (/(^|\.)tiktok\.com$/.test(h)) return 'tiktok';
+    if (/(^|\.)(youtube\.com|youtu\.be|youtube-nocookie\.com)$/.test(h)) return 'youtube';
+    if (/(^|\.)(twitter\.com|x\.com)$/.test(h)) return 'x';
+    if (/(^|\.)(facebook\.com|fb\.watch|fb\.com)$/.test(h)) return 'facebook';
+    if (/(^|\.)vimeo\.com$/.test(h)) return 'vimeo';
+    if (/(^|\.)(dailymotion\.com|dai\.ly)$/.test(h)) return 'dailymotion';
+    if (/(^|\.)pinterest\.[a-z.]+$/.test(h) || h === 'pin.it') return 'pinterest';
+    if (/(^|\.)reddit\.com$/.test(h) || h === 'redd.it' || /(^|\.)redd\.it$/.test(h)) return 'reddit';
+    if (/(^|\.)wikimedia\.org$/.test(h) || /(^|\.)wikipedia\.org$/.test(h)) return 'wikimedia';
+    if (/(^|\.)imgur\.com$/.test(h)) return 'imgur';
+    if (/(^|\.)flickr\.com$/.test(h) || h === 'flic.kr') return 'flickr';
+    return 'other';
+  }
+  function normState(s) {
+    if (s === 'waiting') return 'queued';
+    if (s === 'working') return 'downloading';
+    if (s === 'failed') return 'error';
+    return s;
+  }
+  function urlsIn(text) {
+    var re = /https?:\/\/[^\s<>"'`]+/gi, out = [], m;
+    while ((m = re.exec(text || ''))) out.push(m[0].replace(/[.,;:!?)\]}>]+$/, ''));
+    return out;
+  }
+  function fieldText() {
+    return [].map.call(document.querySelectorAll('#link-rows input.link'), function (el) { return el.value; }).join('\n');
+  }
+  function links() {
+    var seen = {}, out = [];
+    urlsIn(fieldText()).forEach(function (u) { var k = u.split('#')[0]; if (!seen[k]) { seen[k] = 1; out.push(u); } });
+    return out;
+  }
+  function rowCount() { return document.querySelectorAll('#link-rows .link-row').length; }
+  function renumber() {
+    [].forEach.call(document.querySelectorAll('#link-rows .link-row'), function (row, i) {
+      var n = String(i + 1);
+      var input = row.querySelector('input');
+      input.id = 'link-' + n;
+      input.setAttribute('aria-label', (t('link_label') || 'Link {n}').replace('{n}', n));
+      row.querySelector('.paste').setAttribute('aria-label', (t('paste_label') || 'Paste into link {n}').replace('{n}', n));
+      row.querySelector('.remove').setAttribute('aria-label', (t('remove_label') || 'Remove link {n}').replace('{n}', n));
+    });
+  }
+  function syncAdd() {
+    var btn = $('add-link');
+    if (btn) btn.disabled = rowCount() >= MAX;
+  }
+  function addRow(value, focus) {
+    if (rowCount() >= MAX) { syncAdd(); return null; }
+    var row = document.createElement('div');
+    row.className = 'link-row';
+    var input = document.createElement('input');
+    input.type = 'text';
+    input.className = 'link';
+    input.inputMode = 'url';
+    input.autocomplete = 'off';
+    input.autocapitalize = 'off';
+    input.spellcheck = false;
+    input.placeholder = 'https://';
+    input.value = value || '';
+    var paste = document.createElement('button');
+    paste.type = 'button';
+    paste.className = 'paste';
+    paste.textContent = t('paste_link') || 'Paste';
+    var remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'remove';
+    remove.textContent = t('remove_link') || 'Remove';
+    row.append(input, paste, remove);
+    $('link-rows').appendChild(row);
+    input.addEventListener('input', function () { maybeSplit(input); count(); });
+    input.addEventListener('paste', function (e) {
+      var text = (e.clipboardData && e.clipboardData.getData('text')) || '';
+      if (fillFrom(input, urlsIn(text))) e.preventDefault();
+    });
+    paste.addEventListener('click', function () {
+      var clip = navigator.clipboard && navigator.clipboard.readText ? navigator.clipboard.readText() : null;
+      if (!clip) { input.focus(); return; }
+      clip.then(function (text) {
+        var found = urlsIn(text);
+        if (!fillFrom(input, found)) input.value = text.trim();
+        count();
+      }).catch(function () { input.focus(); });
+    });
+    remove.addEventListener('click', function () {
+      if (rowCount() <= 1) { input.value = ''; count(); input.focus(); return; }
+      row.remove();
+      renumber();
+      syncAdd();
+      count();
+    });
+    renumber();
+    syncAdd();
+    if (focus) input.focus();
+    return input;
+  }
+  function fillFrom(input, found) {
+    if (!found || found.length < 2) return false;
+    input.value = found[0];
+    found.slice(1).forEach(function (u) { addRow(u, false); });
+    count();
+    return true;
+  }
+  function maybeSplit(input) {
+    fillFrom(input, urlsIn(input.value));
+  }
+  function syncFormat() { $('quality').disabled = $('format').value === 'mp3'; }
+  function count() {
+    var ls = links(), c = {};
+    $('n').textContent = ls.length;
+    ls.forEach(function (u) { var p = platformOf(u); c[p] = (c[p] || 0) + 1; });
+    var parts = Object.keys(c).map(function (p) { return c[p] + ' ' + pname(p); });
+    $('kinds').textContent = ls.length ? (ls.length + ' ' + plural(ls.length) + ': ' + parts.join(', ') + (ls.length > MAX ? '. ' + t('over_max').replace('{n}', MAX) : '')) : t('kinds_empty');
+    $('go').disabled = !ls.length || ls.length > MAX || (job && !job.done);
+    $('go').textContent = ls.length ? (t('download') + ' ' + ls.length + ' ' + plural(ls.length)) : t('download');
+  }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  function size(b) { return b > 1e9 ? (b / 1e9).toFixed(1) + ' GB' : b > 1e6 ? Math.round(b / 1e6) + ' MB' : Math.max(1, Math.round(b / 1e3)) + ' KB'; }
+  function full(u) { return u.charAt(0) === '/' ? base + u : u; }
+  var CRC = (function () {
+    var table = new Uint32Array(256), n, k, c;
+    for (n = 0; n < 256; n++) { c = n; for (k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1); table[n] = c >>> 0; }
+    return table;
+  })();
+  function crc32(data) {
+    var c = 0xffffffff, i;
+    for (i = 0; i < data.length; i++) c = CRC[(c ^ data[i]) & 255] ^ (c >>> 8);
+    return (c ^ 0xffffffff) >>> 0;
+  }
+  function le(n, bytes) {
+    var out = new Uint8Array(bytes), i;
+    for (i = 0; i < bytes; i++) { out[i] = n & 255; n = Math.floor(n / 256); }
+    return out;
+  }
+  function zipStore(files) {
+    var parts = [], central = [], offset = 0, enc = new TextEncoder();
+    files.forEach(function (file) {
+      var name = enc.encode(file.name), crc = crc32(file.data), local = [
+        le(0x04034b50, 4), le(20, 2), le(0, 2), le(0, 2), le(0, 2), le(0, 2),
+        le(crc, 4), le(file.data.length, 4), le(file.data.length, 4), le(name.length, 2), le(0, 2), name
+      ];
+      var localSize = local.reduce(function (sum, part) { return sum + part.length; }, 0);
+      parts.push.apply(parts, local); parts.push(file.data);
+      central.push(le(0x02014b50, 4), le(20, 2), le(20, 2), le(0, 2), le(0, 2), le(0, 2), le(0, 2),
+        le(crc, 4), le(file.data.length, 4), le(file.data.length, 4), le(name.length, 2), le(0, 2), le(0, 2),
+        le(0, 2), le(0, 2), le(0, 4), le(offset, 4), name);
+      offset += localSize + file.data.length;
+    });
+    var cdSize = central.reduce(function (sum, part) { return sum + part.length; }, 0);
+    parts.push.apply(parts, central);
+    parts.push(le(0x06054b50, 4), le(0, 2), le(0, 2), le(files.length, 2), le(files.length, 2), le(cdSize, 4), le(offset, 4), le(0, 2));
+    return new Blob(parts, {type: 'application/zip'});
+  }
+  function uniqueName(name, used) {
+    var next = name, k = 2;
+    while (used[next]) { var dot = name.lastIndexOf('.'); next = (dot > 0 ? name.slice(0, dot) + ' (' + k + ')' + name.slice(dot) : name + ' (' + k + ')'); k++; }
+    used[next] = 1;
+    return next;
+  }
+  function pathText(kind) { return t('path_' + kind) || ''; }
+  function fetchBytes(link) {
+    return fetch(full(link.url), {mode: 'cors'}).then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.arrayBuffer();
+    }).then(function (buf) { return new Uint8Array(buf); });
+  }
+  function buildClientZip() {
+    $('err').textContent = t('building');
+    var used = {}, files = [], failures = [], chain = Promise.resolve();
+    job.items.forEach(function (item) {
+      if (!item.links || !item.links.length) {
+        if (item.error) failures.push(item.url + '\n  ' + item.error);
+        return;
+      }
+      item.links.forEach(function (link, index) {
+        if ((link.delivery || item.delivery) === 'link') return;
+        chain = chain.then(function () {
+          return fetchBytes(link).catch(function () {
+            if ((link.delivery || item.delivery) !== 'direct') throw new Error(t('zip_fail'));
+            return call('/api/jobs/' + job.id + '/fallback', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({n: item.n, i: index})})
+              .then(function (updated) {
+                job = updated;
+                var again = job.items[item.n].links[index];
+                item.delivery = job.items[item.n].delivery;
+                return fetchBytes(again);
+              });
+          }).then(function (data) { files.push({name: uniqueName(link.name || 'file', used), data: data}); });
+        });
+      });
+    });
+    chain.then(function () {
+      if (!files.length) { $('err').textContent = t('nothing'); return; }
+      if (failures.length) files.push({name: 'failures.txt', data: new TextEncoder().encode('Bulk Media Downloader\nThese links could not be downloaded.\n\n' + failures.join('\n\n') + '\n')});
+      var blob = zipStore(files), a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'Bulk Media Downloader.zip';
+      document.body.appendChild(a); a.click(); a.remove();
+      $('err').textContent = '';
+      renderJob();
+    }).catch(function (e) { $('err').textContent = e.message || t('zip_fail'); });
+  }
+  function renderJob() {
+    var box = $('res'); box.hidden = false; box.replaceChildren();
+    var ok = job.items.filter(function (i) { return normState(i.state) === 'done' && i.links && i.links.length; }).length;
+    var fileCount = job.items.reduce(function (sum, i) { return sum + ((i.links && i.links.length) || 0); }, 0);
+    if (job.done && (job.client_zip || job.zip)) {
+      var z = el('div', 'zip'), b = el('button', '', t('zip_btn'));
+      b.type = 'button';
+      b.onclick = function () { buildClientZip(); };
+      z.append(b);
+      z.append(el('span', '', ok + ' ' + t('of') + ' ' + job.items.length + ' ' + t('downloaded_hour')));
+      box.append(z);
+    } else if (job.done && !fileCount) {
+      box.append(el('div', 'e', job.zip_error || t('nothing')));
+    } else if (!job.done) {
+      var msg = (job.phase === 'packing' ? t('packing') : t('keep_open'));
+      box.append(el('div', 'small', ok + ' ' + t('of') + ' ' + job.items.length + ' ' + t('done_word') + '. ' + msg));
+    }
+    job.items.forEach(function (i) {
+      var st = normState(i.state);
+      var row = el('div', 'it'), what = el('div');
+      row.append(el('span', 'src', pname(i.platform)));
+      what.append(el('div', 't', i.title || i.url));
+      if (st === 'downloading' || st === 'extracting') { var bar = el('div', 'bar'), fill = el('i'); fill.style.width = Math.max(4, i.percent || 8) + '%'; bar.append(fill); what.append(bar); }
+      if (i.error) what.append(el('div', 'e', i.error));
+      if (i.links && i.links.length) {
+        var files = el('div', 'files');
+        i.links.forEach(function (link) {
+          var a = document.createElement('a');
+          a.href = full(link.url);
+          a.textContent = link.name || 'Download';
+          if ((link.delivery || i.delivery) === 'link') {
+            a.setAttribute('download', link.name || 'download');
+            a.rel = 'noopener';
+          }
+          files.appendChild(a);
+        });
+        what.append(files);
+      }
+      row.append(what);
+      var label = st === 'downloading' && i.percent ? (i.percent + '%') : (t('state_' + st) || st);
+      if (st === 'done' && i.delivery) label += ' · ' + pathText(i.delivery);
+      row.append(el('span', 'st ' + st, label));
+      box.append(row);
+    });
+  }
+  var jobQuality = '720';
+  var reported = {};
+  function limitKind(message) {
+    var m = String(message || '').toLowerCase();
+    if (/longer than|too long|duration/.test(m)) return 'duration';
+    if (/larger than|size limit|too (big|large)|\bmb\b/.test(m)) return 'size';
+    if (/taller|height|above \d+p|\b720p\b|\b1080p\b/.test(m) && /free|premium|plan|cap|stop/.test(m)) return 'height';
+    return '';
+  }
+  function errorType(message) {
+    var m = String(message || '').toLowerCase();
+    if (/private|login|logged|sign in/.test(m)) return 'private';
+    if (/rate|limiting|too many/.test(m)) return 'rate';
+    if (/not supported|unsupported/.test(m)) return 'unsupported';
+    if (/unavailable|not available|restricted|blocked/.test(m)) return 'unavailable';
+    if (/connection|network|timed out/.test(m)) return 'network';
+    return 'other';
+  }
+  function trackItems(j) {
+    if (!j || !j.items || !window.bmdTrack) return;
+    j.items.forEach(function (item) {
+      var st = normState(item.state);
+      if (st !== 'done' && st !== 'error') return;
+      var key = String(item.n) + ':' + st;
+      if (reported[key]) return;
+      reported[key] = 1;
+      var platform = item.platform || platformOf(item.url || '');
+      if (st === 'done') {
+        window.bmdTrack('download_success', {platform: platform, quality: jobQuality});
+        return;
+      }
+      var kind = limitKind(item.error);
+      if (kind) window.bmdTrack('limit_hit', {platform: platform, limit_type: kind});
+      else window.bmdTrack('download_error', {platform: platform, error_type: errorType(item.error)});
+    });
+  }
+  function poll() {
+    call('/api/jobs/' + job.id).then(function (j) { job = j; trackItems(j); renderJob(); count(); if (!j.done) timer = setTimeout(poll, 1500); })
+      .catch(function (e) { $('err').textContent = e.message; timer = setTimeout(poll, 4000); });
+  }
+  var turnstileShown = false;
+  function token() {
+    if (!turnstileShown || !turnstileKey || !window.turnstile) return '';
+    try { return turnstile.getResponse() || ''; } catch (e) { return ''; }
+  }
+  function showTurnstile() {
+    if (!turnstileKey) return;
+    turnstileShown = true;
+    var box = $('turnstile');
+    if (!box || box.childNodes.length) { if (box) box.hidden = false; return; }
+    var s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+    s.async = true; s.defer = true;
+    document.head.appendChild(s);
+    var w = document.createElement('div');
+    w.className = 'cf-turnstile';
+    w.setAttribute('data-sitekey', turnstileKey);
+    w.setAttribute('data-action', 'download');
+    box.hidden = false;
+    box.appendChild(w);
+  }
+  $('format').addEventListener('change', syncFormat);
+  $('add-link').onclick = function () {
+    if (rowCount() >= MAX) return;
+    addRow('', true);
+    count();
+  };
+  $('go').onclick = function () {
+    $('err').textContent = ''; clearTimeout(timer);
+    if (turnstileShown && !token()) { $('err').textContent = t('turnstile_wait'); return; }
+    $('go').disabled = true;
+    jobQuality = $('format').value === 'mp3' ? 'audio' : String($('quality').value || '720');
+    var submitted = links().slice(0, MAX);
+    var body = {text: fieldText(), format: $('format').value, quality: $('quality').value, turnstile: token()};
+    call('/api/jobs', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)})
+      .then(function (j) {
+        reported = {};
+        if (window.bmdTrack) submitted.forEach(function (u) { window.bmdTrack('link_submitted', {platform: platformOf(u)}); });
+        job = {id: j.id, done: false, phase: 'running', items: submitted.map(function (u, n) { return {n: n, url: u, platform: platformOf(u), state: 'queued', percent: 0, title: '', error: '', links: []}; })};
+        if (window.turnstile && turnstileKey) { try { turnstile.reset(); } catch (e) {} }
+        renderJob(); poll();
+      })
+      .catch(function (e) {
+        if (e.turnstile) showTurnstile();
+        $('err').textContent = e.message; job = null; count();
+      });
+  };
+  call('/api/config').then(function (cfg) {
+    if (cfg.max_links) MAX = cfg.max_links;
+    if (cfg.qualities && cfg.qualities.length && $('quality')) {
+      var sel = $('quality'), cur = sel.value;
+      sel.replaceChildren();
+      cfg.qualities.slice().sort(function (a, b) { return Number(b) - Number(a); }).forEach(function (h) {
+        var o = document.createElement('option');
+        o.value = String(h); o.setAttribute('data-i18n', 'q' + h); o.textContent = t('q' + h) || h;
+        sel.appendChild(o);
+      });
+      var values = [].map.call(sel.options, function (o) { return o.value; });
+      sel.value = values.indexOf(cur) >= 0 ? cur : values[0];
+    }
+    if (cfg.turnstile_site_key) turnstileKey = cfg.turnstile_site_key;
+    if ($('yt-cap')) {
+      var cap = cfg.youtube_free_max_height || 720;
+      $('yt-cap').textContent = (t('yt_hd_note') || 'YouTube above {n}p is for Premium.').replace('{n}', cap);
+    }
+    if (window.bmdApplyAdTier) window.bmdApplyAdTier(cfg.tier);
+    if (cfg.max_duration_seconds) window.BMD_MAX_DURATION = cfg.max_duration_seconds;
+    syncAdd();
+    count();
+  }).catch(function () {});
+  addRow('', false);
+  syncFormat();
+  count();
+})();
+</script>
+</body>
+</html>
