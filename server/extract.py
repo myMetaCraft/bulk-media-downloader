@@ -298,14 +298,20 @@ def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
     except Exception as error:
         video_error = error
         needs_server = False
-        if cookies and _gated(error):
-            try:
-                title, medias, needs_server, meta = _take(video_choice(url, quality, proxy, match_filter, cookies=cookies))
-                video_error = None
-            except Exception as again:
-                video_error = again
-                medias = []
-                needs_server = False
+        medias = []
+    # Anonymous first. Cookies are used only when that pass is gated, or when it
+    # returns no media (Instagram often does this instead of raising).
+    if cookies and (
+        (video_error and _gated(video_error))
+        or (not video_error and not medias and not needs_server)
+    ):
+        try:
+            title, medias, needs_server, meta = _take(video_choice(url, quality, proxy, match_filter, cookies=cookies))
+            video_error = None
+        except Exception as again:
+            video_error = again
+            medias = []
+            needs_server = False
     if needs_server and quality == 'audio':
         return {'title': title, 'delivery': 'server', 'assets': [], 'reason': 'mp3',
                 'duration': meta.get('duration') or 0, 'bytes': meta.get('bytes') or 0}

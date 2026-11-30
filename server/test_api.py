@@ -421,6 +421,33 @@ class ApiTest(unittest.TestCase):
             extract.video_choice = real_choice
             extract.access = real_access
 
+    def test_cookies_retry_when_anonymous_extract_returns_no_media(self):
+        calls = []
+        real_choice = extract.video_choice
+        real_access = extract.access
+
+        def empty_then_login(url, quality, proxy=None, match_filter=None, cookies=None):
+            calls.append(cookies)
+            if not cookies:
+                return 'Video by segmentzerostories', [], False
+            return 'Video by segmentzerostories', ['https://scontent.cdninstagram.com/v/reel.mp4'], False
+
+        extract.video_choice = empty_then_login
+        extract.access = lambda url, timeout=20: (True, True)
+        try:
+            with tempfile.NamedTemporaryFile() as cookies:
+                result = ORIG_PLAN('https://www.instagram.com/reel/DgVVKIItCu4/', '720', False, None, cookies.name, None)
+                self.assertEqual(calls, [None, cookies.name])
+                self.assertEqual(result['assets'][0]['upstream'], 'https://scontent.cdninstagram.com/v/reel.mp4')
+                self.assertEqual(result['title'], 'Video by segmentzerostories')
+            calls.clear()
+            with self.assertRaisesRegex(RuntimeError, 'Nothing to download was found in this post'):
+                ORIG_PLAN('https://www.instagram.com/reel/DgVVKIItCu4/', '720', False, None, None, None)
+            self.assertEqual(calls, [None])
+        finally:
+            extract.video_choice = real_choice
+            extract.access = real_access
+
     def test_turnstile_is_required_only_after_the_hour_limit(self):
         who = '203.0.113.82'
         self.assertFalse(web.over_hour_limit(who, 1))
