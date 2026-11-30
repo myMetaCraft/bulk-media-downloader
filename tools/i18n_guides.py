@@ -3187,4 +3187,289 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                            'संभालती है, न कि केवल एक TikTok लिंक।'),
                                           ('क्या विज्ञापन हैं?',
                                            'इस समय बंद हैं। प्रतियोगी साइटों पर अक्सर विज्ञापन होते हैं; उनकी '
-                                           'वर्तमान स्थिति उनके पेज पर जाँचें।')]}}}
+                                           'वर्तमान स्थिति उनके पेज पर जाँचें।')]}},
+ 'vi': {'/troubleshooting/': {'title': 'Lỗi tải: vì sao một dòng thất bại',
+                              'desc': 'failures.txt, bài riêng tư, giới hạn thời lượng, chặn Facebook và YouTube '
+                                      'giới hạn độ tuổi. Thử lại các liên kết thất bại; ZIP còn lại vẫn hoàn tất.',
+                              'h1': 'Khi một liên kết không tải được',
+                              'lead': 'Một dòng thất bại không dừng cả lô. Lý do được ghi trên dòng đó và trong '
+                                      'failures.txt của ZIP. Dưới đây là các nguyên nhân thường gặp và bước tiếp '
+                                      'theo. Ở trên là cùng công cụ với trang chủ.',
+                              'crumb': 'Lỗi',
+                              'tool': True,
+                              'howto': [('Đọc dòng và failures.txt',
+                                         'Xem thông báo của liên kết thất bại. Cùng văn bản nằm trong failures.txt '
+                                         'của ZIP.'),
+                                        ('Chỉ thử lại các liên kết thất bại',
+                                         'Lấy các tệp đã tạo ra khỏi ZIP. Chỉ dán các liên kết còn lại vào danh '
+                                         'sách mới.'),
+                                        ('Kiểm tra giới hạn hoặc đăng nhập',
+                                         'Video có thể dài hơn gói của bạn, hoặc trang yêu cầu đăng nhập. Bài '
+                                         'riêng tư không mở được ở đây.')],
+                              'sections': [['Một dòng thất bại, phần còn lại hoàn tất',
+                                            'Trình tải này coi danh sách là một việc. Các tệp tạo được vào một '
+                                            'ZIP. Liên kết thất bại được ghi vào failures.txt, các dòng khác vẫn '
+                                            'chạy. Không cần hủy cả lô.'],
+                                           ['Bài riêng tư, Stories và đăng nhập',
+                                            'Trang không đăng nhập bất kỳ mạng nào. Instagram riêng tư, tài khoản '
+                                            'X được bảo vệ, nhóm Facebook kín, Vimeo có mật khẩu, và YouTube chỉ '
+                                            'dành cho thành viên bị bỏ qua. Stories và Highlights không được hỗ '
+                                            'trợ. Nếu trình duyệt không mở bài khi chưa có tài khoản, công cụ này '
+                                            'cũng không mở được.'],
+                                           ['Giới hạn thời lượng, chất lượng và theo giờ',
+                                            'Trên trang miễn phí, video khoảng 10 phút và tối đa 720p, 33 liên kết '
+                                            'mỗi lô, và khoảng 120 liên kết mỗi giờ từ một địa chỉ. Video dài hơn '
+                                            'hoặc lớn hơn chỉ bị từ chối trên dòng đó. Premium nâng giới hạn: xem '
+                                            '<a href="/limits/">giới hạn</a> và <a href="/pricing/">giá</a>.'],
+                                           ['Facebook và địa chỉ trung tâm dữ liệu',
+                                            'Facebook thường từ chối địa chỉ trung tâm dữ liệu. Đó là giới hạn '
+                                            'thật. Lý do hiện trên dòng. Đợi rồi chỉ thử lại các liên kết đó đôi '
+                                            'khi hữu ích. Gửi mật khẩu sẽ không giúp — trang không hỏi mật khẩu.'],
+                                           ['YouTube giới hạn độ tuổi',
+                                            'Video hoặc Shorts YouTube yêu cầu đăng nhập Google bị bỏ qua. Trang '
+                                            'không vào YouTube. Các video công khai khác trong cùng danh sách vẫn '
+                                            'có thể hoàn tất.'],
+                                           ['ZIP và bản sao trên máy chủ',
+                                            'ZIP được tạo trong trình duyệt. Hãy để tab mở cho đến khi tệp được '
+                                            'lưu. Các tệp máy chủ phải giữ lại sẽ bị xóa khoảng một giờ sau khi '
+                                            'ZIP sẵn sàng. Nếu trình duyệt không tạo được ZIP, trang hiện thông '
+                                            'báo; hãy thử lại.',
+                                            'Xem <a href="/faq/">câu hỏi thường gặp</a>, <a '
+                                            'href="/supported-sites/">các trang được hỗ trợ</a>, <a href="/">trình '
+                                            'tải hàng loạt</a>.']],
+                              'faq': [('failures.txt là gì?',
+                                       'Một tệp văn bản ngắn trong ZIP, liệt kê các liên kết và lý do không tạo '
+                                       'được trong lô này. Các tệp thành công vẫn ở trong cùng kho lưu trữ.'),
+                                      ('Tôi chỉ thử lại các liên kết thất bại được không?',
+                                       'Có. Lấy các tệp thành công ra, rồi chỉ dán các liên kết còn lại vào danh '
+                                       'sách mới.'),
+                                      ('Vì sao không có Stories?',
+                                       'Trang không đăng nhập, nên Stories và Highlights không được hỗ trợ.'),
+                                      ('Vì sao Facebook thường dừng?',
+                                       'Facebook thường chặn địa chỉ trung tâm dữ liệu. Lý do nằm trên dòng; đợi '
+                                       'rồi chỉ thử lại các liên kết đó.')]},
+        '/limits/': {'title': 'Giới hạn: gói miễn phí và Premium',
+                     'desc': 'Miễn phí: 33 liên kết, 720p, khoảng 10 phút, khoảng 120 mỗi giờ. Premium 28 $ mỗi '
+                             'tháng hoặc 120 $ mỗi năm: 100 liên kết, 1080p, 60 phút, 500 mỗi tháng.',
+                     'h1': 'Giới hạn miễn phí và Premium',
+                     'lead': 'Trên trang miễn phí: 33 liên kết một lúc, video tối đa 720p và khoảng 10 phút, '
+                             'khoảng 120 liên kết mỗi giờ từ một địa chỉ. Premium là 28 $ mỗi tháng hoặc 120 $ mỗi '
+                             'năm. Bảng dưới đây giống các trang khác.',
+                     'crumb': 'Giới hạn',
+                     'tool': True,
+                     'howto': [],
+                     'sections': [['Trang miễn phí cho gì',
+                                   'Tối đa 33 liên kết mỗi lô. Video tối đa 720p; với Short hoặc Reel dọc, giới '
+                                   'hạn là cạnh ngắn hơn (720×1280). Mỗi video khoảng 10 phút. Khoảng 120 liên kết '
+                                   'mỗi giờ từ một địa chỉ mạng. Ảnh và carousel thành hình khi để Tự động. Không '
+                                   'cần tài khoản. Quảng cáo hiện đang tắt.'],
+                                  ['Premium thay đổi gì',
+                                   '100 liên kết một lúc, video tối đa 1080p, khoảng 60 phút, và lô của bạn chạy '
+                                   'trước các lô miễn phí. Với tài khoản đã đăng nhập: 500 liên kết mỗi tháng lịch '
+                                   '(UTC). Sau giới hạn đó bạn vẫn tải được, với giới hạn miễn phí, cho đến khi '
+                                   'tháng đặt lại. Gói tháng là 28 $ mỗi tháng, gói năm là 120 $ mỗi năm (10 $ mỗi '
+                                   'tháng, tiết kiệm 64%).',
+                                   'Premium không mở bài riêng tư, Stories hay đăng nhập. Trên Dailymotion, '
+                                   'Premium không tạo ra nguồn sắc hơn nếu tệp công khai chỉ là 288p.'],
+                                  ['Điều cả hai gói đều không làm',
+                                   'Trang không đăng nhập. Danh sách phát, bảng, hồ sơ hoặc photostream không bị '
+                                   'quét từ một liên kết (album Imgur là ngoại lệ: mỗi hình công khai một tệp). '
+                                   'Trên Wikimedia chỉ tệp hiện tại được lưu, không phải bản cũ. Từ video Facebook '
+                                   'chỉ lưu một tệp tốt nhất, HD nếu có.',
+                                   'Xem <a href="/pricing/">giá</a>, <a href="/troubleshooting/">lỗi</a>, <a '
+                                   'href="/faq/">câu hỏi</a>.']],
+                     'faq': [('Hết 500 liên kết tháng thì sao?',
+                              'Bạn vẫn tải được, với kích thước lô, chất lượng và thời lượng miễn phí, cho đến khi '
+                              'tháng lịch (UTC) đặt lại.'),
+                             ('Premium có mở bài riêng tư không?',
+                              'Không. Cả hai gói đều không đăng nhập, nên bài riêng tư, Stories và Highlights bị '
+                              'bỏ qua.'),
+                             ('Giới hạn theo giờ áp dụng cho ai?',
+                              'Khoảng 120 liên kết mỗi giờ trên địa chỉ miễn phí. Lô Premium chạy trước các lô '
+                              'miễn phí; trần 500 mỗi tháng áp dụng cho tài khoản đã đăng nhập.')]},
+        '/faq/': {'title': 'Câu hỏi thường gặp | Bulk Media Downloader',
+                  'desc': 'Câu trả lời ngắn về các trang được hỗ trợ, giới hạn miễn phí, Premium 28 $ mỗi tháng '
+                          'hoặc 120 $ mỗi năm, và trần 500 liên kết mỗi tháng lịch.',
+                  'h1': 'Câu hỏi thường gặp',
+                  'lead': 'Câu trả lời ngắn về trình tải hàng loạt. Ô bên dưới giống trang chủ: dán liên kết và '
+                          'lưu một ZIP.',
+                  'crumb': 'Câu hỏi thường gặp',
+                  'tool': True,
+                  'howto': [('Dán liên kết', 'Sao chép liên kết video hoặc ảnh mở và đưa vào ô, tối đa 33.'),
+                            ('Chọn định dạng',
+                             'Để Tự động với danh sách hỗn hợp. Chỉ cần tiếng thì chọn Âm thanh (MP3).'),
+                            ('Lưu ZIP', 'Nhấn Tải xuống và để tab mở cho đến khi trình duyệt lưu tệp.')],
+                  'sections': [['Những điều hữu ích cần biết trước',
+                                'Đây là trình tải phương tiện hàng loạt: nhiều liên kết công khai, tối đa mười hai '
+                                'mạng, một ZIP. Đây không phải tiện ích hay ứng dụng. Trang không đăng nhập. Giới '
+                                'hạn miễn phí và giá Premium nằm đủ ở <a href="/limits/">giới hạn</a> và <a '
+                                'href="/pricing/">giá</a>. Dưới đây là các câu hỏi thường gặp.']],
+                  'faq': [('Những trang nào được hỗ trợ?',
+                           'YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion, '
+                           'Wikimedia, Imgur và Flickr. Chúng có thể chung một danh sách. Chi tiết: <a '
+                           'href="/supported-sites/">các trang được hỗ trợ</a>.'),
+                          ('Có miễn phí không?',
+                           'Có. Trên trang miễn phí: 33 liên kết, video 720p và khoảng 10 phút, khoảng 120 liên '
+                           'kết mỗi giờ từ một địa chỉ. Không cần tài khoản.'),
+                          ('Giá Premium?',
+                           '28 $ mỗi tháng hoặc 120 $ mỗi năm. 100 liên kết một lúc, 1080p, khoảng 60 phút, hàng '
+                           'đợi ưu tiên, và 500 liên kết mỗi tháng lịch (UTC) với tài khoản đã đăng nhập.'),
+                          ('Có cần tiện ích hay ứng dụng không?',
+                           'Không. Đây là trang web chạy trong trình duyệt, trên điện thoại hoặc máy tính. Không '
+                           'cần cài gì.'),
+                          ('Bài riêng tư hoặc Stories?',
+                           'Không. Trang không đăng nhập. Stories và Highlights không được hỗ trợ.'),
+                          ('Chất lượng MP3?',
+                           '192 kbps, từ kênh tiếng mở. Ảnh bị bỏ qua ở chế độ MP3; khi đó hãy dùng Tự động.'),
+                          ('ZIP được tạo ở đâu?',
+                           'Trong trình duyệt của bạn. Bản sao tạm trên máy chủ bị xóa khoảng một giờ sau khi ZIP '
+                           'sẵn sàng.'),
+                          ('Nếu một liên kết thất bại?',
+                           'Lý do nằm trên dòng đó và trong failures.txt. Phần còn lại của lô vẫn chạy. Xem <a '
+                           'href="/troubleshooting/">lỗi</a>.'),
+                          ('Có quảng cáo không?', 'Hiện đang tắt với mọi khách.'),
+                          ('Việc này có hợp pháp không?',
+                           'Chỉ khi bạn có quyền. Hãy lưu tệp của bạn hoặc tệp được giấy phép cho phép. Xem <a '
+                           'href="/terms/">điều khoản</a>.')]},
+        '/bulk-download-guide/': {'title': 'Hướng dẫn tải hàng loạt: nhiều liên kết, một ZIP',
+                                  'desc': 'Cách tải nhiều video hoặc ảnh cùng lúc: lập danh sách, trộn mạng, chọn '
+                                          'định dạng, và lưu một ZIP.',
+                                  'h1': 'Cách tải nhiều tệp cùng lúc',
+                                  'lead': 'Tải hàng loạt nghĩa là nhiều liên kết công khai trong một việc, và các '
+                                          'tệp thành công vào một ZIP. Hướng dẫn này giải thích cùng công cụ trên '
+                                          'trang chủ, tối đa mười hai mạng.',
+                                  'crumb': 'Hướng dẫn tải hàng loạt',
+                                  'tool': True,
+                                  'howto': [('Thu thập liên kết',
+                                             'Trên mỗi bài bạn cần, chọn Chia sẻ rồi Sao chép liên kết. Dán nhiều '
+                                             'địa chỉ vào một ô thì chúng tách thành từng dòng.'),
+                                            ('Chọn định dạng',
+                                             'Tự động khi xen video và ảnh. Âm thanh (MP3) khi chỉ cần tiếng. '
+                                             'Video (MP4) khi chỉ cần tệp video.'),
+                                            ('Lưu một ZIP',
+                                             'Nhấn Tải xuống. Các tệp thành công vào một kho lưu trữ; liên kết '
+                                             'thất bại vào failures.txt.')],
+                                  'sections': [['Danh sách chính là công việc',
+                                                'Trình tải một liên kết bắt bạn dán và chờ từng địa chỉ. Ở đây bạn '
+                                                'thêm tối đa 33 liên kết (100 với Premium) và nhấn Tải xuống một '
+                                                'lần. Khi máy chủ tệp cho phép, trình duyệt tải trực tiếp. Khi '
+                                                'không, máy chủ truyền hoặc ghép hình và tiếng; ZIP vẫn được tạo '
+                                                'trong trình duyệt.'],
+                                               ['Trộn mạng',
+                                                'YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, '
+                                                'Vimeo, Dailymotion, Wikimedia, Imgur và Flickr có thể chung một '
+                                                'danh sách. Đó là điểm khác với công cụ chỉ dành cho TikTok hoặc '
+                                                'chỉ Instagram. Danh sách phát, bảng và hồ sơ không bị quét từ một '
+                                                'liên kết; album Imgur là ngoại lệ.'],
+                                               ['Định dạng và ảnh',
+                                                'Tự động giữ MP4 hoặc hình tùy liên kết. Âm thanh (MP3) trích '
+                                                'tiếng ở 192 kbps và bỏ hình tĩnh. Nếu danh sách có ảnh, hãy để Tự '
+                                                'động. Carousel và bộ sưu tập, với Tự động, cho một tệp mỗi '
+                                                'slide.'],
+                                               ['Giới hạn và bước tiếp',
+                                                'Trang miễn phí: 720p, khoảng 10 phút, 33 liên kết, khoảng 120 mỗi '
+                                                'giờ. Không gồm bài riêng tư và Stories. Một dòng thất bại không '
+                                                'dừng phần còn lại.',
+                                                'Xem <a href="/limits/">giới hạn</a>, <a '
+                                                'href="/how-to/youtube/">hướng dẫn theo mạng</a>, <a '
+                                                'href="/compare-downloaders/">khác gì các công cụ một liên '
+                                                'kết</a>.']],
+                                  'faq': [('Bao nhiêu liên kết trong một ZIP?',
+                                           '33 trên trang miễn phí, 100 với Premium. Trần tháng của tài khoản '
+                                           'Premium đã đăng nhập là 500 liên kết mỗi tháng lịch (UTC).'),
+                                          ('Tôi có trộn các trang được không?',
+                                           'Có. Mười hai mạng được hỗ trợ có thể chung một lô.'),
+                                          ('Liên kết thất bại có trong ZIP không?',
+                                           'Không có tệp, nhưng lý do được ghi trong failures.txt. Các tệp thành '
+                                           'công vẫn ở trong cùng kho lưu trữ.')]},
+        '/supported-sites/': {'title': 'Các trang được hỗ trợ: 12 mạng trong một lô',
+                              'desc': 'YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, Vimeo, '
+                                      'Dailymotion, Wikimedia, Imgur và Flickr — một danh sách, một ZIP.',
+                              'h1': 'Những trang nào chạy cùng lúc',
+                              'lead': 'Trình tải này đọc liên kết mở từ mười hai mạng và có thể trộn chúng trong '
+                                      'một lô. Huy hiệu chỉ hiện khi máy chủ thực sự lưu loại tệp đó. Công cụ '
+                                      'giống hệt ở dưới.',
+                              'crumb': 'Các trang được hỗ trợ',
+                              'tool': True,
+                              'howto': [('Chọn mạng', 'Đọc tóm tắt bên dưới, hoặc mở thẻ nền tảng trên trang chủ.'),
+                                        ('Dán liên kết mở',
+                                         'Liên kết từ các trang khác nhau có thể chung một danh sách, tối đa 33 '
+                                         'trên trang miễn phí.'),
+                                        ('Lưu một ZIP', 'Tự động giữ mỗi loại đúng tệp.')],
+                              'sections': [['Video và mạng hỗn hợp',
+                                            'YouTube: video và Shorts, MP4 hoặc MP3; không quét danh sách phát; '
+                                            'video giới hạn độ tuổi cần đăng nhập bị bỏ qua. TikTok: video thường '
+                                            'từ tệp trình phát không thủy ấn, và trình chiếu ảnh; không gồm '
+                                            'Stories. Vimeo: chỉ video mở, không mật khẩu. Dailymotion: video mở; '
+                                            'không đăng nhập thường chỉ 288p, và Premium không tạo ra nguồn sắc '
+                                            'hơn.'],
+                                           ['Ảnh, carousel và album',
+                                            'Instagram: Reels, video, ảnh, carousel; không gồm Stories và '
+                                            'Highlights. Facebook: video và ảnh mở; một tệp tốt nhất mỗi video; '
+                                            'thường bị chặn địa chỉ trung tâm dữ liệu. X: video và hình trên bài '
+                                            'mở; x.com và twitter.com; không gồm tài khoản được bảo vệ. Pinterest: '
+                                            'ghim, không phải cả bảng. Reddit: video, hình, bộ sưu tập; bài chữ '
+                                            'không có tệp. Imgur: hình, video, và mỗi tệp công khai trong album. '
+                                            'Flickr: ảnh mở, không quét photostream. Wikimedia: tệp hiện tại, '
+                                            'không phải bản cũ hay danh mục.'],
+                                           ['Điều không mạng nào mở ở đây',
+                                            'Bài riêng tư, nội dung sau đăng nhập, và Stories. Danh sách này không '
+                                            'hứa mọi URL công khai luôn chạy: máy chủ tệp có thể chặn, và dòng sẽ '
+                                            'hiện lý do.',
+                                            'Xem <a href="/">trình tải hàng loạt</a>, <a '
+                                            'href="/how-to/youtube/">hướng dẫn</a>, <a '
+                                            'href="/compare-downloaders/">so sánh</a>.']],
+                              'faq': [('Tôi có trộn 12 mạng trong một ZIP được không?',
+                                       'Có, khi các liên kết công khai và trình tải đọc được chúng, tối đa 33 trên '
+                                       'trang miễn phí.'),
+                                      ('Stories hoặc Highlights?',
+                                       'Không, trên bất kỳ mạng nào. Trang không đăng nhập.'),
+                                      ('Các trang khác?',
+                                       'Một số liên kết công khai khác cũng có thể chạy, nếu trình tải đọc được. '
+                                       'Mười hai trang trên là những trang có trang riêng và hướng dẫn.')]},
+        '/compare-downloaders/': {'title': 'Trình tải này khác các công cụ khác thế nào',
+                                  'desc': 'So với công cụ một liên kết hoặc một mạng: 12 trang trong một lô, một '
+                                          'ZIP, và hiện không có quảng cáo. Các khẳng định dựa trên sự thật, không '
+                                          'phải điểm số.',
+                                  'h1': 'Trình tải hàng loạt và công cụ một liên kết',
+                                  'lead': 'Nhiều trình tải phổ biến tập trung vào một mạng và một liên kết. Trang '
+                                          'này lưu nhiều liên kết công khai, tối đa mười hai mạng, trong một ZIP. '
+                                          'Khác biệt dưới đây là sự thật; chúng tôi không khẳng định nhanh hơn mọi '
+                                          'trang khác.',
+                                  'crumb': 'So sánh',
+                                  'tool': True,
+                                  'howto': [],
+                                  'sections': [['Một danh sách, nhiều mạng',
+                                                'Các công cụ như ssstik chủ yếu tập trung vào TikTok và thường là '
+                                                'một liên kết. Một số trang khác phủ Instagram hoặc nhiều mạng, '
+                                                'nhưng thường một địa chỉ mỗi lần. Ở đây bạn có thể trộn YouTube, '
+                                                'Instagram, TikTok và các mạng khác trong cùng một việc, tối đa 33 '
+                                                'liên kết trên trang miễn phí, và các tệp thành công vào một ZIP.'],
+                                               ['ZIP, dòng thất bại, không đăng nhập',
+                                                'ZIP được tạo trong trình duyệt. Liên kết thất bại được ghi vào '
+                                                'failures.txt, phần còn lại của danh sách hoàn tất. Trang không '
+                                                'đăng nhập, nên bài riêng tư và Stories không có — giới hạn này '
+                                                'được nói rõ, không phải thành công giấu.'],
+                                               ['Quảng cáo và giá',
+                                                'Hiện quảng cáo đang tắt với mọi khách. Giới hạn miễn phí là 33 '
+                                                'liên kết, 720p và khoảng 10 phút. Premium với 28 $ mỗi tháng hoặc '
+                                                '120 $ mỗi năm cho nhiều liên kết hơn và 1080p. Chúng tôi không '
+                                                'bịa điểm số đối thủ, và không nói rằng trang này nhanh hơn mọi '
+                                                'trang khác. Một số nguồn như YouTube có thể chậm hơn vì proxy.'],
+                                               ['Khi nào công cụ khác vẫn ổn',
+                                                'Nếu bạn chỉ cần một liên kết TikTok và đã quen giao diện trang '
+                                                'đó, công cụ một liên kết có thể đủ. Nếu bạn cần một danh sách '
+                                                'nhiều mạng và một kho lưu trữ, trang này được làm cho việc đó.',
+                                                'Xem <a href="/bulk-download-guide/">hướng dẫn hàng loạt</a>, <a '
+                                                'href="/supported-sites/">các trang được hỗ trợ</a>, <a '
+                                                'href="/limits/">giới hạn</a>.']],
+                                  'faq': [('Các bạn có phải nhanh nhất không?',
+                                           'Chúng tôi không khẳng định điều đó. Thời gian phụ thuộc vào nguồn, '
+                                           'proxy và kích thước tệp. Lợi thế là danh sách và một ZIP, không phải '
+                                           'điểm số hứa cho từng liên kết.'),
+                                          ('Khác ssstik thế nào?',
+                                           'ssstik chủ yếu tập trung vào TikTok. Trang này xử lý mười hai mạng và '
+                                           'ZIP hàng loạt, không chỉ một liên kết TikTok.'),
+                                          ('Có quảng cáo không?',
+                                           'Hiện đang tắt. Các trang đối thủ thường có quảng cáo; hãy kiểm tra '
+                                           'trạng thái hiện tại trên trang của họ.')]}}}

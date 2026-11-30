@@ -144,4 +144,154 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
                               ('साइन-इन कैसे बनाए रखें?',
                                'भुगतान के बाद यह ब्राउज़र अपने आप साइन-इन हो जाता है। दूसरे डिवाइस पर साइन इन '
                                'खोलें और वही ईमेल लिखें। उस ईमेल का लिंक एक बार चलता है और 15 मिनट में समाप्त हो '
-                               'जाता है।')]}}}
+                               'जाता है।')]}},
+ 'vi': {'/': {'title': 'Trình tải video hàng loạt: nhiều video một lúc',
+              'desc': 'Tải nhiều video cùng lúc. Dán tối đa 33 liên kết YouTube, Instagram, TikTok, Facebook hoặc '
+                      'X và lưu một ZIP. Không cần tài khoản.',
+              'h1': 'Trình tải video hàng loạt',
+              'lead': 'Tải nhiều video cùng lúc. Thêm tối đa 33 liên kết công khai, hoặc dán cả danh sách vào một '
+                      'ô, rồi lưu một ZIP trên thiết bị. Không cần tài khoản hay tiện ích.',
+              'free_note': 'Trên trang miễn phí: video tối đa 720p và khoảng 10 phút. Ảnh được lưu dưới dạng hình. '
+                           'Premium nâng các giới hạn đó. Xem {pricing}.',
+              'pricing_word': 'bảng giá',
+              'how_h': 'Cách tải nhiều video cùng lúc',
+              'howto': [('Sao chép liên kết',
+                         'Trên YouTube, Instagram, TikTok, Facebook, X, Pinterest hoặc Reddit, mở bài, chọn Chia '
+                         'sẻ, rồi Sao chép liên kết.'),
+                        ('Thêm từng liên kết',
+                         'Nhấn “Thêm liên kết” cho địa chỉ tiếp theo, tối đa 33. Nếu dán nhiều liên kết vào một ô, '
+                         'chúng tách thành từng dòng.'),
+                        ('Tải một ZIP',
+                         'Để Tự động, hoặc chọn MP4 hay MP3. Nhấn Tải xuống. Trình duyệt lưu một ZIP.')],
+              'sections': [['Một ZIP, không phải một lần tải cho mỗi liên kết',
+                            'Hầu hết trình tải nhận một địa chỉ và đưa bạn một tệp. Trang này là trình tải video '
+                            'hàng loạt: danh sách chính là công việc. Các tệp thành công vào một ZIP đặt tên theo '
+                            'lô. Liên kết thất bại được ghi vào failures.txt trong ZIP đó, phần còn lại của danh '
+                            'sách vẫn hoàn tất.',
+                            'Khi máy chủ tệp cho phép trang web đọc tệp, trình duyệt của bạn tải trực tiếp. Khi '
+                            'không, máy chủ truyền tệp hoặc ghép hình và tiếng thành một MP4, và ZIP vẫn được tạo '
+                            'trong trình duyệt. Các tệp máy chủ phải giữ lại sẽ bị xóa khoảng một giờ sau khi ZIP '
+                            'sẵn sàng.'],
+                           ['MP4, MP3 và ảnh',
+                            'Tự động giữ video, ảnh, hoặc cả hai, tùy liên kết trỏ tới đâu. Video (MP4) yêu cầu '
+                            'tệp video tối đa 720p. Âm thanh (MP3) giữ tiếng và bỏ hình. Bài ảnh hoặc carousel '
+                            'được lưu thành hình, một tệp mỗi ảnh, khi bạn để Tự động. Chọn MP3 trên bài ảnh sẽ bỏ '
+                            'qua hình, nên hãy để Tự động nếu danh sách xen video và ảnh.'],
+                           ['Trên điện thoại và máy tính',
+                            'Trang chạy trong Chrome, Firefox, Safari và Edge, trên điện thoại, máy tính bảng hoặc '
+                            'máy tính. Bạn không cài gì thêm. Trên máy tính, ZIP thường vào thư mục Tải xuống. '
+                            'Trên iPhone, tệp mở qua ứng dụng Files. Android lưu vào thư mục Tải xuống của trình '
+                            'duyệt.'],
+                           ['Trang miễn phí không làm gì',
+                            'Trang không đăng nhập, nên bài riêng tư, video chỉ dành cho thành viên và nội dung '
+                            'sau mật khẩu bị bỏ qua. Trang không tải Stories. Video trên trang miễn phí dừng ở '
+                            '720p và khoảng 10 phút; một lô tối đa 33 liên kết, khoảng 120 liên kết mỗi giờ từ một '
+                            'địa chỉ. Trang nào chặn địa chỉ trung tâm dữ liệu sẽ hiện lý do trên dòng đó. Các '
+                            'dòng khác tiếp tục.',
+                            'Chỉ tải những gì bạn đã tạo hoặc có quyền lưu. Xem <a href="/terms/">điều '
+                            'khoản</a>.']],
+              'platforms_h': 'Nền tảng được hỗ trợ',
+              'platforms_p': 'Huy hiệu chỉ hiện khi máy chủ này thực sự lưu loại tệp đó. Mở một nền tảng để xem '
+                             'các bước và giới hạn.',
+              'plats': {'youtube': 'Video và Shorts dạng MP4, tối đa 720p, hoặc MP3.',
+                        'instagram': 'Reels, video, ảnh đơn và slide carousel.',
+                        'tiktok': 'Video, thường không có thủy ấn, và trình chiếu ảnh.',
+                        'facebook': 'Video và bài ảnh công khai.',
+                        'x': 'Video và hình trên bài công khai.',
+                        'pinterest': 'Ghim có ảnh, carousel hoặc video.',
+                        'reddit': 'Video, hình và bộ sưu tập.',
+                        'vimeo': 'Video công khai.',
+                        'dailymotion': 'Video công khai.',
+                        'wikimedia': 'Tệp công khai hiện tại từ Wikimedia Commons và Wikipedia.',
+                        'imgur': 'Hình, album và video công khai.',
+                        'flickr': 'Ảnh Flickr công khai.'},
+              'open_label': 'Mở',
+              'related_h': 'Trang liên quan',
+              'more_guides': 'Hướng dẫn',
+              'faq': [('Trình tải video hàng loạt này có miễn phí không?',
+                       'Có. Trang không cần tài khoản. Một lô tối đa 33 liên kết, khoảng 120 liên kết mỗi giờ từ '
+                       'một địa chỉ. Video tối đa 720p và khoảng 10 phút. Ảnh được lưu dưới dạng hình.'),
+                      ('Làm sao để tải nhiều video cùng lúc?',
+                       'Dán một liên kết vào ô đầu. Nhấn “Thêm liên kết” cho ô tiếp, hoặc dán nhiều liên kết vào '
+                       'một ô để chúng tách dòng. Rồi nhấn Tải xuống. Bạn nhận một ZIP các tệp thành công, kèm báo '
+                       'cáo ngắn các liên kết thất bại.'),
+                      ('Tôi có cần tiện ích không?',
+                       'Không. Ô trên trang này chính là trình tải. Nó chạy trong trình duyệt điện thoại hoặc máy '
+                       'tính.'),
+                      ('ZIP được lưu ở đâu?',
+                       'Trình duyệt lưu tệp, thường trong Tải xuống. Trên iPhone, tệp mở qua Files.'),
+                      ('Tôi có thể trộn những trang nào trong một danh sách?',
+                       'YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion, Wikimedia, '
+                       'Imgur và Flickr có thể chung một lô. Các liên kết công khai khác mà trình tải đọc được '
+                       'cũng được chấp nhận.'),
+                      ('Tôi có tải được bài riêng tư không?',
+                       'Không. Trang không bao giờ đăng nhập, nên chỉ lưu bài mà ai cũng mở được mà không cần tài '
+                       'khoản. Stories không được hỗ trợ.'),
+                      ('Vì sao một liên kết thất bại trong khi các liên kết khác xong?',
+                       'Bài có thể riêng tư, đã xóa, dài hơn giới hạn miễn phí, hoặc trang đang chặn máy chủ. Lý '
+                       'do được ghi trên dòng đó và trong failures.txt. Phần còn lại của lô vẫn chạy.'),
+                      ('Bạn có giữ bản sao những gì tôi tải không?',
+                       'Các tệp máy chủ phải giữ lại sẽ bị xóa khoảng một giờ sau khi ZIP sẵn sàng. Trang không '
+                       'lưu sổ tải của bạn. Xem ghi chú quyền riêng tư.'),
+                      ('Việc này có hợp pháp không?',
+                       'Chỉ khi bạn có quyền. Hãy lưu tệp của chính bạn, hoặc tệp được cấp phép để bạn giữ. Bạn '
+                       'chịu trách nhiệm về những gì mình tải.')],
+              'tool': True},
+        '/pricing/': {'title': 'Giá: miễn phí, hoặc Premium 28 $ mỗi tháng',
+                      'desc': 'Miễn phí: 33 liên kết, 720p, 10 phút. Premium là 28 $ mỗi tháng hoặc 120 $ mỗi năm: '
+                              '100 liên kết, 1080p, 60 phút và 500 liên kết mỗi tháng.',
+                      'h1': 'Giá',
+                      'crumb': 'Giá',
+                      'lead': 'Trình tải là miễn phí. Premium dành cho tải hàng loạt nhanh hơn, chất lượng cao hơn '
+                              'và nhiều liên kết hơn mỗi lô. Giá là 28 $ mỗi tháng hoặc 120 $ mỗi năm. Cả hai gói '
+                              'đã đăng nhập gồm 500 liên kết mỗi tháng lịch (UTC). Sau giới hạn đó bạn vẫn tải '
+                              'được, với kích thước lô, chất lượng và thời lượng miễn phí, cho đến khi tháng đặt '
+                              'lại. Quảng cáo hiện đang tắt với mọi khách. Stripe xử lý thẻ.',
+                      'free_h': 'Miễn phí',
+                      'prem_m_h': 'Premium hàng tháng',
+                      'prem_y_h': 'Premium hàng năm',
+                      'save': 'Tiết kiệm 64%',
+                      'per_month': '/ tháng',
+                      'per_year': '/ năm',
+                      'yearly_note': '10 $ mỗi tháng, thanh toán một lần mỗi năm. Trả 28 $ mỗi tháng sẽ là 336 $.',
+                      'free_items': ['33 liên kết cùng lúc',
+                                     'Video tối đa 720p',
+                                     'Video khoảng 10 phút',
+                                     'Ảnh và carousel ở chế độ Tự động',
+                                     'Không cần tài khoản'],
+                      'monthly_items': ['500 liên kết mỗi tháng lịch',
+                                        '100 liên kết cùng lúc',
+                                        'Video tối đa 1080p',
+                                        'Video khoảng 60 phút',
+                                        'Công việc của bạn chạy trước các lô miễn phí'],
+                      'yearly_items': ['500 liên kết mỗi tháng lịch',
+                                       '100 liên kết cùng lúc, 1080p, 60 phút',
+                                       'Công việc của bạn chạy trước các lô miễn phí'],
+                      'free_cta': 'Mở trình tải miễn phí',
+                      'coming': 'Sắp ra mắt',
+                      'already_h': 'Đã đăng ký?',
+                      'already_p': 'Dùng <a href="/login/">Đăng nhập</a> với email lúc thanh toán. Trình duyệt này '
+                                   'giữ bạn đăng nhập. Các nút phía trên ghi Sắp ra mắt cho đến khi máy chủ có '
+                                   'khóa Stripe. Xem <a href="/refund/">chính sách hoàn tiền</a>.',
+                      'faq': [('Premium đã bán chưa?',
+                               'Giá là 28 $ mỗi tháng hoặc 120 $ mỗi năm. Các nút ghi Sắp ra mắt cho đến khi '
+                               'Stripe được cấu hình trên máy chủ. Trình tải miễn phí hoạt động mà không cần trả '
+                               'tiền.'),
+                              ('Premium thay đổi gì?',
+                               'Tải hàng loạt nhanh hơn, chất lượng cao hơn và nhiều liên kết hơn mỗi lô: 100 liên '
+                               'kết cùng lúc, video tối đa 1080p, video khoảng 60 phút, và lô của bạn chạy trước '
+                               'các lô miễn phí. Cả gói tháng và năm đều gồm 500 liên kết mỗi tháng lịch (UTC). '
+                               'YouTube, Instagram, TikTok và các trang được hỗ trợ khác vẫn dùng được. Sau trần '
+                               '500 liên kết bạn vẫn tải được, với giới hạn miễn phí, cho đến khi tháng đặt lại. '
+                               'Quảng cáo hiện đang tắt với mọi khách.'),
+                              ('Vì sao gói năm là 120 $?',
+                               'Mười hai tháng ở mức 28 $ sẽ là 336 $. Gói năm là 120 $, tức 10 $ mỗi tháng và '
+                               'tiết kiệm 64% (ít hơn 216 $).'),
+                              ('Ai trừ tiền thẻ của tôi?',
+                               'Stripe xử lý thẻ, thuế và biên lai. Nếu bên vận hành chuyển máy chủ sang '
+                               'FastSpring, FastSpring là người bán cho lần thanh toán đó. Trang này không bao giờ '
+                               'thấy số thẻ.'),
+                              ('Làm sao để giữ đăng nhập?',
+                               'Sau khi thanh toán, trình duyệt này tự đăng nhập. Trên thiết bị khác, mở Đăng nhập '
+                               'và nhập cùng email. Liên kết trong email đó dùng một lần và hết hạn sau 15 '
+                               'phút.')]}}}
