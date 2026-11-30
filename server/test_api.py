@@ -452,6 +452,80 @@ class ApiTest(unittest.TestCase):
             extract.video_choice = real_choice
             extract.access = real_access
 
+    def test_an_instagram_mp4_with_unknown_codecs_is_a_video_not_a_still(self):
+        reel = {'ext': 'mp4', 'url': 'https://scontent.cdninstagram.com/o1/v/reel.mp4',
+                'vcodec': None, 'acodec': None, 'duration': None}
+        self.assertFalse(extract._still(reel))
+        self.assertTrue(extract._still({'ext': 'jpg', 'url': 'https://scontent.cdninstagram.com/p.jpg'}))
+        self.assertTrue(extract._still({'vcodec': None, 'acodec': None}))
+
+    def test_instagram_400_retries_anonymously_then_uses_cookies_then_the_proxy(self):
+        bad = 'ERROR: [Instagram] DgXAKX0N26O: Video info extraction failed: HTTP Error 400: Bad Request'
+        self.assertTrue(extract.bad_request(bad))
+        self.assertFalse(extract.bad_request('HTTP Error 404: Not Found'))
+        calls = []
+        real_choice = extract.video_choice
+        real_access = extract.access
+        real_wait = extract.RETRY_400_SECONDS
+        extract.RETRY_400_SECONDS = 0
+
+        def flaky(url, quality, proxy=None, match_filter=None, cookies=None):
+            calls.append(cookies)
+            if len(calls) == 1:
+                raise RuntimeError(bad)
+            return 'Video by czechcloud_kick', ['https://scontent.cdninstagram.com/v/reel.mp4'], False
+
+        def always_bad(url, quality, proxy=None, match_filter=None, cookies=None):
+            calls.append(cookies)
+            raise RuntimeError(bad)
+
+        extract.access = lambda url, timeout=20: (True, True)
+        try:
+            with tempfile.NamedTemporaryFile() as cookies:
+                extract.video_choice = flaky
+                result = ORIG_PLAN('https://www.instagram.com/reel/DgXAKX0N26O/', '720', False, None, cookies.name, None)
+                self.assertEqual(calls, [None, None])
+                self.assertEqual(result['assets'][0]['upstream'], 'https://scontent.cdninstagram.com/v/reel.mp4')
+                calls.clear()
+                extract.video_choice = always_bad
+                with self.assertRaisesRegex(RuntimeError, 'HTTP Error 400'):
+                    ORIG_PLAN('https://www.instagram.com/reel/DgXAKX0N26O/', '720', False, None, cookies.name, None)
+                self.assertEqual(calls, [None, None, cookies.name])
+        finally:
+            extract.video_choice = real_choice
+            extract.access = real_access
+            extract.RETRY_400_SECONDS = real_wait
+
+        web.CHEAP_LOCAL = ''
+        web.RES_LOCAL = 'http://res.example:9'
+        steps = []
+
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
+            steps.append(proxy)
+            raise RuntimeError(bad)
+
+        extract.plan = plan
+        jid = web.new_job('https://www.instagram.com/reel/DgXAKX0N26O/', '720', '203.0.113.81')
+        job = web.JOBS[jid]
+        it = job['items'][0]
+        web._run_item(job, it, 'other')
+        self.assertEqual(it['state'], 'queued')
+        self.assertEqual(it.get('proxy_tier'), 'residential')
+        web._run_item(job, it, 'other')
+        self.assertEqual(steps, [None, 'http://res.example:9'])
+        self.assertEqual(it['state'], 'error')
+        web.RES_LOCAL = ''
+
+        # A 400 from another site is an ordinary error and does not switch on the proxy.
+        web.CHEAP_LOCAL = 'http://proxy.example:9'
+        steps.clear()
+        jid = web.new_job('https://www.tiktok.com/@name/video/123', '720', '203.0.113.82')
+        job = web.JOBS[jid]
+        web._run_item(job, job['items'][0], 'other')
+        self.assertEqual(steps, [None])
+        self.assertEqual(job['items'][0]['state'], 'error')
+        web.CHEAP_LOCAL = ''
+
     def test_turnstile_is_required_only_after_the_hour_limit(self):
         who = '203.0.113.82'
         self.assertFalse(web.over_hour_limit(who, 1))

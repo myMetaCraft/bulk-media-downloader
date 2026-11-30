@@ -558,7 +558,10 @@ def _run_item(job, it, kind):
     except Exception as e:
         msg = engine.friendly(e)
         raw = str(e)
-        if (_blocked(raw) or _blocked(msg)) and _advance_proxy(it):
+        # Instagram's bare 400 is a refusal of this address, so it takes the same proxy path as a block.
+        refused = _blocked(raw) or _blocked(msg) or (
+            (it.get('platform') or '').lower() == 'instagram' and extract.bad_request(raw))
+        if refused and _advance_proxy(it):
             it['files'] = []
             it['assets'] = []
             it['state'], it['error'], it['percent'] = 'queued', '', 0
