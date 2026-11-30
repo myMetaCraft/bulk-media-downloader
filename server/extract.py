@@ -12,9 +12,9 @@ Extraction itself runs from this machine's address, so a site can still block it
 The caller retries that lookup through a proxy only after a block. The proxy is
 not used for the media bytes when the CDN address works on its own.
 """
-import os, subprocess, sys, time
+import copy, html, json, os, re, subprocess, sys, time
 from urllib.parse import urlparse
-from urllib.request import Request, urlopen
+from urllib.request import ProxyHandler, Request, build_opener, urlopen
 from urllib.error import HTTPError, URLError
 
 import hikerapi
@@ -57,25 +57,83 @@ def access(url, timeout=20):
     """(cors_ok, cross_ip_ok) for one media URL, using a plain browser request."""
     if not url or _forced(url):
         return False, False
-    req = Request(url, headers={
+    status, cors_ok, ok = _probe(url, timeout=timeout)
+    return (cors_ok, True) if ok else (False, False)
+
+
+def _probe(url, headers=None, proxy=None, timeout=20):
+    """(HTTP status or 0, CORS allowed, readable) for the first KB of one media URL."""
+    sent = {
         'User-Agent': UA,
         'Origin': 'https://bulkmediadownloader.com',
         'Range': 'bytes=0-1023',
-    })
+    }
+    sent.update(headers or {})
+    req = Request(url, headers=sent)
     try:
-        with urlopen(req, timeout=timeout) as response:
-            status, headers = response.status, response.headers
+        if proxy:
+            opener = build_opener(ProxyHandler({'http': proxy, 'https': proxy}))
+            response = opener.open(req, timeout=timeout)
+        else:
+            response = urlopen(req, timeout=timeout)
+        with response:
+            status, headers_in = response.status, response.headers
             chunk = response.read(64)
     except HTTPError as error:
-        status, headers, chunk = error.code, error.headers, b''
-    except (URLError, TimeoutError, OSError):
-        return False, False
+        return error.code, False, False
+    except (URLError, TimeoutError, OSError, ValueError):
+        return 0, False, False
     if status not in (200, 206) or not chunk:
-        return False, False
-    kind = (headers.get('Content-Type') or '').split(';', 1)[0].strip().lower() if headers else ''
+        return status, False, False
+    kind = (headers_in.get('Content-Type') or '').split(';', 1)[0].strip().lower() if headers_in else ''
     if kind.startswith('text/'):
-        return False, False
-    return _allows(headers), True
+        return status, False, False
+    return status, _allows(headers_in), True
+
+
+# A picture CDN that refuses this server's address often serves the same file to a browser-like request
+# (Flickr wants an image Accept header and a Referer). Imgur refuses the address outright (429).
+PROBE_PROXY = None   # set by web.py to the cheap proxy; only used for a 1 KB check when every direct way fails
+
+
+def _browser_headers(page_url):
+    parts = urlparse(page_url or '')
+    referer = f'{parts.scheme}://{parts.netloc}/' if parts.scheme and parts.netloc else ''
+    headers = {'Accept': 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8'}
+    if referer:
+        headers['Referer'] = referer
+    return headers
+
+
+def _deliver(asset, page_url, proxy=None):
+    """Pick how one file travels, or None when nothing (browser, this server, the proxy) can read it.
+
+    A file only the proxy-extracted session can read (googlevideo bound to the proxy's address) goes
+    straight to the tunnel: the direct check would only fail.
+    """
+    upstream = asset['upstream']
+    if proxy and _host(upstream).endswith('googlevideo.com'):
+        return 'tunnel'
+    cors_ok, cross_ip = access(upstream)
+    if cors_ok or cross_ip or _forced(upstream):
+        return classify(cors_ok, False, _forced(upstream), cross_ip)
+    if asset.get('headers') or proxy:
+        # Extraction headers (TikTok) or a proxy-extracted session: the tunnel knows how to read it.
+        return 'tunnel'
+    extra = _browser_headers(page_url)
+    status, cors_ok, ok = _probe(upstream, extra)
+    if ok:
+        # This server reads it with those headers; a browser request might not send them, so it is tunnelled.
+        asset['headers'] = extra
+        return 'tunnel'
+    if PROBE_PROXY:
+        status, cors_ok, ok = _probe(upstream, extra, PROBE_PROXY)
+        if ok:
+            asset['headers'] = dict(extra)
+            asset['proxy_ok'] = True
+            return 'direct' if cors_ok else 'tunnel'
+    asset['refused'] = status
+    return None
 
 
 def browser_can_read(url, timeout=20):
@@ -121,7 +179,14 @@ def image_urls(url, proxy=None, cookies=None, limit=40):
     except Exception as error:
         print('gallery-dl urls:', type(error).__name__, flush=True)
         return []
-    return [line.strip() for line in (result.stdout or '').splitlines() if line.startswith('http')][:limit]
+    found = [line.strip() for line in (result.stdout or '').splitlines() if line.startswith('http')]
+    return [media for media in found if not _old_revision(media)][:limit]
+
+
+def _old_revision(media):
+    """Wikimedia Commons lists every earlier upload of a file (/archive/<stamp>!name). Only the current one counts."""
+    parts = urlparse(media)
+    return (parts.hostname or '').lower() == 'upload.wikimedia.org' and '/archive/' in parts.path
 
 
 GATE_WORDS = (
@@ -280,11 +345,24 @@ def _media_record(ydl, entry):
     return {'url': media, 'headers': headers, 'format_id': str(entry.get('format_id') or '')}
 
 
-def video_choice(url, quality, proxy=None, match_filter=None, cookies=None):
-    """-> (title, [file records], needs_server_merge). Raises the yt-dlp error."""
+def _streamed(info):
+    """True for a chosen video that is a playlist of pieces (HLS, DASH) rather than one file."""
+    if _still(info) or _progressive(info):
+        return False
+    return bool(_http_url(info) or info.get('manifest_url') or info.get('fragments'))
+
+
+def video_choice(url, quality, proxy=None, match_filter=None, cookies=None, clients=None):
+    """-> (title, [file records], needs_server_merge, meta). Raises the yt-dlp error.
+
+    meta['info'] is the lookup itself when the server has to save the video, so the download does not
+    look the post up a second time.
+    """
     import engine
     from yt_dlp import YoutubeDL
     item = {'url': url, 'platform': engine.platform(url), 'title': '', 'error': '', 'percent': 0, 'files': []}
+    if clients:
+        item['yt_clients'] = list(clients)
     overrides = {}
     if proxy:
         overrides['proxy'] = proxy
@@ -298,25 +376,28 @@ def video_choice(url, quality, proxy=None, match_filter=None, cookies=None):
     opts['skip_download'] = True
     opts['simulate'] = True
     with YoutubeDL(opts) as ydl:
-        info = ydl.extract_info(url, download=False) or {}
+        try:
+            raw = ydl.extract_info(engine.ytdlp_url(url), download=False, process=False) or {}
+            saved = copy.deepcopy(raw)
+            info = ydl.process_ie_result(raw, download=False) or {}
+        except Exception as error:
+            if not clients and engine.youtube_retry_clients(item, error):
+                return video_choice(url, quality, proxy, match_filter, cookies, clients=engine.YOUTUBE_FALLBACK_CLIENTS)
+            raise
         title = str(info.get('title') or item.get('title') or '')[:140]
         if item['platform'] == 'facebook':
-            found = []
-            seen = set()
-            for name in ('sd', 'hd'):
+            # One file per post: HD when Facebook has it, else SD. Both are the same video.
+            for name in ('hd', 'sd'):
                 for entry in info.get('formats') or []:
                     if entry.get('format_id') != name:
                         continue
                     record = _media_record(ydl, entry)
-                    if record and record['url'] not in seen:
-                        seen.add(record['url'])
-                        found.append(record)
+                    if record:
+                        return title, [record], False, _choice_meta(info, [entry])
                     break
-            if found:
-                return title, found, False, _choice_meta(info, info.get('formats') or [])
         requested = [entry for entry in (info.get('requested_formats') or []) if entry]
         if len(requested) > 1 or quality == 'audio':
-            return title, [], True, _choice_meta(info, requested or [info])
+            return title, [], True, _with_info(_choice_meta(info, requested or [info]), saved)
         if _still(info):
             return title, [], False, _choice_meta(info, [])
         record = _media_record(ydl, info)
@@ -327,13 +408,122 @@ def video_choice(url, quality, proxy=None, match_filter=None, cookies=None):
                 record = _media_record(ydl, entry)
                 if record:
                     break
+        if not record and _streamed(info):
+            # An HLS or DASH video (YouTube above 360p, Dailymotion, Vimeo): yt-dlp saves it on the server.
+            return title, [], True, _with_info(_choice_meta(info, [info]), saved)
         if not record:
+            print(f"no file in lookup: {url} format={info.get('format_id')} protocol={info.get('protocol')} "
+                  f"formats={len(info.get('formats') or [])}", flush=True)
             return title, [], False, _choice_meta(info, [])
         return title, [record], False, _choice_meta(info, [info])
 
 
+def _with_info(meta, info):
+    meta['info'] = info
+    return meta
+
+
+REDDIT_POST_RE = re.compile(r'^https?://(?:[\w-]+\.)?reddit\.com/(?:r/[^/?#]+/)?comments/([a-z0-9]+)', re.I)
+REDDIT_EMBED_TIMEOUT = 20
+
+
+def _reddit_height(perm):
+    dims = (perm.get('source') or {}).get('dimensions') or {}
+    try:
+        return int(dims.get('width') or 0), int(dims.get('height') or 0)
+    except (TypeError, ValueError):
+        return 0, 0
+
+
+def reddit_embed(url, quality, proxy=None):
+    """A Reddit post without a login: the public embed page (embed.reddit.com) still lists the video files.
+
+    www.reddit.com and its .json API answer this server's address with a 403 and yt-dlp then says
+    "Account authentication is required". The embed page carries packaged-media.redd.it MP4s
+    (video and sound in one file), the same ones Reddit's own embedded player plays.
+    -> {'title', 'medias': [url], 'duration'} or None when the page has no video.
+    """
+    m = REDDIT_POST_RE.match(url or '')
+    if not m:
+        return None
+    parts = urlparse(url)
+    page = f'https://embed.reddit.com{parts.path}'
+    req = Request(page, headers={'User-Agent': UA, 'Accept': 'text/html,application/xhtml+xml'})
+    try:
+        if proxy:
+            response = build_opener(ProxyHandler({'http': proxy, 'https': proxy})).open(req, timeout=REDDIT_EMBED_TIMEOUT)
+        else:
+            response = urlopen(req, timeout=REDDIT_EMBED_TIMEOUT)
+        with response:
+            body = response.read(3_000_000).decode('utf-8', 'replace')
+    except Exception as error:
+        print('reddit embed:', type(error).__name__, str(error)[:120], flush=True)
+        return None
+    return parse_reddit_embed(body, quality)
+
+
+def parse_reddit_embed(body, quality):
+    title = ''
+    heading = re.search(r'<h1[^>]*>(.*?)</h1>', body or '', re.S)
+    if heading:
+        title = html.unescape(re.sub(r'<[^>]+>', '', heading.group(1))).strip()[:140]
+    packed = re.search(r'packaged-media-json="([^"]*)"', body or '')
+    if not packed:
+        return {'title': title, 'medias': [], 'duration': 0}
+    try:
+        data = json.loads(html.unescape(packed.group(1)))
+    except ValueError:
+        return {'title': title, 'medias': [], 'duration': 0}
+    mp4s = (data or {}).get('playbackMp4s') or {}
+    perms = [p for p in mp4s.get('permutations') or [] if ((p.get('source') or {}).get('url') or '').startswith('http')]
+    try:
+        cap = int(quality)
+    except (TypeError, ValueError):
+        cap = 0
+    def short_side(perm):
+        width, height = _reddit_height(perm)
+        return min(width, height) if width and height else (height or width)
+    allowed = [p for p in perms if not cap or short_side(p) <= cap] or sorted(perms, key=short_side)[:1]
+    if not allowed:
+        return {'title': title, 'medias': [], 'duration': 0}
+    best = max(allowed, key=short_side)
+    try:
+        duration = int(mp4s.get('duration') or 0)
+    except (TypeError, ValueError):
+        duration = 0
+    return {'title': title, 'medias': [best['source']['url']], 'duration': duration}
+
+
+def _reddit_plan(url, quality, proxy=None, match_filter=None):
+    """A plan, {} when the post was read and has no video, None when the embed page could not be read."""
+    found = reddit_embed(url, quality, proxy)
+    if found is None:
+        return None
+    if not found['medias']:
+        return {}
+    if match_filter and found['duration']:
+        reason = match_filter({'duration': found['duration']})
+        if reason:
+            raise RuntimeError(reason)
+    assets = [{'name': _reddit_name(media, index), 'upstream': media, 'size': 0}
+              for index, media in enumerate(found['medias'], 1)]
+    return _finish(found['title'], assets, url, proxy, {'duration': found['duration']})
+
+
+def _reddit_name(media, index):
+    path = urlparse(media).path.strip('/').split('/')
+    stem = path[0] if path and path[0] else f'reddit-{index:02d}'
+    return f'{stem}.mp4'
+
+
 def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
     """-> {title, assets:[{name, upstream, delivery, size}]}. Raises when nothing can be found."""
+    reddit_page = False
+    if quality != 'audio' and REDDIT_POST_RE.match(url or ''):
+        found = _reddit_plan(url, quality, proxy, match_filter)
+        if found and found.get('assets'):
+            return found
+        reddit_page = found is not None
     title = ''
     assets = []
     video_error = None
@@ -391,12 +581,13 @@ def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
                 video_error = again
             medias = []
             needs_server = False
+    info = meta.pop('info', None) if needs_server else None
     if needs_server and quality == 'audio':
-        return {'title': title, 'delivery': 'server', 'assets': [], 'reason': 'mp3',
-                'duration': meta.get('duration') or 0, 'bytes': meta.get('bytes') or 0}
+        return _keep_info({'title': title, 'delivery': 'server', 'assets': [], 'reason': 'mp3',
+                           'duration': meta.get('duration') or 0, 'bytes': meta.get('bytes') or 0}, info)
     if needs_server and not assets:
-        return {'title': title, 'delivery': 'server', 'assets': [], 'reason': 'merge',
-                'duration': meta.get('duration') or 0, 'bytes': meta.get('bytes') or 0}
+        return _keep_info({'title': title, 'delivery': 'server', 'assets': [], 'reason': 'merge',
+                           'duration': meta.get('duration') or 0, 'bytes': meta.get('bytes') or 0}, info)
     start = len(assets) + 1
     for offset, media in enumerate(medias):
         if isinstance(media, dict):
@@ -415,22 +606,22 @@ def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
             })
     if needs_server and assets:
         # Pictures can still go direct or through the tunnel. The video is merged on the server.
-        for asset in assets:
-            asset['delivery'] = _delivery_for(asset['upstream'])
-        return {'title': title, 'delivery': 'mixed', 'assets': assets, 'reason': 'merge', 'server_video': True,
-                'duration': meta.get('duration') or 0, 'bytes': meta.get('bytes') or 0}
+        assets = _readable(assets, url, proxy, keep_unreadable=True)
+        return _keep_info({'title': title, 'delivery': 'mixed', 'assets': assets, 'reason': 'merge', 'server_video': True,
+                           'duration': meta.get('duration') or 0, 'bytes': meta.get('bytes') or 0}, info)
     if not assets:
+        if reddit_page:
+            raise RuntimeError('This Reddit post has no video. Reddit shows its pictures and text only to '
+                               'logged-in visitors on our server, so only Reddit video posts can be downloaded.')
         if video_error:
             raise video_error
         raise RuntimeError('Nothing to download was found in this post.')
-    # One CORS check per host is enough; the rest of a carousel shares it.
-    seen = {}
-    for asset in assets:
-        host = _host(asset['upstream'])
-        if host not in seen:
-            cors_ok, cross_ip = access(asset['upstream'])
-            seen[host] = classify(cors_ok, False, _forced(asset['upstream']), cross_ip)
-        asset['delivery'] = seen[host]
+    return _finish(title, assets, url, proxy, meta)
+
+
+def _finish(title, assets, url, proxy, meta=None):
+    meta = meta or {}
+    assets = _readable(assets, url, proxy)
     kinds = {asset['delivery'] for asset in assets}
     if len(kinds) == 1:
         delivery = next(iter(kinds))
@@ -440,6 +631,40 @@ def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
         delivery = 'mixed'
     return {'title': title, 'delivery': delivery, 'assets': assets, 'reason': '',
             'duration': meta.get('duration') or 0, 'bytes': meta.get('bytes') or 0}
+
+
+def _readable(assets, page_url, proxy=None, keep_unreadable=False):
+    """Set each asset's delivery. A file nothing can read is dropped, so the post is not marked done for it."""
+    # One check per host is enough; the rest of a carousel shares it.
+    seen = {}
+    kept = []
+    for asset in assets:
+        host = _host(asset['upstream'])
+        if host not in seen:
+            seen[host] = (_deliver(asset, page_url, proxy), asset)
+        else:
+            first = seen[host][1]
+            for key in ('headers', 'proxy_ok'):
+                if key in first and key not in asset:
+                    asset[key] = first[key]
+        delivery = seen[host][0]
+        if delivery is None and keep_unreadable:
+            delivery = 'tunnel'
+        if delivery is None:
+            continue
+        asset['delivery'] = delivery
+        kept.append(asset)
+    if not kept and assets:
+        status = next((a.get('refused') for a in assets if a.get('refused')), 0)
+        reason = f' (HTTP {status})' if status else ''
+        raise RuntimeError(f'The site refused to send this file to our server{reason}. Try again later.')
+    return kept
+
+
+def _keep_info(result, info):
+    if info:
+        result['info'] = info
+    return result
 
 
 def _delivery_for(url):

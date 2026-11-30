@@ -53,6 +53,7 @@ CHEAP_UPSTREAM = (os.environ.get('PROXY_URL_CHEAP') or os.environ.get('PROXY_URL
 RES_UPSTREAM = (os.environ.get('PROXY_URL_RESIDENTIAL') or '').strip()
 RES_PLATFORMS = {p.strip().lower() for p in os.environ.get('PROXY_PLATFORMS', 'instagram,youtube').split(',') if p.strip()}
 EXTRACT_CACHE_SECONDS = _int_env('EXTRACT_CACHE_SECONDS', 600)
+PROXY_FRAGMENT_THREADS = max(1, _int_env('PROXY_FRAGMENT_THREADS', 16))
 CHEAP_LOCAL = ''
 RES_LOCAL = ''
 COUNTERS = {}
@@ -206,8 +207,32 @@ def _delete_prefix(prefix):
 
 
 # ------------------------------------------------------------------ jobs
-def _enqueue(kind, tier, pair):
-    QUEUE[kind]['premium' if tier == 'premium' else 'free'].append(pair)
+def _enqueue(kind, tier, pair, front=False):
+    line = QUEUE[kind]['premium' if tier == 'premium' else 'free']
+    if front:
+        line.appendleft(pair)
+    else:
+        line.append(pair)
+
+
+# A platform whose lookups from this server's own address keep being refused (YouTube's "confirm you're
+# not a bot") is looked up through the cheap proxy right away for a while, instead of failing first.
+# The proxy data is the same: that link would have moved to the cheap proxy after the refusal anyway.
+# Once the window ends, the next link tries the direct way again, so a lifted block is noticed.
+DIRECT_SKIP_SECONDS = _int_env('DIRECT_SKIP_SECONDS', 900)
+DIRECT_SKIP_PLATFORMS = {p.strip().lower() for p in os.environ.get('DIRECT_SKIP_PLATFORMS', 'youtube').split(',') if p.strip()}
+DIRECT_REFUSED = {}
+
+
+def _direct_refused(platform, now=None):
+    until = DIRECT_REFUSED.get((platform or '').lower(), 0)
+    return until > (time.time() if now is None else now)
+
+
+def _note_direct_refused(platform):
+    platform = (platform or '').lower()
+    if platform in DIRECT_SKIP_PLATFORMS and DIRECT_SKIP_SECONDS > 0:
+        DIRECT_REFUSED[platform] = time.time() + DIRECT_SKIP_SECONDS
 
 
 def over_hour_limit(who, adding, now=None):
@@ -380,19 +405,32 @@ def _open_impersonated(url, headers=None, timeout=60):
     return Body()
 
 
-def _fetch_upstream(job, it, url, headers=None):
-    """Direct bytes first. The proxy is used only when extraction already needed it and this read is blocked."""
-    try:
-        return _open_media(url, None, headers=headers)
-    except Exception as error:
-        first = error
-    if headers:
+def _proxy_bound(it, url):
+    """A googlevideo address from a proxy lookup carries the proxy's IP (ip=...): only that proxy can read it."""
+    host = (urllib.parse.urlparse(url).hostname or '').lower()
+    return bool(it.get('proxy_extract')) and host.endswith('googlevideo.com')
+
+
+def _fetch_upstream(job, it, url, headers=None, proxy_ok=False):
+    """Direct bytes first. The proxy is used only when extraction already needed it and this read is blocked,
+    or when the planning check found that only the proxy can read this file (proxy_ok)."""
+    tier = it.get('proxy_extract') or ('cheap' if proxy_ok else None)
+    first = None
+    if _proxy_bound(it, url) and _local_proxy(tier):
+        # A direct read of this address always ends in 403. Skip both doomed tries (about 1.6 s).
+        first = RuntimeError('HTTP Error 403: address bound to the extraction proxy')
+    else:
         try:
-            return _open_impersonated(url, headers)
+            return _open_media(url, None, headers=headers)
         except Exception as error:
             first = error
-    tier = it.get('proxy_extract')
-    proxy = _local_proxy(tier) if tier and _blocked(str(first)) else None
+        if headers:
+            try:
+                return _open_impersonated(url, headers)
+            except Exception as error:
+                first = error
+    blocked = _blocked(str(first)) or 'http error 429' in str(first).lower()
+    proxy = _local_proxy(tier) if tier and blocked else None
     if not proxy:
         raise first
     before = _counter_snap(tier)
@@ -436,7 +474,7 @@ def open_for_tunnel(job, it, asset):
     if not upstream:
         raise RuntimeError('not found')
     try:
-        return _fetch_upstream(job, it, upstream, asset.get('headers') or None)
+        return _fetch_upstream(job, it, upstream, asset.get('headers') or None, bool(asset.get('proxy_ok')))
     except Exception as error:
         print('tunnel:', type(error).__name__, flush=True)
         path = _download_tunnel_file(job, it, asset)
@@ -449,6 +487,7 @@ def _boot_proxies():
     global CHEAP_LOCAL, RES_LOCAL
     if CHEAP_UPSTREAM:
         CHEAP_LOCAL, COUNTERS['cheap'] = proxycount.start(CHEAP_UPSTREAM, 'cheap')
+        extract.PROBE_PROXY = CHEAP_LOCAL
         print('cheap proxy counter on', CHEAP_LOCAL, flush=True)
     if RES_UPSTREAM:
         RES_LOCAL, COUNTERS['residential'] = proxycount.start(RES_UPSTREAM, 'residential')
@@ -554,6 +593,9 @@ def _run_item(job, it, kind):
     shutil.rmtree(sub, ignore_errors=True)
     os.makedirs(sub, exist_ok=True)
     limits = job.get('limits') or tiers.limits_for('free', MAX_LINKS, _cap(), MAX_DURATION)
+    if it.get('proxy_tier') is None and CHEAP_LOCAL and _direct_refused(it.get('platform')):
+        it['proxy_tier'] = 'cheap'
+        it['direct_skipped'] = True
     proxy = _local_proxy(it.get('proxy_tier'))
     filt = _duration_filter_for(limits['max_duration'])
     quality = quality_for(job, it)
@@ -573,6 +615,8 @@ def _run_item(job, it, kind):
             finally:
                 if proxy:
                     _add_proxy_bytes(job, it, it.get('proxy_tier'), before)
+            # The lookup itself rides along to the server download, so that does not look the post up again.
+            it['info'] = chosen.pop('info', None)
             # A proxy-extracted URL can be tied to that proxy's address, so it is not reused for a direct visitor.
             if not proxy:
                 CACHE.put(key, chosen, extractcache.ttl_for(chosen, EXTRACT_CACHE_SECONDS))
@@ -605,16 +649,26 @@ def _run_item(job, it, kind):
         # Instagram's bare 400 is a refusal of this address, so it takes the same proxy path as a block.
         refused = _blocked(raw) or _blocked(msg) or (
             (it.get('platform') or '').lower() == 'instagram' and extract.bad_request(raw))
-        if refused and _advance_proxy(it):
+        if refused and it.get('proxy_tier') is None:
+            _note_direct_refused(it.get('platform'))
+        # The cheap proxy hands out a new address per connection, so one more cheap try usually passes
+        # a bot check. That comes before any dearer proxy.
+        cheap_again = (refused and it.get('proxy_tier') == 'cheap' and not it.get('cheap_retried')
+                       and (it.get('platform') or '').lower() in DIRECT_SKIP_PLATFORMS)
+        if cheap_again:
+            it['cheap_retried'] = True
+        if refused and (cheap_again or _advance_proxy(it)):
             it['files'] = []
             it['assets'] = []
+            it.pop('info', None)
             it['state'], it['error'], it['percent'] = 'queued', '', 0
             shutil.rmtree(sub, ignore_errors=True)
             with LOCK:
-                _enqueue(kind, job.get('tier') or 'free', (job['id'], it['n']))
+                # Straight back to the front: this link already waited its turn once.
+                _enqueue(kind, job.get('tier') or 'free', (job['id'], it['n']), front=True)
             with WAKE:
                 WAKE.notify_all()
-            print('proxy fallback for', it['platform'], it.get('proxy_tier'), flush=True)
+            print('proxy fallback for', it['platform'], it.get('proxy_tier'), 'again' if cheap_again else '', flush=True)
             return
         if any(w in msg.lower() for w in RATE_WORDS) and it['tries'] < len(RETRY_AFTER):
             it['not_before'] = time.time() + RETRY_AFTER[it['tries']]
@@ -644,7 +698,19 @@ def _fetch_media(job, it, sub, match_filter, proxy):
     before = _counter_snap(tier) if proxy else None
     if proxy:
         overrides['proxy'] = proxy
+        # Every HLS piece through the proxy waits on its own proxy connection (1-8 s), so more of them
+        # run at once. The bytes are the same; only the waiting overlaps.
+        overrides['concurrent_fragment_downloads'] = PROXY_FRAGMENT_THREADS
     try:
+        info = it.get('info')
+        if info:
+            try:
+                engine.download_info(it, job['quality'], sub, info, overrides or None)
+                return None
+            except Exception as error:
+                # A saved lookup can go stale (signed URLs expire). The ordinary path looks it up again.
+                print('saved lookup failed:', type(error).__name__, str(error)[:160], flush=True)
+                it['files'] = []
         engine._download(it, job['quality'], sub, overrides or None)
         return None
     except Exception as error:
@@ -661,7 +727,13 @@ def _download_on_server(job, it, sub, match_filter):
     file only when that direct read is blocked, which is what an IP-bound URL does.
     """
     it['state'] = 'downloading'
-    err = _fetch_media(job, it, sub, match_filter, None)
+    if (it.get('info') and it.get('proxy_extract') and _local_proxy(it['proxy_extract'])
+            and (it.get('platform') or '').lower() == 'youtube'):
+        # YouTube media addresses from a proxy lookup carry the proxy's IP; a direct try would only be refused.
+        # Other sites keep the direct try first, which saves proxy data when their CDN is not address-bound.
+        err = RuntimeError('HTTP Error 403: Forbidden (lookup made through the proxy)')
+    else:
+        err = _fetch_media(job, it, sub, match_filter, None)
     if err and it.get('proxy_extract') and _blocked(f'{err}\n{engine.friendly(err)}'):
         proxy = _local_proxy(it['proxy_extract'])
         if proxy:
@@ -670,6 +742,7 @@ def _download_on_server(job, it, sub, match_filter):
             if err is None:
                 it['proxy_media'] = it['proxy_extract']
                 _store_proxy(job)
+    it.pop('info', None)   # a lookup can be large (every format); it is not needed once the file is saved
     files = [f for f in it.get('files') or [] if os.path.isfile(f) and not _still_frame(f)]
     if job.get('photos') and not any(a.get('upstream') for a in it.get('assets') or []):
         images = photos.download_images(it['url'], sub, proxy=None, cookies=COOKIES_FILE or None)

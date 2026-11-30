@@ -4,7 +4,7 @@ Run from anywhere:
     python server/test_api.py
 No network and no yt-dlp download. The real download check is separate.
 """
-import base64, hashlib, hmac, io, json, os, re, shutil, tempfile, threading, time, unittest, zipfile
+import base64, hashlib, hmac, io, json, os, re, shutil, tempfile, threading, time, unittest, urllib.error, zipfile
 from http.server import ThreadingHTTPServer
 
 ROOT = tempfile.mkdtemp(prefix='bmd-test-')
@@ -72,6 +72,7 @@ class ApiTest(unittest.TestCase):
         web.SEEN.clear()
         web.JOBS.clear()
         web.CACHE._items.clear()
+        web.DIRECT_REFUSED.clear()
         for kind in ('instagram', 'other'):
             for level in ('premium', 'free'):
                 web.QUEUE[kind][level].clear()
@@ -346,15 +347,15 @@ class ApiTest(unittest.TestCase):
         item = {'url': 'https://www.youtube.com/watch?v=jNQXAC9IVRw', 'platform': 'youtube',
                 'title': '', 'error': '', 'percent': 0, 'files': []}
         opts = engine._options('720', '/tmp', item, [], engine._Log(item))
-        self.assertEqual(opts['extractor_args']['youtube']['player_client'],
-                         ['web_embedded', 'mweb', 'tv', 'ios'])
+        self.assertEqual(opts['extractor_args']['youtube']['player_client'], ['web_embedded'])
         self.assertIn('height<=720', opts['format'])
-        self.assertIn('vcodec^=avc1', opts['format'])
-        self.assertIn('vcodec^=vp9', opts['format'])
-        self.assertIn('+size', opts['format_sort'])
+        self.assertIn('[aspect_ratio<1][width<=720]', opts['format'])
+        self.assertEqual(opts['format_sort'][0], 'res:720')
+        self.assertIn('vcodec:h264:vp9', opts['format_sort'])
         self.assertNotIn('height<=1080', opts['format'])
         hd = engine._options('1080', '/tmp', item, [], engine._Log(item))
         self.assertIn('height<=1080', hd['format'])
+        self.assertIn('[aspect_ratio<1][width<=1080]', hd['format'])
         self.assertIn('bv*', hd['format'])
         audio = engine._options('audio', '/tmp', item, [], engine._Log(item))
         self.assertEqual(audio['format'], 'ba/b')
@@ -798,10 +799,10 @@ class ApiTest(unittest.TestCase):
         jid = web.new_job('https://www.youtube.com/watch?v=abcdefghijk', '720', '203.0.113.47')
         job = web.JOBS[jid]
         it = job['items'][0]
-        web._run_item(job, it, 'other')
-        web._run_item(job, it, 'other')
-        web._run_item(job, it, 'other')
-        self.assertEqual(steps, [None, 'http://cheap.example:9', 'http://residential.example:9'])
+        for _ in range(4):
+            web._run_item(job, it, 'other')
+        # One more cheap try (a new proxy address) comes before the dearer residential proxy.
+        self.assertEqual(steps, [None, 'http://cheap.example:9', 'http://cheap.example:9', 'http://residential.example:9'])
         self.assertEqual(it['state'], 'error')
 
     def test_tunnel_reads_direct_then_the_extract_proxy(self):
@@ -822,9 +823,13 @@ class ApiTest(unittest.TestCase):
         job = web.JOBS[jid]
         it = job['items'][0]
         it['proxy_extract'] = 'cheap'
-        got = web._fetch_upstream(job, it, 'https://rr3.googlevideo.com/videoplayback')
+        got = web._fetch_upstream(job, it, 'https://cdn.example/videoplayback.mp4')
         self.assertIsInstance(got, Resp)
         self.assertEqual(calls, [None, 'http://proxy.example:9'])
+        # A googlevideo address from a proxy lookup is bound to the proxy's IP: no doomed direct read.
+        calls.clear()
+        web._fetch_upstream(job, it, 'https://rr3.googlevideo.com/videoplayback')
+        self.assertEqual(calls, ['http://proxy.example:9'])
         self.assertEqual(it['proxy_media'], 'cheap')
         self.assertTrue(job['proxy']['media'])
 
@@ -1661,6 +1666,280 @@ class HikerApiTest(unittest.TestCase):
         web._run_item(job, it, 'other')
         self.assertEqual(it['state'], 'error')
         self.assertEqual(len(self.requests), 1)
+
+
+class FormatAndSiteTest(unittest.TestCase):
+    """Issues from the 33-link live test: Facebook doubles, Shorts at 360p, slow YouTube, Reddit, Vimeo,
+    Dailymotion, Imgur/Flickr tunnels and Wikimedia revisions."""
+
+    def setUp(self):
+        self.saved = {
+            'access': extract.access, 'probe': extract._probe, 'probe_proxy': extract.PROBE_PROXY,
+            'plan': extract.plan, 'download': engine._download, 'download_info': engine.download_info,
+            'open_media': web._open_media, 'cheap': web.CHEAP_LOCAL, 'res': web.RES_LOCAL,
+        }
+        web.JOBS.clear()
+        web.SEEN.clear()
+        web.DIRECT_REFUSED.clear()
+        for kind in ('instagram', 'other'):
+            for level in ('premium', 'free'):
+                web.QUEUE[kind][level].clear()
+
+    def tearDown(self):
+        extract.access = self.saved['access']
+        extract._probe = self.saved['probe']
+        extract.PROBE_PROXY = self.saved['probe_proxy']
+        extract.plan = self.saved['plan']
+        engine._download = self.saved['download']
+        engine.download_info = self.saved['download_info']
+        web._open_media = self.saved['open_media']
+        web.CHEAP_LOCAL = self.saved['cheap']
+        web.RES_LOCAL = self.saved['res']
+        web.DIRECT_REFUSED.clear()
+
+    @staticmethod
+    def _pick(quality, formats, platform='youtube'):
+        from yt_dlp import YoutubeDL
+        item = {'url': 'https://www.youtube.com/shorts/abc', 'platform': platform, 'title': '', 'error': '',
+                'percent': 0, 'files': []}
+        opts = engine._options(quality, '/tmp', item, [], engine._Log(item))
+        info = {'id': 'abc', 'title': 't', 'extractor': 'youtube', 'extractor_key': 'Youtube',
+                'webpage_url': item['url'], 'formats': [dict(f) for f in formats]}
+        with YoutubeDL({'format': opts['format'], 'format_sort': opts['format_sort'], 'quiet': True,
+                        'no_warnings': True, 'simulate': True, 'skip_download': True}) as ydl:
+            return ydl.process_ie_result(info, download=False)['format_id']
+
+    def _ladder(self, vertical):
+        def fmt(fid, short, proto, ext='mp4'):
+            long_side = short * 16 // 9
+            width, height = (short, long_side) if vertical else (long_side, short)
+            return {'format_id': fid, 'url': f'https://rr1.googlevideo.com/{fid}', 'ext': ext, 'protocol': proto,
+                    'width': width, 'height': height, 'vcodec': 'avc1.4d401f', 'acodec': 'mp4a.40.2', 'tbr': short * 2}
+        return [fmt('18', 360, 'https'), fmt('93', 360, 'm3u8_native'), fmt('94', 480, 'm3u8_native'),
+                fmt('95', 720, 'm3u8_native'), fmt('96', 1080, 'm3u8_native')]
+
+    def test_the_youtube_cap_is_on_the_short_side(self):
+        # A Short is 720x1280 on Free, not 360x640; a landscape video stays 1280x720.
+        self.assertEqual(self._pick('720', self._ladder(vertical=True)), '95')
+        self.assertEqual(self._pick('720', self._ladder(vertical=False)), '95')
+        # Premium keeps the same rule one step up.
+        self.assertEqual(self._pick('1080', self._ladder(vertical=True)), '96')
+        self.assertEqual(self._pick('1080', self._ladder(vertical=False)), '96')
+        # At the same size the plain https file beats HLS (no server merge, no tunnel of pieces).
+        self.assertEqual(self._pick('360', self._ladder(vertical=True)), '18')
+        # Other sites use the same short-side cap.
+        self.assertIn('[aspect_ratio<1][width<=?720]', engine.capped_format(720, missing_ok=True))
+
+    def test_vimeo_links_use_the_public_player(self):
+        self.assertEqual(engine.ytdlp_url('https://vimeo.com/1235251718'), 'https://player.vimeo.com/video/1235251718')
+        self.assertEqual(engine.ytdlp_url('https://vimeo.com/channels/staffpicks/1235251718'),
+                         'https://player.vimeo.com/video/1235251718')
+        self.assertEqual(engine.ytdlp_url('https://vimeo.com/123456/abcdef1234'),
+                         'https://player.vimeo.com/video/123456?h=abcdef1234')
+        self.assertEqual(engine.ytdlp_url('https://vimeo.com/showcase/42'), 'https://vimeo.com/showcase/42')
+        self.assertEqual(engine.ytdlp_url('https://www.youtube.com/watch?v=x'), 'https://www.youtube.com/watch?v=x')
+
+    def test_youtube_only_retries_other_clients_for_a_client_problem(self):
+        item = {'platform': 'youtube'}
+        self.assertTrue(engine.youtube_retry_clients(item, RuntimeError('Playback on other websites has been disabled')))
+        self.assertFalse(engine.youtube_retry_clients(item, RuntimeError("Sign in to confirm you\u2019re not a bot")))
+        self.assertFalse(engine.youtube_retry_clients(dict(item, yt_clients=['mweb']), RuntimeError('x')))
+        self.assertFalse(engine.youtube_retry_clients({'platform': 'vimeo'}, RuntimeError('x')))
+
+    def _fake_ytdlp(self, info):
+        import yt_dlp
+
+        class Jar:
+            def get_cookie_header(self, url):
+                return ''
+
+        class Fake:
+            def __init__(self, opts):
+                self.cookiejar = Jar()
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+            def extract_info(self, url, download=False, process=True):
+                return {'raw': True, 'url_seen': url}
+
+            def process_ie_result(self, raw, download=False):
+                return info
+
+        real = yt_dlp.YoutubeDL
+        yt_dlp.YoutubeDL = Fake
+        self.addCleanup(setattr, yt_dlp, 'YoutubeDL', real)
+
+    def test_facebook_gives_one_file_hd_first(self):
+        self._fake_ytdlp({'title': 'reel', 'formats': [
+            {'format_id': 'sd', 'url': 'https://video.fbcdn.net/sd.mp4', 'protocol': 'https'},
+            {'format_id': 'hd', 'url': 'https://video.fbcdn.net/hd.mp4', 'protocol': 'https'},
+        ]})
+        title, medias, server, meta = extract.video_choice('https://www.facebook.com/reel/587352057218646/', '720')
+        self.assertEqual([m['format_id'] for m in medias], ['hd'])
+        self.assertFalse(server)
+        self._fake_ytdlp({'title': 'reel', 'formats': [
+            {'format_id': 'sd', 'url': 'https://video.fbcdn.net/sd.mp4', 'protocol': 'https'}]})
+        title, medias, server, meta = extract.video_choice('https://www.facebook.com/reel/1/', '720')
+        self.assertEqual([m['format_id'] for m in medias], ['sd'])
+
+    def test_an_hls_only_video_is_saved_on_the_server_with_its_lookup(self):
+        # YouTube above 360p and Dailymotion only offer HLS; that used to end as "Nothing to download".
+        self._fake_ytdlp({'title': 'clip', 'format_id': '95', 'ext': 'mp4', 'protocol': 'm3u8_native',
+                          'url': 'https://manifest.googlevideo.com/x/index.m3u8', 'vcodec': 'avc1', 'acodec': 'mp4a',
+                          'duration': 30, 'formats': []})
+        title, medias, server, meta = extract.video_choice('https://www.dailymotion.com/video/x8jq4o2', '720')
+        self.assertEqual(medias, [])
+        self.assertTrue(server)
+        self.assertEqual(meta['info'], {'raw': True, 'url_seen': 'https://www.dailymotion.com/video/x8jq4o2'})
+
+    def test_reddit_embed_gives_the_packaged_mp4_under_the_cap(self):
+        packed = json.dumps({'playbackMp4s': {'duration': 6, 'permutations': [
+            {'source': {'url': 'https://packaged-media.redd.it/abc/pb/m2-res_360p.mp4?s=1',
+                        'dimensions': {'width': 360, 'height': 640}}},
+            {'source': {'url': 'https://packaged-media.redd.it/abc/pb/m2-res_1280p.mp4?s=2',
+                        'dimensions': {'width': 720, 'height': 1280}}},
+            {'source': {'url': 'https://packaged-media.redd.it/abc/pb/m2-res_1920p.mp4?s=3',
+                        'dimensions': {'width': 1080, 'height': 1920}}},
+        ]}})
+        import html as htmllib
+        body = (f'<h1 class="x">Of a rocket &amp; more</h1><shreddit-player packaged-media-json="'
+                f'{htmllib.escape(packed)}"></shreddit-player>')
+        found = extract.parse_reddit_embed(body, '720')
+        self.assertEqual(found['title'], 'Of a rocket & more')
+        self.assertEqual(found['medias'], ['https://packaged-media.redd.it/abc/pb/m2-res_1280p.mp4?s=2'])
+        self.assertTrue(extract.parse_reddit_embed(body, '1080')['medias'][0].split('?')[0].endswith('res_1920p.mp4'))
+        self.assertEqual(extract.parse_reddit_embed('<h1>text post</h1>', '720')['medias'], [])
+        self.assertTrue(extract.REDDIT_POST_RE.match('https://www.reddit.com/r/space/comments/1sa0605/core_stage/'))
+        self.assertFalse(extract.REDDIT_POST_RE.match('https://www.reddit.com/r/space/'))
+
+    def test_reddit_text_post_gets_an_accurate_message(self):
+        real = extract.reddit_embed
+        extract.reddit_embed = lambda url, quality, proxy=None: {'title': 't', 'medias': [], 'duration': 0}
+        real_choice = extract.video_choice
+        extract.video_choice = lambda *a, **k: (_ for _ in ()).throw(RuntimeError('Account authentication is required'))
+        try:
+            with self.assertRaisesRegex(RuntimeError, 'has no video'):
+                ORIG_PLAN('https://www.reddit.com/r/space/comments/1sa0605/x/', '720', False)
+        finally:
+            extract.reddit_embed = real
+            extract.video_choice = real_choice
+
+    def test_wikimedia_old_revisions_are_dropped(self):
+        self.assertTrue(extract._old_revision(
+            'https://upload.wikimedia.org/wikipedia/commons/archive/9/97/20200925203543%21The_Earth.jpg'))
+        self.assertFalse(extract._old_revision('https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth.jpg'))
+
+    def test_delivery_for_refused_picture_cdns(self):
+        calls = []
+        extract.access = lambda url, timeout=20: calls.append(('access', url)) or (False, False)
+        # A googlevideo address from a proxy lookup goes straight to the tunnel, no probe at all.
+        asset = {'upstream': 'https://rr1.googlevideo.com/videoplayback?ip=1.2.3.4'}
+        self.assertEqual(extract._deliver(asset, 'https://www.youtube.com/watch?v=x', 'http://proxy:9'), 'tunnel')
+        self.assertEqual(calls, [])
+        # Flickr: refused plainly, served with an image Accept and a Referer -> tunnel with those headers.
+        extract._probe = lambda url, headers=None, proxy=None, timeout=20: (200, True, True) if headers and not proxy else (429, False, False)
+        asset = {'upstream': 'https://live.staticflickr.com/1/2_o.jpg'}
+        self.assertEqual(extract._deliver(asset, 'https://www.flickr.com/photos/x/2/'), 'tunnel')
+        self.assertEqual(asset['headers']['Referer'], 'https://www.flickr.com/')
+        # Imgur: this address gets 429 every way; a 1 KB check through the cheap proxy shows a CORS file.
+        extract.PROBE_PROXY = 'http://cheap:9'
+        extract._probe = lambda url, headers=None, proxy=None, timeout=20: (200, True, True) if proxy else (429, False, False)
+        asset = {'upstream': 'https://i.imgur.com/a.jpg'}
+        self.assertEqual(extract._deliver(asset, 'https://i.imgur.com/a.jpg'), 'direct')
+        self.assertTrue(asset['proxy_ok'])
+        # Nothing reads it: the post is an error, not "done" with a link that fails.
+        extract._probe = lambda url, headers=None, proxy=None, timeout=20: (429, False, False)
+        with self.assertRaisesRegex(RuntimeError, 'HTTP 429'):
+            extract._readable([{'upstream': 'https://i.imgur.com/b.jpg'}], 'https://i.imgur.com/b.jpg')
+
+    def test_a_proxy_checked_file_is_tunnelled_through_the_cheap_proxy(self):
+        web.CHEAP_LOCAL = 'http://cheap.example:9'
+        calls = []
+
+        class Resp:
+            pass
+
+        def opener(url, proxy=None, timeout=60, headers=None):
+            calls.append(proxy)
+            if proxy is None:
+                raise urllib.error.HTTPError(url, 429, 'Too Many Requests', None, None)
+            return Resp()
+
+        web._open_media = opener
+        jid = web.new_job('https://i.imgur.com/a.jpg', '720', '203.0.113.201')
+        job = web.JOBS[jid]
+        it = job['items'][0]
+        asset = {'name': 'a.jpg', 'upstream': 'https://i.imgur.com/a.jpg', 'delivery': 'tunnel', 'proxy_ok': True}
+        self.assertIsInstance(web.open_for_tunnel(job, it, asset), Resp)
+        self.assertEqual(calls, [None, 'http://cheap.example:9'])
+        self.assertEqual(it['proxy_media'], 'cheap')
+
+    def test_a_refused_youtube_lookup_sends_the_next_links_straight_to_the_cheap_proxy(self):
+        web.CHEAP_LOCAL = 'http://cheap.example:9'
+        web.RES_LOCAL = ''
+        steps = []
+
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
+            steps.append(proxy)
+            if proxy is None:
+                raise RuntimeError("ERROR: [youtube] x: Sign in to confirm you\u2019re not a bot")
+            return {'title': 't', 'delivery': 'tunnel', 'reason': '',
+                    'assets': [{'name': 'a.mp4', 'upstream': 'https://rr1.googlevideo.com/a', 'delivery': 'tunnel'}]}
+
+        extract.plan = plan
+        jid = web.new_job('https://www.youtube.com/watch?v=aaaaaaaaaaa\nhttps://www.youtube.com/watch?v=bbbbbbbbbbb',
+                          '720', '203.0.113.202')
+        job = web.JOBS[jid]
+        first, second = job['items']
+        web._run_item(job, first, 'other')
+        self.assertEqual(first['state'], 'queued')
+        # The fallback goes to the front of the line, not behind the rest of a 33-link batch.
+        self.assertEqual(web.QUEUE['other']['free'][0], (jid, 0))
+        web._run_item(job, first, 'other')
+        web._run_item(job, second, 'other')
+        self.assertEqual(steps, [None, 'http://cheap.example:9', 'http://cheap.example:9'])
+        self.assertTrue(second['direct_skipped'])
+        self.assertEqual(second['state'], 'done')
+        # After the window, a link tries the direct way again.
+        web.DIRECT_REFUSED['youtube'] = time.time() - 1
+        steps.clear()
+        jid = web.new_job('https://www.youtube.com/watch?v=ccccccccccc', '720', '203.0.113.203')
+        web._run_item(web.JOBS[jid], web.JOBS[jid]['items'][0], 'other')
+        self.assertEqual(steps, [None])
+
+    def test_a_server_video_reuses_its_lookup_through_the_proxy(self):
+        web.CHEAP_LOCAL = 'http://cheap.example:9'
+        steps = []
+
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
+            return {'title': 't', 'delivery': 'server', 'assets': [], 'reason': 'merge', 'info': {'id': 'saved'}}
+
+        def download_info(item, quality, folder, info, overrides=None):
+            steps.append(('saved', info['id'], (overrides or {}).get('proxy'),
+                          (overrides or {}).get('concurrent_fragment_downloads')))
+            path = os.path.join(folder, 'clip.mp4')
+            with open(path, 'wb') as handle:
+                handle.write(b'video-bytes')
+            item['files'] = [path]
+
+        extract.plan = plan
+        engine.download_info = download_info
+        engine._download = lambda *a, **k: self.fail('no second lookup')
+        jid = web.new_job('https://www.youtube.com/watch?v=ddddddddddd', '720', '203.0.113.204')
+        job = web.JOBS[jid]
+        it = job['items'][0]
+        it['proxy_tier'] = 'cheap'
+        web._run_item(job, it, 'other')
+        self.assertEqual(it['state'], 'done')
+        # Straight through the proxy (the direct try is known to fail), many pieces at once.
+        self.assertEqual(steps, [('saved', 'saved', 'http://cheap.example:9', web.PROXY_FRAGMENT_THREADS)])
+        self.assertNotIn('info', it)
+        self.assertNotIn('info', web.CACHE._items.get(next(iter(web.CACHE._items), ''), {}) or {})
+
 
 
 if __name__ == '__main__':
