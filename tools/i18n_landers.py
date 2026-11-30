@@ -4127,4 +4127,380 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                    'faq': [('분류 링크로 모든 파일이 오나요?', '아니요. 각 파일 페이지 링크가 필요합니다.'),
                                            ('이전 판은요?', '아니요. 현재 파일만입니다.'),
                                            ('문서 링크는요?', '문서 내용은 따라가지 않습니다.'),
-                                           ('다른 사이트도요?', '네. "자동"을 유지하고, ZIP은 하나입니다.')]}}}
+                                           ('다른 사이트도요?', '네. "자동"을 유지하고, ZIP은 하나입니다.')]}},
+ 'pl': {'/instagram-downloader/': {'title': 'Downloader Instagram: Reels i zdjęcia hurtowo',
+                                   'desc': 'Publiczne Reels, filmy, zdjęcia i karuzele z Instagrama, do 33 w '
+                                           'ZIP-ie. Stories i Highlights odpadają. Inne serwisy możesz dodać do '
+                                           'listy.',
+                                   'h1': 'Downloader Instagram do <span class="m">wielu linków naraz</span>',
+                                   'lead': 'Wklej publiczne Reels, filmy, zdjęcia i karuzele, potem zapisz jeden '
+                                           'ZIP. Strona nie loguje się do Instagrama, więc prywatne konta, Stories '
+                                           'i Highlights odpadają. To samo narzędzie jest powyżej.',
+                                   'crumb': 'Downloader Instagram',
+                                   'tool': True,
+                                   'howto': [('Skopiuj publiczny post',
+                                              'Z udostępniania albo „Kopiuj link” weź adres, który otworzy każdy.'),
+                                             ('Zrób listę',
+                                              'Do 33 pozycji. Przy Reels i zdjęciach zostaw „Auto (film lub '
+                                              'zdjęcia)”.'),
+                                             ('Zapisz ZIP',
+                                              'Naciśnij „Pobierz”. Reels to MP4, zdjęcia to obrazy, a każdy slajd '
+                                              'karuzeli to osobny plik.')],
+                                   'sections': [['Publiczne Reels, zdjęcia i karuzele',
+                                                 'Tylko posty, które da się otworzyć. Prywatne, widoczne po '
+                                                 'zalogowaniu, Stories i Highlights są pomijane. Czego '
+                                                 'przeglądarka nie otworzy bez konta, tego nie otworzy też to '
+                                                 'narzędzie.'],
+                                                ['Format i jakość',
+                                                 'Auto dzieli pliki według rodzaju. Karuzela zapisuje publiczne '
+                                                 'slajdy w oryginalnej kolejności. Dźwięk (MP3) bierze tylko '
+                                                 'dźwięk filmu w 192 kbps i pomija zdjęcia. Darmowo film ma 720p i '
+                                                 'około 10 minut, Premium dochodzi do 1080p i około 60 minut, gdy '
+                                                 'jest w źródle, ale prywatnych postów nie otworzy żaden plan.'],
+                                                ['Inne serwisy w tym samym ZIP-ie',
+                                                 'Możesz dodać YouTube Shorts albo TikToka. Downloader Instagrama '
+                                                 'na jeden link tego nie pozwala.']],
+                                   'faq': [('Stories albo Highlights?', 'Nie. Strona się nie loguje.'),
+                                           ('Czy karuzela się rozdziela?',
+                                            'Tak. W Autcie każdy publiczny slajd idzie osobno, w tej samej '
+                                            'kolejności.'),
+                                           ('Inne serwisy razem?', 'Tak. Jedna lista, jeden ZIP.'),
+                                           ('MP3 i zdjęcia?', 'MP3 pomija zdjęcia. Gdy są zdjęcia, zostaw Auto.')]},
+        '/tiktok-downloader/': {'title': 'Downloader TikTok: często bez znaku wodnego',
+                                'desc': 'Publiczne filmy i slajdy TikToka, do 33 w ZIP-ie. Gdy jest plik '
+                                        'odtwarzacza, często bez znaku wodnego. Inne serwisy możesz dodać do '
+                                        'listy.',
+                                'h1': 'Downloader TikTok do <span class="m">wielu linków naraz</span>',
+                                'lead': 'Wklej listę publicznych filmów lub slajdów TikToka i zapisz ZIP. Gdy '
+                                        'TikTok oddaje plik odtwarzacza, często nie ma znaku wodnego. To nie jest '
+                                        'narzędzie na jeden link. To samo pole jest powyżej.',
+                                'crumb': 'Downloader TikTok',
+                                'tool': True,
+                                'howto': [('Skopiuj link', 'Z udostępniania. Działa vm.tiktok.com i tiktok.com.'),
+                                          ('Wklej listę', 'Do 33 pozycji. Możesz dodać YouTube i inne serwisy.'),
+                                          ('Zapisz ZIP',
+                                           'W Autcie film to MP4, slajd to obraz. Naciśnij „Pobierz”.')],
+                                'sections': [['Jakie linki TikToka działają',
+                                              'Publiczne filmy i slajdy ze zdjęciami. Krótki i zwykły link są '
+                                              'przyjmowane. Prywatne, usunięte albo wymagające logowania są '
+                                              'pomijane. Stories nie są obsługiwane. Sam profil nie otwiera całej '
+                                              'zawartości.'],
+                                             ['Jak jest ze znakiem wodnym',
+                                              'W aplikacji logo bywa widoczne. Plik odtwarzacza często jest '
+                                              'czystym MP4. To narzędzie bierze właśnie ten plik. Nie zamazuje '
+                                              'logo. Jeśli TikTok odda tylko wersję z logo, taką dostaniesz. Nie '
+                                              'ma przełącznika „zawsze czysta kopia”.'],
+                                             ['Slajdy i inne serwisy',
+                                              'W Autcie publiczny slajd to osobny plik na każdą klatkę. MP3 pomija '
+                                              'nieruchome zdjęcia, więc przy slajdach zostaw Auto. Darmowo: 720p, '
+                                              'około 10 minut, około 120 linków na godzinę. Instagram i YouTube '
+                                              'mogą być w tym samym ZIP-ie.']],
+                                'faq': [('Zawsze bez znaku wodnego?',
+                                         'Nie. Bierzemy plik odtwarzacza, często czysty, ale bez gwarancji.'),
+                                        ('Slajdy?', 'W Autcie każdy publiczny slajd to osobny plik.'),
+                                        ('Tylko TikTok?', 'Nie. Do jednego zadania możesz dodać 12 serwisów.'),
+                                        ('Stories?', 'Nieobsługiwane. Strona się nie loguje.')]},
+        '/youtube-downloader/': {'title': 'Downloader YouTube: filmy i Shorts hurtowo',
+                                 'desc': 'Publiczne filmy i Shorts z YouTube, do 33 w ZIP-ie. Playlisty strona nie '
+                                         'przegląda. MP4 albo MP3 (192 kbps). Inne serwisy możesz dodać do listy.',
+                                 'h1': 'Downloader YouTube do <span class="m">wielu linków naraz</span>',
+                                 'lead': 'Wklej listę publicznych filmów albo Shorts i zapisz jeden ZIP. Darmowo '
+                                         'do 33 pozycji i 720p. Pionowy Short ma limit na krótszym boku '
+                                         '(720×1280). Link do playlisty albo kanału nie ściąga całej zawartości. '
+                                         'To samo narzędzie jest powyżej.',
+                                 'crumb': 'Downloader YouTube',
+                                 'tool': True,
+                                 'howto': [('Skopiuj link każdego filmu',
+                                            'Z udostępniania. watch, youtu.be i Shorts to tu ten sam rodzaj.'),
+                                           ('Zrób listę',
+                                            '„+ Dodaj link” albo kilka adresów w jednym polu. Link playlisty to '
+                                            'tylko ten jeden film.'),
+                                           ('Wybierz format i zapisz',
+                                            'Auto albo MP4 to obraz, Dźwięk (MP3) to tylko dźwięk (192 kbps). '
+                                            'Naciśnij „Pobierz” i zapisz ZIP.')],
+                                 'sections': [['Jakie linki YouTube działają',
+                                               'Publiczne watch, youtu.be i youtube.com/shorts. Film z playlisty '
+                                               'zapisuje tylko ten film. Całego kanału ani playlisty strona nie '
+                                               'przegląda. Ograniczenie wieku wymagające logowania Google, treści '
+                                               'dla członków i prywatne filmy są pomijane.'],
+                                              ['Jakość, długość, Shorts',
+                                               'Darmowo do 720p. Shorts zostaje pionowy, limit to krótszy bok. '
+                                               'Premium dochodzi do 1080p, gdy jest w źródle. Powyżej około 10 '
+                                               'minut za darmo albo około 60 w Premium odrzucany jest tylko ten '
+                                               'wiersz. Możesz też wybrać 480p albo 360p. Gdy obraz i dźwięk są '
+                                               'osobno, narzędzie składa jeden MP4.'],
+                                              ['Inne serwisy w tym samym zadaniu',
+                                               'TikTok, Instagram i Vimeo mogą być w tym samym ZIP-ie. Gdy są '
+                                               'zdjęcia, zostaw Auto. MP3 pomija zdjęcia.']],
+                                 'faq': [('Playlista jednym linkiem?',
+                                          'Nie. Wklej link każdego filmu. Darmowo do 33 pozycji.'),
+                                         ('Shorts i długi film w jednym ZIP-ie?', 'Tak. Shorts zostaje pionowy.'),
+                                         ('Filmy z ograniczeniem wieku?',
+                                          'Te, które wymagają logowania Google, są pomijane.'),
+                                         ('Jakość MP3?', '192 kbps z publicznej ścieżki.')]},
+        '/facebook-downloader/': {'title': 'Downloader Facebook: jeden publiczny film',
+                                  'desc': 'Publiczne filmy i zdjęcia z Facebooka, do 33 w ZIP-ie. Film to jeden '
+                                          'najlepszy plik (HD, jeśli jest). Treści prywatne i grupowe odpadają.',
+                                  'h1': 'Downloader Facebook do <span class="m">wielu linków naraz</span>',
+                                  'lead': 'Wklej listę publicznych filmów albo zdjęć z Facebooka i zapisz ZIP. '
+                                          'Strona się nie loguje, więc posty tylko dla znajomych i zamknięte grupy '
+                                          'odpadają. To samo narzędzie jest powyżej.',
+                                  'crumb': 'Downloader Facebook',
+                                  'tool': True,
+                                  'howto': [('Skopiuj publiczny link',
+                                             'Z udostępniania skopiuj facebook.com albo fb.watch. W oknie '
+                                             'incognito sprawdź, czy otwiera się bez logowania.'),
+                                            ('Zrób listę',
+                                             'Do 33 pozycji. YouTube i Instagram mogą być w tym samym zadaniu.'),
+                                            ('Zapisz ZIP',
+                                             'W Autcie film to MP4, zdjęcie to obraz. Naciśnij „Pobierz”.')],
+                                  'sections': [['Tylko publiczne posty, jeden najlepszy plik',
+                                                'Działają filmy i zdjęcia, które otworzy każdy. Publiczne Reels są '
+                                                'traktowane jak film. Treści tylko dla znajomych, zamknięte grupy '
+                                                'i to, co widać po zalogowaniu, są pomijane. Stories nie są '
+                                                'obsługiwane. Z publicznego filmu zapisujemy jeden plik, w '
+                                                'najlepszej jakości (HD, jeśli jest), nie SD i HD naraz. Gdy obraz '
+                                                'i dźwięk są osobno, serwer składa jeden MP4.'],
+                                               ['Zdjęcia, limity, centra danych',
+                                                'W Autcie zdjęcie zostaje obrazem. Jeden link albumu nie otwiera '
+                                                'całości. Darmowo 720p i około 10 minut. Facebook często odrzuca '
+                                                'adresy centrów danych i to jest rzeczywisty limit. Powód widać w '
+                                                'wierszu. Hasło nic tu nie otworzy.']],
+                                  'faq': [('Czy potrzebuję konta?', 'Nie. Zapisują się tylko publiczne posty.'),
+                                          ('SD i HD naraz?', 'Nie. Jeden najlepszy plik. HD, jeśli jest.'),
+                                          ('Cały album?', 'Nie. Wklej link każdego posta.'),
+                                          ('Dlaczego Facebook często się zatrzymuje?',
+                                           'Często odrzuca adresy centrów danych. Powód widać w wierszu.')]},
+        '/twitter-downloader/': {'title': 'Downloader X (Twitter): filmy i zdjęcia hurtowo',
+                                 'desc': 'Filmy i zdjęcia z publicznych postów X (dawniej Twitter), do 33 w '
+                                         'ZIP-ie. Działa x.com i twitter.com. Chronione konta odpadają.',
+                                 'h1': 'Downloader X do <span class="m">wielu linków naraz</span>',
+                                 'lead': 'Wklej listę publicznych postów X (dawniej Twitter). Film trafia do ZIP-a '
+                                         'jako MP4, zdjęcie jako obraz. Chronione konta się nie otworzą. To samo '
+                                         'narzędzie jest powyżej.',
+                                 'crumb': 'Downloader X',
+                                 'tool': True,
+                                 'howto': [('Skopiuj link posta', 'Z udostępniania. Działa x.com i twitter.com.'),
+                                           ('Wklej listę',
+                                            'Do 33 pozycji. Żeby zostać przy filmie i zdjęciach, zostaw Auto.'),
+                                           ('Zapisz ZIP',
+                                            'Naciśnij „Pobierz”. Przy kilku zdjęciach każde to osobny plik.')],
+                                 'sections': [['Jakie linki X działają',
+                                               'Przyjmujemy x.com i twitter.com publicznych postów. Sam tekst nie '
+                                               'daje pliku, ten wiersz trafia do failures.txt. Chronione konta i '
+                                               'posty widoczne po zalogowaniu są pomijane.'],
+                                              ['Film, zdjęcia, profil nie jest przeglądany',
+                                               'Film darmowo to MP4 do 720p. Załączone zdjęcia idą osobno, w tej '
+                                               'samej kolejności. Wątku ani całego profilu jeden link nie otwiera. '
+                                               'Wklej do 33 potrzebnych postów. Instagram i Reddit mogą być w tym '
+                                               'samym ZIP-ie.']],
+                                 'faq': [('x.com i twitter.com?', 'Tak, oba.'),
+                                         ('Post z wieloma zdjęciami?',
+                                          'Każde publiczne zdjęcie to osobny plik, w tej samej kolejności.'),
+                                         ('Chronione konto?', 'Nie. Strona się nie loguje.'),
+                                         ('Cały profil?', 'Nie. Wklej link każdego potrzebnego posta.')]},
+        '/pinterest-downloader/': {'title': 'Downloader Pinterest: zapis pinów hurtowo',
+                                   'desc': 'Publiczne piny Pinteresta (obrazy, karuzele, filmy), do 33 w ZIP-ie. '
+                                           'Całej tablicy ani profilu strona nie przegląda.',
+                                   'h1': 'Downloader Pinterest do <span class="m">wielu linków naraz</span>',
+                                   'lead': 'Wklej linki publicznych pinów i zapisz obrazy, slajdy karuzeli albo '
+                                           'filmy w ZIP-ie. Link tablicy albo profilu nie ściąga wszystkich pinów. '
+                                           'To samo narzędzie jest powyżej.',
+                                   'crumb': 'Downloader Pinterest',
+                                   'tool': True,
+                                   'howto': [('Skopiuj link każdego pina',
+                                              'Otwórz stronę publicznego pina, nie tablicy ani profilu.'),
+                                             ('Zrób listę', 'Do 33 pinów. Możesz dodać inne serwisy. Zostaw Auto.'),
+                                             ('Zapisz ZIP',
+                                              'Naciśnij „Pobierz”. Obraz zostaje obrazem, film MP4.')],
+                                   'sections': [['Piny, nie cała tablica',
+                                                 'Skopiuj adres każdego potrzebnego pina. Tablic, profili i '
+                                                 'wyników wyszukiwania strona nie przegląda. Pina, który Pinterest '
+                                                 'pokazuje dopiero po zalogowaniu, tu też nie otworzysz.'],
+                                                ['Obrazy, karuzele, filmy i prawa',
+                                                 'Auto zapisuje według rodzaju. Film darmowo to MP4 do 720p. Sam '
+                                                 'dźwięk to Dźwięk (MP3), 192 kbps. Karuzela bywa rozdzielana na '
+                                                 'slajdy. „Publiczny pin” to nie zgoda na ponowne pinowanie ani '
+                                                 'użytek komercyjny. Zapisuj tylko to, do czego masz prawo.']],
+                                   'faq': [('Cała tablica jednym linkiem?', 'Nie. Wklej link każdego pina.'),
+                                           ('Obrazy i filmy w jednym ZIP-ie?', 'Tak, w Autcie.'),
+                                           ('Tylko dźwięk?', 'Wybierz Dźwięk (MP3), 192 kbps.'),
+                                           ('Piny wymagające logowania?',
+                                            'Nie otworzą się. Strona nie wchodzi do Pinteresta.')]},
+        '/reddit-downloader/': {'title': 'Downloader Reddit: filmy i obrazy hurtowo',
+                                'desc': 'Publiczne filmy, obrazy i galerie z Reddita, do 33 w ZIP-ie. Sam tekst '
+                                        'nie daje pliku. Inne serwisy możesz dodać do tej samej listy.',
+                                'h1': 'Downloader Reddit do <span class="m">wielu linków naraz</span>',
+                                'lead': 'Wklej listę publicznych postów z Reddita i zapisz film, obrazy albo '
+                                        'slajdy galerii w ZIP-ie. Sam tekst nie daje pliku. To samo narzędzie jest '
+                                        'powyżej.',
+                                'crumb': 'Downloader Reddit',
+                                'tool': True,
+                                'howto': [('Skopiuj link posta',
+                                           'Weź publiczny adres reddit.com albo krótki link, który pokazuje '
+                                           'Reddit.'),
+                                          ('Zrób listę',
+                                           'Do 33 pozycji. Możesz dodać galerie i inne serwisy. Zostaw Auto.'),
+                                          ('Zapisz ZIP',
+                                           'Naciśnij „Pobierz”. Każdy slajd galerii to osobny plik.')],
+                                'sections': [['Tylko media, nie cała społeczność',
+                                              'Działają filmy, obrazy i galerie. Sam tekst albo sam link nie daje '
+                                              'pliku: ten wiersz trafia do failures.txt, reszta idzie dalej. '
+                                              'Prywatne, usunięte i wymagające logowania są pomijane. Subredditu, '
+                                              'profilu ani komentarzy jeden link nie otwiera.'],
+                                             ['Galerie i inne serwisy',
+                                              'W Autcie publiczna galeria daje plik na każdy obraz albo film, w '
+                                              'oryginalnej kolejności. MP3 pomija nieruchome zdjęcia, więc przy '
+                                              'galeriach zostaw Auto. Imgur, Flickr i YouTube mogą być w tym samym '
+                                              'ZIP-ie.']],
+                                'faq': [('Czy potrzebuję konta?', 'Nie. Zapisują się tylko publiczne posty.'),
+                                        ('Galeria?',
+                                         'Każdy publiczny element to osobny plik, w tej samej kolejności.'),
+                                        ('Sam tekst?', 'Plik nie powstaje, wiersz trafia do failures.txt.'),
+                                        ('Cała społeczność?', 'Nie. Wklej link każdego posta.')]},
+        '/vimeo-downloader/': {'title': 'Downloader Vimeo: publiczne filmy hurtowo',
+                               'desc': 'Publiczne filmy Vimeo, do 33 pozycji, MP4 albo MP3 w ZIP-ie. Filmy z '
+                                       'hasłem i prywatne odpadają. Inne serwisy możesz dodać do listy.',
+                               'h1': 'Downloader Vimeo do <span class="m">wielu linków naraz</span>',
+                               'lead': 'Wklej listę publicznych filmów Vimeo i zapisz MP4 albo MP3 w ZIP-ie. Filmy '
+                                       'z hasłem, prywatne i wymagające logowania są pomijane. To samo narzędzie '
+                                       'jest powyżej.',
+                               'crumb': 'Downloader Vimeo',
+                               'tool': True,
+                               'howto': [('Skopiuj publiczny link vimeo.com',
+                                          'Weź adres filmu, który gra bez logowania.'),
+                                         ('Zrób listę', 'Do 33 pozycji. YouTube może być w tym samym zadaniu.'),
+                                         ('Zapisz ZIP',
+                                          'Auto albo MP4 to obraz, Dźwięk (MP3) to tylko dźwięk (192 kbps).')],
+                               'sections': [['Jakość i długość publicznych filmów',
+                                             'Darmowo 720p i około 10 minut, Premium 1080p i około 60 minut, gdy '
+                                             'jest w źródle. Dłuższy film odrzuca tylko ten wiersz. Strona nie '
+                                             'loguje się do Vimeo.'],
+                                            ['MP3, inne serwisy, prawa',
+                                             'Dźwięk (MP3) wyciąga publiczną ścieżkę w 192 kbps i nie zostawia '
+                                             'obrazu. Klatek nie eksportujemy. Vimeo i YouTube mogą być w jednym '
+                                             'ZIP-ie. Wielu autorów wyłącza pobieranie albo ogranicza licencję. '
+                                             'Zapisuj tylko to, do czego masz prawo.']],
+                               'faq': [('Film z hasłem?', 'Nie. Nie ma pola na hasło ani logowanie.'),
+                                       ('Jakość MP3?', '192 kbps.'),
+                                       ('YouTube razem?', 'Tak. Jedna lista, jeden ZIP.'),
+                                       ('Darmowa długość?', 'Około 10 minut na film. Premium około 60.')]},
+        '/dailymotion-downloader/': {'title': 'Downloader Dailymotion: publiczne filmy hurtowo',
+                                     'desc': 'Publiczne filmy Dailymotion, do 33 w ZIP-ie. Bez logowania często '
+                                             'jest tylko 288p, a Premium ostrego źródła nie wymyśla.',
+                                     'h1': 'Downloader Dailymotion do <span class="m">wielu linków naraz</span>',
+                                     'lead': 'Wklej listę publicznych filmów Dailymotion i zapisz ZIP. Bez '
+                                             'logowania źródło często daje tylko 288p. Premium nie zrobi ostrego '
+                                             'obrazu ponad ten publiczny plik. To samo narzędzie jest powyżej.',
+                                     'crumb': 'Downloader Dailymotion',
+                                     'tool': True,
+                                     'howto': [('Skopiuj publiczny link',
+                                                'Weź adres filmu, który otwiera się bez konta.'),
+                                               ('Zrób listę', 'Do 33 pozycji. Możesz dodać inne serwisy.'),
+                                               ('Zapisz ZIP',
+                                                'Naciśnij „Pobierz”. Do ZIP-a trafia otrzymany publiczny plik.')],
+                                     'sections': [['Tylko jakość ze źródła',
+                                                   'Bez logowania Dailymotion często daje tylko 288p. To narzędzie '
+                                                   'zapisuje ten publiczny plik. Darmowo można dojść do 720p, w '
+                                                   'Premium do 1080p, ale tylko gdy taka jakość jest w źródle. '
+                                                   'Premium lepszego źródła nie tworzy.'],
+                                                  ['Długość, MP3, inne serwisy',
+                                                   'Prywatne i wymagające logowania filmy są pomijane. Darmowo '
+                                                   'około 10 minut, Premium około 60. Dźwięk (MP3) to 192 kbps. '
+                                                   'YouTube i Vimeo mogą być w tym samym ZIP-ie.']],
+                                     'faq': [('Dlaczego nie ma 1080p?',
+                                              'Bez logowania często jest tylko 288p. Premium lepszego źródła nie '
+                                              'tworzy.'),
+                                             ('Czy logowanie podniesie jakość?', 'Ta strona się nie loguje.'),
+                                             ('Inne serwisy?', 'Tak. Jeden ZIP.'),
+                                             ('MP3?', 'Wybierz Dźwięk (MP3), 192 kbps.')]},
+        '/imgur-downloader/': {'title': 'Downloader Imgur: obrazy i albumy hurtowo',
+                               'desc': 'Publiczne obrazy, filmy i albumy Imgura, do 33 w ZIP-ie. Publiczny album '
+                                       'to wyjątek: jeden plik na każde publiczne zdjęcie.',
+                               'h1': 'Downloader Imgur do <span class="m">wielu linków naraz</span>',
+                               'lead': 'Wklej publiczne obrazy, filmy albo albumy Imgura i zapisz ZIP. Publiczny '
+                                       'album jest wyjątkiem: każde publiczne zdjęcie albo film to osobny plik. To '
+                                       'samo narzędzie jest powyżej.',
+                               'crumb': 'Downloader Imgur',
+                               'tool': True,
+                               'howto': [('Skopiuj link obrazu, filmu albo albumu',
+                                          'Weź publiczny adres imgur.com.'),
+                                         ('Zrób listę',
+                                          'Do 33 pozycji. Możesz dodać Reddita albo Flickra. Zostaw Auto.'),
+                                         ('Zapisz ZIP',
+                                          'Naciśnij „Pobierz”. Elementy publicznego albumu idą osobno, w tej samej '
+                                          'kolejności.')],
+                               'sections': [['Wyjątek albumu',
+                                             'W większości serwisów profil albo tablica nie otwiera się jednym '
+                                             'linkiem. Publiczny album Imgura jest inny: link albumu daje plik na '
+                                             'każde publiczne zdjęcie albo film. Pojedynczy obraz albo film to '
+                                             'jeden plik. Ukryte i usunięte elementy są pomijane.'],
+                                            ['Format i inne serwisy',
+                                             'Auto dobiera typ. MP3 pomija nieruchome zdjęcia, więc przy albumach '
+                                             'zostaw Auto. Kilka albumów i pojedynczych plików możesz wrzucić do '
+                                             'jednego zadania, darmowo do 33 linków. Reddit i Flickr też można '
+                                             'dodać.']],
+                               'faq': [('Czy link albumu da wszystkie zdjęcia?',
+                                        'Tak, jeśli album otwiera się bez logowania.'),
+                                       ('Ukryty album?', 'Nie. Strona się nie loguje.'),
+                                       ('MP3?', 'Zdjęcia są pomijane. Użyj Auta.'),
+                                       ('Reddit razem?', 'Tak. Zostaw Auto, jeden ZIP.')]},
+        '/flickr-downloader/': {'title': 'Downloader Flickr: publiczne zdjęcia hurtowo',
+                                'desc': 'Publiczne zdjęcia Flickra, do 33 w ZIP-ie. Photostreamu, albumu ani '
+                                        'profilu jeden link nie otwiera.',
+                                'h1': 'Downloader Flickr do <span class="m">wielu linków naraz</span>',
+                                'lead': 'Wklej linki publicznych zdjęć Flickra i zapisz obrazy w ZIP-ie. Link '
+                                        'photostreamu, zestawu albo profilu nie ściąga wszystkich zdjęć. To samo '
+                                        'narzędzie jest powyżej.',
+                                'crumb': 'Downloader Flickr',
+                                'tool': True,
+                                'howto': [('Skopiuj link każdego zdjęcia',
+                                           'Weź adres flickr.com zdjęcia, nie zestawu ani profilu.'),
+                                          ('Zrób listę', 'Do 33 pozycji. Możesz dodać inne serwisy. Zostaw Auto.'),
+                                          ('Zapisz ZIP',
+                                           'Naciśnij „Pobierz”. Każde publiczne zdjęcie to plik obrazu.')],
+                                'sections': [['Pojedyncze zdjęcia, nie cały strumień',
+                                              'Skopiuj każde potrzebne zdjęcie. Photostreamu, albumu ani profilu '
+                                              'strona nie przegląda. Prywatne, tylko dla znajomych i tylko dla '
+                                              'rodziny są pomijane, bo strona się nie loguje. Dźwięk (MP3) pomija '
+                                              'nieruchome zdjęcia, więc przy liście zdjęć go nie wybieraj.'],
+                                             ['Licencja i inne serwisy',
+                                              'Na Flickrze są zdjęcia Creative Commons i takie, które zachowują '
+                                              'wszystkie prawa. Przeczytaj licencję. „Publiczne” samo w sobie nie '
+                                              'zezwala na każdy użytek. Imgur i Instagram mogą być w tym samym '
+                                              'ZIP-ie.']],
+                                'faq': [('Cały photostream?', 'Nie. Wklej link każdego zdjęcia.'),
+                                        ('Czy potrzebuję konta?', 'Nie. Zapisują się tylko publiczne zdjęcia.'),
+                                        ('MP3?', 'Zdjęcia są pomijane. Zostaw Auto.'),
+                                        ('Instagram razem?', 'Tak. Jeden ZIP.')]},
+        '/wikimedia-downloader/': {'title': 'Downloader Wikimedia: bieżące pliki hurtowo',
+                                   'desc': 'Bieżące publiczne pliki z Wikimedia Commons albo Wikipedii, do 33 w '
+                                           'ZIP-ie. Stare wersje, artykuły i całe kategorie odpadają.',
+                                   'h1': 'Downloader Wikimedia do <span class="m">wielu linków naraz</span>',
+                                   'lead': 'Wklej linki bieżących stron plików na Commons albo Wikipedii i zapisz '
+                                           'ZIP. Starych wersji, artykułów i całych kategorii strona nie pobiera. '
+                                           'To samo narzędzie jest powyżej.',
+                                   'crumb': 'Downloader Wikimedia',
+                                   'tool': True,
+                                   'howto': [('Skopiuj link strony pliku',
+                                              'Otwórz bieżącą stronę pliku na Commons albo Wikipedii, nie '
+                                              'kategorię ani artykuł.'),
+                                             ('Zrób listę', 'Do 33 linków plików. Zostaw Auto.'),
+                                             ('Zapisz ZIP',
+                                              'Naciśnij „Pobierz”. Bieżący plik z każdego linku trafia do '
+                                              'archiwum.')],
+                                   'sections': [['Tylko bieżący plik, nie historia',
+                                                 'Zapisujemy plik, który strona pliku pokazuje bez logowania. '
+                                                 'Stare wersje nie przychodzą. Link artykułu albo kategorii nie '
+                                                 'otwiera całej zawartości. Wklej każdą potrzebną stronę pliku.'],
+                                                ['Rodzaj i licencja',
+                                                 'Większość plików Commons to obrazy i tak są zapisywane. Gdy jest '
+                                                 'film, Auto może zostawić plik wideo. Wiele plików ma wolną '
+                                                 'licencję, ale bywa wymóg oznaczenia, share-alike i inne warunki. '
+                                                 'Ta strona nie załatwia licencji za Ciebie. Przeczytaj licencję '
+                                                 'na stronie pliku, zanim użyjesz pliku.']],
+                                   'faq': [('Czy link kategorii da wszystkie pliki?',
+                                            'Nie. Potrzebny jest link każdej strony pliku.'),
+                                           ('Stara wersja?', 'Nie. Tylko bieżący plik.'),
+                                           ('Link artykułu?', 'Treści artykułu strona nie przegląda.'),
+                                           ('Inne serwisy?', 'Tak. Zostaw Auto, jeden ZIP.')]}}}

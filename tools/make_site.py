@@ -831,7 +831,8 @@ LOCALE_META = {
     'ar': {'name': 'العربية', 'og': 'ar_001', 'dir': 'rtl'},
     'ja': {'name': '日本語', 'og': 'ja_JP', 'dir': 'ltr'},
     'ko': {'name': '한국어', 'og': 'ko_KR', 'dir': 'ltr'},
-    # pl, nl are added once their pages exist.
+    'pl': {'name': 'Polski', 'og': 'pl_PL', 'dir': 'ltr'},
+    # nl is added once its pages exist.
 }
 
 

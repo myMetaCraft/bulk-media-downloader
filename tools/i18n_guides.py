@@ -4022,4 +4022,232 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                            '그렇게 주장하지 않습니다. 차이는 여러 사이트를 하나의 목록과 하나의 ZIP으로 모을 수 있다는 점입니다.'),
                                           ('TikTok 전용 사이트와의 차이는요?', '여기는 TikTok에 더해 다른 11개 사이트도 같은 작업에 넣을 수 있습니다.'),
                                           ('스토리를 다른 도구보다 더 가져오나요?', '아니요. 여기는 로그인하지 않으므로 스토리와 하이라이트는 대상이 아닙니다.'),
-                                          ('광고가 있나요?', '현재 꺼져 있습니다.')]}}}
+                                          ('광고가 있나요?', '현재 꺼져 있습니다.')]}},
+ 'pl': {'/troubleshooting/': {'title': 'Gdy coś nie działa: jak poprawić nieudany wiersz',
+                              'desc': 'Jak czytać powód nieudanego linku i zawęzić ponowną próbę. Typowe '
+                                      'przyczyny: prywatność, długość, jakość, odrzucenie Facebooka, sam tekst.',
+                              'h1': 'Jak poprawić nieudany wiersz',
+                              'lead': 'Jedna porażka nie zatrzymuje całej listy. Powód widać w wierszu na stronie '
+                                      'i w failures.txt w ZIP-ie. Udane pliki zostają w archiwum. Poniżej tym '
+                                      'samym narzędziem możesz wkleić tylko nieudane linki.',
+                              'crumb': 'Rozwiązywanie problemów',
+                              'tool': True,
+                              'sections': [['Najpierw przeczytaj powód',
+                                            'W wierszu może być: prywatne, usunięte, wymagane logowanie, '
+                                            'przekroczona długość, nieobsługiwany typ, brak pliku. Sam tekst na '
+                                            'Reddicie albo Dźwięk (MP3) przy samym zdjęciu nie daje pliku. Wyjmij '
+                                            'udane pliki z ZIP-a i wklej tylko nieudane adresy do nowej listy.'],
+                                           ['Prywatne, logowanie, Stories',
+                                            'Strona nie wchodzi do żadnej sieci. Prywatne treści, tylko dla '
+                                            'znajomych, hasło, chronione konta, YouTube z ograniczeniem wieku '
+                                            'wymagającym logowania Google, Stories i Highlights nie otworzą się '
+                                            'też za drugim razem. W oknie incognito sprawdź, czy adres otwiera się '
+                                            'bez konta.'],
+                                           ['Długość, jakość, liczba',
+                                            'Darmowo około 10 minut i 720p, 33 naraz, około 120 linków na godzinę '
+                                            'z jednego adresu. Powyżej odrzucany jest ten wiersz albo następuje '
+                                            'krótka przerwa. Premium daje około 60 minut, 1080p (gdy jest w '
+                                            'źródle) i 100 naraz, ale jakości spoza źródła nie tworzy. Dailymotion '
+                                            'bez logowania często ma tylko 288p.'],
+                                           ['Gdy jeden serwis często się zatrzymuje',
+                                            'Facebook często odrzuca adresy centrów danych. Instagram i TikTok '
+                                            'bywają przez chwilę ograniczać żądania. Poczekaj kilka minut i '
+                                            'uruchom ponownie tylko nieudane linki. Hasło tego limitu nie '
+                                            'zdejmie.'],
+                                           ['ZIP i przeglądarka',
+                                            'ZIP powstaje w przeglądarce. Zamknięcie strony może przerwać '
+                                            'tworzenie archiwum. Około godziny po przygotowaniu kopia na serwerze '
+                                            'jest usuwana. Jeśli zapis się nie uda albo stanie w połowie, spróbuj '
+                                            'tej samej listy jeszcze raz.']],
+                              'faq': [('Czy jedna porażka zatrzymuje wszystko?',
+                                       'Nie. Nieudany wiersz trafia do failures.txt, reszta idzie do końca.'),
+                                      ('Czy mogę wpisać hasło?',
+                                       'Nie. Nie ma takiego pola. Tylko treści publiczne.'),
+                                      ('Dlaczego Facebook psuje się częściej?',
+                                       'Często odrzuca adresy centrów danych. Powód widać w wierszu.'),
+                                      ('ZIP zatrzymał się w połowie.',
+                                       'Zostaw stronę otwartą i spróbuj ponownie. Kopia na serwerze znika około '
+                                       'godziny po przygotowaniu.')]},
+        '/limits/': {'title': 'Limity: czym różni się darmowe od Premium',
+                     'desc': 'Darmowo: 33 linki, 720p, ok. 10 min, ok. 120 na godzinę. Premium to 28 $ miesięcznie '
+                             'lub 120 $ rocznie: 100 linków, 1080p, ok. 60 min, 500 w miesiącu.',
+                     'h1': 'Limity na tej stronie',
+                     'lead': 'Różnica między darmowym a Premium to liczba w jednej paczce, jakość, długość, '
+                             'kolejka i limit miesięczny. Żaden plan się nie loguje i nie otwiera prywatnych '
+                             'postów ani Stories. Poniższa tabela to limity tej strony. To samo narzędzie jest '
+                             'powyżej.',
+                     'crumb': 'Limity',
+                     'tool': True,
+                     'sections': [['Darmowa strona',
+                                   '33 linki naraz, film do 720p (pionowy Short albo Reel ma limit na krótszym '
+                                   'boku, 720×1280), około 10 minut, około 120 linków na godzinę z jednego adresu. '
+                                   'Konto nie jest potrzebne. Reklamy są obecnie wyłączone. Nie ma osobnego limitu '
+                                   'darmowych linków w miesiącu, ale limity paczki i godzinowe nadal obowiązują.'],
+                                  ['Premium',
+                                   'Cena to 28 $ miesięcznie lub 120 $ rocznie. 100 linków naraz, 1080p (gdy jest '
+                                   'w źródle), około 60 minut, realizacja przed darmowymi paczkami. Zalogowane '
+                                   'konto ma 500 linków w miesiącu kalendarzowym (UTC), potem do zmiany miesiąca '
+                                   'obowiązują limity darmowe. Plan roczny to 10 $ miesięcznie, o 64% mniej niż '
+                                   '336 $ przy 28 $ przez 12 miesięcy.'],
+                                  ['Czego Premium nie zmienia',
+                                   'Prywatnych treści, Stories, Highlights, haseł i ograniczenia wieku '
+                                   'wymagającego logowania Google nie otworzy żaden plan. Jeśli Dailymotion daje '
+                                   'tylko 288p, Premium nie zrobi 1080p. Playlist, tablic i profili żaden plan nie '
+                                   'przegląda w całości.'],
+                                  ['ZIP i czas przechowywania',
+                                   'ZIP powstaje w przeglądarce. Nieudane wiersze trafiają do failures.txt. Około '
+                                   'godziny po przygotowaniu kopia na serwerze jest usuwana.']],
+                     'faq': [('Czy wystarczy wersja darmowa?', 'Tak. 33 linki, 720p, około 10 minut, bez konta.'),
+                             ('Co po przekroczeniu 500?',
+                              'Do końca tego miesiąca kalendarzowego (UTC) obowiązują limity darmowe.'),
+                             ('Czy są reklamy?', 'Obecnie wyłączone.'),
+                             ('Czy Premium otworzy prywatne posty?', 'Nie. Żaden plan się nie loguje.')]},
+        '/faq/': {'title': 'Najczęstsze pytania o hurtowy downloader',
+                  'desc': 'Odpowiedzi o liczbie linków, jakości, MP3, Stories, playlistach, ZIP-ie oraz darmowym i '
+                          'Premium w Bulk Media Downloader.',
+                  'h1': 'Najczęstsze pytania',
+                  'lead': 'Pytania, które pojawiają się przy hurtowym zapisie publicznych linków. Poniższym '
+                          'narzędziem możesz od razu wypróbować listę. Szczegóły ceny są w cenniku, poprawianie '
+                          'nieudanych wierszy w rozwiązywaniu problemów.',
+                  'crumb': 'Najczęstsze pytania',
+                  'tool': True,
+                  'sections': [['Konto i liczba',
+                                'Na darmowej stronie konto nie jest potrzebne. 33 naraz, około 120 linków na '
+                                'godzinę z jednego adresu. Premium (28 $ miesięcznie lub 120 $ rocznie) daje 100 '
+                                'naraz, a po zalogowaniu 500 w miesiącu kalendarzowym (UTC).'],
+                               ['Jakość, długość, MP3',
+                                'Darmowo 720p i około 10 minut, Premium 1080p i około 60 minut, gdy jest w źródle. '
+                                'Dźwięk (MP3) bierze publiczną ścieżkę w 192 kbps. Dailymotion bez logowania '
+                                'często ma tylko 288p i Premium więcej nie stworzy.'],
+                               ['Czego strona nie obsługuje',
+                                'Prywatne treści, Stories, Highlights, hasła i YouTube z ograniczeniem wieku '
+                                'wymagającym logowania Google odpadają. Playlist, tablic, profili i photostreamów '
+                                'strona nie przegląda w całości. Wyjątkiem jest publiczny album Imgura. Wikimedia '
+                                'to tylko bieżący plik.'],
+                               ['Jak powstaje ZIP',
+                                'ZIP powstaje w przeglądarce. Porażki trafiają do failures.txt, reszta idzie '
+                                'dalej. Około godziny po przygotowaniu kopia na serwerze jest usuwana.']],
+                  'faq': [('Stories albo Highlights?', 'Nie. W żadnym serwisie, bo strona się nie loguje.'),
+                          ('Playlista jednym linkiem?',
+                           'Nie. Wklej każdy potrzebny film. Wyjątkiem jest publiczny album Imgura.'),
+                          ('Jakość MP3?', '192 kbps.'),
+                          ('Czy są reklamy?', 'Obecnie wyłączone.'),
+                          ('Czy po porażce zostają inne pliki?',
+                           'Tak. Udane zostają w ZIP-ie, nieudane są w failures.txt.')]},
+        '/bulk-download-guide/': {'title': 'Hurtowe pobieranie: od listy do ZIP-a',
+                                  'desc': 'Jak złożyć publiczne linki w jedną listę, wybrać format i pobrać ZIP. '
+                                          'Do 33 pozycji, 12 serwisów możesz mieszać. Jest też obsługa nieudanych '
+                                          'wierszy.',
+                                  'h1': 'Wiele linków w jednym ZIP-ie',
+                                  'lead': 'Hurt znaczy: nie zapisujesz pliku po pliku. Składasz listę publicznych '
+                                          'linków, raz naciskasz „Pobierz” i bierzesz ZIP w przeglądarce. Poniżej '
+                                          'jest to samo narzędzie.',
+                                  'crumb': 'Poradnik hurtowego pobierania',
+                                  'tool': True,
+                                  'sections': [['Lista to jedno zadanie',
+                                                'Udane filmy, dźwięk i zdjęcia trafiają do jednego archiwum. '
+                                                'Nieudany wiersz jest w failures.txt, reszta idzie do końca. 12 '
+                                                'serwisów możesz wrzucić na tę samą listę. To różni tę stronę od '
+                                                'narzędzia na jeden link.'],
+                                               ['Jak wybrać format',
+                                                'Auto (film lub zdjęcia) zostawia film jako MP4, a zdjęcie jako '
+                                                'obraz. Karuzela, galeria i publiczny album Imgura dają plik na '
+                                                'każdy publiczny slajd. Dźwięk (MP3) bierze tylko dźwięk w 192 '
+                                                'kbps i pomija nieruchome zdjęcia.'],
+                                               ['Jak nie przekroczyć limitu',
+                                                'Darmowo 720p, około 10 minut, 33 pozycje, około 120 linków na '
+                                                'godzinę. Przy długich filmach albo większej liczbie lepiej pasuje '
+                                                'Premium (28 $ miesięcznie lub 120 $ rocznie): 100, 1080p, około '
+                                                '60 minut. Jakości, której nie ma w źródle, nie stworzy żaden '
+                                                'plan.'],
+                                               ['Po zakończeniu',
+                                                'ZIP powstaje w przeglądarce. Około godziny po przygotowaniu kopia '
+                                                'na serwerze jest usuwana. Nieudane linki możesz wkleić do nowej '
+                                                'listy i spróbować ponownie.']],
+                                  'faq': [('Ile serwisów mogę mieszać?', 'Do 12 na tej samej liście.'),
+                                          ('Ile pozycji darmowo?', '33 naraz. Premium daje 100.'),
+                                          ('Nieudany wiersz?',
+                                           'Trafia do failures.txt, udane pliki zostają w ZIP-ie.'),
+                                          ('Czy mogę zamknąć stronę?', 'Dopóki powstaje ZIP, zostaw ją otwartą.')],
+                                  'howto': [('Zbierz publiczne linki',
+                                             'Skopiuj adres każdego potrzebnego posta albo filmu. Playlisty i '
+                                             'tablice nie otwierają całości.'),
+                                            ('Wklej do jednej listy',
+                                             'Użyj „+ Dodaj link” albo wklej kilka adresów w jedno pole. Darmowo '
+                                             'do 33 pozycji.'),
+                                            ('Wybierz format i zapisz ZIP',
+                                             'Przy mieszance Auto, przy samym dźwięku Dźwięk (MP3). Zostaw stronę '
+                                             'otwartą i naciśnij „Pobierz”.')]},
+        '/supported-sites/': {'title': 'Obsługiwane serwisy: 12 sieci i to, co odpada',
+                              'desc': 'Co zapiszesz z YouTube, Instagrama, TikToka, Facebooka, X i pozostałych '
+                                      'serwisów, a czego ta strona nie obsługuje.',
+                              'h1': 'Obsługiwane serwisy',
+                              'lead': 'Ten downloader obsługuje publiczne linki z 12 serwisów na jednej liście. '
+                                      'Treści wymagające logowania, Stories i Highlights odpadają. Poniższym '
+                                      'narzędziem możesz od razu je wymieszać.',
+                              'crumb': 'Obsługiwane serwisy',
+                              'tool': True,
+                              'sections': [['Filmy i krótkie pionowe rolki',
+                                            'Publiczne filmy i Shorts YouTube, publiczne Reels i filmy Instagrama, '
+                                            'publiczny TikTok, Facebook, X, Vimeo, Dailymotion i piny wideo '
+                                            'Pinteresta. Darmowo 720p (pionowe mają limit na krótszym boku), '
+                                            'Premium 1080p, gdy jest w źródle. Dailymotion bez logowania często ma '
+                                            'tylko 288p.'],
+                                           ['Zdjęcia, karuzele, albumy',
+                                            'Zdjęcia i karuzele Instagrama, slajdy TikToka, publiczne zdjęcia '
+                                            'Facebooka i X, piny Pinteresta, obrazy i galerie Reddita, pojedyncze '
+                                            'zdjęcia Flickra, obrazy i publiczne albumy Imgura oraz bieżące pliki '
+                                            'Wikimedia. Tylko publiczny album Imgura jednym linkiem rozdziela '
+                                            'publiczne zdjęcia.'],
+                                           ['Czego nie obsługujemy',
+                                            'Prywatne treści, hasła, chronione konta, zamknięte grupy, '
+                                            'ograniczenie wieku wymagające logowania Google, Stories, Highlights, '
+                                            'sam tekst, całe playlisty, tablice, profile, photostreamy oraz stare '
+                                            'wersje i całe kategorie Wikimedia. Ta lista nie jest obietnicą '
+                                            'przyszłej obsługi.']],
+                              'faq': [('Posty wymagające logowania?', 'Nie. Tylko to, co otwiera się bez konta.'),
+                                      ('Stories albo Highlights?', 'W żadnym serwisie nie są obsługiwane.'),
+                                      ('12 serwisów w jednym ZIP-ie?', 'Tak. Możesz je wkleić na tę samą listę.'),
+                                      ('Który album jest wyjątkiem?',
+                                       'Tylko publiczny album Imgura zapisuje publiczne zdjęcia po kolei.')]},
+        '/compare-downloaders/': {'title': 'Czym ten downloader różni się od innych narzędzi',
+                                  'desc': 'Publiczne linki z 12 serwisów w jednej liście i ZIP. Różnice wobec '
+                                          'narzędzi tylko do TikToka i konwerterów na jeden link podajemy zgodnie '
+                                          'z faktami.',
+                                  'h1': 'Hurtowy downloader i narzędzia na jeden link',
+                                  'lead': 'Wiele stron zapisu jest pod jedną sieć i jeden link. Tutaj mieszasz 12 '
+                                          'serwisów na jednej liście i darmowo składasz do 33 pozycji w jeden ZIP. '
+                                          'Nie twierdzimy, że jesteśmy szybsi od wszystkich innych stron. Różnica '
+                                          'to hurt i wiele serwisów. Możesz to sprawdzić poniższym narzędziem.',
+                                  'crumb': 'Porównanie',
+                                  'tool': True,
+                                  'sections': [['Hurt i wiele serwisów',
+                                                'Narzędzie na jeden link każe po każdym zapisie wklejać kolejny '
+                                                'adres. Tutaj lista to jedno zadanie. Udane pliki trafiają do '
+                                                'jednego ZIP-a, porażki do failures.txt, reszta idzie dalej. '
+                                                'YouTube, TikTok i Instagram mogą być w jednym archiwum. Strona '
+                                                'tylko do TikToka takiego mieszania nie daje.'],
+                                               ['Zakres bez logowania',
+                                                'Strona nie wchodzi na konta. Dlatego prywatne treści, Stories, '
+                                                'Highlights i pliki z hasłem odpadają. To jest ograniczenie, ale '
+                                                'też znaczy, że nie przekazujesz hasła. Zapisujemy tylko to, co '
+                                                'jest publiczne.'],
+                                               ['Fakty o jakości, cenie i reklamach',
+                                                'Darmowo 720p, około 10 minut i 33 pozycje. Premium to 28 $ '
+                                                'miesięcznie lub 120 $ rocznie: 1080p, około 60 minut, 100 pozycji '
+                                                'i 500 w miesiącu. Jeśli publiczny plik Dailymotion ma 288p, '
+                                                'więcej nie powstanie. Reklamy są obecnie wyłączone. Nie podajemy '
+                                                'liczb, że jesteśmy zawsze szybsi od innych.'],
+                                               ['Jak powstaje ZIP i jak długo jest trzymany',
+                                                'ZIP powstaje w przeglądarce. Około godziny po przygotowaniu kopia '
+                                                'na serwerze jest usuwana. Zapisuj tylko to, do czego masz prawo. '
+                                                'Publiczny dostęp to nie zgoda na dowolny użytek.']],
+                                  'faq': [('Czy jesteście szybsi od wszystkich?',
+                                           'Tego nie twierdzimy. Różnica polega na tym, że wiele serwisów można '
+                                           'złożyć w jedną listę i jeden ZIP.'),
+                                          ('Różnica wobec strony tylko do TikToka?',
+                                           'Tutaj oprócz TikToka możesz dodać do tego samego zadania jeszcze 11 '
+                                           'serwisów.'),
+                                          ('Czy Stories jest tu więcej niż gdzie indziej?',
+                                           'Nie. Strona się nie loguje, więc Stories i Highlights odpadają.'),
+                                          ('Czy są reklamy?', 'Obecnie wyłączone.')]}}}
