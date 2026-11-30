@@ -5085,4 +5085,824 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                         'berkas.'),
                                        ('Bolehkah saya mencampur tautan Flickr atau Imgur?',
                                         'Ya. Biarkan Otomatis agar setiap jenis berkas tetap benar, dalam satu '
-                                        'ZIP.')]}}}
+                                        'ZIP.')]}},
+ 'tr': {'/how-to/youtube/': {'title': 'Birçok YouTube videosunu aynı anda indirme',
+                             'desc': 'Herkese açık birçok YouTube videosunu veya Shorts’u aynı anda indirin. 33 '
+                                     'bağlantıya kadar, karışık ağlar ve tek ZIP.',
+                             'h1': 'Birçok YouTube videosunu aynı anda indirme',
+                             'lead': 'Bu site YouTube için toplu bir indiricidir: herkese açık videoların veya '
+                                     'Shorts’ların listesini, 33 bağlantıya kadar yapıştırır ve tek bir ZIP '
+                                     'kaydedersiniz. Instagram, TikTok veya diğer ağlar aynı işte yer alabilir. '
+                                     'Tek bağlantılık bir dönüştürücü ve yalnızca TikTok sitesi değildir.',
+                             'crumb': 'YouTube',
+                             'tool': True,
+                             'howto': [('Her YouTube bağlantısını kopyalayın',
+                                        'Her herkese açık video için bir watch, youtu.be veya Shorts adresi '
+                                        'kopyalayın. Oynatma listesi bağlantısı yalnızca o videoyu kaydeder.'),
+                                       ('Listeyi oluşturun',
+                                        'YouTube indiricisine veya ana sayfaya 33 bağlantıya kadar yapıştırın. '
+                                        'Desteklenen diğer ağlar da olabilir.'),
+                                       ('Tek ZIP indirin',
+                                        'Otomatik, MP4 veya MP3 seçin. İndir’e dokunun ve tarayıcı ZIP’i kaydedene '
+                                        'kadar sekmeyi açık tutun.')],
+                             'sections': [['Hangi YouTube bağlantılarını yapıştırabilirsiniz',
+                                           'Herkese açık bir videonun bağlantısını kopyalayın. '
+                                           'youtube.com/watch?v=…, kısa youtu.be/… biçimi ve youtube.com/shorts/… '
+                                           'çalışır. Normal yatay videolar ve dikey Shorts aynı listede olabilir. '
+                                           'Herkese açık bir videoyu gösteren youtube-nocookie.com yerleştirme '
+                                           'bağlantısı da kabul edilir.',
+                                           'Bir oynatma listesini, kanalı veya YouTube ana sayfasını açan bağlantı '
+                                           'tek bir dosya değildir. Adres bir oynatma listesindeki bir videoysa '
+                                           '(hâlâ watch?v= kimliği varsa), yalnızca o video kaydedilir, geri '
+                                           'kalanı değil. Bir listeden birden çok video için her bağlantıyı ayrı '
+                                           'bir satıra kopyalayın; ücretsiz sürümde 33’e kadar.',
+                                           'Bu site Google’a asla giriş yapmaz. Özel videolar, üyelere özel '
+                                           'videolar, satın alınan filmler ve “Yaşınızı onaylamak için oturum '
+                                           'açın” isteyen yaş sınırlı videolar kaydedilemez. Henüz bitmemiş bir '
+                                           'canlı yayın veya yükleyenin kaldırdığı bir video yalnızca o satırda '
+                                           'başarısız olur.'],
+                                          ['İndirmeyi tekrarlamak yerine liste oluşturun',
+                                           '<a href="/youtube-downloader/">YouTube indiricisini</a> veya <a '
+                                           'href="/">ana sayfayı</a> açın. İlk bağlantıyı ilk alana yapıştırın. '
+                                           'Her yeni adres için Bağlantı ekle’ye dokunun ya da bir bloğu tek alana '
+                                           'yapıştırın; kendiliğinden satırlara bölünür. Ücretsiz sürüm bir işte '
+                                           '33 satıra izin verir. Ardından bir kez İndir’e dokunun ve tarayıcı '
+                                           'ZIP’i kaydedene kadar sekmeyi açık tutun.',
+                                           'Toplu indiricinin anlamı budur. Sıradan bir “YouTube’dan MP4’e” '
+                                           'sayfası tek adres alır, tek dosya verir ve bir sonraki için baştan '
+                                           'başlamanızı ister.'],
+                                          ['Kalite, süre ve Shorts',
+                                           'Ücretsiz sürümde video 720p’de durur. Sınır kısa kenara uygulanır; bu '
+                                           'yüzden yatay bir video 1280×720, dikey bir Short ise 720×1280 '
+                                           'olabilir. Premium 1080p’ye kadar izin verir. Site, YouTube sunduğunda '
+                                           'olağan MP4 dosyalarını tercih eder.',
+                                           'Ücretsiz bir indirme yaklaşık 10 dakikada (600 saniye) durur. Premium '
+                                           'yaklaşık 60 dakikaya izin verir. Daha uzun bir video o satırda '
+                                           'reddedilir; listenin geri kalanı yine tamamlanır. Bir adresten saatte '
+                                           'yaklaşık 120 bağlantı başlatabilirsiniz. Premium ayda 28 $ veya yılda '
+                                           '120 $’dır; iş başına 100 bağlantı ve giriş yapmış hesap için takvim '
+                                           'ayı başına 500 bağlantı içerir.'],
+                                          ['YouTube’u diğer ağlarla karıştırma',
+                                           'YouTube bağlantılarını aynı işte herkese açık Instagram Reels, TikTok '
+                                           'videoları, Facebook, X gönderileri, Reddit klipleri, Vimeo, '
+                                           'Dailymotion veya Imgur, Flickr ya da Wikimedia görselleriyle '
+                                           'birleştirebilirsiniz. Otomatik her öğeyi mantıklı bir biçimde bırakır: '
+                                           'YouTube MP4 olarak, fotoğraflar görsel olarak. Tarayıcıya yine tek bir '
+                                           'ZIP gelir. Bu karışık ZIP, yalnızca YouTube veya yalnızca TikTok '
+                                           'aracından temel farktır.'],
+                                          ['Bir YouTube satırı başarısız olursa',
+                                           'O satırdaki mesajı okuyun. Mesaj ZIP içindeki failures.txt dosyasına '
+                                           'da kopyalanır. Sık durumlar: video özel veya yaş sınırlı; planınızdan '
+                                           'uzun; YouTube bot olmadığınızı doğrulamanızı istiyor (bekleyin ve '
+                                           'bağlantıyı yeniden deneyin); ya da herkese açık bir şey bulunamadı '
+                                           '(bir kez yeniden deneyin, kısa bir aksaklık olabilir). Başarısız bir '
+                                           'satır diğer bağlantıları durdurmaz.',
+                                           'Ayrıca bakın: <a href="/youtube-downloader/">YouTube indirici</a>, <a '
+                                           'href="/youtube-shorts-downloader/">Shorts</a>, <a '
+                                           'href="/troubleshooting/">indirme hataları</a>, <a '
+                                           'href="/limits/">sınırlar</a>.']],
+                             'faq': [('Oynatma listesi bağlantısı her videoyu indirir mi?',
+                                      'Hayır. Bağlantı listedeki bir videoysa yalnızca o video kaydedilir. '
+                                      'İstediğiniz her videoyu kopyalayın; ücretsiz sürümde 33’e kadar.'),
+                                     ('Shorts 720p olarak mı kaydedilir?',
+                                      'Evet, ücretsiz sürümde 720×1280’e kadar, çünkü sınır kısa kenardadır. '
+                                      'Premium 1080p’ye kadar izin verir.'),
+                                     ('TikTok veya Instagram bağlantılarını YouTube ile karıştırabilir miyim?',
+                                      'Evet. Karışık bir iş yine tek bir ZIP üretir.'),
+                                     ('Neden bir video başarısız oldu da diğerleri olmadı?',
+                                      'Her bağlantı ayrı işlenir. O satırı ve failures.txt dosyasını okuyun. Sık '
+                                      'nedenler özel, yaş sınırlı veya çok uzun videodur.')]},
+        '/how-to/instagram/': {'title': 'Birçok Instagram Reels’ini aynı anda indirme',
+                               'desc': 'Herkese açık birçok Instagram Reels, video, fotoğraf ve karuseli aynı anda '
+                                       'indirin. 33 bağlantıya kadar, karışık ağlar, tek ZIP.',
+                               'h1': 'Birçok Instagram Reels’ini aynı anda indirme',
+                               'lead': 'Bu site herkese açık Instagram Reels, video, fotoğraf ve karusellerini tek '
+                                       'işte kaydeder: 33 bağlantıya kadar ve tek ZIP. YouTube, TikTok veya diğer '
+                                       'ağlar aynı listede olabilir. Site oturum açmaz; bu yüzden Hikâyeler, Öne '
+                                       'Çıkanlar veya gizli hesaplar indirilmez.',
+                               'crumb': 'Instagram',
+                               'tool': True,
+                               'howto': [('Her herkese açık gönderiyi kopyalayın',
+                                          'Uygulamada kâğıt uçağa veya üç noktaya dokunup Bağlantıyı kopyala’yı '
+                                          'seçin. Bilgisayarda instagram.com adresini kopyalayın.'),
+                                         ('Listeyi oluşturun',
+                                          'Instagram indiricisine veya ana sayfaya 33 bağlantıya kadar yapıştırın. '
+                                          'Diğer ağlar da olabilir.'),
+                                         ('Tek ZIP indirin',
+                                          'Otomatik’te bırakın. İndir’e dokunun ve tarayıcı ZIP’i kaydedene kadar '
+                                          'sekmeyi açık tutun.')],
+                               'sections': [['Hangi Instagram bağlantıları çalışır',
+                                             'Herkese açık bir gönderinin veya Reels’in bağlantısını kopyalayın. '
+                                             'Tam instagram.com adresleri ve Paylaş menüsündeki kısa bağlantılar '
+                                             'geçerlidir. Bir profil, hashtag veya etiketler sekmesi dosya '
+                                             'değildir: site listeyi sizin için oluşturmak üzere bir hesabı '
+                                             'taramaz.',
+                                             'Bir karusel, sırayla slayt başına bir dosya olarak kaydedilir. Video '
+                                             'slayt, fotoğrafların yanında MP4 olarak kaydedilir. Hikâyeler ve Öne '
+                                             'Çıkanlar desteklenmez, çünkü site Instagram’a oturum açmaz.'],
+                                            ['Reels, fotoğraf ve karuseller tek listede',
+                                             'Reels, video gönderileri, fotoğrafları ve karuselleri aynı işte '
+                                             'karıştırabilirsiniz. Otomatik, Reels ve videoları MP4, fotoğrafları '
+                                             'görsel olarak bırakır. Ses (MP3) seçerseniz videoların sesi 192 kbps '
+                                             'ile çıkarılır ve fotoğraflar atlanır; liste görsel de içeriyorsa '
+                                             'Otomatik’i kullanın.',
+                                             '<a href="/instagram-downloader/">Instagram indiricisini</a> veya <a '
+                                             'href="/">ana sayfayı</a> açın, bağlantıları yapıştırın ve bir kez '
+                                             'İndir’e dokunun.'],
+                                            ['Instagram’da liste neden önemli',
+                                             'Çoğu Instagram aracı tek bir bağlantı alır ve tek dosya verir. Yirmi '
+                                             'Reels ve birkaç fotoğraf için aynı adımları sürekli tekrarlarsınız. '
+                                             'Burada iş listenin kendisidir: ücretsiz sürümde 33 satıra kadar, tek '
+                                             'ZIP ve başarısız satırlar geri kalanı durdurmaz.'],
+                                            ['Instagram’ı diğer ağlarla karıştırma',
+                                             'Aynı işe YouTube, TikTok, Facebook veya desteklenen diğer ağlardan '
+                                             'videolar ekleyebilirsiniz. Otomatik her dosya türünü korur. Böyle '
+                                             'karışık bir ZIP’i yalnızca Instagram indiricisi veremez.'],
+                                            ['Telefonda ve bilgisayarda',
+                                             'Uygulamada herkese açık gönderiyi açın, kâğıt uçağa veya üç noktaya '
+                                             'dokunun ve Bağlantıyı kopyala’yı seçin. Bilgisayarda gönderiyi '
+                                             'instagram.com’da açın ve adres çubuğunu kopyalayın. Instagram '
+                                             'göstermeden önce oturum açmanızı istiyorsa bu site de gönderiyi '
+                                             'açamaz: bağlantıyı hesapsız bir gizli pencerede kontrol edin.'],
+                                            ['Gerçekçi bir karışık iş',
+                                             'Örneğin: on Reels, beş karusel, birkaç YouTube Shorts ve iki TikTok, '
+                                             'toplam 33’e kadar. Otomatik her Reels’i MP4, her karusel slaytını '
+                                             'bir dosya ve diğer ağlardaki videoları video olarak kaydeder. '
+                                             'Instagram bazı satırları yavaşlatırsa tüm listeyi değil, yalnızca o '
+                                             'satırları yeniden deneyin.'],
+                                            ['Neler beklememelisiniz',
+                                             'Bu site oturum açmaz, Hikâyeleri veya Öne Çıkanları indirmez ve bir '
+                                             'profili tüm gönderilerin listesine dönüştürmez. Instagram istekleri '
+                                             'yavaşlatırsa (“Site şu anda indirmeleri sınırlıyor”), birkaç dakika '
+                                             'bekleyin ve yalnızca başarısız satırları yeniden deneyin; tüm işi '
+                                             'yeniden göndermeyin, yoksa saatlik sınıra da takılırsınız.',
+                                             'Ayrıca bakın: <a href="/instagram-downloader/">Instagram '
+                                             'indirici</a>, <a href="/instagram-reels-downloader/">Reels</a>, <a '
+                                             'href="/troubleshooting/">indirme hataları</a>.']],
+                               'faq': [('Hikâyeleri veya Öne Çıkanları indirebilir miyim?',
+                                        'Hayır. Site Instagram’a oturum açmaz, bu yüzden atlanırlar.'),
+                                       ('Instagram neden birkaç Reels’ten sonra başarısız oldu?',
+                                        'Instagram bazen veri merkezi adreslerini yavaşlatır. Birkaç dakika '
+                                        'bekleyin ve yalnızca başarısız satırları yeniden deneyin.'),
+                                       ('Karuseller destekleniyor mu?',
+                                        'Evet. Her slayt sırayla ayrı bir dosya olarak kaydedilir.'),
+                                       ('YouTube bağlantılarını Reels ile karıştırabilir miyim?',
+                                        'Evet. Karışık işler desteklenir ve yine tek bir ZIP üretir.')]},
+        '/how-to/tiktok/': {'title': 'Birçok TikTok videosunu aynı anda indirme',
+                            'desc': 'Herkese açık birçok TikTok videosunu aynı anda indirin; 33 bağlantıya kadar, '
+                                    'tek ZIP. TikTok o dosyayı verirse filigransız.',
+                            'h1': 'Birçok TikTok videosunu aynı anda indirme',
+                            'lead': 'Bu site herkese açık birçok TikTok videosunu aynı anda, 33 bağlantıya kadar, '
+                                    'tek bir ZIP içinde kaydeder. TikTok o sürümü verdiğinde dosya genellikle '
+                                    'filigransız gelir. YouTube veya Instagram aynı işte olabilir. Yalnızca TikTok '
+                                    'sitesi değildir.',
+                            'crumb': 'TikTok',
+                            'tool': True,
+                            'howto': [('Her herkese açık videoyu kopyalayın',
+                                       'Uygulamada Paylaş’a, ardından Bağlantıyı kopyala’ya dokunun. Kısa '
+                                       'vm.tiktok.com bağlantısı da geçerlidir.'),
+                                      ('Listeyi oluşturun',
+                                       'TikTok indiricisine veya ana sayfaya 33 bağlantıya kadar yapıştırın. Diğer '
+                                       'ağlar da olabilir.'),
+                                      ('Tek ZIP indirin',
+                                       'Otomatik veya MP3 seçin. İndir’e dokunun ve tarayıcı ZIP’i kaydedene kadar '
+                                       'sekmeyi açık tutun.')],
+                            'sections': [['Herkese açık TikTok bağlantısını kopyalama',
+                                          'Uygulamada herkese açık videoyu açın, Paylaş’a ve ardından Bağlantıyı '
+                                          'kopyala’ya dokunun. O menüdeki kısa vm.tiktok.com bağlantısı '
+                                          'geçerlidir. Bilgisayarda videoyu tiktok.com’da açın ve adres çubuğunu '
+                                          'kopyalayın. TikTok oynatmadan önce oturum açmanızı istiyorsa bu '
+                                          'indirici de açamaz.'],
+                                         ['Çok sayıda TikTok, tek İndir dokunuşu',
+                                          '<a href="/tiktok-downloader/">TikTok indiricisini</a> veya <a '
+                                          'href="/">ana sayfayı</a> açın, 33 bağlantıya kadar yapıştırın ve bir '
+                                          'kez İndir’e dokunun. Yalnızca TikTok sitesi her adres için aynı adımı '
+                                          'tekrarlatır. Burada iş listedir ve başarısız satırlar geri kalanı '
+                                          'durdurmaz.'],
+                                         ['Fotoğraflar, MP3 ve karışık işler',
+                                          'Herkese açık fotoğraf slayt gösterileri, Otomatik’te bırakırsanız slayt '
+                                          'başına bir dosya olarak görsel kaydedilir. Ses (MP3) videoların sesini '
+                                          '192 kbps ile çıkarır ve fotoğrafları atlar; ayrıca bakın: <a '
+                                          'href="/tiktok-to-mp3/">TikTok’tan MP3’e</a>. Aynı ZIP’e YouTube, '
+                                          'Instagram veya diğer ağları ekleyebilirsiniz. Otomatik her dosya türünü '
+                                          'korur.'],
+                                         ['Sınırlar ve hatalar',
+                                          'Ücretsiz sürümde: 33 bağlantı, 720p’ye kadar video ve yaklaşık 10 '
+                                          'dakika. Premium (ayda 28 $ veya yılda 120 $) 100 bağlantı, 1080p ve '
+                                          'yaklaşık 60 dakikaya izin verir; giriş yapmış hesap için takvim ayı '
+                                          'başına 500 bağlantı. TikTok Hikâyeleri desteklenmez. Başarısız bir '
+                                          'satır failures.txt’ye yazılır; geri kalanı tamamlanır. Bir video oturum '
+                                          'açmadan erişilemiyorsa o satır başarısız olur. Bağlantıyı gizli '
+                                          'pencerede kontrol ettikten sonra yalnızca onu yeniden deneyin.'],
+                                         ['Telefonda ve bilgisayarda',
+                                          'Telefonda Paylaş ve Bağlantıyı kopyala’yı kullanın. Bilgisayarda '
+                                          'tiktok.com adresini kopyalayın. Uzantı gerekmez. Tarayıcı ZIP’i '
+                                          'kaydedene kadar sekmeyi açık tutun; iPhone’da Dosyalar’a bakın.'],
+                                         ['Gerçekçi bir karışık iş',
+                                          'Örneğin: on beş TikTok, beş Reels ve birkaç Shorts, toplam 33’e kadar. '
+                                          'Otomatik her videoyu MP4, fotoğraf slayt gösterisini görsel olarak '
+                                          'kaydeder. ZIP tarayıcıya gelir; TikTok bir satırı atlarsa yalnızca onu '
+                                          'yeniden deneyin.'],
+                                         ['Neler beklememelisiniz',
+                                          'Bu site yalnızca TikTok sitesi değildir ve oturum açmaz; bu yüzden '
+                                          'gizli videoları veya Hikâyeleri açmaz. Filigran, TikTok filigransız bir '
+                                          'dosya verdiğinde olmaz; bunu her video için vaat edemeyiz. Yalnızca '
+                                          'kaydetme hakkınız olanı indirin.',
+                                          'Ayrıca bakın: <a href="/tiktok-downloader/">TikTok indirici</a>, <a '
+                                          'href="/tiktok-to-mp3/">TikTok’tan MP3’e</a>, <a '
+                                          'href="/compare-downloaders/">indiricileri karşılaştırın</a>, <a '
+                                          'href="/troubleshooting/">indirme hataları</a>.']],
+                            'faq': [('Bu yalnızca TikTok sitesi mi?',
+                                     'Hayır. TikTok belgelenmiş on iki ağdan biridir ve bunları tek işte '
+                                     'karıştırabilirsiniz.'),
+                                    ('Filigran kaldırılıyor mu?',
+                                     'Genellikle evet, TikTok o dosyayı filigransız verdiğinde. Her video için '
+                                     'garanti değildir.'),
+                                    ('TikTok Hikâyelerini indirebilir miyim?',
+                                     'Hayır. Site oturum açmaz, bu yüzden Hikâyeler atlanır.'),
+                                    ('Çok sayıda TikTok’u aynı anda MP3 olarak kaydedebilir miyim?',
+                                     'Evet. Ses (MP3) seçin; ses 192 kbps ile kaydedilir, ücretsiz sürümde 33 '
+                                     'bağlantıya kadar.')]},
+        '/how-to/facebook/': {'title': 'Birçok Facebook videosunu aynı anda indirme',
+                              'desc': 'Herkese açık birçok Facebook videosunu veya fotoğrafını aynı anda indirin. '
+                                      '33 bağlantıya kadar, karışık ağlar ve tek ZIP.',
+                              'h1': 'Birçok Facebook videosunu aynı anda indirme',
+                              'lead': 'Bu site herkese açık Facebook videolarını ve fotoğraflarını tek işte '
+                                      'kaydeder: 33 bağlantıya kadar ve tek ZIP. Her video için yalnızca bir dosya '
+                                      'kaydedilir; Facebook sunuyorsa HD. Instagram veya YouTube aynı listede '
+                                      'olabilir. Site oturum açmaz.',
+                              'crumb': 'Facebook',
+                              'tool': True,
+                              'howto': [('Her herkese açık gönderiyi kopyalayın',
+                                         'Herkese açık gönderiyi açın ve bağlantıyı kopyalayın (Paylaş ve '
+                                         'Bağlantıyı kopyala ya da adres çubuğu: facebook.com veya fb.watch).'),
+                                        ('33 bağlantıya kadar ekleyin',
+                                         'Facebook indiricisine veya ana sayfaya yapıştırın. Diğer ağlar da '
+                                         'olabilir.'),
+                                        ('Tek ZIP indirin',
+                                         'Otomatik’te bırakın. İndir’e dokunun ve tarayıcı ZIP’i kaydedene kadar '
+                                         'sekmeyi açık tutun.')],
+                              'sections': [['Herkese açık Facebook bağlantısını kopyalama',
+                                            'Herkese açık videoyu veya fotoğrafı açın ve bağlantıyı kopyalayın. '
+                                            'facebook.com adresleri ve kısa fb.watch bağlantıları geçerlidir. '
+                                            'Bağlantıyı gizli pencerede kontrol edin: Facebook oturum açmanızı '
+                                            'istiyorsa bu site de açamaz. Yalnızca arkadaşlara açık veya kapalı '
+                                            'gruptaki gönderiler atlanır.'],
+                                           ['Video başına bir dosya, tek işte',
+                                            'Her herkese açık video için yalnızca bir dosya kaydedilir: '
+                                            'Facebook’un herkese sunduğu en iyisi, varsa HD. Aynı videonun SD ve '
+                                            'HD kopyasını almazsınız. Herkese açık fotoğraflar, Otomatik’te '
+                                            'bırakırsanız görsel olarak kaydedilir.',
+                                            '<a href="/facebook-downloader/">Facebook indiricisini</a> veya <a '
+                                            'href="/">ana sayfayı</a> açın, 33 bağlantıya kadar yapıştırın ve bir '
+                                            'kez İndir’e dokunun.'],
+                                           ['Liste neden mantıklı',
+                                            'Tek bağlantılık bir araç her gönderi için aynı adımı tekrarlatır. '
+                                            'Burada listeyi bir kez oluşturur, isterseniz ağları karıştırır ve tek '
+                                            'ZIP alırsınız. Başarısız satırlar not edilir; geri kalanı '
+                                            'tamamlanır.'],
+                                           ['Sınırlar ve sık hatalar',
+                                            'Sitenin sınırları geçerlidir: ücretsiz sürümde 33 bağlantı ve 720p, '
+                                            'Premium ile 100 ve 1080p, yaklaşık 10 veya 60 dakika, saatte yaklaşık '
+                                            '120 bağlantı ve giriş yapmış hesap için ayda 500. Facebook satırı '
+                                            'çoğu zaman gönderi yalnızca arkadaşlara açık olduğu, kapalı bir '
+                                            'grupta bulunduğu veya oturum açma istediği için başarısız olur. '
+                                            'Yeniden denemeden önce gizli pencerede kontrol edin.'],
+                                           ['Telefonda ve bilgisayarda',
+                                            'Uygulamada Paylaş ve Bağlantıyı kopyala’yı kullanın. Bilgisayarda '
+                                            'adres çubuğunu kopyalayın. Uzantı kurmayın. ZIP kaydedilene kadar '
+                                            'sekmeyi açık tutun.'],
+                                           ['Gerçekçi bir karışık iş',
+                                            'Örneğin: sekiz herkese açık Facebook videosu, birkaç fotoğraf, birkaç '
+                                            'Reels ve iki YouTube videosu. Otomatik her videoyu tek MP4 (en iyi '
+                                            'herkese açık dosya) ve fotoğrafları görsel olarak, tek ZIP’te '
+                                            'bırakır.'],
+                                           ['Neler beklememelisiniz',
+                                            'Bu site Facebook’a oturum açmaz, yalnızca arkadaşlara veya gruplara '
+                                            'açık gönderileri açmaz ve aynı videonun SD ve HD dosyasını vermez. '
+                                            'Gizli profiller atlanır. Yalnızca kaydetme hakkınız olanı indirin.'],
+                                           ['Bir satır başarısız olursa ve ZIP’te ne var',
+                                            'Gönderi herkese açıksa ve yine başarısız olduysa birkaç dakika '
+                                            'bekleyin ve yalnızca o adresi yeniden deneyin; geri kalanı ilk ZIP’te '
+                                            'olabilir. failures.txt çalışmayan adresleri listeler.',
+                                            'ZIP her herkese açık video için bir MP4 (en iyi dosya, varsa HD) ve '
+                                            'her herkese açık fotoğraf için bir görsel içerir. Daha kötü ikinci '
+                                            'bir kopya, yorumlar ve kişinin profili dahil değildir.',
+                                            'Ayrıca bakın: <a href="/facebook-downloader/">Facebook indirici</a>, '
+                                            '<a href="/facebook-photo-downloader/">Facebook fotoğrafları</a>, <a '
+                                            'href="/troubleshooting/">indirme hataları</a>, <a '
+                                            'href="/limits/">sınırlar</a>.']],
+                              'faq': [('SD ve HD’yi birlikte mi alırım?',
+                                       'Hayır. Yalnızca en iyi herkese açık dosya kaydedilir; Facebook sunuyorsa '
+                                       'HD.'),
+                                      ('Gizli bir videoyu indirebilir miyim?',
+                                       'Hayır. Site Facebook’a oturum açmaz.'),
+                                      ('Instagram veya YouTube bağlantılarını karıştırabilir miyim?',
+                                       'Evet. Karışık işler desteklenir ve yine tek bir ZIP üretir.'),
+                                      ('Facebook fotoğrafları ne olacak?',
+                                       'Herkese açık fotoğraf gönderileri, Otomatik’te bırakırsanız görsel olarak '
+                                       'kaydedilir.')]},
+        '/how-to/x/': {'title': 'Birçok X videosunu aynı anda indirme',
+                       'desc': 'Herkese açık birçok X (Twitter) videosunu ve görselini aynı anda indirin. 33 '
+                               'bağlantıya kadar, karışık ağlar ve tek ZIP.',
+                       'h1': 'Birçok X videosunu aynı anda indirme',
+                       'lead': 'Bu site herkese açık X (Twitter) videolarını ve görsellerini tek işte kaydeder: 33 '
+                               'bağlantıya kadar ve tek ZIP. x.com ve twitter.com adresleri geçerlidir. TikTok '
+                               'veya YouTube aynı listede olabilir. Site oturum açmaz.',
+                       'crumb': 'X',
+                       'tool': True,
+                       'howto': [('Her herkese açık durumu kopyalayın',
+                                  'Uygulamada Paylaş’a ve ardından Bağlantıyı kopyala’ya dokunun ya da x.com veya '
+                                  'twitter.com adresini kopyalayın.'),
+                                 ('Listeyi oluşturun',
+                                  'X indiricisine veya ana sayfaya 33 bağlantıya kadar yapıştırın. Diğer ağlar da '
+                                  'olabilir.'),
+                                 ('Tek ZIP indirin',
+                                  'Otomatik’te bırakın. İndir’e dokunun ve tarayıcı ZIP’i kaydedene kadar sekmeyi '
+                                  'açık tutun.')],
+                       'sections': [['Herkese açık gönderiyi kopyalama',
+                                     'X uygulamasında herkese açık gönderiyi açın, Paylaş’a ve ardından Bağlantıyı '
+                                     'kopyala’ya dokunun. Bilgisayarda x.com veya twitter.com’daki durum adresini '
+                                     'kopyalayın. İki alan adı da geçerlidir. Oturum açmamış bir tarayıcı '
+                                     'gönderiyi açamıyorsa bu indirici de açamaz.'],
+                                    ['Gönderi listesi, tek ZIP',
+                                     '<a href="/twitter-downloader/">X indiricisini</a> veya <a href="/">ana '
+                                     'sayfayı</a> açın, 33 bağlantıya kadar ekleyin ve bir kez İndir’e dokunun. '
+                                     'Bir gönderide birden çok görsel varsa her biri ayrı dosya olarak kaydedilir. '
+                                     'Bir zincir veya profil baştan sona taranmaz: istediğiniz her durumu '
+                                     'kopyalayın.'],
+                                    ['Ağları karıştırma ve sınırlar',
+                                     'Aynı işe TikTok, YouTube veya diğer ağları ekleyebilirsiniz. Sitenin '
+                                     'sınırları geçerlidir (33 veya 100 bağlantı, 720p veya 1080p, yaklaşık 10 '
+                                     'veya 60 dakika, giriş yapınca ayda 500). Otomatik videoları MP4, '
+                                     'fotoğrafları görsel olarak bırakır. Ses (MP3) fotoğrafları atlar.'],
+                                    ['Telefonda ve bilgisayarda',
+                                     'Telefonda Paylaş ve Bağlantıyı kopyala’yı kullanın. Bilgisayarda adres '
+                                     'çubuğunu kopyalayın. Uzantı gerekmez. ZIP kaydedilene kadar sekmeyi açık '
+                                     'tutun; iPhone’da Dosyalar’a bakın.'],
+                                    ['Gerçekçi bir karışık iş',
+                                     'Örneğin: video veya fotoğraf içeren on X durumu, birkaç TikTok ve iki '
+                                     'YouTube videosu. Otomatik her dosyayı uygun biçimde, tek ZIP’te kaydeder.'],
+                                    ['Neler beklememelisiniz',
+                                     'Bu site oturum açmaz, korumalı hesapları açmaz ve tek bağlantıdan bir '
+                                     'profili veya bütün bir zinciri indirmez. Yalnızca kaydetme hakkınız olanı '
+                                     'indirin.'],
+                                    ['Bir satır başarısız olursa ve ZIP’te ne var',
+                                     'X satırı çoğu zaman gönderi korumalı bir hesaptan geldiği, silindiği veya '
+                                     'oturum açma istediği için başarısız olur. Bunu gizli pencerede kontrol edin. '
+                                     'failures.txt çalışmayan adresleri listeler. ZIP herkese açık videoları ve '
+                                     'görselleri içerir; yorumları ve profili içermez.',
+                                     'Ayrıca bakın: <a href="/twitter-downloader/">X indirici</a>, <a '
+                                     'href="/twitter-photo-downloader/">X fotoğrafları</a>, <a '
+                                     'href="/troubleshooting/">indirme hataları</a>.']],
+                       'faq': [('x.com ve twitter.com bağlantıları geçerli mi?',
+                                'Evet. İkisi de aynı herkese açık gönderiyi gösterir ve kabul edilir.'),
+                               ('Korumalı bir hesaptan indirebilir miyim?',
+                                'Hayır. Site oturum açmaz, bu yüzden yalnızca hesapsız açılan gönderiler '
+                                'kaydedilir.'),
+                               ('Aynı ZIP’te TikTok veya YouTube karıştırabilir miyim?',
+                                'Evet. Karışık işler desteklenir ve yine tek bir ZIP üretir.'),
+                               ('Bir gönderide birden çok görsel varsa?',
+                                'Her herkese açık görsel ZIP içinde ayrı bir dosya olarak kaydedilir.')]},
+        '/how-to/pinterest/': {'title': 'Birçok Pinterest Pin’ini aynı anda indirme',
+                               'desc': 'Herkese açık birçok Pinterest Pin’ini aynı anda indirin: fotoğraf, karusel '
+                                       'veya video, 33 bağlantıya kadar, tek ZIP.',
+                               'h1': 'Birçok Pinterest Pin’ini aynı anda indirme',
+                               'lead': 'Bu site herkese açık Pinterest Pin’lerini tek işte kaydeder: bir görsel, '
+                                       'bir karuselin slaytları veya bir video; 33 bağlantıya kadar ve tek ZIP. '
+                                       'Pano veya profil bağlantısı tüm Pin’leri indirmez. Flickr veya Imgur aynı '
+                                       'listede olabilir.',
+                               'crumb': 'Pinterest',
+                               'tool': True,
+                               'howto': [('Her Pin bağlantısını kopyalayın',
+                                          'Herkese açık Pin’i açın ve adresini kopyalayın; pano veya profil '
+                                          'bağlantısını değil.'),
+                                         ('33 bağlantıya kadar ekleyin',
+                                          'Pinterest indiricisine veya ana sayfaya yapıştırın. Diğer ağlar da '
+                                          'olabilir.'),
+                                         ('Tek ZIP indirin',
+                                          'Otomatik’te bırakın. İndir’e dokunun ve tarayıcı ZIP’i kaydedene kadar '
+                                          'sekmeyi açık tutun.')],
+                               'sections': [['Herkese açık Pin’i kopyalama',
+                                             'Pin’i açın ve o sayfanın bağlantısını kopyalayın. Pano, profil veya '
+                                             'arama taranmaz: istediğiniz her Pin’i kopyalayın; ücretsiz sürümde '
+                                             '33’e kadar. Pinterest Pin’i görmek için oturum açmanızı istiyorsa bu '
+                                             'site de açmaz.'],
+                                            ['Tek işte birçok Pin',
+                                             '<a href="/pinterest-downloader/">Pinterest indiricisini</a> veya <a '
+                                             'href="/">ana sayfayı</a> açın, listeyi yapıştırın ve bir kez İndir’e '
+                                             'dokunun. Otomatik’te bırakırsanız fotoğraf Pin’i görsel, karusel '
+                                             'slayt başına bir dosya ve video Pin’i MP4 olarak kaydedilir.'],
+                                            ['Sınırlar ve haklar',
+                                             'Sitenin sınırları geçerlidir. Herkese açık bir Pin yine yaratıcısına '
+                                             'aittir: “herkese açık” yeniden yayımlama izni değildir. Yalnızca '
+                                             'kaydetme hakkınız olanı indirin. Ayrıca bakın: <a '
+                                             'href="/terms/">koşullar</a>.'],
+                                            ['Telefonda ve bilgisayarda',
+                                             'Uygulamada Pin’i açın ve Paylaş’ı kullanın ya da bağlantıyı '
+                                             'kopyalayın. Bilgisayarda pinterest.com adres çubuğunu kopyalayın. '
+                                             'ZIP kaydedilene kadar sekmeyi açık tutun.'],
+                                            ['Gerçekçi bir karışık iş',
+                                             'Örneğin: on iki fotoğraf Pin’i, birkaç video Pin’i, üç Flickr '
+                                             'fotoğrafı ve iki Imgur görseli. Otomatik her dosyayı kendi türünde, '
+                                             'tek ZIP’te bırakır.'],
+                                            ['Neler beklememelisiniz',
+                                             'Bu site oturum açmaz, tek bağlantıyla bütün bir panoyu indirmez ve '
+                                             'size zaten sahip olmadığınız kullanım hakları vermez.'],
+                                            ['Bir satır başarısız olursa ve ZIP’te ne var',
+                                             'Bir Pin çoğu zaman gizli olduğu, silindiği veya bağlantı bir Pin '
+                                             'yerine panoya gittiği için atlanır. Panoyu Pin başına bir bağlantıya '
+                                             'bölün. failures.txt çalışmayanları listeler. ZIP herkese açık '
+                                             'Pin’lerin dosyalarını içerir, tüm panoyu değil.',
+                                             'Ayrıca bakın: <a href="/pinterest-downloader/">Pinterest '
+                                             'indirici</a>, <a href="/pinterest-video-downloader/">Pinterest '
+                                             'videoları</a>, <a href="/troubleshooting/">indirme hataları</a>.']],
+                               'faq': [('Tek bağlantıyla bütün bir panoyu indirebilir miyim?',
+                                        'Hayır. Her herkese açık Pin’in bağlantısını ekleyin; ücretsiz sürümde '
+                                        '33’e kadar.'),
+                                       ('Video Pin’leri destekleniyor mu?',
+                                        'Evet. Otomatik’te bırakırsanız MP4, Ses seçerseniz MP3 olarak '
+                                        'kaydedilir.'),
+                                       ('Flickr veya Imgur bağlantılarını karıştırabilir miyim?',
+                                        'Evet. Fotoğrafların görsel, videoların MP4 kalması için Otomatik’te '
+                                        'bırakın.'),
+                                       ('Bir Pin neden atlandı?',
+                                        'Gizli veya silinmiş olabilir ya da bağlantı bir panoya gitmiş olabilir. O '
+                                        'satırı ve failures.txt’yi okuyun.')]},
+        '/how-to/reddit/': {'title': 'Birçok Reddit videosunu aynı anda indirme',
+                            'desc': 'Herkese açık birçok Reddit videosunu, görselini ve galerisini oturum açmadan '
+                                    'aynı anda indirin; 33 bağlantıya kadar, tek ZIP.',
+                            'h1': 'Birçok Reddit videosunu aynı anda indirme',
+                            'lead': 'Bu site herkese açık Reddit videolarını, görsellerini ve galerilerini oturum '
+                                    'açmadan tek işte kaydeder: 33 bağlantıya kadar ve tek ZIP. Yalnızca metin '
+                                    'gönderilerinin dosyası yoktur. YouTube veya Imgur aynı listede olabilir.',
+                            'crumb': 'Reddit',
+                            'tool': True,
+                            'howto': [('Her herkese açık gönderiyi kopyalayın',
+                                       'Herkese açık gönderiyi açın ve reddit.com adresini (veya Reddit’in '
+                                       'gösterdiği kısa bağlantıyı) kopyalayın.'),
+                                      ('Listeyi oluşturun',
+                                       'Reddit indiricisine veya ana sayfaya 33 bağlantıya kadar yapıştırın. Diğer '
+                                       'ağlar da olabilir.'),
+                                      ('Tek ZIP indirin',
+                                       'Otomatik’te bırakın. İndir’e dokunun ve tarayıcı ZIP’i kaydedene kadar '
+                                       'sekmeyi açık tutun.')],
+                            'sections': [['Herkese açık gönderiyi kopyalama',
+                                          'Gönderiyi açın ve bağlantıyı kopyalayın. reddit.com adresleri ve, '
+                                          'herkese açık bir gönderiyi gösteriyorsa, v.redd.it video bağlantıları '
+                                          'geçerlidir. Bir subreddit veya ana sayfa dosya değildir: istediğiniz '
+                                          'her gönderiyi kopyalayın. Reddit hesabı gerekmez.'],
+                                         ['Videolar, galeriler ve tek liste',
+                                          '<a href="/reddit-downloader/">Reddit indiricisini</a> veya <a '
+                                          'href="/">ana sayfayı</a> açın, 33 bağlantıya kadar yapıştırın ve bir '
+                                          'kez İndir’e dokunun. Otomatik’te bırakırsanız video MP4, görsel '
+                                          'fotoğraf ve galeri öğe başına bir dosya olarak kaydedilir. Yalnızca '
+                                          'metin gönderisi dosya üretmez ve o satır failures.txt’ye düşer.'],
+                                         ['Sınırlar ve hatalar',
+                                          'Sitenin sınırları geçerlidir. Bir satır çoğu zaman gönderi gizli bir '
+                                          'subreddit’ten geldiği, silindiği, yalnızca metin olduğu veya Reddit '
+                                          'oturum açma istediği için başarısız olur. Bunu gizli pencerede kontrol '
+                                          'edin. İşin geri kalanı tamamlanır.'],
+                                         ['Telefonda ve bilgisayarda',
+                                          'Uygulamada Paylaş ve Bağlantıyı kopyala’yı kullanın. Bilgisayarda adres '
+                                          'çubuğunu kopyalayın. ZIP kaydedilene kadar sekmeyi açık tutun.'],
+                                         ['Gerçekçi bir karışık iş',
+                                          'Örneğin: on Reddit videosu, iki galeri, birkaç YouTube videosu ve üç '
+                                          'Imgur görseli. Otomatik her türü korur, tek ZIP’te.'],
+                                         ['Neler beklememelisiniz',
+                                          'Bu site Reddit’e oturum açmaz, bütün bir subreddit’i taramaz ve '
+                                          'yorumları kaydetmez. Yalnızca kaydetme hakkınız olanı indirin.'],
+                                         ['Bir satır başarısız olursa ve ZIP’te ne var',
+                                          'Yalnızca failures.txt’deki adresleri yeniden deneyin. ZIP herkese açık '
+                                          'videoları, görselleri ve galeri slaytlarını içerir; yorum zincirini '
+                                          'içermez.',
+                                          'Ayrıca bakın: <a href="/reddit-downloader/">Reddit indirici</a>, <a '
+                                          'href="/reddit-image-downloader/">Reddit görselleri</a>, <a '
+                                          'href="/troubleshooting/">indirme hataları</a>.']],
+                            'faq': [('Reddit hesabına ihtiyacım var mı?',
+                                     'Hayır. Yalnızca oturum açmadan açılan gönderiler kaydedilir.'),
+                                    ('Galeri gönderisi ne olur?',
+                                     'Herkese açık galerideki her görsel veya video ayrı bir dosya olarak '
+                                     'kaydedilir.'),
+                                    ('YouTube veya Imgur bağlantılarını karıştırabilir miyim?',
+                                     'Evet. Her dosya türünün doğru kalması için Otomatik’te bırakın, tek ZIP’te.'),
+                                    ('Gönderi yalnızca metinse?',
+                                     'O zaman kaydedilecek dosya yoktur. O satır failures.txt’ye düşer, geri '
+                                     'kalanı tamamlanır.')]},
+        '/how-to/vimeo/': {'title': 'Birçok Vimeo videosunu aynı anda indirme',
+                           'desc': 'Herkese açık birçok Vimeo videosunu aynı anda MP4 veya MP3 olarak indirin. 33 '
+                                   'bağlantıya kadar, karışık ağlar ve tek ZIP.',
+                           'h1': 'Birçok Vimeo videosunu aynı anda indirme',
+                           'lead': 'Bu site herkese açık Vimeo videolarını tek işte MP4 veya MP3 olarak kaydeder: '
+                                   '33 bağlantıya kadar ve tek ZIP. Gizli veya parola korumalı videolar atlanır, '
+                                   'çünkü site oturum açmaz. YouTube aynı listede olabilir.',
+                           'crumb': 'Vimeo',
+                           'tool': True,
+                           'howto': [('Her herkese açık Vimeo bağlantısını kopyalayın',
+                                      'Herkese açık videoyu açın ve vimeo.com adresini kopyalayın.'),
+                                     ('33 bağlantıya kadar ekleyin',
+                                      'Vimeo indiricisine veya ana sayfaya yapıştırın. Diğer ağlar da olabilir.'),
+                                     ('Tek ZIP indirin',
+                                      'Otomatik, MP4 veya MP3 seçin. İndir’e dokunun ve sekmeyi açık tutun.')],
+                           'sections': [['Herkese açık Vimeo bağlantısını kopyalama',
+                                         'Videoyu vimeo.com’da açın ve adres çubuğunu kopyalayın. Vimeo oturum '
+                                         'açma veya parola istiyorsa bu site videoyu açamaz. Bir kanal veya '
+                                         'showreel taranmaz: istediğiniz her videoyu kopyalayın.'],
+                                        ['Vimeo video listesi ve karışık listeler',
+                                         '<a href="/vimeo-downloader/">Vimeo indiricisini</a> veya <a href="/">ana '
+                                         'sayfayı</a> açın, 33 bağlantıya kadar yapıştırın ve bir kez İndir’e '
+                                         'dokunun. Otomatik veya Video (MP4) görüntüyü korur; Ses (MP3) yalnızca '
+                                         'sesi 192 kbps ile tutar. Aynı ZIP’e YouTube veya diğer ağları '
+                                         'ekleyebilirsiniz. Bu site bir Vimeo videosundan durağan kare dışa '
+                                         'aktarmaz.'],
+                                        ['Sınırlar',
+                                         'Sitenin sınırları geçerlidir: 33 veya 100 bağlantı, 720p veya 1080p, '
+                                         'yaklaşık 10 veya 60 dakika, giriş yapınca ayda 500. Kalite, Vimeo’nun '
+                                         'oturum açmadan sunduğu herkese açık dosyanınkidir. Premium bu sayfanın '
+                                         'göstermediği bir çözünürlüğü icat etmez.'],
+                                        ['Telefonda ve bilgisayarda',
+                                         'Herkese açık videonun bağlantısını kopyalayın ve buraya yapıştırın. '
+                                         'Uzantı gerekmez. Tarayıcı ZIP’i kaydedene kadar sekmeyi açık tutun.'],
+                                        ['Gerçekçi bir karışık iş',
+                                         'Örneğin: aynı klasörde altı herkese açık Vimeo videosu ve birkaç YouTube '
+                                         'bağlantısı. Otomatik ikisini de MP4 olarak tek ZIP’te kaydeder.'],
+                                        ['Neler beklememelisiniz',
+                                         'Bu site gizli veya parola korumalı videoları açmaz ve Vimeo’ya oturum '
+                                         'açmaz. Yalnızca kaydetme hakkınız olanı indirin.'],
+                                        ['Bir satır başarısız olursa ve ZIP’te ne var',
+                                         'Vimeo satırı çoğu zaman video gizli olduğu, parolası olduğu veya '
+                                         'kaldırıldığı için başarısız olur. failures.txt bu adresleri listeler. '
+                                         'ZIP herkese açık MP4 (veya MP3) dosyalarını içerir; yorumları ve kanal '
+                                         'sayfasını içermez.',
+                                         'Ayrıca bakın: <a href="/vimeo-downloader/">Vimeo indirici</a>, <a '
+                                         'href="/vimeo-to-mp3/">Vimeo’dan MP3’e</a>, <a '
+                                         'href="/troubleshooting/">indirme hataları</a>.']],
+                           'faq': [('Gizli veya parolalı bir Vimeo videosunu indirebilir miyim?',
+                                    'Hayır. Site oturum açmaz ve parola istemez.'),
+                                   ('YouTube bağlantılarını karıştırabilir miyim?',
+                                    'Evet. Karışık işler desteklenir ve yine tek bir ZIP üretir.'),
+                                   ('Durağan kare dışa aktarımı var mı?',
+                                    'Hayır. Site videoyu MP4 veya yalnızca sesi MP3 olarak kaydeder.'),
+                                   ('Hangi kaliteyi alırım?',
+                                    'Vimeo’nun oturum açmadan sunduğu herkese açık dosyanın kalitesini; ücretsiz '
+                                    'sürümde 720p’ye, Premium ile 1080p’ye kadar.')]},
+        '/how-to/dailymotion/': {'title': 'Birçok Dailymotion videosunu aynı anda indirme',
+                                 'desc': 'Herkese açık birçok Dailymotion videosunu aynı anda indirin. 33 '
+                                         'bağlantıya kadar ve tek ZIP. Oturum açmadan çoğu zaman 288p.',
+                                 'h1': 'Birçok Dailymotion videosunu aynı anda indirme',
+                                 'lead': 'Bu site herkese açık Dailymotion videolarını tek işte kaydeder: 33 '
+                                         'bağlantıya kadar ve tek ZIP. Oturum açmadan herkese açık dosya çoğu '
+                                         'zaman yalnızca 288p’dir. Premium bu kaynak kaliteyi yükseltmez. Bu '
+                                         'kliplerin yanında daha net dosyalar istiyorsanız YouTube aynı işte '
+                                         'olabilir.',
+                                 'crumb': 'Dailymotion',
+                                 'tool': True,
+                                 'howto': [('Her herkese açık bağlantıyı kopyalayın',
+                                            'Herkese açık videoyu açın ve dailymotion.com adresini veya kısa '
+                                            'dai.ly bağlantısını kopyalayın.'),
+                                           ('Listeyi oluşturun',
+                                            'Dailymotion indiricisine veya ana sayfaya 33 bağlantıya kadar '
+                                            'yapıştırın. Diğer ağlar da olabilir.'),
+                                           ('Tek ZIP indirin',
+                                            'İndir’e dokunun ve tarayıcı ZIP’i kaydedene kadar sekmeyi açık '
+                                            'tutun.')],
+                                 'sections': [['Herkese açık Dailymotion bağlantısını kopyalama',
+                                               'Videoyu açın ve adres çubuğunu kopyalayın. Kısa dai.ly '
+                                               'bağlantıları da herkese açık bir videoyu gösteriyorsa geçerlidir. '
+                                               'Dailymotion oturum açmanızı istiyorsa bu site de videoyu açamaz.'],
+                                              ['Kalite hakkında dürüst bir notla toplu indirme',
+                                               '<a href="/dailymotion-downloader/">Dailymotion indiricisini</a> '
+                                               'veya <a href="/">ana sayfayı</a> açın, listeyi yapıştırın ve bir '
+                                               'kez İndir’e dokunun. Dailymotion’a oturum açmadan herkese açık '
+                                               'dosya çoğu zaman yalnızca 288p’dir. Bu, bu ağın sınırıdır; eksik '
+                                               'bir Premium anahtarı değildir. Daha fazla netlik gerekiyorsa aynı '
+                                               'ZIP’e 720p veya 1080p YouTube ya da başka ağ bağlantıları ekleyin; '
+                                               'bu dosyalar Dailymotion klibini netleştirmez.'],
+                                              ['Sınırlar ve hatalar',
+                                               'Bağlantı sayısı ve süre için sitenin sınırları geçerlidir. Bir '
+                                               'satır çoğu zaman video kaldırıldığı, gizli olduğu veya Dailymotion '
+                                               'isteği yavaşlattığı için başarısız olur. Yalnızca o adresi yeniden '
+                                               'deneyin. Geri kalanı tamamlanır.'],
+                                              ['Telefonda ve bilgisayarda',
+                                               'Herkese açık bağlantıyı kopyalayın ve buraya yapıştırın. Uzantı '
+                                               'gerekmez. ZIP kaydedilene kadar sekmeyi açık tutun.'],
+                                              ['Gerçekçi bir karışık iş',
+                                               'Örneğin: 288p olarak kabul ettiğiniz beş Dailymotion klibi ve 720p '
+                                               'on YouTube videosu, tek ZIP’te; böylece her indirmeyi tek tek '
+                                               'tekrarlamazsınız.'],
+                                              ['Neler beklememelisiniz',
+                                               'Bu site Dailymotion’a oturum açmaz ve 288p bir dosyayı 720p veya '
+                                               '1080p’ye çevirmez. Premium, bu ağın herkese sunmadığı bir kaynak '
+                                               'kaliteyi icat etmez.'],
+                                              ['Dailymotion’ı ne zaman dışarıda bırakmalı',
+                                               'Net bir dosyaya ihtiyacınız varsa ve Dailymotion oturum açmadan '
+                                               'yalnızca 288p sunuyorsa, varsa aynı içeriğin başka bir herkese '
+                                               'açık kaynağını kullanın ya da bu çözünürlüğü kabul edin. İşte '
+                                               'ağları karıştırmak Dailymotion dosyasını değiştirmez; yalnızca '
+                                               'diğer bağlantıları aynı ZIP’e ekler.'],
+                                              ['Bir satır başarısız olursa ve ZIP’te ne var',
+                                               'failures.txt çalışmayan adresleri listeler. ZIP tamamlanan '
+                                               'satırların herkese açık MP4 dosyalarını (çoğu zaman 288p) içerir.',
+                                               'Ayrıca bakın: <a href="/dailymotion-downloader/">Dailymotion '
+                                               'indirici</a>, <a href="/limits/">sınırlar</a>, <a '
+                                               'href="/troubleshooting/">indirme hataları</a>.']],
+                                 'faq': [('Dosya neden 288p?',
+                                          'Dailymotion’a oturum açmadan herkese açık dosya çoğu zaman 288p’dir. '
+                                          'Bu, bu ağın sınırıdır.'),
+                                         ('Premium Dailymotion kalitesini düzeltir mi?',
+                                          'Hayır. Dailymotion herkese sunmuyorsa Premium daha net bir çözünürlük '
+                                          'icat etmez.'),
+                                         ('Daha fazla kalite için YouTube bağlantıları karıştırabilir miyim?',
+                                          'Evet, aynı ZIP’te. YouTube videoları 720p veya 1080p gelebilir; bu '
+                                          'Dailymotion dosyasını iyileştirmez.'),
+                                         ('Kısa dai.ly bağlantıları destekleniyor mu?',
+                                          'Evet, herkese açık bir videoyu gösteriyorlarsa.')]},
+        '/how-to/imgur/': {'title': 'Birçok Imgur görselini aynı anda indirme',
+                           'desc': 'Herkese açık birçok Imgur görselini ve albümünü aynı anda indirin: görsel '
+                                   'başına bir dosya, 33 bağlantıya kadar, tek ZIP.',
+                           'h1': 'Birçok Imgur görselini aynı anda indirme',
+                           'lead': 'Bu site herkese açık Imgur görsellerini tek işte kaydeder: 33 bağlantıya kadar '
+                                   've tek ZIP. Herkese açık bir albümde her görsel ayrı bir dosya olarak '
+                                   'kaydedilir. Imgur hesabı gerekmez. Flickr veya Reddit aynı listede olabilir.',
+                           'crumb': 'Imgur',
+                           'tool': True,
+                           'howto': [('Her herkese açık bağlantıyı kopyalayın',
+                                      'imgur.com’daki görselin veya herkese açık albümün adresini kopyalayın.'),
+                                     ('Listeyi oluşturun',
+                                      'Imgur indiricisine veya ana sayfaya 33 bağlantıya kadar yapıştırın. Diğer '
+                                      'ağlar da olabilir.'),
+                                     ('Tek ZIP indirin',
+                                      'Otomatik’te bırakın. İndir’e dokunun ve tarayıcı ZIP’i kaydedene kadar '
+                                      'sekmeyi açık tutun.')],
+                           'sections': [['Herkese açık Imgur bağlantısını kopyalama',
+                                         'Görseli veya herkese açık albümü açın ve adresi kopyalayın. Tek '
+                                         'görseller ve albümler geçerlidir. Bir albümde her herkese açık dosya '
+                                         '(görsel başına bir tane) kaydedilir; yeter ki işteki toplam dosya sayısı '
+                                         'sitenin sınırlarını aşmasın. Hesap gerekmez.'],
+                                        ['Tek işte birçok görsel',
+                                         '<a href="/imgur-downloader/">Imgur indiricisini</a> veya <a href="/">ana '
+                                         'sayfayı</a> açın, listeyi yapıştırın ve bir kez İndir’e dokunun. '
+                                         'Otomatik görselleri görsel olarak bırakır. Albüm video içeriyorsa '
+                                         'videolar MP4 olarak kaydedilir. Aynı ZIP’e Flickr, Reddit veya başka '
+                                         'fotoğraf sayfaları ekleyebilirsiniz.'],
+                                        ['Sınırlar ve sık hatalar',
+                                         'Sitenin sınırları geçerlidir. Imgur isteği yavaşlatırsa birkaç dakika '
+                                         'bekleyin ve yalnızca başarısız adresleri yeniden deneyin; geri kalanı '
+                                         'ilk ZIP’te olabilir. Gizli veya silinmiş bir albüm atlanır.'],
+                                        ['Telefonda ve bilgisayarda',
+                                         'Herkese açık sayfanın bağlantısını kopyalayın ve buraya yapıştırın. '
+                                         'Uzantı gerekmez. ZIP kaydedilene kadar sekmeyi açık tutun.'],
+                                        ['Gerçekçi bir karışık iş',
+                                         'Örneğin: üç Imgur albümü, birkaç tek görsel, Flickr fotoğrafları ve '
+                                         'Reddit galerileri. Otomatik her ağı kendi biçiminde, tek ZIP’te '
+                                         'bırakır.'],
+                                        ['Neler beklememelisiniz',
+                                         'Bu site Imgur’a oturum açmaz ve gizli albümleri açmaz. Herkese açık bir '
+                                         'görseli kaydetmek size onu yeniden yayımlama hakkı vermez. Yalnızca '
+                                         'kaydetme hakkınız olanı indirin.'],
+                                        ['Bir satır başarısız olursa ve ZIP’te ne var',
+                                         'failures.txt çalışmayan adresleri listeler. ZIP her herkese açık görsel '
+                                         'için (ve varsa her herkese açık video için) bir dosya içerir. Yorumlar '
+                                         've profil sayfası dahil değildir.',
+                                         'Ayrıca bakın: <a href="/imgur-downloader/">Imgur indirici</a>, <a '
+                                         'href="/troubleshooting/">indirme hataları</a>, <a '
+                                         'href="/limits/">sınırlar</a>.']],
+                           'faq': [('Albüm bağlantısı ne olur?',
+                                    'Albümdeki her herkese açık görsel ZIP içinde ayrı bir dosya olarak '
+                                    'kaydedilir.'),
+                                   ('Imgur hesabına ihtiyacım var mı?',
+                                    'Hayır. Yalnızca oturum açmadan açılan görseller ve albümler kaydedilir.'),
+                                   ('Imgur istekleri yavaşlatırsa ne yapmalıyım?',
+                                    'Birkaç dakika bekleyin ve yalnızca failures.txt’deki adresleri yeniden '
+                                    'deneyin.'),
+                                   ('Flickr veya Reddit karıştırabilir miyim?',
+                                    'Evet. Fotoğrafların görsel kalması için Otomatik’te bırakın, tek ZIP’te.')]},
+        '/how-to/flickr/': {'title': 'Birçok Flickr fotoğrafını aynı anda indirme',
+                            'desc': 'Herkese açık birçok Flickr fotoğrafını aynı anda indirin. 33 bağlantıya '
+                                    'kadar, karışık ağlar ve tek ZIP. Kısa flic.kr geçerli.',
+                            'h1': 'Birçok Flickr fotoğrafını aynı anda indirme',
+                            'lead': 'Bu site herkese açık Flickr fotoğraflarını tek işte kaydeder: 33 bağlantıya '
+                                    'kadar ve tek ZIP. Kısa flic.kr adresleri geçerlidir. Photostream veya albüm '
+                                    'bağlantısı tüm fotoğrafları indirmez. Kaydedilen boyut, Flickr’ın oturum '
+                                    'açmamış bir ziyaretçiye gösterdiği boyuttur.',
+                            'crumb': 'Flickr',
+                            'tool': True,
+                            'howto': [('Her herkese açık fotoğrafın bağlantısını kopyalayın',
+                                       'Herkese açık fotoğrafı açın ve flickr.com veya flic.kr adresini '
+                                       'kopyalayın; photostream’i veya albümü değil.'),
+                                      ('33 bağlantıya kadar ekleyin',
+                                       'Flickr indiricisine veya ana sayfaya yapıştırın. Diğer ağlar da olabilir.'),
+                                      ('Tek ZIP indirin',
+                                       'Otomatik’te bırakın. İndir’e dokunun ve tarayıcı ZIP’i kaydedene kadar '
+                                       'sekmeyi açık tutun.')],
+                            'sections': [['Herkese açık Flickr bağlantısını kopyalama',
+                                          'Fotoğraf sayfasını açın ve bağlantıyı kopyalayın. flickr.com adresleri '
+                                          've kısa flic.kr bağlantıları herkese açık bir fotoğrafı gösteriyorsa '
+                                          'geçerlidir. Photostream, albüm veya profil taranmaz: istediğiniz her '
+                                          'fotoğrafı kopyalayın; ücretsiz sürümde 33’e kadar.'],
+                                         ['Tek işte birçok fotoğraf',
+                                          '<a href="/flickr-downloader/">Flickr indiricisini</a> veya <a '
+                                          'href="/">ana sayfayı</a> açın, listeyi yapıştırın ve bir kez İndir’e '
+                                          'dokunun. Otomatik her herkese açık fotoğrafı görsel olarak kaydeder. '
+                                          'Boyut, Flickr’ın oturum açmamış ziyaretçiye sunduğu boyuttur; site '
+                                          'yalnızca oturum açınca görünen daha büyük bir dosya istemez. Imgur veya '
+                                          'Pinterest aynı ZIP’te olabilir.'],
+                                         ['Lisans ve sınırlar',
+                                          '“Herkese açık”, fotoğrafı yeniden yayımlayabileceğiniz anlamına gelmez. '
+                                          'Lisans Flickr sayfasındadır ve sorumluluk sizdedir. Sitenin sınırları '
+                                          'geçerlidir. Yalnızca kaydetme hakkınız olanı indirin ve Flickr’ın ve bu '
+                                          'sitenin koşullarını kontrol edin.'],
+                                         ['Telefonda ve bilgisayarda',
+                                          'Herkese açık fotoğrafın bağlantısını kopyalayın ve buraya yapıştırın. '
+                                          'Uzantı gerekmez. ZIP kaydedilene kadar sekmeyi açık tutun.'],
+                                         ['Gerçekçi bir karışık iş',
+                                          'Örneğin: on beş herkese açık Flickr fotoğrafı, birkaç Imgur görseli ve '
+                                          'üç Pinterest Pin’i. Otomatik her birini görsel olarak, tek ZIP’te '
+                                          'bırakır.'],
+                                         ['Neler beklememelisiniz',
+                                          'Bu site Flickr’a oturum açmaz, tek bağlantıyla bir photostream indirmez '
+                                          've size zaten sahip olmadığınız kullanım hakları vermez.'],
+                                         ['Bir satır başarısız olursa ve ZIP’te ne var',
+                                          'Bir fotoğraf çoğu zaman gizli veya kısıtlı olduğu ya da bağlantı bir '
+                                          'fotoğraf yerine albüme gittiği için atlanır. failures.txt bu adresleri '
+                                          'listeler. ZIP herkese açık görselleri içerir; albümü ve profil '
+                                          'sayfasını içermez.',
+                                          'Ayrıca bakın: <a href="/flickr-downloader/">Flickr indirici</a>, <a '
+                                          'href="/troubleshooting/">indirme hataları</a>, <a '
+                                          'href="/terms/">koşullar</a>.']],
+                            'faq': [('Tek bağlantıyla bütün bir albümü indirebilir miyim?',
+                                     'Hayır. Her herkese açık fotoğrafın bağlantısını ekleyin. Photostream veya '
+                                     'albüm taranmaz.'),
+                                    ('Kısa flic.kr bağlantıları geçerli mi?',
+                                     'Evet, herkese açık bir fotoğrafı gösteriyorlarsa.'),
+                                    ('Hangi boyut kaydedilir?',
+                                     'Flickr’ın oturum açmamış bir ziyaretçiye sunduğu boyut.'),
+                                    ('Fotoğrafı yeniden yayımlayabilir miyim?',
+                                     'Her zaman değil. Herkese açık olması haklara sahip olduğunuz anlamına '
+                                     'gelmez. Flickr’daki lisansı kontrol edin.')]},
+        '/how-to/wikimedia/': {'title': 'Birden çok Wikimedia dosyasını aynı anda indirme',
+                               'desc': 'Herkese açık birden çok Wikimedia dosyasının güncel sürümünü aynı anda '
+                                       'indirin: 33 bağlantıya kadar, tek ZIP. Eski sürüm yok.',
+                               'h1': 'Birden çok Wikimedia dosyasını aynı anda indirme',
+                               'lead': 'Bu site Wikimedia Commons’taki herkese açık dosyaların güncel sürümünü tek '
+                                       'işte kaydeder: 33 bağlantıya kadar ve tek ZIP. Yalnızca dosya sayfaları '
+                                       'kaydedilir; maddeler, kategoriler veya arşivler değil. Eski sürümler dahil '
+                                       'değildir. Lisanstan siz sorumlu kalırsınız.',
+                               'crumb': 'Wikimedia',
+                               'tool': True,
+                               'howto': [('Her dosya sayfasının bağlantısını kopyalayın',
+                                          'Wikimedia Commons’ta dosya sayfasını (File:…) açın; maddeyi veya '
+                                          '/archive/ adresini değil.'),
+                                         ('Listeyi oluşturun',
+                                          'Wikimedia indiricisine veya ana sayfaya 33 bağlantıya kadar yapıştırın. '
+                                          'Diğer ağlar da olabilir.'),
+                                         ('Tek ZIP indirin',
+                                          'İndir’e dokunun ve tarayıcı ZIP’i kaydedene kadar sekmeyi açık tutun.')],
+                               'sections': [['Wikimedia dosya bağlantısını kopyalama',
+                                             'Dosya sayfasını açın (URL genellikle File: veya Dosya: içerir) ve o '
+                                             'adresi kopyalayın. Bir Vikipedi maddesi, kategori veya /archive/ '
+                                             'bağlantısı kaydedilecek bir dosya değildir. Yalnızca güncel sürüm '
+                                             'kaydedilir; dosyanın eski sürümleri değil.'],
+                                            ['Tek işte birçok dosya',
+                                             '<a href="/wikimedia-downloader/">Wikimedia indiricisini</a> veya <a '
+                                             'href="/">ana sayfayı</a> açın, listeyi yapıştırın ve bir kez İndir’e '
+                                             'dokunun. Otomatik güncel dosyanın türünü korur: görsel, ses veya '
+                                             'video. Birkaç herkese açık kaynaktan dosya topluyorsanız aynı ZIP’e '
+                                             'Flickr veya Imgur ekleyebilirsiniz.'],
+                                            ['Lisans ve sorumluluk',
+                                             'Birçok Wikimedia dosyası özgür lisanslar altındadır, ancak '
+                                             'koşulların hepsi aynı değildir ve bazı dosyaların kısıtlamaları '
+                                             'vardır. Bu site lisansı sizin yerinize kontrol etmez. Dosyayı '
+                                             'kullanmadan önce dosya sayfasındaki koşulları okumak sizin '
+                                             'sorumluluğunuzdadır. Ayrıca bakın: <a href="/terms/">koşullar</a>.'],
+                                            ['Sınırlar',
+                                             'Sitenin sınırları geçerlidir: 33 veya 100 bağlantı, boyut ve süre, '
+                                             'giriş yapınca ayda 500. Bir satır çoğu zaman bağlantı dosya sayfası '
+                                             'yerine bir maddeye veya kategoriye gittiği için başarısız olur.'],
+                                            ['Telefonda ve bilgisayarda',
+                                             'Dosya sayfasının bağlantısını kopyalayın ve buraya yapıştırın. '
+                                             'Uzantı gerekmez. ZIP kaydedilene kadar sekmeyi açık tutun.'],
+                                            ['Gerçekçi bir karışık iş',
+                                             'Örneğin: on güncel Wikimedia dosyası, birkaç Flickr fotoğrafı ve iki '
+                                             'Imgur görseli; lisansları kontrol etmeden önce toplamak için tek '
+                                             'ZIP’te.'],
+                                            ['Neler beklememelisiniz',
+                                             'Bu site Vikipedi maddelerini kaydetmez, kategorileri taramaz, eski '
+                                             'sürümleri vermez ve sizin lisans kontrolünüzün yerini tutmaz.'],
+                                            ['Bir satır başarısız olursa ve ZIP’te ne var',
+                                             'failures.txt çalışmayan adresleri listeler. ZIP yalnızca her herkese '
+                                             'açık dosyanın güncel sürümünü içerir; sürüm geçmişini içermez.',
+                                             'Ayrıca bakın: <a href="/wikimedia-downloader/">Wikimedia '
+                                             'indirici</a>, <a href="/troubleshooting/">indirme hataları</a>, <a '
+                                             'href="/limits/">sınırlar</a>.']],
+                               'faq': [('Eski sürümler kaydedilir mi?',
+                                        'Hayır. Yalnızca dosyanın güncel sürümü kaydedilir.'),
+                                       ('Bir Vikipedi maddesini veya kategoriyi indirebilir miyim?',
+                                        'Hayır. Madde, kategori veya arşiv bağlantısını değil, dosya sayfasının '
+                                        'bağlantısını kopyalayın.'),
+                                       ('Site lisansı benim için kontrol ediyor mu?',
+                                        'Hayır. Her dosya sayfasındaki koşulları okumak sizin '
+                                        'sorumluluğunuzdadır.'),
+                                       ('Flickr veya Imgur bağlantılarını karıştırabilir miyim?',
+                                        'Evet. Her dosya türünün doğru kalması için Otomatik’te bırakın, tek '
+                                        'ZIP’te.')]}}}
