@@ -4151,7 +4151,531 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                 'Tautan ke satu video dalam playlist hanya mengunduh video itu.'),
                                                ('Bagaimana dengan video berbatas usia?',
                                                 'Tidak dapat diunduh. Situs ini tidak masuk ke Google.')],
-                                       'tool': True}},
+                                       'tool': True},
+        '/mp3-downloader/': {'title': 'Pengunduh MP3: suara dari banyak video sekaligus',
+                             'desc': 'Ekstrak MP3 dari banyak video publik sekaligus. Campur YouTube, TikTok, '
+                                     'Instagram, dan lainnya, hingga 33 tautan, dalam satu ZIP.',
+                             'h1': 'Pengunduh MP3 untuk <span class="m">banyak tautan sekaligus</span>',
+                             'lead': 'Pilih Audio (MP3) dan tempel daftar video publik. Suaranya disimpan sebagai '
+                                     'MP3, hingga 33 tautan sekaligus, dalam satu ZIP. Anda dapat mencampur '
+                                     'YouTube, TikTok, Instagram, Facebook, X, Vimeo, dan Dailymotion dalam daftar '
+                                     'yang sama.',
+                             'crumb': 'Pengunduh MP3',
+                             'tool': True,
+                             'howto': [('Salin tautan video',
+                                        'Salin alamat video publik dari YouTube, TikTok, atau jaringan lain yang '
+                                        'didukung.'),
+                                       ('Pilih Audio (MP3)',
+                                        'Tambahkan setiap tautan, atau tempel daftar ke satu kolom. Atur format ke '
+                                        'Audio (MP3).'),
+                                       ('Unduh satu ZIP',
+                                        'Ketuk Unduh. Peramban menyimpan ZIP berisi MP3 yang berhasil.')],
+                             'sections': [['Audio massal, bukan satu konversi per kali',
+                                           'Situs “YouTube ke MP3” satu tautan membuat Anda mengulang langkah yang '
+                                           'sama untuk setiap alamat. Halaman ini adalah pengunduh MP3 massal: '
+                                           'Anda menambahkan banyak tautan publik, mengetuk Unduh sekali, dan '
+                                           'menerima satu ZIP berisi berkas MP3. Tautan tanpa suara, yang bersifat '
+                                           'pribadi, atau lebih panjang dari paket Anda masuk ke failures.txt; '
+                                           'sisanya selesai.',
+                                           'Kontrol formatnya sama seperti di beranda. Audio (MP3) meminta server '
+                                           'menyimpan suara dan membuang gambar. Ini berfungsi pada video publik '
+                                           'dari jaringan di atas. Ini tidak membuka audio berbayar, khusus '
+                                           'anggota, atau pribadi. Ini tidak mengunduh podcast atau toko musik '
+                                           'yang meminta masuk.'],
+                                          ['Kapan memakai Otomatis',
+                                           'Jika daftar mencampur video dan kiriman foto, biarkan Otomatis. '
+                                           'Otomatis menyimpan video sebagai MP4 (atau sebagai gambar, jika itu '
+                                           'foto). Mode MP3 melewati gambar diam, jadi foto Flickr atau Instagram '
+                                           'dalam pekerjaan MP3 tidak menghasilkan berkas gambar.',
+                                           'Lihat juga: <a href="/youtube-to-mp3/">YouTube ke MP3</a>, <a '
+                                           'href="/tiktok-to-mp3/">TikTok ke MP3</a>, <a '
+                                           'href="/limits/">batas</a>, <a href="/">pengunduh video massal</a>.']],
+                             'faq': [('Situs mana yang dapat saya gunakan untuk MP3?',
+                                      'Video publik dari YouTube, TikTok, Instagram, Facebook, X, Vimeo, '
+                                      'Dailymotion, dan jaringan lain yang dapat dibaca pengunduh ini. Campurkan '
+                                      'dalam satu daftar.'),
+                                     ('Kualitas MP3-nya berapa?', 'Server mengekstrak audio sebagai MP3 192 kbps.'),
+                                     ('Bisakah saya mengonversi 33 tautan YouTube sekaligus?',
+                                      'Ya, di halaman gratis. Premium memungkinkan 100 tautan sekaligus, dengan '
+                                      '500 tautan per bulan kalender untuk akun yang masuk.'),
+                                     ('Mengapa kiriman foto dilewati?',
+                                      'Audio (MP3) menyimpan suara dan melewati gambar diam. Gunakan Otomatis jika '
+                                      'daftar berisi foto.')]},
+        '/youtube-to-mp3/': {'title': 'YouTube ke MP3: ubah banyak video sekaligus',
+                             'desc': 'Ubah banyak video YouTube publik menjadi MP3 sekaligus. Tempel hingga 33 '
+                                     'tautan, atau campur TikTok dan lainnya, lalu simpan satu ZIP.',
+                             'h1': 'YouTube ke MP3 untuk <span class="m">seluruh daftar sekaligus</span>',
+                             'lead': 'Tempel daftar tautan YouTube atau Shorts publik, pilih Audio (MP3), dan '
+                                     'simpan satu ZIP berisi berkas suara. Anda juga dapat menambahkan video '
+                                     'TikTok atau Instagram publik dalam pekerjaan yang sama.',
+                             'crumb': 'YouTube ke MP3',
+                             'tool': True,
+                             'howto': [('Salin setiap tautan publik',
+                                        'Salin alamat watch, youtu.be, atau Shorts untuk setiap video publik.'),
+                                       ('Pilih Audio (MP3)',
+                                        'Tambahkan hingga 33 tautan, atau campur jaringan lain, dan atur format ke '
+                                        'Audio (MP3).'),
+                                       ('Unduh ZIP',
+                                        'Ketuk Unduh. Suara disimpan sebagai MP3 192 kbps dalam satu ZIP.')],
+                             'sections': [['Daftar tautan YouTube, satu ZIP berisi MP3',
+                                           'Salin setiap tautan watch atau Shorts (youtube.com/watch, youtu.be, '
+                                           'atau youtube.com/shorts). Ketuk Tambah tautan, atau tempel beberapa '
+                                           'alamat ke satu kolom — tautan itu terbagi menjadi baris. Atur format '
+                                           'ke Audio (MP3) dan ketuk Unduh. Gambar dibuang; suara disimpan sebagai '
+                                           'MP3 192 kbps.',
+                                           'Video khusus anggota, video pribadi, dan video batasan usia yang '
+                                           'meminta masuk ke Google tidak dapat dikonversi di sini. Situs ini '
+                                           'tidak pernah masuk ke YouTube. Video yang lebih panjang dari paket '
+                                           'Anda ditolak hanya di baris itu.'],
+                                          ['Bukan hanya YouTube',
+                                           'Berbeda dari konverter khusus YouTube, pengunduh ini dapat memasukkan '
+                                           'tautan TikTok, Instagram, atau Vimeo ke pekerjaan MP3 yang sama. '
+                                           'Itulah desain massal dan multi-jaringan: satu daftar, satu ZIP. Jika '
+                                           'Anda juga ingin gambar atau berkas MP4, gunakan <a '
+                                           'href="/youtube-downloader/">pengunduh video YouTube</a> dengan '
+                                           'Otomatis atau Video (MP4).',
+                                           'Lihat juga: <a href="/mp3-downloader/">pengunduh MP3</a>, <a '
+                                           'href="/how-to/youtube/">panduan massal YouTube</a>, <a '
+                                           'href="/troubleshooting/">kesalahan unduhan</a>.']],
+                             'faq': [('Kualitas MP3-nya berapa?', '192 kbps, dari jalur suara publik video itu.'),
+                                     ('Apakah tautan playlist mengonversi setiap video?',
+                                      'Tidak. Jika tautannya adalah video dalam playlist, hanya video itu yang '
+                                      'dikonversi. Salin setiap video yang Anda inginkan, hingga 33 di halaman '
+                                      'gratis.'),
+                                     ('Bisakah saya mencampur TikTok atau Instagram dalam ZIP MP3 yang sama?',
+                                      'Ya. Tempel keduanya dan pilih Audio (MP3).'),
+                                     ('Mengapa satu video gagal?',
+                                      'Video itu mungkin pribadi, khusus anggota, dibatasi usia, atau lebih '
+                                      'panjang dari paket Anda. Baca baris itu dan failures.txt.')]},
+        '/tiktok-to-mp3/': {'title': 'TikTok ke MP3: suara dari banyak video sekaligus',
+                            'desc': 'Simpan suara banyak video TikTok publik sebagai MP3 sekaligus. Tempel hingga '
+                                    '33 tautan, atau campur jaringan lain, dalam satu ZIP.',
+                            'h1': 'TikTok ke MP3 untuk <span class="m">banyak video sekaligus</span>',
+                            'lead': 'Tempel tautan video TikTok publik, pilih Audio (MP3), dan simpan suaranya '
+                                    'pada 192 kbps dalam satu ZIP. Anda dapat mencampur YouTube atau jaringan lain '
+                                    'dalam pekerjaan yang sama. Ini bukan halaman khusus TikTok.',
+                            'crumb': 'TikTok ke MP3',
+                            'tool': True,
+                            'howto': [('Salin setiap video publik',
+                                       'Di aplikasi, ketuk Bagikan lalu Salin tautan. Tautan singkat vm.tiktok.com '
+                                       'juga berlaku.'),
+                                      ('Pilih Audio (MP3)',
+                                       'Tempel hingga 33 tautan di pengunduh atau di beranda dan atur format ke '
+                                       'Audio (MP3).'),
+                                      ('Unduh ZIP',
+                                       'Ketuk Unduh dan biarkan tab terbuka sampai peramban menyimpan ZIP.')],
+                            'sections': [['Banyak tautan TikTok, satu ZIP berisi MP3',
+                                          'Buka pengonversi TikTok ke MP3 atau <a href="/">beranda</a>, tempel '
+                                          'hingga 33 tautan, dan pilih Audio (MP3). Suara disimpan pada 192 kbps. '
+                                          'Tayangan slide foto dilewati dalam mode ini; untuk itu, gunakan '
+                                          'Otomatis di <a href="/tiktok-photo-downloader/">pengunduh foto '
+                                          'TikTok</a>.',
+                                          'Halaman khusus TikTok akan membuat Anda mengulang langkah yang sama '
+                                          'untuk setiap alamat. Di sini tugasnya adalah daftar, dan baris yang '
+                                          'gagal tidak membatalkan sisanya. Stories TikTok tidak didukung, karena '
+                                          'situs ini tidak masuk.'],
+                                         ['Mencampur jaringan dan batas',
+                                          'Anda dapat menambahkan YouTube, Instagram, atau jaringan lain ke ZIP '
+                                          'MP3 yang sama. Di halaman gratis: 33 tautan dan sekitar 10 menit per '
+                                          'video. Premium (US$28 per bulan atau US$120 per tahun) memungkinkan 100 '
+                                          'tautan, sekitar 60 menit, dan 500 tautan per bulan kalender dengan akun '
+                                          'yang masuk.',
+                                          'Lihat juga: <a href="/tiktok-downloader/">pengunduh video TikTok</a>, '
+                                          '<a href="/mp3-downloader/">pengunduh MP3</a>, <a '
+                                          'href="/how-to/tiktok/">panduan massal TikTok</a>, <a '
+                                          'href="/compare-downloaders/">perbedaan dari alat satu tautan</a>.']],
+                            'faq': [('Apakah ini halaman khusus TikTok?',
+                                     'Tidak. TikTok adalah salah satu dari dua belas jaringan, dan Anda dapat '
+                                     'mencampurnya dalam satu pekerjaan MP3.'),
+                                    ('Kualitas MP3-nya berapa?', '192 kbps, dari jalur publik video itu.'),
+                                    ('Bisakah saya mencampur tautan YouTube?',
+                                     'Ya. Tempel keduanya dan pilih Audio (MP3); Anda menerima satu ZIP.'),
+                                    ('Bagaimana dengan tayangan slide foto?',
+                                     'Mode MP3 melewati gambar diam. Gunakan Otomatis di halaman foto TikTok.')]},
+        '/vimeo-to-mp3/': {'title': 'Vimeo ke MP3: suara dari banyak video sekaligus',
+                           'desc': 'Ubah video Vimeo publik menjadi MP3 192 kbps. Tempel hingga 33 tautan dan '
+                                   'simpan suaranya dalam satu ZIP.',
+                           'h1': 'Vimeo ke MP3 untuk <span class="m">daftar video publik</span>',
+                           'lead': 'Tempel tautan Vimeo publik, pilih Audio (MP3), dan simpan suaranya pada 192 '
+                                   'kbps dalam satu ZIP. Video pribadi atau dilindungi kata sandi dilewati, karena '
+                                   'situs ini tidak masuk. YouTube boleh ada dalam daftar yang sama.',
+                           'crumb': 'Vimeo ke MP3',
+                           'tool': True,
+                           'howto': [('Salin setiap tautan Vimeo publik',
+                                      'Buka video publik dan salin alamat vimeo.com.'),
+                                     ('Pilih Audio (MP3)',
+                                      'Tempel hingga 33 tautan dan atur format ke Audio (MP3). Jaringan lain boleh '
+                                      'disertakan.'),
+                                     ('Unduh ZIP', 'Ketuk Unduh. Setiap video publik menjadi MP3 192 kbps.')],
+                           'sections': [['Hanya suara, dari video Vimeo publik',
+                                         'Halaman ini mengekstrak jalur suara video Vimeo publik dan menyimpannya '
+                                         'sebagai MP3 192 kbps. Halaman ini tidak mengekspor gambar diam. Otomatis '
+                                         'atau Video (MP4) di <a href="/vimeo-downloader/">pengunduh Vimeo</a> '
+                                         'mempertahankan gambar jika Anda membutuhkannya.',
+                                         'Kotaknya adalah alat massal yang sama. Anda dapat mencampur tautan Vimeo '
+                                         'dengan YouTube atau jaringan lain dalam pekerjaan MP3, hingga 33 di '
+                                         'halaman gratis. Situs ini tidak masuk ke Vimeo, jadi video pribadi atau '
+                                         'dilindungi kata sandi tidak dapat disimpan.'],
+                                        ['Batas dan kesalahan',
+                                         'Video yang lebih panjang dari paket Anda (sekitar 10 menit di halaman '
+                                         'gratis, sekitar 60 dengan Premium) ditolak hanya di baris itu. Jika '
+                                         'Vimeo meminta masuk atau kata sandi, baris itu menampilkan alasan dan '
+                                         'masuk ke failures.txt; sisa pekerjaan tetap berjalan. Simpan ZIP-nya; '
+                                         'salinan di server dihapus setelah sekitar satu jam.',
+                                         'Lihat juga: <a href="/vimeo-downloader/">video Vimeo</a>, <a '
+                                         'href="/mp3-downloader/">pengunduh MP3</a>, <a '
+                                         'href="/how-to/vimeo/">panduan massal Vimeo</a>.']],
+                           'faq': [('Kualitas MP3-nya berapa?', '192 kbps, dari jalur publik video itu.'),
+                                   ('Bisakah saya mengonversi video pribadi atau berkatasandi?',
+                                    'Tidak. Tidak ada mode video pribadi dan tidak ada masuk ke Vimeo.'),
+                                   ('Apakah ada ekspor gambar diam?',
+                                    'Tidak. Halaman ini hanya menyimpan suara sebagai MP3. Gunakan Otomatis atau '
+                                    'MP4 jika Anda ingin videonya.'),
+                                   ('Bisakah saya mencampur YouTube dalam ZIP MP3 yang sama?',
+                                    'Ya. Tempel keduanya dan pilih Audio (MP3).')]},
+        '/instagram-to-mp3/': {'title': 'Instagram ke MP3: suara dari Reel dan video',
+                               'desc': 'Simpan suara Reel dan video Instagram publik sebagai MP3 192 kbps. Tempel '
+                                       'hingga 33 tautan dan unduh satu ZIP.',
+                               'h1': 'Instagram ke MP3 untuk <span class="m">Reel dan video publik</span>',
+                               'lead': 'Tempel Reel atau kiriman video publik, pilih Audio (MP3), dan simpan '
+                                       'suaranya pada 192 kbps dalam satu ZIP. Foto dilewati dalam mode ini. Situs '
+                                       'ini tidak masuk, jadi tidak mengonversi Stories atau Sorotan.',
+                               'crumb': 'Instagram ke MP3',
+                               'tool': True,
+                               'howto': [('Salin setiap Reel atau video publik',
+                                          'Di aplikasi, ketuk pesawat kertas atau tiga titik, lalu pilih Salin '
+                                          'tautan.'),
+                                         ('Pilih Audio (MP3)',
+                                          'Tempel hingga 33 tautan dan atur format ke Audio (MP3). Foto akan '
+                                          'dilewati.'),
+                                         ('Unduh ZIP', 'Ketuk Unduh. Setiap video publik menjadi MP3 192 kbps.')],
+                               'sections': [['Suara dari Reel dan kiriman video publik',
+                                             'Audio (MP3) mengekstrak jalur Reel atau video publik dan '
+                                             'menyimpannya pada 192 kbps. Foto dan slide diam dalam karousel '
+                                             'dilewati. Jika daftar juga berisi foto, gunakan Otomatis di <a '
+                                             'href="/instagram-downloader/">pengunduh Instagram</a> atau di '
+                                             'halaman <a href="/instagram-photo-downloader/">foto</a>.',
+                                             'Anda dapat mencampur Reel dengan video YouTube atau TikTok dalam '
+                                             'pekerjaan MP3 yang sama, hingga 33 di halaman gratis. Situs ini '
+                                             'tidak masuk ke Instagram. Stories, Sorotan, dan akun pribadi tidak '
+                                             'dikonversi.'],
+                                            ['Batas dan kesalahan',
+                                             'Jika Instagram membatasi permintaan, baris itu menampilkan alasan; '
+                                             'tunggu beberapa menit dan coba lagi hanya tautan yang gagal. Video '
+                                             'yang lebih panjang dari paket Anda ditolak di baris itu. Sisa '
+                                             'pekerjaan tetap berjalan. Simpan ZIP-nya; salinan di server dihapus '
+                                             'setelah sekitar satu jam.',
+                                             'Lihat juga: <a href="/instagram-reels-downloader/">Reel</a>, <a '
+                                             'href="/mp3-downloader/">pengunduh MP3</a>, <a '
+                                             'href="/how-to/instagram/">panduan massal Instagram</a>.']],
+                               'faq': [('Kualitas MP3-nya berapa?',
+                                        '192 kbps, dari jalur publik Reel atau video itu.'),
+                                       ('Bisakah saya mengonversi Stories atau Sorotan?',
+                                        'Tidak. Situs ini tidak masuk ke Instagram, jadi keduanya dilewati.'),
+                                       ('Bagaimana dengan foto atau karousel?',
+                                        'Mode MP3 melewati gambar diam. Gunakan Otomatis untuk menyimpan '
+                                        'slidenya.'),
+                                       ('Bisakah saya mencampur YouTube dalam ZIP yang sama?',
+                                        'Ya. Tempel keduanya dan pilih Audio (MP3).')]},
+        '/facebook-to-mp3/': {'title': 'Facebook ke MP3: suara dari video publik',
+                              'desc': 'Simpan suara video Facebook publik sebagai MP3 192 kbps. Tempel hingga 33 '
+                                      'tautan dan unduh satu ZIP. Tanpa masuk.',
+                              'h1': 'Facebook ke MP3 untuk <span class="m">video publik</span>',
+                              'lead': 'Tempel video Facebook publik, pilih Audio (MP3), dan simpan suaranya pada '
+                                      '192 kbps dalam satu ZIP. Situs ini tidak masuk, jadi video hanya untuk '
+                                      'teman atau dari grup tertutup dilewati. YouTube boleh ada dalam daftar yang '
+                                      'sama.',
+                              'crumb': 'Facebook ke MP3',
+                              'tool': True,
+                              'howto': [('Salin setiap video publik',
+                                         'Gunakan Bagikan pada video yang dapat dibuka siapa pun, lalu Salin '
+                                         'tautan (facebook.com atau fb.watch).'),
+                                        ('Pilih Audio (MP3)',
+                                         'Tempel hingga 33 tautan, dicampur dengan jaringan lain jika Anda mau, '
+                                         'dan atur ke MP3.'),
+                                        ('Unduh ZIP',
+                                         'Setiap video publik menjadi MP3 192 kbps dalam satu arsip.')],
+                              'sections': [['Suara dari video Facebook publik',
+                                            'Audio (MP3) mengekstrak jalur video Facebook publik dan menyimpannya '
+                                            'pada 192 kbps. Kiriman foto dilewati; untuk itu, gunakan Otomatis di '
+                                            '<a href="/facebook-photo-downloader/">pengunduh foto Facebook</a>.',
+                                            'Kotaknya adalah alat yang sama dengan <a '
+                                            'href="/facebook-downloader/">pengunduh Facebook</a>. Anda dapat '
+                                            'mencampur tautan video Facebook dengan YouTube atau jaringan lain '
+                                            'dalam pekerjaan MP3, hingga 33 di halaman gratis. Situs ini tidak '
+                                            'pernah masuk ke Facebook, jadi video hanya untuk teman, dari grup '
+                                            'pribadi, dan kiriman yang hanya muncul setelah masuk tidak dapat '
+                                            'disimpan.'],
+                                           ['Batas dan kesalahan',
+                                            'Facebook sering menolak kunjungan dari alamat pusat data. Ketika itu '
+                                            'terjadi, baris menampilkan alasan, alamat masuk ke failures.txt, dan '
+                                            'sisa pekerjaan tetap berjalan. Halaman gratis membatasi setiap video '
+                                            'sekitar 10 menit. Premium memungkinkan sekitar 60 menit. Simpan '
+                                            'ZIP-nya; salinan di server dihapus setelah sekitar satu jam.',
+                                            'Lihat juga: <a href="/facebook-downloader/">video Facebook</a>, <a '
+                                            'href="/facebook-photo-downloader/">foto Facebook</a>, <a '
+                                            'href="/mp3-downloader/">pengunduh MP3</a>, <a '
+                                            'href="/how-to/facebook/">panduan massal Facebook</a>.']],
+                              'faq': [('Kualitas MP3-nya berapa?', '192 kbps, dari jalur suara publik video itu.'),
+                                      ('Bisakah saya mengonversi video Facebook pribadi?',
+                                       'Tidak. Tidak ada mode video pribadi dan tidak ada masuk ke Facebook.'),
+                                      ('Bagaimana dengan kiriman foto?',
+                                       'Mode MP3 melewati gambar. Gunakan Otomatis di halaman foto Facebook.'),
+                                      ('Bisakah saya mencampur Facebook dan YouTube dalam ZIP MP3?',
+                                       'Ya. Tempel keduanya dan pilih Audio (MP3).')]},
+        '/facebook-photo-downloader/': {'title': 'Mengunduh foto Facebook, publik dan massal',
+                                        'desc': 'Unduh kiriman foto Facebook publik secara massal. Tempel hingga '
+                                                '33 tautan dan simpan gambarnya dalam satu ZIP, tanpa masuk.',
+                                        'h1': 'Pengunduh foto Facebook untuk <span class="m">gambar publik</span>',
+                                        'lead': 'Tempel kiriman foto Facebook publik dan simpan gambarnya dalam '
+                                                'satu ZIP, hingga 33 tautan. Anda dapat mencampurnya dengan video '
+                                                'atau jaringan lain. Situs ini tidak masuk.',
+                                        'crumb': 'Foto Facebook',
+                                        'tool': True,
+                                        'howto': [('Salin setiap kiriman foto publik',
+                                                   'Buka foto publik dan salin tautannya (Bagikan dan Salin '
+                                                   'tautan, atau bilah alamat: facebook.com).'),
+                                                  ('Tambahkan hingga 33 tautan',
+                                                   'Tempel di pengunduh atau di beranda. Jaringan lain boleh '
+                                                   'disertakan. Biarkan Otomatis.'),
+                                                  ('Unduh ZIP',
+                                                   'Ketuk Unduh. Setiap foto publik disimpan sebagai gambar dalam '
+                                                   'satu ZIP.')],
+                                        'sections': [['Kiriman foto publik, satu ZIP',
+                                                      'Halaman ini menyimpan kiriman foto Facebook publik sebagai '
+                                                      'gambar. Biarkan Otomatis agar foto tetap foto. Jika '
+                                                      'tautannya adalah video, Otomatis menyimpannya sebagai MP4; '
+                                                      'mode Audio (MP3) melewati gambar, jadi jangan gunakan mode '
+                                                      'itu untuk pekerjaan foto.',
+                                                      'Kotaknya adalah alat massal yang sama dengan <a '
+                                                      'href="/facebook-downloader/">pengunduh Facebook</a>. Anda '
+                                                      'dapat mencampur foto Facebook dengan Instagram, Flickr, '
+                                                      'atau jaringan lain, hingga 33 di halaman gratis.'],
+                                                     ['Cara menyalin tautan',
+                                                      'Buka kiriman publik dan salin alamatnya. Di aplikasi, '
+                                                      'gunakan Bagikan dan Salin tautan. Periksa tautan di jendela '
+                                                      'pribadi: jika Facebook meminta masuk, situs ini juga tidak '
+                                                      'dapat membukanya. Kiriman hanya untuk teman atau di grup '
+                                                      'tertutup dilewati.'],
+                                                     ['Yang tidak dilakukan halaman ini',
+                                                      'Halaman ini tidak masuk ke Facebook. Halaman ini tidak '
+                                                      'membuka seluruh album atau profil dari satu tautan: salin '
+                                                      'setiap kiriman yang Anda inginkan. Halaman ini tidak '
+                                                      'menyerahkan salinan SD dan HD dari satu video; dari video '
+                                                      'publik, hanya satu berkas yang disimpan, yang terbaik, '
+                                                      'dalam HD jika ada.',
+                                                      'Lihat juga: <a href="/facebook-downloader/">video '
+                                                      'Facebook</a>, <a href="/facebook-to-mp3/">Facebook ke '
+                                                      'MP3</a>, <a href="/how-to/facebook/">panduan massal '
+                                                      'Facebook</a>.']],
+                                        'faq': [('Apakah saya perlu akun Facebook?',
+                                                 'Tidak. Hanya foto yang terbuka tanpa masuk yang disimpan.'),
+                                                ('Bisakah saya mengunduh seluruh album dengan satu tautan?',
+                                                 'Tidak. Tambahkan tautan setiap kiriman publik, hingga 33 di '
+                                                 'halaman gratis.'),
+                                                ('Bisakah saya mencampur video atau Instagram dalam ZIP yang sama?',
+                                                 'Ya. Biarkan Otomatis agar foto tetap gambar dan video tetap '
+                                                 'MP4.'),
+                                                ('Mengapa satu foto dilewati?',
+                                                 'Foto itu mungkin hanya untuk teman, ada di grup tertutup, atau '
+                                                 'meminta masuk. Baca baris itu dan failures.txt.')]},
+        '/reddit-image-downloader/': {'title': 'Mengunduh gambar Reddit dan galeri',
+                                      'desc': 'Unduh gambar Reddit publik dan slide galeri secara massal. Tempel '
+                                              'hingga 33 tautan kiriman dan simpan gambarnya dalam satu ZIP.',
+                                      'h1': 'Pengunduh gambar Reddit untuk <span class="m">kiriman dan '
+                                            'galeri</span>',
+                                      'lead': 'Simpan gambar Reddit publik dan setiap item galeri dalam satu ZIP, '
+                                              'hingga 33 tautan, tanpa masuk. Kiriman hanya teks tidak punya '
+                                              'berkas. YouTube atau Imgur boleh ada dalam daftar yang sama.',
+                                      'crumb': 'Gambar Reddit',
+                                      'tool': True,
+                                      'howto': [('Salin setiap kiriman publik',
+                                                 'Buka kiriman dan salin alamat reddit.com (atau tautan singkat '
+                                                 'yang ditampilkan Reddit).'),
+                                                ('Tempel hingga 33 tautan',
+                                                 'Anda dapat mencampur galeri, foto satuan, dan jaringan lain. '
+                                                 'Biarkan Otomatis.'),
+                                                ('Unduh ZIP',
+                                                 'Setiap gambar publik dan setiap slide galeri disimpan sebagai '
+                                                 'berkas sendiri.')],
+                                      'sections': [['Gambar dan galeri, bukan kiriman teks',
+                                                    'Halaman ini menyimpan gambar dari kiriman Reddit publik. '
+                                                    'Galeri disimpan sebagai satu berkas per item, berurutan, jika '
+                                                    'Anda membiarkan Otomatis. Kiriman hanya teks tidak '
+                                                    'menghasilkan berkas, dan baris itu masuk ke failures.txt; '
+                                                    'sisa pekerjaan selesai.',
+                                                    'Kotaknya adalah alat yang sama dengan <a '
+                                                    'href="/reddit-downloader/">pengunduh Reddit</a>. Anda dapat '
+                                                    'mencampur gambar Reddit dengan Imgur, Flickr, atau video '
+                                                    'YouTube, hingga 33 di halaman gratis. Akun Reddit tidak '
+                                                    'diperlukan.'],
+                                                   ['Yang tidak dilakukan halaman ini',
+                                                    'Halaman ini tidak masuk ke Reddit. Halaman ini tidak '
+                                                    'menelusuri seluruh subreddit dan tidak menyimpan komentar. '
+                                                    'Jika kiriman bersifat pribadi, telah dihapus, atau Reddit '
+                                                    'meminta masuk, baris itu menampilkan alasan.',
+                                                    'Lihat juga: <a href="/reddit-downloader/">video Reddit</a>, '
+                                                    '<a href="/how-to/reddit/">panduan massal Reddit</a>, <a '
+                                                    'href="/troubleshooting/">kesalahan unduhan</a>.']],
+                                      'faq': [('Apakah saya perlu akun Reddit?',
+                                               'Tidak. Hanya kiriman yang terbuka tanpa masuk yang disimpan.'),
+                                              ('Bagaimana dengan galeri?',
+                                               'Setiap gambar atau video dalam galeri publik disimpan sebagai '
+                                               'berkas sendiri, berurutan.'),
+                                              ('Bagaimana jika kirimannya hanya teks?',
+                                               'Maka tidak ada berkas untuk disimpan. Baris itu masuk ke '
+                                               'failures.txt; sisanya selesai.'),
+                                              ('Bisakah saya mencampur Imgur atau YouTube?',
+                                               'Ya. Biarkan Otomatis agar setiap jenis berkas tetap benar, dalam '
+                                               'satu ZIP.')]},
+        '/pinterest-video-downloader/': {'title': 'Mengunduh video Pinterest: Pin video publik',
+                                         'desc': 'Unduh Pin video Pinterest publik secara massal. Tempel hingga 33 '
+                                                 'tautan Pin dan simpan videonya sebagai MP4 dalam satu ZIP.',
+                                         'h1': 'Pengunduh video Pinterest untuk <span class="m">Pin video '
+                                               'publik</span>',
+                                         'lead': 'Tempel Pin video Pinterest publik dan simpan sebagai MP4 dalam '
+                                                 'satu ZIP, hingga 33 tautan. Tautan papan atau profil tidak '
+                                                 'mengunduh semua Pin. YouTube atau jaringan lain boleh '
+                                                 'disertakan.',
+                                         'crumb': 'Video Pinterest',
+                                         'tool': True,
+                                         'howto': [('Salin tautan setiap Pin video',
+                                                    'Buka Pin publik dan salin alamatnya, bukan tautan papan atau '
+                                                    'profil.'),
+                                                   ('Tambahkan hingga 33 tautan',
+                                                    'Tempel di pengunduh. Jaringan lain boleh disertakan. Biarkan '
+                                                    'Otomatis atau Video (MP4).'),
+                                                   ('Unduh ZIP',
+                                                    'Setiap Pin video publik disimpan sebagai MP4 dalam satu '
+                                                    'ZIP.')],
+                                         'sections': [['Pin video, bukan seluruh papan',
+                                                       'Halaman ini menyimpan Pin video publik sebagai MP4. '
+                                                       'Biarkan Otomatis atau pilih Video (MP4). Jika Anda memilih '
+                                                       'Audio (MP3), hanya suaranya yang disimpan pada 192 kbps. '
+                                                       'Papan, profil, atau pencarian tidak ditelusuri: salin '
+                                                       'setiap Pin yang Anda inginkan, hingga 33 di halaman '
+                                                       'gratis.',
+                                                       'Kotaknya adalah alat yang sama dengan <a '
+                                                       'href="/pinterest-downloader/">pengunduh Pinterest</a>. '
+                                                       'Anda dapat mencampur Pin video dengan Pin foto, Flickr, '
+                                                       'atau YouTube dalam ZIP yang sama.'],
+                                                      ['Yang tidak dilakukan halaman ini',
+                                                       'Halaman ini tidak masuk ke Pinterest. Jika Pinterest '
+                                                       'meminta masuk untuk melihat Pin, situs ini juga tidak '
+                                                       'membukanya. “Publik” bukan izin untuk menerbitkan ulang. '
+                                                       'Unduh hanya apa yang boleh Anda simpan.',
+                                                       'Lihat juga: <a href="/pinterest-downloader/">pengunduh '
+                                                       'Pinterest</a>, <a href="/how-to/pinterest/">panduan massal '
+                                                       'Pinterest</a>, <a href="/terms/">ketentuan</a>.']],
+                                         'faq': [('Bisakah saya mengunduh seluruh papan dengan satu tautan?',
+                                                  'Tidak. Tambahkan tautan setiap Pin publik, hingga 33 di halaman '
+                                                  'gratis.'),
+                                                 ('Apakah Pin foto juga berlaku?',
+                                                  'Ya, jika Anda membiarkan Otomatis. Halaman ini ditujukan untuk '
+                                                  'Pin video; foto disimpan sebagai gambar.'),
+                                                 ('Bisakah saya hanya menyimpan suara Pin video?',
+                                                  'Ya. Pilih Audio (MP3); suara disimpan pada 192 kbps.'),
+                                                 ('Mengapa satu Pin dilewati?',
+                                                  'Pin itu mungkin pribadi, telah dihapus, atau tautannya mengarah '
+                                                  'ke papan. Baca baris itu dan failures.txt.')]},
+        '/twitter-photo-downloader/': {'title': 'Mengunduh foto X (Twitter) dari kiriman publik',
+                                       'desc': 'Unduh gambar dari kiriman X (Twitter) publik secara massal. Tempel '
+                                               'hingga 33 tautan dan simpan fotonya dalam satu ZIP.',
+                                       'h1': 'Pengunduh foto X untuk <span class="m">kiriman publik</span>',
+                                       'lead': 'Simpan gambar dari kiriman X (Twitter) publik dalam satu ZIP, '
+                                               'hingga 33 tautan. Jika satu kiriman punya beberapa gambar, '
+                                               'masing-masing disimpan sebagai berkas sendiri. Alamat x.com dan '
+                                               'twitter.com berlaku. Situs ini tidak masuk.',
+                                       'crumb': 'Foto X',
+                                       'tool': True,
+                                       'howto': [('Salin setiap kiriman publik',
+                                                  'Di aplikasi, ketuk Bagikan lalu Salin tautan, atau salin alamat '
+                                                  'x.com atau twitter.com.'),
+                                                 ('Tempel hingga 33 tautan',
+                                                  'Anda dapat mencampur foto, video, dan jaringan lain. Biarkan '
+                                                  'Otomatis.'),
+                                                 ('Unduh ZIP',
+                                                  'Setiap gambar publik disimpan sebagai berkas sendiri dalam satu '
+                                                  'ZIP.')],
+                                       'sections': [['Gambar dari kiriman publik',
+                                                     'Halaman ini menyimpan gambar dari kiriman X publik. Jika '
+                                                     'satu kiriman punya beberapa foto, masing-masing menjadi '
+                                                     'berkas, berurutan, jika Anda membiarkan Otomatis. Video '
+                                                     'dalam kiriman yang sama disimpan sebagai MP4. Mode Audio '
+                                                     '(MP3) melewati gambar diam.',
+                                                     'Kotaknya adalah alat yang sama dengan <a '
+                                                     'href="/twitter-downloader/">pengunduh X</a>. Alamat x.com '
+                                                     'dan twitter.com berlaku. Anda dapat mencampur kiriman X '
+                                                     'dengan Instagram atau Reddit, hingga 33 di halaman gratis. '
+                                                     'Utas atau profil tidak ditelusuri seluruhnya: salin setiap '
+                                                     'kiriman yang Anda inginkan.'],
+                                                    ['Yang tidak dilakukan halaman ini',
+                                                     'Halaman ini tidak masuk. Halaman ini tidak membuka akun '
+                                                     'terlindungi. Halaman ini tidak mengunduh profil atau seluruh '
+                                                     'utas dari satu tautan. Jika peramban tanpa akun tidak dapat '
+                                                     'membuka kiriman, pengunduh ini juga tidak dapat membukanya.',
+                                                     'Lihat juga: <a href="/twitter-downloader/">video X</a>, <a '
+                                                     'href="/how-to/x/">panduan massal X</a>, <a '
+                                                     'href="/troubleshooting/">kesalahan unduhan</a>.']],
+                                       'faq': [('Apakah tautan x.com dan twitter.com berlaku?',
+                                                'Ya. Keduanya mengarah ke kiriman publik yang sama dan diterima.'),
+                                               ('Bagaimana jika satu kiriman punya beberapa gambar?',
+                                                'Setiap gambar publik disimpan sebagai berkas sendiri di dalam '
+                                                'ZIP.'),
+                                               ('Bisakah saya mengunduh dari akun terlindungi?',
+                                                'Tidak. Situs ini tidak masuk, jadi hanya kiriman yang terbuka '
+                                                'tanpa akun yang disimpan.'),
+                                               ('Bisakah saya mencampur Instagram atau Reddit?',
+                                                'Ya. Biarkan Otomatis agar foto tetap gambar, dalam satu ZIP.')]},
+        '/tiktok-photo-downloader/': {'title': 'Mengunduh foto TikTok: tayangan slide publik',
+                                      'desc': 'Unduh tayangan slide foto TikTok publik secara massal. Tempel '
+                                              'hingga 33 tautan dan simpan setiap gambar dalam satu ZIP.',
+                                      'h1': 'Pengunduh foto TikTok untuk <span class="m">tayangan slide '
+                                            'publik</span>',
+                                      'lead': 'Simpan setiap gambar dalam kiriman foto TikTok publik. Tempel '
+                                              'hingga 33 tautan dan terima slidenya dalam satu ZIP, sendiri atau '
+                                              'dicampur dengan video.',
+                                      'crumb': 'Foto TikTok',
+                                      'tool': True,
+                                      'howto': [('Salin setiap kiriman foto',
+                                                 'Ketuk Bagikan lalu Salin tautan. Tautan singkat vm.tiktok.com '
+                                                 'juga berlaku.'),
+                                                ('Tempel hingga 33 tautan',
+                                                 'Kiriman foto dapat berbagi pekerjaan dengan video TikTok atau '
+                                                 'jaringan lain.'),
+                                                ('Unduh ZIP',
+                                                 'Biarkan Otomatis agar setiap slide publik tetap disimpan sebagai '
+                                                 'gambar.')],
+                                      'sections': [['Kiriman foto, slide demi slide',
+                                                    'Beberapa kiriman TikTok publik adalah tayangan slide foto, '
+                                                    'bukan video. Halaman ini menyimpan setiap gambar sebagai '
+                                                    'berkas sendiri, sesuai urutan tayangan, ketika TikTok '
+                                                    'menampilkan kiriman tanpa masuk. Biarkan Otomatis. Audio '
+                                                    '(MP3) melewati gambar diam, jadi itu bukan format yang tepat '
+                                                    'untuk kiriman foto.',
+                                                    'Kotaknya adalah alat massal yang sama dengan <a '
+                                                    'href="/tiktok-downloader/">pengunduh TikTok</a>. Anda dapat '
+                                                    'mencampur kiriman foto dengan video TikTok biasa, atau dengan '
+                                                    'Instagram dan YouTube, hingga 33 di halaman gratis. Tautan '
+                                                    'singkat vm.tiktok.com berlaku seperti alamat lengkap.'],
+                                                   ['Yang tidak dilakukan halaman ini',
+                                                    'Halaman ini tidak masuk ke TikTok. Kiriman pribadi dan yang '
+                                                    'dihapus dilewati. Halaman ini tidak mengunduh seluruh profil. '
+                                                    'Jika TikTok menyembunyikan tayangan slide sampai Anda masuk, '
+                                                    'baris itu menampilkan alasan dan masuk ke failures.txt; baris '
+                                                    'lain tetap selesai.',
+                                                    'Lihat juga: <a href="/tiktok-downloader/">video TikTok</a>, '
+                                                    '<a href="/tiktok-to-mp3/">TikTok ke MP3</a>, <a '
+                                                    'href="/how-to/tiktok/">panduan massal TikTok</a>.']],
+                                      'faq': [('Apakah slide disimpan secara terpisah?',
+                                               'Ya. Setiap slide publik menjadi berkas sendiri, berurutan.'),
+                                              ('Bisakah saya mencampur kiriman foto dengan video TikTok?',
+                                               'Ya. Biarkan Otomatis agar gambar tetap foto dan video tetap MP4.'),
+                                              ('Apakah tautan singkat vm.tiktok.com berlaku?',
+                                               'Ya. Tautan singkat dan tautan lengkap keduanya diterima.'),
+                                              ('Bisakah saya memakai Audio (MP3) pada kiriman foto?',
+                                               'Tidak. Mode MP3 melewati gambar diam. Gunakan Otomatis untuk '
+                                               'tayangan slide foto.')]}},
  'tr': {'/instagram-reels-downloader/': {'title': 'Instagram Reels indirme: birden fazla birden',
                                          'desc': 'Herkese açık Instagram Reels videolarını toplu indirin. En fazla '
                                                  '33 bağlantı yapıştırın ve her Reel’i MP4 olarak bir ZIP’te '
@@ -4381,7 +4905,537 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                 'Listedeki bir video bağlantısı yalnızca o videoyu indirir.'),
                                                ('Yaş sınırlı videolar ne olur?',
                                                 'İndirilemez. Bu site Google’da oturum açmaz.')],
-                                       'tool': True}},
+                                       'tool': True},
+        '/mp3-downloader/': {'title': 'MP3 indirici: birçok videonun sesi bir kerede',
+                             'desc': 'Birçok herkese açık videodan aynı anda MP3 çıkarın. YouTube, TikTok, '
+                                     'Instagram ve daha fazlasını, 33 bağlantıya kadar, tek ZIP’te karıştırın.',
+                             'h1': 'MP3 indirici, <span class="m">birçok bağlantı için bir kerede</span>',
+                             'lead': 'Ses (MP3) seçin ve herkese açık video listesini yapıştırın. Ses MP3 olarak '
+                                     'kaydedilir, 33 bağlantıya kadar, tek ZIP’te. Aynı listede YouTube, TikTok, '
+                                     'Instagram, Facebook, X, Vimeo ve Dailymotion karıştırabilirsiniz.',
+                             'crumb': 'MP3 indirici',
+                             'tool': True,
+                             'howto': [('Video bağlantılarını kopyalayın',
+                                        'YouTube, TikTok veya başka desteklenen bir ağdaki herkese açık video '
+                                        'adreslerini kopyalayın.'),
+                                       ('Ses (MP3) seçin',
+                                        'Her bağlantıyı ekleyin veya bir listeyi tek alana yapıştırın. Biçimi Ses '
+                                        '(MP3) olarak ayarlayın.'),
+                                       ('Bir ZIP indirin',
+                                        'İndir’e dokunun. Tarayıcı çalışan MP3’lerin olduğu bir ZIP kaydeder.')],
+                             'sections': [['Toplu ses, tek tek dönüştürme değil',
+                                           'Tek bağlantılık “YouTube’dan MP3’e” siteleri her adres için aynı '
+                                           'adımları tekrarlatır. Bu sayfa toplu bir MP3 indiricisidir: birçok '
+                                           'herkese açık bağlantı ekler, bir kez İndir’e dokunur ve bir ZIP dolusu '
+                                           'MP3 alırsınız. Sesi olmayan, gizli veya planınızdan uzun bir bağlantı '
+                                           'failures.txt’ye yazılır; geri kalanı tamamlanır.',
+                                           'Biçim denetimi ana sayfadakiyle aynıdır. Ses (MP3), sunucuya sesi '
+                                           'tutmasını ve görüntüyü bırakmasını söyler. Yukarıdaki ağların herkese '
+                                           'açık videolarında çalışır. Ücretli, üyelere özel veya gizli sesi '
+                                           'açmaz. Oturum açılması gereken podcast’leri veya müzik mağazalarını '
+                                           'indirmez.'],
+                                          ['Ne zaman Otomatik kullanmalısınız',
+                                           'Liste videoları ve fotoğraf gönderilerini karıştırıyorsa Otomatik’te '
+                                           'bırakın. Otomatik videoları MP4 (fotoğrafları görsel) olarak kaydeder. '
+                                           'MP3 kipi durağan görselleri atlar, bu yüzden MP3 işindeki bir Flickr '
+                                           'veya Instagram fotoğrafı görsel dosyası üretmez.',
+                                           'Ayrıca bakın: <a href="/youtube-to-mp3/">YouTube’dan MP3’e</a>, <a '
+                                           'href="/tiktok-to-mp3/">TikTok’tan MP3’e</a>, <a '
+                                           'href="/limits/">sınırlar</a>, <a href="/">toplu video indirici</a>.']],
+                             'faq': [('MP3 için hangi siteleri kullanabilirim?',
+                                      'YouTube, TikTok, Instagram, Facebook, X, Vimeo, Dailymotion ve bu '
+                                      'indiricinin okuyabildiği diğer ağlardaki herkese açık videolar. Bunları tek '
+                                      'listede karıştırın.'),
+                                     ('MP3 kalitesi nedir?', 'Sunucu sesi 192 kbps MP3 olarak çıkarır.'),
+                                     ('33 YouTube bağlantısını bir kerede dönüştürebilir miyim?',
+                                      'Evet, ücretsiz sayfada. Premium bir kerede 100 bağlantıya izin verir; giriş '
+                                      'yapmış hesap için takvim ayı başına 500 bağlantı vardır.'),
+                                     ('Bir fotoğraf gönderisi neden atlandı?',
+                                      'Ses (MP3) sesi tutar ve durağan görselleri atlar. Listede fotoğraf varsa '
+                                      'Otomatik’i kullanın.')]},
+        '/youtube-to-mp3/': {'title': 'YouTube’dan MP3’e: birçok videoyu bir kerede dönüştürme',
+                             'desc': 'Birçok herkese açık YouTube videosunu aynı anda MP3’e dönüştürün. 33 '
+                                     'bağlantıya kadar yapıştırın veya TikTok ve diğerlerini karıştırıp tek ZIP '
+                                     'kaydedin.',
+                             'h1': 'YouTube’dan MP3’e, <span class="m">tüm liste için bir kerede</span>',
+                             'lead': 'Herkese açık YouTube veya Shorts bağlantılarından oluşan bir liste '
+                                     'yapıştırın, Ses (MP3) seçin ve ses dosyalarından oluşan bir ZIP kaydedin. '
+                                     'Aynı işe herkese açık TikTok veya Instagram videoları da ekleyebilirsiniz.',
+                             'crumb': 'YouTube’dan MP3’e',
+                             'tool': True,
+                             'howto': [('Her herkese açık bağlantıyı kopyalayın',
+                                        'Her herkese açık video için bir watch, youtu.be veya Shorts adresi '
+                                        'kopyalayın.'),
+                                       ('Ses (MP3) seçin',
+                                        '33 bağlantıya kadar ekleyin veya diğer ağları karıştırın ve biçimi Ses '
+                                        '(MP3) yapın.'),
+                                       ('ZIP’i indirin',
+                                        'İndir’e dokunun. Ses 192 kbps MP3 olarak tek ZIP’te kaydedilir.')],
+                             'sections': [['YouTube bağlantı listesi, MP3’lerden oluşan bir ZIP',
+                                           'Her watch veya Shorts bağlantısını kopyalayın (youtube.com/watch, '
+                                           'youtu.be veya youtube.com/shorts). Bağlantı ekle’ye dokunun veya '
+                                           'birkaç adresi tek alana yapıştırın; satırlara ayrılırlar. Biçimi Ses '
+                                           '(MP3) yapıp İndir’e dokunun. Görüntü atılır; ses 192 kbps MP3 olarak '
+                                           'kaydedilir.',
+                                           'Üyelere özel videolar, gizli videolar ve Google oturumu isteyen yaş '
+                                           'sınırlı videolar burada dönüştürülemez. Site YouTube’a asla oturum '
+                                           'açmaz. Planınızdan uzun bir video yalnızca o satırda reddedilir.'],
+                                          ['Yalnızca YouTube değil',
+                                           'Yalnızca YouTube dönüştürücüsünden farklı olarak bu indirici aynı MP3 '
+                                           'işine TikTok, Instagram veya Vimeo bağlantıları ekleyebilir. Toplu ve '
+                                           'çok ağlı tasarım budur: bir liste, bir ZIP. Görselleri veya MP4 '
+                                           'dosyalarını da istiyorsanız <a href="/youtube-downloader/">YouTube '
+                                           'video indiricisini</a> Otomatik veya Video (MP4) ile kullanın.',
+                                           'Ayrıca bakın: <a href="/mp3-downloader/">MP3 indirici</a>, <a '
+                                           'href="/how-to/youtube/">YouTube toplu rehberi</a>, <a '
+                                           'href="/troubleshooting/">indirme hataları</a>.']],
+                             'faq': [('MP3 kalitesi nedir?', '192 kbps, videonun herkese açık ses izinden.'),
+                                     ('Oynatma listesi bağlantısı her videoyu dönüştürür mü?',
+                                      'Hayır. Bağlantı listedeki bir videoysa yalnızca o video dönüştürülür. '
+                                      'İstediğiniz her videoyu kopyalayın; ücretsiz sayfada 33’e kadar.'),
+                                     ('Aynı MP3 ZIP’inde TikTok veya Instagram karıştırabilir miyim?',
+                                      'Evet. İkisini yapıştırın ve Ses (MP3) seçin.'),
+                                     ('Bir video neden başarısız oldu?',
+                                      'Gizli, üyelere özel, yaş sınırlı veya planınızdan uzun olabilir. O satırı '
+                                      've failures.txt’yi okuyun.')]},
+        '/tiktok-to-mp3/': {'title': 'TikTok’tan MP3’e: birçok videonun sesi bir kerede',
+                            'desc': 'Birçok herkese açık TikTok videosunun sesini aynı anda MP3 olarak kaydedin. '
+                                    '33 bağlantıya kadar yapıştırın veya diğer ağları tek ZIP’te karıştırın.',
+                            'h1': 'TikTok’tan MP3’e, <span class="m">birçok video için bir kerede</span>',
+                            'lead': 'Herkese açık TikTok video bağlantılarını yapıştırın, Ses (MP3) seçin ve sesi '
+                                    '192 kbps ile bir ZIP’e kaydedin. Aynı işte YouTube veya diğer ağları '
+                                    'karıştırabilirsiniz. Bu yalnızca TikTok sayfası değildir.',
+                            'crumb': 'TikTok’tan MP3’e',
+                            'tool': True,
+                            'howto': [('Her herkese açık videoyu kopyalayın',
+                                       'Uygulamada Paylaş’a, ardından Bağlantıyı kopyala’ya dokunun. Kısa '
+                                       'vm.tiktok.com bağlantısı da geçerlidir.'),
+                                      ('Ses (MP3) seçin',
+                                       'İndiriciye veya ana sayfaya 33 bağlantıya kadar yapıştırın ve biçimi Ses '
+                                       '(MP3) yapın.'),
+                                      ('ZIP’i indirin',
+                                       'İndir’e dokunun ve tarayıcı ZIP’i kaydedene kadar sekmeyi açık tutun.')],
+                            'sections': [['Çok sayıda TikTok bağlantısı, MP3’lerden oluşan bir ZIP',
+                                          'TikTok’tan MP3’e dönüştürücüyü veya <a href="/">ana sayfayı</a> açın, '
+                                          '33 bağlantıya kadar yapıştırın ve Ses (MP3) seçin. Ses 192 kbps ile '
+                                          'kaydedilir. Fotoğraf slayt gösterileri bu kipte atlanır; bunlar için <a '
+                                          'href="/tiktok-photo-downloader/">TikTok fotoğraf indiricisinde</a> '
+                                          'Otomatik’i kullanın.',
+                                          'Yalnızca TikTok sayfası her adres için aynı adımı tekrarlatır. Burada '
+                                          'iş listedir ve başarısız bir satır geri kalanı durdurmaz. TikTok '
+                                          'Hikâyeleri desteklenmez, çünkü site oturum açmaz.'],
+                                         ['Ağları karıştırma ve sınırlar',
+                                          'Aynı MP3 ZIP’ine YouTube, Instagram veya diğer ağları ekleyebilirsiniz. '
+                                          'Ücretsiz sayfada: 33 bağlantı ve video başına yaklaşık 10 dakika. '
+                                          'Premium (ayda 28 $ veya yılda 120 $) 100 bağlantı, yaklaşık 60 dakika '
+                                          've giriş yapmış hesap için takvim ayı başına 500 bağlantıya izin verir.',
+                                          'Ayrıca bakın: <a href="/tiktok-downloader/">TikTok video indirici</a>, '
+                                          '<a href="/mp3-downloader/">MP3 indirici</a>, <a '
+                                          'href="/how-to/tiktok/">TikTok toplu rehberi</a>, <a '
+                                          'href="/compare-downloaders/">tek bağlantılık araçlardan farkı</a>.']],
+                            'faq': [('Bu yalnızca TikTok sayfası mı?',
+                                     'Hayır. TikTok on iki ağdan biridir ve bunları tek bir MP3 işinde '
+                                     'karıştırabilirsiniz.'),
+                                    ('MP3 kalitesi nedir?', '192 kbps, videonun herkese açık izinden.'),
+                                    ('YouTube bağlantılarını karıştırabilir miyim?',
+                                     'Evet. İkisini yapıştırın ve Ses (MP3) seçin; tek bir ZIP alırsınız.'),
+                                    ('Fotoğraf slayt gösterisi ne olur?',
+                                     'MP3 kipi durağan görselleri atlar. TikTok fotoğraf sayfasında Otomatik’i '
+                                     'kullanın.')]},
+        '/vimeo-to-mp3/': {'title': 'Vimeo’dan MP3’e: birçok videonun sesi bir kerede',
+                           'desc': 'Herkese açık Vimeo videolarını 192 kbps MP3’e dönüştürün. 33 bağlantıya kadar '
+                                   'yapıştırın ve sesi tek ZIP’te kaydedin.',
+                           'h1': 'Vimeo’dan MP3’e, <span class="m">herkese açık video listesi için</span>',
+                           'lead': 'Herkese açık Vimeo bağlantılarını yapıştırın, Ses (MP3) seçin ve sesi 192 kbps '
+                                   'ile bir ZIP’e kaydedin. Gizli veya parola korumalı videolar atlanır, çünkü '
+                                   'site oturum açmaz. YouTube aynı listede olabilir.',
+                           'crumb': 'Vimeo’dan MP3’e',
+                           'tool': True,
+                           'howto': [('Her herkese açık Vimeo bağlantısını kopyalayın',
+                                      'Herkese açık videoyu açın ve vimeo.com adresini kopyalayın.'),
+                                     ('Ses (MP3) seçin',
+                                      '33 bağlantıya kadar yapıştırın ve biçimi Ses (MP3) yapın. Diğer ağlar da '
+                                      'olabilir.'),
+                                     ('ZIP’i indirin',
+                                      'İndir’e dokunun. Her herkese açık video 192 kbps’lik bir MP3 olur.')],
+                           'sections': [['Yalnızca ses, herkese açık Vimeo videolarından',
+                                         'Bu sayfa herkese açık Vimeo videolarının ses izini çıkarır ve 192 kbps '
+                                         'MP3 olarak kaydeder. Durağan kare dışa aktarmaz. <a '
+                                         'href="/vimeo-downloader/">Vimeo indiricisinde</a> Otomatik veya Video '
+                                         '(MP4) görüntüyü korur, ihtiyacınız varsa.',
+                                         'Kutu aynı toplu araçtır. Vimeo bağlantılarını YouTube veya diğer ağlarla '
+                                         'bir MP3 işinde karıştırabilirsiniz; ücretsiz sayfada 33’e kadar. Site '
+                                         'Vimeo’ya oturum açmaz, bu yüzden gizli veya parola korumalı videolar '
+                                         'kaydedilemez.'],
+                                        ['Sınırlar ve hatalar',
+                                         'Planınızdan uzun bir video (ücretsiz sayfada yaklaşık 10 dakika, Premium '
+                                         'ile yaklaşık 60) yalnızca o satırda reddedilir. Vimeo oturum veya parola '
+                                         'isterse o satır nedeni gösterir ve failures.txt’ye yazılır; işin geri '
+                                         'kalanı devam eder. ZIP’i saklayın; sunucu kopyaları yaklaşık bir saat '
+                                         'sonra silinir.',
+                                         'Ayrıca bakın: <a href="/vimeo-downloader/">Vimeo videoları</a>, <a '
+                                         'href="/mp3-downloader/">MP3 indirici</a>, <a href="/how-to/vimeo/">Vimeo '
+                                         'toplu rehberi</a>.']],
+                           'faq': [('MP3 kalitesi nedir?', '192 kbps, videonun herkese açık izinden.'),
+                                   ('Gizli veya parolalı bir videoyu dönüştürebilir miyim?',
+                                    'Hayır. Özel video kipi ve Vimeo oturumu yoktur.'),
+                                   ('Durağan kare dışa aktarımı var mı?',
+                                    'Hayır. Bu sayfa yalnızca sesi MP3 olarak kaydeder. Videoyu istiyorsanız '
+                                    'Otomatik veya MP4 kullanın.'),
+                                   ('Aynı MP3 ZIP’inde YouTube karıştırabilir miyim?',
+                                    'Evet. İkisini yapıştırın ve Ses (MP3) seçin.')]},
+        '/instagram-to-mp3/': {'title': 'Instagram’dan MP3’e: Reels ve videoların sesi',
+                               'desc': 'Herkese açık Instagram Reels ve videolarının sesini 192 kbps MP3 olarak '
+                                       'kaydedin. 33 bağlantıya kadar yapıştırın ve bir ZIP indirin.',
+                               'h1': 'Instagram’dan MP3’e, <span class="m">herkese açık Reels ve videolar '
+                                     'için</span>',
+                               'lead': 'Herkese açık Reels veya video gönderilerini yapıştırın, Ses (MP3) seçin ve '
+                                       'sesi 192 kbps ile bir ZIP’e kaydedin. Bu kipte fotoğraflar atlanır. Site '
+                                       'oturum açmaz, bu yüzden Hikâyeleri veya Öne Çıkanları dönüştürmez.',
+                               'crumb': 'Instagram’dan MP3’e',
+                               'tool': True,
+                               'howto': [('Her herkese açık Reel veya videoyu kopyalayın',
+                                          'Uygulamada kâğıt uçağa veya üç noktaya dokunup Bağlantıyı kopyala’yı '
+                                          'seçin.'),
+                                         ('Ses (MP3) seçin',
+                                          '33 bağlantıya kadar yapıştırın ve biçimi Ses (MP3) yapın. Fotoğraflar '
+                                          'atlanır.'),
+                                         ('ZIP’i indirin',
+                                          'İndir’e dokunun. Her herkese açık video 192 kbps’lik bir MP3 olur.')],
+                               'sections': [['Herkese açık Reels ve video gönderilerinden ses',
+                                             'Ses (MP3), herkese açık bir Reel veya videonun izini çıkarır ve 192 '
+                                             'kbps ile kaydeder. Fotoğrafları ve bir karuselin durağan slaytlarını '
+                                             'atlar. Listede fotoğraf da varsa <a '
+                                             'href="/instagram-downloader/">Instagram indiricisinde</a> veya <a '
+                                             'href="/instagram-photo-downloader/">fotoğraf sayfasında</a> '
+                                             'Otomatik’i kullanın.',
+                                             'Reels’i YouTube veya TikTok videolarıyla aynı MP3 işinde '
+                                             'karıştırabilirsiniz; ücretsiz sayfada 33’e kadar. Site Instagram’a '
+                                             'oturum açmaz. Hikâyeler, Öne Çıkanlar ve gizli hesaplar '
+                                             'dönüştürülmez.'],
+                                            ['Sınırlar ve hatalar',
+                                             'Instagram istekleri sınırlarsa o satır nedeni gösterir; birkaç '
+                                             'dakika bekleyin ve yalnızca başarısız bağlantıları yeniden deneyin. '
+                                             'Planınızdan uzun bir video o satırda reddedilir. İşin geri kalanı '
+                                             'devam eder. ZIP’i saklayın; sunucu kopyaları yaklaşık bir saat sonra '
+                                             'silinir.',
+                                             'Ayrıca bakın: <a href="/instagram-reels-downloader/">Reels</a>, <a '
+                                             'href="/mp3-downloader/">MP3 indirici</a>, <a '
+                                             'href="/how-to/instagram/">Instagram toplu rehberi</a>.']],
+                               'faq': [('MP3 kalitesi nedir?',
+                                        '192 kbps, Reel’in veya videonun herkese açık izinden.'),
+                                       ('Hikâyeleri veya Öne Çıkanları dönüştürebilir miyim?',
+                                        'Hayır. Site Instagram’a oturum açmaz, bu yüzden atlanırlar.'),
+                                       ('Fotoğraf veya karusel ne olur?',
+                                        'MP3 kipi durağan görselleri atlar. Slaytları kaydetmek için Otomatik’i '
+                                        'kullanın.'),
+                                       ('Aynı ZIP’te YouTube karıştırabilir miyim?',
+                                        'Evet. İkisini yapıştırın ve Ses (MP3) seçin.')]},
+        '/facebook-to-mp3/': {'title': 'Facebook’tan MP3’e: herkese açık videoların sesi',
+                              'desc': 'Herkese açık Facebook videolarının sesini 192 kbps MP3 olarak kaydedin. 33 '
+                                      'bağlantıya kadar yapıştırın ve bir ZIP indirin. Oturum yok.',
+                              'h1': 'Facebook’tan MP3’e, <span class="m">herkese açık videolar için</span>',
+                              'lead': 'Herkese açık Facebook videolarını yapıştırın, Ses (MP3) seçin ve sesi 192 '
+                                      'kbps ile bir ZIP’e kaydedin. Site oturum açmaz, bu yüzden yalnızca '
+                                      'arkadaşlara açık veya kapalı gruptaki videolar atlanır. YouTube aynı '
+                                      'listede olabilir.',
+                              'crumb': 'Facebook’tan MP3’e',
+                              'tool': True,
+                              'howto': [('Her herkese açık videoyu kopyalayın',
+                                         'Herkesin açabileceği bir videoda Paylaş’ı, ardından Bağlantıyı '
+                                         'kopyala’yı kullanın (facebook.com veya fb.watch).'),
+                                        ('Ses (MP3) seçin',
+                                         'İsterseniz diğer ağlarla karıştırarak 33 bağlantıya kadar yapıştırın ve '
+                                         'MP3’ü ayarlayın.'),
+                                        ('ZIP’i indirin',
+                                         'Her herkese açık video, tek arşivde 192 kbps’lik bir MP3 olur.')],
+                              'sections': [['Herkese açık Facebook videolarından ses',
+                                            'Ses (MP3), herkese açık bir Facebook videosunun izini çıkarır ve 192 '
+                                            'kbps ile kaydeder. Fotoğraf gönderilerini atlar; bunlar için <a '
+                                            'href="/facebook-photo-downloader/">Facebook fotoğraf '
+                                            'indiricisinde</a> Otomatik’i kullanın.',
+                                            'Kutu, <a href="/facebook-downloader/">Facebook indiricisiyle</a> aynı '
+                                            'araçtır. Facebook video bağlantılarını YouTube veya diğer ağlarla bir '
+                                            'MP3 işinde karıştırabilirsiniz; ücretsiz sayfada 33’e kadar. Site '
+                                            'Facebook’a asla oturum açmaz, bu yüzden yalnızca arkadaşlara açık '
+                                            'videolar, özel gruplar ve yalnızca oturumdan sonra görünen gönderiler '
+                                            'kaydedilemez.'],
+                                           ['Sınırlar ve hatalar',
+                                            'Facebook veri merkezi adreslerinden gelen ziyaretleri sık sık '
+                                            'reddeder. Bu olduğunda satır nedeni gösterir, adres failures.txt’ye '
+                                            'yazılır ve işin geri kalanı devam eder. Ücretsiz sayfa her videoyu '
+                                            'yaklaşık 10 dakika ile sınırlar. Premium yaklaşık 60 dakikaya izin '
+                                            'verir. ZIP’i saklayın; sunucu kopyaları yaklaşık bir saat sonra '
+                                            'silinir.',
+                                            'Ayrıca bakın: <a href="/facebook-downloader/">Facebook videoları</a>, '
+                                            '<a href="/facebook-photo-downloader/">Facebook fotoğrafları</a>, <a '
+                                            'href="/mp3-downloader/">MP3 indirici</a>, <a '
+                                            'href="/how-to/facebook/">Facebook toplu rehberi</a>.']],
+                              'faq': [('MP3 kalitesi nedir?', '192 kbps, videonun herkese açık ses izinden.'),
+                                      ('Gizli bir Facebook videosunu dönüştürebilir miyim?',
+                                       'Hayır. Özel video kipi ve Facebook oturumu yoktur.'),
+                                      ('Fotoğraf gönderileri ne olur?',
+                                       'MP3 kipi görselleri atlar. Facebook fotoğraf sayfasında Otomatik’i '
+                                       'kullanın.'),
+                                      ('Bir MP3 ZIP’inde Facebook ve YouTube karıştırabilir miyim?',
+                                       'Evet. İkisini yapıştırın ve Ses (MP3) seçin.')]},
+        '/facebook-photo-downloader/': {'title': 'Facebook fotoğraflarını toplu ve herkese açık indirme',
+                                        'desc': 'Herkese açık Facebook fotoğraf gönderilerini toplu indirin. 33 '
+                                                'bağlantıya kadar yapıştırın ve görselleri bir ZIP’te, oturum '
+                                                'açmadan kaydedin.',
+                                        'h1': 'Facebook fotoğraf indirici, <span class="m">herkese açık görseller '
+                                              'için</span>',
+                                        'lead': 'Herkese açık Facebook fotoğraf gönderilerini yapıştırın ve '
+                                                'görselleri bir ZIP’te kaydedin, 33 bağlantıya kadar. Videolar '
+                                                'veya diğer ağlarla karıştırabilirsiniz. Site oturum açmaz.',
+                                        'crumb': 'Facebook fotoğrafları',
+                                        'tool': True,
+                                        'howto': [('Her herkese açık fotoğraf gönderisini kopyalayın',
+                                                   'Herkese açık fotoğrafı açın ve bağlantıyı kopyalayın (Paylaş '
+                                                   've Bağlantıyı kopyala, veya çubuk: facebook.com).'),
+                                                  ('33 bağlantıya kadar ekleyin',
+                                                   'İndiriciye veya ana sayfaya yapıştırın. Diğer ağlar da '
+                                                   'olabilir. Otomatik’te bırakın.'),
+                                                  ('ZIP’i indirin',
+                                                   'İndir’e dokunun. Her herkese açık fotoğraf bir ZIP içinde '
+                                                   'görsel olarak kaydedilir.')],
+                                        'sections': [['Herkese açık fotoğraf gönderileri, bir ZIP',
+                                                      'Bu sayfa herkese açık Facebook fotoğraf gönderilerini '
+                                                      'görsel olarak kaydeder. Fotoğrafların görsel kalması için '
+                                                      'Otomatik’te bırakın. Bağlantı bir videoyu gösteriyorsa '
+                                                      'Otomatik onu MP4 olarak kaydeder; Ses (MP3) kipi görselleri '
+                                                      'atlar, bu yüzden bir fotoğraf işinde kullanmayın.',
+                                                      'Kutu, <a href="/facebook-downloader/">Facebook '
+                                                      'indiricisiyle</a> aynı toplu araçtır. Facebook '
+                                                      'fotoğraflarını Instagram, Flickr veya diğer ağlarla '
+                                                      'karıştırabilirsiniz; ücretsiz sayfada 33’e kadar.'],
+                                                     ['Bağlantı nasıl kopyalanır',
+                                                      'Herkese açık gönderiyi açın ve adresi kopyalayın. '
+                                                      'Uygulamada Paylaş ve Bağlantıyı kopyala’yı kullanın. '
+                                                      'Bağlantıyı gizli pencerede kontrol edin: Facebook oturum '
+                                                      'isterse bu site de açamaz. Yalnızca arkadaşlara açık veya '
+                                                      'kapalı gruptaki gönderiler atlanır.'],
+                                                     ['Bu sayfanın yapmadıkları',
+                                                      'Facebook’a oturum açmaz. Tek bağlantıdan bütün bir albümü '
+                                                      'veya profili açmaz: istediğiniz her gönderiyi kopyalayın. '
+                                                      'Bir videonun SD ve HD kopyasını vermez; herkese açık bir '
+                                                      'videodan yalnızca bir dosya kaydedilir, en iyisi, varsa HD.',
+                                                      'Ayrıca bakın: <a href="/facebook-downloader/">Facebook '
+                                                      'videoları</a>, <a href="/facebook-to-mp3/">Facebook’tan '
+                                                      'MP3’e</a>, <a href="/how-to/facebook/">Facebook toplu '
+                                                      'rehberi</a>.']],
+                                        'faq': [('Facebook hesabı gerekir mi?',
+                                                 'Hayır. Yalnızca oturum açmadan açılan fotoğraflar kaydedilir.'),
+                                                ('Tek bağlantıyla bütün bir albümü indirebilir miyim?',
+                                                 'Hayır. Her herkese açık gönderinin bağlantısını ekleyin; '
+                                                 'ücretsiz sayfada 33’e kadar.'),
+                                                ('Aynı ZIP’te video veya Instagram karıştırabilir miyim?',
+                                                 'Evet. Fotoğrafların görsel, videoların MP4 kalması için '
+                                                 'Otomatik’te bırakın.'),
+                                                ('Bir fotoğraf neden atlandı?',
+                                                 'Yalnızca arkadaşlara açık olabilir, kapalı bir grupta olabilir '
+                                                 'veya oturum isteyebilir. O satırı ve failures.txt’yi okuyun.')]},
+        '/reddit-image-downloader/': {'title': 'Reddit görsellerini ve galerilerini indirme',
+                                      'desc': 'Herkese açık Reddit görsellerini ve galeri slaytlarını toplu '
+                                              'indirin. 33 gönderi bağlantısına kadar yapıştırın ve resimleri bir '
+                                              'ZIP’te kaydedin.',
+                                      'h1': 'Reddit görsel indirici, <span class="m">gönderiler ve galeriler '
+                                            'için</span>',
+                                      'lead': 'Herkese açık Reddit görsellerini ve bir galerinin her öğesini bir '
+                                              'ZIP’te kaydedin, 33 bağlantıya kadar, oturum açmadan. Yalnızca '
+                                              'metin gönderilerinin dosyası yoktur. YouTube veya Imgur aynı '
+                                              'listede olabilir.',
+                                      'crumb': 'Reddit görselleri',
+                                      'tool': True,
+                                      'howto': [('Her herkese açık gönderiyi kopyalayın',
+                                                 'Gönderiyi açın ve reddit.com adresini (veya Reddit’in gösterdiği '
+                                                 'kısa bağlantıyı) kopyalayın.'),
+                                                ('33 bağlantıya kadar yapıştırın',
+                                                 'Galerileri, tek fotoğrafları ve diğer ağları '
+                                                 'karıştırabilirsiniz. Otomatik’te bırakın.'),
+                                                ('ZIP’i indirin',
+                                                 'Her herkese açık görsel ve her galeri slaytı kendi dosyası '
+                                                 'olarak kaydedilir.')],
+                                      'sections': [['Görseller ve galeriler, metin gönderileri değil',
+                                                    'Bu sayfa herkese açık Reddit gönderilerindeki görselleri '
+                                                    'kaydeder. Otomatik’te bırakırsanız bir galeri öğe başına bir '
+                                                    'dosya olarak, sırayla kaydedilir. Yalnızca metin gönderisi '
+                                                    'dosya üretmez ve o satır failures.txt’ye düşer; işin geri '
+                                                    'kalanı tamamlanır.',
+                                                    'Kutu, <a href="/reddit-downloader/">Reddit indiricisiyle</a> '
+                                                    'aynı araçtır. Reddit görsellerini Imgur, Flickr veya YouTube '
+                                                    'videolarıyla karıştırabilirsiniz; ücretsiz sayfada 33’e '
+                                                    'kadar. Reddit hesabı gerekmez.'],
+                                                   ['Bu sayfanın yapmadıkları',
+                                                    'Reddit’e oturum açmaz. Bütün bir subreddit’i taramaz ve '
+                                                    'yorumları kaydetmez. Gönderi gizliyse, silindiyse veya Reddit '
+                                                    'oturum istiyorsa o satır nedeni gösterir.',
+                                                    'Ayrıca bakın: <a href="/reddit-downloader/">Reddit '
+                                                    'videoları</a>, <a href="/how-to/reddit/">Reddit toplu '
+                                                    'rehberi</a>, <a href="/troubleshooting/">indirme '
+                                                    'hataları</a>.']],
+                                      'faq': [('Reddit hesabı gerekir mi?',
+                                               'Hayır. Yalnızca oturum açmadan açılan gönderiler kaydedilir.'),
+                                              ('Galeri ne olur?',
+                                               'Herkese açık galerideki her görsel veya video, sırayla, kendi '
+                                               'dosyası olarak kaydedilir.'),
+                                              ('Gönderi yalnızca metinse?',
+                                               'O zaman kaydedilecek dosya yoktur. O satır failures.txt’ye düşer; '
+                                               'geri kalanı tamamlanır.'),
+                                              ('Imgur veya YouTube karıştırabilir miyim?',
+                                               'Evet. Her dosya türünün doğru kalması için Otomatik’te bırakın, '
+                                               'tek ZIP’te.')]},
+        '/pinterest-video-downloader/': {'title': 'Pinterest videolarını indirme: herkese açık video Pin’leri',
+                                         'desc': 'Herkese açık Pinterest video Pin’lerini toplu indirin. 33 Pin '
+                                                 'bağlantısına kadar yapıştırın ve videoları MP4 olarak tek ZIP’te '
+                                                 'kaydedin.',
+                                         'h1': 'Pinterest video indirici, <span class="m">herkese açık video '
+                                               'Pin’leri için</span>',
+                                         'lead': 'Herkese açık Pinterest video Pin’lerini yapıştırın ve MP4 olarak '
+                                                 'bir ZIP’te kaydedin, 33 bağlantıya kadar. Pano veya profil '
+                                                 'bağlantısı tüm Pin’leri indirmez. YouTube veya diğer ağlar da '
+                                                 'olabilir.',
+                                         'crumb': 'Pinterest videoları',
+                                         'tool': True,
+                                         'howto': [('Her video Pin’inin bağlantısını kopyalayın',
+                                                    'Herkese açık Pin’i açın ve adresini kopyalayın; panonun veya '
+                                                    'profilin değil.'),
+                                                   ('33 bağlantıya kadar ekleyin',
+                                                    'İndiriciye yapıştırın. Diğer ağlar da olabilir. Otomatik veya '
+                                                    'Video (MP4) bırakın.'),
+                                                   ('ZIP’i indirin',
+                                                    'Her herkese açık video Pin’i tek ZIP’te MP4 olarak '
+                                                    'kaydedilir.')],
+                                         'sections': [['Video Pin’leri, bütün bir pano değil',
+                                                       'Bu sayfa herkese açık video Pin’lerini MP4 olarak '
+                                                       'kaydeder. Otomatik’te bırakın veya Video (MP4) seçin. Ses '
+                                                       '(MP3) seçerseniz yalnızca ses 192 kbps ile kaydedilir. '
+                                                       'Pano, profil veya arama taranmaz: istediğiniz her Pin’i '
+                                                       'kopyalayın; ücretsiz sayfada 33’e kadar.',
+                                                       'Kutu, <a href="/pinterest-downloader/">Pinterest '
+                                                       'indiricisiyle</a> aynı araçtır. Video Pin’lerini fotoğraf '
+                                                       'Pin’leri, Flickr veya YouTube ile aynı ZIP’te '
+                                                       'karıştırabilirsiniz.'],
+                                                      ['Bu sayfanın yapmadıkları',
+                                                       'Pinterest’e oturum açmaz. Pinterest Pin’i görmek için '
+                                                       'oturum isterse bu site de açmaz. “Herkese açık”, yeniden '
+                                                       'yayımlama izni değildir. Yalnızca kaydetme hakkınız olanı '
+                                                       'indirin.',
+                                                       'Ayrıca bakın: <a href="/pinterest-downloader/">Pinterest '
+                                                       'indirici</a>, <a href="/how-to/pinterest/">Pinterest toplu '
+                                                       'rehberi</a>, <a href="/terms/">koşullar</a>.']],
+                                         'faq': [('Tek bağlantıyla bütün bir panoyu indirebilir miyim?',
+                                                  'Hayır. Her herkese açık Pin’in bağlantısını ekleyin; ücretsiz '
+                                                  'sayfada 33’e kadar.'),
+                                                 ('Fotoğraf Pin’leri de geçerli mi?',
+                                                  'Evet, Otomatik’te bırakırsanız. Bu sayfa video Pin’leri '
+                                                  'içindir; fotoğraflar görsel olarak kaydedilir.'),
+                                                 ('Bir video Pin’inin yalnızca sesini kaydedebilir miyim?',
+                                                  'Evet. Ses (MP3) seçin; ses 192 kbps ile kaydedilir.'),
+                                                 ('Bir Pin neden atlandı?',
+                                                  'Gizli veya silinmiş olabilir, ya da bağlantı bir panoya gitmiş '
+                                                  'olabilir. O satırı ve failures.txt’yi okuyun.')]},
+        '/twitter-photo-downloader/': {'title': 'X (Twitter) fotoğraflarını açık gönderilerden indirme',
+                                       'desc': 'Herkese açık X (Twitter) gönderilerindeki görselleri toplu '
+                                               'indirin. 33 bağlantıya kadar yapıştırın ve fotoğrafları bir ZIP’te '
+                                               'kaydedin.',
+                                       'h1': 'X fotoğraf indirici, <span class="m">herkese açık gönderiler '
+                                             'için</span>',
+                                       'lead': 'Herkese açık X (Twitter) gönderilerindeki görselleri bir ZIP’te '
+                                               'kaydedin, 33 bağlantıya kadar. Bir gönderide birden çok görsel '
+                                               'varsa her biri kendi dosyası olarak kaydedilir. x.com ve '
+                                               'twitter.com adresleri geçerlidir. Site oturum açmaz.',
+                                       'crumb': 'X fotoğrafları',
+                                       'tool': True,
+                                       'howto': [('Her herkese açık gönderiyi kopyalayın',
+                                                  'Uygulamada Paylaş’a, ardından Bağlantıyı kopyala’ya dokunun '
+                                                  'veya x.com ya da twitter.com adresini kopyalayın.'),
+                                                 ('33 bağlantıya kadar yapıştırın',
+                                                  'Fotoğrafları, videoları ve diğer ağları karıştırabilirsiniz. '
+                                                  'Otomatik’te bırakın.'),
+                                                 ('ZIP’i indirin',
+                                                  'Her herkese açık görsel, tek ZIP’te kendi dosyası olarak '
+                                                  'kaydedilir.')],
+                                       'sections': [['Herkese açık gönderilerdeki görseller',
+                                                     'Bu sayfa herkese açık X gönderilerindeki görselleri '
+                                                     'kaydeder. Bir gönderide birden çok fotoğraf varsa, '
+                                                     'Otomatik’te bırakırsanız her biri sırayla bir dosya olur. '
+                                                     'Aynı gönderideki bir video MP4 olarak kaydedilir. Ses (MP3) '
+                                                     'kipi durağan görselleri atlar.',
+                                                     'Kutu, <a href="/twitter-downloader/">X indiricisiyle</a> '
+                                                     'aynı araçtır. x.com ve twitter.com adresleri geçerlidir. X '
+                                                     'gönderilerini Instagram veya Reddit ile karıştırabilirsiniz; '
+                                                     'ücretsiz sayfada 33’e kadar. Bir zincir veya profil baştan '
+                                                     'sona taranmaz: istediğiniz her gönderiyi kopyalayın.'],
+                                                    ['Bu sayfanın yapmadıkları',
+                                                     'Oturum açmaz. Korumalı hesapları açmaz. Tek bağlantıdan bir '
+                                                     'profili veya bütün bir zinciri indirmez. Hesapsız bir '
+                                                     'tarayıcı gönderiyi açamıyorsa bu indirici de açamaz.',
+                                                     'Ayrıca bakın: <a href="/twitter-downloader/">X '
+                                                     'videoları</a>, <a href="/how-to/x/">X toplu rehberi</a>, <a '
+                                                     'href="/troubleshooting/">indirme hataları</a>.']],
+                                       'faq': [('x.com ve twitter.com bağlantıları geçerli mi?',
+                                                'Evet. İkisi de aynı herkese açık gönderiyi gösterir ve kabul '
+                                                'edilir.'),
+                                               ('Bir gönderide birden çok görsel varsa?',
+                                                'Her herkese açık görsel ZIP içinde kendi dosyası olarak '
+                                                'kaydedilir.'),
+                                               ('Korumalı bir hesaptan indirebilir miyim?',
+                                                'Hayır. Site oturum açmaz, bu yüzden yalnızca hesapsız açılan '
+                                                'gönderiler kaydedilir.'),
+                                               ('Instagram veya Reddit karıştırabilir miyim?',
+                                                'Evet. Fotoğrafların görsel kalması için Otomatik’te bırakın, tek '
+                                                'ZIP’te.')]},
+        '/tiktok-photo-downloader/': {'title': 'TikTok fotoğraflarını indirme: herkese açık slaytlar',
+                                      'desc': 'Herkese açık TikTok fotoğraf slayt gösterilerini toplu indirin. 33 '
+                                              'bağlantıya kadar yapıştırın ve her görseli bir ZIP’te kaydedin.',
+                                      'h1': 'TikTok fotoğraf indirici, <span class="m">herkese açık slayt '
+                                            'gösterileri için</span>',
+                                      'lead': 'Herkese açık bir TikTok fotoğraf gönderisindeki her görseli '
+                                              'kaydedin. 33 bağlantıya kadar yapıştırın ve slaytları bir ZIP’te '
+                                              'alın, tek başına veya videolarla karışık.',
+                                      'crumb': 'TikTok fotoğrafları',
+                                      'tool': True,
+                                      'howto': [('Her fotoğraf gönderisini kopyalayın',
+                                                 'Paylaş’a, ardından Bağlantıyı kopyala’ya dokunun. Kısa '
+                                                 'vm.tiktok.com bağlantıları da geçerlidir.'),
+                                                ('33 bağlantıya kadar yapıştırın',
+                                                 'Fotoğraf gönderileri aynı işi TikTok videoları veya diğer '
+                                                 'ağlarla paylaşabilir.'),
+                                                ('ZIP’i indirin',
+                                                 'Her herkese açık slaytın görsel olarak kalması için Otomatik’te '
+                                                 'bırakın.')],
+                                      'sections': [['Fotoğraf gönderileri, slayt slayt',
+                                                    'Bazı herkese açık TikTok gönderileri video değil, fotoğraf '
+                                                    'slayt gösterisidir. Bu sayfa, TikTok gönderiyi oturum açmadan '
+                                                    'gösterdiğinde her görseli slayt sırasıyla kendi dosyası '
+                                                    'olarak kaydeder. Otomatik’te bırakın. Ses (MP3) durağan '
+                                                    'görselleri atlar, bu yüzden fotoğraf gönderisi için yanlış '
+                                                    'biçimdir.',
+                                                    'Kutu, <a href="/tiktok-downloader/">TikTok indiricisiyle</a> '
+                                                    'aynı toplu araçtır. Fotoğraf gönderilerini olağan TikTok '
+                                                    'videolarıyla veya Instagram ve YouTube ile '
+                                                    'karıştırabilirsiniz; ücretsiz sayfada 33’e kadar. Kısa '
+                                                    'vm.tiktok.com bağlantıları tam adresler gibi geçerlidir.'],
+                                                   ['Bu sayfanın yapmadıkları',
+                                                    'TikTok’a oturum açmaz. Gizli ve silinmiş gönderiler atlanır. '
+                                                    'Bütün bir profili indirmez. TikTok bir slayt gösterisini '
+                                                    'oturuma kadar gizlerse o satır nedeni gösterir ve '
+                                                    'failures.txt’ye yazılır; diğer satırlar tamamlanır.',
+                                                    'Ayrıca bakın: <a href="/tiktok-downloader/">TikTok '
+                                                    'videoları</a>, <a href="/tiktok-to-mp3/">TikTok’tan '
+                                                    'MP3’e</a>, <a href="/how-to/tiktok/">TikTok toplu '
+                                                    'rehberi</a>.']],
+                                      'faq': [('Slaytlar ayrı mı kaydedilir?',
+                                               'Evet. Her herkese açık slayt, sırayla, kendi dosyası olur.'),
+                                              ('Fotoğraf gönderilerini TikTok videolarıyla karıştırabilir miyim?',
+                                               'Evet. Görsellerin fotoğraf, videoların MP4 kalması için '
+                                               'Otomatik’te bırakın.'),
+                                              ('Kısa vm.tiktok.com bağlantıları geçerli mi?',
+                                               'Evet. Kısa ve tam bağlantılar kabul edilir.'),
+                                              ('Fotoğraf gönderisinde Ses (MP3) kullanabilir miyim?',
+                                               'Hayır. MP3 kipi durağan görselleri atlar. Fotoğraf slayt '
+                                               'gösterileri için Otomatik’i kullanın.')]}},
  'ru': {'/instagram-reels-downloader/': {'title': 'Скачать Reels Instagram: много сразу',
                                          'desc': 'Скачивайте публичные Reels Instagram пакетом. Вставьте до 33 '
                                                  'ссылок и сохраните каждый Reel как MP4 в одном ZIP, без входа.',
@@ -4609,4 +5663,526 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                 'Ссылка на видео внутри плейлиста скачивает только это видео.'),
                                                ('А видео с возрастным ограничением?',
                                                 'Их нельзя скачать. Этот сайт не входит в Google.')],
-                                       'tool': True}}}
+                                       'tool': True},
+        '/mp3-downloader/': {'title': 'Загрузчик MP3: звук многих видео сразу',
+                             'desc': 'Извлеките MP3 из многих открытых видео сразу. Смешайте YouTube, TikTok, '
+                                     'Instagram и другие, до 33 ссылок, в одном ZIP.',
+                             'h1': 'Загрузчик MP3 для <span class="m">многих ссылок сразу</span>',
+                             'lead': 'Выберите Аудио (MP3) и вставьте список открытых видео. Звук сохраняется как '
+                                     'MP3, до 33 ссылок сразу, в одном ZIP. Вы можете смешивать YouTube, TikTok, '
+                                     'Instagram, Facebook, X, Vimeo и Dailymotion в одном списке.',
+                             'crumb': 'Загрузчик MP3',
+                             'tool': True,
+                             'howto': [('Скопируйте ссылки на видео',
+                                        'Скопируйте адреса открытых видео с YouTube, TikTok или другой '
+                                        'поддерживаемой сети.'),
+                                       ('Выберите Аудио (MP3)',
+                                        'Добавьте каждую ссылку или вставьте список в одно поле. Поставьте формат '
+                                        'Аудио (MP3).'),
+                                       ('Скачайте один ZIP',
+                                        'Нажмите Скачать. Браузер сохранит ZIP с теми MP3, которые получились.')],
+                             'sections': [['Пакетный звук, а не по одной конвертации',
+                                           'Страницы «YouTube в MP3» с одной ссылкой заставляют повторять одни и '
+                                           'те же шаги для каждого адреса. Эта страница — пакетный загрузчик MP3: '
+                                           'вы добавляете много открытых ссылок, один раз нажимаете Скачать и '
+                                           'получаете ZIP с файлами MP3. Ссылка без звука, закрытая или длиннее '
+                                           'вашего тарифа попадает в failures.txt; остальное завершается.',
+                                           'Выбор формата тот же, что на главной. Аудио (MP3) указывает серверу '
+                                           'сохранить звук и отбросить изображение. Это работает с открытыми видео '
+                                           'указанных сетей. Это не открывает платный, только для участников или '
+                                           'закрытый звук. Это не скачивает подкасты и музыкальные магазины, где '
+                                           'нужен вход.'],
+                                          ['Когда лучше выбрать Авто',
+                                           'Если в списке есть и видео, и публикации с фото, оставьте Авто. Авто '
+                                           'сохраняет видео как MP4 (или как изображения, если это фото). Режим '
+                                           'MP3 пропускает статичные изображения, поэтому фото Flickr или '
+                                           'Instagram в задании MP3 не даст файл изображения.',
+                                           'См. также: <a href="/youtube-to-mp3/">YouTube в MP3</a>, <a '
+                                           'href="/tiktok-to-mp3/">TikTok в MP3</a>, <a '
+                                           'href="/limits/">лимиты</a>, <a href="/">пакетный загрузчик '
+                                           'видео</a>.']],
+                             'faq': [('Какие сайты можно использовать для MP3?',
+                                      'Открытые видео YouTube, TikTok, Instagram, Facebook, X, Vimeo, Dailymotion '
+                                      'и других сетей, которые этот загрузчик может прочитать. Смешайте их в одном '
+                                      'списке.'),
+                                     ('Какое качество у MP3?', 'Сервер извлекает звук как MP3 с 192 кбит/с.'),
+                                     ('Можно ли сразу преобразовать 33 ссылки YouTube?',
+                                      'Да, на бесплатной странице. Premium допускает 100 ссылок сразу, с 500 '
+                                      'ссылками в календарный месяц для вошедшего аккаунта.'),
+                                     ('Почему публикация с фото была пропущена?',
+                                      'Аудио (MP3) сохраняет звук и пропускает статичные изображения. Используйте '
+                                      'Авто, если в списке есть фото.')]},
+        '/youtube-to-mp3/': {'title': 'YouTube в MP3: сразу много видео',
+                             'desc': 'Преобразуйте много открытых видео YouTube в MP3 сразу. Вставьте до 33 ссылок '
+                                     'или смешайте TikTok и другие и сохраните один ZIP.',
+                             'h1': 'YouTube в MP3 для <span class="m">всего списка сразу</span>',
+                             'lead': 'Вставьте список открытых ссылок YouTube или Shorts, выберите Аудио (MP3) и '
+                                     'сохраните ZIP со звуковыми файлами. В то же задание можно добавить открытые '
+                                     'видео TikTok или Instagram.',
+                             'crumb': 'YouTube в MP3',
+                             'tool': True,
+                             'howto': [('Скопируйте каждую открытую ссылку',
+                                        'Скопируйте адрес watch, youtu.be или Shorts для каждого открытого видео.'),
+                                       ('Выберите Аудио (MP3)',
+                                        'Добавьте до 33 ссылок или смешайте другие сети и поставьте формат Аудио '
+                                        '(MP3).'),
+                                       ('Скачайте ZIP',
+                                        'Нажмите Скачать. Звук сохраняется как MP3 с 192 кбит/с в одном ZIP.')],
+                             'sections': [['Список ссылок YouTube, один ZIP с MP3',
+                                           'Скопируйте каждую ссылку watch или Shorts (youtube.com/watch, youtu.be '
+                                           'или youtube.com/shorts). Нажмите Добавить ссылку или вставьте '
+                                           'несколько адресов в одно поле — они разделятся на строки. Поставьте '
+                                           'формат Аудио (MP3) и нажмите Скачать. Изображение отбрасывается; звук '
+                                           'сохраняется как MP3 с 192 кбит/с.',
+                                           'Видео только для участников, закрытые видео и видео с возрастным '
+                                           'ограничением, где нужен вход в Google, здесь преобразовать нельзя. '
+                                           'Сайт никогда не входит в YouTube. Видео длиннее вашего тарифа '
+                                           'отклоняется только в этой строке.'],
+                                          ['Не только YouTube',
+                                           'В отличие от конвертера только для YouTube, этот загрузчик может '
+                                           'включить ссылки TikTok, Instagram или Vimeo в то же задание MP3. В '
+                                           'этом пакетный и многосетевой подход: один список, один ZIP. Если нужны '
+                                           'также изображения или файлы MP4, используйте <a '
+                                           'href="/youtube-downloader/">загрузчик видео YouTube</a> с Авто или '
+                                           'Видео (MP4).',
+                                           'См. также: <a href="/mp3-downloader/">загрузчик MP3</a>, <a '
+                                           'href="/how-to/youtube/">пакетное руководство по YouTube</a>, <a '
+                                           'href="/troubleshooting/">ошибки загрузки</a>.']],
+                             'faq': [('Какое качество у MP3?', '192 кбит/с, из открытой звуковой дорожки видео.'),
+                                     ('Ссылка на плейлист преобразует все видео?',
+                                      'Нет. Если ссылка — видео в плейлисте, преобразуется только оно. Скопируйте '
+                                      'каждое нужное видео, до 33 на бесплатной странице.'),
+                                     ('Можно ли смешать TikTok или Instagram в одном ZIP с MP3?',
+                                      'Да. Вставьте оба и выберите Аудио (MP3).'),
+                                     ('Почему видео не удалось?',
+                                      'Оно может быть закрытым, только для участников, с возрастным ограничением '
+                                      'или длиннее вашего тарифа. Прочитайте эту строку и failures.txt.')]},
+        '/tiktok-to-mp3/': {'title': 'TikTok в MP3: звук многих видео сразу',
+                            'desc': 'Сохраните звук многих открытых видео TikTok как MP3 сразу. Вставьте до 33 '
+                                    'ссылок или смешайте другие сети в одном ZIP.',
+                            'h1': 'TikTok в MP3 для <span class="m">многих видео сразу</span>',
+                            'lead': 'Вставьте ссылки на открытые видео TikTok, выберите Аудио (MP3) и сохраните '
+                                    'звук с 192 кбит/с в ZIP. В то же задание можно смешать YouTube или другие '
+                                    'сети. Это не страница только для TikTok.',
+                            'crumb': 'TikTok в MP3',
+                            'tool': True,
+                            'howto': [('Скопируйте каждое открытое видео',
+                                       'В приложении нажмите Поделиться, затем Скопировать ссылку. Короткая ссылка '
+                                       'vm.tiktok.com тоже подходит.'),
+                                      ('Выберите Аудио (MP3)',
+                                       'Вставьте до 33 ссылок в загрузчик или на главную и поставьте формат Аудио '
+                                       '(MP3).'),
+                                      ('Скачайте ZIP',
+                                       'Нажмите Скачать и оставьте вкладку открытой, пока браузер не сохранит '
+                                       'ZIP.')],
+                            'sections': [['Много ссылок TikTok, один ZIP с MP3',
+                                          'Откройте преобразователь TikTok в MP3 или <a href="/">главную</a>, '
+                                          'вставьте до 33 ссылок и выберите Аудио (MP3). Звук сохраняется с 192 '
+                                          'кбит/с. Фотослайды в этом режиме пропускаются; для них используйте Авто '
+                                          'в <a href="/tiktok-photo-downloader/">загрузчике фото TikTok</a>.',
+                                          'Страница только для TikTok заставила бы повторять один и тот же шаг для '
+                                          'каждого адреса. Здесь работа — это список, и неудачная строка не '
+                                          'прерывает остальные. Stories TikTok не поддерживаются, потому что сайт '
+                                          'не входит в аккаунт.'],
+                                         ['Смешение сетей и лимиты',
+                                          'Вы можете добавить YouTube, Instagram или другие сети в тот же ZIP с '
+                                          'MP3. На бесплатной странице: 33 ссылки и около 10 минут на видео. '
+                                          'Premium (28 $ в месяц или 120 $ в год) допускает 100 ссылок, около 60 '
+                                          'минут и 500 ссылок в календарный месяц для вошедшего аккаунта.',
+                                          'См. также: <a href="/tiktok-downloader/">загрузчик видео TikTok</a>, <a '
+                                          'href="/mp3-downloader/">загрузчик MP3</a>, <a '
+                                          'href="/how-to/tiktok/">пакетное руководство по TikTok</a>, <a '
+                                          'href="/compare-downloaders/">чем это отличается от инструментов одной '
+                                          'ссылки</a>.']],
+                            'faq': [('Это страница только для TikTok?',
+                                     'Нет. TikTok — одна из двенадцати сетей, и их можно смешивать в одном задании '
+                                     'MP3.'),
+                                    ('Какое качество у MP3?', '192 кбит/с, из открытой дорожки видео.'),
+                                    ('Можно ли смешать ссылки YouTube?',
+                                     'Да. Вставьте оба и выберите Аудио (MP3); вы получите один ZIP.'),
+                                    ('А фотослайд?',
+                                     'Режим MP3 пропускает статичные изображения. Используйте Авто на странице '
+                                     'фото TikTok.')]},
+        '/vimeo-to-mp3/': {'title': 'Vimeo в MP3: звук многих видео сразу',
+                           'desc': 'Преобразуйте открытые видео Vimeo в MP3 с 192 кбит/с. Вставьте до 33 ссылок и '
+                                   'сохраните звук в одном ZIP.',
+                           'h1': 'Vimeo в MP3 для <span class="m">списка открытых видео</span>',
+                           'lead': 'Вставьте открытые ссылки Vimeo, выберите Аудио (MP3) и сохраните звук с 192 '
+                                   'кбит/с в ZIP. Закрытые или защищённые паролем видео пропускаются, потому что '
+                                   'сайт не входит в аккаунт. YouTube может быть в том же списке.',
+                           'crumb': 'Vimeo в MP3',
+                           'tool': True,
+                           'howto': [('Скопируйте каждую открытую ссылку Vimeo',
+                                      'Откройте открытое видео и скопируйте адрес vimeo.com.'),
+                                     ('Выберите Аудио (MP3)',
+                                      'Вставьте до 33 ссылок и поставьте формат Аудио (MP3). Можно добавить другие '
+                                      'сети.'),
+                                     ('Скачайте ZIP',
+                                      'Нажмите Скачать. Каждое открытое видео становится MP3 с 192 кбит/с.')],
+                           'sections': [['Только звук, из открытых видео Vimeo',
+                                         'Эта страница извлекает звуковую дорожку открытых видео Vimeo и сохраняет '
+                                         'её как MP3 с 192 кбит/с. Она не экспортирует кадр. Авто или Видео (MP4) '
+                                         'в <a href="/vimeo-downloader/">загрузчике Vimeo</a> сохраняет '
+                                         'изображение, если оно нужно.',
+                                         'Поле — тот же пакетный инструмент. Вы можете смешивать ссылки Vimeo с '
+                                         'YouTube или другими сетями в задании MP3, до 33 на бесплатной странице. '
+                                         'Сайт не входит в Vimeo, поэтому закрытые или защищённые паролем видео '
+                                         'сохранить нельзя.'],
+                                        ['Лимиты и ошибки',
+                                         'Видео длиннее вашего тарифа (около 10 минут на бесплатной странице, '
+                                         'около 60 с Premium) отклоняется только в этой строке. Если Vimeo просит '
+                                         'вход или пароль, строка показывает причину и попадает в failures.txt; '
+                                         'остальное задание продолжается. Сохраните ZIP; копии на сервере '
+                                         'удаляются примерно через час.',
+                                         'См. также: <a href="/vimeo-downloader/">видео Vimeo</a>, <a '
+                                         'href="/mp3-downloader/">загрузчик MP3</a>, <a '
+                                         'href="/how-to/vimeo/">пакетное руководство по Vimeo</a>.']],
+                           'faq': [('Какое качество у MP3?', '192 кбит/с, из открытой дорожки видео.'),
+                                   ('Можно ли преобразовать закрытое или защищённое паролем видео?',
+                                    'Нет. Нет режима закрытого видео и входа в Vimeo.'),
+                                   ('Есть ли экспорт кадра?',
+                                    'Нет. Эта страница сохраняет только звук как MP3. Используйте Авто или MP4, '
+                                    'если нужно видео.'),
+                                   ('Можно ли смешать YouTube в том же ZIP с MP3?',
+                                    'Да. Вставьте оба и выберите Аудио (MP3).')]},
+        '/instagram-to-mp3/': {'title': 'Instagram в MP3: звук Reels и видео',
+                               'desc': 'Сохраните звук открытых Reels и видео Instagram как MP3 с 192 кбит/с. '
+                                       'Вставьте до 33 ссылок и скачайте один ZIP.',
+                               'h1': 'Instagram в MP3 для <span class="m">открытых Reels и видео</span>',
+                               'lead': 'Вставьте открытые Reels или видеопубликации, выберите Аудио (MP3) и '
+                                       'сохраните звук с 192 кбит/с в ZIP. Фото в этом режиме пропускаются. Сайт '
+                                       'не входит в аккаунт, поэтому не преобразует Stories и актуальные.',
+                               'crumb': 'Instagram в MP3',
+                               'tool': True,
+                               'howto': [('Скопируйте каждый открытый Reel или видео',
+                                          'В приложении нажмите бумажный самолётик или три точки и выберите '
+                                          'Скопировать ссылку.'),
+                                         ('Выберите Аудио (MP3)',
+                                          'Вставьте до 33 ссылок и поставьте формат Аудио (MP3). Фото будут '
+                                          'пропущены.'),
+                                         ('Скачайте ZIP',
+                                          'Нажмите Скачать. Каждое открытое видео становится MP3 с 192 кбит/с.')],
+                               'sections': [['Звук открытых Reels и видеопубликаций',
+                                             'Аудио (MP3) извлекает дорожку открытого Reel или видео и сохраняет '
+                                             'её с 192 кбит/с. Фото и статичные слайды карусели пропускаются. Если '
+                                             'в списке также есть фото, используйте Авто в <a '
+                                             'href="/instagram-downloader/">загрузчике Instagram</a> или на '
+                                             'странице <a href="/instagram-photo-downloader/">фото</a>.',
+                                             'Вы можете смешивать Reels с видео YouTube или TikTok в том же '
+                                             'задании MP3, до 33 на бесплатной странице. Сайт не входит в '
+                                             'Instagram. Stories, актуальные и закрытые аккаунты не '
+                                             'преобразуются.'],
+                                            ['Лимиты и ошибки',
+                                             'Если Instagram ограничивает запросы, строка показывает причину; '
+                                             'подождите несколько минут и повторите только неудачные ссылки. Видео '
+                                             'длиннее вашего тарифа отклоняется в этой строке. Остальное задание '
+                                             'продолжается. Сохраните ZIP; копии на сервере удаляются примерно '
+                                             'через час.',
+                                             'См. также: <a href="/instagram-reels-downloader/">Reels</a>, <a '
+                                             'href="/mp3-downloader/">загрузчик MP3</a>, <a '
+                                             'href="/how-to/instagram/">пакетное руководство по Instagram</a>.']],
+                               'faq': [('Какое качество у MP3?', '192 кбит/с, из открытой дорожки Reel или видео.'),
+                                       ('Можно ли преобразовать Stories или актуальные?',
+                                        'Нет. Сайт не входит в Instagram, поэтому они пропускаются.'),
+                                       ('А фото или карусель?',
+                                        'Режим MP3 пропускает статичные изображения. Используйте Авто, чтобы '
+                                        'сохранить слайды.'),
+                                       ('Можно ли смешать YouTube в том же ZIP?',
+                                        'Да. Вставьте оба и выберите Аудио (MP3).')]},
+        '/facebook-to-mp3/': {'title': 'Facebook в MP3: звук открытых видео',
+                              'desc': 'Сохраните звук открытых видео Facebook как MP3 с 192 кбит/с. Вставьте до 33 '
+                                      'ссылок и скачайте один ZIP. Без входа.',
+                              'h1': 'Facebook в MP3 для <span class="m">открытых видео</span>',
+                              'lead': 'Вставьте открытые видео Facebook, выберите Аудио (MP3) и сохраните звук с '
+                                      '192 кбит/с в ZIP. Сайт не входит в аккаунт, поэтому видео только для друзей '
+                                      'или из закрытой группы пропускаются. YouTube может быть в том же списке.',
+                              'crumb': 'Facebook в MP3',
+                              'tool': True,
+                              'howto': [('Скопируйте каждое открытое видео',
+                                         'Используйте Поделиться у видео, которое может открыть любой человек, '
+                                         'затем Скопировать ссылку (facebook.com или fb.watch).'),
+                                        ('Выберите Аудио (MP3)',
+                                         'Вставьте до 33 ссылок, при желании смешанных с другими сетями, и '
+                                         'поставьте MP3.'),
+                                        ('Скачайте ZIP',
+                                         'Каждое открытое видео становится MP3 с 192 кбит/с в одном архиве.')],
+                              'sections': [['Звук открытых видео Facebook',
+                                            'Аудио (MP3) извлекает дорожку открытого видео Facebook и сохраняет её '
+                                            'с 192 кбит/с. Публикации с фото пропускаются; для них используйте '
+                                            'Авто в <a href="/facebook-photo-downloader/">загрузчике фото '
+                                            'Facebook</a>.',
+                                            'Поле — тот же инструмент, что и <a '
+                                            'href="/facebook-downloader/">загрузчик Facebook</a>. Вы можете '
+                                            'смешивать видеоссылки Facebook с YouTube или другими сетями в задании '
+                                            'MP3, до 33 на бесплатной странице. Сайт никогда не входит в Facebook, '
+                                            'поэтому нельзя сохранить видео только для друзей, из закрытых групп и '
+                                            'публикации, которые появляются только после входа.'],
+                                           ['Лимиты и ошибки',
+                                            'Facebook часто отклоняет посещения с адреса центра обработки данных. '
+                                            'Тогда строка показывает причину, адрес попадает в failures.txt, а '
+                                            'остальное задание продолжается. Бесплатная страница ограничивает '
+                                            'каждое видео примерно 10 минутами. Premium допускает около 60 минут. '
+                                            'Сохраните ZIP; копии на сервере удаляются примерно через час.',
+                                            'См. также: <a href="/facebook-downloader/">видео Facebook</a>, <a '
+                                            'href="/facebook-photo-downloader/">фото Facebook</a>, <a '
+                                            'href="/mp3-downloader/">загрузчик MP3</a>, <a '
+                                            'href="/how-to/facebook/">пакетное руководство по Facebook</a>.']],
+                              'faq': [('Какое качество у MP3?', '192 кбит/с, из открытой звуковой дорожки видео.'),
+                                      ('Можно ли преобразовать закрытое видео Facebook?',
+                                       'Нет. Нет режима закрытого видео и входа в Facebook.'),
+                                      ('А публикации с фото?',
+                                       'Режим MP3 пропускает изображения. Используйте Авто на странице фото '
+                                       'Facebook.'),
+                                      ('Можно ли смешать Facebook и YouTube в одном ZIP с MP3?',
+                                       'Да. Вставьте оба и выберите Аудио (MP3).')]},
+        '/facebook-photo-downloader/': {'title': 'Скачать фото Facebook: открытые и сразу много',
+                                        'desc': 'Скачайте открытые фотопубликации Facebook пакетом. Вставьте до 33 '
+                                                'ссылок и сохраните изображения в одном ZIP, без входа.',
+                                        'h1': 'Загрузчик фото Facebook для <span class="m">открытых '
+                                              'изображений</span>',
+                                        'lead': 'Вставьте открытые фотопубликации Facebook и сохраните изображения '
+                                                'в ZIP, до 33 ссылок. Их можно смешать с видео или другими сетями. '
+                                                'Сайт не входит в аккаунт.',
+                                        'crumb': 'Фото Facebook',
+                                        'tool': True,
+                                        'howto': [('Скопируйте каждую открытую фотопубликацию',
+                                                   'Откройте открытое фото и скопируйте ссылку (Поделиться и '
+                                                   'Скопировать ссылку или строка: facebook.com).'),
+                                                  ('Добавьте до 33 ссылок',
+                                                   'Вставьте их в загрузчик или на главную. Можно добавить другие '
+                                                   'сети. Оставьте Авто.'),
+                                                  ('Скачайте ZIP',
+                                                   'Нажмите Скачать. Каждое открытое фото сохраняется как '
+                                                   'изображение в ZIP.')],
+                                        'sections': [['Открытые фотопубликации, один ZIP',
+                                                      'Эта страница сохраняет открытые фотопубликации Facebook как '
+                                                      'изображения. Оставьте Авто, чтобы фото оставались фото. '
+                                                      'Если ссылка ведёт на видео, Авто сохраняет его как MP4; '
+                                                      'режим Аудио (MP3) пропускает изображения, поэтому не '
+                                                      'используйте его для задания с фото.',
+                                                      'Поле — тот же пакетный инструмент, что и <a '
+                                                      'href="/facebook-downloader/">загрузчик Facebook</a>. Вы '
+                                                      'можете смешивать фото Facebook с Instagram, Flickr или '
+                                                      'другими сетями, до 33 на бесплатной странице.'],
+                                                     ['Как скопировать ссылку',
+                                                      'Откройте открытую публикацию и скопируйте адрес. В '
+                                                      'приложении используйте Поделиться и Скопировать ссылку. '
+                                                      'Проверьте ссылку в окне инкогнито: если Facebook просит '
+                                                      'войти, этот сайт тоже не сможет её открыть. Публикации '
+                                                      'только для друзей или в закрытой группе пропускаются.'],
+                                                     ['Чего эта страница не делает',
+                                                      'Она не входит в Facebook. Она не открывает целые альбомы и '
+                                                      'не собирает профиль по одной ссылке: скопируйте каждую '
+                                                      'нужную публикацию. Она не выдаёт копию SD и HD одного '
+                                                      'видео; из открытого видео сохраняется только один файл, '
+                                                      'лучший, в HD если он есть.',
+                                                      'См. также: <a href="/facebook-downloader/">видео '
+                                                      'Facebook</a>, <a href="/facebook-to-mp3/">Facebook в '
+                                                      'MP3</a>, <a href="/how-to/facebook/">пакетное руководство '
+                                                      'по Facebook</a>.']],
+                                        'faq': [('Нужен ли аккаунт Facebook?',
+                                                 'Нет. Сохраняются только фото, которые открываются без входа.'),
+                                                ('Можно ли скачать целый альбом одной ссылкой?',
+                                                 'Нет. Добавьте ссылку каждой открытой публикации, до 33 на '
+                                                 'бесплатной странице.'),
+                                                ('Можно ли смешать видео или Instagram в том же ZIP?',
+                                                 'Да. Оставьте Авто, чтобы фото оставались изображениями, а видео '
+                                                 '— MP4.'),
+                                                ('Почему фото пропущено?',
+                                                 'Оно может быть только для друзей, в закрытой группе или '
+                                                 'требовать входа. Прочитайте эту строку и failures.txt.')]},
+        '/reddit-image-downloader/': {'title': 'Скачать изображения Reddit и галереи',
+                                      'desc': 'Скачайте открытые изображения Reddit и слайды галерей пакетом. '
+                                              'Вставьте до 33 ссылок на публикации и сохраните картинки в одном '
+                                              'ZIP.',
+                                      'h1': 'Загрузчик изображений Reddit для <span class="m">публикаций и '
+                                            'галерей</span>',
+                                      'lead': 'Сохраните открытые изображения Reddit и каждый элемент галереи в '
+                                              'одном ZIP, до 33 ссылок, без входа. У текстовых публикаций нет '
+                                              'файла. YouTube или Imgur могут быть в том же списке.',
+                                      'crumb': 'Изображения Reddit',
+                                      'tool': True,
+                                      'howto': [('Скопируйте каждую открытую публикацию',
+                                                 'Откройте публикацию и скопируйте адрес reddit.com (или короткую '
+                                                 'ссылку, которую показывает Reddit).'),
+                                                ('Вставьте до 33 ссылок',
+                                                 'Можно смешивать галереи, отдельные фото и другие сети. Оставьте '
+                                                 'Авто.'),
+                                                ('Скачайте ZIP',
+                                                 'Каждое открытое изображение и каждый слайд галереи сохраняется '
+                                                 'отдельным файлом.')],
+                                      'sections': [['Изображения и галереи, не текстовые публикации',
+                                                    'Эта страница сохраняет изображения открытых публикаций '
+                                                    'Reddit. Галерея сохраняется как один файл на элемент, по '
+                                                    'порядку, если вы оставляете Авто. Текстовая публикация не '
+                                                    'даёт файла, и эта строка попадает в failures.txt; остальное '
+                                                    'задание завершается.',
+                                                    'Поле — тот же инструмент, что и <a '
+                                                    'href="/reddit-downloader/">загрузчик Reddit</a>. Вы можете '
+                                                    'смешивать изображения Reddit с Imgur, Flickr или видео '
+                                                    'YouTube, до 33 на бесплатной странице. Аккаунт Reddit не '
+                                                    'нужен.'],
+                                                   ['Чего эта страница не делает',
+                                                    'Она не входит в Reddit. Она не обходит целое сообщество и не '
+                                                    'сохраняет комментарии. Если публикация закрытая, удалена или '
+                                                    'Reddit просит войти, строка показывает причину.',
+                                                    'См. также: <a href="/reddit-downloader/">видео Reddit</a>, <a '
+                                                    'href="/how-to/reddit/">пакетное руководство по Reddit</a>, <a '
+                                                    'href="/troubleshooting/">ошибки загрузки</a>.']],
+                                      'faq': [('Нужен ли аккаунт Reddit?',
+                                               'Нет. Сохраняются только публикации, которые открываются без '
+                                               'входа.'),
+                                              ('А галерея?',
+                                               'Каждое изображение или видео открытой галереи сохраняется '
+                                               'отдельным файлом, по порядку.'),
+                                              ('А если публикация только текст?',
+                                               'Тогда сохранять нечего. Эта строка попадает в failures.txt; '
+                                               'остальное завершается.'),
+                                              ('Можно ли смешать Imgur или YouTube?',
+                                               'Да. Оставьте Авто, чтобы каждый тип файла сохранился правильно, в '
+                                               'одном ZIP.')]},
+        '/pinterest-video-downloader/': {'title': 'Скачать видео Pinterest: открытые видеошины',
+                                         'desc': 'Скачайте открытые видеошины Pinterest пакетом. Вставьте до 33 '
+                                                 'ссылок на пины и сохраните видео как MP4 в одном ZIP.',
+                                         'h1': 'Загрузчик видео Pinterest для <span class="m">открытых '
+                                               'видеошинов</span>',
+                                         'lead': 'Вставьте открытые видеошины Pinterest и сохраните их как MP4 в '
+                                                 'ZIP, до 33 ссылок. Ссылка на доску или профиль не скачивает все '
+                                                 'пины. Можно добавить YouTube или другие сети.',
+                                         'crumb': 'Видео Pinterest',
+                                         'tool': True,
+                                         'howto': [('Скопируйте ссылку каждого видеошина',
+                                                    'Откройте открытый пин и скопируйте его адрес, а не доски или '
+                                                    'профиля.'),
+                                                   ('Добавьте до 33 ссылок',
+                                                    'Вставьте их в загрузчик. Можно добавить другие сети. Оставьте '
+                                                    'Авто или Видео (MP4).'),
+                                                   ('Скачайте ZIP',
+                                                    'Каждый открытый видеопин сохраняется как MP4 в одном ZIP.')],
+                                         'sections': [['Видеошины, не вся доска',
+                                                       'Эта страница сохраняет открытые видеошины как MP4. '
+                                                       'Оставьте Авто или выберите Видео (MP4). Если выбрать Аудио '
+                                                       '(MP3), сохраняется только звук с 192 кбит/с. Доска, '
+                                                       'профиль или поиск не обходятся: скопируйте каждый нужный '
+                                                       'пин, до 33 на бесплатной странице.',
+                                                       'Поле — тот же инструмент, что и <a '
+                                                       'href="/pinterest-downloader/">загрузчик Pinterest</a>. Вы '
+                                                       'можете смешивать видеошины с фотопинами, Flickr или '
+                                                       'YouTube в одном ZIP.'],
+                                                      ['Чего эта страница не делает',
+                                                       'Она не входит в Pinterest. Если Pinterest просит войти, '
+                                                       'чтобы показать пин, этот сайт тоже его не откроет. '
+                                                       '«Открытый» — не разрешение заново публиковать. Скачивайте '
+                                                       'только то, что вам разрешено сохранять.',
+                                                       'См. также: <a href="/pinterest-downloader/">загрузчик '
+                                                       'Pinterest</a>, <a href="/how-to/pinterest/">пакетное '
+                                                       'руководство по Pinterest</a>, <a '
+                                                       'href="/terms/">условия</a>.']],
+                                         'faq': [('Можно ли скачать целую доску одной ссылкой?',
+                                                  'Нет. Добавьте ссылку каждого открытого пина, до 33 на '
+                                                  'бесплатной странице.'),
+                                                 ('Подойдут ли и фотопины?',
+                                                  'Да, если оставить Авто. Эта страница рассчитана на видеошины; '
+                                                  'фото сохраняются как изображения.'),
+                                                 ('Можно ли сохранить только звук видеошина?',
+                                                  'Да. Выберите Аудио (MP3); звук сохраняется с 192 кбит/с.'),
+                                                 ('Почему пин пропущен?',
+                                                  'Он может быть закрытым, удалённым, или ссылка вела на доску. '
+                                                  'Прочитайте эту строку и failures.txt.')]},
+        '/twitter-photo-downloader/': {'title': 'Скачать фото X (Twitter) из открытых записей',
+                                       'desc': 'Скачайте изображения из открытых записей X (Twitter) пакетом. '
+                                               'Вставьте до 33 ссылок и сохраните фото в одном ZIP.',
+                                       'h1': 'Загрузчик фото X для <span class="m">открытых записей</span>',
+                                       'lead': 'Сохраните изображения открытых записей X (Twitter) в ZIP, до 33 '
+                                               'ссылок. Если в записи несколько изображений, каждое сохраняется '
+                                               'отдельным файлом. Подходят адреса x.com и twitter.com. Сайт не '
+                                               'входит в аккаунт.',
+                                       'crumb': 'Фото X',
+                                       'tool': True,
+                                       'howto': [('Скопируйте каждую открытую запись',
+                                                  'В приложении нажмите Поделиться, затем Скопировать ссылку, либо '
+                                                  'скопируйте адрес x.com или twitter.com.'),
+                                                 ('Вставьте до 33 ссылок',
+                                                  'Можно смешивать фото, видео и другие сети. Оставьте Авто.'),
+                                                 ('Скачайте ZIP',
+                                                  'Каждое открытое изображение сохраняется отдельным файлом в '
+                                                  'одном ZIP.')],
+                                       'sections': [['Изображения из открытых записей',
+                                                     'Эта страница сохраняет изображения открытых записей X. Если '
+                                                     'в записи несколько фото, каждое становится файлом, по '
+                                                     'порядку, если вы оставляете Авто. Видео в той же записи '
+                                                     'сохраняется как MP4. Режим Аудио (MP3) пропускает статичные '
+                                                     'изображения.',
+                                                     'Поле — тот же инструмент, что и <a '
+                                                     'href="/twitter-downloader/">загрузчик X</a>. Подходят адреса '
+                                                     'x.com и twitter.com. Вы можете смешивать записи X с '
+                                                     'Instagram или Reddit, до 33 на бесплатной странице. Цепочка '
+                                                     'или профиль целиком не обходятся: скопируйте каждую нужную '
+                                                     'запись.'],
+                                                    ['Чего эта страница не делает',
+                                                     'Она не входит в аккаунт. Она не открывает защищённые '
+                                                     'профили. Она не скачивает профиль или всю цепочку по одной '
+                                                     'ссылке. Если браузер без аккаунта не открывает запись, этот '
+                                                     'загрузчик тоже не сможет.',
+                                                     'См. также: <a href="/twitter-downloader/">видео X</a>, <a '
+                                                     'href="/how-to/x/">пакетное руководство по X</a>, <a '
+                                                     'href="/troubleshooting/">ошибки загрузки</a>.']],
+                                       'faq': [('Подходят ли ссылки x.com и twitter.com?',
+                                                'Да. Обе ведут на одну и ту же открытую запись и принимаются.'),
+                                               ('Если в записи несколько изображений?',
+                                                'Каждое открытое изображение сохраняется отдельным файлом в ZIP.'),
+                                               ('Можно ли скачать из защищённого аккаунта?',
+                                                'Нет. Сайт не входит в аккаунт, поэтому сохраняются только записи, '
+                                                'которые открываются без него.'),
+                                               ('Можно ли смешать Instagram или Reddit?',
+                                                'Да. Оставьте Авто, чтобы фото оставались изображениями, в одном '
+                                                'ZIP.')]},
+        '/tiktok-photo-downloader/': {'title': 'Скачать фото TikTok: открытые слайд-шоу',
+                                      'desc': 'Скачайте открытые фотослайды TikTok пакетом. Вставьте до 33 ссылок '
+                                              'и сохраните каждое изображение в одном ZIP.',
+                                      'h1': 'Загрузчик фото TikTok для <span class="m">открытых слайд-шоу</span>',
+                                      'lead': 'Сохраните каждое изображение открытой фотопубликации TikTok. '
+                                              'Вставьте до 33 ссылок и получите слайды в ZIP, отдельно или вместе '
+                                              'с видео.',
+                                      'crumb': 'Фото TikTok',
+                                      'tool': True,
+                                      'howto': [('Скопируйте каждую фотопубликацию',
+                                                 'Нажмите Поделиться, затем Скопировать ссылку. Короткие ссылки '
+                                                 'vm.tiktok.com тоже подходят.'),
+                                                ('Вставьте до 33 ссылок',
+                                                 'Фотопубликации могут быть в одном задании с видео TikTok или '
+                                                 'другими сетями.'),
+                                                ('Скачайте ZIP',
+                                                 'Оставьте Авто, чтобы каждый открытый слайд сохранился как '
+                                                 'изображение.')],
+                                      'sections': [['Фотопубликации, слайд за слайдом',
+                                                    'Некоторые открытые публикации TikTok — это фотослайды, а не '
+                                                    'видео. Эта страница сохраняет каждое изображение отдельным '
+                                                    'файлом, в порядке слайд-шоу, когда TikTok показывает '
+                                                    'публикацию без входа. Оставьте Авто. Аудио (MP3) пропускает '
+                                                    'статичные изображения, поэтому это не тот формат для '
+                                                    'фотопубликации.',
+                                                    'Поле — тот же пакетный инструмент, что и <a '
+                                                    'href="/tiktok-downloader/">загрузчик TikTok</a>. Вы можете '
+                                                    'смешивать фотопубликации с обычными видео TikTok или с '
+                                                    'Instagram и YouTube, до 33 на бесплатной странице. Короткие '
+                                                    'ссылки vm.tiktok.com работают как полные адреса.'],
+                                                   ['Чего эта страница не делает',
+                                                    'Она не входит в TikTok. Закрытые и удалённые публикации '
+                                                    'пропускаются. Она не скачивает целый профиль. Если TikTok '
+                                                    'скрывает слайд-шоу до входа, строка показывает причину и '
+                                                    'попадает в failures.txt; остальные завершаются.',
+                                                    'См. также: <a href="/tiktok-downloader/">видео TikTok</a>, <a '
+                                                    'href="/tiktok-to-mp3/">TikTok в MP3</a>, <a '
+                                                    'href="/how-to/tiktok/">пакетное руководство по TikTok</a>.']],
+                                      'faq': [('Слайды сохраняются отдельно?',
+                                               'Да. Каждый открытый слайд становится отдельным файлом, по '
+                                               'порядку.'),
+                                              ('Можно ли смешать фотопубликации с видео TikTok?',
+                                               'Да. Оставьте Авто, чтобы изображения оставались фото, а видео — '
+                                               'MP4.'),
+                                              ('Подходят ли короткие ссылки vm.tiktok.com?',
+                                               'Да. Принимаются и короткие, и полные ссылки.'),
+                                              ('Можно ли использовать Аудио (MP3) для фотопубликации?',
+                                               'Нет. Режим MP3 пропускает статичные изображения. Для фотослайдов '
+                                               'используйте Авто.')]}}}
