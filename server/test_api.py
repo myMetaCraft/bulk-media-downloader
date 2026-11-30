@@ -1686,6 +1686,7 @@ class FormatAndSiteTest(unittest.TestCase):
     def setUp(self):
         self.saved = {
             'access': extract.access, 'probe': extract._probe, 'probe_proxy': extract.PROBE_PROXY,
+            'deliver': extract._deliver, 'video_choice': extract.video_choice, 'image_urls': extract.image_urls,
             'plan': extract.plan, 'download': engine._download, 'download_info': engine.download_info,
             'open_media': web._open_media, 'cheap': web.CHEAP_LOCAL, 'res': web.RES_LOCAL,
         }
@@ -1700,6 +1701,9 @@ class FormatAndSiteTest(unittest.TestCase):
         extract.access = self.saved['access']
         extract._probe = self.saved['probe']
         extract.PROBE_PROXY = self.saved['probe_proxy']
+        extract._deliver = self.saved['deliver']
+        extract.video_choice = self.saved['video_choice']
+        extract.image_urls = self.saved['image_urls']
         extract.plan = self.saved['plan']
         engine._download = self.saved['download']
         engine.download_info = self.saved['download_info']
@@ -1868,6 +1872,16 @@ class FormatAndSiteTest(unittest.TestCase):
         found = extract.parse_reddit_embed(
             f'<h1></h1><a data-faceplate-tracking-context="{removed_ctx}"></a>', '720')
         self.assertIn('removed', extract._reddit_empty_message(found))
+        # Preview copies of the same i.redd.it file collapse to one URL.
+        preview = (
+            'https://preview.redd.it/moonlight-reflecting-off-the-amazon-river-seen-from-the-v0-57ee6os2c4vh1.jpeg?width=640 '
+            'https://preview.redd.it/moonlight-reflecting-off-the-amazon-river-seen-from-the-v0-57ee6os2c4vh1.jpeg?width=1080'
+        )
+        ctx = htmllib.escape(json.dumps({'post': {
+            'type': 'image', 'url': 'https://i.redd.it/57ee6os2c4vh1.jpeg'}}))
+        body = f'<h1>Moonlight</h1><a data-faceplate-tracking-context="{ctx}"></a>{preview}'
+        found = extract.parse_reddit_embed(body, '720')
+        self.assertEqual(found['medias'], ['https://i.redd.it/57ee6os2c4vh1.jpeg'])
 
     def test_titles_are_taken_from_the_page_url_when_missing(self):
         self.assertEqual(
@@ -1882,6 +1896,14 @@ class FormatAndSiteTest(unittest.TestCase):
             extract._human_title('', 'https://i.imgur.com/abc.jpg', [{'name': 'abc.jpg'}]),
             'Imgur abc')
         self.assertEqual(extract._human_title('A real title', 'https://i.imgur.com/abc.jpg'), 'A real title')
+        long_fb = ('https://video.xx.fbcdn.net/v/t42.1790-2/'
+                   'AQNTlwl3u1VcwMtkGFpD2B0OjOH9z9_AKbdrx1FtJyo8Vb4A1tWHjW3k6PvFwJ21LVvYMG_rOw6CMy1OvzZ51p4Krpuu0V50xqnbVaEbOvl8XA.mp4')
+        self.assertEqual(extract._name_from_url(long_fb, 1, 'mp4'), 'facebook-01.mp4')
+        long_ig = 'https://scontent.cdninstagram.com/v/t51.2885-15/31415926535897932384626433832795_n.jpg'
+        self.assertEqual(extract._name_from_url(long_ig, 2, 'jpg'), 'instagram-02.jpg')
+        self.assertEqual(
+            extract._name_from_url('https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg', 1, 'jpg'),
+            'The_Earth_seen_from_Apollo_17.jpg')
 
     def test_friendly_keeps_our_sentences_and_explains_vimeo_and_size_caps(self):
         reddit = 'This Reddit post is a link to another site, not a downloadable video or image.'
@@ -1930,6 +1952,34 @@ class FormatAndSiteTest(unittest.TestCase):
         self.assertEqual(
             extract._pinterest_videos(videos, '720'),
             ['https://v1.pinimg.com/videos/iht/expMp4/a5/b8/1c/a5b81cf1bc68541b1a38dfecf537f270_720w.mp4'])
+
+    def test_a_facebook_no_formats_error_becomes_the_ended_live_message(self):
+        self.assertTrue(extract._facebook_no_formats('ERROR: [Facebook] 123: No video formats found!'))
+        real = extract.video_choice
+        extract.video_choice = lambda *a, **k: (_ for _ in ()).throw(RuntimeError('ERROR: [Facebook] 1: No video formats found!'))
+        extract.image_urls = lambda *a, **k: []
+        try:
+            with self.assertRaisesRegex(RuntimeError, 'ended and no downloadable file'):
+                ORIG_PLAN('https://www.facebook.com/NASA/videos/nasa-science-live/1', '720', False)
+        finally:
+            extract.video_choice = real
+
+    def test_unreadable_files_on_the_same_cdn_are_dropped_individually(self):
+        extract.PROBE_PROXY = None
+
+        def deliver(asset, page_url, proxy=None):
+            if asset['upstream'].endswith('bad.png'):
+                asset['refused'] = 403
+                return None
+            return 'link'
+
+        extract._deliver = deliver
+        kept = extract._readable([
+            {'upstream': 'https://i.pinimg.com/originals/aa/bb/cc/good.png'},
+            {'upstream': 'https://i.pinimg.com/originals/dd/ee/ff/bad.png'},
+        ], 'https://www.pinterest.com/pin/1/')
+        self.assertEqual([a['upstream'] for a in kept], ['https://i.pinimg.com/originals/aa/bb/cc/good.png'])
+        self.assertEqual(kept[0]['delivery'], 'link')
 
     def test_imgur_tunnel_files_are_not_marked_done_when_a_full_get_fails(self):
         def probe(url, headers=None, proxy=None, timeout=20, use_range=True):
