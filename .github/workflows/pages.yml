@@ -31,34 +31,27 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait until the IndexNow key file is live
+        run: |
+          key=$(tr -d '[:space:]' < tools/indexnow.txt)
+          url="https://bulkmediadownloader.com/${key}.txt"
+          for i in $(seq 1 24); do
+            code=$(curl -sS -o /tmp/indexnow-key.txt -w "%{http_code}" -A "bmd-indexnow/1.0" "$url" || true)
+            if [ "$code" = "200" ] && [ "$(tr -d '[:space:]' < /tmp/indexnow-key.txt)" = "$key" ]; then
+              echo "Key file is live (HTTP 200) after try $i"
+              exit 0
+            fi
+            echo "Waiting for $url (HTTP ${code:-000}), try $i"
+            sleep 15
+          done
+          echo "Key file was not live after 6 minutes: $url"
+          exit 1
+      - name: Submit live sitemap URLs to IndexNow
+        run: python3 tools/indexnow_ping.py
