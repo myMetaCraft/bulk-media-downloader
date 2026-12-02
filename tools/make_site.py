@@ -1034,6 +1034,7 @@ def render(slug, p):
 <footer>
 <nav><a href="{home}" data-i18n="nav_home">Home</a>{nav}<a href="{loc_href('/instagram-downloader/')}">Instagram</a><a href="{loc_href('/tiktok-downloader/')}">TikTok</a><a href="{loc_href('/youtube-downloader/')}">YouTube</a><a href="{loc_href('/twitter-downloader/')}">X</a><a href="{loc_href('/pinterest-downloader/')}">Pinterest</a><a href="{loc_href('/imgur-downloader/')}">Imgur</a><a href="{loc_href('/flickr-downloader/')}">Flickr</a><a href="{loc_href('/wikimedia-downloader/')}">Wikimedia</a><a href="/privacy/" data-i18n="nav_privacy">Privacy</a><a href="/terms/" data-i18n="nav_terms">Terms</a><a href="{loc_href('/troubleshooting/')}">Help</a><button type="button" class="text-link" id="cookie-settings" data-i18n="cookie_settings">Cookie settings</button></nav>
 <p data-i18n="footer_note">{esc(footer_note)}</p>
+<p><a href="https://taxiro.ai/">Taxiro – free AI detector</a></p>
 </footer>
 </div>
 {consent_banner()}
