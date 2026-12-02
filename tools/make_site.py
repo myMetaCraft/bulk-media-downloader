@@ -1876,6 +1876,10 @@ def write():
         with open(os.path.join(folder, 'index.html'), 'w', encoding='utf-8') as f:
             f.write(_redirect_stub(target))
     write_sitemaps()
+    with open(os.path.join(ROOT, 'tools', 'indexnow.txt'), encoding='utf-8') as f:
+        indexnow_key = f.read().strip()
+    with open(os.path.join(SITE, f'{indexnow_key}.txt'), 'w', encoding='utf-8') as f:
+        f.write(indexnow_key + '\n')
     bots = (
         'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'ClaudeBot', 'Claude-Web',
         'anthropic-ai', 'Google-Extended', 'Applebot-Extended', 'Bingbot', 'CCBot',
