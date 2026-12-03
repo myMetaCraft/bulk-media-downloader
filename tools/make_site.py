@@ -920,6 +920,24 @@ def language_switcher(current_lang, english_slug, alternates):
     return '<ul class="langs" aria-label="Language"><span>Language</span>' + ''.join(items) + '</ul>'
 
 
+# The paste box always mentions the YouTube quality cap. That sentence is useful on
+# YouTube pages and on mixed pages. On a page about one other network it is noise.
+_YT_NOTE = '<p class="hint" id="yt-cap">YouTube is saved up to 720p.</p>'
+_KEEP_YT_NOTE = {
+    '/', '/mp3-downloader/', '/faq/', '/limits/', '/troubleshooting/',
+    '/supported-sites/', '/bulk-download-guide/', '/compare-downloaders/',
+    '/privacy/', '/terms/',
+}
+
+
+def _show_youtube_note(slug, lang):
+    if lang != 'en':
+        return True
+    if slug in _KEEP_YT_NOTE or 'youtube' in slug:
+        return True
+    return False
+
+
 def render(slug, p):
     url = DOMAIN + slug
     canon = p.get('canonical') or url
@@ -974,6 +992,9 @@ def render(slug, p):
     nav = ''.join(f'<a href="{prefix}{s}" data-i18n="{k}">{esc(t)}</a>' for s, k, t in NAV)
     crumbs = f'<div class="crumbs"><a href="{home}">{NAME}</a> / {esc(p["crumb"])}</div>' if p['crumb'] else ''
     faq_en = faq_html(p['faq']) if p['faq'] else ''
+    body = p['body']
+    if not _show_youtube_note(english_slug, lang):
+        body = body.replace('  ' + _YT_NOTE + '\n', '')
     top = language_switcher(lang, english_slug, alternates)
     mid = ''
     bottom = ''
@@ -989,6 +1010,7 @@ def render(slug, p):
         candidate = f'{prefix}{slug}' if prefix else slug
         return candidate if candidate in PAGES else slug
     footer_note = (STRINGS.get(lang) or STRINGS['en']).get('footer_note') or STRINGS['en']['footer_note']
+    fb_reels_link = '<a href="/facebook-reels-downloader/">Facebook Reels</a>' if lang == 'en' else ''
     return f"""<!doctype html>
 <html lang="{esc(lang)}"{dir_attr}>
 <head>
@@ -1025,14 +1047,14 @@ def render(slug, p):
 {top}
 {crumbs}
 <main>
-{p['body']}
+{body}
 {mid}
 {faq_en}
 {bottom}
 <section class="end"><h2 data-i18n="{end_key}">{end_fallback}</h2><a class="btn" data-i18n="end_btn" href="{home}">Open the downloader</a></section>
 </main>
 <footer>
-<nav><a href="{home}" data-i18n="nav_home">Home</a>{nav}<a href="{loc_href('/instagram-downloader/')}">Instagram</a><a href="{loc_href('/tiktok-downloader/')}">TikTok</a><a href="{loc_href('/youtube-downloader/')}">YouTube</a><a href="{loc_href('/twitter-downloader/')}">X</a><a href="{loc_href('/pinterest-downloader/')}">Pinterest</a><a href="{loc_href('/imgur-downloader/')}">Imgur</a><a href="{loc_href('/flickr-downloader/')}">Flickr</a><a href="{loc_href('/wikimedia-downloader/')}">Wikimedia</a><a href="/privacy/" data-i18n="nav_privacy">Privacy</a><a href="/terms/" data-i18n="nav_terms">Terms</a><a href="{loc_href('/troubleshooting/')}">Help</a><button type="button" class="text-link" id="cookie-settings" data-i18n="cookie_settings">Cookie settings</button></nav>
+<nav><a href="{home}" data-i18n="nav_home">Home</a>{nav}<a href="{loc_href('/instagram-downloader/')}">Instagram</a><a href="{loc_href('/tiktok-downloader/')}">TikTok</a><a href="{loc_href('/youtube-downloader/')}">YouTube</a><a href="{loc_href('/twitter-downloader/')}">X</a><a href="{loc_href('/pinterest-downloader/')}">Pinterest</a><a href="{loc_href('/imgur-downloader/')}">Imgur</a><a href="{loc_href('/flickr-downloader/')}">Flickr</a><a href="{loc_href('/wikimedia-downloader/')}">Wikimedia</a>{fb_reels_link}<a href="/privacy/" data-i18n="nav_privacy">Privacy</a><a href="/terms/" data-i18n="nav_terms">Terms</a><a href="{loc_href('/troubleshooting/')}">Help</a><button type="button" class="text-link" id="cookie-settings" data-i18n="cookie_settings">Cookie settings</button></nav>
 <p data-i18n="footer_note">{esc(footer_note)}</p>
 <p><a href="https://taxiro.ai/">Taxiro – free AI detector</a></p>
 </footer>
@@ -1065,6 +1087,7 @@ RELATED = """<h2>Downloaders for each site</h2>
 <li><a href="/instagram-photo-downloader/">Instagram photo downloader</a></li>
 <li><a href="/tiktok-downloader/">TikTok downloader without watermark</a></li>
 <li><a href="/facebook-downloader/">Facebook video downloader</a></li>
+<li><a href="/facebook-reels-downloader/">Facebook Reels downloader</a></li>
 <li><a href="/twitter-downloader/">Twitter video downloader</a></li>
 <li><a href="/pinterest-downloader/">Pinterest downloader</a></li>
 <li><a href="/reddit-downloader/">Reddit video downloader</a></li>
@@ -1111,7 +1134,7 @@ page('/', 'Bulk Video Downloader: Download Multiple Videos at Once',
 {plat('YouTube', 'Videos and Shorts as MP4, up to 720p, or MP3.', ['Video'], '/youtube-downloader/')}
 {plat('Instagram', 'Reels, video posts, single photos and carousel slides.', ['Video', 'Photo'], '/instagram-downloader/')}
 {plat('TikTok', 'Videos, usually without the watermark, and photo slideshows.', ['Video', 'Photo'], '/tiktok-downloader/')}
-{plat('Facebook', 'Public videos and photo posts.', ['Video', 'Photo'], '/facebook-downloader/')}
+{plat('Facebook', 'Public videos, Reels, and photo posts.', ['Video', 'Photo'], '/facebook-downloader/')}
 {plat('X', 'Videos and images on public posts.', ['Video', 'Photo'], '/twitter-downloader/')}
 {plat('Pinterest', 'Pins with a picture, a carousel, or a video.', ['Video', 'Photo'], '/pinterest-downloader/')}
 {plat('Reddit', 'Videos, images and galleries.', ['Video', 'Photo'], '/reddit-downloader/')}
@@ -1258,35 +1281,37 @@ def landing(slug, crumb, title, description, h1, lead, body_html, faq, howto):
 """, faq=faq, crumb=crumb, tool=True, howto=howto)
 
 
-landing('/instagram-downloader/', 'Instagram downloader',
-        'Instagram Downloader: Videos, Photos, and Reels',
-        'Instagram downloader for public videos, Reels, photos, and carousel posts. Paste up to 33 links and save one ZIP. No login and nothing to install.',
-        'Instagram Downloader',
-        'Download Instagram videos, Reels, photos, and carousel slides. Paste up to 33 public links and save one ZIP.',
+landing('/instagram-downloader/', 'Instagram video downloader',
+        'Instagram Video Downloader - Videos, Reels and Photos',
+        'Download Instagram videos, Reels, and photos online. Paste up to 33 public links and save one ZIP. No login. Stories are not supported.',
+        'Instagram Video Downloader',
+        'Download Instagram videos, Reels, and photos with this Instagram downloader. Paste up to 33 public links and save one ZIP online.',
         """<h2>How to download from Instagram</h2>
 <h3>Copy the URL</h3>
 <p>Open Instagram. On a Reel or a post, tap the paper plane or the three dots, then Copy link. A full instagram.com address and a short link both work. Repeat that for every post you want. You can copy them one after another before you come back here.</p>
 <h3>Paste the links</h3>
-<p>Press Add link for each post, or paste several links into one field and they split into rows. The counter stops at 33. Leave the format on Auto if the list mixes Reels and photo posts.</p>
+<p>Press Add link for each post, or paste several links into one field and they split into rows. The counter stops at 33. Leave the format on Auto if the list mixes Reels and photo posts. An Instagram video download starts from the post link, not from a username or a profile.</p>
 <h3>Download</h3>
 <p>Press Download. Each public Reel or video post becomes an MP4, up to 720p on this page. Each photo becomes a picture, and a carousel becomes one picture per slide, in order. When the rows finish, download one ZIP. Your browser saves it, usually in Downloads. On an iPhone it opens through Files.</p>
 <h2>Instagram videos, photos, Reels, and carousels</h2>
+<p>If you were looking for an Insta downloader or an IG download, this is that page for public posts. Paste the Reel, video, or photo link. Stories are not part of that list.</p>
 <h3>Video downloader</h3>
 <p>A public video post is saved as MP4. Instagram often stores picture and sound separately. When that happens the server joins them into one file before the ZIP is built. Videos longer than about 10 minutes are refused on this page. Choose Audio (MP3) if you only want the sound of a video or a Reel.</p>
-<h3>Photos downloader</h3>
-<p>A public photo post is saved as a picture in the size Instagram offers to someone who is not logged in. Keep Auto selected. Choosing MP3 skips photos, because an MP3 job is only the soundtrack.</p>
+<h3>Download Instagram photos</h3>
+<p>A public photo post is saved as a picture in the size Instagram offers to someone who is not logged in. Keep Auto selected. Choosing MP3 skips photos, because an MP3 job is only the soundtrack. The <a href="/instagram-photo-downloader/">Instagram photo downloader</a> is the same box with notes for still posts.</p>
 <h3>Reels downloader</h3>
-<p>Reels are short vertical videos. They are saved as MP4 in that same shape, up to 720p. If you only want Reels, the <a href="/instagram-reels-downloader/">Instagram Reels downloader</a> uses the same box with Reel-specific notes. Photo posts have their own page too: the <a href="/instagram-photo-downloader/">Instagram photo downloader</a>.</p>
+<p>Reels are short vertical videos. They are saved as MP4 in that same shape, up to 720p. If you only want Reels, the <a href="/instagram-reels-downloader/">Instagram Reels downloader</a> uses the same box with Reel-specific notes.</p>
 <h3>Carousel and album posts</h3>
 <p>A carousel, sometimes called an album, can mix photos and video slides. Auto mode saves every slide: pictures as images, and a video slide as MP4. The files are numbered in the order Instagram shows them, so a ten-slide post does not collapse into a single cover image.</p>
 <h2>Download many Instagram links at once</h2>
 <p>Paste a list instead of one link. That is the difference from a one-at-a-time Instagram downloader. Thirty Reels and three photo posts can share one batch. A post Instagram hides from logged-out visitors is marked on its row. The other links still finish, and the ZIP includes failures.txt so you can see what was skipped.</p>
 <p>Instagram limits how fast an unknown server may open posts. A long list can take a few minutes. If Instagram starts refusing requests, wait and press Download again for the rows that failed. This page never asks for your Instagram password.</p>
 <h2>On your phone and on a computer</h2>
-<p>Use Chrome, Firefox, Safari, or Edge. No extension, and no account on this site. On Android the ZIP goes to the browser Downloads folder. On iPhone, save it into Files, then move the pictures or videos into Photos if you want them in the camera roll. On a computer, open the ZIP and the files are ordinary MP4 and image files you can drop into a folder.</p>
+<p>Use Chrome, Firefox, Safari, or Edge. Nothing to install, and no account on this site. On Android the ZIP goes to the browser Downloads folder. On iPhone, save it into Files, then move the pictures or videos into Photos if you want them in the camera roll. On a computer, open the ZIP and the files are ordinary MP4 and image files you can drop into a folder.</p>
 <h2>What this Instagram downloader does not do</h2>
 <p>Stories are not supported. Private accounts are not supported. A post that only appears after you log in cannot be saved, because this site does not log in. There is no separate IGTV product. A long public video is just a video, with the same 720p and 10-minute limits. The page does not promise the original upload when Instagram only shows a smaller file to logged-out visitors.</p>""",
-        [('What can I download from Instagram?', 'Public Reels and video posts as MP4, public photos as pictures, and every slide of a public carousel. Audio (MP3) keeps only the sound of a video or Reel.'),
+        [('How do I download an Instagram video?', 'Copy the link of a public Reel or video post, paste it here, and press Download. You get an MP4 inside one ZIP. It runs in the browser.'),
+         ('What can I download from Instagram?', 'Public Reels and video posts as MP4, public photos as pictures, and every slide of a public carousel. Audio (MP3) keeps only the sound of a video or Reel.'),
          ('Do I need to log in or create an account?', 'No. Only posts that open without an Instagram login can be saved. This page never asks for your password.'),
          ('Can I download from a private account?', 'No. If you cannot open the post in a private browser window, this downloader cannot open it either.'),
          ('Does it save every slide of a carousel?', 'Yes, when the post is public. Each slide is its own file, numbered in order. A video slide is an MP4 next to the pictures.'),
@@ -1394,7 +1419,7 @@ landing('/facebook-downloader/', 'Facebook downloader',
 <h3>Download one ZIP</h3>
 <p>Press Download. A public video is saved as MP4, up to 720p and about 10 minutes. A public photo post is saved as pictures when Auto is selected. Your browser then saves one ZIP. If a browser plays a file instead of saving it, use your browser's save command on that file. The ZIP button is the normal path.</p>
 <h2>Public videos and public photos</h2>
-<p>Video posts become MP4. When Facebook splits picture and sound, the server joins them into one file. Photo posts become image files, one per picture. Reels that are public are treated as videos. This page does not have a separate button that strips audio and another that puts it back. You choose Video (MP4) or Audio (MP3) before the batch starts.</p>
+<p>Video posts become MP4. When Facebook splits picture and sound, the server joins them into one file. Photo posts become image files, one per picture. A public Reel is a video too. The <a href="/facebook-reels-downloader/">Facebook Reels downloader</a> uses the same box, with notes for facebook.com/reel and fb.watch links. You choose Video (MP4) or Audio (MP3) before the batch starts.</p>
 <h2>Many Facebook links at once</h2>
 <p>One-link Facebook tools make you repeat the paste for every video. Here the list is one job. A link Facebook blocks is marked with the reason, often because the server is not logged in. The other links still finish, and failures.txt records the misses.</p>
 <p>Facebook frequently refuses data-center addresses. That is a real limit, not a hidden success. When it happens you will see it on the row. Waiting and trying again sometimes helps. Sending your Facebook password will not, because this site never asks for it and would not use it.</p>
@@ -1416,33 +1441,76 @@ landing('/facebook-downloader/', 'Facebook downloader',
          ('Paste up to 33 links', 'Facebook links can share a batch with other sites.'),
          ('Download the ZIP', 'Public videos become MP4. Public photos stay pictures in Auto mode.')])
 
+landing('/facebook-reels-downloader/', 'Facebook Reels downloader',
+        'Facebook Reels Downloader - Download Reels as MP4',
+        'Download public Facebook Reels as MP4, or the sound as MP3. Paste up to 33 reel links, including fb.watch, and save one ZIP. No login.',
+        'Facebook Reels Downloader',
+        'Download public Facebook Reels as MP4. Paste up to 33 reel links and save one ZIP. Choose MP3 if you only want the sound.',
+        """<h2>How to download a Facebook Reel</h2>
+<h3>Copy the Reel link</h3>
+<p>Open a Reel that anyone can watch without signing in. Tap Share, then Copy link. A facebook.com/reel/… address is the one this page expects. An fb.watch short link works too, when it points at a public Reel or video. A profile, a Page home, or a group wall is not a single Reel.</p>
+<h3>Paste up to 33 links</h3>
+<p>Press Add link for each Reel, or paste several links into one field and they split into rows. The counter stops at 33. You can put public Facebook videos next to Reels, or mix in a YouTube or Instagram link. The <a href="/facebook-downloader/">Facebook video downloader</a> and the <a href="/">home page</a> use the same rows.</p>
+<h3>Save one ZIP of MP4 files</h3>
+<p>Leave Auto selected, or choose Video (MP4), then press Download. Each public Reel becomes one MP4. Choose Audio (MP3) first if you only want the sound, saved at 192 kbps. When the rows finish, your browser saves one ZIP, usually in Downloads. On an iPhone it opens through Files.</p>
+<h2>Public Reels, as MP4</h2>
+<p>A Facebook Reel is a short public video. This downloader asks Facebook for that video and keeps one file: the HD copy when Facebook offers a public HD file, otherwise the SD copy. It does not save both. When Facebook splits picture and sound, the server joins them into one MP4 before the ZIP is built.</p>
+<p>The quality menu on this page goes up to 720p, and you can pick 480p or 360p for a smaller file. A Reel longer than about 10 minutes is refused. That is the same cap as the rest of this site, not a promise of the original upload.</p>
+<h2>Convert a Facebook Reel to MP4 or MP3</h2>
+<p>Video (MP4) is the normal result. Audio (MP3) keeps the soundtrack and drops the picture. There is no separate converter to install. Set the format, then press Download. Photo posts have no soundtrack in MP3 mode; use Auto on the <a href="/facebook-photo-downloader/">Facebook photo downloader</a> if the list also has pictures.</p>
+<h2>Many Reels, one ZIP</h2>
+<p>A one-link saver makes you repeat the paste for every Reel. Here the list is one job. A Reel Facebook hides from logged-out visitors is marked on its row. The other links still finish, and failures.txt inside the ZIP lists what was skipped.</p>
+<p>Facebook often refuses a data-center address. When that happens the row says so. Waiting and retrying that link sometimes helps. Sending a Facebook password will not, because this site never asks for one and would not use it.</p>
+<h2>On a phone and on a computer</h2>
+<p>In the Facebook app, open the public Reel, use Share, then Copy link. On a computer, copy the facebook.com/reel or fb.watch address from the bar. Paste it on this page in Chrome, Firefox, Safari, or Edge. Nothing to install. Android and a computer usually save the ZIP in Downloads. On iPhone, open it in Files, then move the MP4 into Photos if you want it in the camera roll.</p>
+<h2>What this Facebook Reels downloader does not do</h2>
+<p>It saves public Reels only. It does not download Facebook Stories. It does not open friends-only Reels, private groups, or a Reel that Facebook shows only after a login. It does not claim a live video that never published a file. It does not crawl a profile: you paste each Reel you want. If a public Reel still fails, the row gives the reason and the rest of the batch continues.</p>""",
+        [('How do I download a Facebook Reel?', 'Copy the link of a public Reel, paste it here with any other public links, and download one ZIP.'),
+         ('Can I convert Facebook Reels to MP4?', 'Yes. Auto or Video (MP4) saves each public Reel as one MP4 file.'),
+         ('Can I save only the sound?', 'Yes. Choose Audio (MP3) before you press Download. The sound is saved at 192 kbps.'),
+         ('Do fb.watch links work?', 'Yes, when the short link points at a public Reel or video. facebook.com/reel/… links work the same way.'),
+         ('Can I download a private Reel?', 'No. If Facebook asks you to log in before the Reel plays, this page cannot see it either.'),
+         ('Does it download Facebook Stories?', 'No. Stories are not supported.'),
+         ('How many Reels at once?', 'Up to 33 on this page, in one ZIP, and about 120 links per hour from one address.'),
+         ('Why was a Reel blocked?', 'Facebook often refuses visitors that are not logged in, especially from a data-center address. The reason is on that row. The other Reels still finish.'),
+         ('Where is the file saved?', 'Your browser saves one ZIP, usually in Downloads. On iPhone, use Files.')],
+        [('Copy the Reel link', 'Use Share on a public Reel, then Copy link. facebook.com/reel and fb.watch links both work when the Reel is public.'),
+         ('Paste up to 33 links', 'Add each Reel, or paste a list into one field. Other public sites can share the batch.'),
+         ('Download one ZIP', 'MP4 keeps the video. MP3 keeps only the sound.')])
+
 landing('/twitter-downloader/', 'Twitter video downloader',
-        'Twitter Video Downloader for Public X Posts',
-        'Twitter video downloader for public posts on X. Save the video as MP4 or the images as pictures. Paste up to 33 links and download one ZIP.',
+        'Twitter Video Downloader - X Video Downloader (MP4, Bulk)',
+        'Twitter video downloader and X video downloader for public posts. Save videos from Twitter as MP4. Paste up to 33 links and get one ZIP.',
         'Twitter Video Downloader',
-        'Download public videos and images from X, formerly Twitter. Paste up to 33 post links and save one ZIP.',
-        """<h2>How to download a Twitter video</h2>
+        'Save videos from public Twitter and X posts as MP4. Paste up to 33 links into this X video downloader and get one ZIP.',
+        """<h2>How to save videos from Twitter</h2>
 <h3>Copy the post link</h3>
-<p>Open the post on X. Tap Share, then Copy link. Both x.com and twitter.com addresses work. Copy each post you want. A text-only post has nothing to save.</p>
+<p>Open the post on X, the site that used to be called Twitter. Tap Share, then Copy link. Both x.com and twitter.com addresses work. Copy each post you want. A text-only post has nothing to save.</p>
 <h3>Paste the list</h3>
-<p>Press Add link for each post, or paste several links into one field. Leave Auto selected so a video and any images on the post are both kept.</p>
+<p>Press Add link for each post, or paste several links into one field and they split into rows. This Twitter downloader stops at 33. Leave Auto selected so a video and any images on the post are both kept.</p>
 <h3>Download the ZIP</h3>
-<p>Press Download. A public video becomes an MP4 up to 720p. Images become pictures, one file each. Your browser saves one ZIP.</p>
+<p>Press Download. A public video becomes an MP4, up to 720p on this page. Images become pictures, one file each. Choose Audio (MP3) if you only want the sound of a video. Your browser saves one ZIP.</p>
+<h2>Twitter video downloader and X video downloader</h2>
+<p>X and Twitter are the same posts here. A link you copied last year on twitter.com and a link you copy today on x.com both point at a public post, and both can sit in one list. The file is an ordinary MP4 when the post has a video. This is a bulk save: up to 33 posts, one ZIP, not a separate download for every status.</p>
 <h2>Videos and images</h2>
-<p>Video posts are MP4. Image posts, and pictures attached to a post, are saved as image files. Choose Audio (MP3) only when you want the sound of a video and not the pictures. Protected accounts and posts that only appear when you are logged in cannot be saved.</p>
+<p>Video posts are MP4. When X splits picture and sound, the server joins them into one file. Image posts, and pictures attached to a post, are saved as image files. Choose Audio (MP3) only when you want the sound of a video and not the pictures. The <a href="/twitter-photo-downloader/">X photo downloader</a> is the same box with notes for still images. Protected accounts and posts that only appear when you are logged in cannot be saved.</p>
 <h2>Several posts, one ZIP</h2>
-<p>Paste the thread of links you actually need, not a whole profile. This page does not crawl an account. It saves the posts whose links you pasted. A failed post is listed, and the others still finish.</p>
+<p>Paste the posts you actually need, not a whole profile. This page does not crawl an account or a search. It saves the posts whose links you pasted. A failed post is listed in failures.txt, and the others still finish. Videos longer than about 10 minutes are refused on this page.</p>
 <h2>Phone and computer</h2>
-<p>Copy the link in X, then paste it in your browser on this page. No extension. The same steps work on a computer from x.com.</p>""",
-        [('Does it work with X and Twitter links?', 'Yes. x.com and twitter.com links to a public post are both accepted.'),
+<p>Copy the link in the X app, then paste it in your browser on this page. No extension and no account on this site. The same steps work on a computer from x.com or twitter.com. On Android and a computer the ZIP usually lands in Downloads. On iPhone, open it in Files.</p>
+<h2>What this page does not do</h2>
+<p>It does not log in to X. It does not open protected accounts. It does not download a profile from one link. It does not promise a taller file than the public post already offers. The cap on this page is 720p and about 10 minutes.</p>""",
+        [('How do I save videos from Twitter?', 'Copy the link of a public post on X or Twitter, paste up to 33 links, and download one ZIP of MP4 files.'),
+         ('Does it work with X and Twitter links?', 'Yes. This X video downloader accepts x.com and twitter.com links to a public post.'),
+         ('Is the file MP4?', 'Yes for a public video. Choose Audio (MP3) if you only want the sound. Auto also keeps pictures when the post has them.'),
          ('Can I save images from a post?', 'Yes. Auto mode saves the pictures as well as a video when the post has them.'),
          ('What if the post has no video?', 'An image post still saves the pictures. A text-only post has nothing to download.'),
          ('Can I download protected accounts?', 'No. The site never logs in.'),
-         ('How many links?', 'Up to 33, in one ZIP.'),
-         ('Where is the file saved?', 'Your browser saves the ZIP, usually in Downloads.')],
-        [('Copy the post link', 'Tap Share on the X post, then Copy link.'),
-         ('Paste up to 33 links', 'x.com and twitter.com links both work.'),
-         ('Download', 'Auto keeps the video, the images, or both.')])
+         ('How many links?', 'Up to 33, in one ZIP. About 120 links per hour from one address.'),
+         ('Where is the file saved?', 'Your browser saves the ZIP, usually in Downloads. On iPhone, use Files.')],
+        [('Copy the post link', 'Tap Share on the X or Twitter post, then Copy link.'),
+         ('Paste up to 33 links', 'x.com and twitter.com links both work. A profile link is not enough.'),
+         ('Download one ZIP', 'Auto keeps the video, the images, or both. MP4 is the video file.')])
 
 landing('/pinterest-downloader/', 'Pinterest downloader',
         'Pinterest Downloader - Save Pins, Images, and Videos',
