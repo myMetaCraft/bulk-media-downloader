@@ -1087,6 +1087,7 @@ def render(slug, p):
 <meta name="twitter:title" content="{esc(p['title'])}">
 <meta name="twitter:description" content="{esc(p['description'])}">
 <meta name="theme-color" content="#2346d9">
+<meta name="google-adsense-account" content="ca-pub-3268132968970296">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -2022,6 +2023,11 @@ def _retire_paid_pages():
             del PAGES[slug]
     for slug in RETIRED_SLUGS:
         retired.setdefault(slug, '/')
+    # Locale /pricing/ pages were left on disk after paid pages were retired.
+    # Keep those live stubs in sync (same redirect, including verification meta).
+    from locale_full import SHIPPED_LANGS
+    for lang in SHIPPED_LANGS:
+        retired.setdefault(f'/{lang}/pricing/', f'/{lang}/')
     return retired
 
 
@@ -2033,6 +2039,7 @@ def _redirect_stub(target):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{NAME}</title>
 <meta name="robots" content="noindex, follow">
+<meta name="google-adsense-account" content="ca-pub-3268132968970296">
 <link rel="canonical" href="{DOMAIN}{target}">
 <meta http-equiv="refresh" content="0; url={target}">
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "a36474dbed0447ef83e94d67f3eb4e3b"}}'></script>
@@ -2085,6 +2092,8 @@ def write():
     robots.append(f'Sitemap: {DOMAIN}/sitemap.xml')
     with open(os.path.join(SITE, 'robots.txt'), 'w') as f:
         f.write('\n'.join(robots) + '\n')
+    with open(os.path.join(SITE, 'ads.txt'), 'w', encoding='utf-8') as f:
+        f.write('google.com, pub-3268132968970296, DIRECT, f08c47fec0942fa0\n')
     with open(os.path.join(SITE, 'llms.txt'), 'w', encoding='utf-8') as f:
         f.write(_llms_text(False))
     with open(os.path.join(SITE, 'llms-full.txt'), 'w', encoding='utf-8') as f:
