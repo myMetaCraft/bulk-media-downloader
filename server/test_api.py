@@ -253,6 +253,27 @@ class ApiTest(unittest.TestCase):
         self.assertIn('href="/"', howto)
         self.assertNotIn('/ads.js', howto)
 
+    def test_adsense_verification_without_ad_units(self):
+        site = os.path.join(os.path.dirname(__file__), '..', 'site')
+        ads = open(os.path.join(site, 'ads.txt'), encoding='utf-8').read()
+        self.assertEqual(ads, 'google.com, pub-3268132968970296, DIRECT, f08c47fec0942fa0\n')
+        meta = '<meta name="google-adsense-account" content="ca-pub-3268132968970296">'
+        pages = []
+        for dirpath, _, files in os.walk(site):
+            for name in files:
+                if name.endswith('.html'):
+                    pages.append(os.path.join(dirpath, name))
+        self.assertGreater(len(pages), 100)
+        for path in pages:
+            with open(path, encoding='utf-8') as handle:
+                text = handle.read()
+            self.assertIn(meta, text, os.path.relpath(path, site))
+            self.assertNotIn('pagead2.googlesyndication.com', text, os.path.relpath(path, site))
+            self.assertNotIn('adsbygoogle', text, os.path.relpath(path, site))
+        for name in ('sitemap.xml', 'sitemap-en.xml', 'sitemap-hi.xml'):
+            sitemap = open(os.path.join(site, name), encoding='utf-8').read()
+            self.assertNotIn('/ads.txt', sitemap, name)
+
     def test_quality_is_capped_at_720(self):
         self.assertEqual(web.resolve_request({'quality': 'best'}), ('720', False))
         self.assertEqual(web.resolve_request({'quality': '1080'}), ('720', False))
