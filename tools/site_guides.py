@@ -265,7 +265,7 @@ def _add_guides(page, TOOL, LIMITS_TABLE=""):
 <li><a href="/youtube-downloader/">YouTube</a> — public videos and Shorts as MP4, or MP3. A playlist link saves that one video, not the whole playlist. Age-restricted videos that need a login are skipped.</li>
 <li><a href="/instagram-downloader/">Instagram</a> — public Reels, video posts, photos, and carousel slides. Not Stories, Highlights, or private accounts.</li>
 <li><a href="/tiktok-downloader/">TikTok</a> — public videos, usually without the watermark when TikTok serves that file, and photo slideshows. Not Stories.</li>
-<li><a href="/facebook-downloader/">Facebook</a> — public videos (one file, HD when it exists) and public photo posts.</li>
+<li><a href="/facebook-downloader/">Facebook</a> — public videos (one file, HD when it exists), <a href="/facebook-reels-downloader/">Reels</a>, and public photo posts. facebook.com/reel and fb.watch links work when the Reel is public.</li>
 <li><a href="/twitter-downloader/">X (Twitter)</a> — public videos and images.</li>
 <li><a href="/pinterest-downloader/">Pinterest</a> — public pins: picture, carousel slides, or video.</li>
 <li><a href="/reddit-downloader/">Reddit</a> — public videos, images, and galleries, without a Reddit login.</li>
