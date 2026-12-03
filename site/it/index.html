@@ -127,6 +127,9 @@ details p{margin:10px 0 2px;color:var(--muted)}
 .prose p,.prose li{color:#24344b}
 .crumbs{font-size:14px;color:var(--muted);margin-top:10px}
 .crumbs a{color:var(--muted)}
+.crumbs ol{display:flex;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.crumbs li:not(:last-child)::after{content:" / "}
+.crumbs li span{color:var(--ink)}
 .end{background:var(--ink);color:#fff;border-radius:20px;padding:34px;margin:70px 0 30px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
 .end h2{margin:0;color:#fff;font-size:28px}
 .end .btn{background:var(--marker);color:var(--ink);margin-left:auto}
@@ -262,7 +265,7 @@ html.no-ads .ad-slot{display:none !important}
 <section class="end"><h2 data-i18n="end_h_plain">Paste the links. Get the files.</h2><a class="btn" data-i18n="end_btn" href="/it/">Open the downloader</a></section>
 </main>
 <footer>
-<nav><a href="/it/" data-i18n="nav_home">Home</a><a href="/it/youtube-downloader/" data-i18n="nav_yt">YouTube</a><a href="/it/instagram-downloader/" data-i18n="nav_ig">Instagram</a><a href="/it/tiktok-downloader/" data-i18n="nav_tt">TikTok</a><a href="/it/facebook-downloader/" data-i18n="nav_fb">Facebook</a><a href="/it/instagram-downloader/">Instagram</a><a href="/it/tiktok-downloader/">TikTok</a><a href="/it/youtube-downloader/">YouTube</a><a href="/it/twitter-downloader/">X</a><a href="/it/pinterest-downloader/">Pinterest</a><a href="/it/imgur-downloader/">Imgur</a><a href="/it/flickr-downloader/">Flickr</a><a href="/it/wikimedia-downloader/">Wikimedia</a><a href="/privacy/" data-i18n="nav_privacy">Privacy</a><a href="/terms/" data-i18n="nav_terms">Terms</a><a href="/it/troubleshooting/">Help</a><button type="button" class="text-link" id="cookie-settings" data-i18n="cookie_settings">Cookie settings</button></nav>
+<nav><a href="/it/" data-i18n="nav_home">Home</a><a href="/it/youtube-downloader/" data-i18n="nav_yt">YouTube</a><a href="/it/instagram-downloader/" data-i18n="nav_ig">Instagram</a><a href="/it/tiktok-downloader/" data-i18n="nav_tt">TikTok</a><a href="/it/facebook-downloader/" data-i18n="nav_fb">Facebook</a><a href="/it/instagram-downloader/">Instagram</a><a href="/it/tiktok-downloader/">TikTok</a><a href="/it/youtube-downloader/">YouTube</a><a href="/it/twitter-downloader/">X</a><a href="/it/pinterest-downloader/">Pinterest</a><a href="/it/imgur-downloader/">Imgur</a><a href="/it/flickr-downloader/">Flickr</a><a href="/it/wikimedia-downloader/">Wikimedia</a><a href="/it/bulk-download-guide/">Guida al download in blocco</a><a href="/it/supported-sites/">Siti supportati</a><a href="/it/compare-downloaders/">Confronta i downloader</a><a href="/privacy/" data-i18n="nav_privacy">Privacy</a><a href="/terms/" data-i18n="nav_terms">Terms</a><a href="/it/troubleshooting/">Help</a><button type="button" class="text-link" id="cookie-settings" data-i18n="cookie_settings">Cookie settings</button></nav>
 <p data-i18n="footer_note">Scarica solo ciò che hai creato o che hai il diritto di usare. Bulk Media Downloader non è affiliato a Instagram, Meta, TikTok, YouTube, X, Facebook, Pinterest o Reddit; i nomi indicano solo quali link il sito legge.</p>
 <p><a href="https://taxiro.ai/">Taxiro – free AI detector</a></p>
 </footer>

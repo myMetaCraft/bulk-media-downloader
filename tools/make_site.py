@@ -5,6 +5,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, 'site')
 DOMAIN = 'https://bulkmediadownloader.com'
 TODAY = datetime.date.today().isoformat()
+# Bump only when the privacy or terms text itself changes (not on every rebuild).
+LEGAL_UPDATED = '2026-12-03'
 NAME = 'Bulk Media Downloader'
 # Change this one constant to point Google Analytics 4 at another property.
 GA_MEASUREMENT_ID = 'G-F0VVLE71P2'
@@ -87,6 +89,9 @@ details p{margin:10px 0 2px;color:var(--muted)}
 .prose p,.prose li{color:#24344b}
 .crumbs{font-size:14px;color:var(--muted);margin-top:10px}
 .crumbs a{color:var(--muted)}
+.crumbs ol{display:flex;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.crumbs li:not(:last-child)::after{content:" / "}
+.crumbs li span{color:var(--ink)}
 .end{background:var(--ink);color:#fff;border-radius:20px;padding:34px;margin:70px 0 30px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
 .end h2{margin:0;color:#fff;font-size:28px}
 .end .btn{background:var(--marker);color:var(--ink);margin-left:auto}
@@ -1012,13 +1017,23 @@ def render(slug, p):
         graph.append({'@type': 'FAQPage', 'mainEntity': [
             {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': re.sub('<[^>]+>', '', a)}}
             for q, a in p['faq']]})
-    if p['crumb']:
-        graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
-            {'@type': 'ListItem', 'position': 1, 'name': NAME, 'item': DOMAIN + home},
-            {'@type': 'ListItem', 'position': 2, 'name': p['crumb'], 'item': url}]})
+    crumb_name = (p.get('crumb') or '').strip() or (p.get('h1') or p.get('title') or '').strip()
+    if p['crumb'] and crumb_name:
+        def list_item(position, name, item_url):
+            return {'@type': 'ListItem', 'position': position, 'name': name,
+                    'item': {'@type': 'WebPage', '@id': item_url, 'name': name, 'url': item_url}}
+        graph[2]['breadcrumb'] = {'@id': url + '#breadcrumb'}
+        graph.append({'@type': 'BreadcrumbList', '@id': url + '#breadcrumb', 'itemListElement': [
+            list_item(1, NAME, DOMAIN + home),
+            list_item(2, crumb_name, url)]})
     ld = [{'@context': 'https://schema.org', '@graph': graph}]
     nav = ''.join(f'<a href="{prefix}{s}" data-i18n="{k}">{esc(t)}</a>' for s, k, t in NAV)
-    crumbs = f'<div class="crumbs"><a href="{home}">{NAME}</a> / {esc(p["crumb"])}</div>' if p['crumb'] else ''
+    crumbs = (
+        f'<nav class="crumbs" aria-label="Breadcrumb"><ol>'
+        f'<li><a href="{home}">{esc(NAME)}</a></li>'
+        f'<li><span>{esc(crumb_name)}</span></li>'
+        f'</ol></nav>'
+    ) if p['crumb'] and crumb_name else ''
     faq_en = faq_html(p['faq']) if p['faq'] else ''
     body = p['body']
     if not _show_youtube_note(english_slug, lang):
@@ -1039,6 +1054,16 @@ def render(slug, p):
         return candidate if candidate in PAGES else slug
     footer_note = (STRINGS.get(lang) or STRINGS['en']).get('footer_note') or STRINGS['en']['footer_note']
     fb_reels_link = '<a href="/facebook-reels-downloader/">Facebook Reels</a>' if lang == 'en' else ''
+    def footer_page_link(english_slug, fallback):
+        href = loc_href(english_slug)
+        data = PAGES.get(href) or PAGES.get(english_slug) or {}
+        label = (data.get('crumb') or fallback).strip() or fallback
+        return f'<a href="{href}">{esc(label)}</a>'
+    guide_links = (
+        footer_page_link('/bulk-download-guide/', 'Bulk download guide')
+        + footer_page_link('/supported-sites/', 'Supported sites')
+        + footer_page_link('/compare-downloaders/', 'Compare downloaders')
+    )
     return f"""<!doctype html>
 <html lang="{esc(lang)}"{dir_attr}>
 <head>
@@ -1068,7 +1093,7 @@ def render(slug, p):
 {consent_head()}
 <style>{CSS}{TOOL_CSS if p.get('tool') else ''}</style>
 <script type="application/ld+json">{json.dumps(ld, separators=(',', ':'))}</script>
-<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a36474dbed0447ef83e94d67f3eb4e3b"}'></script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "a36474dbed0447ef83e94d67f3eb4e3b"}}'></script>
 </head>
 <body class="{'sub' if p['crumb'] else 'home'}">
 <div class="wrap">
@@ -1083,7 +1108,7 @@ def render(slug, p):
 <section class="end"><h2 data-i18n="{end_key}">{end_fallback}</h2><a class="btn" data-i18n="end_btn" href="{home}">Open the downloader</a></section>
 </main>
 <footer>
-<nav><a href="{home}" data-i18n="nav_home">Home</a>{nav}<a href="{loc_href('/instagram-downloader/')}">Instagram</a><a href="{loc_href('/tiktok-downloader/')}">TikTok</a><a href="{loc_href('/youtube-downloader/')}">YouTube</a><a href="{loc_href('/twitter-downloader/')}">X</a><a href="{loc_href('/pinterest-downloader/')}">Pinterest</a><a href="{loc_href('/imgur-downloader/')}">Imgur</a><a href="{loc_href('/flickr-downloader/')}">Flickr</a><a href="{loc_href('/wikimedia-downloader/')}">Wikimedia</a>{fb_reels_link}<a href="/privacy/" data-i18n="nav_privacy">Privacy</a><a href="/terms/" data-i18n="nav_terms">Terms</a><a href="{loc_href('/troubleshooting/')}">Help</a><button type="button" class="text-link" id="cookie-settings" data-i18n="cookie_settings">Cookie settings</button></nav>
+<nav><a href="{home}" data-i18n="nav_home">Home</a>{nav}<a href="{loc_href('/instagram-downloader/')}">Instagram</a><a href="{loc_href('/tiktok-downloader/')}">TikTok</a><a href="{loc_href('/youtube-downloader/')}">YouTube</a><a href="{loc_href('/twitter-downloader/')}">X</a><a href="{loc_href('/pinterest-downloader/')}">Pinterest</a><a href="{loc_href('/imgur-downloader/')}">Imgur</a><a href="{loc_href('/flickr-downloader/')}">Flickr</a><a href="{loc_href('/wikimedia-downloader/')}">Wikimedia</a>{fb_reels_link}{guide_links}<a href="/privacy/" data-i18n="nav_privacy">Privacy</a><a href="/terms/" data-i18n="nav_terms">Terms</a><a href="{loc_href('/troubleshooting/')}">Help</a><button type="button" class="text-link" id="cookie-settings" data-i18n="cookie_settings">Cookie settings</button></nav>
 <p data-i18n="footer_note">{esc(footer_note)}</p>
 <p><a href="https://taxiro.ai/">Taxiro – free AI detector</a></p>
 </footer>
@@ -1650,7 +1675,7 @@ landing('/dailymotion-downloader/', 'Dailymotion downloader',
 # ------------------------------------------------------------------ legal
 page('/privacy/', 'Privacy | Bulk Media Downloader', 'What Bulk Media Downloader stores: links for the download, an in-memory rate limit, and files for about an hour.',
      'Privacy', f"""<h1>Privacy</h1><div class="prose">
-<p>Updated {TODAY}.</p>
+<p>Updated {LEGAL_UPDATED}.</p>
 <h2>Downloading on this website</h2>
 <p>When you press Download, the links you pasted are sent to our download server, which runs in the EU on a server rented from Hetzner. If that server cannot be reached, the page can fall back to a backup server hosted by Railway. The server fetches the public posts and prepares one ZIP. The files and the ZIP are deleted about one hour after the ZIP is ready. Your IP address is kept only in memory, to limit how many links one visitor can send per hour. It is not written to a database. We do not keep an account of what you downloaded, and the job disappears when the server restarts or the hour is up.</p>
 <p>If a human-check is turned on (Cloudflare Turnstile), the page loads Cloudflare's script and the server asks Cloudflare whether the check succeeded. That is off unless the operator sets it up. Turnstile uses its own cookies according to Cloudflare's policy.</p>
@@ -1666,7 +1691,7 @@ page('/privacy/', 'Privacy | Bulk Media Downloader', 'What Bulk Media Downloader
 
 page('/terms/', 'Terms of use | Bulk Media Downloader', 'Terms of use: download only content you have the rights to. Bulk Media Downloader is provided as it is.',
      'Terms of use', f"""<h1>Terms of use</h1><div class="prose">
-<p>Updated {TODAY}.</p>
+<p>Updated {LEGAL_UPDATED}.</p>
 <p>{NAME} is a website. It is provided as it is, without any warranty. We are not liable for any damage from using it, as far as the law allows.</p>
 <p>You may download only content you created, or content that is freely licensed so that you have the right to save it. You must follow the terms of the sites you download from. You are responsible for what you download and what you do with it. Do not use {NAME} to infringe anyone's copyright or other rights.</p>
 <p>The website is a convenience for small batches of public links: up to 33 at once, video up to 720p, and a limit on length and size. Auto also saves photos from posts and carousels when the site provides them. A link that fails does not cancel the others. Files are deleted from the server about one hour after the ZIP is ready. We can refuse or slow a visitor who sends too many links.</p>
@@ -1833,6 +1858,69 @@ def _llms_text(full=False):
     return '\n'.join(lines)
 
 
+def _load_existing_lastmods():
+    """Read lastmod values already written to site/sitemaps, keyed by loc URL."""
+    import xml.etree.ElementTree as ET
+    found = {}
+    if not os.path.isdir(SITE):
+        return found
+    for name in os.listdir(SITE):
+        if not (name == 'sitemap.xml' or (name.startswith('sitemap-') and name.endswith('.xml'))):
+            continue
+        path = os.path.join(SITE, name)
+        try:
+            tree = ET.parse(path)
+        except (ET.ParseError, OSError):
+            continue
+        for el in tree.iter():
+            if not el.tag.endswith('url'):
+                continue
+            loc = last = None
+            for child in el:
+                if child.tag.endswith('loc') and child.text:
+                    loc = child.text.strip()
+                elif child.tag.endswith('lastmod') and child.text:
+                    last = child.text.strip()
+            if loc and last:
+                found[loc] = last
+    return found
+
+
+def _git_commit_date(relpath):
+    """YYYY-MM-DD of the last commit that touched relpath, or None."""
+    import subprocess
+    try:
+        out = subprocess.check_output(
+            ['git', 'log', '-1', '--format=%cs', '--', relpath],
+            cwd=ROOT, text=True, stderr=subprocess.DEVNULL,
+        ).strip()
+        return out or None
+    except (subprocess.CalledProcessError, OSError):
+        return None
+
+
+def _page_html_path(slug):
+    folder = os.path.join(SITE, slug.strip('/'))
+    return os.path.join(folder, 'index.html')
+
+
+def lastmod_for_page(slug, new_html, existing_lastmods):
+    """Keep the previous lastmod when the generated HTML did not change."""
+    loc = DOMAIN + slug
+    path = _page_html_path(slug)
+    old = None
+    if os.path.isfile(path):
+        with open(path, encoding='utf-8') as f:
+            old = f.read()
+    if old is not None and old == new_html:
+        rel = os.path.relpath(path, ROOT)
+        return existing_lastmods.get(loc) or _git_commit_date(rel) or TODAY
+    return TODAY
+
+
+PAGE_LASTMODS = {}
+
+
 def sitemap_indexable():
     """Pages Google should see. Utility pages with noindex stay out of the sitemap."""
     out = []
@@ -1841,6 +1929,7 @@ def sitemap_indexable():
         if 'noindex' in robots:
             continue
         loc = DOMAIN + slug
+        lastmod = PAGE_LASTMODS.get(slug, TODAY)
         alts = p.get('alternates') or {}
         links = ''
         if alts:
@@ -1848,7 +1937,7 @@ def sitemap_indexable():
                 f'<xhtml:link rel="alternate" hreflang="{html.escape(code, quote=True)}" href="{html.escape(href, quote=True)}"/>'
                 for code, href in alts.items()
             )
-        out.append(f'<url><loc>{loc}</loc><lastmod>{TODAY}</lastmod>{links}</url>')
+        out.append(f'<url><loc>{loc}</loc><lastmod>{lastmod}</lastmod>{links}</url>')
     return out
 
 
@@ -1883,8 +1972,9 @@ def write_sitemaps():
                 f'<xhtml:link rel="alternate" hreflang="{html.escape(code, quote=True)}" href="{html.escape(href, quote=True)}"/>'
                 for code, href in alts.items()
             )
+        lastmod = PAGE_LASTMODS.get(slug, TODAY)
         groups.setdefault(lang, []).append(
-            f'<url><loc>{loc}</loc><lastmod>{TODAY}</lastmod>{links}</url>'
+            f'<url><loc>{loc}</loc><lastmod>{lastmod}</lastmod>{links}</url>'
         )
     order = ['en'] + [c for c in LOCALE_META if c != 'en']
     for lang in groups:
@@ -1902,8 +1992,11 @@ def write_sitemaps():
         name = f'sitemap-{lang}.xml'
         with open(os.path.join(SITE, name), 'w', encoding='utf-8') as f:
             f.write(header + ''.join(groups[lang]) + '</urlset>\n')
+        dates = [PAGE_LASTMODS.get(p_slug, TODAY) for p_slug, p in PAGES.items()
+                 if (p.get('lang') or 'en') == lang and 'noindex' not in (p.get('robots') or '')]
+        index_lastmod = max(dates) if dates else TODAY
         index_parts.append(
-            f'<sitemap><loc>{DOMAIN}/{name}</loc><lastmod>{TODAY}</lastmod></sitemap>'
+            f'<sitemap><loc>{DOMAIN}/{name}</loc><lastmod>{index_lastmod}</lastmod></sitemap>'
         )
     with open(os.path.join(SITE, 'sitemap.xml'), 'w', encoding='utf-8') as f:
         f.write(
@@ -1942,7 +2035,7 @@ def _redirect_stub(target):
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="{DOMAIN}{target}">
 <meta http-equiv="refresh" content="0; url={target}">
-<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a36474dbed0447ef83e94d67f3eb4e3b"}'></script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "a36474dbed0447ef83e94d67f3eb4e3b"}}'></script>
 </head>
 <body>
 <p><a href="{target}">{NAME}</a></p>
@@ -1963,11 +2056,15 @@ def write():
         PAGES['/']['body'] = PAGES['/']['body'].replace('__HOWTO_LINKS__', HOWTO_LINKS)
     retired = _retire_paid_pages()
     _check_meta_lengths()
+    existing_lastmods = _load_existing_lastmods()
+    PAGE_LASTMODS.clear()
     for slug, p in PAGES.items():
+        html_out = render(slug, p)
+        PAGE_LASTMODS[slug] = lastmod_for_page(slug, html_out, existing_lastmods)
         folder = os.path.join(SITE, slug.strip('/'))
         os.makedirs(folder, exist_ok=True)
         with open(os.path.join(folder, 'index.html'), 'w', encoding='utf-8') as f:
-            f.write(render(slug, p))
+            f.write(html_out)
     for slug, target in retired.items():
         folder = os.path.join(SITE, slug.strip('/'))
         os.makedirs(folder, exist_ok=True)
