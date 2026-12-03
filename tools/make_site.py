@@ -1040,6 +1040,7 @@ def render(slug, p):
 {consent_head()}
 <style>{CSS}{TOOL_CSS if p.get('tool') else ''}</style>
 <script type="application/ld+json">{json.dumps(ld, separators=(',', ':'))}</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a36474dbed0447ef83e94d67f3eb4e3b"}'></script>
 </head>
 <body class="{'sub' if p['crumb'] else 'home'}">
 <div class="wrap">
@@ -1913,6 +1914,7 @@ def _redirect_stub(target):
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="{DOMAIN}{target}">
 <meta http-equiv="refresh" content="0; url={target}">
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a36474dbed0447ef83e94d67f3eb4e3b"}'></script>
 </head>
 <body>
 <p><a href="{target}">{NAME}</a></p>
