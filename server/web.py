@@ -11,7 +11,7 @@ and hands back a download link. Files are kept for about one hour after the ZIP 
 Failed links do not cancel the batch. There is no hours_left countdown: that field belonged to a temporary
 probe process (server/probe.py, removed) which shut itself off 48 hours after boot. It is not a download limit.
 """
-import os, re, json, time, uuid, shutil, threading, mimetypes, urllib.request, urllib.parse
+import os, re, json, time, uuid, shutil, threading, mimetypes, urllib.request, urllib.parse, hashlib
 from collections import defaultdict, deque
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, quote
@@ -81,6 +81,24 @@ BLOCK_HINTS = (
 ACTIVE = ('queued', 'extracting', 'downloading')
 
 JOBS = {}
+
+# ------------------------------------------------------------------ delivery events
+# One JSON line per event, prefixed "evt ", so `docker logs | grep '^evt '` shows what each job did and
+# whether a file was served. A visitor is only ever a salted hash (the salt is random per start and never
+# written anywhere), plus the country Cloudflare reports. Raw addresses are never logged.
+EVENT_SALT = os.urandom(16)
+
+
+def ip_hash(ip):
+    return hashlib.sha256(EVENT_SALT + str(ip or '?').encode()).hexdigest()[:12]
+
+
+def log_event(kind, **fields):
+    try:
+        print('evt ' + json.dumps(dict({'t': int(time.time()), 'e': kind}, **fields), separators=(',', ':'), default=str),
+              flush=True)
+    except Exception:
+        pass
 LOCK = threading.Lock()
 SEEN = defaultdict(deque)        # visitor address -> times of their links in the last hour
 QUEUE = {kind: {'premium': deque(), 'free': deque()} for kind in ('instagram', 'other')}
@@ -244,7 +262,7 @@ def over_hour_limit(who, adding, now=None):
     return len(seen) + int(adding) > LINKS_PER_HOUR
 
 
-def new_job(text, quality, who, photos=False, tier='free', over_limit_ok=False):
+def new_job(text, quality, who, photos=False, tier='free', over_limit_ok=False, country=''):
     limits = tiers.limits_for(tier, MAX_LINKS, _cap(), MAX_DURATION)
     links = engine.links_in(text, limit=limits['max_links'] + 1)
     if not links:
@@ -267,6 +285,11 @@ def new_job(text, quality, who, photos=False, tier='free', over_limit_ok=False):
                           'error': '', 'tries': 0, 'not_before': 0, 'use_proxy': False}
                          for i, u in enumerate(links)]}
         JOBS[jid] = job
+        platforms = {}
+        for it in job['items']:
+            platforms[it['platform']] = platforms.get(it['platform'], 0) + 1
+        log_event('job_created', job=jid, items=len(job['items']), platforms=platforms, quality=quality,
+                  photos=bool(photos), tier=limits['name'], visitor=ip_hash(who), country=country or '?')
         for it in job['items']:
             _enqueue('instagram' if it['platform'] == 'instagram' else 'other', job['tier'], (jid, it['n']))
     with WAKE:
@@ -298,6 +321,14 @@ def _local_proxy(tier):
     if tier == 'residential':
         return RES_LOCAL or None
     return None
+
+
+EMPTY_MEANS_BLOCKED = ('erome.com',)
+
+
+def _empty_for_visitors(it, raw):
+    host = (urllib.parse.urlsplit(it.get('url') or '').hostname or '').lower()
+    return ('nothing to download' in (raw or '').lower() and any(host == h or host.endswith('.' + h) for h in EMPTY_MEANS_BLOCKED))
 
 
 def _advance_proxy(it):
@@ -646,9 +677,15 @@ def _run_item(job, it, kind):
                 it['state'], it['error'], it['files'], it['assets'] = 'error', str(limit), [], []
                 print('failed:', it['url'], '-> hikerapi free limit', flush=True)
                 return
+        if 'unsupported url' in raw.lower():
+            host = (urllib.parse.urlsplit(it['url']).hostname or 'this site').removeprefix('www.')
+            msg = f'{host} is not supported. Paste a link to a single video, photo or post from a supported site.'
         # Instagram's bare 400 is a refusal of this address, so it takes the same proxy path as a block.
         refused = _blocked(raw) or _blocked(msg) or (
             (it.get('platform') or '').lower() == 'instagram' and extract.bad_request(raw))
+        # Erome answers a server address with an empty album page; the same link opens for a normal visitor.
+        if not refused and _empty_for_visitors(it, raw):
+            refused = True
         if refused and it.get('proxy_tier') is None:
             _note_direct_refused(it.get('platform'))
         # The cheap proxy hands out a new address per connection, so one more cheap try usually passes
@@ -817,6 +854,22 @@ def _finish_if_done(job):
         job['zip_error'] = job.get('zip_error') or 'Nothing could be downloaded from these links.'
     job['done'] = True
     _log_proxy(job)
+    _log_results(job)
+
+
+def _log_results(job):
+    done = failed = 0
+    for it in job['items']:
+        links = it.get('links') or []
+        ok = it.get('state') == 'done' and bool(links)
+        done += 1 if ok else 0
+        failed += 0 if ok else 1
+        log_event('item_result', job=job['id'], n=it['n'], platform=it.get('platform'), ok=ok,
+                  state=it.get('state'), error=(it.get('error') or '')[:120], files=len(links),
+                  bytes=sum(int(l.get('size') or 0) for l in links),
+                  delivery=sorted({str(l.get('delivery')) for l in links}) or None, proxy=it.get('proxy_tier'))
+    log_event('job_result', job=job['id'], done=done, failed=failed, zip=bool(job.get('zip')),
+              client_zip=bool(job.get('client_zip')), bytes=job.get('bytes', 0))
 
 
 def _failure_report(job):
@@ -882,6 +935,23 @@ def _publish(job):
     else:
         job['zip'] = {'name': zip_name, 'size': zsize, 'url': f"/files/{job['id']}/zip"}
         job['_zip_path'] = zip_path
+
+
+def _pump(src, out, size, **ctx):
+    """Copy a file to the visitor and log how many bytes left this server and whether the copy finished."""
+    sent, finished = 0, False
+    try:
+        while True:
+            chunk = src.read(1 << 16)
+            if not chunk:
+                finished = True
+                break
+            out.write(chunk)
+            sent += len(chunk)
+    except (BrokenPipeError, ConnectionResetError):
+        pass
+    finally:
+        log_event('hit', status=200, bytes=sent, expected=size, complete=finished and (not size or sent >= int(size)), **ctx)
 
 
 def janitor():
@@ -1079,6 +1149,7 @@ class H(BaseHTTPRequestHandler):
         target = assets[index].get('upstream') or ''
         if not target.startswith('https://') and not target.startswith('http://'):
             return self.send_json(404, {'error': 'not found'})
+        log_event('hit', kind='go', job=jid, n=n, i=index, status=302, visitor=ip_hash(self.who()))
         self.send_response(302)
         self._cors()
         self.send_header('Location', target)
@@ -1107,11 +1178,8 @@ class H(BaseHTTPRequestHandler):
             self.send_header('Content-Disposition', f"attachment; filename*=UTF-8''{quote(name)}")
             self.send_header('Cache-Control', 'no-store')
             self.end_headers()
-            try:
-                with open(path, 'rb') as fh:
-                    shutil.copyfileobj(fh, self.wfile, 1 << 16)
-            except (BrokenPipeError, ConnectionResetError):
-                pass
+            with open(path, 'rb') as fh:
+                _pump(fh, self.wfile, os.path.getsize(path), kind='saved', job=jid, n=n, i=index, visitor=ip_hash(self.who()))
             return
         upstream = asset.get('upstream')
         if not upstream:
@@ -1131,11 +1199,8 @@ class H(BaseHTTPRequestHandler):
             self.send_header('Content-Disposition', f"attachment; filename*=UTF-8''{quote(name)}")
             self.send_header('Cache-Control', 'no-store')
             self.end_headers()
-            try:
-                with open(opened, 'rb') as fh:
-                    shutil.copyfileobj(fh, self.wfile, 1 << 16)
-            except (BrokenPipeError, ConnectionResetError):
-                pass
+            with open(opened, 'rb') as fh:
+                _pump(fh, self.wfile, size, kind='tunnel', job=jid, n=n, i=index, visitor=ip_hash(self.who()))
             return
         response = opened
         length = response.headers.get('Content-Length')
@@ -1151,9 +1216,7 @@ class H(BaseHTTPRequestHandler):
         self.send_header('Cache-Control', 'no-store')
         self.end_headers()
         try:
-            shutil.copyfileobj(response, self.wfile, 1 << 16)
-        except (BrokenPipeError, ConnectionResetError):
-            pass
+            _pump(response, self.wfile, length, kind='tunnel', job=jid, n=n, i=index, visitor=ip_hash(self.who()))
         finally:
             response.close()
 
@@ -1179,11 +1242,9 @@ class H(BaseHTTPRequestHandler):
         self.send_header('Content-Disposition', f"attachment; filename*=UTF-8''{quote(name)}")
         self.send_header('Cache-Control', 'no-store')
         self.end_headers()
-        try:
-            with open(path, 'rb') as f:
-                shutil.copyfileobj(f, self.wfile, 1 << 20)
-        except (BrokenPipeError, ConnectionResetError):
-            pass
+        with open(path, 'rb') as f:
+            _pump(f, self.wfile, os.path.getsize(path), kind='zip' if which == 'zip' else 'file', job=jid, n=which,
+                  visitor=ip_hash(self.who()))
 
     def do_POST(self):
         path = urlparse(self.path).path
@@ -1287,6 +1348,18 @@ class H(BaseHTTPRequestHandler):
                 return self.send_json(400, {'error': 'Invalid JSON.'})
             fastspring.handle_payload(payload)
             return self.send_json(200, {'ok': True})
+        client = re.fullmatch(r'/api/jobs/([0-9a-f]{16})/client', path)
+        if client:
+            # The page tells us what the visitor's browser actually finished (ZIP built, files saved, or an error).
+            try:
+                body = json.loads(self.rfile.read(min(int(self.headers.get('Content-Length') or 0), 2_000)) or b'{}')
+                what = str(body.get('result') or '')[:20]
+                log_event('client_finished', job=client.group(1), result=what, ok=int(body.get('ok') or 0),
+                          failed=int(body.get('failed') or 0), bytes=int(body.get('bytes') or 0),
+                          visitor=ip_hash(self.who()))
+            except (TypeError, ValueError):
+                return self.send_json(400, {'error': 'not found'})
+            return self.send_json(200, {'ok': True})
         fallback = re.fullmatch(r'/api/jobs/([0-9a-f]{16})/fallback', path)
         if fallback:
             job = JOBS.get(fallback.group(1))
@@ -1320,7 +1393,8 @@ class H(BaseHTTPRequestHandler):
                 turned = verify_turnstile(body.get('turnstile'), self.who())
                 if turned:
                     return self.send_json(429, {'error': turned, 'turnstile_required': True})
-            jid = new_job(text, quality, self.who(), save_photos, limits['name'], over_limit_ok=past_limit and bool(TURNSTILE_SECRET))
+            jid = new_job(text, quality, self.who(), save_photos, limits['name'], over_limit_ok=past_limit and bool(TURNSTILE_SECRET),
+                          country=(self.headers.get('CF-IPCountry') or '')[:2])
             email = self._session_email()
             if email and fastspring.premium_for_email(email):
                 auth.add_month_links(email, len(JOBS[jid]['items']))
