@@ -11,6 +11,8 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 MAX_LINKS = 100
 URL_RE = re.compile(r'https?://[^\s<>"\'`]+', re.I)
 ANSI_RE = re.compile(r'\x1b\[[0-9;]*m')
+# Invisible characters that chat apps and share sheets append to a pasted link.
+ZERO_WIDTH_RE = re.compile('[\u200b\u200c\u200d\u2060\ufeff]')
 
 INSTALL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BIN = os.path.join(INSTALL, 'bin')
@@ -60,13 +62,45 @@ def clean_link(url):
 def links_in(text, limit=None):
     """Every link in the pasted text, once each, in order (at most MAX_LINKS, or limit)."""
     out, seen = [], set()
-    for m in URL_RE.finditer(text or ''):
+    text = ZERO_WIDTH_RE.sub('', text or '')
+    for m in URL_RE.finditer(text):
         url = clean_link(m.group(0).rstrip('.,;:!?)]}>'))
         key = url.split('#')[0]
         if key not in seen:
             seen.add(key)
             out.append(url)
     return out[: MAX_LINKS if limit is None else limit]
+
+
+TIKTOK_SHORT_HOSTS = ('vm.tiktok.com', 'vt.tiktok.com')
+
+
+def is_tiktok_short(url):
+    parts = urlsplit(url or '')
+    host = (parts.hostname or '').lower()
+    return host in TIKTOK_SHORT_HOSTS or (host in ('tiktok.com', 'www.tiktok.com') and parts.path.startswith('/t/'))
+
+
+def resolve_tiktok_short(url, timeout=15):
+    """The full tiktok.com address behind a vm./vt. short link, or the link itself when it cannot be read.
+
+    gallery-dl and yt-dlp treat a short link as a redirect only, so a photo post behind it was never found.
+    """
+    url = ZERO_WIDTH_RE.sub('', url or '')
+    if not is_tiktok_short(url):
+        return url
+    import urllib.request
+    try:
+        req = urllib.request.Request(url, headers={'User-Agent': UA}, method='GET')
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            final = r.geturl()
+    except Exception as e:
+        print('tiktok short link not resolved:', type(e).__name__, flush=True)
+        return url
+    parts = urlsplit(final)
+    if (parts.hostname or '').lower().endswith('tiktok.com') and not is_tiktok_short(final) and '/@' in parts.path:
+        return urlunsplit((parts.scheme, parts.netloc, parts.path, '', ''))
+    return url
 
 
 def platform(url):

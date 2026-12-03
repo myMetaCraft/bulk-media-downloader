@@ -425,7 +425,7 @@ def _facebook_no_formats(error):
     return 'no video formats' in text or 'no formats found' in text
 
 
-def video_choice(url, quality, proxy=None, match_filter=None, cookies=None, clients=None):
+def video_choice(url, quality, proxy=None, match_filter=None, cookies=None, clients=None, format_override=None):
     """-> (title, [file records], needs_server_merge, meta). Raises the yt-dlp error.
 
     meta['info'] is the lookup itself when the server has to save the video, so the download does not
@@ -448,6 +448,21 @@ def video_choice(url, quality, proxy=None, match_filter=None, cookies=None, clie
         opts['cookiefile'] = cookies
     opts['skip_download'] = True
     opts['simulate'] = True
+    if format_override:
+        opts['format'] = format_override
+        opts.pop('format_sort', None)
+    # A video over the length limit is refused by the filter and yt-dlp then returns nothing. Keep the reason
+    # so the visitor is told "longer than 10 minutes" instead of "nothing to download".
+    refusals = []
+    if match_filter:
+        inner = match_filter
+
+        def match_filter(info, incomplete=False, _inner=inner):
+            reason = _inner(info, incomplete=incomplete)
+            if reason:
+                refusals.append(reason)
+            return reason
+        opts['match_filter'] = match_filter
     with YoutubeDL(opts) as ydl:
         try:
             raw = ydl.extract_info(engine.ytdlp_url(url), download=False, process=False) or {}
@@ -456,10 +471,21 @@ def video_choice(url, quality, proxy=None, match_filter=None, cookies=None, clie
         except Exception as error:
             if not clients and engine.youtube_retry_clients(item, error):
                 return video_choice(url, quality, proxy, match_filter, cookies, clients=engine.YOUTUBE_FALLBACK_CLIENTS)
+            if (not format_override and 'requested format is not available' in str(error).lower()
+                    and item['platform'] not in ('youtube', 'facebook')):
+                # Every format is taller than the cap (Imgur gives one 854x918 file, with no audio track).
+                # The smallest one comes closest to the cap, so it is served instead of an error.
+                print(f"format fallback: {url} quality={quality} -> smallest available", flush=True)
+                return video_choice(url, quality, proxy, match_filter, cookies, clients, format_override='wv*+wa/wv*/w/b')
             if item['platform'] == 'facebook' and _facebook_no_formats(error):
                 raise RuntimeError(FACEBOOK_NO_FILE) from error
             raise
+        if refusals:
+            raise RuntimeError(str(refusals[-1]))
         title = str(info.get('title') or item.get('title') or '')[:140]
+        print(f"format choice: {url} platform={item['platform']} quality={quality} chosen={info.get('format_id')} "
+              f"ext={info.get('ext')} protocol={info.get('protocol')} height={info.get('height')} "
+              f"formats={len(info.get('formats') or [])}", flush=True)
         if item['platform'] == 'facebook':
             # One file per post: HD when Facebook has it, else SD. Both are the same video.
             for name in ('hd', 'sd'):
@@ -791,6 +817,8 @@ def _pinterest_plan(url, quality, proxy=None):
 
 def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
     """-> {title, assets:[{name, upstream, delivery, size}]}. Raises when nothing can be found."""
+    import engine
+    url = engine.resolve_tiktok_short(url)
     reddit_page = False
     reddit_empty = None
     if quality != 'audio' and REDDIT_POST_RE.match(url or ''):

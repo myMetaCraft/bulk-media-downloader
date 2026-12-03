@@ -2106,6 +2106,34 @@ class FormatAndSiteTest(unittest.TestCase):
 
 
 
+class Dec3FixesTest(unittest.TestCase):
+    def test_zero_width_characters_are_stripped_from_pasted_links(self):
+        links = engine.links_in('https://vm.tiktok.com/ZGd4r7yDU/\u2060 https://example.com/a\u200b\ufeff')
+        self.assertEqual(links, ['https://vm.tiktok.com/ZGd4r7yDU/', 'https://example.com/a'])
+
+    def test_tiktok_short_links_are_recognised(self):
+        self.assertTrue(engine.is_tiktok_short('https://vm.tiktok.com/ZGd4r7yDU/'))
+        self.assertTrue(engine.is_tiktok_short('https://vt.tiktok.com/ZS123/'))
+        self.assertTrue(engine.is_tiktok_short('https://www.tiktok.com/t/ZT123/'))
+        self.assertFalse(engine.is_tiktok_short('https://www.tiktok.com/@a/video/1'))
+        self.assertEqual(engine.resolve_tiktok_short('https://example.com/x'), 'https://example.com/x')
+
+    def test_ip_is_hashed_never_logged_raw(self):
+        import io, contextlib
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            web.log_event('job_created', job='a', visitor=web.ip_hash('203.0.113.9'))
+        out = buf.getvalue()
+        self.assertTrue(out.startswith('evt '))
+        self.assertNotIn('203.0.113.9', out)
+        self.assertEqual(web.ip_hash('203.0.113.9'), web.ip_hash('203.0.113.9'))
+        self.assertNotEqual(web.ip_hash('203.0.113.9'), web.ip_hash('203.0.113.10'))
+
+    def test_empty_erome_page_is_retried_through_the_proxy(self):
+        self.assertTrue(web._empty_for_visitors({'url': 'https://www.erome.com/a/x'}, 'Nothing to download was found in this post.'))
+        self.assertFalse(web._empty_for_visitors({'url': 'https://example.com/a'}, 'Nothing to download was found in this post.'))
+
+
 if __name__ == '__main__':
     try:
         unittest.main()

@@ -375,6 +375,7 @@ window.bmdTrack = function (name, params) {
         if (!r.ok) {
           var err = new Error(j.error || t('server_down'));
           err.turnstile = !!j.turnstile_required;
+          err.status = r.status;
           throw err;
         }
         return j;
@@ -650,12 +651,13 @@ window.bmdTrack = function (name, params) {
     });
     zipProgress(0, tasks.length, 0);
     runPool(tasks, 4).then(function () {
-      if (!files.length) { $('err').textContent = t('nothing'); return; }
+      if (!files.length) { $('err').textContent = t('nothing'); ping('zip_empty', 0, failures.length, 0); return; }
       if (failures.length) files.push({name: 'failures.txt', data: new TextEncoder().encode('Bulk Media Downloader\nThese links could not be packed into the ZIP.\n\n' + failures.join('\n\n') + '\n')});
       var blob = zipStore(files), a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = 'Bulk Media Downloader.zip';
       document.body.appendChild(a); a.click(); a.remove();
+      ping('zip', files.length - (failures.length ? 1 : 0), failures.length, blob.size || 0);
       $('err').textContent = '';
       renderJob();
     }).catch(function (e) { $('err').textContent = e.message || t('zip_fail'); });
@@ -694,6 +696,7 @@ window.bmdTrack = function (name, params) {
             a.setAttribute('download', zipName(link.name || 'download'));
             a.rel = 'noopener';
           }
+          a.addEventListener('click', function () { ping('file', 1, 0, 0); });
           files.appendChild(a);
         });
         what.append(files);
@@ -741,9 +744,34 @@ window.bmdTrack = function (name, params) {
       else window.bmdTrack('download_error', {platform: platform, error_type: errorType(item.error)});
     });
   }
+  var pollFails = 0, pollWaiting = false;
+  function tt(k, en) { var v = t(k); return v === k ? en : v; }
+  function pollLater(ms) {
+    clearTimeout(timer);
+    if (document.hidden) { pollWaiting = true; return; }
+    timer = setTimeout(poll, ms);
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && pollWaiting && job && !job.done) { pollWaiting = false; clearTimeout(timer); poll(); }
+  });
+  function ping(result, ok, failed, bytes) {
+    try {
+      call('/api/jobs/' + job.id + '/client', {method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({result: result, ok: ok, failed: failed, bytes: bytes || 0}), keepalive: true}).catch(function () {});
+    } catch (e) {}
+  }
   function poll() {
-    call('/api/jobs/' + job.id).then(function (j) { job = j; trackItems(j); renderJob(); count(); if (!j.done) timer = setTimeout(poll, 1500); })
-      .catch(function (e) { $('err').textContent = e.message; timer = setTimeout(poll, 4000); });
+    call('/api/jobs/' + job.id).then(function (j) { pollFails = 0; job = j; trackItems(j); renderJob(); count(); if (!j.done) pollLater(1500); })
+      .catch(function (e) {
+        if (e && (e.status === 404 || /expired/i.test(e.message || ''))) {
+          $('err').textContent = tt('expired', 'This download has expired. Paste your links again to start a new one.');
+          return;
+        }
+        pollFails++;
+        if (pollFails > 8) { $('err').textContent = tt('poll_gave_up', 'Lost the connection to the server. Reload the page to check again.'); return; }
+        $('err').textContent = e.message;
+        pollLater(Math.min(4000 * Math.pow(2, pollFails - 1), 30000));
+      });
   }
   var turnstileShown = false;
   function token() {
