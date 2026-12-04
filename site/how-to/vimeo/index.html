@@ -822,13 +822,26 @@ window.bmdTrack = function (name, params) {
     addRow('', true);
     count();
   };
+  function visitorId() {
+    try {
+      var key = 'bmd_vid';
+      var id = localStorage.getItem(key) || '';
+      if (!/^[0-9a-f]{32}$/.test(id)) {
+        var bytes = new Uint8Array(16);
+        crypto.getRandomValues(bytes);
+        id = Array.from(bytes, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+        localStorage.setItem(key, id);
+      }
+      return id;
+    } catch (e) { return ''; }
+  }
   $('go').onclick = function () {
     $('err').textContent = ''; clearTimeout(timer);
     if (turnstileShown && !token()) { $('err').textContent = t('turnstile_wait'); return; }
     $('go').disabled = true;
     jobQuality = $('format').value === 'mp3' ? 'audio' : String($('quality').value || '720');
     var submitted = links().slice(0, MAX);
-    var body = {text: fieldText(), format: $('format').value, quality: $('quality').value, turnstile: token()};
+    var body = {text: fieldText(), format: $('format').value, quality: $('quality').value, turnstile: token(), vid: visitorId()};
     call('/api/jobs', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)})
       .then(function (j) {
         reported = {};

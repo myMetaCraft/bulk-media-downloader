@@ -101,6 +101,8 @@ Stripe setup is in `docs/stripe-setup.md`. FastSpring, kept for later, is in `do
 
 Inline advertisement slots live in `site/ads.js` and on the downloader pages only: a leaderboard (`banner-leader`, 728×90 or 320×50) and a rectangle (`banner-rect`, 300×250). Premium visitors under the monthly link cap see the leaderboard only. There is no native unit, popunder, interstitial, social bar, or other overlay, and banner iframes cannot open tabs or navigate the page. Google AdSense is not wired up.
 
+On the API host, a private stats page lives at `/stats` (for example `https://api.bulkmediadownloader.com/stats`). It is not on the public website, is not linked from anywhere, and sends `noindex`. The page stays off until `STATS_PASSWORD` is set on the server. Do not commit that password. The same numbers can be printed with `python server/stats.py --log-dir /data/logs --days 14` or `sh deploy/job-stats.sh --weekly`. Country lookup uses the free DB-IP Lite Country database (CC BY 4.0), which is downloaded at start and about once a month into `/data/geo`. Logs still keep about 14 days and never include raw IP addresses.
+
 `GET /healthz` includes `proxy_bytes` with `in`, `out` and `requests` for each proxy that was started. Each finished job also logs `proxy job=... extract=yes|no media=yes|no bytes=...`. That byte count is what the proxy carried for the job, lookup plus any media that could not be fetched directly. The same summary is on the job status as `proxy`.
 
 ### Hetzner VPS

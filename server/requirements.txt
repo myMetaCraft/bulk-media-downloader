@@ -2,3 +2,4 @@ yt-dlp[default,curl-cffi]
 bgutil-ytdlp-pot-provider==2.0.2
 gallery-dl
 boto3
+maxminddb

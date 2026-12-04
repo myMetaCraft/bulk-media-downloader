@@ -7,11 +7,13 @@ and hands back a download link. Files are kept for about one hour after the ZIP 
     GET  /api/config      -> public limits and the Turnstile site key (never the secret)
     GET  /files/<id>/zip  -> the ZIP (successful files, plus failures.txt when some links failed)
     GET  /healthz         -> {"ok", "yt_dlp", "deno", "bucket", "jobs"}
+    GET  /stats           -> private password-protected stats page (off when STATS_PASSWORD is unset)
+    GET  /api/admin/stats -> token-protected download stats (off when ADMIN_STATS_TOKEN is unset)
 
 Failed links do not cancel the batch. There is no hours_left countdown: that field belonged to a temporary
 probe process (server/probe.py, removed) which shut itself off 48 hours after boot. It is not a download limit.
 """
-import os, re, json, time, uuid, shutil, threading, mimetypes, urllib.request, urllib.parse, hashlib
+import os, re, json, time, uuid, shutil, threading, mimetypes, urllib.request, urllib.parse, hashlib, hmac
 from collections import defaultdict, deque
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, quote
@@ -27,6 +29,11 @@ import fastspring
 import stripepay
 import tiers
 import updater
+import geo
+import meta
+import stats
+import visitors
+import dashboard
 
 
 def _int_env(name, default):
@@ -89,7 +96,8 @@ JOBS = {}
 # ------------------------------------------------------------------ delivery events
 # One JSON line per event, prefixed "evt ", so `docker logs | grep '^evt '` shows what each job did and
 # whether a file was served. A visitor is only ever a salted hash (the salt is random per start and never
-# written anywhere), plus the country Cloudflare reports. Raw addresses are never logged.
+# written anywhere), a 2-letter country code (from the free DB-IP Lite Country database, or CF-IPCountry
+# when the database has no match), and the browser language. Raw IP addresses and User-Agents are never logged.
 EVENT_SALT = os.urandom(16)
 
 
@@ -387,7 +395,7 @@ def over_hour_limit(who, adding, now=None):
     return len(seen) + int(adding) > LINKS_PER_HOUR
 
 
-def new_job(text, quality, who, photos=False, tier='free', over_limit_ok=False, country=''):
+def new_job(text, quality, who, photos=False, tier='free', over_limit_ok=False, country='', lang='', vid=''):
     limits = tiers.limits_for(tier, MAX_LINKS, _cap(), MAX_DURATION)
     links = engine.links_in(text, limit=limits['max_links'] + 1)
     if not links:
@@ -395,6 +403,8 @@ def new_job(text, quality, who, photos=False, tier='free', over_limit_ok=False, 
     if len(links) > limits['max_links']:
         raise ValueError(f'Up to {limits["max_links"]} links at once on the {limits["name"]} plan.')
     now = time.time()
+    country = country or '?'
+    lang = lang or '?'
     with LOCK:
         if over_hour_limit(who, len(links), now) and not over_limit_ok:
             raise PermissionError(f'You reached {LINKS_PER_HOUR} links per hour. Please wait a bit and try again.')
@@ -402,8 +412,9 @@ def new_job(text, quality, who, photos=False, tier='free', over_limit_ok=False, 
         jid = uuid.uuid4().hex[:16]
         folder = os.path.join(WORK, jid)
         os.makedirs(folder, exist_ok=True)
+        seen = visitors.remember(vid, when=now)
         job = {'id': jid, 'who': who, 'created': now, 'expires': now + KEEP, 'quality': quality, 'photos': bool(photos),
-               'tier': limits['name'], 'limits': limits, 'folder': folder,
+               'tier': limits['name'], 'limits': limits, 'folder': folder, 'country': country, 'lang': lang,
                'done': False, 'zip': None, 'zip_error': None, 'bytes': 0,
                'items': [{'n': i, 'url': u, 'platform': engine.platform(u), 'state': 'queued', 'percent': 0,
                           'title': '', 'files': [], 'links': [], 'assets': [], 'delivery': '',
@@ -413,8 +424,15 @@ def new_job(text, quality, who, photos=False, tier='free', over_limit_ok=False, 
         platforms = {}
         for it in job['items']:
             platforms[it['platform']] = platforms.get(it['platform'], 0) + 1
-        log_event('job_created', job=jid, items=len(job['items']), platforms=platforms, quality=quality,
-                  photos=bool(photos), tier=limits['name'], visitor=ip_hash(who), country=country or '?')
+        created = {'job': jid, 'items': len(job['items']), 'platforms': platforms, 'quality': quality,
+                   'photos': bool(photos), 'tier': limits['name'], 'country': country, 'lang': lang}
+        if seen:
+            # The anonymous id is never written next to an IP or an IP hash.
+            job['vid'], job['first'] = seen['vid'], seen['first']
+            created.update(vid=seen['vid'], first=seen['first'], returning=seen['returning'])
+        else:
+            created['visitor'] = ip_hash(who)
+        log_event('job_created', **created)
         for it in job['items']:
             _enqueue('instagram' if it['platform'] == 'instagram' else 'other', job['tier'], (jid, it['n']))
     with WAKE:
@@ -520,6 +538,55 @@ def _log_proxy(job):
         f"media={'yes' if report['media'] else 'no'} bytes={report['bytes']}",
         flush=True)
     return report
+
+
+
+def _job_log_fields(job, it=None):
+    fields = {'country': (job or {}).get('country') or '?', 'lang': (job or {}).get('lang') or '?'}
+    if it is not None:
+        fields['platform'] = it.get('platform')
+        fields['type'] = meta.item_kind(job, it)
+        try:
+            fields['duration'] = int(it.get('duration') or 0)
+        except (TypeError, ValueError):
+            fields['duration'] = 0
+    return fields
+
+
+def _remember_chosen(it, chosen):
+    if not chosen:
+        return
+    try:
+        dur = int(chosen.get('duration') or 0)
+    except (TypeError, ValueError):
+        dur = 0
+    if dur:
+        it['duration'] = dur
+
+
+def _wait_seconds(job):
+    try:
+        return max(0, int(round(time.time() - float(job.get('created') or 0))))
+    except (TypeError, ValueError):
+        return 0
+
+
+def _admin_token_ok(headers):
+    token = (os.environ.get('ADMIN_STATS_TOKEN') or '').strip()
+    if not token:
+        return False
+    given = ''
+    authz = headers.get('Authorization') or ''
+    if authz.lower().startswith('bearer '):
+        given = authz[7:].strip()
+    if not given:
+        given = (headers.get('X-Admin-Token') or '').strip()
+    if not given:
+        return False
+    try:
+        return hmac.compare_digest(given, token)
+    except (TypeError, ValueError):
+        return False
 
 
 def _request_headers(headers):
@@ -789,6 +856,7 @@ def _run_item(job, it, kind):
                     _add_proxy_bytes(job, it, it.get('proxy_tier'), before)
             # The lookup itself rides along to the server download, so that does not look the post up again.
             it['info'] = chosen.pop('info', None)
+            _remember_chosen(it, chosen)
             # A proxy-extracted URL can be tied to that proxy's address, so it is not reused for a direct visitor.
             if not proxy:
                 CACHE.put(key, chosen, extractcache.ttl_for(chosen, EXTRACT_CACHE_SECONDS))
@@ -961,6 +1029,7 @@ def _download_on_server(job, it, sub, match_filter):
             if chosen.get('title'):
                 it['title'] = chosen['title']
             it['info'] = chosen.pop('info', None)
+            _remember_chosen(it, chosen)
             if chosen.get('assets'):
                 it['assets'] = chosen['assets']
         except Exception as error:
@@ -1051,17 +1120,27 @@ def _finish_if_done(job):
 
 def _log_results(job):
     done = failed = 0
+    wait = _wait_seconds(job)
+    report = _store_proxy(job)
     for it in job['items']:
         links = it.get('links') or []
         ok = it.get('state') == 'done' and bool(links)
         done += 1 if ok else 0
         failed += 0 if ok else 1
-        log_event('item_result', job=job['id'], n=it['n'], platform=it.get('platform'), ok=ok,
-                  state=it.get('state'), error=(it.get('error') or '')[:120], files=len(links),
-                  bytes=sum(int(l.get('size') or 0) for l in links),
-                  delivery=sorted({str(l.get('delivery')) for l in links}) or None, proxy=it.get('proxy_tier'))
+        size = sum(int(l.get('size') or 0) for l in links)
+        fields = _job_log_fields(job, it)
+        fields.update(job=job['id'], n=it['n'], ok=ok, state=it.get('state'),
+                      error=(it.get('error') or '')[:120], files=len(links), bytes=size,
+                      delivery=sorted({str(l.get('delivery')) for l in links}) or None,
+                      wait=wait, proxy_bytes=int(it.get('proxy_bytes') or 0),
+                      proxy=meta.proxy_tier(it))
+        if not ok:
+            fields['fail'] = meta.fail_reason(it.get('error'))
+        log_event('item_result', **fields)
     log_event('job_result', job=job['id'], done=done, failed=failed, zip=bool(job.get('zip')),
-              client_zip=bool(job.get('client_zip')), bytes=job.get('bytes', 0))
+              client_zip=bool(job.get('client_zip')), bytes=job.get('bytes', 0), wait=wait,
+              proxy_bytes=int((report or {}).get('bytes') or 0), proxy=meta.job_proxy_tier(job),
+              **_job_log_fields(job))
 
 
 def _failure_report(job):
@@ -1133,6 +1212,14 @@ def _pump(src, out, size, **ctx):
     """Copy a file to the visitor and log how many bytes left this server and whether the copy finished."""
     sent, finished = 0, False
     ctx['via'] = ctx.pop('kind', '')   # log_event's first argument is called kind; passing it twice raised TypeError after every pump
+    job = JOBS.get(ctx.get('job'))
+    if job:
+        item = None
+        n = ctx.get('n')
+        if isinstance(n, int) and 0 <= n < len(job['items']):
+            item = job['items'][n]
+        for key, value in _job_log_fields(job, item).items():
+            ctx.setdefault(key, value)
     try:
         while True:
             chunk = src.read(1 << 16)
@@ -1258,13 +1345,32 @@ class H(BaseHTTPRequestHandler):
             self.send_header('Access-Control-Allow-Credentials', 'true')
             self.send_header('Access-Control-Max-Age', '600')
 
-    def send_json(self, code, body, cookie=None):
+    def send_json(self, code, body, cookie=None, private=False):
         data = json.dumps(body).encode()
         self.send_response(code)
-        self._cors()
+        if not private:
+            self._cors()
         if cookie:
             self.send_header('Set-Cookie', cookie)
+        if private:
+            self.send_header('X-Robots-Tag', 'noindex, nofollow, noarchive')
+            self.send_header('Referrer-Policy', 'no-referrer')
+            self.send_header('X-Frame-Options', 'DENY')
         self.send_header('Content-Type', 'application/json')
+        self.send_header('Cache-Control', 'no-store')
+        self.send_header('Content-Length', str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def send_html(self, code, html, cookie=None):
+        data = html.encode('utf-8') if isinstance(html, str) else html
+        self.send_response(code)
+        if cookie:
+            self.send_header('Set-Cookie', cookie)
+        self.send_header('Content-Type', 'text/html; charset=utf-8')
+        self.send_header('X-Robots-Tag', 'noindex, nofollow, noarchive')
+        self.send_header('Referrer-Policy', 'no-referrer')
+        self.send_header('X-Frame-Options', 'DENY')
         self.send_header('Cache-Control', 'no-store')
         self.send_header('Content-Length', str(len(data)))
         self.end_headers()
@@ -1285,8 +1391,84 @@ class H(BaseHTTPRequestHandler):
         return tiers.limits_for(self._tier_name(), MAX_LINKS, _cap(), MAX_DURATION)
 
     def who(self):
-        fwd = self.headers.get('X-Forwarded-For', '')
-        return (fwd.split(',')[0].strip() if fwd else self.client_address[0]) or '?'
+        peer = self.client_address[0] if self.client_address else ''
+        return geo.client_ip(self.headers, peer) or '?'
+
+    def visitor_country_lang(self):
+        peer = self.client_address[0] if self.client_address else ''
+        country = geo.country_for_request(self.headers, peer) or '?'
+        lang = meta.browser_lang(self.headers.get('Accept-Language'))
+        return country, lang
+
+
+    def _stats_query(self):
+        query = urllib.parse.parse_qs(urlparse(self.path).query)
+        start = (query.get('start') or query.get('from') or [''])[0]
+        end = (query.get('end') or query.get('to') or [''])[0]
+        days = (query.get('days') or [''])[0]
+        try:
+            days = int(days) if days else 14
+        except (TypeError, ValueError):
+            days = 14
+        return stats.summarize(LOG_DIR or '/data/logs', days=days, start=start or None, end=end or None)
+
+    def stats_page(self):
+        if not dashboard.password_set():
+            return self.send_json(404, {'error': 'not found'})
+        if dashboard.session_ok(self.headers.get('Cookie')):
+            return self.send_html(200, dashboard.dashboard_html())
+        return self.send_html(200, dashboard.login_html())
+
+    def stats_data(self):
+        if not dashboard.password_set():
+            return self.send_json(404, {'error': 'not found'}, private=True)
+        if not dashboard.session_ok(self.headers.get('Cookie')):
+            return self.send_json(401, {'error': 'Unauthorized'}, private=True)
+        return self.send_json(200, self._stats_query(), private=True)
+
+    def stats_login(self):
+        if not dashboard.password_set():
+            return self.send_json(404, {'error': 'not found'})
+        raw = self.rfile.read(min(int(self.headers.get('Content-Length') or 0), 4000)) or b''
+        password = dashboard.form_password(raw, self.headers)
+        ip = self.who()
+        secure = dashboard.use_secure(self.headers)
+        if not dashboard.login_allowed(ip):
+            return self.send_html(429, dashboard.login_html('Please wait and try again.'))
+        if not dashboard.password_ok(password):
+            dashboard.login_fail(ip)
+            return self.send_html(401, dashboard.login_html('Wrong password. Try again.'))
+        dashboard.login_ok(ip)
+        self.send_response(303)
+        self.send_header('Set-Cookie', dashboard.cookie_header(dashboard.make_session(), secure))
+        self.send_header('Location', '/stats')
+        self.send_header('X-Robots-Tag', 'noindex, nofollow, noarchive')
+        self.send_header('Cache-Control', 'no-store')
+        self.send_header('Content-Length', '0')
+        self.end_headers()
+
+    def stats_logout(self):
+        self.send_response(303)
+        self.send_header('Set-Cookie', dashboard.clear_cookie(dashboard.use_secure(self.headers)))
+        self.send_header('Location', '/stats')
+        self.send_header('X-Robots-Tag', 'noindex, nofollow, noarchive')
+        self.send_header('Cache-Control', 'no-store')
+        self.send_header('Content-Length', '0')
+        self.end_headers()
+
+    def admin_stats(self):
+        token = (os.environ.get('ADMIN_STATS_TOKEN') or '').strip()
+        if not token:
+            return self.send_json(404, {'error': 'not found'})
+        if not _admin_token_ok(self.headers):
+            return self.send_json(401, {'error': 'Unauthorized'})
+        query = urllib.parse.parse_qs(urlparse(self.path).query)
+        try:
+            days = int((query.get('days') or ['14'])[0])
+        except (TypeError, ValueError):
+            days = 14
+        days = max(1, min(days, LOG_KEEP_DAYS))
+        return self.send_json(200, stats.summarize(LOG_DIR or '/data/logs', days))
 
     def do_OPTIONS(self):
         self.send_response(204)
@@ -1329,6 +1511,12 @@ class H(BaseHTTPRequestHandler):
         m = re.fullmatch(r'/(tunnel|saved)/([0-9a-f]{16})/(\d+)/(\d+)', path)
         if m:
             return self.stream_asset(m.group(1), m.group(2), int(m.group(3)), int(m.group(4)))
+        if path == '/api/admin/stats':
+            return self.admin_stats()
+        if path in ('/stats', '/stats/'):
+            return self.stats_page()
+        if path == '/stats/data':
+            return self.stats_data()
         return self.send_json(404, {'error': 'not found'})
 
     def redirect_asset(self, jid, n, index):
@@ -1342,7 +1530,8 @@ class H(BaseHTTPRequestHandler):
         target = assets[index].get('upstream') or ''
         if not target.startswith('https://') and not target.startswith('http://'):
             return self.send_json(404, {'error': 'not found'})
-        log_event('hit', via='go', job=jid, n=n, i=index, status=302, visitor=ip_hash(self.who()))
+        log_event('hit', via='go', job=jid, n=n, i=index, status=302, visitor=ip_hash(self.who()),
+                  **_job_log_fields(job, job['items'][n] if n < len(job['items']) else None))
         self.send_response(302)
         self._cors()
         self.send_header('Location', target)
@@ -1441,6 +1630,10 @@ class H(BaseHTTPRequestHandler):
 
     def do_POST(self):
         path = urlparse(self.path).path
+        if path == '/stats/login':
+            return self.stats_login()
+        if path == '/stats/logout':
+            return self.stats_logout()
         if path == '/api/login':
             try:
                 body = json.loads(self.rfile.read(min(int(self.headers.get('Content-Length') or 0), 10_000)) or b'{}')
@@ -1547,9 +1740,10 @@ class H(BaseHTTPRequestHandler):
             try:
                 body = json.loads(self.rfile.read(min(int(self.headers.get('Content-Length') or 0), 2_000)) or b'{}')
                 what = str(body.get('result') or '')[:20]
+                finished_job = JOBS.get(client.group(1))
                 log_event('client_finished', job=client.group(1), result=what, ok=int(body.get('ok') or 0),
                           failed=int(body.get('failed') or 0), bytes=int(body.get('bytes') or 0),
-                          visitor=ip_hash(self.who()))
+                          visitor=ip_hash(self.who()), **_job_log_fields(finished_job))
             except (TypeError, ValueError):
                 return self.send_json(400, {'error': 'not found'})
             return self.send_json(200, {'ok': True})
@@ -1586,8 +1780,9 @@ class H(BaseHTTPRequestHandler):
                 turned = verify_turnstile(body.get('turnstile'), self.who())
                 if turned:
                     return self.send_json(429, {'error': turned, 'turnstile_required': True})
+            country, lang = self.visitor_country_lang()
             jid = new_job(text, quality, self.who(), save_photos, limits['name'], over_limit_ok=past_limit and bool(TURNSTILE_SECRET),
-                          country=(self.headers.get('CF-IPCountry') or '')[:2])
+                          country=country, lang=lang, vid=str(body.get('vid') or ''))
             email = self._session_email()
             if email and fastspring.premium_for_email(email):
                 auth.add_month_links(email, len(JOBS[jid]['items']))
@@ -1600,6 +1795,7 @@ class H(BaseHTTPRequestHandler):
 
 def main():
     start_file_logs()
+    geo.ensure_ready(background=True)
     harden_cookies_file()
     shutil.rmtree(WORK, ignore_errors=True)
     os.makedirs(WORK, exist_ok=True)
