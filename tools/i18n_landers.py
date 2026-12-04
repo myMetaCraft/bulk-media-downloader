@@ -2209,13 +2209,10 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                             'वीडियो MP4।'),
                                            ('अन्य नेटवर्क मिला सकते हैं?',
                                             'हाँ। ऑटो रखें ताकि फ़ोटो चित्र रहें और वीडियो MP4, एक ही ZIP में।')]},
-        '/tiktok-downloader/': {'title': 'TikTok डाउनलोडर: वीडियो अक्सर बिना लोगो',
-                                'desc': 'सार्वजनिक TikTok वीडियो डाउनलोड करें। प्लेयर फ़ाइल अक्सर बिना वॉटरमार्क '
-                                        'MP4 होती है। 33 लिंक या स्लाइडशो चिपकाएँ, एक ZIP सहेजें।',
+        '/tiktok-downloader/': {'title': 'TikTok डाउनलोडर: वीडियो बिना वॉटरमार्क',
+                                'desc': 'TikTok वीडियो बिना वॉटरमार्क डाउनलोड करें। 33 लिंक तक चिपकाएँ और MP4 या फ़ोटो स्लाइडशो एक ZIP में सहेजें।',
                                 'h1': 'TikTok वीडियो डाउनलोडर <span class="m">कई लिंक एक साथ</span>',
-                                'lead': 'जब TikTok वह प्लेयर फ़ाइल देता है, तो वीडियो अक्सर वॉटरमार्क के बिना '
-                                        'मिलते हैं। 33 लिंक तक चिपकाएँ और MP4, MP3 या स्लाइडशो फ़ोटो का एक ZIP '
-                                        'सहेजें।',
+                                'lead': 'TikTok लिंक चिपकाएँ और हर सार्वजनिक वीडियो को TikTok वॉटरमार्क के बिना MP4 के रूप में सहेजें। चित्र पर लोगो या @यूज़रनेम नहीं।',
                                 'crumb': 'TikTok डाउनलोडर',
                                 'tool': True,
                                 'howto': [('वीडियो ढूँढें और लिंक कॉपी करें',
@@ -2228,12 +2225,8 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                            'डाउनलोड दबाएँ। वीडियो MP4 बनता है, इस पेज पर 720p तक। केवल ध्वनि '
                                            'हो तो MP3 चुनें। फ़ोटो स्लाइडशो ऑटो पर चित्र बनते हैं। फिर एक ZIP '
                                            'डाउनलोड करें।')],
-                                'sections': [['वॉटरमार्क के बिना, जब प्लेयर फ़ाइल साफ़ हो',
-                                              'TikTok ऐप में वीडियो पर लोगो दिखता है। जो फ़ाइल प्लेयर स्ट्रीम करता '
-                                              'है, वह अक्सर साफ़ MP4 होती है। यह डाउनलोडर उसी प्लेयर फ़ाइल माँगता '
-                                              'है। यह लोगो पर पेंट नहीं करता और अलग रिमूवर नहीं चलाता। अगर TikTok '
-                                              'केवल लोगो वाली फ़ाइल दे, तो वही मिलेगी। लोगो बनाम साफ़ का कोई स्विच '
-                                              'नहीं है।',
+                                'sections': [['हर बार बिना TikTok वॉटरमार्क के',
+                                              'ऐप में वीडियो पर TikTok लोगो और निर्माता का @यूज़रनेम दिखता है। जो फ़ाइल TikTok का अपना प्लेयर चलाता है, उसमें ये नहीं होते। यह डाउनलोडर वही साफ़ फ़ाइल सहेजता है, और लोगो वाली प्रति कभी नहीं। अगर किसी पोस्ट के लिए केवल चिह्नित प्रति हो, तो उस पंक्ति में त्रुटि दिखती है और कुछ सहेजा नहीं जाता, ताकि वॉटरमार्क वाली फ़ाइल ZIP में न आए। कुछ पेंट, क्रॉप या संपादित नहीं किया जाता। निर्माता ने वीडियो में जो लोगो या पाठ खुद जोड़ा है, वह रहता है, क्योंकि वह वीडियो का हिस्सा है।',
                                               'वीडियो (MP4) चित्र और ध्वनि एक फ़ाइल में रखता है। ऑडियो (MP3) केवल '
                                               'ध्वनि, 192 kbps। सीमाएँ: लगभग 10 मिनट, वीडियो 720p। यह '
                                               'असीमित HD का दावा नहीं है।'],
@@ -2246,9 +2239,8 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                               'href="/tiktok-photo-downloader/">TikTok फ़ोटो</a>, <a '
                                               'href="/tiktok-to-mp3/">TikTok से MP3</a>, <a '
                                               'href="/how-to/tiktok/">TikTok बल्क गाइड</a>।']],
-                                'faq': [('क्या हमेशा वॉटरमार्क हटता है?',
-                                         'नहीं। साइट प्लेयर फ़ाइल माँगती है, जो अक्सर साफ़ होती है। अगर TikTok '
-                                         'केवल लोगो वाली फ़ाइल दे, तो वही सहेजती है।'),
+                                'faq': [('क्या वीडियो बिना वॉटरमार्क के मिलते हैं?',
+                                         'हाँ। TikTok वीडियो बिना TikTok वॉटरमार्क के सहेजे जाते हैं: डाउनलोडर प्लेयर की साफ़ फ़ाइल लेता है, लोगो वाली प्रति नहीं। अगर केवल चिह्नित प्रति हो, तो उस लिंक पर त्रुटि मिलती है, वॉटरमार्क वाली फ़ाइल नहीं। निर्माता का लोगो या पाठ रहता है।'),
                                         ('छोटी लिंक vm.tiktok.com चलेगी?',
                                          'हाँ। छोटी और पूरी दोनों लिंक स्वीकार हैं।'),
                                         ('फ़ोटो स्लाइडशो?',
@@ -2661,12 +2653,10 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                             'hình, video là MP4.'),
                                            ('Có trộn mạng khác được không?',
                                             'Có. Để Tự động để ảnh vẫn là hình và video là MP4, trong một ZIP.')]},
-        '/tiktok-downloader/': {'title': 'Trình tải TikTok: video thường không logo',
-                                'desc': 'Tải video TikTok công khai. Tệp trình phát thường là MP4 không thủy ấn. '
-                                        'Dán tối đa 33 liên kết hoặc trình chiếu, lưu một ZIP.',
+        '/tiktok-downloader/': {'title': 'Trình tải TikTok: video không thủy ấn',
+                                'desc': 'Tải video TikTok không thủy ấn. Dán tối đa 33 liên kết và lưu MP4 hoặc trình chiếu ảnh trong một ZIP.',
                                 'h1': 'Trình tải video TikTok cho <span class="m">nhiều liên kết một lúc</span>',
-                                'lead': 'Khi TikTok cung cấp tệp trình phát đó, video thường không có thủy ấn. Dán '
-                                        'tối đa 33 liên kết và lưu một ZIP gồm MP4, MP3 hoặc ảnh trình chiếu.',
+                                'lead': 'Dán liên kết TikTok và lưu mỗi video công khai thành MP4 không thủy ấn TikTok. Không logo, không @tên người dùng trên hình.',
                                 'crumb': 'Trình tải TikTok',
                                 'tool': True,
                                 'howto': [('Tìm video và sao chép liên kết',
@@ -2681,12 +2671,8 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                            'Nhấn Tải xuống. Video thành MP4, tối đa 720p trên trang này. Chỉ '
                                            'cần tiếng thì chọn MP3. Trình chiếu ảnh được lưu thành hình khi để Tự '
                                            'động. Rồi tải một ZIP.')],
-                                'sections': [['Không thủy ấn, khi tệp trình phát sạch',
-                                              'Trong ứng dụng TikTok, video có thể hiện logo. Tệp trình phát '
-                                              'thường là MP4 sạch. Trình tải này yêu cầu đúng tệp đó. Nó không vẽ '
-                                              'đè lên logo và không chạy bộ gỡ riêng. Nếu TikTok chỉ trả phiên bản '
-                                              'có logo, đó là tệp bạn nhận. Không có công tắc logo so với bản '
-                                              'sạch.',
+                                'sections': [['Luôn không thủy ấn TikTok',
+                                              'Trong ứng dụng, video có logo TikTok và @tên người dùng của người tạo. Tệp mà trình phát của TikTok chạy thì không có chúng. Trình tải lưu tệp sạch đó và không bao giờ bản có logo. Nếu bài chỉ có bản có dấu, hàng đó báo lỗi và không lưu gì, nên tệp có thủy ấn không vào ZIP. Không vẽ, cắt hay sửa gì. Logo hoặc chữ người tạo tự thêm vẫn còn, vì đó là một phần của video.',
                                               'Video (MP4) giữ hình và tiếng trong một tệp. Âm thanh (MP3) chỉ giữ '
                                               'tiếng, 192 kbps. Giới hạn: khoảng 10 phút, video 720p. Đây '
                                               'không phải lời hứa HD không giới hạn.'],
@@ -2700,8 +2686,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                               'href="/tiktok-to-mp3/">TikTok sang MP3</a>, <a '
                                               'href="/how-to/tiktok/">hướng dẫn TikTok hàng loạt</a>.']],
                                 'faq': [('Thủy ấn có luôn được gỡ không?',
-                                         'Không. Trang yêu cầu tệp trình phát, thường là bản sạch. Nếu TikTok chỉ '
-                                         'đưa tệp có logo, trang lưu đúng tệp đó.'),
+                                         'Có. Video TikTok được lưu không thủy ấn TikTok: trình tải lấy tệp sạch mà TikTok đưa cho trình phát, không bao giờ bản có logo. Nếu bài đăng chỉ có bản có dấu, liên kết đó báo lỗi thay vì một tệp có thủy ấn.'),
                                         ('Liên kết ngắn vm.tiktok.com có dùng được không?',
                                          'Có. Cả liên kết ngắn và đầy đủ đều được chấp nhận.'),
                                         ('Còn trình chiếu ảnh?',
@@ -3119,12 +3104,10 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                             'MP4.'),
                                            ('هل يمكن خلط شبكات أخرى؟',
                                             'نعم. اترك «تلقائي» لتبقى الصور صورًا والفيديو MP4 في ZIP واحد.')]},
-        '/tiktok-downloader/': {'title': 'منزّل TikTok: فيديو غالبًا بلا شعار',
-                                'desc': 'نزّل فيديوهات TikTok عامة. ملف المشغّل غالبًا MP4 بلا علامة مائية. الصق '
-                                        'حتى 33 رابطًا أو عرض شرائح واحفظ ZIP.',
+        '/tiktok-downloader/': {'title': 'منزّل TikTok: فيديو بلا علامة مائية',
+                                'desc': 'نزّل فيديوهات TikTok بلا العلامة المائية. الصق حتى 33 رابطًا واحفظ MP4 أو عرض صور في ملف ZIP.',
                                 'h1': 'منزّل فيديو TikTok لـ<span class="m">عدة روابط دفعة واحدة</span>',
-                                'lead': 'عندما يوفّر TikTok ملف المشغّل ذلك، غالبًا ما يأتي الفيديو بلا علامة '
-                                        'مائية. الصق حتى 33 رابطًا واحفظ ZIP من MP4 أو MP3 أو صور العرض.',
+                                'lead': 'الصق روابط TikTok واحفظ كل فيديو عام بصيغة MP4 بلا علامة TikTok المائية. بلا شعار وبلا @اسم المستخدم فوق الصورة.',
                                 'crumb': 'منزّل TikTok',
                                 'tool': True,
                                 'howto': [('اعثر على الفيديو وانسخ الرابط',
@@ -3136,11 +3119,8 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                           ('احفظ الملف',
                                            'اضغط تنزيل. يصبح الفيديو MP4 حتى 720p في هذه الصفحة. للصوت فقط '
                                            'اختر MP3. تُحفظ عروض الصور كصور مع «تلقائي». ثم نزّل ZIP.')],
-                                'sections': [['بلا علامة مائية عندما يكون ملف المشغّل نظيفًا',
-                                              'في تطبيق TikTok قد يظهر شعار. ملف المشغّل غالبًا MP4 نظيف. تطلب هذه '
-                                              'الأداة ذلك الملف تحديدًا. لا ترسم فوق الشعار ولا تشغّل مزيلًا '
-                                              'منفصلًا. إذا أعاد TikTok النسخة ذات الشعار فقط، فذلك الملف الذي '
-                                              'تحصل عليه. لا يوجد مفتاح للشعار مقابل النسخة النظيفة.',
+                                'sections': [['بلا علامة TikTok المائية في كل مرة',
+                                              'في التطبيق يُرسم شعار TikTok و@اسم المستخدم فوق الفيديو. الملف الذي يشغّله مشغّل TikTok نفسه لا يحتويهما. يحفظ هذا المنزّل ذلك الملف النظيف، ولا يحفظ النسخة ذات الشعار أبدًا. إذا قدّم TikTok النسخة المؤشرة فقط، يظهر خطأ في ذلك الصف ولا يُحفظ شيء، فلا يدخل ملف بعلامة مائية إلى ZIP. لا يُرسم أو يُقص أو يُعدَّل شيء. شعار أو نص وضعه المنشئ في الفيديو يبقى لأنه جزء من الفيديو.',
                                               'يبقي فيديو (MP4) الصورة والصوت في ملف واحد. يبقي صوت (MP3) الصوت '
                                               'فقط، 192 kbps. الحدود: نحو 10 دقائق وفيديو 720p. هذا ليس '
                                               'وعدًا بجودة HD بلا حد.'],
@@ -3154,8 +3134,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                               'href="/tiktok-to-mp3/">TikTok إلى MP3</a> و<a '
                                               'href="/how-to/tiktok/">دليل TikTok الجماعي</a>.']],
                                 'faq': [('هل تُزال العلامة المائية دائمًا؟',
-                                         'لا. تطلب الصفحة ملف المشغّل، وهو غالبًا نظيف. إذا قدّم TikTok ملفًا '
-                                         'بشعار فقط، تحفظ الصفحة ذلك الملف.'),
+                                         'نعم. تُحفظ فيديوهات TikTok بلا علامة TikTok المائية: يأخذ المنزّل الملف النظيف الذي يقدّمه TikTok لمشغّله، لا النسخة ذات الشعار. إذا توفرت النسخة المؤشرة فقط، يظهر خطأ بدل ملف بعلامة مائية. شعار أو نص المنشئ يبقى.'),
                                         ('هل يعمل الرابط المختصر vm.tiktok.com؟',
                                          'نعم. يُقبل الرابط المختصر والكامل.'),
                                         ('ماذا عن عرض الصور؟',
@@ -3518,10 +3497,10 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                            ('カルーセルは分かれますか？', 'はい。「自動」なら公開スライスごとに、元の順です。'),
                                            ('他のサイトも一緒に？', 'はい。リストは1つ、ZIPも1つです。'),
                                            ('MP3と写真は？', 'MP3は写真をスキップします。写真があるときは自動のままにしてください。')]},
-        '/tiktok-downloader/': {'title': 'TikTokダウンローダー：透かしが付かないことが多い',
-                                'desc': '公開のTikTok動画やスライドを、最大33件まとめてZIPに。プレイヤーファイルが取れれば、透かしが付かないことが多いです。他のサイトも同じリストに入れられます。',
+        '/tiktok-downloader/': {'title': 'TikTokダウンローダー：透かしなし',
+                                'desc': 'TikTok動画を透かしなしで保存します。最大33件のリンクを貼り、MP4またはフォトスライドを一つのZIPにまとめます。',
                                 'h1': 'TikTokダウンローダーで<span class="m">一度に複数のリンク</span>',
-                                'lead': '公開のTikTok動画やスライドショーのリストを貼り、ZIPで保存します。TikTokがプレイヤー用ファイルを出せば、透かしが付かないことが多いです。1件だけのTikTokツールではありません。上に同じ入力欄があります。',
+                                'lead': 'TikTokのリンクを貼り、公開動画をTikTokの透かしなしのMP4として保存します。画像の上にロゴも@ユーザー名も付きません。',
                                 'crumb': 'TikTokダウンローダー',
                                 'tool': True,
                                 'howto': [('リンクをコピーする', '共有からコピーします。vm.tiktok.comとtiktok.comの両方に対応します。'),
@@ -3529,11 +3508,11 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                           ('ZIPを保存する', '「自動」なら動画はMP4、スライドは画像です。「ダウンロード」を押します。')],
                                 'sections': [['どのTikTokリンクが使えるか',
                                               '公開の動画と写真スライドが対象です。短縮リンクと通常のリンクの両方を受け付けます。非公開、削除済み、ログインが必要な投稿はスキップされます。Storiesは非対応です。プロフィール1本では全体をたどりません。'],
-                                             ['透かしについての説明',
-                                              'アプリ上ではロゴが見えることがあります。プレイヤー用のファイルは、きれいなMP4であることが多いです。このツールはそのファイルを取りにいきます。ロゴの上から消す処理はしません。TikTokがロゴ付きだけを返す場合は、それが届きます。きれいな版を必ず出すスイッチはありません。'],
+                                             ['毎回、TikTokの透かしなし',
+                                              'アプリでは動画にTikTokのロゴと投稿者の@ユーザー名が重なります。TikTok自身のプレイヤーが流すファイルには、それらはありません。このダウンローダーはそのきれいなファイルを保存し、ロゴ付きのコピーは保存しません。投稿にロゴ付きだけしかない場合は、その行にエラーが出て何も保存されないので、透かし付きのファイルがZIPに入ることはありません。上書きや切り抜き、編集はしません。投稿者自身が動画に入れたロゴや文字は、映像の一部なので残ります。'],
                                              ['スライドと他のサイト',
                                               '自動なら、公開スライドは1枚ずつファイルになります。MP3は静止画をスキップするので、スライドでは自動のままにしてください。上限は720p、約10分、1時間あたり約120件です。InstagramやYouTubeも同じZIPに入れられます。']],
-                                'faq': [('必ず透かしなしですか？', 'いいえ。プレイヤーファイルを取りにいき、きれいなことが多いですが、保証はありません。'),
+                                'faq': [('必ず透かしなしですか？', 'はい。TikTok動画はTikTokの透かしなしで保存されます。プレイヤー用のきれいなファイルを使い、ロゴ付きのコピーは使いません。ロゴ付きしかない投稿では、透かし付きファイルではなくエラーになります。'),
                                         ('スライドショーは？', '「自動」なら、公開スライスごとに別ファイルになります。'),
                                         ('TikTokだけですか？', 'いいえ。12サイトを同じ作業に入れられます。'),
                                         ('Storiesは？', '非対応です。このサイトはログインしません。')]},
@@ -3741,12 +3720,10 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                            ('캐러셀은 나뉘나요?', '네. "자동"이면 공개 슬라이스마다 원래 순서입니다.'),
                                            ('다른 사이트도 함께요?', '네. 목록은 하나, ZIP도 하나입니다.'),
                                            ('MP3와 사진은요?', 'MP3는 사진을 건너뜁니다. 사진이 있으면 자동을 유지하세요.')]},
-        '/tiktok-downloader/': {'title': 'TikTok 다운로더: 워터마크가 없는 경우가 많음',
-                                'desc': '공개 TikTok 동영상이나 슬라이드를 최대 33개까지 ZIP으로 저장하세요. 플레이어 파일을 받으면 워터마크가 없는 경우가 '
-                                        '많습니다. 다른 사이트도 같은 목록에 넣을 수 있습니다.',
+        '/tiktok-downloader/': {'title': 'TikTok 다운로더: 워터마크 없이',
+                                'desc': 'TikTok 동영상을 워터마크 없이 저장하세요. 링크를 최대 33개 붙여 넣고 MP4 또는 사진 슬라이드를 하나의 ZIP으로 받으세요.',
                                 'h1': 'TikTok 다운로더로 <span class="m">한 번에 여러 링크</span>',
-                                'lead': '공개 TikTok 동영상이나 슬라이드쇼 목록을 붙여넣고 ZIP으로 저장합니다. TikTok이 플레이어용 파일을 내주면 워터마크가 '
-                                        '없는 경우가 많습니다. 한 건만 다루는 TikTok 도구가 아닙니다. 위에 같은 입력란이 있습니다.',
+                                'lead': 'TikTok 링크를 붙여넣고 공개 동영상을 TikTok 워터마크 없는 MP4로 저장합니다. 화면 위에 로고나 @사용자 이름이 없습니다.',
                                 'crumb': 'TikTok 다운로더',
                                 'tool': True,
                                 'howto': [('링크를 복사하세요', '공유에서 복사합니다. vm.tiktok.com과 tiktok.com 모두 됩니다.'),
@@ -3755,15 +3732,13 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                 'sections': [['어떤 TikTok 링크가 되나요',
                                               '공개 동영상과 사진 슬라이드가 대상입니다. 짧은 링크와 일반 링크를 모두 받습니다. 비공개, 삭제된 게시물, 로그인이 '
                                               '필요한 게시물은 건너뜁니다. 스토리는 지원하지 않습니다. 프로필 하나만으로는 전체를 따라가지 않습니다.'],
-                                             ['워터마크에 대한 설명',
-                                              '앱에서는 로고가 보일 수 있습니다. 플레이어용 파일은 깨끗한 MP4인 경우가 많습니다. 이 도구는 그 파일을 가져옵니다. '
-                                              '로고 위를 지우는 처리는 하지 않습니다. TikTok이 로고가 있는 파일만 주면 그것이 도착합니다. 깨끗한 버전을 반드시 '
-                                              '내보내는 스위치는 없습니다.'],
+                                             ['매번 TikTok 워터마크 없이',
+                                              '앱에서는 동영상에 TikTok 로고와 작성자의 @사용자 이름이 겹칩니다. TikTok 자체 플레이어가 재생하는 파일에는 그것이 없습니다. 이 다운로더는 그 깨끗한 파일을 저장하고, 로고가 찍힌 복사본은 저장하지 않습니다. 게시물에 표시된 복사본만 있으면 해당 줄에 오류가 나고 아무것도 저장되지 않아, 워터마크 파일이 ZIP에 들어가지 않습니다. 덧칠하거나 자르거나 편집하지 않습니다. 작성자가 영상에 직접 넣은 로고나 글자는 영상의 일부이므로 그대로 남습니다.'],
                                              ['슬라이드와 다른 사이트',
                                               '자동이면 공개 슬라이드는 장마다 파일이 됩니다. MP3는 정지 이미지를 건너뛰므로 슬라이드에서는 자동을 유지하세요. '
                                               '한도는 720p, 약 10분, 시간당 약 120개입니다. Instagram이나 YouTube도 같은 ZIP에 넣을 수 '
                                               '있습니다.']],
-                                'faq': [('항상 워터마크가 없나요?', '아니요. 플레이어 파일을 가져오며 깨끗한 경우가 많지만, 보장은 없습니다.'),
+                                'faq': [('항상 워터마크가 없나요?', '네. TikTok 동영상은 TikTok 워터마크 없이 저장됩니다. 플레이어용 깨끗한 파일을 쓰며, 로고가 찍힌 복사본은 쓰지 않습니다. 표시된 복사본만 있는 게시물에서는 워터마크 파일 대신 오류가 납니다.'),
                                         ('슬라이드쇼는요?', '"자동"이면 공개 슬라이스마다 별도 파일이 됩니다.'),
                                         ('TikTok만 되나요?', '아니요. 12개 사이트를 같은 작업에 넣을 수 있습니다.'),
                                         ('스토리는요?', '지원하지 않습니다. 이 사이트는 로그인하지 않습니다.')]},
@@ -4022,14 +3997,10 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                             'kolejności.'),
                                            ('Inne serwisy razem?', 'Tak. Jedna lista, jeden ZIP.'),
                                            ('MP3 i zdjęcia?', 'MP3 pomija zdjęcia. Gdy są zdjęcia, zostaw Auto.')]},
-        '/tiktok-downloader/': {'title': 'Downloader TikTok: często bez znaku wodnego',
-                                'desc': 'Publiczne filmy i slajdy TikToka, do 33 w ZIP-ie. Gdy jest plik '
-                                        'odtwarzacza, często bez znaku wodnego. Inne serwisy możesz dodać do '
-                                        'listy.',
+        '/tiktok-downloader/': {'title': 'Downloader TikTok: bez znaku wodnego',
+                                'desc': 'Pobierz filmy z TikToka bez znaku wodnego. Wklej do 33 linków i zapisz MP4 lub pokaz zdjęć w jednym ZIP-ie.',
                                 'h1': 'Downloader TikTok do <span class="m">wielu linków naraz</span>',
-                                'lead': 'Wklej listę publicznych filmów lub slajdów TikToka i zapisz ZIP. Gdy '
-                                        'TikTok oddaje plik odtwarzacza, często nie ma znaku wodnego. To nie jest '
-                                        'narzędzie na jeden link. To samo pole jest powyżej.',
+                                'lead': 'Wklej linki z TikToka i zapisz każdy publiczny film jako MP4 bez znaku wodnego TikToka. Bez logo i bez @nazwy użytkownika na obrazie.',
                                 'crumb': 'Downloader TikTok',
                                 'tool': True,
                                 'howto': [('Skopiuj link', 'Z udostępniania. Działa vm.tiktok.com i tiktok.com.'),
@@ -4042,17 +4013,14 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                               'pomijane. Stories nie są obsługiwane. Sam profil nie otwiera całej '
                                               'zawartości.'],
                                              ['Jak jest ze znakiem wodnym',
-                                              'W aplikacji logo bywa widoczne. Plik odtwarzacza często jest '
-                                              'czystym MP4. To narzędzie bierze właśnie ten plik. Nie zamazuje '
-                                              'logo. Jeśli TikTok odda tylko wersję z logo, taką dostaniesz. Nie '
-                                              'ma przełącznika „zawsze czysta kopia”.'],
+                                              'W aplikacji na filmie widać logo TikToka i @nazwę twórcy. Plik, który odtwarza sam odtwarzacz TikToka, ich nie ma. To narzędzie zapisuje ten czysty plik i nigdy kopii z logo. Jeśli jest tylko kopia ze znakiem, ten wiersz pokaże błąd i nic nie zostanie zapisane, więc plik ze znakiem wodnym nie trafi do ZIP-u. Nic nie jest zamazywane, przycinane ani edytowane. Logo lub tekst, które twórca sam wstawił do filmu, zostaje, bo jest częścią filmu.'],
                                              ['Slajdy i inne serwisy',
                                               'W Autcie publiczny slajd to osobny plik na każdą klatkę. MP3 pomija '
                                               'nieruchome zdjęcia, więc przy slajdach zostaw Auto. Limity: 720p, '
                                               'około 10 minut, około 120 linków na godzinę. Instagram i YouTube '
                                               'mogą być w tym samym ZIP-ie.']],
                                 'faq': [('Zawsze bez znaku wodnego?',
-                                         'Nie. Bierzemy plik odtwarzacza, często czysty, ale bez gwarancji.'),
+                                         'Tak. Filmy z TikToka zapisujemy bez znaku wodnego TikToka: bierzemy czysty plik, który TikTok oddaje swojej odtwarzarce, nigdy kopię z logo. Jeśli przy wpisie jest tylko kopia ze znakiem, ten link pokaże błąd zamiast pliku ze znakiem wodnym.'),
                                         ('Slajdy?', 'W Autcie każdy publiczny slajd to osobny plik.'),
                                         ('Tylko TikTok?', 'Nie. Do jednego zadania możesz dodać 12 serwisów.'),
                                         ('Stories?', 'Nieobsługiwane. Strona się nie loguje.')]},
@@ -4379,14 +4347,10 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                             'Nee. Plak de link van elke post die je nodig hebt.'),
                                            ('Carrousel: één bestand of meer?', 'Eén bestand per openbare dia.'),
                                            ('Kan ik andere sites mengen?', 'Ja. Ze komen in dezelfde ZIP.')]},
-        '/tiktok-downloader/': {'title': 'TikTok-downloader: vaak zonder watermerk',
-                                'desc': 'Openbare TikTok-video’s en dia’s, tot 33 in een ZIP. Als er een '
-                                        'afspeelbestand is, vaak zonder watermerk. Andere sites kun je aan de '
-                                        'lijst toevoegen.',
+        '/tiktok-downloader/': {'title': 'TikTok-downloader: zonder watermerk',
+                                'desc': 'Download TikTok-video’s zonder het watermerk. Plak tot 33 links en sla MP4 of een fotodia in één ZIP op.',
                                 'h1': 'TikTok-downloader voor <span class="m">meerdere links tegelijk</span>',
-                                'lead': 'Plak een lijst openbare TikTok-video’s of dia’s en sla de ZIP op. Als '
-                                        'TikTok een afspeelbestand geeft, zit er vaak geen watermerk op. Dit is '
-                                        'geen tool voor één link. Hetzelfde veld staat hierboven.',
+                                'lead': 'Plak TikTok-links en sla elke openbare video op als MP4 zonder het TikTok-watermerk. Geen logo en geen @gebruikersnaam over het beeld.',
                                 'crumb': 'TikTok-downloader',
                                 'tool': True,
                                 'howto': [('Kopieer een openbare TikTok-link',
@@ -4398,11 +4362,8 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                           ('Bewaar de ZIP',
                                            'Laat Auto staan of kies Video (MP4) of Audio (MP3), druk op '
                                            '“Downloaden” en sla het archief op.')],
-                                'sections': [['Vaak zonder watermerk, als het afspeelbestand er is',
-                                              'Als TikTok een afspeelbestand teruggeeft, komt de video vaak zonder '
-                                              'watermerk in de ZIP. Dat is geen garantie voor elk item: als alleen '
-                                              'een versie met watermerk publiek beschikbaar is, kan dat het '
-                                              'bestand zijn dat je krijgt.'],
+                                'sections': [['Elke keer zonder het TikTok-watermerk',
+                                              'In de app staat het TikTok-logo en de @gebruikersnaam van de maker over de video. Het bestand dat TikToks eigen speler afspeelt, heeft die niet. Deze downloader slaat dat schone bestand op en nooit de kopie met logo. Als TikTok voor een bericht alleen de gemarkeerde kopie heeft, toont die rij een fout en wordt er niets opgeslagen, zodat een bestand met watermerk niet in de ZIP belandt. Er wordt niets overgeschilderd, bijgesneden of bewerkt. Een logo of tekst die de maker zelf in de video zette, blijft, want het hoort bij de video.'],
                                              ['Video’s en fotodia’s',
                                               'Openbare video’s worden MP4. Openbare fotoposts geven een '
                                               'afbeelding per dia. Audio (MP3) haalt het openbare spoor van een '
@@ -4413,8 +4374,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                               'content die een account nodig heeft, vallen af. Een mislukte rij '
                                               'blijft zichtbaar; de rest gaat de ZIP in.']],
                                 'faq': [('Is het bestand altijd zonder watermerk?',
-                                         'Vaak wel, als er een afspeelbestand is. Het is geen garantie voor elke '
-                                         'link.'),
+                                         'Ja. TikTok-video’s worden zonder het TikTok-watermerk opgeslagen: de downloader neemt het schone bestand dat TikTok aan zijn speler geeft, nooit de kopie met logo. Als voor een bericht alleen de gemarkeerde kopie beschikbaar is, toont die link een fout in plaats van een bestand met watermerk. Een logo of tekst van de maker blijft.'),
                                         ('Fotodia’s ook?', 'Ja, in Auto. Elk openbaar beeld wordt een bestand.'),
                                         ('En een heel profiel?', 'Nee. Plak elke video- of diapost apart.'),
                                         ('Andere sites in dezelfde ZIP?',

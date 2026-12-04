@@ -170,13 +170,9 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                        ('¿Puedo mezclar enlaces de YouTube con Reels?',
                                         'Sí. Los lotes mezclados están admitidos y siguen produciendo un ZIP.')]},
         '/how-to/tiktok/': {'title': 'Cómo descargar muchos vídeos de TikTok a la vez',
-                            'desc': 'Descargue muchos vídeos públicos de TikTok a la vez, casi siempre sin marca '
-                                    'de agua, o mézclelos con YouTube e Instagram en un ZIP.',
+                            'desc': 'Descargue muchos vídeos públicos de TikTok a la vez, sin la marca de agua de TikTok, o mézclelos con YouTube e Instagram en un ZIP.',
                             'h1': 'Cómo descargar muchos vídeos de TikTok a la vez',
-                            'lead': 'Esta página guarda muchos vídeos públicos de TikTok de una vez, hasta 33 '
-                                    'enlaces, en un ZIP. El archivo suele ir sin marca de agua cuando TikTok sirve '
-                                    'esa versión. Puede mezclar YouTube o Instagram en el mismo lote. No es un '
-                                    'sitio solo de TikTok.',
+                            'lead': 'Esta página guarda muchos vídeos públicos de TikTok de una vez, hasta 33 enlaces, en un ZIP. Los vídeos se guardan sin la marca de agua de TikTok. Puede mezclar YouTube o Instagram en el mismo lote. No es un sitio solo de TikTok.',
                             'crumb': 'TikTok',
                             'tool': True,
                             'howto': [('Copie cada TikTok público',
@@ -222,10 +218,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'imágenes. El ZIP llega al navegador; si TikTok omite una fila, '
                                           'reintente solo esa.'],
                                          ['Lo que no debe esperar',
-                                          'Esta página no es un sitio solo de TikTok y no inicia sesión, así que '
-                                          'no abre vídeos privados ni Stories. La marca de agua desaparece cuando '
-                                          'TikTok sirve un archivo sin ella; no podemos prometérselo en todos los '
-                                          'casos. Descargue solo lo que tiene derecho a guardar.',
+                                          'Esta página no es un sitio solo de TikTok y no inicia sesión, así que no abre vídeos privados ni Stories. Los vídeos se guardan sin la marca de agua de TikTok; si solo está la copia marcada, esa fila muestra un error. Un logo o un texto del creador se queda. Descargue solo lo que tiene derecho a guardar.',
                                           'Relacionado: <a href="/tiktok-downloader/">descargador de TikTok</a>, '
                                           '<a href="/tiktok-to-mp3/">TikTok a MP3</a>, <a '
                                           'href="/compare-downloaders/">comparar descargadores</a>, <a '
@@ -234,8 +227,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                      'No. TikTok es una de las doce redes documentadas, y puede mezclarlas en un '
                                      'mismo lote.'),
                                     ('¿Se quita la marca de agua?',
-                                     'Casi siempre, cuando TikTok sirve ese archivo sin marca. No está garantizado '
-                                     'en todos los vídeos.'),
+                                     'Los vídeos se guardan sin la marca de agua de TikTok. El sitio toma el archivo limpio del reproductor, nunca la copia marcada. Si solo está la copia marcada, esa fila muestra un error. Un logo o un texto que el creador puso en el vídeo se queda.'),
                                     ('¿Puedo descargar Stories de TikTok?',
                                      'No. El sitio no inicia sesión, así que las Stories se omiten.'),
                                     ('¿Puedo pasar muchos TikToks a MP3 a la vez?',
@@ -958,13 +950,9 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                        ('Posso misturar links do YouTube com Reels?',
                                         'Sim. Lotes misturados são suportados e ainda produzem um ZIP.')]},
         '/how-to/tiktok/': {'title': 'Como baixar muitos vídeos do TikTok de uma vez',
-                            'desc': 'Baixe muitos vídeos públicos do TikTok de uma vez, em geral sem marca d’água, '
-                                    'ou misture com YouTube e Instagram num ZIP.',
+                            'desc': 'Baixe muitos vídeos públicos do TikTok de uma vez, sem a marca d’água do TikTok, ou misture com YouTube e Instagram num ZIP.',
                             'h1': 'Como baixar muitos vídeos do TikTok de uma vez',
-                            'lead': 'Esta página guarda muitos vídeos públicos do TikTok de uma vez, até 33 links, '
-                                    'num ZIP. O arquivo em geral vem sem marca d’água quando o TikTok serve essa '
-                                    'versão. Você pode misturar YouTube ou Instagram no mesmo lote. Não é um site '
-                                    'só de TikTok.',
+                            'lead': 'Esta página guarda muitos vídeos públicos do TikTok de uma vez, até 33 links, num ZIP. Os vídeos são salvos sem a marca d’água do TikTok. Você pode misturar YouTube ou Instagram no mesmo lote. Não é um site só de TikTok.',
                             'crumb': 'TikTok',
                             'tool': True,
                             'howto': [('Copie cada TikTok público',
@@ -1008,10 +996,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'imagens. O ZIP chega no navegador; se o TikTok pular uma linha, tente '
                                           'de novo só essa.'],
                                          ['O que você não deve esperar',
-                                          'Esta página não é um site só de TikTok e não faz login, então não abre '
-                                          'vídeos privados nem Stories. A marca d’água some quando o TikTok serve '
-                                          'um arquivo sem ela; não podemos garantir isso em todos os casos. Baixe '
-                                          'só o que você tem o direito de guardar.',
+                                          'Esta página não é um site só de TikTok e não faz login, então não abre vídeos privados nem Stories. Os vídeos são salvos sem a marca d’água do TikTok; se só a cópia marcada estiver disponível, essa linha mostra um erro. Um logo ou um texto do criador permanece. Baixe só o que você tem o direito de guardar.',
                                           'Relacionado: <a href="/tiktok-downloader/">downloader do TikTok</a>, <a '
                                           'href="/tiktok-to-mp3/">TikTok para MP3</a>, <a '
                                           'href="/compare-downloaders/">comparar downloaders</a>, <a '
@@ -1020,8 +1005,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                      'Não. O TikTok é uma das doze redes documentadas, e você pode misturá-las no '
                                      'mesmo lote.'),
                                     ('A marca d’água é removida?',
-                                     'Na maior parte das vezes, quando o TikTok serve esse arquivo sem marca. Não '
-                                     'é garantido em todos os vídeos.'),
+                                     'Os vídeos são salvos sem a marca d’água do TikTok. O site pega o arquivo limpo do player, nunca a cópia marcada. Se só a cópia marcada estiver disponível, essa linha mostra um erro. Um logo ou um texto que o criador colocou no vídeo permanece.'),
                                     ('Posso baixar Stories do TikTok?',
                                      'Não. O site não faz login, então as Stories são puladas.'),
                                     ('Posso passar muitos TikToks para MP3 de uma vez?',
@@ -1726,13 +1710,9 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                         'Oui. Les lots mélangés sont pris en charge et produisent toujours un '
                                         'ZIP.')]},
         '/how-to/tiktok/': {'title': 'Comment télécharger plusieurs vidéos TikTok à la fois',
-                            'desc': 'Téléchargez plusieurs vidéos TikTok publiques à la fois, en général sans '
-                                    'filigrane, ou mélangez-les avec YouTube et Instagram dans un ZIP.',
+                            'desc': 'Téléchargez plusieurs vidéos TikTok publiques à la fois, sans le filigrane TikTok, ou mélangez-les avec YouTube et Instagram dans un ZIP.',
                             'h1': 'Comment télécharger plusieurs vidéos TikTok à la fois',
-                            'lead': 'Cette page enregistre plusieurs vidéos TikTok publiques à la fois, jusqu’à 33 '
-                                    'liens, dans un ZIP. Le fichier est en général sans filigrane lorsque TikTok '
-                                    'sert cette version. Vous pouvez mélanger YouTube ou Instagram dans le même '
-                                    'lot. Ce n’est pas un site réservé à TikTok.',
+                            'lead': 'Cette page enregistre plusieurs vidéos TikTok publiques à la fois, jusqu’à 33 liens, dans un ZIP. Les vidéos sont enregistrées sans le filigrane TikTok. Vous pouvez mélanger YouTube ou Instagram dans le même lot. Ce n’est pas un site réservé à TikTok.',
                             'crumb': 'TikTok',
                             'tool': True,
                             'howto': [('Copiez chaque TikTok public',
@@ -1779,11 +1759,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'comme images. Le ZIP arrive dans le navigateur ; si TikTok ignore une '
                                           'ligne, réessayez seulement celle-là.'],
                                          ['Ce qu’il ne faut pas attendre',
-                                          'Cette page n’est pas un site réservé à TikTok et ne se connecte pas, '
-                                          'donc elle n’ouvre ni les vidéos privées ni les Stories. Le filigrane '
-                                          'disparaît lorsque TikTok sert un fichier sans filigrane ; nous ne '
-                                          'pouvons pas le promettre dans tous les cas. Ne téléchargez que ce que '
-                                          'vous avez le droit d’enregistrer.',
+                                          'Cette page n’est pas un site réservé à TikTok et ne se connecte pas, donc elle n’ouvre ni les vidéos privées ni les Stories. Les vidéos sont enregistrées sans le filigrane TikTok ; si seule la copie marquée est disponible, cette ligne affiche une erreur. Un logo ou un texte du créateur reste. Ne téléchargez que ce que vous avez le droit d’enregistrer.',
                                           'Voir aussi : <a href="/tiktok-downloader/">téléchargeur TikTok</a>, <a '
                                           'href="/tiktok-to-mp3/">TikTok vers MP3</a>, <a '
                                           'href="/compare-downloaders/">comparer les téléchargeurs</a>, <a '
@@ -1792,8 +1768,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                      'Non. TikTok est l’un des douze réseaux documentés, et vous pouvez les '
                                      'mélanger dans un même lot.'),
                                     ('Le filigrane est-il retiré ?',
-                                     'Le plus souvent, lorsque TikTok sert ce fichier sans filigrane. Ce n’est pas '
-                                     'garanti pour toutes les vidéos.'),
+                                     'Les vidéos sont enregistrées sans le filigrane TikTok. Le site prend le fichier propre du lecteur, jamais la copie marquée. Si seule la copie marquée est disponible, cette ligne affiche une erreur. Un logo ou un texte ajouté par le créateur reste.'),
                                     ('Puis-je télécharger des Stories TikTok ?',
                                      'Non. Le site ne se connecte pas, donc les Stories sont ignorées.'),
                                     ('Puis-je convertir plusieurs TikTok en MP3 à la fois ?',
@@ -2566,13 +2541,9 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                         'Ja. Gemischte Aufträge werden unterstützt und erzeugen trotzdem eine '
                                         'ZIP.')]},
         '/how-to/tiktok/': {'title': 'Viele TikTok-Videos auf einmal herunterladen',
-                            'desc': 'Laden Sie viele öffentliche TikTok-Videos auf einmal herunter, meist ohne '
-                                    'Wasserzeichen, oder mischen Sie sie mit YouTube und Instagram in einer ZIP.',
+                            'desc': 'Laden Sie viele öffentliche TikTok-Videos auf einmal herunter, ohne das TikTok-Wasserzeichen, oder mischen Sie sie mit YouTube und Instagram in einer ZIP.',
                             'h1': 'Viele TikTok-Videos auf einmal herunterladen',
-                            'lead': 'Diese Seite speichert viele öffentliche TikTok-Videos auf einmal, bis zu 33 '
-                                    'Links, in einer ZIP. Die Datei kommt meist ohne Wasserzeichen, wenn TikTok '
-                                    'diese Version ausliefert. YouTube oder Instagram dürfen im selben Auftrag '
-                                    'stehen. Es ist keine reine TikTok-Seite.',
+                            'lead': 'Diese Seite speichert viele öffentliche TikTok-Videos auf einmal, bis zu 33 Links, in einer ZIP. Die Videos werden ohne das TikTok-Wasserzeichen gespeichert. YouTube oder Instagram dürfen im selben Auftrag stehen. Es ist keine reine TikTok-Seite.',
                             'crumb': 'TikTok',
                             'tool': True,
                             'howto': [('Jedes öffentliche TikTok kopieren',
@@ -2620,11 +2591,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'Foto-Diashow als Bilder. Die ZIP kommt im Browser an; wenn TikTok eine '
                                           'Zeile überspringt, versuchen Sie nur diese erneut.'],
                                          ['Was Sie nicht erwarten sollten',
-                                          'Diese Seite ist keine reine TikTok-Seite und meldet sich nicht an, '
-                                          'öffnet also weder private Videos noch Stories. Das Wasserzeichen '
-                                          'entfällt, wenn TikTok eine Datei ohne Wasserzeichen ausliefert; das '
-                                          'können wir nicht für jedes Video versprechen. Laden Sie nur herunter, '
-                                          'was Sie speichern dürfen.',
+                                          'Diese Seite ist keine reine TikTok-Seite und meldet sich nicht an, öffnet also weder private Videos noch Stories. Die Videos werden ohne das TikTok-Wasserzeichen gespeichert; ist nur die markierte Kopie da, zeigt diese Zeile einen Fehler. Ein Logo oder Text des Urhebers bleibt. Laden Sie nur herunter, was Sie speichern dürfen.',
                                           'Siehe auch: <a href="/tiktok-downloader/">TikTok-Downloader</a>, <a '
                                           'href="/tiktok-to-mp3/">TikTok zu MP3</a>, <a '
                                           'href="/compare-downloaders/">Downloader vergleichen</a>, <a '
@@ -2633,8 +2600,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                      'Nein. TikTok ist eines von zwölf dokumentierten Netzen, und Sie können sie '
                                      'in einem Auftrag mischen.'),
                                     ('Wird das Wasserzeichen entfernt?',
-                                     'Meistens, wenn TikTok diese Datei ohne Wasserzeichen ausliefert. Das ist '
-                                     'nicht bei jedem Video garantiert.'),
+                                     'Die Videos werden ohne das TikTok-Wasserzeichen gespeichert. Die Seite nimmt die saubere Player-Datei, niemals die markierte Kopie. Ist nur die markierte Kopie da, zeigt diese Zeile einen Fehler. Ein Logo oder Text des Urhebers bleibt.'),
                                     ('Kann ich TikTok-Stories herunterladen?',
                                      'Nein. Die Seite meldet sich nicht an, deshalb werden Stories übersprungen.'),
                                     ('Kann ich viele TikToks auf einmal als MP3 speichern?',
@@ -3404,12 +3370,9 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                         'Sì. I lavori misti sono supportati e producono comunque un solo ZIP.')]},
         '/how-to/tiktok/': {'title': 'Scaricare molti video di TikTok in una volta',
                             'desc': 'Scarica molti video pubblici di TikTok in una volta, fino a 33 link e un solo '
-                                    'ZIP. Senza filigrana quando TikTok offre quel file.',
+                                    'ZIP. Senza la filigrana di TikTok.',
                             'h1': 'Scaricare molti video di TikTok in una volta',
-                            'lead': 'Questo sito salva molti video pubblici di TikTok in una volta, fino a 33 '
-                                    'link, in un solo ZIP. Il file arriva di solito senza filigrana, quando TikTok '
-                                    'fornisce quella versione. YouTube o Instagram possono stare nello stesso '
-                                    'lavoro. Non è un sito solo per TikTok.',
+                            'lead': 'Questo sito salva molti video pubblici di TikTok in una volta, fino a 33 link, in un solo ZIP. I video si salvano senza la filigrana di TikTok. YouTube o Instagram possono stare nello stesso lavoro. Non è un sito solo per TikTok.',
                             'crumb': 'TikTok',
                             'tool': True,
                             'howto': [('Copia ogni video pubblico',
@@ -3451,10 +3414,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'immagini. Lo ZIP arriva nel browser; se TikTok salta una riga, riprova '
                                           'solo quella.'],
                                          ['Cosa non aspettarti',
-                                          'Il sito non è solo per TikTok e non accede, quindi non apre video '
-                                          'privati né Storie. La filigrana manca quando TikTok fornisce un file '
-                                          'senza filigrana; non possiamo prometterlo per ogni video. Scarica solo '
-                                          'ciò che hai il diritto di salvare.',
+                                          'Il sito non è solo per TikTok e non accede, quindi non apre video privati né Storie. I video si salvano senza la filigrana di TikTok; se c’è solo la copia contrassegnata, quella riga mostra un errore. Un logo o un testo del creatore resta. Scarica solo ciò che hai il diritto di salvare.',
                                           'Vedi anche: <a href="/tiktok-downloader/">downloader di TikTok</a>, <a '
                                           'href="/tiktok-to-mp3/">TikTok in MP3</a>, <a '
                                           'href="/compare-downloaders/">confronto dei downloader</a>, <a '
@@ -3463,8 +3423,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                      'No. TikTok è una delle dodici reti documentate e puoi mescolarle in un solo '
                                      'lavoro.'),
                                     ('La filigrana viene rimossa?',
-                                     'Di solito sì, quando TikTok fornisce quel file senza filigrana. Non è '
-                                     'garantito per ogni video.'),
+                                     'I video si salvano senza la filigrana di TikTok. Il sito prende il file pulito del player, mai la copia contrassegnata. Se c’è solo la copia contrassegnata, quella riga mostra un errore. Un logo o un testo del creatore resta.'),
                                     ('Posso scaricare le Storie di TikTok?',
                                      'No. Il sito non accede, quindi le Storie vengono saltate.'),
                                     ('Posso salvare tanti TikTok in MP3 in una volta?',
@@ -4179,12 +4138,9 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                         'Ya. Pekerjaan campuran didukung dan tetap menghasilkan satu ZIP.')]},
         '/how-to/tiktok/': {'title': 'Mengunduh banyak video TikTok sekaligus',
                             'desc': 'Unduh banyak video TikTok publik sekaligus, hingga 33 tautan dan satu ZIP. '
-                                    'Tanpa tanda air jika TikTok menyediakan berkas itu.',
+                                    'Tanpa watermark TikTok.',
                             'h1': 'Mengunduh banyak video TikTok sekaligus',
-                            'lead': 'Situs ini menyimpan banyak video TikTok publik sekaligus, hingga 33 tautan, '
-                                    'dalam satu ZIP. Berkas biasanya tiba tanpa tanda air jika TikTok menyediakan '
-                                    'versi itu. YouTube atau Instagram boleh ada dalam pekerjaan yang sama. Ini '
-                                    'bukan situs khusus TikTok.',
+                            'lead': 'Situs ini menyimpan banyak video TikTok publik sekaligus, hingga 33 tautan, dalam satu ZIP. Video disimpan tanpa watermark TikTok. YouTube atau Instagram boleh ada dalam pekerjaan yang sama. Ini bukan situs khusus TikTok.',
                             'crumb': 'TikTok',
                             'tool': True,
                             'howto': [('Salin setiap video publik',
@@ -4226,10 +4182,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'tayangan slide foto sebagai gambar. ZIP tiba di peramban; jika TikTok '
                                           'melewati satu baris, coba lagi hanya baris itu.'],
                                          ['Yang tidak perlu diharapkan',
-                                          'Situs ini bukan situs khusus TikTok dan tidak masuk, jadi tidak membuka '
-                                          'video pribadi atau Stories. Tanda air hilang jika TikTok menyediakan '
-                                          'berkas tanpa tanda air; kami tidak dapat menjamin itu untuk setiap '
-                                          'video. Unduh hanya apa yang boleh Anda simpan.',
+                                          'Situs ini bukan situs khusus TikTok dan tidak masuk, jadi tidak membuka video pribadi atau Stories. Video disimpan tanpa watermark TikTok; jika hanya ada salinan bertanda, baris itu menampilkan galat. Logo atau teks dari pembuat tetap ada. Unduh hanya apa yang boleh Anda simpan.',
                                           'Lihat juga: <a href="/tiktok-downloader/">pengunduh TikTok</a>, <a '
                                           'href="/tiktok-to-mp3/">TikTok ke MP3</a>, <a '
                                           'href="/compare-downloaders/">bandingkan pengunduh</a>, <a '
@@ -4238,8 +4191,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                      'Tidak. TikTok adalah salah satu dari dua belas jaringan yang '
                                      'didokumentasikan, dan Anda dapat mencampurnya dalam satu pekerjaan.'),
                                     ('Apakah tanda air dihapus?',
-                                     'Biasanya ya, jika TikTok menyediakan berkas itu tanpa tanda air. Hal ini '
-                                     'tidak dijamin untuk setiap video.'),
+                                     'Video disimpan tanpa watermark TikTok. Situs mengambil berkas bersih pemutar, bukan salinan bertanda. Jika hanya ada salinan bertanda, baris itu menampilkan galat. Logo atau teks dari pembuat tetap ada.'),
                                     ('Bisakah saya mengunduh Stories TikTok?',
                                      'Tidak. Situs ini tidak masuk, jadi Stories dilewati.'),
                                     ('Bisakah saya menyimpan banyak TikTok sebagai MP3 sekaligus?',
@@ -4950,12 +4902,9 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                         'Evet. Karışık işler desteklenir ve yine tek bir ZIP üretir.')]},
         '/how-to/tiktok/': {'title': 'Birçok TikTok videosunu aynı anda indirme',
                             'desc': 'Herkese açık birçok TikTok videosunu aynı anda indirin; 33 bağlantıya kadar, '
-                                    'tek ZIP. TikTok o dosyayı verirse filigransız.',
+                                    'tek ZIP. TikTok filigranı olmadan.',
                             'h1': 'Birçok TikTok videosunu aynı anda indirme',
-                            'lead': 'Bu site herkese açık birçok TikTok videosunu aynı anda, 33 bağlantıya kadar, '
-                                    'tek bir ZIP içinde kaydeder. TikTok o sürümü verdiğinde dosya genellikle '
-                                    'filigransız gelir. YouTube veya Instagram aynı işte olabilir. Yalnızca TikTok '
-                                    'sitesi değildir.',
+                            'lead': 'Bu site herkese açık birçok TikTok videosunu aynı anda, 33 bağlantıya kadar, tek bir ZIP içinde kaydeder. Videolar TikTok filigranı olmadan kaydedilir. YouTube veya Instagram aynı işte olabilir. Yalnızca TikTok sitesi değildir.',
                             'crumb': 'TikTok',
                             'tool': True,
                             'howto': [('Her herkese açık videoyu kopyalayın',
@@ -4998,10 +4947,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'kaydeder. ZIP tarayıcıya gelir; TikTok bir satırı atlarsa yalnızca onu '
                                           'yeniden deneyin.'],
                                          ['Neler beklememelisiniz',
-                                          'Bu site yalnızca TikTok sitesi değildir ve oturum açmaz; bu yüzden '
-                                          'gizli videoları veya Hikâyeleri açmaz. Filigran, TikTok filigransız bir '
-                                          'dosya verdiğinde olmaz; bunu her video için vaat edemeyiz. Yalnızca '
-                                          'kaydetme hakkınız olanı indirin.',
+                                          'Bu site yalnızca TikTok sitesi değildir ve oturum açmaz; bu yüzden gizli videoları veya Hikâyeleri açmaz. Videolar TikTok filigranı olmadan kaydedilir; yalnızca işaretli kopya varsa o satır hata gösterir. Oluşturucunun koyduğu logo veya metin kalır. Yalnızca kaydetme hakkınız olanı indirin.',
                                           'Ayrıca bakın: <a href="/tiktok-downloader/">TikTok indirici</a>, <a '
                                           'href="/tiktok-to-mp3/">TikTok’tan MP3’e</a>, <a '
                                           'href="/compare-downloaders/">indiricileri karşılaştırın</a>, <a '
@@ -5010,8 +4956,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                      'Hayır. TikTok belgelenmiş on iki ağdan biridir ve bunları tek işte '
                                      'karıştırabilirsiniz.'),
                                     ('Filigran kaldırılıyor mu?',
-                                     'Genellikle evet, TikTok o dosyayı filigransız verdiğinde. Her video için '
-                                     'garanti değildir.'),
+                                     'Videolar TikTok filigranı olmadan kaydedilir. Site oynatıcının temiz dosyasını alır, işaretli kopyayı almaz. Yalnızca işaretli kopya varsa o satır hata gösterir. Oluşturucunun koyduğu logo veya metin kalır.'),
                                     ('TikTok Hikâyelerini indirebilir miyim?',
                                      'Hayır. Site oturum açmaz, bu yüzden Hikâyeler atlanır.'),
                                     ('Çok sayıda TikTok’u aynı anda MP3 olarak kaydedebilir miyim?',
@@ -5724,11 +5669,10 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                        ('Можно ли смешивать ссылки YouTube с Reels?',
                                         'Да. Смешанные задания поддерживаются и всё равно дают один ZIP.')]},
         '/how-to/tiktok/': {'title': 'Скачать много видео с TikTok сразу',
-                            'desc': 'Скачайте много открытых видео TikTok сразу, до 33 ссылок и один ZIP. Без '
-                                    'водяного знака, если TikTok отдаёт такой файл.',
+                            'desc': 'Скачайте много открытых видео TikTok сразу, до 33 ссылок и один ZIP. Без водяного знака TikTok.',
                             'h1': 'Скачать много видео с TikTok сразу',
                             'lead': 'Этот сайт сохраняет много открытых видео TikTok сразу, до 33 ссылок, в одном '
-                                    'ZIP. Файл обычно приходит без водяного знака, если TikTok отдаёт эту версию. '
+                                    'ZIP. Видео сохраняются без водяного знака TikTok. '
                                     'YouTube или Instagram могут быть в том же задании. Это не сайт только для '
                                     'TikTok.',
                             'crumb': 'TikTok',
@@ -5772,10 +5716,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'ZIP приходит в браузер; если TikTok пропускает строку, повторите только '
                                           'её.'],
                                          ['Чего не стоит ждать',
-                                          'Этот сайт не только для TikTok и не входит в аккаунт, поэтому не '
-                                          'открывает закрытые видео и Stories. Водяной знак отсутствует, когда '
-                                          'TikTok отдаёт файл без него; мы не можем обещать это для каждого видео. '
-                                          'Скачивайте только то, что вам разрешено сохранять.',
+                                          'Этот сайт не только для TikTok и не входит в аккаунт, поэтому не открывает закрытые видео и Stories. Видео сохраняются без водяного знака TikTok; если есть только помеченная копия, эта строка показывает ошибку. Логотип или текст автора остаётся. Скачивайте только то, что вам разрешено сохранять.',
                                           'См. также: <a href="/tiktok-downloader/">загрузчик TikTok</a>, <a '
                                           'href="/tiktok-to-mp3/">TikTok в MP3</a>, <a '
                                           'href="/compare-downloaders/">сравнение загрузчиков</a>, <a '
@@ -5784,8 +5725,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                      'Нет. TikTok — одна из двенадцати описанных сетей, и их можно смешивать в '
                                      'одном задании.'),
                                     ('Водяной знак удаляется?',
-                                     'Обычно да, если TikTok отдаёт этот файл без водяного знака. Это не '
-                                     'гарантируется для каждого видео.'),
+                                     'Видео сохраняются без водяного знака TikTok. Сайт берёт чистый файл проигрывателя, не помеченную копию. Если есть только помеченная копия, эта строка показывает ошибку. Логотип или текст автора остаётся.'),
                                     ('Можно ли скачать Stories TikTok?',
                                      'Нет. Сайт не входит в аккаунт, поэтому Stories пропускаются.'),
                                     ('Можно ли сразу сохранить много TikTok как MP3?',
@@ -6427,12 +6367,9 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                        ('अन्य नेटवर्क?', 'हाँ। एक सूची, एक ZIP।'),
                                        ('MP3 और फ़ोटो?', 'MP3 चित्र छोड़ देता है। फ़ोटो हो तो ऑटो रखें।')]},
         '/how-to/tiktok/': {'title': 'TikTok के कई वीडियो एक साथ कैसे डाउनलोड करें',
-                            'desc': 'कई सार्वजनिक TikTok वीडियो या फ़ोटो स्लाइडशो एक साथ डाउनलोड करें। 33 लिंक तक '
-                                    'चिपकाएँ, अक्सर बिना वॉटरमार्क, एक ZIP में।',
+                            'desc': 'कई सार्वजनिक TikTok वीडियो बिना TikTok वॉटरमार्क के, या फ़ोटो स्लाइडशो, एक साथ डाउनलोड करें। 33 लिंक तक चिपकाएँ, एक ZIP में।',
                             'h1': 'TikTok के कई वीडियो एक साथ कैसे डाउनलोड करें',
-                            'lead': 'खुले TikTok वीडियो या स्लाइडशो की सूची चिपकाएँ और एक ZIP सहेजें। जब TikTok '
-                                    'प्लेयर फ़ाइल देता है, वीडियो अक्सर बिना वॉटरमार्क मिलता है। यह केवल एक-लिंक '
-                                    'वाला TikTok टूल नहीं है। ऊपर वही बॉक्स है।',
+                            'lead': 'खुले TikTok वीडियो या स्लाइडशो की सूची चिपकाएँ और एक ZIP सहेजें। वीडियो बिना TikTok वॉटरमार्क के सहेजे जाते हैं। यह केवल एक-लिंक वाला TikTok टूल नहीं है। ऊपर वही बॉक्स है।',
                             'crumb': 'TikTok',
                             'tool': True,
                             'howto': [('लिंक कॉपी करें',
@@ -6445,10 +6382,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'बंद, हटाई, या लॉग इन के पीछे की पोस्ट छूटती हैं। Stories समर्थित नहीं '
                                           'हैं। पूरा प्रोफ़ाइल एक लिंक से नहीं घूमता।'],
                                          ['वॉटरमार्क के बारे में साफ़ बात',
-                                          'ऐप में लोगो दिख सकता है। प्लेयर जो फ़ाइल स्ट्रीम करता है, वह अक्सर साफ़ '
-                                          'MP4 होती है। यह डाउनलोडर वही फ़ाइल माँगता है; यह लोगो पर पेंट नहीं '
-                                          'करता। अगर TikTok केवल लोगो वाली फ़ाइल दे, तो वही मिलेगी। लोगो बनाम साफ़ '
-                                          'का स्विच नहीं है।'],
+                                          'ऐप में TikTok लोगो और निर्माता का @यूज़रनेम दिखता है। प्लेयर की साफ़ फ़ाइल में ये नहीं होते। डाउनलोडर वही साफ़ फ़ाइल सहेजता है, लोगो वाली प्रति नहीं। अगर केवल चिह्नित प्रति हो तो उस पंक्ति में त्रुटि होती है और कुछ सहेजा नहीं जाता। निर्माता का लोगो या पाठ रहता है।'],
                                          ['स्लाइडशो और MP3',
                                           'फ़ोटो पोस्ट ऑटो पर हर स्लाइड की एक फ़ाइल देते हैं। MP3 स्थिर चित्र छोड़ '
                                           'देता है; स्लाइडशो के लिए ऑटो रखें। केवल ध्वनि के लिए ऑडियो (MP3), 192 '
@@ -6468,8 +6402,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'वॉटरमार्क न होना उपयोग की अनुमति नहीं है। केवल वही सहेजें जिसका अधिकार '
                                           'हो।']],
                             'faq': [('हमेशा बिना लोगो?',
-                                     'नहीं। साइट प्लेयर फ़ाइल माँगती है, जो अक्सर साफ़ होती है, लेकिन गारंटी '
-                                     'नहीं।'),
+                                     'हाँ। वीडियो बिना TikTok वॉटरमार्क के सहेजे जाते हैं। केवल चिह्नित प्रति हो तो त्रुटि मिलती है। निर्माता का लोगो या पाठ रहता है।'),
                                     ('स्लाइडशो?', 'ऑटो पर हर खुली स्लाइड अलग फ़ाइल।'),
                                     ('केवल TikTok?', 'नहीं। बारह नेटवर्क एक बैच में आ सकते हैं।'),
                                     ('Stories?', 'समर्थित नहीं, क्योंकि साइट लॉग इन नहीं करती।')]},
@@ -6894,12 +6827,9 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                        ('Mạng khác?', 'Có. Một danh sách, một ZIP.'),
                                        ('MP3 và ảnh?', 'MP3 bỏ qua hình. Nếu có ảnh, hãy để Tự động.')]},
         '/how-to/tiktok/': {'title': 'Cách tải nhiều video TikTok cùng lúc',
-                            'desc': 'Tải nhiều video hoặc trình chiếu ảnh TikTok công khai cùng lúc. Dán tối đa 33 '
-                                    'liên kết, thường không thủy ấn, trong một ZIP.',
+                            'desc': 'Tải nhiều video TikTok công khai không thủy ấn, hoặc trình chiếu ảnh, cùng lúc. Dán tối đa 33 liên kết trong một ZIP.',
                             'h1': 'Cách tải nhiều video TikTok cùng lúc',
-                            'lead': 'Dán danh sách video hoặc trình chiếu TikTok mở và lưu một ZIP. Khi TikTok '
-                                    'cung cấp tệp trình phát, video thường không có thủy ấn. Đây không phải công '
-                                    'cụ TikTok một liên kết. Ô giống hệt ở trên.',
+                            'lead': 'Dán danh sách video hoặc trình chiếu TikTok mở và lưu một ZIP. Video được lưu không thủy ấn TikTok. Đây không phải công cụ TikTok một liên kết. Ô giống hệt ở trên.',
                             'crumb': 'TikTok',
                             'tool': True,
                             'howto': [('Sao chép liên kết',
@@ -6913,10 +6843,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'được chấp nhận. Bài riêng tư, đã xóa, hoặc sau đăng nhập bị bỏ qua. '
                                           'Stories không được hỗ trợ. Cả hồ sơ không bị quét từ một liên kết.'],
                                          ['Nói rõ về thủy ấn',
-                                          'Ứng dụng có thể hiện logo. Tệp trình phát thường là MP4 sạch. Trình tải '
-                                          'này yêu cầu đúng tệp đó; nó không vẽ đè lên logo. Nếu TikTok chỉ đưa '
-                                          'tệp có logo, đó là tệp bạn nhận. Không có công tắc logo so với bản '
-                                          'sạch.'],
+                                          'Trong ứng dụng có logo TikTok và @tên người dùng. Tệp trình phát thì không. Trình tải lưu tệp sạch đó, không bao giờ bản có logo. Nếu chỉ có bản có dấu, hàng đó báo lỗi và không lưu gì. Logo hoặc chữ do người tạo thêm vẫn còn.'],
                                          ['Trình chiếu và MP3',
                                           'Bài ảnh, với Tự động, cho một tệp mỗi slide. MP3 bỏ qua hình tĩnh; hãy '
                                           'để Tự động cho trình chiếu. Chỉ cần tiếng thì chọn Âm thanh (MP3), 192 '
@@ -6933,8 +6860,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'Không có thủy ấn không phải giấy phép sử dụng. Chỉ lưu những gì bạn có '
                                           'quyền.']],
                             'faq': [('Luôn không có logo?',
-                                     'Không. Trang yêu cầu tệp trình phát, thường là bản sạch, nhưng không đảm '
-                                     'bảo.'),
+                                     'Có. Video được lưu không thủy ấn TikTok. Nếu chỉ có bản có dấu, bạn nhận lỗi chứ không phải tệp có thủy ấn. Logo hoặc chữ của người tạo vẫn còn.'),
                                     ('Trình chiếu?', 'Với Tự động, mỗi slide mở thành một tệp riêng.'),
                                     ('Chỉ TikTok?', 'Không. Mười hai mạng có thể chung một lô.'),
                                     ('Stories?', 'Không được hỗ trợ vì trang không đăng nhập.')]},
@@ -7365,12 +7291,9 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                        ('شبكات أخرى؟', 'نعم. قائمة واحدة وملف ZIP واحد.'),
                                        ('MP3 والصور؟', 'يتجاوز MP3 الصور. إن وُجدت صور فاترك «تلقائي».')]},
         '/how-to/tiktok/': {'title': 'كيف تنزّل عدة فيديوهات TikTok دفعة واحدة',
-                            'desc': 'نزّل عدة فيديوهات أو عروض صور TikTok عامة دفعة واحدة. الصق حتى 33 رابطًا، '
-                                    'غالبًا بلا علامة مائية، في ZIP.',
+                            'desc': 'نزّل عدة فيديوهات TikTok عامة بلا العلامة المائية، أو عروض صور، دفعة واحدة. الصق حتى 33 رابطًا في ZIP.',
                             'h1': 'كيف تنزّل عدة فيديوهات TikTok دفعة واحدة',
-                            'lead': 'الصق قائمة فيديوهات أو عروض TikTok مفتوحة واحفظ ZIP. عندما يوفّر TikTok ملف '
-                                    'المشغّل غالبًا ما يأتي الفيديو بلا علامة مائية. هذه ليست أداة TikTok برابط '
-                                    'واحد. المربع نفسه في الأعلى.',
+                            'lead': 'الصق قائمة فيديوهات أو عروض TikTok مفتوحة واحفظ ZIP. تُحفظ الفيديوهات بلا علامة TikTok المائية. هذه ليست أداة TikTok برابط واحد. المربع نفسه في الأعلى.',
                             'crumb': 'TikTok',
                             'tool': True,
                             'howto': [('انسخ الرابط',
@@ -7382,9 +7305,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'تُتخطى المنشورات الخاصة أو المحذوفة أو التي تتطلب تسجيل الدخول. Stories '
                                           'غير مدعومة. لا زحف إلى الملف الشخصي كله من رابط واحد.'],
                                          ['وضوح بشأن العلامة المائية',
-                                          'قد يظهر شعار في التطبيق. ملف المشغّل غالبًا MP4 نظيف. تطلب هذه الأداة '
-                                          'ذلك الملف تحديدًا؛ لا ترسم فوق الشعار. إذا أعاد TikTok ملفًا بشعار فقط '
-                                          'فذلك ما تحصل عليه. لا يوجد مفتاح للشعار مقابل النسخة النظيفة.'],
+                                          'في التطبيق يظهر شعار TikTok و@اسم المستخدم. ملف المشغّل نفسه بلاهما. تحفظ الأداة ذلك الملف النظيف، لا النسخة ذات الشعار. إذا توفرت النسخة المؤشرة فقط، يظهر خطأ في ذلك الصف ولا يُحفظ شيء. شعار أو نص أضافه المنشئ يبقى.'],
                                          ['العروض وMP3',
                                           'تعطي منشورات الصور، مع «تلقائي»، ملفًا لكل شريحة. يتجاوز MP3 الصور '
                                           'الثابتة؛ اترك «تلقائي» للعروض. للصوت فقط اختر صوت (MP3)، 192 kbps.'],
@@ -7400,7 +7321,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'href="/troubleshooting/">الأخطاء</a>.'],
                                          ['الحقوق', 'غياب العلامة المائية ليس إذن استخدام. احفظ فقط ما يحق لك.']],
                             'faq': [('دائمًا بلا شعار؟',
-                                     'لا. تطلب الصفحة ملف المشغّل، وهو غالبًا نظيف، لكن بلا ضمان.'),
+                                     'نعم. تُحفظ الفيديوهات بلا علامة TikTok المائية. إذا توفرت النسخة المؤشرة فقط، يظهر خطأ بدل ملف بعلامة مائية. شعار أو نص المنشئ يبقى.'),
                                     ('عرض الشرائح؟', 'مع «تلقائي» تصبح كل شريحة مفتوحة ملفًا منفصلًا.'),
                                     ('TikTok فقط؟', 'لا. يمكن أن تشترك اثنتا عشرة شبكة في دفعة واحدة.'),
                                     ('Stories؟', 'غير مدعومة لأن الموقع لا يسجّل الدخول.')]},
@@ -7778,9 +7699,9 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                        ('他のサイトも？', 'はい。リストは1つ、ZIPも1つです。'),
                                        ('MP3と写真は？', 'MP3は写真をスキップします。写真があるときは自動のままにしてください。')]},
         '/how-to/tiktok/': {'title': '複数のTikTok動画をまとめて保存する方法',
-                            'desc': '公開のTikTok動画やスライドを、最大33件まとめてZIPに。プレイヤーファイルが取れれば、透かしが付かないことが多いです。',
+                            'desc': '公開のTikTok動画を透かしなしで、またはスライドを、最大33件まとめてZIPにします。',
                             'h1': '複数のTikTok動画をまとめて保存する方法',
-                            'lead': '公開のTikTok動画やスライドのリストを貼り、ZIPで保存します。TikTokがプレイヤー用ファイルを出せば、透かしが付かないことが多いです。1件だけのツールではありません。上に同じ入力欄があります。',
+                            'lead': '公開のTikTok動画やスライドのリストを貼り、ZIPで保存します。動画はTikTokの透かしなしで保存されます。1件だけのツールではありません。上に同じ入力欄があります。',
                             'crumb': 'TikTok',
                             'tool': True,
                             'howto': [('リンクをコピーする', '共有からコピーします。vm.tiktok.comとtiktok.comの両方に対応します。'),
@@ -7788,8 +7709,8 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                       ('ZIPを保存する', '自動なら動画はMP4、スライドは画像です。「ダウンロード」を押します。')],
                             'sections': [['どのTikTokリンクが使えるか',
                                           '公開の動画と写真スライドが対象です。短縮リンクと通常のリンクの両方を受け付けます。非公開、削除済み、ログインが必要な投稿はスキップされます。Storiesは非対応です。プロフィール1本では全体をたどりません。'],
-                                         ['透かしについての説明',
-                                          'アプリ上ではロゴが見えることがあります。プレイヤー用のファイルは、きれいなMP4であることが多いです。このツールはそのファイルを取りにいきます。ロゴの上から消す処理はしません。TikTokがロゴ付きだけを返す場合は、それが届きます。きれいな版を必ず出すスイッチはありません。'],
+                                         ['毎回、TikTokの透かしなし',
+                                          'アプリでは動画にTikTokのロゴと投稿者の@ユーザー名が重なります。TikTok自身のプレイヤーが流すファイルには、それらはありません。このダウンローダーはそのきれいなファイルを保存し、ロゴ付きのコピーは保存しません。投稿にロゴ付きだけしかない場合は、その行にエラーが出て何も保存されないので、透かし付きのファイルがZIPに入ることはありません。上書きや切り抜き、編集はしません。投稿者自身が動画に入れたロゴや文字は、映像の一部なので残ります。'],
                                          ['スライドとMP3',
                                           '自動なら、公開スライドは1枚ずつファイルになります。MP3は静止画をスキップするので、スライドでは自動のままにしてください。音だけなら音声（MP3）、192 '
                                           'kbpsです。'],
@@ -7802,7 +7723,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'href="/tiktok-to-mp3/">MP3</a>、<a '
                                           'href="/troubleshooting/">トラブルシューティング</a>もご覧ください。'],
                                          ['権利', '透かしがないことは、利用の許可ではありません。権利があるものだけ保存してください。']],
-                            'faq': [('必ず透かしなしですか？', 'いいえ。プレイヤーファイルを取りにいき、きれいなことが多いですが、保証はありません。'),
+                            'faq': [('必ず透かしなしですか？', 'はい。TikTok動画はTikTokの透かしなしで保存されます。プレイヤー用のきれいなファイルを使い、ロゴ付きのコピーは使いません。ロゴ付きしかない投稿では、透かし付きファイルではなくエラーになります。'),
                                     ('スライドショーは？', '「自動」なら、公開スライスごとに別ファイルになります。'),
                                     ('TikTokだけですか？', 'いいえ。12サイトを同じ作業に入れられます。'),
                                     ('Storiesは？', '非対応です。このサイトはログインしません。')]},
@@ -8110,10 +8031,9 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                        ('다른 사이트도요?', '네. 목록은 하나, ZIP도 하나입니다.'),
                                        ('MP3와 사진은요?', 'MP3는 사진을 건너뜁니다. 사진이 있으면 자동을 유지하세요.')]},
         '/how-to/tiktok/': {'title': '여러 TikTok 동영상을 한 번에 저장하는 방법',
-                            'desc': '공개 TikTok 동영상이나 슬라이드를 최대 33개까지 ZIP으로 저장하세요. 플레이어 파일을 받으면 워터마크가 없는 경우가 많습니다.',
+                            'desc': '공개 TikTok 동영상을 워터마크 없이, 또는 슬라이드를, 최대 33개까지 ZIP으로 저장하세요.',
                             'h1': '여러 TikTok 동영상을 한 번에 저장하는 방법',
-                            'lead': '공개 TikTok 동영상이나 슬라이드 목록을 붙여넣고 ZIP으로 저장합니다. TikTok이 플레이어용 파일을 내주면 워터마크가 없는 경우가 '
-                                    '많습니다. 한 건만 다루는 도구가 아닙니다. 위에 같은 입력란이 있습니다.',
+                            'lead': '공개 TikTok 동영상이나 슬라이드 목록을 붙여넣고 ZIP으로 저장합니다. 동영상은 TikTok 워터마크 없이 저장됩니다. 한 건만 다루는 도구가 아닙니다. 위에 같은 입력란이 있습니다.',
                             'crumb': 'TikTok',
                             'tool': True,
                             'howto': [('링크를 복사하세요', '공유에서 복사합니다. vm.tiktok.com과 tiktok.com 모두 됩니다.'),
@@ -8122,10 +8042,8 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                             'sections': [['어떤 TikTok 링크가 되나요',
                                           '공개 동영상과 사진 슬라이드가 대상입니다. 짧은 링크와 일반 링크를 모두 받습니다. 비공개, 삭제된 게시물, 로그인이 필요한 '
                                           '게시물은 건너뜁니다. 스토리는 지원하지 않습니다. 프로필 하나만으로는 전체를 따라가지 않습니다.'],
-                                         ['워터마크에 대한 설명',
-                                          '앱에서는 로고가 보일 수 있습니다. 플레이어용 파일은 깨끗한 MP4인 경우가 많습니다. 이 도구는 그 파일을 가져옵니다. 로고 '
-                                          '위를 지우는 처리는 하지 않습니다. TikTok이 로고가 있는 파일만 주면 그것이 도착합니다. 깨끗한 버전을 반드시 내보내는 '
-                                          '스위치는 없습니다.'],
+                                         ['매번 TikTok 워터마크 없이',
+                                          '앱에서는 동영상에 TikTok 로고와 작성자의 @사용자 이름이 겹칩니다. TikTok 자체 플레이어가 재생하는 파일에는 그것이 없습니다. 이 다운로더는 그 깨끗한 파일을 저장하고, 로고가 찍힌 복사본은 저장하지 않습니다. 게시물에 표시된 복사본만 있으면 해당 줄에 오류가 나고 아무것도 저장되지 않아, 워터마크 파일이 ZIP에 들어가지 않습니다. 덧칠하거나 자르거나 편집하지 않습니다. 작성자가 영상에 직접 넣은 로고나 글자는 영상의 일부이므로 그대로 남습니다.'],
                                          ['슬라이드와 MP3',
                                           '자동이면 공개 슬라이드는 장마다 파일이 됩니다. MP3는 정지 이미지를 건너뛰므로 슬라이드에서는 자동을 유지하세요. 소리만이면 '
                                           '오디오(MP3), 192 kbps입니다.'],
@@ -8139,7 +8057,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'href="/tiktok-to-mp3/">MP3</a>, <a href="/troubleshooting/">문제 해결</a>도 '
                                           '보세요.'],
                                          ['권리', '워터마크가 없다는 것은 이용 허락이 아닙니다. 권리가 있는 것만 저장하세요.']],
-                            'faq': [('항상 워터마크가 없나요?', '아니요. 플레이어 파일을 가져오며 깨끗한 경우가 많지만, 보장은 없습니다.'),
+                            'faq': [('항상 워터마크가 없나요?', '네. TikTok 동영상은 TikTok 워터마크 없이 저장됩니다. 플레이어용 깨끗한 파일을 쓰며, 로고가 찍힌 복사본은 쓰지 않습니다. 표시된 복사본만 있는 게시물에서는 워터마크 파일 대신 오류가 납니다.'),
                                     ('슬라이드쇼는요?', '"자동"이면 공개 슬라이스마다 별도 파일이 됩니다.'),
                                     ('TikTok만 되나요?', '아니요. 12개 사이트를 같은 작업에 넣을 수 있습니다.'),
                                     ('스토리는요?', '지원하지 않습니다. 이 사이트는 로그인하지 않습니다.')]},
@@ -8501,12 +8419,9 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                        ('Inne serwisy?', 'Tak. Jedna lista, jeden ZIP.'),
                                        ('MP3 i zdjęcia?', 'MP3 pomija zdjęcia. Gdy są zdjęcia, zostaw Auto.')]},
         '/how-to/tiktok/': {'title': 'Jak zapisać wiele filmów TikToka naraz',
-                            'desc': 'Publiczne filmy i slajdy TikToka, do 33 w ZIP-ie. Gdy jest plik odtwarzacza, '
-                                    'często bez znaku wodnego.',
+                            'desc': 'Pobierz publiczne filmy z TikToka bez znaku wodnego, albo pokazy zdjęć, do 33 w jednym ZIP-ie.',
                             'h1': 'Jak zapisać wiele filmów TikToka naraz',
-                            'lead': 'Wklej listę publicznych filmów lub slajdów TikToka i zapisz ZIP. Gdy TikTok '
-                                    'oddaje plik odtwarzacza, często nie ma znaku wodnego. To nie jest narzędzie '
-                                    'na jeden link. To samo pole jest powyżej.',
+                            'lead': 'Wklej linki z TikToka i zapisz każdy publiczny film jako MP4 bez znaku wodnego TikToka. Bez logo i bez @nazwy użytkownika na obrazie.',
                             'crumb': 'TikTok',
                             'tool': True,
                             'howto': [('Skopiuj link', 'Z udostępniania. Działa vm.tiktok.com i tiktok.com.'),
@@ -8517,10 +8432,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'przyjmowane. Prywatne, usunięte albo wymagające logowania są pomijane. '
                                           'Stories nie są obsługiwane. Sam profil nie otwiera całej zawartości.'],
                                          ['Jak jest ze znakiem wodnym',
-                                          'W aplikacji logo bywa widoczne. Plik odtwarzacza często jest czystym '
-                                          'MP4. To narzędzie bierze właśnie ten plik. Nie zamazuje logo. Jeśli '
-                                          'TikTok odda tylko wersję z logo, taką dostaniesz. Nie ma przełącznika '
-                                          '„zawsze czysta kopia”.'],
+                                          'W aplikacji na filmie widać logo TikToka i @nazwę twórcy. Plik, który odtwarza sam odtwarzacz TikToka, ich nie ma. To narzędzie zapisuje ten czysty plik i nigdy kopii z logo. Jeśli jest tylko kopia ze znakiem, ten wiersz pokaże błąd i nic nie zostanie zapisane, więc plik ze znakiem wodnym nie trafi do ZIP-u. Nic nie jest zamazywane, przycinane ani edytowane. Logo lub tekst, które twórca sam wstawił do filmu, zostaje, bo jest częścią filmu.'],
                                          ['Slajdy i MP3',
                                           'W Autcie publiczny slajd to osobny plik na każdą klatkę. MP3 pomija '
                                           'nieruchome zdjęcia, więc przy slajdach zostaw Auto. Sam dźwięk to '
@@ -8540,7 +8452,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'Brak znaku wodnego to nie zgoda na użytek. Zapisuj tylko to, do czego '
                                           'masz prawo.']],
                             'faq': [('Zawsze bez znaku wodnego?',
-                                     'Nie. Bierzemy plik odtwarzacza, często czysty, ale bez gwarancji.'),
+                                     'Tak. Filmy z TikToka zapisujemy bez znaku wodnego TikToka: bierzemy czysty plik, który TikTok oddaje swojej odtwarzarce, nigdy kopię z logo. Jeśli przy wpisie jest tylko kopia ze znakiem, ten link pokaże błąd zamiast pliku ze znakiem wodnym.'),
                                     ('Slajdy?', 'W Autcie każdy publiczny slajd to osobny plik.'),
                                     ('Tylko TikTok?', 'Nie. Do jednego zadania możesz dodać 12 serwisów.'),
                                     ('Stories?', 'Nieobsługiwane. Strona się nie loguje.')]},
@@ -8979,12 +8891,9 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                        ('Carrousel?', 'Eén bestand per openbare dia.'),
                                        ('Andere sites ernaast?', 'Ja, één ZIP.')]},
         '/how-to/tiktok/': {'title': 'Zo sla je meerdere TikTok-video’s tegelijk op',
-                            'desc': 'Openbare TikTok-video’s en dia’s, tot 33 in een ZIP. Als er een '
-                                    'afspeelbestand is, vaak zonder watermerk. Andere sites kun je mengen.',
+                            'desc': 'Download openbare TikTok-video’s zonder het watermerk, of dia’s, tot 33 in een ZIP. Andere sites kun je mengen.',
                             'h1': 'Zo sla je meerdere TikTok-video’s tegelijk op',
-                            'lead': 'Plak openbare TikTok-video’s of fotodia’s, tot 33, en sla één ZIP op. Als '
-                                    'TikTok een afspeelbestand geeft, zit er vaak geen watermerk op. Hetzelfde '
-                                    'hulpmiddel staat hierboven.',
+                            'lead': 'Plak openbare TikTok-video’s of fotodia’s, tot 33, en sla één ZIP op. Video’s worden zonder het TikTok-watermerk opgeslagen. Hetzelfde hulpmiddel staat hierboven.',
                             'crumb': 'TikTok',
                             'tool': True,
                             'howto': [('Kopieer de openbare TikTok-link',
@@ -8993,10 +8902,8 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                        'Tot 33 items, eventueel gemengd met YouTube of Instagram.'),
                                       ('Download de ZIP',
                                        'Laat Auto staan, of kies MP4 of MP3, en druk op “Downloaden”.')],
-                            'sections': [['Watermerk is vaak weg, niet altijd',
-                                          'Als er een afspeelbestand is, komt de video vaak zonder watermerk '
-                                          'binnen. Als alleen een versie mét watermerk publiek beschikbaar is, kan '
-                                          'dat alsnog het bestand zijn.'],
+                            'sections': [['Elke keer zonder het TikTok-watermerk',
+                                          'Video’s worden zonder het TikTok-watermerk opgeslagen. Is alleen de gemarkeerde kopie beschikbaar, dan toont die rij een fout. Een logo of tekst die de maker zelf in de video zette, blijft.'],
                                          ['Video’s en dia’s',
                                           'Video’s worden MP4. Fotoposts geven een afbeelding per openbare dia. '
                                           'MP3 haalt 192 kbps en slaat stilstaande dia’s over.'],
@@ -9010,7 +8917,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                           'De reden staat in de rij en in failures.txt. Zie de <a '
                                           'href="/tiktok-downloader/">TikTok-downloader</a>.']],
                             'faq': [('Altijd zonder watermerk?',
-                                     'Vaak wel als er een afspeelbestand is, maar het is geen garantie.'),
+                                     'Ja. Video’s worden zonder het TikTok-watermerk opgeslagen. We nemen het schone afspeelbestand, nooit de kopie met logo. Is alleen de gemarkeerde kopie beschikbaar, dan toont die rij een fout. Een logo of tekst van de maker blijft.'),
                                     ('Fotodia’s?', 'Ja, in Auto.'),
                                     ('Een heel profiel?', 'Nee.'),
                                     ('Andere sites?', 'Ja.')]},
