@@ -4,7 +4,7 @@ Run from anywhere:
     python server/test_api.py
 No network and no yt-dlp download. The real download check is separate.
 """
-import base64, hashlib, hmac, io, json, os, re, shutil, tempfile, threading, time, unittest, urllib.error, zipfile
+import base64, hashlib, hmac, io, json, os, re, stat, shutil, tempfile, threading, time, unittest, urllib.error, urllib.request, zipfile
 from http.server import ThreadingHTTPServer
 
 ROOT = tempfile.mkdtemp(prefix='bmd-test-')
@@ -543,10 +543,9 @@ class ApiTest(unittest.TestCase):
         job = web.JOBS[jid]
         it = job['items'][0]
         web._run_item(job, it, 'other')
-        self.assertEqual(it['state'], 'queued')
         self.assertEqual(it.get('proxy_tier'), 'residential')
-        web._run_item(job, it, 'other')
-        self.assertEqual(steps, [None, 'http://res.example:9'])
+        self.assertTrue(it.get('direct_skipped'))
+        self.assertEqual(steps, ['http://res.example:9'])
         self.assertEqual(it['state'], 'error')
         web.RES_LOCAL = ''
 
@@ -672,11 +671,9 @@ class ApiTest(unittest.TestCase):
         job = web.JOBS[jid]
         it = job['items'][0]
         web._run_item(job, it, 'other')
-        self.assertEqual(it['state'], 'queued')
         self.assertEqual(it.get('proxy_tier'), 'cheap')
-        web._run_item(job, it, 'other')
+        self.assertTrue(it.get('direct_skipped'))
         self.assertEqual(steps, [
-            ('extract', None),
             ('extract', 'http://proxy.example:9'),
             ('media', None),
             ('media', 'http://proxy.example:9'),
@@ -709,9 +706,7 @@ class ApiTest(unittest.TestCase):
         job = web.JOBS[jid]
         it = job['items'][0]
         web._run_item(job, it, 'other')
-        web._run_item(job, it, 'other')
         self.assertEqual(steps, [
-            ('extract', None),
             ('extract', 'http://proxy.example:9'),
             ('media', None),
         ])
@@ -751,11 +746,9 @@ class ApiTest(unittest.TestCase):
         it = job['items'][0]
         self.assertEqual(it['url'], 'https://www.instagram.com/reel/DgTyJOlNawY/')
         web._run_item(job, it, 'other')
-        self.assertEqual(it['state'], 'queued')
         self.assertEqual(it.get('proxy_tier'), 'cheap')
-        web._run_item(job, it, 'other')
+        self.assertTrue(it.get('direct_skipped'))
         self.assertEqual(steps, [
-            ('https://www.instagram.com/reel/DgTyJOlNawY/', None),
             ('https://www.instagram.com/reel/DgTyJOlNawY/', 'http://proxy.example:9'),
         ])
         self.assertEqual(it['state'], 'error')
@@ -768,7 +761,7 @@ class ApiTest(unittest.TestCase):
         web._run_item(job, job['items'][0], 'other')
         self.assertEqual(job['items'][0]['state'], 'error')
         self.assertEqual(job['items'][0]['error'], plain)
-        self.assertEqual(len(steps), 3)
+        self.assertEqual(len(steps), 2)
 
     def test_a_block_without_a_proxy_is_just_an_error(self):
         web.CHEAP_LOCAL = ''
@@ -807,9 +800,7 @@ class ApiTest(unittest.TestCase):
         job = web.JOBS[jid]
         it = job['items'][0]
         web._run_item(job, it, 'other')
-        web._run_item(job, it, 'other')
         self.assertEqual(steps, [
-            ('extract', None),
             ('extract', 'http://proxy.example:9'),
             ('media', None),
         ])
@@ -829,10 +820,10 @@ class ApiTest(unittest.TestCase):
         jid = web.new_job('https://www.youtube.com/watch?v=abcdefghijk', '720', '203.0.113.47')
         job = web.JOBS[jid]
         it = job['items'][0]
-        for _ in range(4):
+        for _ in range(3):
             web._run_item(job, it, 'other')
-        # One more cheap try (a new proxy address) comes before the dearer residential proxy.
-        self.assertEqual(steps, [None, 'http://cheap.example:9', 'http://cheap.example:9', 'http://residential.example:9'])
+        # Starts on cheap (no direct try). One more cheap try comes before the dearer residential proxy.
+        self.assertEqual(steps, ['http://cheap.example:9', 'http://cheap.example:9', 'http://residential.example:9'])
         self.assertEqual(it['state'], 'error')
 
     def test_tunnel_reads_direct_then_the_extract_proxy(self):
@@ -2081,20 +2072,19 @@ class FormatAndSiteTest(unittest.TestCase):
         job = web.JOBS[jid]
         first, second = job['items']
         web._run_item(job, first, 'other')
-        self.assertEqual(first['state'], 'queued')
-        # The fallback goes to the front of the line, not behind the rest of a 33-link batch.
-        self.assertEqual(web.QUEUE['other']['free'][0], (jid, 0))
-        web._run_item(job, first, 'other')
+        self.assertTrue(first.get('direct_skipped'))
+        self.assertEqual(first['state'], 'done')
         web._run_item(job, second, 'other')
-        self.assertEqual(steps, [None, 'http://cheap.example:9', 'http://cheap.example:9'])
+        # YouTube never tries this server's IP, even after the old skip window would have ended.
+        self.assertEqual(steps, ['http://cheap.example:9', 'http://cheap.example:9'])
         self.assertTrue(second['direct_skipped'])
         self.assertEqual(second['state'], 'done')
-        # After the window, a link tries the direct way again.
         web.DIRECT_REFUSED['youtube'] = time.time() - 1
         steps.clear()
         jid = web.new_job('https://www.youtube.com/watch?v=ccccccccccc', '720', '203.0.113.203')
         web._run_item(web.JOBS[jid], web.JOBS[jid]['items'][0], 'other')
-        self.assertEqual(steps, [None])
+        self.assertEqual(steps, ['http://cheap.example:9'])
+        self.assertTrue(web.JOBS[jid]['items'][0].get('direct_skipped'))
 
     def test_a_server_video_reuses_its_lookup_through_the_proxy(self):
         web.CHEAP_LOCAL = 'http://cheap.example:9'
@@ -2153,6 +2143,127 @@ class Dec3FixesTest(unittest.TestCase):
     def test_empty_erome_page_is_retried_through_the_proxy(self):
         self.assertTrue(web._empty_for_visitors({'url': 'https://www.erome.com/a/x'}, 'Nothing to download was found in this post.'))
         self.assertFalse(web._empty_for_visitors({'url': 'https://example.com/a'}, 'Nothing to download was found in this post.'))
+
+    def test_go_redirect_logs_via_and_returns_302(self):
+        import io, contextlib
+        from http.server import ThreadingHTTPServer
+        jid = web.new_job('https://www.erome.com/a/x', '720', '203.0.113.210')
+        job = web.JOBS[jid]
+        it = job['items'][0]
+        it['state'] = 'done'
+        it['assets'] = [{'name': 'a.mp4', 'upstream': 'https://cdn.example/a.mp4', 'delivery': 'link'}]
+        web._publish_assets(job, it)
+        self.assertTrue(it['links'][0]['url'].startswith('/go/'))
+        httpd = ThreadingHTTPServer(('127.0.0.1', 0), web.H)
+        port = httpd.server_address[1]
+        threading.Thread(target=httpd.serve_forever, daemon=True).start()
+        buf = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf):
+                req = urllib.request.Request(
+                    f"http://127.0.0.1:{port}/go/{jid}/0/0", method='GET',
+                    headers={'Origin': 'https://bulkmediadownloader.com'})
+
+                class NoFollow(urllib.request.HTTPRedirectHandler):
+                    def redirect_request(self, req, fp, code, msg, headers, newurl):
+                        raise urllib.error.HTTPError(req.full_url, code, msg, headers, fp)
+
+                opener = urllib.request.build_opener(NoFollow)
+                try:
+                    opener.open(req, timeout=5)
+                    self.fail('expected 302')
+                except urllib.error.HTTPError as e:
+                    self.assertEqual(e.code, 302)
+                    self.assertEqual(e.headers['Location'], 'https://cdn.example/a.mp4')
+        finally:
+            httpd.shutdown()
+        out = buf.getvalue()
+        self.assertIn('"e":"hit"', out)
+        self.assertIn('"via":"go"', out)
+        self.assertNotIn('TypeError', out)
+        self.assertNotIn('203.0.113.210', out)
+
+    def test_log_event_rejects_kind_kwarg_at_the_old_call_site_shape(self):
+        # The previous /go/ bug was log_event('hit', kind='go', ...): TypeError at the call site.
+        with self.assertRaises(TypeError):
+            web.log_event('hit', kind='go', job='x')
+
+    def test_cookies_file_is_mode_600(self):
+        with tempfile.NamedTemporaryFile(delete=False) as fh:
+            path = fh.name
+            fh.write(b'# Netscape HTTP Cookie File\n')
+        os.chmod(path, 0o644)
+        try:
+            self.assertTrue(web.harden_cookies_file(path))
+            self.assertEqual(stat.S_IMODE(os.stat(path).st_mode), 0o600)
+        finally:
+            os.remove(path)
+
+    def test_flaky_proxy_media_retries_then_uses_residential(self):
+        web.CHEAP_LOCAL = 'http://cheap.example:9'
+        web.RES_LOCAL = 'http://residential.example:9'
+        steps = []
+
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
+            steps.append(('extract', proxy))
+            return {'title': 't', 'delivery': 'server', 'assets': [], 'reason': 'merge', 'info': {'id': proxy or 'none'}}
+
+        def download_info(item, quality, folder, info, overrides=None):
+            proxy = (overrides or {}).get('proxy')
+            steps.append(('saved', proxy, info['id']))
+            raise RuntimeError('ERROR: unable to download video data: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1035)')
+
+        def download(item, quality, folder, overrides=None):
+            proxy = (overrides or {}).get('proxy')
+            steps.append(('media', proxy))
+            if proxy == 'http://cheap.example:9':
+                raise RuntimeError('ERROR: The downloaded file is empty')
+            if proxy != 'http://residential.example:9':
+                raise RuntimeError('HTTP Error 403: Forbidden')
+            path = os.path.join(folder, 'clip.mp4')
+            with open(path, 'wb') as handle:
+                handle.write(b'video-bytes')
+            item['files'] = [path]
+
+        extract.plan = plan
+        saved = engine.download_info, engine._download, web.CHEAP_LOCAL, web.RES_LOCAL
+        engine.download_info = download_info
+        engine._download = download
+        try:
+            jid = web.new_job('https://www.youtube.com/watch?v=eeeeeeeeeee', '720', '203.0.113.211')
+            job = web.JOBS[jid]
+            it = job['items'][0]
+            web._run_item(job, it, 'other')
+            self.assertEqual(it['state'], 'done')
+            self.assertEqual(it.get('proxy_extract'), 'residential')
+            self.assertEqual(it.get('proxy_media'), 'residential')
+            self.assertNotIn(('extract', None), steps)
+            self.assertIn(('extract', 'http://cheap.example:9'), steps)
+            self.assertIn(('extract', 'http://residential.example:9'), steps)
+            self.assertIn(('media', 'http://residential.example:9'), steps)
+        finally:
+            engine.download_info, engine._download, web.CHEAP_LOCAL, web.RES_LOCAL = saved
+
+    def test_file_logs_write_evt_lines_without_raw_ips(self):
+        import io, contextlib
+        folder = tempfile.mkdtemp()
+        try:
+            saved_out, saved_err = __import__('sys').stdout, __import__('sys').stderr
+            __import__('sys').stdout, __import__('sys').stderr = io.StringIO(), io.StringIO()
+            # Re-wrap fresh streams (start_file_logs is a no-op if a tee is already installed).
+            from importlib import reload
+            # Don't reload web; call the tee directly.
+            tee_dir = web.start_file_logs(folder, keep_days=14)
+            self.assertEqual(tee_dir, folder)
+            web.log_event('job_created', job='abcd', visitor=web.ip_hash('198.51.100.9'))
+            __import__('sys').stdout.flush()
+            path = os.path.join(folder, 'api.log')
+            data = Path(path).read_text() if False else open(path, encoding='utf-8').read()
+            self.assertIn('"e":"job_created"', data)
+            self.assertNotIn('198.51.100.9', data)
+        finally:
+            __import__('sys').stdout, __import__('sys').stderr = saved_out, saved_err
+            shutil.rmtree(folder, ignore_errors=True)
 
 
 if __name__ == '__main__':

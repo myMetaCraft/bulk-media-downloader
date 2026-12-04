@@ -69,8 +69,10 @@ ORIGINS = {o.strip().rstrip('/') for o in os.environ.get(
 HEIGHTS = (360, 480, 720, 1080)
 RETRY_AFTER = [60, 180]
 RATE_WORDS = ('limiting downloads', 'too many requests', 'rate limit', 'rate-limit')
-# A datacenter IP is often told "you are a bot" or answered with 403. The proxy is only tried then.
-# Media bytes use it only after that, and only when a direct download of the extracted URL fails.
+# YouTube and Instagram lookups start on the cheap proxy so this server's IP is never shown to them.
+# Other sites still try a direct lookup first; the proxy is used when that is blocked.
+# Media bytes use the proxy only when a direct download of the extracted URL fails (YouTube
+# addresses from a proxy lookup are bound to that proxy, so they skip the direct try).
 BLOCK_HINTS = (
     'not a bot', 'sign in to confirm', 'http error 403', '403 forbidden', 'forbidden', 'captcha',
     'too many requests', 'http error 429', 'rate-limit', 'rate limit', 'empty media response',
@@ -94,11 +96,131 @@ def ip_hash(ip):
 
 
 def log_event(kind, **fields):
+    """Write one `evt` line to stdout (and to the persistent log file once main() starts the tee).
+
+    `kind` is the positional event name only. Do not pass kind= as a keyword (that raises TypeError
+    at the call site and used to break /go/ redirects).
+    """
     try:
         print('evt ' + json.dumps(dict({'t': int(time.time()), 'e': kind}, **fields), separators=(',', ':'), default=str),
               flush=True)
     except Exception:
         pass
+
+
+LOG_DIR = (os.environ.get('LOG_DIR') or '').strip()
+LOG_KEEP_DAYS = _int_env('LOG_KEEP_DAYS', 14)
+_FILE_LOGS = []
+
+
+class _RotatingTee:
+    """Copy a stream to a dated log file under LOG_DIR, keeping LOG_KEEP_DAYS daily files."""
+
+    def __init__(self, stream, directory, name, keep_days=14):
+        self.stream = stream
+        self.directory = directory
+        self.name = name
+        self.keep_days = max(1, int(keep_days))
+        self.path = os.path.join(directory, name)
+        self._day = None
+        self._fh = None
+        self._lock = threading.Lock()
+        self._open()
+
+    def _open(self):
+        day = time.strftime('%Y-%m-%d', time.gmtime())
+        if self._fh and self._day == day:
+            return
+        if self._fh and self._day and self._day != day:
+            try:
+                self._fh.close()
+            except OSError:
+                pass
+            archived = os.path.join(self.directory, f'{self.name}.{self._day}')
+            try:
+                if os.path.exists(self.path) and not os.path.exists(archived):
+                    os.replace(self.path, archived)
+            except OSError:
+                pass
+            self._prune()
+            self._fh = None
+        if self._fh is None:
+            os.makedirs(self.directory, exist_ok=True)
+            self._fh = open(self.path, 'a', encoding='utf-8', buffering=1)
+            self._day = day
+
+    def _prune(self):
+        prefix = self.name + '.'
+        try:
+            names = sorted(n for n in os.listdir(self.directory) if n.startswith(prefix))
+        except OSError:
+            return
+        for name in names[:-self.keep_days]:
+            try:
+                os.remove(os.path.join(self.directory, name))
+            except OSError:
+                pass
+
+    def write(self, data):
+        self.stream.write(data)
+        with self._lock:
+            try:
+                self._open()
+                self._fh.write(data)
+                self._fh.flush()
+            except OSError:
+                pass
+
+    def flush(self):
+        self.stream.flush()
+        with self._lock:
+            if self._fh:
+                try:
+                    self._fh.flush()
+                except OSError:
+                    pass
+
+    def isatty(self):
+        return False
+
+    def fileno(self):
+        return self.stream.fileno()
+
+
+def start_file_logs(directory=None, keep_days=None):
+    """Tee stdout and stderr to LOG_DIR/api.log (rotated daily, ~14 days). Safe to call once."""
+    import sys
+    directory = (directory if directory is not None else LOG_DIR) or '/data/logs'
+    keep_days = LOG_KEEP_DAYS if keep_days is None else keep_days
+    try:
+        os.makedirs(directory, exist_ok=True)
+        probe = os.path.join(directory, '.write-test')
+        with open(probe, 'w') as fh:
+            fh.write('')
+        os.remove(probe)
+    except OSError as e:
+        print('file logs disabled:', directory, e, flush=True)
+        return None
+    if any(isinstance(s, _RotatingTee) for s in (sys.stdout, sys.stderr)):
+        return directory
+    sys.stdout = _RotatingTee(sys.stdout, directory, 'api.log', keep_days)
+    sys.stderr = _RotatingTee(sys.stderr, directory, 'api.log', keep_days)
+    _FILE_LOGS.append(directory)
+    print(f'file logs on {directory}/api.log, keep {keep_days} days', flush=True)
+    return directory
+
+
+def harden_cookies_file(path=None):
+    """Make the cookies file readable only by its owner (mode 600). The API container runs as root."""
+    path = path if path is not None else COOKIES_FILE
+    if not path or not os.path.isfile(path):
+        return False
+    try:
+        os.chmod(path, 0o600)
+        return True
+    except OSError as e:
+        print('cookies chmod:', e, flush=True)
+        return False
 LOCK = threading.Lock()
 SEEN = defaultdict(deque)        # visitor address -> times of their links in the last hour
 QUEUE = {kind: {'premium': deque(), 'free': deque()} for kind in ('instagram', 'other')}
@@ -132,6 +254,8 @@ engine.EXTRA_OPTS.update({
 })
 if COOKIES_FILE and not os.path.isfile(COOKIES_FILE):
     print('COOKIES_FILE is set but the file is missing; continuing without cookies', flush=True)
+elif COOKIES_FILE:
+    harden_cookies_file(COOKIES_FILE)
 
 
 def resolve_request(body, max_quality=None):
@@ -233,10 +357,9 @@ def _enqueue(kind, tier, pair, front=False):
         line.append(pair)
 
 
-# A platform whose lookups from this server's own address keep being refused (YouTube's "confirm you're
-# not a bot") is looked up through the cheap proxy right away for a while, instead of failing first.
-# The proxy data is the same: that link would have moved to the cheap proxy after the refusal anyway.
-# Once the window ends, the next link tries the direct way again, so a lifted block is noticed.
+# Platforms in PROXY_PLATFORMS (YouTube, Instagram) always start on the cheap proxy.
+# DIRECT_SKIP is only for other sites: after a refusal from this server's address, the next links of
+# that platform go straight to the cheap proxy for a while. Once the window ends, they try direct again.
 DIRECT_SKIP_SECONDS = _int_env('DIRECT_SKIP_SECONDS', 900)
 DIRECT_SKIP_PLATFORMS = {p.strip().lower() for p in os.environ.get('DIRECT_SKIP_PLATFORMS', 'youtube').split(',') if p.strip()}
 DIRECT_REFUSED = {}
@@ -342,6 +465,24 @@ def _advance_proxy(it):
         it['proxy_tier'] = 'residential'
         return True
     return False
+
+
+def _assign_initial_proxy(it):
+    """YouTube and Instagram never leave this server's IP. Other sites may still try direct first."""
+    if it.get('proxy_tier') is not None:
+        return
+    platform = (it.get('platform') or '').lower()
+    if platform in RES_PLATFORMS:
+        if CHEAP_LOCAL:
+            it['proxy_tier'] = 'cheap'
+            it['direct_skipped'] = True
+        elif RES_LOCAL:
+            it['proxy_tier'] = 'residential'
+            it['direct_skipped'] = True
+        return
+    if CHEAP_LOCAL and _direct_refused(platform):
+        it['proxy_tier'] = 'cheap'
+        it['direct_skipped'] = True
 
 
 def _counter_snap(tier):
@@ -624,9 +765,7 @@ def _run_item(job, it, kind):
     shutil.rmtree(sub, ignore_errors=True)
     os.makedirs(sub, exist_ok=True)
     limits = job.get('limits') or tiers.limits_for('free', MAX_LINKS, _cap(), MAX_DURATION)
-    if it.get('proxy_tier') is None and CHEAP_LOCAL and _direct_refused(it.get('platform')):
-        it['proxy_tier'] = 'cheap'
-        it['direct_skipped'] = True
+    _assign_initial_proxy(it)
     proxy = _local_proxy(it.get('proxy_tier'))
     filt = _duration_filter_for(limits['max_duration'])
     quality = quality_for(job, it)
@@ -757,6 +896,21 @@ def _fetch_media(job, it, sub, match_filter, proxy):
             _add_proxy_bytes(job, it, tier, before)
 
 
+def _media_unreliable(err):
+    """True when a proxy hop failed TLS or returned an empty body; a retry or residential hop can help.
+
+    Does not include ordinary site errors. TLS verification stays on.
+    """
+    text = str(err or '').lower()
+    return any(s in text for s in (
+        'certificate verify failed',
+        'self-signed certificate',
+        'certificate_verify_failed',
+        'the downloaded file is empty',
+        'unable to download video data',
+    ))
+
+
 def _download_on_server(job, it, sub, match_filter):
     """Save a merged file or an MP3 on this machine.
 
@@ -778,6 +932,42 @@ def _download_on_server(job, it, sub, match_filter):
             err = _fetch_media(job, it, sub, match_filter, proxy)
             if err is None:
                 it['proxy_media'] = it['proxy_extract']
+                _store_proxy(job)
+    # A bad cheap-proxy exit can fail TLS or return an empty file. Retry once on the same
+    # proxy (a new address), then re-extract and download through the residential proxy.
+    if err and _media_unreliable(err) and it.get('proxy_extract') and not it.get('media_retried'):
+        it['media_retried'] = True
+        proxy = _local_proxy(it['proxy_extract'])
+        if proxy:
+            it['files'] = []
+            it.pop('info', None)
+            err = _fetch_media(job, it, sub, match_filter, proxy)
+            if err is None:
+                it['proxy_media'] = it['proxy_extract']
+                _store_proxy(job)
+    if (err and _media_unreliable(err) and (it.get('platform') or '').lower() in RES_PLATFORMS
+            and it.get('proxy_extract') != 'residential' and _local_proxy('residential')):
+        res = _local_proxy('residential')
+        it['files'] = []
+        it.pop('info', None)
+        it['proxy_tier'] = it['proxy_extract'] = 'residential'
+        limits = job.get('limits') or tiers.limits_for('free', MAX_LINKS, _cap(), MAX_DURATION)
+        try:
+            chosen = extract.plan(
+                it['url'], quality_for(job, it), job.get('photos'), res, COOKIES_FILE or None,
+                _duration_filter_for(limits['max_duration']))
+            if chosen.get('title'):
+                it['title'] = chosen['title']
+            it['info'] = chosen.pop('info', None)
+            if chosen.get('assets'):
+                it['assets'] = chosen['assets']
+        except Exception as error:
+            err = error
+            chosen = None
+        if chosen is not None:
+            err = _fetch_media(job, it, sub, match_filter, res)
+            if err is None:
+                it['proxy_media'] = 'residential'
                 _store_proxy(job)
     it.pop('info', None)   # a lookup can be large (every format); it is not needed once the file is saved
     files = [f for f in it.get('files') or [] if os.path.isfile(f) and not _still_frame(f)]
@@ -1149,7 +1339,7 @@ class H(BaseHTTPRequestHandler):
         target = assets[index].get('upstream') or ''
         if not target.startswith('https://') and not target.startswith('http://'):
             return self.send_json(404, {'error': 'not found'})
-        log_event('hit', kind='go', job=jid, n=n, i=index, status=302, visitor=ip_hash(self.who()))
+        log_event('hit', via='go', job=jid, n=n, i=index, status=302, visitor=ip_hash(self.who()))
         self.send_response(302)
         self._cors()
         self.send_header('Location', target)
@@ -1406,6 +1596,8 @@ class H(BaseHTTPRequestHandler):
 
 
 def main():
+    start_file_logs()
+    harden_cookies_file()
     shutil.rmtree(WORK, ignore_errors=True)
     os.makedirs(WORK, exist_ok=True)
     print('checking yt-dlp...', flush=True)
