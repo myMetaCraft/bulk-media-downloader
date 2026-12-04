@@ -6,7 +6,7 @@ SITE = os.path.join(ROOT, 'site')
 DOMAIN = 'https://bulkmediadownloader.com'
 TODAY = datetime.date.today().isoformat()
 # Bump only when the privacy or terms text itself changes (not on every rebuild).
-LEGAL_UPDATED = '2026-12-03'
+LEGAL_UPDATED = '2026-12-04'
 NAME = 'Bulk Media Downloader'
 # Change this one constant to point Google Analytics 4 at another property.
 GA_MEASUREMENT_ID = 'G-F0VVLE71P2'
@@ -673,13 +673,26 @@ TOOL_JS = r"""<script>
     addRow('', true);
     count();
   };
+  function visitorId() {
+    try {
+      var key = 'bmd_vid';
+      var id = localStorage.getItem(key) || '';
+      if (!/^[0-9a-f]{32}$/.test(id)) {
+        var bytes = new Uint8Array(16);
+        crypto.getRandomValues(bytes);
+        id = Array.from(bytes, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+        localStorage.setItem(key, id);
+      }
+      return id;
+    } catch (e) { return ''; }
+  }
   $('go').onclick = function () {
     $('err').textContent = ''; clearTimeout(timer);
     if (turnstileShown && !token()) { $('err').textContent = t('turnstile_wait'); return; }
     $('go').disabled = true;
     jobQuality = $('format').value === 'mp3' ? 'audio' : String($('quality').value || '720');
     var submitted = links().slice(0, MAX);
-    var body = {text: fieldText(), format: $('format').value, quality: $('quality').value, turnstile: token()};
+    var body = {text: fieldText(), format: $('format').value, quality: $('quality').value, turnstile: token(), vid: visitorId()};
     call('/api/jobs', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)})
       .then(function (j) {
         reported = {};
@@ -1727,7 +1740,7 @@ page('/privacy/', 'Privacy | Bulk Media Downloader', 'What Bulk Media Downloader
      'Privacy', f"""<h1>Privacy</h1><div class="prose">
 <p>Updated {LEGAL_UPDATED}.</p>
 <h2>Downloading on this website</h2>
-<p>When you press Download, the links you pasted are sent to our download server, which runs in the EU on a server rented from Hetzner. If that server cannot be reached, the page can fall back to a backup server hosted by Railway. The server fetches the public posts and prepares one ZIP. The files and the ZIP are deleted about one hour after the ZIP is ready. Your IP address is kept only in memory, to limit how many links one visitor can send per hour. It is not written to a database. We do not keep an account of what you downloaded, and the job disappears when the server restarts or the hour is up.</p>
+<p>When you press Download, the links you pasted are sent to our download server, which runs in the EU on a server rented from Hetzner. If that server cannot be reached, the page can fall back to a backup server hosted by Railway. The server fetches the public posts and prepares one ZIP. The files and the ZIP are deleted about one hour after the ZIP is ready. Your IP address is kept only in memory, to limit how many links one visitor can send per hour. It is not written to a log or a database. We look up the country from that address with a free offline database (IP to Country Lite by <a href="https://db-ip.com">DB-IP</a>, Creative Commons Attribution 4.0) and then store only the two-letter country code, together with the browser language. We do not store the raw IP address or the raw browser identifier. We also record the site the link came from (for example TikTok or YouTube), whether the file was a video, a photo or MP3, its length and size, whether the download succeeded and a general reason if it failed, how many seconds it took, and how much data went through our proxy. To see how many people come back, the page saves a random number in this browser (in local storage, not a cookie). That number is not your name and is not tied to your IP address. We store it with the date we first saw it. Download logs are kept for about 14 days. We do not keep an account of the links you pasted, and the job itself disappears when the server restarts or the hour is up.</p>
 <p>If a human-check is turned on (Cloudflare Turnstile), the page loads Cloudflare's script and the server asks Cloudflare whether the check succeeded. That is off unless the operator sets it up. Turnstile uses its own cookies according to Cloudflare's policy.</p>
 <h2>This website</h2>
 <p>The pages are hosted on GitHub Pages. No ad network is loaded on these pages today, and no advertisement slots are shown. If ads are turned back on later (for example Adsterra banners), that network can set its own cookies after you accept, and the slots would be labelled Advertisement. GitHub, Hetzner and Railway may log technical data such as IP addresses to run and protect their services.</p>

@@ -6,3 +6,4 @@ cookies.txt
 deploy/.env
 *.sqlite
 data/
+*.mmdb

@@ -13,3 +13,6 @@ This program includes:
 - certifi, requests, urllib3, brotli, mutagen, pycryptodomex, websockets (their own open-source licenses)
 - FFmpeg (GPL; build from https://github.com/BtbN/FFmpeg-Builds, source at https://ffmpeg.org), license in bin\FFMPEG-LICENSE.txt
 - Deno (MIT License) - https://deno.com
+
+IP to Country Lite database by DB-IP (https://db-ip.com/), Creative Commons Attribution 4.0 International
+(https://creativecommons.org/licenses/by/4.0/). The database is downloaded at runtime and is not shipped in this repository.

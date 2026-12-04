@@ -14,7 +14,7 @@ if [ ! -f .env ]; then
   exit 0
 fi
 
-mkdir -p /data/work /data/logs/caddy
+mkdir -p /data/work /data/logs/caddy /data/geo
 # Cookies must stay owner-readable only, including after a deploy replaces the file.
 if [ -f /data/cookies.txt ]; then
   chmod 600 /data/cookies.txt
