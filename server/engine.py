@@ -368,26 +368,16 @@ YOUTUBE_CLIENTS = [c.strip() for c in os.environ.get('YOUTUBE_CLIENTS', 'web_emb
 YOUTUBE_FALLBACK_CLIENTS = [c.strip() for c in os.environ.get('YOUTUBE_FALLBACK_CLIENTS', 'mweb,tv,ios').split(',') if c.strip()]
 
 
-def capped_format(height, missing_ok=False, max_bytes=0):
+def capped_format(height, missing_ok=False):
     """A yt-dlp format string capped on the short side of the picture.
 
     A vertical video (width < height) is capped on its width, any other on its height, so "up to 720p"
     means 720x1280 for a Short and 1280x720 for a landscape video. missing_ok keeps a format whose size
     is unknown (some sites never say); a known larger format is still refused.
-    When max_bytes is set, formats known to exceed that size are skipped so a long 720p video can
-    fall back to 480p or 360p instead of failing the file-size cap.
     """
     op = '<=?' if missing_ok else '<='
-    size = ''
-    try:
-        cap = int(max_bytes or 0)
-    except (TypeError, ValueError):
-        cap = 0
-    if cap > 0:
-        mb = max(1, cap // (1024 * 1024))
-        size = f'[filesize<?{mb}M]'
-    vertical = f'[aspect_ratio<1][width{op}{height}]{size}'
-    flat = f'[height{op}{height}]{size}'
+    vertical = f'[aspect_ratio<1][width{op}{height}]'
+    flat = f'[height{op}{height}]'
     return f'bv*{vertical}+ba/bv*{flat}+ba/b{vertical}/b{flat}'
 
 
@@ -468,13 +458,7 @@ def _options(quality, folder, item, done_files, log, overrides=None):
         if platform == 'youtube' and height:
             # The cap is on the short side, so a vertical Short gets 720x1280 like a landscape video gets 1280x720.
             # Highest resolution under the cap first; h264 and a plain https file only break ties at that size.
-            # Prefer a smaller file when a 60-minute 720p copy would exceed the per-file cap.
-            max_bytes = 0
-            try:
-                max_bytes = int(EXTRA_OPTS.get('max_filesize') or 0)
-            except (TypeError, ValueError):
-                max_bytes = 0
-            opts['format'] = capped_format(height, max_bytes=max_bytes)
+            opts['format'] = capped_format(height)
             opts['format_sort'] = [f'res:{height}', 'vcodec:h264:vp9', 'proto:https', 'lang', '+size', 'ext:mp4:m4a']
         elif platform == 'facebook':
             opts['format'] = 'hd/sd/b[ext=mp4][protocol^=http][protocol!*=m3u8]/b'

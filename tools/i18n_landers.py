@@ -98,7 +98,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              'Esta página no inicia sesión en Vimeo y no escribe contraseñas. Un '
                                              'vídeo privado, con contraseña o que solo se abre tras entrar en una '
                                              'cuenta se omite, con el motivo en esa fila.',
-                                             'En esta página el vídeo llega hasta 720p y unos 60 minutos. '],
+                                             'En esta página el vídeo llega hasta 720p y unos 10 minutos. '],
                                             ['Lo que esta página no hace',
                                              'No descarga un canal entero ni una carpeta de Vimeo con un solo '
                                              'enlace: copia cada vídeo. Si una fila falla, queda en failures.txt y '
@@ -359,7 +359,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              'Esta página não inicia sessão no Vimeo e não preenche senhas. Um '
                                              'vídeo privado, com senha ou que só abre após o login é omitido, com '
                                              'o motivo nessa linha.',
-                                             'Nesta página o vídeo vai até 720p e cerca de 60 minutos. '],
+                                             'Nesta página o vídeo vai até 720p e cerca de 10 minutos. '],
                                             ['O que esta página não faz',
                                              'Não baixa um canal inteiro nem uma pasta do Vimeo com um só link: '
                                              'copie cada vídeo. Se uma linha falhar, entra em failures.txt e o '
@@ -625,7 +625,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              'Cette page ne se connecte pas à Vimeo et ne saisit aucun mot de '
                                              'passe. Une vidéo privée, protégée ou visible seulement après une '
                                              'connexion est ignorée, avec la raison sur cette ligne.',
-                                             'Sur cette page, la vidéo va jusqu’à 720p et environ 60 minutes. '],
+                                             'Sur cette page, la vidéo va jusqu’à 720p et environ 10 minutes. '],
                                             ['Ce que cette page ne fait pas',
                                              'Elle ne télécharge pas toute une chaîne ni un dossier Vimeo avec un '
                                              'seul lien : copiez chaque vidéo. Si une ligne échoue, elle va dans '
@@ -915,7 +915,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              'Diese Seite meldet sich nicht bei Vimeo an und gibt keine Passwörter '
                                              'ein. Ein privates, passwortgeschütztes oder nur nach Anmeldung '
                                              'sichtbares Video wird übersprungen, mit dem Grund in dieser Zeile.',
-                                             'Auf dieser Seite geht das Video bis 720p und etwa 60 Minuten. '],
+                                             'Auf dieser Seite geht das Video bis 720p und etwa 10 Minuten. '],
                                             ['Was diese Seite nicht tut',
                                              'Sie lädt nicht einen ganzen Kanal oder einen Vimeo-Ordner mit einem '
                                              'Link herunter: Kopieren Sie jedes Video. Wenn eine Zeile '
@@ -1195,7 +1195,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              'Questa pagina non accede a Vimeo e non inserisce password. Un video '
                                              'privato, protetto da password o visibile solo dopo l’accesso viene '
                                              'saltato, con il motivo su quella riga.',
-                                             'Su questa pagina il video arriva a 720p e circa 60 minuti. '],
+                                             'Su questa pagina il video arriva a 720p e circa 10 minuti. '],
                                             ['Cosa questa pagina non fa',
                                              'Non scarica un intero canale o una cartella Vimeo con un solo link: '
                                              'copia ogni video. Se una riga fallisce, va in failures.txt e il '
@@ -1459,7 +1459,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              'Halaman ini tidak masuk ke Vimeo dan tidak mengetik kata sandi. '
                                              'Video pribadi, berkata sandi, atau yang hanya terbuka setelah masuk '
                                              'dilewati, dengan alasan pada baris itu.',
-                                             'Di halaman ini, video hingga 720p dan sekitar 60 menit. '],
+                                             'Di halaman ini, video hingga 720p dan sekitar 10 menit. '],
                                             ['Yang tidak dilakukan halaman ini',
                                              'Tidak mengunduh seluruh saluran atau folder Vimeo dengan satu '
                                              'tautan: salin setiap video. Jika satu baris gagal, masuk ke '
@@ -1727,7 +1727,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              'Bu sayfa Vimeo’da oturum açmaz ve parola yazmaz. Özel, parolalı veya '
                                              'yalnızca girişten sonra görünen bir video atlanır; neden o satırda '
                                              'yazar.',
-                                             'Bu sayfada video 720p ve yaklaşık 60 dakikaya kadar gider. '],
+                                             'Bu sayfada video 720p ve yaklaşık 10 dakikaya kadar gider. '],
                                             ['Bu sayfanın yapmadıkları',
                                              'Tek bağlantıyla tüm bir kanalı veya Vimeo klasörünü indirmez: her '
                                              'videoyu kopyalayın. Bir satır başarısız olursa failures.txt’ye '
@@ -1994,7 +1994,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              'Эта страница не входит в Vimeo и не вводит пароли. Частное, '
                                              'защищённое паролем или видимое только после входа видео '
                                              'пропускается, с причиной в этой строке.',
-                                             'На этой странице видео до 720p и около 60 минут. '],
+                                             'На этой странице видео до 720p и около 10 минут. '],
                                             ['Чего эта страница не делает',
                                              'Она не скачивает весь канал или папку Vimeo по одной ссылке: '
                                              'копируйте каждое видео. Если строка не удалась, она попадает в '
@@ -2181,7 +2181,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                    'sections': [['वीडियो, फ़ोटो, Reels और कैरसेल',
                                                  'सार्वजनिक वीडियो पोस्ट MP4 के रूप में सहेजती है। Instagram अक्सर '
                                                  'चित्र और ध्वनि अलग रखता है; तब सर्वर ZIP से पहले उन्हें एक फ़ाइल '
-                                                 'में जोड़ता है। इस पेज पर लगभग 60 मिनट से लंबे वीडियो '
+                                                 'में जोड़ता है। इस पेज पर लगभग 10 मिनट से लंबे वीडियो '
                                                  'अस्वीकृत होते हैं। केवल ध्वनि चाहिए तो ऑडियो (MP3) चुनें।',
                                                  'सार्वजनिक फ़ोटो पोस्ट उसी आकार में चित्र बनती है जो बिना लॉग इन '
                                                  'दिखता है। ऑटो रखें। MP3 फ़ोटो छोड़ देता है, क्योंकि MP3 काम केवल '
@@ -2235,7 +2235,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                               'केवल लोगो वाली फ़ाइल दे, तो वही मिलेगी। लोगो बनाम साफ़ का कोई स्विच '
                                               'नहीं है।',
                                               'वीडियो (MP4) चित्र और ध्वनि एक फ़ाइल में रखता है। ऑडियो (MP3) केवल '
-                                              'ध्वनि, 192 kbps। सीमाएँ: लगभग 60 मिनट, वीडियो 720p। यह '
+                                              'ध्वनि, 192 kbps। सीमाएँ: लगभग 10 मिनट, वीडियो 720p। यह '
                                               'असीमित HD का दावा नहीं है।'],
                                              ['फ़ोटो स्लाइडशो और कई लिंक',
                                               'कुछ सार्वजनिक TikTok पोस्ट वीडियो नहीं, फ़ोटो की श्रृंखला हैं। ऑटो '
@@ -2258,7 +2258,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                          'हाँ। यह केवल TikTok का पेज नहीं है; 12 नेटवर्क एक बैच में आ सकते हैं।')]},
         '/youtube-downloader/': {'title': 'YouTube डाउनलोडर: कई वीडियो MP4 में',
                                  'desc': 'एक साथ कई YouTube लिंक डाउनलोड करें। MP4 720p तक, या MP3, एक ZIP में। '
-                                         'एक्सटेंशन नहीं। इस पेज पर वीडियो लगभग 60 मिनट तक।',
+                                         'एक्सटेंशन नहीं। इस पेज पर वीडियो लगभग 10 मिनट तक।',
                                  'h1': 'YouTube वीडियो डाउनलोडर <span class="m">पूरी सूची एक साथ</span>',
                                  'lead': 'YouTube वीडियो को MP4 या MP3 में डाउनलोड करें। 33 लिंक तक चिपकाएँ, '
                                          'Shorts सहित, और एक ZIP सहेजें।',
@@ -2275,7 +2275,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                             'ऑटो रखें, या वीडियो (MP4) या ऑडियो (MP3) चुनें। डाउनलोड दबाएँ। '
                                             'पंक्तियाँ पूरी होने पर एक ZIP सहेजें। ब्राउज़र ऐड-ऑन नहीं चाहिए।')],
                                  'sections': [['YouTube से MP4 और MP3',
-                                               'YouTube अक्सर चित्र और ध्वनि दो स्ट्रीम में रखता है। यह डाउनलोडर उन्हें एक MP4 में जोड़ता है, ताकि सामान्य प्लेयर चला सके। इस पेज पर चित्र 720p पर रुकता है। छोटी फ़ाइल के लिए गुणवत्ता मेनू में 480p या 360p चुन सकते हैं। लगभग 60 मिनट से लंबे वीडियो यहाँ अस्वीकृत होते हैं।',
+                                               'YouTube अक्सर चित्र और ध्वनि दो स्ट्रीम में रखता है। यह डाउनलोडर उन्हें एक MP4 में जोड़ता है, ताकि सामान्य प्लेयर चला सके। इस पेज पर चित्र 720p पर रुकता है। छोटी फ़ाइल के लिए गुणवत्ता मेनू में 480p या 360p चुन सकते हैं। लगभग 10 मिनट से लंबे वीडियो यहाँ अस्वीकृत होते हैं।',
                                                'केवल साउंडट्रैक चाहिए तो ऑडियो (MP3) चुनें। सर्वर ध्वनि निकालता '
                                                'है, 192 किबिट/सেকেंड, और ZIP में MP3 फ़ाइलें होती हैं। यह संगीत '
                                                'स्टोर नहीं है, और कलाकार टैग उसी तक सीमित हैं जो स्रोत पहले से '
@@ -2316,7 +2316,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              'चिपकाएँ। Facebook लिंक उसी बैच में YouTube या Instagram के साथ बैठ '
                                              'सकती हैं।'),
                                             ('एक ZIP डाउनलोड करें',
-                                             'डाउनलोड दबाएँ। सार्वजनिक वीडियो MP4 बनता है, 720p और लगभग 60 मिनट '
+                                             'डाउनलोड दबाएँ। सार्वजनिक वीडियो MP4 बनता है, 720p और लगभग 10 मिनट '
                                              'तक। सार्वजनिक फ़ोटो ऑटो पर चित्र बनती हैं। ब्राउज़र एक ZIP सहेजता '
                                              'है।')],
                                   'sections': [['सार्वजनिक वीडियो और फ़ोटो',
@@ -2639,7 +2639,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                               'trên trang này. Ảnh thành hình; mỗi slide carousel một tệp. '
                                               'Rồi lưu một ZIP.')],
                                    'sections': [['Video, ảnh, Reels và carousel',
-                                                 'Bài video công khai được lưu thành MP4. Instagram thường tách hình và tiếng; khi đó máy chủ ghép chúng thành một tệp trước khi tạo ZIP. Video dài hơn khoảng 60 phút bị từ chối trên trang này. Chỉ cần tiếng thì chọn Âm thanh (MP3).',
+                                                 'Bài video công khai được lưu thành MP4. Instagram thường tách hình và tiếng; khi đó máy chủ ghép chúng thành một tệp trước khi tạo ZIP. Video dài hơn khoảng 10 phút bị từ chối trên trang này. Chỉ cần tiếng thì chọn Âm thanh (MP3).',
                                                  'Bài ảnh công khai được lưu thành hình ở kích thước Instagram đưa '
                                                  'cho người chưa đăng nhập. Hãy để Tự động. MP3 bỏ qua ảnh vì công '
                                                  'việc MP3 chỉ lấy nhạc nền. Reels là video dọc ngắn và được lưu '
@@ -2688,7 +2688,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                               'có logo, đó là tệp bạn nhận. Không có công tắc logo so với bản '
                                               'sạch.',
                                               'Video (MP4) giữ hình và tiếng trong một tệp. Âm thanh (MP3) chỉ giữ '
-                                              'tiếng, 192 kbps. Giới hạn: khoảng 60 phút, video 720p. Đây '
+                                              'tiếng, 192 kbps. Giới hạn: khoảng 10 phút, video 720p. Đây '
                                               'không phải lời hứa HD không giới hạn.'],
                                              ['Trình chiếu ảnh và nhiều liên kết',
                                               'Một số bài TikTok công khai là chuỗi ảnh chứ không phải video. Với '
@@ -2711,7 +2711,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                          'Có. Đây không phải trang chỉ dành cho TikTok; mười hai mạng có thể chung '
                                          'một lô.')]},
         '/youtube-downloader/': {'title': 'Trình tải YouTube: nhiều video thành MP4',
-                                 'desc': 'Tải nhiều liên kết YouTube cùng lúc. Lưu MP4 tối đa 720p, hoặc MP3, trong một ZIP. Không cần tiện ích. Video khoảng 60 phút trên trang này.',
+                                 'desc': 'Tải nhiều liên kết YouTube cùng lúc. Lưu MP4 tối đa 720p, hoặc MP3, trong một ZIP. Không cần tiện ích. Video khoảng 10 phút trên trang này.',
                                  'h1': 'Trình tải video YouTube cho <span class="m">cả danh sách một lúc</span>',
                                  'lead': 'Tải video YouTube thành MP4 hoặc MP3. Dán tối đa 33 liên kết, gồm cả '
                                          'Shorts, và lưu một ZIP.',
@@ -2732,7 +2732,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                'YouTube thường tách hình và tiếng thành hai luồng. Trình tải này '
                                                'ghép chúng thành một MP4 để phát trong trình phát thông thường. '
                                                'Trên trang này, hình dừng ở 720p. Bạn có thể chọn 480p hoặc '
-                                               '360p nếu muốn tệp nhỏ hơn. Video dài hơn khoảng 60 phút bị từ chối '
+                                               '360p nếu muốn tệp nhỏ hơn. Video dài hơn khoảng 10 phút bị từ chối '
                                                'tại đây.',
                                                'Chỉ cần nhạc nền thì chọn Âm thanh (MP3). Máy chủ trích tiếng, 192 '
                                                'kbps, và ZIP chứa tệp MP3. Đây không phải cửa hàng nhạc, và thẻ '
@@ -2773,7 +2773,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              'Liên kết Facebook có thể đứng cạnh YouTube hoặc Instagram trong cùng '
                                              'lô.'),
                                             ('Tải một ZIP',
-                                             'Nhấn Tải xuống. Video công khai thành MP4, tối đa 720p và khoảng 60 '
+                                             'Nhấn Tải xuống. Video công khai thành MP4, tối đa 720p và khoảng 10 '
                                              'phút. Bài ảnh công khai thành hình khi để Tự động. Trình duyệt lưu '
                                              'một ZIP.')],
                                   'sections': [['Video và ảnh công khai',
@@ -3092,7 +3092,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                    'sections': [['فيديو وصور وReels وcarousel',
                                                  'يُحفظ منشور الفيديو العام كملف MP4. كثيرًا ما يفصل Instagram '
                                                  'الصورة عن الصوت؛ حينها يدمجهما الخادم في ملف واحد قبل إنشاء ZIP. '
-                                                 'تُرفض الفيديوهات الأطول من نحو 60 دقيقة في هذه الصفحة. إن '
+                                                 'تُرفض الفيديوهات الأطول من نحو 10 دقائق في هذه الصفحة. إن '
                                                  'أردت الصوت فقط فاختر صوت (MP3).',
                                                  'يُحفظ منشور الصور العام كصورة بالحجم الذي يظهر لمن لم يسجّل '
                                                  'الدخول. اترك «تلقائي». يتجاوز MP3 الصور لأن مهمة MP3 صوت فقط. '
@@ -3142,7 +3142,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                               'منفصلًا. إذا أعاد TikTok النسخة ذات الشعار فقط، فذلك الملف الذي '
                                               'تحصل عليه. لا يوجد مفتاح للشعار مقابل النسخة النظيفة.',
                                               'يبقي فيديو (MP4) الصورة والصوت في ملف واحد. يبقي صوت (MP3) الصوت '
-                                              'فقط، 192 kbps. الحدود: نحو 60 دقيقة وفيديو 720p. هذا ليس '
+                                              'فقط، 192 kbps. الحدود: نحو 10 دقائق وفيديو 720p. هذا ليس '
                                               'وعدًا بجودة HD بلا حد.'],
                                              ['عروض الصور وعدة روابط',
                                               'بعض منشورات TikTok العامة سلسلة صور لا فيديو. مع «تلقائي» تصبح كل '
@@ -3165,7 +3165,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                          'واحدة.')]},
         '/youtube-downloader/': {'title': 'منزّل YouTube: عدة فيديوهات إلى MP4',
                                  'desc': 'نزّل عدة روابط YouTube دفعة واحدة. احفظ MP4 حتى 720p أو MP3 في ZIP واحد. '
-                                         'بلا إضافة. نحو 60 دقيقة لكل فيديو في هذه الصفحة.',
+                                         'بلا إضافة. نحو 10 دقائق لكل فيديو في هذه الصفحة.',
                                  'h1': 'منزّل فيديو YouTube لـ<span class="m">القائمة كلها دفعة واحدة</span>',
                                  'lead': 'نزّل فيديوهات YouTube بصيغة MP4 أو MP3. الصق حتى 33 رابطًا، بما فيها '
                                          'Shorts، واحفظ ملف ZIP.',
@@ -3185,7 +3185,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                'كثيرًا ما يفصل YouTube الصورة عن الصوت في بثّين. تدمجهما هذه '
                                                'الأداة في ملف MP4 واحد لتشغيله في مشغّل عادي. في هذه الصفحة '
                                                'تتوقف الصورة عند 720p. يمكنك اختيار 480p أو 360p لملف أصغر. تُرفض '
-                                               'الفيديوهات الأطول من نحو 60 دقيقة هنا.',
+                                               'الفيديوهات الأطول من نحو 10 دقائق هنا.',
                                                'للصوت فقط اختر صوت (MP3). يستخرج الخادم الصوت بمعدل 192 kbps '
                                                'ويحتوي ZIP على ملفات MP3. هذا ليس متجر موسيقى، ووسوم الفنان محدودة '
                                                'بما يعرفه المستخرج أصلًا.'],
@@ -3223,7 +3223,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              'اضغط «إضافة رابط» لكل منشور، أو الصق عدة روابط في حقل واحد. يمكن أن '
                                              'تقف روابط Facebook بجانب YouTube أو Instagram في الدفعة نفسها.'),
                                             ('نزّل ZIP واحدًا',
-                                             'اضغط تنزيل. يصبح الفيديو العام MP4 حتى 720p ونحو 60 دقيقة. تصبح '
+                                             'اضغط تنزيل. يصبح الفيديو العام MP4 حتى 720p ونحو 10 دقائق. تصبح '
                                              'منشورات الصور صورًا مع «تلقائي». يحفظ المتصفح ZIP.')],
                                   'sections': [['فيديوهات وصور عامة',
                                                 'تصبح منشورات الفيديو MP4. عندما يفصل Facebook الصورة عن الصوت '
@@ -3532,7 +3532,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              ['透かしについての説明',
                                               'アプリ上ではロゴが見えることがあります。プレイヤー用のファイルは、きれいなMP4であることが多いです。このツールはそのファイルを取りにいきます。ロゴの上から消す処理はしません。TikTokがロゴ付きだけを返す場合は、それが届きます。きれいな版を必ず出すスイッチはありません。'],
                                              ['スライドと他のサイト',
-                                              '自動なら、公開スライドは1枚ずつファイルになります。MP3は静止画をスキップするので、スライドでは自動のままにしてください。上限は720p、約60分、1時間あたり約120件です。InstagramやYouTubeも同じZIPに入れられます。']],
+                                              '自動なら、公開スライドは1枚ずつファイルになります。MP3は静止画をスキップするので、スライドでは自動のままにしてください。上限は720p、約10分、1時間あたり約120件です。InstagramやYouTubeも同じZIPに入れられます。']],
                                 'faq': [('必ず透かしなしですか？', 'いいえ。プレイヤーファイルを取りにいき、きれいなことが多いですが、保証はありません。'),
                                         ('スライドショーは？', '「自動」なら、公開スライスごとに別ファイルになります。'),
                                         ('TikTokだけですか？', 'いいえ。12サイトを同じ作業に入れられます。'),
@@ -3571,7 +3571,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                   'sections': [['公開投稿だけ、最良の1本',
                                                 '誰でも開ける動画や写真が対象です。公開のReelsは動画として扱います。友だち限定、閉じたグループ、ログイン後だけ見えるものはスキップされます。Storiesは非対応です。公開動画からは1ファイルだけ、最良の画質（HDがあればHD）で保存します。SDとHDの両方ではありません。映像と音声が分かれていれば、サーバーが1つのMP4にまとめます。'],
                                                ['写真と制限、データセンター',
-                                                '自動なら写真は画像になります。アルバム1本では全体をたどりません。上限は720p・約60分です。Facebookはデータセンターのアドレスを拒否することが多く、これは実際の制限です。理由は行に出ます。パスワードを入れても開けません。']],
+                                                '自動なら写真は画像になります。アルバム1本では全体をたどりません。上限は720p・約10分です。Facebookはデータセンターのアドレスを拒否することが多く、これは実際の制限です。理由は行に出ます。パスワードを入れても開けません。']],
                                   'faq': [('アカウントは必要ですか？', 'いいえ。公開投稿だけが保存されます。'),
                                           ('SDとHDの両方？', 'いいえ。最良の1本です。HDがあればHDです。'),
                                           ('アルバム全体は？', 'いいえ。必要な各投稿のリンクを貼ってください。'),
@@ -3645,7 +3645,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                'faq': [('パスワード付きの動画は？', 'いいえ。パスワードやログインの入力欄はありません。'),
                                        ('MP3の音質は？', '192 kbpsです。'),
                                        ('YouTubeも一緒に？', 'はい。リストは1つ、ZIPも1つです。'),
-                                       ('無料の長さは？', '1本あたり約60分です。')]},
+                                       ('無料の長さは？', '1本あたり約10分です。')]},
         '/dailymotion-downloader/': {'title': 'Dailymotionダウンローダー：公開動画を一括保存',
                                      'desc': '公開のDailymotion動画を最大33件まとめてZIPに。',
                                      'h1': 'Dailymotionダウンローダーで<span class="m">一度に複数のリンク</span>',
@@ -3761,7 +3761,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                               '내보내는 스위치는 없습니다.'],
                                              ['슬라이드와 다른 사이트',
                                               '자동이면 공개 슬라이드는 장마다 파일이 됩니다. MP3는 정지 이미지를 건너뛰므로 슬라이드에서는 자동을 유지하세요. '
-                                              '한도는 720p, 약 60분, 시간당 약 120개입니다. Instagram이나 YouTube도 같은 ZIP에 넣을 수 '
+                                              '한도는 720p, 약 10분, 시간당 약 120개입니다. Instagram이나 YouTube도 같은 ZIP에 넣을 수 '
                                               '있습니다.']],
                                 'faq': [('항상 워터마크가 없나요?', '아니요. 플레이어 파일을 가져오며 깨끗한 경우가 많지만, 보장은 없습니다.'),
                                         ('슬라이드쇼는요?', '"자동"이면 공개 슬라이스마다 별도 파일이 됩니다.'),
@@ -3812,7 +3812,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                 '있으면 HD)로 저장합니다. SD와 HD 둘 다가 아닙니다. 영상과 소리가 나뉘어 있으면 서버가 하나의 MP4로 '
                                                 '합칩니다.'],
                                                ['사진과 한도, 데이터 센터',
-                                                '자동이면 사진은 이미지가 됩니다. 앨범 하나만으로는 전체를 따라가지 않습니다. 한도는 720p·약 60분입니다. '
+                                                '자동이면 사진은 이미지가 됩니다. 앨범 하나만으로는 전체를 따라가지 않습니다. 한도는 720p·약 10분입니다. '
                                                 'Facebook은 데이터 센터 주소를 거절하는 경우가 많고, 이는 실제 한도입니다. 이유는 행에 나옵니다. 비밀번호를 '
                                                 '넣어도 열리지 않습니다.']],
                                   'faq': [('계정이 필요하나요?', '아니요. 공개 게시물만 저장됩니다.'),
@@ -3905,7 +3905,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                'faq': [('비밀번호가 걸린 영상은요?', '아니요. 비밀번호나 로그인 입력란은 없습니다.'),
                                        ('MP3 음질은요?', '192 kbps입니다.'),
                                        ('YouTube도 함께요?', '네. 목록은 하나, ZIP도 하나입니다.'),
-                                       ('길이는요?', '한 편당 약 60분입니다. ')]},
+                                       ('길이는요?', '한 편당 약 10분입니다. ')]},
         '/dailymotion-downloader/': {'title': 'Dailymotion 다운로더: 공개 동영상을 한 번에',
                                      'desc': '공개 Dailymotion 동영상을 최대 33개까지 ZIP으로 저장하세요. ',
                                      'h1': 'Dailymotion 다운로더로 <span class="m">한 번에 여러 링크</span>',
@@ -4049,7 +4049,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              ['Slajdy i inne serwisy',
                                               'W Autcie publiczny slajd to osobny plik na każdą klatkę. MP3 pomija '
                                               'nieruchome zdjęcia, więc przy slajdach zostaw Auto. Limity: 720p, '
-                                              'około 60 minut, około 120 linków na godzinę. Instagram i YouTube '
+                                              'około 10 minut, około 120 linków na godzinę. Instagram i YouTube '
                                               'mogą być w tym samym ZIP-ie.']],
                                 'faq': [('Zawsze bez znaku wodnego?',
                                          'Nie. Bierzemy plik odtwarzacza, często czysty, ale bez gwarancji.'),
@@ -4112,7 +4112,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                 'i dźwięk są osobno, serwer składa jeden MP4.'],
                                                ['Zdjęcia, limity, centra danych',
                                                 'W Autcie zdjęcie zostaje obrazem. Jeden link albumu nie otwiera '
-                                                'całości. Limit 720p i około 60 minut. Facebook często odrzuca '
+                                                'całości. Limit 720p i około 10 minut. Facebook często odrzuca '
                                                 'adresy centrów danych i to jest rzeczywisty limit. Powód widać w '
                                                 'wierszu. Hasło nic tu nie otworzy.']],
                                   'faq': [('Czy potrzebuję konta?', 'Nie. Zapisują się tylko publiczne posty.'),
@@ -4231,7 +4231,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                'faq': [('Film z hasłem?', 'Nie. Nie ma pola na hasło ani logowanie.'),
                                        ('Jakość MP3?', '192 kbps.'),
                                        ('YouTube razem?', 'Tak. Jedna lista, jeden ZIP.'),
-                                       ('Długość?', 'Około 60 minut na film. ')]},
+                                       ('Długość?', 'Około 10 minut na film. ')]},
         '/dailymotion-downloader/': {'title': 'Downloader Dailymotion: publiczne filmy hurtowo',
                                      'desc': 'Publiczne filmy Dailymotion, do 33 w ZIP-ie. ',
                                      'h1': 'Downloader Dailymotion do <span class="m">wielu linków naraz</span>',
@@ -4372,7 +4372,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                  'Geslaagde bestanden komen in één ZIP; een mislukte rij staat in '
                                                  'failures.txt.'],
                                                 ['Kwaliteit, formaat en limieten',
-                                                 'Tot 720p en ongeveer 60 minuten. Kies Audio (MP3) alleen als je het openbare spoor van een video wilt; stilstaande foto’s en dia’s worden dan overgeslagen. Laat Auto aan als de lijst foto’s bevat. ']],
+                                                 'Tot 720p en ongeveer 10 minuten. Kies Audio (MP3) alleen als je het openbare spoor van een video wilt; stilstaande foto’s en dia’s worden dan overgeslagen. Laat Auto aan als de lijst foto’s bevat. ']],
                                    'faq': [('Werken Stories of Highlights?',
                                             'Nee. De site logt niet in, dus die opent ze niet.'),
                                            ('En een heel profiel?',
@@ -4409,7 +4409,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                               'video als 192 kbps en slaat stilstaande dia’s over. Bij een lijst '
                                               'met foto’s laat je Auto aan.'],
                                              ['Limieten en wat afvalt',
-                                              '33 links, 720p en ongeveer 60 minuten. Privévideo’s en '
+                                              '33 links, 720p en ongeveer 10 minuten. Privévideo’s en '
                                               'content die een account nodig heeft, vallen af. Een mislukte rij '
                                               'blijft zichtbaar; de rest gaat de ZIP in.']],
                                 'faq': [('Is het bestand altijd zonder watermerk?',
@@ -4444,7 +4444,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                'dezelfde 720p-limiet op de korte zijde: een verticale Short is tot '
                                                '720×1280.'],
                                               ['MP4 of MP3',
-                                               'Auto of Video (MP4) bewaart de video. Audio (MP3) haalt het openbare spoor als 192 kbps. Tot 720p en ongeveer 60 minuten.'],
+                                               'Auto of Video (MP4) bewaart de video. Audio (MP3) haalt het openbare spoor als 192 kbps. Tot 720p en ongeveer 10 minuten.'],
                                               ['Wat de site overslaat',
                                                'Privévideo’s, betaalde content en video’s met een '
                                                'leeftijdsbeperking die een Google-aanmelding vragen, worden '
@@ -4486,7 +4486,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                 'account nodig hebben, opent de site niet, omdat ze niet inlogt. '
                                                 'Stories en Highlights ook niet.'],
                                                ['Bulk en limieten',
-                                                '33 links, 720p en ongeveer 60 minuten. Geslaagde bestanden '
+                                                '33 links, 720p en ongeveer 10 minuten. Geslaagde bestanden '
                                                 'gaan naar één ZIP, samen met items van andere sites in dezelfde '
                                                 'lijst. Een mislukte rij blijft in failures.txt staan.']],
                                   'faq': [('Krijg ik SD en HD allebei?',
@@ -4591,7 +4591,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                               'lukt, komt in één ZIP.'],
                                              ['Wat afvalt',
                                               'Privé- of quarantaineposts die een account nodig hebben, opent de '
-                                              'site niet. 33 links, 720p en ongeveer 60 minuten voor video. '
+                                              'site niet. 33 links, 720p en ongeveer 10 minuten voor video. '
                                               'Mislukte rijen staan in failures.txt.']],
                                 'faq': [('Werkt een tekstpost?', 'Nee. Er moet openbare media in de post zitten.'),
                                         ('Een hele subreddit?', 'Nee. Plak elke post apart.'),
@@ -4620,7 +4620,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                              'teamvideo’s en alles achter een wachtwoord vallen af. De reden staat '
                                              'in de rij.'],
                                             ['MP4 en MP3',
-                                             'Auto of Video (MP4) bewaart de video. Audio (MP3) haalt het openbare spoor als 192 kbps. Tot 720p en ongeveer 60 minuten.'],
+                                             'Auto of Video (MP4) bewaart de video. Audio (MP3) haalt het openbare spoor als 192 kbps. Tot 720p en ongeveer 10 minuten.'],
                                             ['Bulk in één ZIP',
                                              'Tot 33 Vimeo-links, eventueel gemengd met YouTube of andere '
                                              'ondersteunde sites, vormen één taak. Ongeveer een uur na de ZIP '
@@ -4651,7 +4651,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                    'Privévideo’s en content die een Dailymotion-account nodig '
                                                    'heeft, vallen af, omdat de site niet inlogt.'],
                                                   ['Bulk en limieten',
-                                                   '33 links en ongeveer 60 minuten. Een mislukte rij stopt '
+                                                   '33 links en ongeveer 10 minuten. Een mislukte rij stopt '
                                                    'de rest niet. Geslaagde bestanden, ook van andere sites in '
                                                    'dezelfde lijst, komen in één ZIP.']],
                                      'faq': [
