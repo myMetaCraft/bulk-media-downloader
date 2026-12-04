@@ -117,14 +117,53 @@ class VisitorsAndStatsTest(unittest.TestCase):
         self.assertEqual(report['by_fail']['too_long'], 1)
         self.assertEqual(report['proxy_bytes_by_tier']['cheap'], 2_000_000)
         self.assertGreater(report['proxy_cost_total'], 0)
+        self.assertEqual(report['returns']['unknown'], 1)
+        self.assertEqual(report['returns']['new'], 0)
         text = stats.weekly(report)
         self.assertIn('Top countries: SK 1', text)
+        self.assertIn('unknown 1', text)
         self.assertIn('D1', text)
         out = io.StringIO()
         import contextlib
         with contextlib.redirect_stdout(out):
             stats.main(['--log-dir', self.folder, '--days', '1', '--weekly'])
         self.assertIn('Download stats', out.getvalue())
+
+
+    def test_jobs_without_vid_are_unknown_and_same_vid_is_one_person(self):
+        now = int(time.time())
+        log = Path(self.folder, 'api.log')
+        vid = 'ab' * 16
+        events = [
+            {'t': now - 80, 'e': 'job_created', 'country': 'IN', 'lang': 'en', 'platforms': {'youtube': 1}},
+            {'t': now - 70, 'e': 'job_created', 'country': 'SK', 'lang': 'sk', 'platforms': {'tiktok': 1},
+             'vid': vid, 'first': date.today().isoformat(), 'returning': False},
+            {'t': now - 60, 'e': 'job_created', 'country': 'SK', 'lang': 'sk', 'platforms': {'tiktok': 1},
+             'vid': vid, 'first': date.today().isoformat(), 'returning': False},
+        ]
+        log.write_text(''.join('evt ' + json.dumps(e) + '\n' for e in events))
+        visitors.remember(vid, when=now, path=self.db)
+        report = stats.summarize(self.folder, days=1, now=now)
+        self.assertEqual(report['jobs'], 3)
+        self.assertEqual(report['returns']['unknown'], 1)
+        self.assertEqual(report['returns']['new'], 1)
+        self.assertEqual(report['returns']['returning'], 0)
+        self.assertEqual(report['returns']['visitors'], 1)
+        text = stats.render(report)
+        self.assertIn('unknown 1', text)
+        self.assertIn('new 1', text)
+
+    def test_safe_deepcopy_copies_playlist_generators(self):
+        import copy
+        raw = {'_type': 'playlist', 'id': 'PLtest',
+               'entries': (e for e in ({'id': 'a', 'title': 'one'}, {'id': 'b'}))}
+        with self.assertRaises(TypeError):
+            copy.deepcopy({'_type': 'playlist', 'entries': (x for x in [{'id': 'a'}])})
+        saved = engine.safe_deepcopy(raw)
+        self.assertEqual(saved['_type'], 'playlist')
+        self.assertEqual([e['id'] for e in saved['entries']], ['a', 'b'])
+        again = engine.safe_deepcopy(saved)
+        self.assertEqual(len(again['entries']), 2)
 
 
 class JobLogAndDashboardTest(unittest.TestCase):
@@ -179,6 +218,25 @@ class JobLogAndDashboardTest(unittest.TestCase):
         self.assertIn('"e":"item_result"', out)
         self.assertIn('"type":"video"', out)
         self.assertIn('"platform":"tiktok"', out)
+
+    def test_job_without_vid_is_logged_unknown_not_an_ip_hash(self):
+        buf = io.StringIO()
+        import contextlib
+        with contextlib.redirect_stdout(buf):
+            req = urllib.request.Request(
+                self.url('/api/jobs'),
+                data=json.dumps({'text': 'https://www.tiktok.com/@a/video/1', 'format': 'mp4', 'quality': '720'}).encode(),
+                headers={'Content-Type': 'application/json', 'Origin': 'https://bulkmediadownloader.com',
+                         'X-Forwarded-For': '203.0.113.9', 'Accept-Language': 'sk-SK',
+                         'User-Agent': 'Mozilla/5.0 TestBrowser/1.0'})
+            with urllib.request.urlopen(req, timeout=5) as resp:
+                resp.read()
+        out = buf.getvalue()
+        created = [json.loads(line[4:]) for line in out.splitlines() if line.startswith('evt ') and '"job_created"' in line][0]
+        self.assertTrue(created.get('unknown'))
+        self.assertNotIn('visitor', created)
+        self.assertNotIn('vid', created)
+        self.assertNotIn('203.0.113.9', out)
 
     def test_stats_page_is_off_without_password_and_protected_with_it(self):
         try:

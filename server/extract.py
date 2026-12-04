@@ -470,8 +470,8 @@ def video_choice(url, quality, proxy=None, match_filter=None, cookies=None, clie
         opts['match_filter'] = match_filter
     with YoutubeDL(opts) as ydl:
         try:
-            raw = ydl.extract_info(engine.ytdlp_url(url), download=False, process=False) or {}
-            saved = copy.deepcopy(raw)
+            raw = engine.safe_deepcopy(ydl.extract_info(engine.ytdlp_url(url), download=False, process=False) or {})
+            saved = engine.safe_deepcopy(raw)
             info = ydl.process_ie_result(raw, download=False) or {}
         except Exception as error:
             if not clients and engine.youtube_retry_clients(item, error):

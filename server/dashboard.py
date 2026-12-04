@@ -256,6 +256,7 @@ DASHBOARD_PAGE = """<!doctype html>
       + tile('Items failed', d.items_fail)
       + tile('New visitors', ret.new)
       + tile('Returning', ret.returning)
+      + tile('Unknown (no id)', ret.unknown)
       + tile('D1 / D7 / D30', rate(ret.d1) + ' · ' + rate(ret.d7) + ' · ' + rate(ret.d30))
       + tile('Time to file', 'avg ' + (wait.avg || 0) + 's · p90 ' + (wait.p90 || 0) + 's')
       + tile('Proxy cost', money(d.proxy_cost_total))
