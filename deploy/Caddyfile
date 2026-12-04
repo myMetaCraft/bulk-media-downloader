@@ -33,5 +33,11 @@
 	}
 	reverse_proxy server:8080 {
 		header_up X-Forwarded-For {client_ip}
+		flush_interval -1
+		transport http {
+			response_header_timeout 120s
+			read_timeout 0
+			write_timeout 0
+		}
 	}
 }

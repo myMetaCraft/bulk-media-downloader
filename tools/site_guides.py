@@ -21,7 +21,7 @@ def _add_landers(page, platform_page, TOOL):
         'Imgur downloader for <span class="m">many public files at once</span>',
         'Paste a list of public Imgur links — single images, albums, or videos — and save them in one ZIP, next to YouTube or Instagram links if you want.',
         'On Imgur, open the image, album, or video and copy the address from the bar, or use Share if Imgur shows it.',
-        '\n<h2>Bulk Imgur downloads, not one file at a time</h2>\n<p>This page is a bulk Imgur downloader. You can paste up to 33 public Imgur links in one go, or mix Imgur addresses with YouTube, Instagram, TikTok, and the other sites this downloader reads, and still get one ZIP. A failed Imgur row is written into failures.txt; the rest of the list finishes.</p>\n<p>An album becomes one file per image. A video that Imgur shows without a login is saved as MP4. Auto mode keeps pictures as pictures. Choose Video (MP4) only when you want a video file, or Audio (MP3) when you want the sound from a video and not the picture.</p>\n<h2>What this page will not do</h2>\n<p>The site never logs in to Imgur, so private or unpublished images are skipped. If Imgur rate-limits the request, that row shows the reason; wait a few minutes and retry that link. Download only files you created or have the right to keep.</p>\n<p>The limits are the same as on the home page: 33 links at once, video up to 720p and about 10 minutes, about 120 links per hour from one address.</p>\n<p>Related: <a href="/flickr-downloader/">Flickr</a>, <a href="/wikimedia-downloader/">Wikimedia</a>, <a href="/how-to/imgur/">how to download Imgur files in bulk</a>, <a href="/bulk-download-guide/">bulk download guide</a>.</p>\n',
+        '\n<h2>Bulk Imgur downloads, not one file at a time</h2>\n<p>This page is a bulk Imgur downloader. You can paste up to 33 public Imgur links in one go, or mix Imgur addresses with YouTube, Instagram, TikTok, and the other sites this downloader reads, and still get one ZIP. A failed Imgur row is written into failures.txt; the rest of the list finishes.</p>\n<p>An album becomes one file per image. A video that Imgur shows without a login is saved as MP4. Auto mode keeps pictures as pictures. Choose Video (MP4) only when you want a video file, or Audio (MP3) when you want the sound from a video and not the picture.</p>\n<h2>What this page will not do</h2>\n<p>The site never logs in to Imgur, so private or unpublished images are skipped. If Imgur rate-limits the request, that row shows the reason; wait a few minutes and retry that link. Download only files you created or have the right to keep.</p>\n<p>The limits are the same as on the home page: 33 links at once, video up to 720p and about 60 minutes, about 120 links per hour from one address.</p>\n<p>Related: <a href="/flickr-downloader/">Flickr</a>, <a href="/wikimedia-downloader/">Wikimedia</a>, <a href="/how-to/imgur/">how to download Imgur files in bulk</a>, <a href="/bulk-download-guide/">bulk download guide</a>.</p>\n',
         [
             ('Can I mix Imgur links with YouTube or Instagram?', 'Yes. One batch can include public links from every supported site, up to 33 on this page, and they still land in one ZIP.'),
             ('Does an album become one file?', 'No. Each image in a public album is saved as its own file, in order, inside the ZIP.'),
@@ -37,7 +37,7 @@ def _add_landers(page, platform_page, TOOL):
         'Flickr downloader for <span class="m">many public photos at once</span>',
         'Paste public Flickr photo links, up to 33 at once, and save the pictures in one ZIP. You can mix them with other supported sites in the same list.',
         'On Flickr, open the photo page and copy the link from the address bar, including short flic.kr links.',
-        '\n<h2>A list of Flickr photos, one ZIP</h2>\n<p>Most Flickr tools take one photo address. This page takes a list. Add up to 33 public Flickr links, or paste several into one field and they split into rows, then press Download. The pictures that work go into one ZIP. A private or deleted photo is skipped with the reason on that row.</p>\n<p>Auto mode saves the picture Flickr shows to visitors who are not logged in. The site does not log in to Flickr, so photostreams, albums, or photos marked private cannot be opened here. A short flic.kr link is accepted when it points at a public photo.</p>\n<h2>Mix Flickr with videos from other sites</h2>\n<p>You can put Flickr photos in the same batch as YouTube videos, Instagram posts, or Reddit images. Auto keeps photos as pictures and videos as MP4, so a mixed list still produces one ZIP of the right file types. Choose Audio (MP3) only when you also want sound from video links in that list; it skips still photos.</p>\n<p>Limits: 33 links, about 10 minutes and 720p when a link is a video, about 120 links per hour from one address.</p>\n<p>Related: <a href="/imgur-downloader/">Imgur</a>, <a href="/wikimedia-downloader/">Wikimedia</a>, <a href="/how-to/flickr/">how to download Flickr photos in bulk</a>.</p>\n',
+        '\n<h2>A list of Flickr photos, one ZIP</h2>\n<p>Most Flickr tools take one photo address. This page takes a list. Add up to 33 public Flickr links, or paste several into one field and they split into rows, then press Download. The pictures that work go into one ZIP. A private or deleted photo is skipped with the reason on that row.</p>\n<p>Auto mode saves the picture Flickr shows to visitors who are not logged in. The site does not log in to Flickr, so photostreams, albums, or photos marked private cannot be opened here. A short flic.kr link is accepted when it points at a public photo.</p>\n<h2>Mix Flickr with videos from other sites</h2>\n<p>You can put Flickr photos in the same batch as YouTube videos, Instagram posts, or Reddit images. Auto keeps photos as pictures and videos as MP4, so a mixed list still produces one ZIP of the right file types. Choose Audio (MP3) only when you also want sound from video links in that list; it skips still photos.</p>\n<p>Limits: 33 links, about 60 minutes and 720p when a link is a video, about 120 links per hour from one address.</p>\n<p>Related: <a href="/imgur-downloader/">Imgur</a>, <a href="/wikimedia-downloader/">Wikimedia</a>, <a href="/how-to/flickr/">how to download Flickr photos in bulk</a>.</p>\n',
         [
             ('Can I download a whole Flickr album in one link?', 'No. Paste a link to each public photo you want. A batch can hold up to 33 links on this page.'),
             ('Are private Flickr photos supported?', 'No. The site never logs in, so only photos that open without a Flickr account are saved.'),
@@ -71,7 +71,7 @@ def _add_guides(page, TOOL, LIMITS_TABLE=""):
 <h1>MP3 downloader for many videos at once</h1>
 <p class="lead">Choose Audio (MP3) and paste a list of public video links. The sound is saved as MP3, up to 33 links at once, in one ZIP. You can mix YouTube, TikTok, Instagram, Facebook, X, Vimeo, and Dailymotion in the same list.</p>
 {TOOL}
-<p class="small">On this page, a video longer than about 10 minutes is refused. The audio is extracted at 192 kbps MP3. Photo-only posts are skipped when MP3 is selected, so use Auto if the list also has pictures.</p>
+<p class="small">On this page, a video longer than about 60 minutes is refused. The audio is extracted at 192 kbps MP3. Photo-only posts are skipped when MP3 is selected, so use Auto if the list also has pictures.</p>
 <div class="prose">
 <h2>Bulk audio, not one conversion at a time</h2>
 <p>Single-link “YouTube to MP3” sites make you repeat the same steps for every address. This page is a bulk MP3 downloader: you add many public links, press Download once, and get one ZIP of MP3 files. A link that has no sound, is private, or is longer than the limit allows is listed in failures.txt; the others still finish.</p>
@@ -101,7 +101,7 @@ def _add_guides(page, TOOL, LIMITS_TABLE=""):
 <h1>YouTube to MP3 for many videos at once</h1>
 <p class="lead">Paste a list of public YouTube or Shorts links, choose Audio (MP3), and save one ZIP of sound files. You can also add public TikTok or Instagram video links in the same batch.</p>
 {TOOL}
-<p class="small">Limits: up to 33 links, about 10 minutes per video.</p>
+<p class="small">Limits: up to 33 links, about 60 minutes per video.</p>
 <div class="prose">
 <h2>A list of YouTube links, one ZIP of MP3 files</h2>
 <p>Copy each watch or Shorts link (youtube.com/watch, youtu.be, or youtube.com/shorts). Press Add link, or paste several addresses into one field and they split into rows. Set the format to Audio (MP3) and press Download. The picture is discarded; the sound is saved as 192 kbps MP3.</p>
@@ -162,7 +162,7 @@ def _add_guides(page, TOOL, LIMITS_TABLE=""):
 <h2>Private, login, or age-restricted posts</h2>
 <p>This site never logs in to YouTube, Instagram, TikTok, or the other networks. If a post is private, friends-only, members-only, or shown only after a login, it cannot be saved. Age-restricted YouTube videos that ask you to sign in are skipped for the same reason. Stories and Highlights are not supported. Use a public link that opens in a private browser window without an account.</p>
 <h2>Length, quality, and hourly limits</h2>
-<p>On this page a video longer than about 10 minutes is refused, and quality stops at 720p (720×1280 for a vertical Short). A batch stops at 33 links. From one address you can start about 120 links per hour.</p>
+<p>On this page a video longer than about 60 minutes is refused, and quality stops at 720p (720×1280 for a vertical Short). A batch stops at 33 links. From one address you can start about 120 links per hour.</p>
 <h2>“The site is limiting downloads right now”</h2>
 <p>Instagram, and sometimes other sites, slow down or block data-center addresses. Wait a few minutes and retry only the failed rows. Do not keep resubmitting the whole list or you will hit the hourly cap as well.</p>
 <h2>“Nothing to download was found in this post”</h2>
@@ -182,7 +182,7 @@ def _add_guides(page, TOOL, LIMITS_TABLE=""):
          ])
 
     page('/limits/', 'Download Limits | Bulk Media Downloader',
-         'Exact limits on this site: 33 links at once, 720p, about 10 minutes per video, about 120 links per hour, about 1 GB per batch.',
+         'Exact limits on this site: 33 links at once, 720p, about 60 minutes per video, about 120 links per hour, about 1 GB per batch.',
          'Download limits on this site',
          f"""
 <h1>Download limits on this site</h1>
@@ -195,7 +195,7 @@ def _add_guides(page, TOOL, LIMITS_TABLE=""):
 <ul>
 <li>Up to 33 links in one batch.</li>
 <li>Video up to 720p. For a vertical video such as a YouTube Short, that means up to 720×1280 (the cap is on the shorter side).</li>
-<li>About 10 minutes per video (600 seconds).</li>
+<li>About 60 minutes per video (3600 seconds).</li>
 <li>About 120 links per hour from one address.</li>
 <li>Photos and carousel slides are saved as pictures in Auto mode.</li>
 <li>No login to Instagram, YouTube, or the other sites, so private posts and Stories are skipped.</li>
@@ -234,7 +234,7 @@ def _add_guides(page, TOOL, LIMITS_TABLE=""):
 <li>Press Download and keep the tab open until the browser saves the ZIP.</li>
 </ol>
 <h2>Limits to keep in mind</h2>
-<p>Limits: 720p, about 10 minutes per video, 33 links, about 120 links per hour from one address. Private posts, Stories, and login-only videos are skipped.</p>
+<p>Limits: 720p, about 60 minutes per video, 33 links, about 120 links per hour from one address. Private posts, Stories, and login-only videos are skipped.</p>
 <p>Per-site guides: <a href="/how-to/youtube/">YouTube</a>, <a href="/how-to/instagram/">Instagram</a>, <a href="/how-to/tiktok/">TikTok</a>, <a href="/how-to/facebook/">Facebook</a>, <a href="/how-to/x/">X</a>. Also <a href="/supported-sites/">supported sites</a> and <a href="/compare-downloaders/">how this compares to single-link tools</a>.</p>
 </div>
 """,
@@ -301,7 +301,7 @@ def _add_guides(page, TOOL, LIMITS_TABLE=""):
 <h2>What a TikTok-only site does well</h2>
 <p>A TikTok-only downloader can be a good choice when you have exactly one TikTok address and you only care about that network. This site also saves public TikTok videos (and can take many at once), but it is not limited to TikTok. If you need Instagram, YouTube, Facebook, X, or a mix in the same job, a TikTok-only page will not do that job.</p>
 <h2>Honest limits</h2>
-<p>This site does not log in, so it cannot save private posts, Stories, or age-restricted YouTube videos that require a Google account. Some single-link sites may appear to handle a login-gated post if they use their own accounts; we do not do that here. Dailymotion often provides only 288p without a login. Quality stops at 720p and about 10 minutes. Those constraints are documented on <a href="/limits/">limits</a> and <a href="/troubleshooting/">troubleshooting</a>.</p>
+<p>This site does not log in, so it cannot save private posts, Stories, or age-restricted YouTube videos that require a Google account. Some single-link sites may appear to handle a login-gated post if they use their own accounts; we do not do that here. Dailymotion often provides only 288p without a login. Quality stops at 720p and about 60 minutes. Those constraints are documented on <a href="/limits/">limits</a> and <a href="/troubleshooting/">troubleshooting</a>.</p>
 <h2>Ads and extensions</h2>
 <p>Ads are currently off on every page. There is no redirect on load and no full-screen interstitial. You do not install a browser extension. The ZIP is built in your browser.</p>
 <p>Open the <a href="/">bulk downloader</a>, read the <a href="/bulk-download-guide/">guide</a>, or go to a network page such as <a href="/tiktok-downloader/">TikTok</a>, <a href="/instagram-downloader/">Instagram</a>, or <a href="/youtube-downloader/">YouTube</a>.</p>
