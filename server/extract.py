@@ -452,7 +452,7 @@ def video_choice(url, quality, proxy=None, match_filter=None, cookies=None, clie
         opts['format'] = format_override
         opts.pop('format_sort', None)
     # A video over the length limit is refused by the filter and yt-dlp then returns nothing. Keep the reason
-    # so the visitor is told "longer than 10 minutes" instead of "nothing to download".
+    # so the visitor is told "longer than 60 minutes" instead of "nothing to download".
     refusals = []
     if match_filter:
         inner = match_filter

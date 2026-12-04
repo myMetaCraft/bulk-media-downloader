@@ -18,6 +18,9 @@ os.environ['KEEP_SECONDS'] = '3600'
 os.environ.pop('TURNSTILE_SECRET', None)
 os.environ.pop('PROXY_URL', None)
 os.environ.pop('BUCKET', None)
+os.environ.pop('MAX_DURATION_SECONDS', None)
+os.environ.pop('YOUTUBE_FREE_MAX_MB', None)
+os.environ.pop('MAX_FILE_BYTES', None)
 os.environ['LICENSE_DB_PATH'] = os.path.join(ROOT, 'licenses.sqlite')
 os.environ['FASTSPRING_WEBHOOK_SECRET'] = 'test-webhook-secret'
 os.environ['FASTSPRING_PRODUCT_MONTHLY'] = 'premium-monthly'
@@ -380,6 +383,7 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(opts['extractor_args']['youtube']['player_client'], ['web_embedded'])
         self.assertIn('height<=720', opts['format'])
         self.assertIn('[aspect_ratio<1][width<=720]', opts['format'])
+        self.assertIn('[filesize<?800M]', opts['format'])
         self.assertEqual(opts['format_sort'][0], 'res:720')
         self.assertIn('vcodec:h264:vp9', opts['format_sort'])
         self.assertNotIn('height<=1080', opts['format'])
@@ -393,11 +397,20 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(web.quality_for({'quality': '480', 'tier': 'free'}, item), '480')
         self.assertEqual(web.quality_for({'quality': 'audio', 'tier': 'free'}, item), 'audio')
         self.assertEqual(web.quality_for({'quality': '1080', 'tier': 'premium'}, item), '1080')
-        limits = {'max_duration': 600}
-        long_video = {'duration': 601, 'bytes': 1000}
-        self.assertIn('longer than', web.youtube_free_refusal({'quality': '720', 'tier': 'free'}, item, long_video, limits))
-        huge = {'duration': 30, 'bytes': 301 * 1024 * 1024}
+        self.assertEqual(web.MAX_DURATION, 3600)
+        self.assertEqual(tiers.FREE['max_duration'], 3600)
+        self.assertIn('60 minutes', web._duration_filter_for(web.MAX_DURATION)({'duration': 3601}, False))
+        self.assertIsNone(web._duration_filter_for(web.MAX_DURATION)({'duration': 3600}, False))
+        limits = {'max_duration': 3600}
+        long_video = {'duration': 3601, 'bytes': 1000}
+        refusal = web.youtube_free_refusal({'quality': '720', 'tier': 'free'}, item, long_video, limits)
+        self.assertIn('longer than', refusal)
+        self.assertIn('60 minutes', refusal)
+        mid = {'duration': 40 * 60, 'bytes': 1000}
+        self.assertIsNone(web.youtube_free_refusal({'quality': '720', 'tier': 'free'}, item, mid, limits))
+        huge = {'duration': 30, 'bytes': 801 * 1024 * 1024}
         self.assertIn('larger than', web.youtube_free_refusal({'quality': '720', 'tier': 'free'}, item, huge, limits))
+        self.assertIsNone(web.youtube_free_refusal({'quality': '720', 'tier': 'free'}, item, {'duration': 30, 'bytes': 800 * 1024 * 1024}, limits))
         self.assertIsNone(web.youtube_free_refusal({'quality': '720', 'tier': 'premium'}, item, huge, limits))
         self.assertIsNone(web.youtube_free_refusal({'quality': 'audio', 'tier': 'free'}, item, huge, limits))
         self.assertIsNone(web.youtube_free_refusal({'quality': '720', 'tier': 'free'}, item, {'duration': 30, 'bytes': 1000}, limits))
@@ -1684,7 +1697,7 @@ class HikerApiTest(unittest.TestCase):
         web._run_item(job, it, 'other')
         self.assertEqual(it['state'], 'done')
         self.assertEqual(len(self.requests), 1)
-        extract.video_choice = lambda *a, **k: (_ for _ in ()).throw(RuntimeError('This video is longer than 10 minutes on your plan.'))
+        extract.video_choice = lambda *a, **k: (_ for _ in ()).throw(RuntimeError('This video is longer than 60 minutes on your plan.'))
         job, it = self._job('https://www.instagram.com/p/LongOne1/', '203.0.113.157')
         web._run_item(job, it, 'other')
         self.assertEqual(it['state'], 'error')
@@ -1756,6 +1769,8 @@ class FormatAndSiteTest(unittest.TestCase):
         self.assertEqual(self._pick('360', self._ladder(vertical=True)), '18')
         # Other sites use the same short-side cap.
         self.assertIn('[aspect_ratio<1][width<=?720]', engine.capped_format(720, missing_ok=True))
+        self.assertIn('[filesize<?800M]', engine.capped_format(720, max_bytes=800 * 1024 * 1024))
+        self.assertNotIn('filesize', engine.capped_format(720))
 
     def test_vimeo_links_use_the_public_player(self):
         self.assertEqual(engine.ytdlp_url('https://vimeo.com/1235251718'), 'https://player.vimeo.com/video/1235251718')

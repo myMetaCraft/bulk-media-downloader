@@ -9,7 +9,7 @@ FREE = {
     'name': 'free',
     'max_links': 33,
     'max_quality': 720,
-    'max_duration': 600,
+    'max_duration': 3600,
     'ads': True,
     'fewer_ads': False,
     'priority': False,

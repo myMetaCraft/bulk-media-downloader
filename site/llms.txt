@@ -9,7 +9,7 @@ Download only content you created or have the right to save. The site does not l
 ## Limits
 
 - Up to 33 links at once, about 120 links per hour from one address, about 1 GB per batch.
-- Video up to 720p, about 10 minutes per video. Photos are saved as pictures when the site provides them.
+- Video up to 720p, about 60 minutes per video. Photos are saved as pictures when the site provides them.
 - Nothing is sold and there is no account. Ads are currently off for every visitor.
 
 ## Platforms the downloader recognizes

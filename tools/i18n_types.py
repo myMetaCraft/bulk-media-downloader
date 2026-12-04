@@ -190,7 +190,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                         'tool': True},
         '/youtube-video-downloader/': {'title': 'YouTube a MP4: guardar una lista de vídeos',
                                        'desc': 'YouTube a MP4 para muchos enlaces a la vez. El servidor une imagen '
-                                               'y sonido en un MP4, hasta 720p y unos 10 minutos, en un ZIP.',
+                                               'y sonido en un MP4, hasta 720p y unos 60 minutos, en un ZIP.',
                                        'h1': 'YouTube a MP4',
                                        'lead': 'Pega una lista de enlaces de YouTube y guarda cada vídeo público '
                                                'como un MP4, o como MP3. La guía principal es el <a '
@@ -205,7 +205,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                  ('Descarga el ZIP',
                                                   'El servidor une imagen y sonido en un MP4, hasta 720p en esta página.')],
                                        'sections': [['Lo que obtienes',
-                                                     'YouTube suele guardar la imagen y el sonido por separado; el servidor los une en un MP4. En este sitio la imagen más alta es 720p. Los vídeos de más de unos 10 minutos se rechazan en esta página.',
+                                                     'YouTube suele guardar la imagen y el sonido por separado; el servidor los une en un MP4. En este sitio la imagen más alta es 720p. Los vídeos de más de unos 60 minutos se rechazan en esta página.',
                                                      'Un enlace a un vídeo dentro de una lista de reproducción '
                                                      'descarga solo ese vídeo, no toda la lista. Copia cada vídeo '
                                                      'que quieras, hasta 33 en esta página.'],
@@ -348,7 +348,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                           'el resto. Las Stories de TikTok no se admiten, porque el sitio no '
                                           'inicia sesión.'],
                                          ['Mezclar redes y límites',
-                                          'Puede añadir YouTube, Instagram u otras redes al mismo ZIP de MP3. En esta página: 33 enlaces y unos 10 minutos por vídeo. ',
+                                          'Puede añadir YouTube, Instagram u otras redes al mismo ZIP de MP3. En esta página: 33 enlaces y unos 60 minutos por vídeo. ',
                                           'Relacionado: <a href="/tiktok-downloader/">descargador de vídeos de '
                                           'TikTok</a>, <a href="/mp3-downloader/">descargador MP3</a>, <a '
                                           'href="/how-to/tiktok/">guía masiva de TikTok</a>, <a '
@@ -476,7 +476,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                             'amigos, de grupos privados ni publicaciones que solo aparecen tras '
                                             'iniciar sesión.'],
                                            ['Límites y errores',
-                                            'Facebook a menudo rechaza visitas desde una dirección de centro de datos. Cuando ocurre, la fila muestra el motivo, la dirección queda en failures.txt y el resto del lote sigue. Esta página limita cada vídeo a unos 10 minutos. Conserva el ZIP; las copias del servidor se eliminan al cabo de una hora aproximadamente.',
+                                            'Facebook a menudo rechaza visitas desde una dirección de centro de datos. Cuando ocurre, la fila muestra el motivo, la dirección queda en failures.txt y el resto del lote sigue. Esta página limita cada vídeo a unos 60 minutos. Conserva el ZIP; las copias del servidor se eliminan al cabo de una hora aproximadamente.',
                                             'Relacionado: <a href="/facebook-downloader/">vídeos de Facebook</a>, '
                                             '<a href="/facebook-photo-downloader/">fotos de Facebook</a>, <a '
                                             'href="/mp3-downloader/">descargador MP3</a>, <a '
@@ -923,7 +923,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                         'tool': True},
         '/youtube-video-downloader/': {'title': 'YouTube para MP4: gravar uma lista de vídeos',
                                        'desc': 'YouTube para MP4 com muitos links de uma vez. O servidor une '
-                                               'imagem e som num MP4, até 720p e cerca de 10 minutos, num ZIP.',
+                                               'imagem e som num MP4, até 720p e cerca de 60 minutos, num ZIP.',
                                        'h1': 'YouTube para MP4',
                                        'lead': 'Cole uma lista de links do YouTube e grave cada vídeo público como '
                                                'um MP4, ou como MP3. O guia principal é o <a '
@@ -938,7 +938,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                  ('Baixe o ZIP',
                                                   'O servidor une imagem e som num MP4, até 720p nesta página.')],
                                        'sections': [['O que você recebe',
-                                                     'O YouTube costuma guardar a imagem e o som em separado; o servidor os une num MP4. Neste site a imagem mais alta é 720p. Vídeos com mais de cerca de 10 minutos são recusados nesta página.',
+                                                     'O YouTube costuma guardar a imagem e o som em separado; o servidor os une num MP4. Neste site a imagem mais alta é 720p. Vídeos com mais de cerca de 60 minutos são recusados nesta página.',
                                                      'Um link para um vídeo dentro de uma playlist baixa só esse '
                                                      'vídeo, não a playlist inteira. Copie cada vídeo que quiser, '
                                                      'até 33 nesta página.'],
@@ -1076,7 +1076,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                           'interrompe o restante. Stories do TikTok não são suportadas, porque o '
                                           'site não faz login.'],
                                          ['Misturar redes e limites',
-                                          'Você pode adicionar YouTube, Instagram ou outras redes ao mesmo ZIP de MP3. Nesta página: 33 links e cerca de 10 minutos por vídeo. ',
+                                          'Você pode adicionar YouTube, Instagram ou outras redes ao mesmo ZIP de MP3. Nesta página: 33 links e cerca de 60 minutos por vídeo. ',
                                           'Relacionado: <a href="/tiktok-downloader/">downloader de vídeos do '
                                           'TikTok</a>, <a href="/mp3-downloader/">downloader de MP3</a>, <a '
                                           'href="/how-to/tiktok/">guia em massa do TikTok</a>, <a '
@@ -1199,7 +1199,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                             'Facebook, então não é possível salvar vídeos só para amigos, de '
                                             'grupos privados ou publicações que só aparecem depois do login.'],
                                            ['Limites e erros',
-                                            'O Facebook muitas vezes recusa visitas de um endereço de data center. Quando isso acontece, a linha mostra o motivo, o endereço vai para o failures.txt e o restante do lote continua. Esta página limita cada vídeo a cerca de 10 minutos. Guarde o ZIP; as cópias no servidor são apagadas depois de cerca de uma hora.',
+                                            'O Facebook muitas vezes recusa visitas de um endereço de data center. Quando isso acontece, a linha mostra o motivo, o endereço vai para o failures.txt e o restante do lote continua. Esta página limita cada vídeo a cerca de 60 minutos. Guarde o ZIP; as cópias no servidor são apagadas depois de cerca de uma hora.',
                                             'Relacionado: <a href="/facebook-downloader/">vídeos do Facebook</a>, '
                                             '<a href="/facebook-photo-downloader/">fotos do Facebook</a>, <a '
                                             'href="/mp3-downloader/">downloader de MP3</a>, <a '
@@ -1648,7 +1648,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                         'tool': True},
         '/youtube-video-downloader/': {'title': 'YouTube vers MP4 : enregistrer une liste de vidéos',
                                        'desc': 'YouTube vers MP4 pour beaucoup de liens à la fois. Le serveur '
-                                               'joint l’image et le son en un MP4, jusqu’à 720p et environ 10 '
+                                               'joint l’image et le son en un MP4, jusqu’à 720p et environ 60 '
                                                'minutes, dans un ZIP.',
                                        'h1': 'YouTube vers MP4',
                                        'lead': 'Collez une liste de liens YouTube et enregistrez chaque vidéo '
@@ -1665,7 +1665,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                   'Le serveur joint l’image et le son en un MP4, jusqu’à 720p sur '
                                                   'cette page.')],
                                        'sections': [['Ce que vous obtenez',
-                                                     'YouTube sépare souvent l’image et le son ; le serveur les joint en un MP4. Sur ce site l’image la plus haute est 720p. Les vidéos de plus d’environ 10 minutes sont refusées sur cette page .',
+                                                     'YouTube sépare souvent l’image et le son ; le serveur les joint en un MP4. Sur ce site l’image la plus haute est 720p. Les vidéos de plus d’environ 60 minutes sont refusées sur cette page .',
                                                      'Un lien vers une vidéo dans une playlist n’enregistre que '
                                                      'cette vidéo, pas toute la liste. Copiez chaque vidéo voulue, '
                                                      'jusqu’à 33 sur cette page.'],
@@ -1818,7 +1818,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                           'n’arrête pas le reste. Les Stories TikTok ne sont pas prises en charge, '
                                           'car le site ne se connecte pas.'],
                                          ['Mélanger les réseaux et les limites',
-                                          'Vous pouvez ajouter YouTube, Instagram ou d’autres réseaux au même ZIP MP3. Sur cette page : 33 liens et environ 10 minutes par vidéo. ',
+                                          'Vous pouvez ajouter YouTube, Instagram ou d’autres réseaux au même ZIP MP3. Sur cette page : 33 liens et environ 60 minutes par vidéo. ',
                                           'Voir aussi : <a href="/tiktok-downloader/">téléchargeur de vidéos '
                                           'TikTok</a>, <a href="/mp3-downloader/">téléchargeur MP3</a>, <a '
                                           'href="/how-to/tiktok/">guide TikTok en lot</a>, <a '
@@ -1952,7 +1952,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                             'groupes privés et les publications visibles seulement après connexion '
                                             'ne peuvent pas être enregistrés.'],
                                            ['Limites et erreurs',
-                                            'Facebook refuse souvent les visites depuis une adresse de centre de données. Dans ce cas, la ligne indique le motif, l’adresse figure dans failures.txt et le reste du lot continue. Cette page limite chaque vidéo à environ 10 minutes. Conservez le ZIP ; les copies sur le serveur sont supprimées au bout d’environ une heure.',
+                                            'Facebook refuse souvent les visites depuis une adresse de centre de données. Dans ce cas, la ligne indique le motif, l’adresse figure dans failures.txt et le reste du lot continue. Cette page limite chaque vidéo à environ 60 minutes. Conservez le ZIP ; les copies sur le serveur sont supprimées au bout d’environ une heure.',
                                             'Voir aussi : <a href="/facebook-downloader/">vidéos Facebook</a>, <a '
                                             'href="/facebook-photo-downloader/">photos Facebook</a>, <a '
                                             'href="/mp3-downloader/">téléchargeur MP3</a>, <a '
@@ -2417,7 +2417,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                         'tool': True},
         '/youtube-video-downloader/': {'title': 'YouTube zu MP4: eine Liste von Videos speichern',
                                        'desc': 'YouTube zu MP4 für viele Links auf einmal. Der Server fügt Bild '
-                                               'und Ton zu einem MP4 zusammen, bis 720p und etwa 10 Minuten, in '
+                                               'und Ton zu einem MP4 zusammen, bis 720p und etwa 60 Minuten, in '
                                                'einer ZIP-Datei.',
                                        'h1': 'YouTube zu MP4',
                                        'lead': 'Fügen Sie eine Liste von YouTube-Links ein und speichern Sie jedes '
@@ -2434,7 +2434,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                   'Der Server fügt Bild und Ton zu einem MP4 zusammen, bis 720p '
                                                   'auf dieser Seite.')],
                                        'sections': [['Was Sie erhalten',
-                                                     'YouTube hält Bild und Ton oft getrennt; der Server fügt sie zu einem MP4 zusammen. Auf dieser Website ist das höchste Bild 720p. Videos länger als etwa 10 Minuten werden auf dieser Seite abgelehnt.',
+                                                     'YouTube hält Bild und Ton oft getrennt; der Server fügt sie zu einem MP4 zusammen. Auf dieser Website ist das höchste Bild 720p. Videos länger als etwa 60 Minuten werden auf dieser Seite abgelehnt.',
                                                      'Ein Link zu einem Video in einer Playlist lädt nur dieses '
                                                      'Video herunter, nicht die ganze Liste. Kopieren Sie jedes '
                                                      'gewünschte Video, bis zu 33 auf dieser Seite.'],
@@ -2577,7 +2577,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                           'fehlgeschlagene Zeile bricht den Rest nicht ab. TikTok-Stories werden '
                                           'nicht unterstützt, weil sich die Seite nicht anmeldet.'],
                                          ['Netze mischen und Limits',
-                                          'Sie können YouTube, Instagram oder andere Netze in dieselbe MP3-ZIP aufnehmen. Auf dieser Seite: 33 Links und etwa 10 Minuten je Video. ',
+                                          'Sie können YouTube, Instagram oder andere Netze in dieselbe MP3-ZIP aufnehmen. Auf dieser Seite: 33 Links und etwa 60 Minuten je Video. ',
                                           'Siehe auch: <a href="/tiktok-downloader/">TikTok-Videodownloader</a>, '
                                           '<a href="/mp3-downloader/">MP3-Downloader</a>, <a '
                                           'href="/how-to/tiktok/">TikTok-Sammelanleitung</a>, <a '
@@ -2716,7 +2716,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                             'Freunde, aus privaten Gruppen und Beiträge, die erst nach einer '
                                             'Anmeldung erscheinen, nicht gespeichert werden.'],
                                            ['Limits und Fehler',
-                                            'Facebook lehnt Besuche von einer Rechenzentrumsadresse oft ab. Dann zeigt die Zeile den Grund, die Adresse steht in failures.txt und der Rest des Auftrags läuft weiter. Diese Seite begrenzt jedes Video auf etwa 10 Minuten. Bewahren Sie die ZIP auf; Serverkopien werden nach etwa einer Stunde gelöscht.',
+                                            'Facebook lehnt Besuche von einer Rechenzentrumsadresse oft ab. Dann zeigt die Zeile den Grund, die Adresse steht in failures.txt und der Rest des Auftrags läuft weiter. Diese Seite begrenzt jedes Video auf etwa 60 Minuten. Bewahren Sie die ZIP auf; Serverkopien werden nach etwa einer Stunde gelöscht.',
                                             'Siehe auch: <a href="/facebook-downloader/">Facebook-Videos</a>, <a '
                                             'href="/facebook-photo-downloader/">Facebook-Fotos</a>, <a '
                                             'href="/mp3-downloader/">MP3-Downloader</a>, <a '
@@ -3177,7 +3177,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                         'tool': True},
         '/youtube-video-downloader/': {'title': 'YouTube in MP4: salvare un elenco di video',
                                        'desc': 'YouTube in MP4 per molti link insieme. Il server unisce immagine e '
-                                               'audio in un MP4, fino a 720p e circa 10 minuti, in uno ZIP.',
+                                               'audio in un MP4, fino a 720p e circa 60 minuti, in uno ZIP.',
                                        'h1': 'YouTube in MP4',
                                        'lead': 'Incolla un elenco di link YouTube e salva ogni video pubblico come '
                                                'un MP4, o come MP3. La guida principale è il <a '
@@ -3192,7 +3192,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                  ('Scarica lo ZIP',
                                                   'Il server unisce immagine e audio in un MP4, fino a 720p su questa pagina.')],
                                        'sections': [['Cosa ottieni',
-                                                     'YouTube spesso tiene immagine e audio separati; il server li unisce in un MP4. Su questo sito l’immagine più alta è 720p. I video più lunghi di circa 10 minuti vengono rifiutati su questa pagina.',
+                                                     'YouTube spesso tiene immagine e audio separati; il server li unisce in un MP4. Su questo sito l’immagine più alta è 720p. I video più lunghi di circa 60 minuti vengono rifiutati su questa pagina.',
                                                      'Un link a un video in una playlist scarica solo quel video, '
                                                      'non l’intera lista. Copia ogni video che vuoi, fino a 33 '
                                                      'su questa pagina.'],
@@ -3332,7 +3332,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                           'il resto. Le Storie di TikTok non sono supportate, perché il sito non '
                                           'accede.'],
                                          ['Mescolare le reti e i limiti',
-                                          'Puoi aggiungere YouTube, Instagram o altre reti nello stesso ZIP di MP3. Su questo sito: 33 link e circa 10 minuti per video. ',
+                                          'Puoi aggiungere YouTube, Instagram o altre reti nello stesso ZIP di MP3. Su questo sito: 33 link e circa 60 minuti per video. ',
                                           'Vedi anche: <a href="/tiktok-downloader/">downloader di video '
                                           'TikTok</a>, <a href="/mp3-downloader/">downloader MP3</a>, <a '
                                           'href="/how-to/tiktok/">guida TikTok in blocco</a>, <a '
@@ -3450,7 +3450,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                             'Facebook, quindi non si possono salvare video solo per amici, di '
                                             'gruppi privati o post che appaiono solo dopo l’accesso.'],
                                            ['Limiti ed errori',
-                                            'Facebook spesso rifiuta le visite da un indirizzo di data center. Quando succede, la riga indica il motivo, l’indirizzo finisce in failures.txt e il resto del lotto continua. Questo sito limita ogni video a circa 10 minuti. Conserva lo ZIP; le copie sul server vengono eliminate dopo circa un’ora.',
+                                            'Facebook spesso rifiuta le visite da un indirizzo di data center. Quando succede, la riga indica il motivo, l’indirizzo finisce in failures.txt e il resto del lotto continua. Questo sito limita ogni video a circa 60 minuti. Conserva lo ZIP; le copie sul server vengono eliminate dopo circa un’ora.',
                                             'Vedi anche: <a href="/facebook-downloader/">video di Facebook</a>, <a '
                                             'href="/facebook-photo-downloader/">foto di Facebook</a>, <a '
                                             'href="/mp3-downloader/">downloader MP3</a>, <a '
@@ -3892,7 +3892,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                         'tool': True},
         '/youtube-video-downloader/': {'title': 'YouTube ke MP4: simpan daftar video',
                                        'desc': 'YouTube ke MP4 untuk banyak tautan sekaligus. Server menggabungkan '
-                                               'gambar dan suara menjadi satu MP4, hingga 720p dan sekitar 10 '
+                                               'gambar dan suara menjadi satu MP4, hingga 720p dan sekitar 60 '
                                                'menit, dalam satu ZIP.',
                                        'h1': 'YouTube ke MP4',
                                        'lead': 'Tempel daftar tautan YouTube dan simpan setiap video publik '
@@ -3909,7 +3909,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                   'Server menggabungkan gambar dan suara menjadi satu MP4, hingga '
                                                   '720p di halaman ini.')],
                                        'sections': [['Yang Anda dapatkan',
-                                                     'YouTube sering memisahkan gambar dan suara; server menggabungkannya menjadi satu MP4. Di situs ini gambar tertinggi adalah 720p. Video lebih dari sekitar 10 menit ditolak di halaman ini.',
+                                                     'YouTube sering memisahkan gambar dan suara; server menggabungkannya menjadi satu MP4. Di situs ini gambar tertinggi adalah 720p. Video lebih dari sekitar 60 menit ditolak di halaman ini.',
                                                      'Tautan ke video di dalam playlist hanya mengunduh video itu, '
                                                      'bukan seluruh daftar. Salin setiap video yang Anda inginkan, '
                                                      'hingga 33 di halaman ini.'],
@@ -4046,7 +4046,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                           'gagal tidak membatalkan sisanya. Stories TikTok tidak didukung, karena '
                                           'situs ini tidak masuk.'],
                                          ['Mencampur jaringan dan batas',
-                                          'Anda dapat menambahkan YouTube, Instagram, atau jaringan lain ke ZIP MP3 yang sama. Di halaman ini: 33 tautan dan sekitar 10 menit per video. ',
+                                          'Anda dapat menambahkan YouTube, Instagram, atau jaringan lain ke ZIP MP3 yang sama. Di halaman ini: 33 tautan dan sekitar 60 menit per video. ',
                                           'Lihat juga: <a href="/tiktok-downloader/">pengunduh video TikTok</a>, '
                                           '<a href="/mp3-downloader/">pengunduh MP3</a>, <a '
                                           'href="/how-to/tiktok/">panduan massal TikTok</a>, <a '
@@ -4170,7 +4170,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                             'pribadi, dan kiriman yang hanya muncul setelah masuk tidak dapat '
                                             'disimpan.'],
                                            ['Batas dan kesalahan',
-                                            'Facebook sering menolak kunjungan dari alamat pusat data. Ketika itu terjadi, baris menampilkan alasan, alamat masuk ke failures.txt, dan sisa pekerjaan tetap berjalan. Halaman ini membatasi setiap video sekitar 10 menit. Simpan ZIP-nya; salinan di server dihapus setelah sekitar satu jam.',
+                                            'Facebook sering menolak kunjungan dari alamat pusat data. Ketika itu terjadi, baris menampilkan alasan, alamat masuk ke failures.txt, dan sisa pekerjaan tetap berjalan. Halaman ini membatasi setiap video sekitar 60 menit. Simpan ZIP-nya; salinan di server dihapus setelah sekitar satu jam.',
                                             'Lihat juga: <a href="/facebook-downloader/">video Facebook</a>, <a '
                                             'href="/facebook-photo-downloader/">foto Facebook</a>, <a '
                                             'href="/mp3-downloader/">pengunduh MP3</a>, <a '
@@ -4612,7 +4612,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                         'tool': True},
         '/youtube-video-downloader/': {'title': 'YouTube’dan MP4: bir video listesi kaydedin',
                                        'desc': 'Birçok bağlantı için YouTube’dan MP4. Sunucu görüntü ve sesi tek '
-                                               'MP4’te birleştirir, 720p ve yaklaşık 10 dakikaya kadar, bir '
+                                               'MP4’te birleştirir, 720p ve yaklaşık 60 dakikaya kadar, bir '
                                                'ZIP’te.',
                                        'h1': 'YouTube’dan MP4',
                                        'lead': 'Bir YouTube bağlantı listesi yapıştırın ve herkese açık her '
@@ -4628,7 +4628,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                  ('ZIP’i indirin',
                                                   'Sunucu görüntü ve sesi tek bir MP4’te birleştirir, bu sayfada 720p’ye kadar.')],
                                        'sections': [['Ne elde edersiniz',
-                                                     'YouTube çoğu kez görüntü ve sesi ayrı tutar; sunucu bunları tek bir MP4’te birleştirir. Bu sitede en yüksek görüntü 720p’dir. Yaklaşık 10 dakikadan uzun videolar bu sayfada reddedilir.',
+                                                     'YouTube çoğu kez görüntü ve sesi ayrı tutar; sunucu bunları tek bir MP4’te birleştirir. Bu sitede en yüksek görüntü 720p’dir. Yaklaşık 60 dakikadan uzun videolar bu sayfada reddedilir.',
                                                      'Bir oynatma listesindeki video bağlantısı yalnızca o videoyu '
                                                      'indirir, listenin tamamını değil. İstediğiniz her videoyu '
                                                      'kopyalayın, bu sayfada en fazla 33.'],
@@ -4760,7 +4760,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                           'iş listedir ve başarısız bir satır geri kalanı durdurmaz. TikTok '
                                           'Hikâyeleri desteklenmez, çünkü site oturum açmaz.'],
                                          ['Ağları karıştırma ve sınırlar',
-                                          'Aynı MP3 ZIP’ine YouTube, Instagram veya diğer ağları ekleyebilirsiniz. Bu sayfada: 33 bağlantı ve video başına yaklaşık 10 dakika. ',
+                                          'Aynı MP3 ZIP’ine YouTube, Instagram veya diğer ağları ekleyebilirsiniz. Bu sayfada: 33 bağlantı ve video başına yaklaşık 60 dakika. ',
                                           'Ayrıca bakın: <a href="/tiktok-downloader/">TikTok video indirici</a>, '
                                           '<a href="/mp3-downloader/">MP3 indirici</a>, <a '
                                           'href="/how-to/tiktok/">TikTok toplu rehberi</a>, <a '
@@ -4885,7 +4885,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                             'videolar, özel gruplar ve yalnızca oturumdan sonra görünen gönderiler '
                                             'kaydedilemez.'],
                                            ['Sınırlar ve hatalar',
-                                            'Facebook veri merkezi adreslerinden gelen ziyaretleri sık sık reddeder. Bu olduğunda satır nedeni gösterir, adres failures.txt’ye yazılır ve işin geri kalanı devam eder. Bu sayfa her videoyu yaklaşık 10 dakika ile sınırlar. ZIP’i saklayın; sunucu kopyaları yaklaşık bir saat sonra silinir.',
+                                            'Facebook veri merkezi adreslerinden gelen ziyaretleri sık sık reddeder. Bu olduğunda satır nedeni gösterir, adres failures.txt’ye yazılır ve işin geri kalanı devam eder. Bu sayfa her videoyu yaklaşık 60 dakika ile sınırlar. ZIP’i saklayın; sunucu kopyaları yaklaşık bir saat sonra silinir.',
                                             'Ayrıca bakın: <a href="/facebook-downloader/">Facebook videoları</a>, '
                                             '<a href="/facebook-photo-downloader/">Facebook fotoğrafları</a>, <a '
                                             'href="/mp3-downloader/">MP3 indirici</a>, <a '
@@ -5334,7 +5334,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                         'tool': True},
         '/youtube-video-downloader/': {'title': 'YouTube в MP4: сохранить список видео',
                                        'desc': 'YouTube в MP4 для многих ссылок сразу. Сервер объединяет '
-                                               'изображение и звук в один MP4, до 720p и около 10 минут, в одном '
+                                               'изображение и звук в один MP4, до 720p и около 60 минут, в одном '
                                                'ZIP.',
                                        'h1': 'YouTube в MP4',
                                        'lead': 'Вставьте список ссылок YouTube и сохраните каждое публичное видео '
@@ -5351,7 +5351,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                   'Сервер объединяет изображение и звук в один MP4, до 720p на '
                                                   'этой странице.')],
                                        'sections': [['Что вы получаете',
-                                                     'YouTube часто хранит изображение и звук отдельно; сервер объединяет их в один MP4. На этом сайте самое высокое изображение — 720p. Видео длиннее примерно 10 минут отклоняются на этой странице.',
+                                                     'YouTube часто хранит изображение и звук отдельно; сервер объединяет их в один MP4. На этом сайте самое высокое изображение — 720p. Видео длиннее примерно 60 минут отклоняются на этой странице.',
                                                      'Ссылка на видео внутри плейлиста скачивает только это видео, '
                                                      'не весь список. Копируйте каждое нужное видео, до 33 на '
                                                      'этой странице.'],
@@ -5488,7 +5488,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                           'прерывает остальные. Stories TikTok не поддерживаются, потому что сайт '
                                           'не входит в аккаунт.'],
                                          ['Смешение сетей и лимиты',
-                                          'Вы можете добавить YouTube, Instagram или другие сети в тот же ZIP с MP3. На этой странице: 33 ссылки и около 10 минут на видео. ',
+                                          'Вы можете добавить YouTube, Instagram или другие сети в тот же ZIP с MP3. На этой странице: 33 ссылки и около 60 минут на видео. ',
                                           'См. также: <a href="/tiktok-downloader/">загрузчик видео TikTok</a>, <a '
                                           'href="/mp3-downloader/">загрузчик MP3</a>, <a '
                                           'href="/how-to/tiktok/">пакетное руководство по TikTok</a>, <a '
@@ -5614,7 +5614,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                             'поэтому нельзя сохранить видео только для друзей, из закрытых групп и '
                                             'публикации, которые появляются только после входа.'],
                                            ['Лимиты и ошибки',
-                                            'Facebook часто отклоняет посещения с адреса центра обработки данных. Тогда строка показывает причину, адрес попадает в failures.txt, а остальное задание продолжается. Эта страница ограничивает каждое видео примерно 10 минутами. Сохраните ZIP; копии на сервере удаляются примерно через час.',
+                                            'Facebook часто отклоняет посещения с адреса центра обработки данных. Тогда строка показывает причину, адрес попадает в failures.txt, а остальное задание продолжается. Эта страница ограничивает каждое видео примерно 60 минутами. Сохраните ZIP; копии на сервере удаляются примерно через час.',
                                             'См. также: <a href="/facebook-downloader/">видео Facebook</a>, <a '
                                             'href="/facebook-photo-downloader/">фото Facebook</a>, <a '
                                             'href="/mp3-downloader/">загрузчик MP3</a>, <a '
@@ -6033,7 +6033,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                        'sections': [['जुड़ा MP4, दो स्ट्रीम से',
                                                      'YouTube अक्सर चित्र और ध्वनि अलग रखता है। यह डाउनलोडर उन्हें '
                                                      'एक MP4 में जोड़ता है। यह पेज 720p पर रुकता है; छोटी '
-                                                     'फ़ाइल के लिए 480p या 360p चुन सकते हैं। लगभग 10 मिनट से लंबे '
+                                                     'फ़ाइल के लिए 480p या 360p चुन सकते हैं। लगभग 60 मिनट से लंबे '
                                                      'वीडियो यहाँ अस्वीकृत होते हैं।',
                                                      'केवल ध्वनि के लिए <a href="/youtube-to-mp3/">YouTube से '
                                                      'MP3</a> देखें।'],
@@ -6150,7 +6150,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                           'पंक्ति बाकी को नहीं रोकती। TikTok Stories समर्थित नहीं हैं, क्योंकि '
                                           'साइट खाते में प्रवेश नहीं करती।'],
                                          ['नेटवर्क मिलाना और सीमाएँ',
-                                          'आप उसी MP3 ZIP में YouTube, Instagram या अन्य नेटवर्क जोड़ सकते हैं। इस पेज पर: 33 लिंक और लगभग 10 मिनट प्रति वीडियो। ',
+                                          'आप उसी MP3 ZIP में YouTube, Instagram या अन्य नेटवर्क जोड़ सकते हैं। इस पेज पर: 33 लिंक और लगभग 60 मिनट प्रति वीडियो। ',
                                           'देखें <a href="/tiktok-downloader/">TikTok वीडियो</a>, <a '
                                           'href="/mp3-downloader/">MP3 डाउनलोडर</a>, <a '
                                           'href="/how-to/tiktok/">TikTok गाइड</a>।']],
@@ -6258,7 +6258,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                             'मिला सकते हैं, इस पेज पर 33 तक। केवल-मित्र, बंद समूह, और लॉग इन '
                                             'के बाद दिखने वाली पोस्ट नहीं बचतीं।'],
                                            ['सीमाएँ और त्रुटियाँ',
-                                            'Facebook अक्सर डेटा-सेंटर पते के दौरे अस्वीकृत करता है। तब पंक्ति कारण दिखाती है, पता failures.txt में जाता है, बाकी काम चलता है। यह पेज हर वीडियो को लगभग 10 मिनट तक सीमित करता है। ZIP सहेजें; सर्वर प्रतियाँ लगभग एक घंटे बाद हटती हैं।',
+                                            'Facebook अक्सर डेटा-सेंटर पते के दौरे अस्वीकृत करता है। तब पंक्ति कारण दिखाती है, पता failures.txt में जाता है, बाकी काम चलता है। यह पेज हर वीडियो को लगभग 60 मिनट तक सीमित करता है। ZIP सहेजें; सर्वर प्रतियाँ लगभग एक घंटे बाद हटती हैं।',
                                             'देखें <a href="/facebook-downloader/">Facebook वीडियो</a>, <a '
                                             'href="/mp3-downloader/">MP3 डाउनलोडर</a>, <a '
                                             'href="/how-to/facebook/">गाइड</a>।']],
@@ -6633,7 +6633,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                        'sections': [['MP4 đã ghép, từ hai luồng',
                                                      'YouTube thường tách hình và tiếng. Trình tải này ghép chúng '
                                                      'thành một MP4. Trang này dừng ở 720p; bạn có thể chọn '
-                                                     '480p hoặc 360p cho tệp nhỏ hơn. Video dài hơn khoảng 10 phút '
+                                                     '480p hoặc 360p cho tệp nhỏ hơn. Video dài hơn khoảng 60 phút '
                                                      'bị từ chối tại đây.',
                                                      'Chỉ cần tiếng, xem <a href="/youtube-to-mp3/">YouTube sang '
                                                      'MP3</a>.'],
@@ -6753,7 +6753,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                           'là danh sách, và một dòng thất bại không dừng các dòng khác. Stories '
                                           'TikTok không được hỗ trợ vì trang không vào tài khoản.'],
                                          ['Trộn mạng và giới hạn',
-                                          'Bạn có thể thêm YouTube, Instagram hoặc mạng khác vào cùng ZIP MP3. Trên trang này: 33 liên kết và khoảng 10 phút mỗi video. ',
+                                          'Bạn có thể thêm YouTube, Instagram hoặc mạng khác vào cùng ZIP MP3. Trên trang này: 33 liên kết và khoảng 60 phút mỗi video. ',
                                           'Xem <a href="/tiktok-downloader/">video TikTok</a>, <a '
                                           'href="/mp3-downloader/">trình tải MP3</a>, <a '
                                           'href="/how-to/tiktok/">hướng dẫn TikTok</a>.']],
@@ -6857,7 +6857,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                             'việc MP3, tối đa 33 trên trang này. Bài chỉ bạn bè, nhóm kín, và '
                                             'nội dung chỉ hiện sau đăng nhập không được lưu.'],
                                            ['Giới hạn và lỗi',
-                                            'Facebook thường từ chối địa chỉ trung tâm dữ liệu. Khi đó dòng hiện lý do, địa chỉ vào failures.txt, phần còn lại tiếp tục. Trang này giới hạn mỗi video khoảng 10 phút. Hãy lưu ZIP; bản sao trên máy chủ bị xóa khoảng một giờ sau.',
+                                            'Facebook thường từ chối địa chỉ trung tâm dữ liệu. Khi đó dòng hiện lý do, địa chỉ vào failures.txt, phần còn lại tiếp tục. Trang này giới hạn mỗi video khoảng 60 phút. Hãy lưu ZIP; bản sao trên máy chủ bị xóa khoảng một giờ sau.',
                                             'Xem <a href="/facebook-downloader/">video Facebook</a>, <a '
                                             'href="/mp3-downloader/">trình tải MP3</a>, <a '
                                             'href="/how-to/facebook/">hướng dẫn</a>.']],
@@ -7218,7 +7218,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                      'كثيرًا ما يفصل YouTube الصورة عن الصوت. تدمجهما هذه الأداة '
                                                      'في ملف MP4 واحد. تتوقف هذه الصفحة عند 720p؛ يمكنك '
                                                      'اختيار 480p أو 360p لملف أصغر. تُرفض الفيديوهات الأطول من '
-                                                     'نحو 10 دقائق هنا.',
+                                                     'نحو 60 دقيقة هنا.',
                                                      'للصوت فقط انظر <a href="/youtube-to-mp3/">YouTube إلى '
                                                      'MP3</a>.'],
                                                     ['الجمع والخلط',
@@ -7328,7 +7328,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                           'صفحة TikTok فقط تجبرك على تكرار كل عنوان. هنا المهمة قائمة، وصف فاشل لا '
                                           'يوقف البقية. Stories على TikTok غير مدعومة لأن الموقع لا يدخل الحساب.'],
                                          ['خلط الشبكات والحدود',
-                                          'يمكنك إضافة YouTube أو Instagram أو شبكات أخرى إلى ZIP MP3 نفسه. في هذه الصفحة: 33 رابطًا ونحو 10 دقائق لكل فيديو. ',
+                                          'يمكنك إضافة YouTube أو Instagram أو شبكات أخرى إلى ZIP MP3 نفسه. في هذه الصفحة: 33 رابطًا ونحو 60 دقيقة لكل فيديو. ',
                                           'انظر <a href="/tiktok-downloader/">فيديو TikTok</a> و<a '
                                           'href="/mp3-downloader/">منزّل MP3</a> و<a href="/how-to/tiktok/">دليل '
                                           'TikTok</a>.']],
@@ -7425,7 +7425,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                             'في هذه الصفحة. لا تُحفظ منشورات الأصدقاء فقط والمجموعات المغلقة '
                                             'وما يظهر بعد تسجيل الدخول.'],
                                            ['الحدود والأخطاء',
-                                            'كثيرًا ما يرفض Facebook زيارات عناوين مراكز البيانات. حينها يظهر السبب في الصف، ويدخل العنوان إلى failures.txt، وتستمر بقية المهمة. تحد هذه الصفحة كل فيديو بنحو 10 دقائق. احفظ ZIP؛ تُحذف نسخ الخادم بعد نحو ساعة.',
+                                            'كثيرًا ما يرفض Facebook زيارات عناوين مراكز البيانات. حينها يظهر السبب في الصف، ويدخل العنوان إلى failures.txt، وتستمر بقية المهمة. تحد هذه الصفحة كل فيديو بنحو 60 دقيقة. احفظ ZIP؛ تُحذف نسخ الخادم بعد نحو ساعة.',
                                             'انظر <a href="/facebook-downloader/">فيديو Facebook</a> و<a '
                                             'href="/mp3-downloader/">منزّل MP3</a> و<a '
                                             'href="/how-to/facebook/">الدليل</a>.']],
@@ -7715,7 +7715,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                      '映像と音声が分かれていれば、1つのMP4にまとめます。同じZIPにShortsやVimeoを入れられます。']],
                                        'faq': [('再生リスト全体は？', 'いいえ。必要な各動画のリンクを貼ってください。'),
                                                ('Shortsも一緒に？', 'はい。Shortsは縦のままです。'),
-                                               ('無料の長さは？', '約10分です。それを超えるとその行だけが拒否されます。'),
+                                               ('無料の長さは？', '約60分です。それを超えるとその行だけが拒否されます。'),
                                                ('MP3の音質は？', '192 kbpsです。')]},
         '/mp3-downloader/': {'title': 'MP3ダウンローダー：複数の動画から音だけを保存',
                              'desc': 'YouTube、TikTok、Vimeo、Instagram、Facebookなど、公開動画の音を192 '
@@ -7792,7 +7792,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                            'faq': [('パスワード付きは？', 'いいえ。入力欄はありません。'),
                                    ('音質は？', '192 kbpsです。'),
                                    ('YouTubeも一緒に？', 'はい。ZIPは1つです。'),
-                                   ('長さの上限は？', '約10分までです。')]},
+                                   ('長さの上限は？', '約60分までです。')]},
         '/instagram-to-mp3/': {'title': 'InstagramをMP3に：Reelsと動画の音を保存',
                                'desc': '公開のInstagram Reelsや動画の音を、192 '
                                        'kbpsのMP3で最大33件まとめてZIPに。写真の行はスキップ。Storiesは非対応です。',
@@ -7875,7 +7875,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                    ('リストを作る', '最大33件。画像ピンが混ざるときは「自動」のままにします。'),
                                                    ('ZIPを保存する', '「ダウンロード」を押します。動画はMP4、画像ピンは画像になります。')],
                                          'sections': [['ピン単位で、ボード単位ではない',
-                                                       '必要な各動画ピンを貼ってください。ボードや検索はたどりません。ログインが必要なピンは開きません。上限は720p・約10分です。'],
+                                                       '必要な各動画ピンを貼ってください。ボードや検索はたどりません。ログインが必要なピンは開きません。上限は720p・約60分です。'],
                                                       ['音と他のサイト',
                                                        '音だけなら音声（MP3）、192 '
                                                        'kbpsです。同じZIPにYouTubeやTikTokの公開動画を入れられます。「公開ピン」は利用許諾そのものではありません。']],
@@ -8018,7 +8018,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                      '영상과 소리가 나뉘어 있으면 하나의 MP4로 합칩니다. 같은 ZIP에 Shorts나 Vimeo를 넣을 수 있습니다.']],
                                        'faq': [('재생목록 전체는요?', '아니요. 필요한 각 동영상 링크를 붙여넣으세요.'),
                                                ('Shorts도 함께요?', '네. Shorts는 세로를 유지합니다.'),
-                                               ('길이는요?', '약 10분입니다. 이를 넘으면 그 행만 거절됩니다.'),
+                                               ('길이는요?', '약 60분입니다. 이를 넘으면 그 행만 거절됩니다.'),
                                                ('MP3 음질은요?', '192 kbps입니다.')]},
         '/mp3-downloader/': {'title': 'MP3 다운로더: 여러 동영상에서 소리만 저장',
                              'desc': 'YouTube, TikTok, Vimeo, Instagram, Facebook 등 공개 동영상의 소리를 192 kbps MP3로, 최대 '
@@ -8098,7 +8098,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                            'faq': [('비밀번호가 걸린 영상은요?', '아니요. 입력란은 없습니다.'),
                                    ('음질은요?', '192 kbps입니다.'),
                                    ('YouTube도 함께요?', '네. ZIP은 하나입니다.'),
-                                   ('길이 한도는요?', '약 10분까지입니다.')]},
+                                   ('길이 한도는요?', '약 60분까지입니다.')]},
         '/instagram-to-mp3/': {'title': 'Instagram을 MP3로: Reels와 영상의 소리를 저장',
                                'desc': '공개 Instagram Reels와 동영상의 소리를 192 kbps MP3로 최대 33개까지 ZIP에 저장하세요. 사진 행은 '
                                        '건너뜁니다. 스토리는 지원하지 않습니다.',
@@ -8195,7 +8195,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                    ('ZIP을 저장하세요', '"다운로드"를 누릅니다. 동영상은 MP4, 이미지 핀은 이미지가 됩니다.')],
                                          'sections': [['핀 단위이며, 보드 단위가 아님',
                                                        '필요한 각 동영상 핀을 붙여넣으세요. 보드나 검색은 따라가지 않습니다. 로그인이 필요한 핀은 열리지 '
-                                                       '않습니다. 한도는 720p·약 10분입니다.'],
+                                                       '않습니다. 한도는 720p·약 60분입니다.'],
                                                       ['소리와 다른 사이트',
                                                        '소리만이면 오디오(MP3), 192 kbps입니다. 같은 ZIP에 YouTube나 TikTok 공개 '
                                                        '동영상을 넣을 수 있습니다. "공개 핀"은 이용 허락 그 자체가 아닙니다.']],
@@ -8394,7 +8394,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                        'faq': [('Cała playlista?', 'Nie. Wklej link każdego potrzebnego filmu.'),
                                                ('Shorts razem?', 'Tak. Shorts zostaje pionowy.'),
                                                ('Długość?',
-                                                'Około 10 minut. Powyżej odrzucany jest tylko ten wiersz.'),
+                                                'Około 60 minut. Powyżej odrzucany jest tylko ten wiersz.'),
                                                ('Jakość MP3?', '192 kbps.')]},
         '/mp3-downloader/': {'title': 'Downloader MP3: dźwięk z wielu filmów naraz',
                              'desc': 'Dźwięk z publicznych filmów YouTube, TikTok, Vimeo, Instagram i Facebook, '
@@ -8498,7 +8498,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                            'faq': [('Film z hasłem?', 'Nie. Nie ma pola na hasło.'),
                                    ('Jakość?', '192 kbps.'),
                                    ('YouTube razem?', 'Tak. Jeden ZIP.'),
-                                   ('Limit długości?', 'Około 10 minut.')]},
+                                   ('Limit długości?', 'Około 60 minut.')]},
         '/instagram-to-mp3/': {'title': 'Instagram do MP3: dźwięk z Reels i filmów',
                                'desc': 'Dźwięk z publicznych Reels i filmów Instagrama, 192 kbps MP3, do 33 w '
                                        'ZIP-ie. Zdjęcia są pomijane. Stories odpadają.',
@@ -8622,7 +8622,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                          'sections': [['Pin po pinie, nie cała tablica',
                                                        'Wklej każdy potrzebny pin z filmem. Tablic i wyszukiwania '
                                                        'strona nie przegląda. Piny wymagające logowania się nie '
-                                                       'otworzą. Limit 720p i około 10 minut.'],
+                                                       'otworzą. Limit 720p i około 60 minut.'],
                                                       ['Dźwięk i inne serwisy',
                                                        'Sam dźwięk to Dźwięk (MP3), 192 kbps. W tym samym ZIP-ie '
                                                        'mogą być publiczne filmy YouTube albo TikToka. „Publiczny '
@@ -8710,7 +8710,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                        'ondersteund. Een profiellink haalt niet alle Reels op: '
                                                        'plak elke Reel apart.'],
                                                       ['Kwaliteit en audio',
-                                                       'Tot 720p op de korte zijde en ongeveer 10 minuten. '
+                                                       'Tot 720p op de korte zijde en ongeveer 60 minuten. '
                                                        'Audio (MP3) haalt het openbare spoor als 192 kbps. Als de '
                                                        'lijst ook foto’s bevat, laat je Auto aan, anders worden '
                                                        'die rijen bij MP3 overgeslagen.']],
@@ -8821,7 +8821,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                 ('Ook MP3?', 'Ja, 192 kbps van het openbare spoor.'),
                                                 ('Gewone video’s ernaast?', 'Ja.')]},
         '/youtube-video-downloader/': {'title': 'YouTube-videodownloader: lange video’s in bulk',
-                                       'desc': 'Openbare YouTube-video’s, tot 33 in een ZIP als MP4 of MP3. Tot 720p en ongeveer 10 minuten. Een playlistlink opent niet alles.',
+                                       'desc': 'Openbare YouTube-video’s, tot 33 in een ZIP als MP4 of MP3. Tot 720p en ongeveer 60 minuten. Een playlistlink opent niet alles.',
                                        'h1': 'YouTube-videodownloader voor <span class="m">meerdere links '
                                              'tegelijk</span>',
                                        'lead': 'Plak openbare YouTube-video’s en sla ze op als MP4 of als MP3 van '
@@ -8838,13 +8838,13 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                   'Auto of Video (MP4) voor het beeld, Audio (MP3) voor alleen '
                                                   'geluid, daarna “Downloaden”.')],
                                        'sections': [['Lange video’s en de tijdslimiet',
-                                                     'Op deze site is een video ongeveer 10 minuten. Een langere openbare video kan in die modus mislukken of niet volledig binnenkomen. '],
+                                                     'Op deze site is een video ongeveer 60 minuten. Een langere openbare video kan in die modus mislukken of niet volledig binnenkomen. '],
                                                     ['Geen playlist-crawl, wel mixen',
                                                      'Plak elke video apart. Je kunt Shorts, TikTok of Instagram '
                                                      'in dezelfde lijst zetten. Video’s met een leeftijdsbeperking '
                                                      'die een Google-aanmelding vragen, worden overgeslagen.']],
                                        'faq': [('Werkt een video van 20 minuten?',
-                                                'De limiet is ongeveer 10 minuten. '),
+                                                'De limiet is ongeveer 60 minuten. '),
                                                ('Playlist in één keer?', 'Nee. Elke video apart plakken.'),
                                                ('1080p?', 'Nee, deze site slaat video op tot 720p.'),
                                                ('Shorts in dezelfde ZIP?', 'Ja.')]},
@@ -8983,7 +8983,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                              'worden. Foto’s, carrousels zonder geluid, Stories en Highlights '
                                              'leveren in deze modus geen bestand op.'],
                                             ['Mixen en limieten',
-                                             'Je kunt YouTube of TikTok in dezelfde MP3-lijst zetten. 33 links en ongeveer 10 minuten. Wil je de Reel als video bewaren, gebruik dan Auto of Video (MP4).']],
+                                             'Je kunt YouTube of TikTok in dezelfde MP3-lijst zetten. 33 links en ongeveer 60 minuten. Wil je de Reel als video bewaren, gebruik dan Auto of Video (MP4).']],
                                'faq': [('Werkt een foto naar MP3?', 'Nee.'),
                                        ('Stories?', 'Nee. De site opent ze niet.'),
                                        ('Reels wel?', 'Ja, als ze openbaar zijn.'),
@@ -9097,7 +9097,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                        'geen openbare video heeft maar alleen een stilstaand '
                                                        'beeld, bewaart Auto de afbeelding in plaats van een MP4.'],
                                                       ['MP4 of MP3',
-                                                       'Video (MP4) of Auto bewaart de bewegende pin als video wanneer die openbaar is. Audio (MP3) haalt 192 kbps van het openbare spoor en slaat stilstaande pins over. Tot 720p en ongeveer 10 minuten.']],
+                                                       'Video (MP4) of Auto bewaart de bewegende pin als video wanneer die openbaar is. Audio (MP3) haalt 192 kbps van het openbare spoor en slaat stilstaande pins over. Tot 720p en ongeveer 60 minuten.']],
                                          'faq': [('Eén bordlink voor alle video’s?', 'Nee. Elke pin apart.'),
                                                  ('En een gewone fotopin?',
                                                   'In Auto wordt dat een afbeelding, geen video.'),
