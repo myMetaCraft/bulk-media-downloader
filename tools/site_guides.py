@@ -137,7 +137,7 @@ def _add_guides(page, TOOL, LIMITS_TABLE=""):
          tool=True, crumb='TikTok to MP3',
          faq=[
              ('Can I convert 33 TikTok videos at once?', 'Yes, on this page, as long as each video is public and within the duration limit.'),
-             ('Does this remove the watermark from the video?', 'MP3 mode saves only the sound, so there is no picture and no watermark. For an MP4, usually without a watermark when TikTok serves that file, use the <a href="/tiktok-downloader-no-watermark/">TikTok downloader without watermark</a> with Auto or Video (MP4).'),
+             ('Does this remove the watermark from the video?', 'MP3 mode saves only the sound, so there is no picture and no watermark. For an MP4 without the TikTok watermark, use the <a href="/tiktok-downloader-no-watermark/">TikTok downloader without watermark</a> with Auto or Video (MP4).'),
              ('Can I add YouTube links in the same list?', 'Yes. This is a multi-network bulk downloader, not a TikTok-only tool.'),
              ('What about TikTok photo posts?', 'Use Auto on the TikTok downloader if you want the pictures. MP3 mode skips still slideshows.'),
          ])
@@ -264,7 +264,7 @@ def _add_guides(page, TOOL, LIMITS_TABLE=""):
 <ul>
 <li><a href="/youtube-downloader/">YouTube</a> — public videos and Shorts as MP4, or MP3. A playlist link saves that one video, not the whole playlist. Age-restricted videos that need a login are skipped.</li>
 <li><a href="/instagram-downloader/">Instagram</a> — public Reels, video posts, photos, and carousel slides. Not Stories, Highlights, or private accounts.</li>
-<li><a href="/tiktok-downloader/">TikTok</a> — public videos, usually without the watermark when TikTok serves that file (see the <a href="/tiktok-downloader-no-watermark/">no-watermark page</a>), and photo slideshows. Not Stories.</li>
+<li><a href="/tiktok-downloader/">TikTok</a> — public videos without the TikTok watermark (see the <a href="/tiktok-downloader-no-watermark/">no-watermark page</a>), and photo slideshows. Not Stories.</li>
 <li><a href="/facebook-downloader/">Facebook</a> — public videos (one file, HD when it exists), <a href="/facebook-reels-downloader/">Reels</a>, and public photo posts. facebook.com/reel and fb.watch links work when the Reel is public.</li>
 <li><a href="/twitter-downloader/">X (Twitter)</a> — public videos and images.</li>
 <li><a href="/pinterest-downloader/">Pinterest</a> — public pins: picture, carousel slides, or video.</li>

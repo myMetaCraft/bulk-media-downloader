@@ -406,7 +406,7 @@ class ApiTest(unittest.TestCase):
         self.assertIsNone(web.youtube_free_refusal({'quality': '720', 'tier': 'free'}, other, huge, limits))
         facebook = dict(item, platform='facebook', url='https://www.facebook.com/watch/?v=1')
         self.assertTrue(engine._options('720', '/tmp', facebook, [], engine._Log(facebook))['format'].startswith('hd/sd'))
-        self.assertIn('watermark', engine._options('720', '/tmp', other, [], engine._Log(other))['format'])
+        self.assertIs(engine._options('720', '/tmp', other, [], engine._Log(other))['format'], engine.tiktok_format_selector)
 
     def test_a_cross_ip_file_is_a_redirect_and_cookies_wait_for_a_gated_reel(self):
         jid = web.new_job('https://www.facebook.com/watch/?v=1', '720', '203.0.113.81')
@@ -2264,6 +2264,128 @@ class Dec3FixesTest(unittest.TestCase):
         finally:
             __import__('sys').stdout, __import__('sys').stderr = saved_out, saved_err
             shutil.rmtree(folder, ignore_errors=True)
+
+
+def _tt(ident, height=None, vcodec='h264', note=None, tbr=1000, acodec='aac', **extra):
+    fmt = {'format_id': ident, 'url': 'https://v16.example/' + ident, 'ext': 'mp4', 'vcodec': vcodec, 'acodec': acodec,
+           'height': height and int(height * 16 / 9), 'width': height, 'format_note': note, 'protocol': 'https',
+           'tbr': tbr, 'quality': 1}
+    fmt.update(extra)
+    return fmt
+
+
+TT_AUDIO = {'format_id': 'audio', 'url': 'https://v16.example/a', 'ext': 'mp3', 'vcodec': 'none', 'acodec': 'mp3',
+            'protocol': 'https'}
+# What yt-dlp's TikTok web extractor really lists: one labelled watermarked copy, clean files with NO label.
+TT_DOWNLOAD = _tt('download', None, note='watermarked', tbr=None, preference=-2)
+TT_NORMAL = [TT_AUDIO, TT_DOWNLOAD, _tt('bytevc1_540p_1-0', 576, 'h265'), _tt('h264_720p_2-0', 720),
+             _tt('bytevc1_720p_3-0', 720, 'h265'), _tt('bytevc1_1080p_4-0', 1080, 'h265')]
+TT_LOW_H264 = [TT_AUDIO, TT_DOWNLOAD, _tt('h264_540p_1-0', 576), _tt('bytevc1_720p_2-0', 720, 'h265'),
+               _tt('bytevc1_1080p_3-0', 1080, 'h265')]
+
+
+def tt_pick(formats, spec=None):
+    """Run yt-dlp's real format selection, offline, on a TikTok-shaped list."""
+    from yt_dlp import YoutubeDL
+    info = {'id': '1', 'title': 't', 'extractor': 'TikTok', 'ext': 'mp4', 'webpage_url': 'https://www.tiktok.com/@a/video/1',
+            'formats': [dict(f) for f in formats]}
+    with YoutubeDL({'format': spec or engine.tiktok_format_selector, 'quiet': True, 'no_warnings': True,
+                    'format_sort': ['proto:https', 'ext:mp4']}) as ydl:
+        return ydl.process_video_result(info, download=False)['format_id']
+
+
+class TikTokWatermarkTest(unittest.TestCase):
+    OLD_SELECTOR = 'b[format_note!*=watermark][ext=mp4]/b[format_note!*=watermark]/b[ext=mp4]/b'
+
+    def test_the_watermarked_copy_is_recognised_by_label_or_id(self):
+        self.assertTrue(engine.tiktok_watermarked(TT_DOWNLOAD))
+        self.assertTrue(engine.tiktok_watermarked({'format_id': 'download_addr', 'format_note': 'Download video'}))
+        self.assertTrue(engine.tiktok_watermarked({'format_id': 'x', 'format_note': 'Download video, watermarked'}))
+        self.assertFalse(engine.tiktok_watermarked(_tt('play')))
+        self.assertFalse(engine.tiktok_watermarked(_tt('h264_720p_2-0')))
+
+    def test_a_clean_file_is_picked_and_h264_wins_at_720p(self):
+        self.assertEqual(tt_pick(TT_NORMAL), 'h264_720p_2-0')
+
+    def test_a_low_h264_rung_loses_to_a_taller_hevc_one_and_never_to_the_watermark(self):
+        self.assertEqual(tt_pick(TT_LOW_H264), 'bytevc1_1080p_3-0')
+
+    def test_the_old_format_string_delivered_the_watermark_when_it_was_the_only_video(self):
+        # Root cause: unlabelled clean files fail "format_note!*=watermark", and the trailing /b takes anything.
+        self.assertEqual(tt_pick([TT_AUDIO, TT_DOWNLOAD], self.OLD_SELECTOR), 'download')
+
+    def test_only_a_watermarked_video_is_an_error_not_a_silent_download(self):
+        with self.assertRaises(Exception) as caught:
+            tt_pick([TT_AUDIO, TT_DOWNLOAD])
+        self.assertIn('only with the TikTok watermark', str(caught.exception))
+        with self.assertRaises(Exception):
+            tt_pick([TT_DOWNLOAD])
+
+    def test_unplayable_and_video_only_files_are_never_chosen(self):
+        formats = [TT_DOWNLOAD, _tt('bytevc2_1080p-0', 1080, 'bytevc2', note='UNPLAYABLE'),
+                   _tt('hvc1_only-0', 1080, 'h265', acodec='none'), _tt('h264_540p-0', 576)]
+        self.assertEqual(tt_pick(formats), 'h264_540p-0')
+        with self.assertRaises(Exception):
+            tt_pick([TT_DOWNLOAD, _tt('bytevc2_1080p-0', 1080, 'bytevc2', note='UNPLAYABLE')])
+
+    def test_the_app_api_copy_without_the_flag_is_not_the_one_we_take_when_a_play_file_exists(self):
+        formats = [_tt('download_addr', 576, note='Download video, watermarked'), _tt('play_addr', 720, note='Direct video')]
+        self.assertEqual(tt_pick(formats), 'play_addr')
+
+    def test_a_slideshow_with_only_its_music_still_works(self):
+        self.assertEqual(tt_pick([TT_AUDIO]), 'audio')
+
+    def test_a_slideshow_whose_music_sits_next_to_a_watermarked_copy_is_still_refused_as_video(self):
+        with self.assertRaises(Exception):
+            tt_pick([TT_AUDIO, TT_DOWNLOAD])
+
+    def test_tiktok_uses_the_selector_in_both_the_lookup_and_the_server_download(self):
+        item = {'url': 'https://www.tiktok.com/@a/video/1', 'platform': 'tiktok', 'title': '', 'error': '', 'percent': 0, 'files': []}
+        opts = engine._options('720', '/tmp', item, [], engine._Log(item))
+        self.assertIs(opts['format'], engine.tiktok_format_selector)
+        audio = engine._options('audio', '/tmp', item, [], engine._Log(item))
+        self.assertEqual(audio['format'], 'ba/b')
+
+    def test_pump_logs_a_hit_event_without_raising(self):
+        import io, contextlib
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            web._pump(io.BytesIO(b'abc'), io.BytesIO(), 3, kind='tunnel', job='j', n=0, i=0, visitor='v')
+        line = [l for l in buf.getvalue().splitlines() if l.startswith('evt ')][-1]
+        event = json.loads(line[4:])
+        self.assertEqual((event['e'], event['via'], event['bytes'], event['complete']), ('hit', 'tunnel', 3, True))
+
+    def test_the_watermark_error_is_plain_for_the_visitor_and_moves_to_the_proxy(self):
+        text = engine.friendly('ERROR: ' + engine.TIKTOK_WATERMARK_MESSAGE)
+        self.assertEqual(text, engine.TIKTOK_WATERMARK_MESSAGE)
+        self.assertIn('watermark', text)
+        self.assertTrue(web._blocked(text))
+        self.assertTrue(extract.watermark_only(RuntimeError(engine.TIKTOK_WATERMARK_MESSAGE)))
+        self.assertFalse(extract.watermark_only(RuntimeError('Video not available')))
+
+    def test_lookup_refuses_a_watermarked_pick_and_does_not_fall_back_to_the_smallest_file(self):
+        info = {'id': '1', 'title': 't', 'extractor': 'TikTok', 'ext': 'mp4', 'webpage_url': 'https://www.tiktok.com/@a/video/1',
+                'formats': [dict(TT_AUDIO), dict(TT_DOWNLOAD)]}
+
+        import yt_dlp
+        RealYDL = yt_dlp.YoutubeDL
+
+        class FakeYDL:
+            def __init__(self, opts): self.opts = opts
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+            def extract_info(self, url, download=False, process=True): return dict(info)
+            def process_ie_result(self, raw, download=False):
+                with RealYDL({'format': self.opts['format'], 'quiet': True}) as real:
+                    return real.process_video_result(raw, download=False)
+        saved = yt_dlp.YoutubeDL
+        yt_dlp.YoutubeDL = FakeYDL
+        try:
+            with self.assertRaises(Exception) as caught:
+                extract.video_choice('https://www.tiktok.com/@a/video/1', '720')
+        finally:
+            yt_dlp.YoutubeDL = saved
+        self.assertIn('TikTok watermark', str(caught.exception))
 
 
 if __name__ == '__main__':

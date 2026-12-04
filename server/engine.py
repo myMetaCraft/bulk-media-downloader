@@ -397,6 +397,84 @@ def ytdlp_url(url):
     return url
 
 
+# ------------------------------------------------------------------ TikTok: never the watermarked copy
+TIKTOK_WATERMARK_MESSAGE = ('This TikTok video came back only with the TikTok watermark, so it was not saved. '
+                            'Please try again in a minute.')
+
+
+def tiktok_watermarked(fmt):
+    """True for the copy TikTok stamps with its logo and @name. yt-dlp calls it `download` (web page) or
+    `download_addr` (app API) and labels it "watermarked". The clean copy is the player's own `play` file,
+    which yt-dlp lists as `play` or as h264_*/bytevc1_* rungs with no label at all, so a missing label never
+    means "watermarked" and a missing label never proves a file is clean either: only the allow-list below does."""
+    note = str(fmt.get('format_note') or '').lower()
+    ident = str(fmt.get('format_id') or '').lower()
+    return 'watermark' in note or ident == 'download' or ident.startswith('download_addr')
+
+
+def _tiktok_height(fmt):
+    """The picture size as people name it (540p, 720p, 1080p): the short side, since most TikToks are portrait."""
+    try:
+        height, width = int(fmt.get('height') or 0), int(fmt.get('width') or 0)
+    except (TypeError, ValueError):
+        return 0
+    return min(height, width) if height and width else (height or width)
+
+
+def tiktok_clean_formats(formats):
+    """Playable video files (https, with sound) that are not the watermarked copy and not an unplayable codec."""
+    clean = []
+    for fmt in formats or []:
+        if not fmt.get('url') or tiktok_watermarked(fmt):
+            continue
+        if str(fmt.get('vcodec') or '') in ('none', 'bytevc2') or str(fmt.get('acodec') or '') == 'none':
+            continue
+        if 'unplayable' in str(fmt.get('format_note') or '').lower():
+            continue
+        if not str(fmt.get('protocol') or 'https').startswith('http') or 'm3u8' in str(fmt.get('protocol') or ''):
+            continue
+        clean.append(fmt)
+    return clean
+
+
+def tiktok_best_clean(formats):
+    """The clean file to save. h264 plays everywhere (HEVC does not on many Windows and Firefox setups), so an h264
+    copy wins when it is at least 720p tall (or as tall as anything on offer); a lower h264 rung loses to a taller one."""
+    clean = tiktok_clean_formats(formats)
+    if not clean:
+        return None
+
+    def rank(fmt):
+        return (_tiktok_height(fmt), float(fmt.get('tbr') or 0), float(fmt.get('filesize') or 0))
+
+    def is_h264(fmt):
+        return str(fmt.get('vcodec') or '').lower().startswith(('h264', 'avc'))
+
+    tallest = max(_tiktok_height(f) for f in clean)
+    h264 = [f for f in clean if is_h264(f) and _tiktok_height(f) >= min(720, tallest)]
+    return max(h264 or clean, key=rank)
+
+
+def tiktok_format_selector(ctx):
+    """yt-dlp format selector for TikTok. Yields exactly one clean video file, never the watermarked one.
+
+    Raises (instead of falling back to "best") when TikTok listed video files but every one of them has the
+    watermark. A post with no video at all (a photo slideshow: only the music track) keeps working as before.
+    """
+    from yt_dlp.utils import ExtractorError
+    formats = list(ctx.get('formats') or [])
+    best = tiktok_best_clean(formats)
+    if best:
+        yield best
+        return
+    if any(str(f.get('vcodec') or 'none') not in ('none',) and f.get('url') for f in formats):
+        raise ExtractorError(TIKTOK_WATERMARK_MESSAGE, expected=True)
+    # Nothing but sound (a slideshow's music) or nothing at all: the old behaviour, the best that is not marked.
+    rest = [f for f in formats if f.get('url') and not tiktok_watermarked(f)]
+    if rest:
+        yield rest[-1]
+
+
 def _options(quality, folder, item, done_files, log, overrides=None):
     def progress(d):
         if d.get('status') == 'downloading':
@@ -467,8 +545,10 @@ def _options(quality, folder, item, done_files, log, overrides=None):
             opts['format'] = 'best[ext=mp4][protocol=https]/best[protocol=https]/best'
             opts['format_sort'] = ['proto:https', 'ext:mp4', 'res']
         elif platform == 'tiktok':
-            # The mobile app API is yt-dlp's default. Prefer the copy without a watermark.
-            opts['format'] = 'b[format_note!*=watermark][ext=mp4]/b[format_note!*=watermark]/b[ext=mp4]/b'
+            # Only ever the copy without the TikTok watermark. A format string such as
+            # b[format_note!*=watermark] cannot promise that: the clean files carry no label, and a trailing
+            # "/b" quietly hands over the watermarked one when nothing else matches. This selector never does.
+            opts['format'] = tiktok_format_selector
             opts['format_sort'] = ['proto:https', 'ext:mp4']
         elif height:
             # A hard cap: "up to 720p" must not fall through to a taller format.

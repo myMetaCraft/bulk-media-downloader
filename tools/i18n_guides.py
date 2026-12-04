@@ -221,27 +221,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                         ('Pegue hasta 33 enlaces', 'Puede mezclar redes en un mismo lote.'),
                                         ('Descargue un ZIP', 'Pulse Descargar en el recuadro de arriba.')],
                               'sections': [['Redes de vídeo y foto',
-                                            '<ul><li><a href="/youtube-downloader/">YouTube</a> — vídeos y Shorts '
-                                            'públicos en MP4, o MP3. Un enlace de lista de reproducción guarda ese '
-                                            'vídeo, no toda la lista. Se omiten los vídeos con restricción de edad '
-                                            'que piden iniciar sesión.</li><li><a '
-                                            'href="/instagram-downloader/">Instagram</a> — Reels, vídeos, fotos y '
-                                            'diapositivas de carrusel públicos. No Stories, Highlights ni cuentas '
-                                            'privadas.</li><li><a href="/tiktok-downloader/">TikTok</a> — vídeos '
-                                            'públicos, casi siempre sin marca de agua cuando TikTok sirve ese '
-                                            'archivo, y pases de fotos. No Stories.</li><li><a '
-                                            'href="/facebook-downloader/">Facebook</a> — vídeos públicos (un solo '
-                                            'archivo, HD si existe) y fotos públicas.</li><li><a '
-                                            'href="/twitter-downloader/">X (Twitter)</a> — vídeos e imágenes '
-                                            'públicos.</li><li><a href="/pinterest-downloader/">Pinterest</a> — '
-                                            'pines públicos: imagen, diapositivas de carrusel o vídeo.</li><li><a '
-                                            'href="/reddit-downloader/">Reddit</a> — vídeos, imágenes y galerías '
-                                            'públicos, sin iniciar sesión en Reddit.</li><li><a '
-                                            'href="/vimeo-downloader/">Vimeo</a> — vídeos públicos en MP4 o MP3. '
-                                            'Se omiten los vídeos de Vimeo que exigen inicio de sesión.</li><li><a '
-                                            'href="/dailymotion-downloader/">Dailymotion</a> — vídeos públicos. '
-                                            'Sin iniciar sesión en Dailymotion, el archivo público suele ser solo '
-                                            '288p.</li></ul>'],
+                                            '<ul><li><a href="/youtube-downloader/">YouTube</a> — vídeos y Shorts públicos en MP4, o MP3. Un enlace de lista de reproducción guarda ese vídeo, no toda la lista. Se omiten los vídeos con restricción de edad que piden iniciar sesión.</li><li><a href="/instagram-downloader/">Instagram</a> — Reels, vídeos, fotos y diapositivas de carrusel públicos. No Stories, Highlights ni cuentas privadas.</li><li><a href="/tiktok-downloader/">TikTok</a> — vídeos públicos sin la marca de agua de TikTok, y pases de fotos. No Stories.</li><li><a href="/facebook-downloader/">Facebook</a> — vídeos públicos (un solo archivo, HD si existe) y fotos públicas.</li><li><a href="/twitter-downloader/">X (Twitter)</a> — vídeos e imágenes públicos.</li><li><a href="/pinterest-downloader/">Pinterest</a> — pines públicos: imagen, diapositivas de carrusel o vídeo.</li><li><a href="/reddit-downloader/">Reddit</a> — vídeos, imágenes y galerías públicos, sin iniciar sesión en Reddit.</li><li><a href="/vimeo-downloader/">Vimeo</a> — vídeos públicos en MP4 o MP3. Se omiten los vídeos de Vimeo que exigen inicio de sesión.</li><li><a href="/dailymotion-downloader/">Dailymotion</a> — vídeos públicos. Sin iniciar sesión en Dailymotion, el archivo público suele ser solo 288p.</li></ul>'],
                                            ['Bibliotecas de imágenes',
                                             '<ul><li><a href="/wikimedia-downloader/">Wikimedia</a> — el archivo '
                                             'actual de una página de archivo pública de Commons o Wikipedia, no '
@@ -526,27 +506,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                         ('Cole até 33 links', 'Você pode misturar redes num mesmo lote.'),
                                         ('Baixe um ZIP', 'Toque em Baixar na caixa acima.')],
                               'sections': [['Redes de vídeo e foto',
-                                            '<ul><li><a href="/youtube-downloader/">YouTube</a> — vídeos e Shorts '
-                                            'públicos em MP4, ou MP3. Um link de playlist salva aquele vídeo, não '
-                                            'a playlist inteira. Vídeos com restrição de idade que pedem login são '
-                                            'pulados.</li><li><a href="/instagram-downloader/">Instagram</a> — '
-                                            'Reels, vídeos, fotos e slides de carrossel públicos. Sem Stories, '
-                                            'Highlights ou contas privadas.</li><li><a '
-                                            'href="/tiktok-downloader/">TikTok</a> — vídeos públicos, em geral sem '
-                                            'marca d’água quando o TikTok serve esse arquivo, e sequências de '
-                                            'fotos. Sem Stories.</li><li><a '
-                                            'href="/facebook-downloader/">Facebook</a> — vídeos públicos (um '
-                                            'arquivo, HD quando existe) e fotos públicas.</li><li><a '
-                                            'href="/twitter-downloader/">X (Twitter)</a> — vídeos e imagens '
-                                            'públicos.</li><li><a href="/pinterest-downloader/">Pinterest</a> — '
-                                            'pins públicos: imagem, slides de carrossel ou vídeo.</li><li><a '
-                                            'href="/reddit-downloader/">Reddit</a> — vídeos, imagens e galerias '
-                                            'públicos, sem login no Reddit.</li><li><a '
-                                            'href="/vimeo-downloader/">Vimeo</a> — vídeos públicos em MP4 ou MP3. '
-                                            'Vídeos do Vimeo que exigem login são pulados.</li><li><a '
-                                            'href="/dailymotion-downloader/">Dailymotion</a> — vídeos públicos. '
-                                            'Sem login no Dailymotion, o arquivo público costuma ser só '
-                                            '288p.</li></ul>'],
+                                            '<ul><li><a href="/youtube-downloader/">YouTube</a> — vídeos e Shorts públicos em MP4, ou MP3. Um link de playlist salva aquele vídeo, não a playlist inteira. Vídeos com restrição de idade que pedem login são pulados.</li><li><a href="/instagram-downloader/">Instagram</a> — Reels, vídeos, fotos e slides de carrossel públicos. Sem Stories, Highlights ou contas privadas.</li><li><a href="/tiktok-downloader/">TikTok</a> — vídeos públicos sem a marca d’água do TikTok, e sequências de fotos. Sem Stories.</li><li><a href="/facebook-downloader/">Facebook</a> — vídeos públicos (um arquivo, HD quando existe) e fotos públicas.</li><li><a href="/twitter-downloader/">X (Twitter)</a> — vídeos e imagens públicos.</li><li><a href="/pinterest-downloader/">Pinterest</a> — pins públicos: imagem, slides de carrossel ou vídeo.</li><li><a href="/reddit-downloader/">Reddit</a> — vídeos, imagens e galerias públicos, sem login no Reddit.</li><li><a href="/vimeo-downloader/">Vimeo</a> — vídeos públicos em MP4 ou MP3. Vídeos do Vimeo que exigem login são pulados.</li><li><a href="/dailymotion-downloader/">Dailymotion</a> — vídeos públicos. Sem login no Dailymotion, o arquivo público costuma ser só 288p.</li></ul>'],
                                            ['Bibliotecas de imagens',
                                             '<ul><li><a href="/wikimedia-downloader/">Wikimedia</a> — o arquivo '
                                             'atual de uma página de arquivo pública do Commons ou da Wikipedia, '
@@ -861,28 +821,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                          'Vous pouvez mélanger les réseaux dans un même lot.'),
                                         ('Téléchargez un ZIP', 'Appuyez sur Télécharger dans le cadre ci-dessus.')],
                               'sections': [['Réseaux vidéo et photo',
-                                            '<ul><li><a href="/youtube-downloader/">YouTube</a> — vidéos et Shorts '
-                                            'publics en MP4, ou en MP3. Un lien de playlist enregistre cette '
-                                            'vidéo, pas toute la liste. Les vidéos à restriction d’âge qui exigent '
-                                            'une connexion sont ignorées.</li><li><a '
-                                            'href="/instagram-downloader/">Instagram</a> — Reels, vidéos, photos '
-                                            'et diapositives de carrousel publics. Pas de Stories, de Highlights '
-                                            'ni de comptes privés.</li><li><a '
-                                            'href="/tiktok-downloader/">TikTok</a> — vidéos publiques, en général '
-                                            'sans filigrane lorsque TikTok sert ce fichier, et diaporamas photo. '
-                                            'Pas de Stories.</li><li><a href="/facebook-downloader/">Facebook</a> '
-                                            '— vidéos publiques (un seul fichier, HD s’il existe) et photos '
-                                            'publiques.</li><li><a href="/twitter-downloader/">X (Twitter)</a> — '
-                                            'vidéos et images publiques.</li><li><a '
-                                            'href="/pinterest-downloader/">Pinterest</a> — épingles publiques : '
-                                            'image, diapositives de carrousel ou vidéo.</li><li><a '
-                                            'href="/reddit-downloader/">Reddit</a> — vidéos, images et galeries '
-                                            'publiques, sans connexion Reddit.</li><li><a '
-                                            'href="/vimeo-downloader/">Vimeo</a> — vidéos publiques en MP4 ou MP3. '
-                                            'Les vidéos Vimeo qui exigent une connexion sont ignorées.</li><li><a '
-                                            'href="/dailymotion-downloader/">Dailymotion</a> — vidéos publiques. '
-                                            'Sans connexion Dailymotion, le fichier public est souvent seulement '
-                                            'en 288p.</li></ul>'],
+                                            '<ul><li><a href="/youtube-downloader/">YouTube</a> — vidéos et Shorts publics en MP4, ou en MP3. Un lien de playlist enregistre cette vidéo, pas toute la liste. Les vidéos à restriction d’âge qui exigent une connexion sont ignorées.</li><li><a href="/instagram-downloader/">Instagram</a> — Reels, vidéos, photos et diapositives de carrousel publics. Pas de Stories, de Highlights ni de comptes privés.</li><li><a href="/tiktok-downloader/">TikTok</a> — vidéos publiques sans le filigrane TikTok, et diaporamas photo. Pas de Stories.</li><li><a href="/facebook-downloader/">Facebook</a> — vidéos publiques (un seul fichier, HD s’il existe) et photos publiques.</li><li><a href="/twitter-downloader/">X (Twitter)</a> — vidéos et images publiques.</li><li><a href="/pinterest-downloader/">Pinterest</a> — épingles publiques : image, diapositives de carrousel ou vidéo.</li><li><a href="/reddit-downloader/">Reddit</a> — vidéos, images et galeries publiques, sans connexion Reddit.</li><li><a href="/vimeo-downloader/">Vimeo</a> — vidéos publiques en MP4 ou MP3. Les vidéos Vimeo qui exigent une connexion sont ignorées.</li><li><a href="/dailymotion-downloader/">Dailymotion</a> — vidéos publiques. Sans connexion Dailymotion, le fichier public est souvent seulement en 288p.</li></ul>'],
                                            ['Bibliothèques d’images',
                                             '<ul><li><a href="/wikimedia-downloader/">Wikimedia</a> — le fichier '
                                             'actuel d’une page de fichier publique de Commons ou de Wikipédia, pas '
@@ -1199,29 +1138,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                         ('Bis zu 33 Links einfügen', 'Sie können Netze in einem Auftrag mischen.'),
                                         ('Eine ZIP herunterladen', 'Tippen Sie oben im Feld auf Herunterladen.')],
                               'sections': [['Video- und Foto-Netze',
-                                            '<ul><li><a href="/youtube-downloader/">YouTube</a> — öffentliche '
-                                            'Videos und Shorts als MP4 oder MP3. Ein Playlist-Link speichert '
-                                            'dieses eine Video, nicht die ganze Liste. Altersbeschränkte Videos, '
-                                            'die eine Anmeldung verlangen, werden übersprungen.</li><li><a '
-                                            'href="/instagram-downloader/">Instagram</a> — öffentliche Reels, '
-                                            'Videobeiträge, Fotos und Karussell-Folien. Keine Stories, Highlights '
-                                            'oder privaten Konten.</li><li><a '
-                                            'href="/tiktok-downloader/">TikTok</a> — öffentliche Videos, meist '
-                                            'ohne Wasserzeichen, wenn TikTok diese Datei ausliefert, und '
-                                            'Foto-Diashows. Keine Stories.</li><li><a '
-                                            'href="/facebook-downloader/">Facebook</a> — öffentliche Videos (eine '
-                                            'Datei, HD wenn vorhanden) und öffentliche Fotos.</li><li><a '
-                                            'href="/twitter-downloader/">X (Twitter)</a> — öffentliche Videos und '
-                                            'Bilder.</li><li><a href="/pinterest-downloader/">Pinterest</a> — '
-                                            'öffentliche Pins: Bild, Karussell-Folien oder Video.</li><li><a '
-                                            'href="/reddit-downloader/">Reddit</a> — öffentliche Videos, Bilder '
-                                            'und Galerien, ohne Reddit-Anmeldung.</li><li><a '
-                                            'href="/vimeo-downloader/">Vimeo</a> — öffentliche Videos als MP4 oder '
-                                            'MP3. Nur nach Anmeldung sichtbare Vimeo-Videos werden '
-                                            'übersprungen.</li><li><a '
-                                            'href="/dailymotion-downloader/">Dailymotion</a> — öffentliche Videos. '
-                                            'Ohne Dailymotion-Anmeldung ist die öffentliche Datei oft nur '
-                                            '288p.</li></ul>'],
+                                            '<ul><li><a href="/youtube-downloader/">YouTube</a> — öffentliche Videos und Shorts als MP4 oder MP3. Ein Playlist-Link speichert dieses eine Video, nicht die ganze Liste. Altersbeschränkte Videos, die eine Anmeldung verlangen, werden übersprungen.</li><li><a href="/instagram-downloader/">Instagram</a> — öffentliche Reels, Videobeiträge, Fotos und Karussell-Folien. Keine Stories, Highlights oder privaten Konten.</li><li><a href="/tiktok-downloader/">TikTok</a> — öffentliche Videos ohne das TikTok-Wasserzeichen, und Foto-Diashows. Keine Stories.</li><li><a href="/facebook-downloader/">Facebook</a> — öffentliche Videos (eine Datei, HD wenn vorhanden) und öffentliche Fotos.</li><li><a href="/twitter-downloader/">X (Twitter)</a> — öffentliche Videos und Bilder.</li><li><a href="/pinterest-downloader/">Pinterest</a> — öffentliche Pins: Bild, Karussell-Folien oder Video.</li><li><a href="/reddit-downloader/">Reddit</a> — öffentliche Videos, Bilder und Galerien, ohne Reddit-Anmeldung.</li><li><a href="/vimeo-downloader/">Vimeo</a> — öffentliche Videos als MP4 oder MP3. Nur nach Anmeldung sichtbare Vimeo-Videos werden übersprungen.</li><li><a href="/dailymotion-downloader/">Dailymotion</a> — öffentliche Videos. Ohne Dailymotion-Anmeldung ist die öffentliche Datei oft nur 288p.</li></ul>'],
                                            ['Bildarchive',
                                             '<ul><li><a href="/wikimedia-downloader/">Wikimedia</a> — die aktuelle '
                                             'öffentliche Datei einer Commons- oder Wikipedia-Dateiseite, keine '
@@ -1513,27 +1430,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                         ('Incolla fino a 33 link', 'Puoi mescolare le reti in un solo lotto.'),
                                         ('Scarica uno ZIP', 'Tocca Scarica nel riquadro qui sopra.')],
                               'sections': [['Reti di video e foto',
-                                            '<ul><li><a href="/youtube-downloader/">YouTube</a> — video e Shorts '
-                                            'pubblici in MP4, o MP3. Un link a una playlist salva quel video, non '
-                                            'l’intera lista. I video con limite di età che richiedono l’accesso '
-                                            'vengono saltati.</li><li><a '
-                                            'href="/instagram-downloader/">Instagram</a> — Reel, post video, foto '
-                                            'e diapositive di carosello pubblici. Non Stories, Highlights o '
-                                            'account privati.</li><li><a href="/tiktok-downloader/">TikTok</a> — '
-                                            'video pubblici, in genere senza filigrana quando TikTok fornisce quel '
-                                            'file, e sequenze di foto. Non Stories.</li><li><a '
-                                            'href="/facebook-downloader/">Facebook</a> — video pubblici (un solo '
-                                            'file, HD se esiste) e foto pubbliche.</li><li><a '
-                                            'href="/twitter-downloader/">X (Twitter)</a> — video e immagini '
-                                            'pubblici.</li><li><a href="/pinterest-downloader/">Pinterest</a> — '
-                                            'pin pubblici: immagine, diapositive di carosello o video.</li><li><a '
-                                            'href="/reddit-downloader/">Reddit</a> — video, immagini e gallerie '
-                                            'pubblici, senza accesso a Reddit.</li><li><a '
-                                            'href="/vimeo-downloader/">Vimeo</a> — video pubblici in MP4 o MP3. I '
-                                            'video Vimeo che richiedono l’accesso vengono saltati.</li><li><a '
-                                            'href="/dailymotion-downloader/">Dailymotion</a> — video pubblici. '
-                                            'Senza accesso a Dailymotion il file pubblico è spesso solo a '
-                                            '288p.</li></ul>'],
+                                            '<ul><li><a href="/youtube-downloader/">YouTube</a> — video e Shorts pubblici in MP4, o MP3. Un link a una playlist salva quel video, non l’intera lista. I video con limite di età che richiedono l’accesso vengono saltati.</li><li><a href="/instagram-downloader/">Instagram</a> — Reel, post video, foto e diapositive di carosello pubblici. Non Stories, Highlights o account privati.</li><li><a href="/tiktok-downloader/">TikTok</a> — video pubblici senza la filigrana di TikTok, e sequenze di foto. Non Stories.</li><li><a href="/facebook-downloader/">Facebook</a> — video pubblici (un solo file, HD se esiste) e foto pubbliche.</li><li><a href="/twitter-downloader/">X (Twitter)</a> — video e immagini pubblici.</li><li><a href="/pinterest-downloader/">Pinterest</a> — pin pubblici: immagine, diapositive di carosello o video.</li><li><a href="/reddit-downloader/">Reddit</a> — video, immagini e gallerie pubblici, senza accesso a Reddit.</li><li><a href="/vimeo-downloader/">Vimeo</a> — video pubblici in MP4 o MP3. I video Vimeo che richiedono l’accesso vengono saltati.</li><li><a href="/dailymotion-downloader/">Dailymotion</a> — video pubblici. Senza accesso a Dailymotion il file pubblico è spesso solo a 288p.</li></ul>'],
                                            ['Archivi di immagini',
                                             '<ul><li><a href="/wikimedia-downloader/">Wikimedia</a> — il file '
                                             'attuale di una pagina file pubblica di Commons o Wikipedia, non le '
@@ -1832,27 +1729,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                          'Anda dapat mencampur jaringan dalam satu batch.'),
                                         ('Unduh satu ZIP', 'Ketuk Unduh di kotak di atas.')],
                               'sections': [['Jaringan video dan foto',
-                                            '<ul><li><a href="/youtube-downloader/">YouTube</a> — video dan Shorts '
-                                            'publik sebagai MP4, atau MP3. Tautan playlist menyimpan video itu '
-                                            'saja, bukan seluruh daftar. Video yang dibatasi usia dan memerlukan '
-                                            'masuk dilewati.</li><li><a '
-                                            'href="/instagram-downloader/">Instagram</a> — Reel, postingan video, '
-                                            'foto, dan slide karusel publik. Bukan Stories, Highlights, atau akun '
-                                            'pribadi.</li><li><a href="/tiktok-downloader/">TikTok</a> — video '
-                                            'publik, biasanya tanpa tanda air ketika TikTok menyajikan berkas itu, '
-                                            'dan rangkaian foto. Bukan Stories.</li><li><a '
-                                            'href="/facebook-downloader/">Facebook</a> — video publik (satu '
-                                            'berkas, HD jika ada) dan foto publik.</li><li><a '
-                                            'href="/twitter-downloader/">X (Twitter)</a> — video dan gambar '
-                                            'publik.</li><li><a href="/pinterest-downloader/">Pinterest</a> — pin '
-                                            'publik: gambar, slide karusel, atau video.</li><li><a '
-                                            'href="/reddit-downloader/">Reddit</a> — video, gambar, dan galeri '
-                                            'publik, tanpa masuk ke Reddit.</li><li><a '
-                                            'href="/vimeo-downloader/">Vimeo</a> — video publik sebagai MP4 atau '
-                                            'MP3. Video Vimeo yang hanya bisa dibuka setelah masuk '
-                                            'dilewati.</li><li><a href="/dailymotion-downloader/">Dailymotion</a> '
-                                            '— video publik. Tanpa masuk ke Dailymotion, berkas publik sering '
-                                            'hanya 288p.</li></ul>'],
+                                            '<ul><li><a href="/youtube-downloader/">YouTube</a> — video dan Shorts publik sebagai MP4, atau MP3. Tautan playlist menyimpan video itu saja, bukan seluruh daftar. Video yang dibatasi usia dan memerlukan masuk dilewati.</li><li><a href="/instagram-downloader/">Instagram</a> — Reel, postingan video, foto, dan slide karusel publik. Bukan Stories, Highlights, atau akun pribadi.</li><li><a href="/tiktok-downloader/">TikTok</a> — video publik tanpa watermark TikTok, dan rangkaian foto. Bukan Stories.</li><li><a href="/facebook-downloader/">Facebook</a> — video publik (satu berkas, HD jika ada) dan foto publik.</li><li><a href="/twitter-downloader/">X (Twitter)</a> — video dan gambar publik.</li><li><a href="/pinterest-downloader/">Pinterest</a> — pin publik: gambar, slide karusel, atau video.</li><li><a href="/reddit-downloader/">Reddit</a> — video, gambar, dan galeri publik, tanpa masuk ke Reddit.</li><li><a href="/vimeo-downloader/">Vimeo</a> — video publik sebagai MP4 atau MP3. Video Vimeo yang hanya bisa dibuka setelah masuk dilewati.</li><li><a href="/dailymotion-downloader/">Dailymotion</a> — video publik. Tanpa masuk ke Dailymotion, berkas publik sering hanya 288p.</li></ul>'],
                                            ['Pustaka gambar',
                                             '<ul><li><a href="/wikimedia-downloader/">Wikimedia</a> — berkas '
                                             'terkini dari halaman berkas publik Commons atau Wikipedia, bukan '
@@ -2145,28 +2022,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                          'Ağları aynı partide karıştırabilirsiniz.'),
                                         ('Bir ZIP indirin', 'Yukarıdaki kutuda İndir’e dokunun.')],
                               'sections': [['Video ve fotoğraf ağları',
-                                            '<ul><li><a href="/youtube-downloader/">YouTube</a> — herkese açık '
-                                            'videolar ve Shorts, MP4 veya MP3 olarak. Bir oynatma listesi '
-                                            'bağlantısı o videoyu kaydeder, listenin tamamını değil. Giriş isteyen '
-                                            'yaş sınırlı videolar atlanır.</li><li><a '
-                                            'href="/instagram-downloader/">Instagram</a> — herkese açık Reel’ler, '
-                                            'video gönderileri, fotoğraflar ve karusel slaytları. Stories, '
-                                            'Highlights veya özel hesaplar yok.</li><li><a '
-                                            'href="/tiktok-downloader/">TikTok</a> — herkese açık videolar, TikTok '
-                                            'o dosyayı sunduğunda genellikle filigransız, ve fotoğraf gösterileri. '
-                                            'Stories yok.</li><li><a href="/facebook-downloader/">Facebook</a> — '
-                                            'herkese açık videolar (varsa HD, tek dosya) ve herkese açık '
-                                            'fotoğraflar.</li><li><a href="/twitter-downloader/">X (Twitter)</a> — '
-                                            'herkese açık videolar ve görseller.</li><li><a '
-                                            'href="/pinterest-downloader/">Pinterest</a> — herkese açık pinler: '
-                                            'resim, karusel slaytları veya video.</li><li><a '
-                                            'href="/reddit-downloader/">Reddit</a> — herkese açık videolar, '
-                                            'görseller ve galeriler, Reddit’e giriş olmadan.</li><li><a '
-                                            'href="/vimeo-downloader/">Vimeo</a> — herkese açık videolar, MP4 veya '
-                                            'MP3. Yalnızca girişle açılan Vimeo videoları atlanır.</li><li><a '
-                                            'href="/dailymotion-downloader/">Dailymotion</a> — herkese açık '
-                                            'videolar. Dailymotion’a giriş olmadan herkese açık dosya çoğu zaman '
-                                            'yalnızca 288p’dir.</li></ul>'],
+                                            '<ul><li><a href="/youtube-downloader/">YouTube</a> — herkese açık videolar ve Shorts, MP4 veya MP3 olarak. Bir oynatma listesi bağlantısı o videoyu kaydeder, listenin tamamını değil. Giriş isteyen yaş sınırlı videolar atlanır.</li><li><a href="/instagram-downloader/">Instagram</a> — herkese açık Reel’ler, video gönderileri, fotoğraflar ve karusel slaytları. Stories, Highlights veya özel hesaplar yok.</li><li><a href="/tiktok-downloader/">TikTok</a> — herkese açık videolar, TikTok filigranı olmadan, ve fotoğraf gösterileri. Stories yok.</li><li><a href="/facebook-downloader/">Facebook</a> — herkese açık videolar (varsa HD, tek dosya) ve herkese açık fotoğraflar.</li><li><a href="/twitter-downloader/">X (Twitter)</a> — herkese açık videolar ve görseller.</li><li><a href="/pinterest-downloader/">Pinterest</a> — herkese açık pinler: resim, karusel slaytları veya video.</li><li><a href="/reddit-downloader/">Reddit</a> — herkese açık videolar, görseller ve galeriler, Reddit’e giriş olmadan.</li><li><a href="/vimeo-downloader/">Vimeo</a> — herkese açık videolar, MP4 veya MP3. Yalnızca girişle açılan Vimeo videoları atlanır.</li><li><a href="/dailymotion-downloader/">Dailymotion</a> — herkese açık videolar. Dailymotion’a giriş olmadan herkese açık dosya çoğu zaman yalnızca 288p’dir.</li></ul>'],
                                            ['Görsel arşivleri',
                                             '<ul><li><a href="/wikimedia-downloader/">Wikimedia</a> — Commons veya '
                                             'Wikipedia dosya sayfasındaki güncel herkese açık dosya, eski sürümler '
@@ -2460,27 +2316,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                         ('Вставьте до 33 ссылок', 'Сети можно смешивать в одном пакете.'),
                                         ('Скачайте один ZIP', 'Нажмите «Скачать» в поле выше.')],
                               'sections': [['Сети видео и фото',
-                                            '<ul><li><a href="/youtube-downloader/">YouTube</a> — открытые видео и '
-                                            'Shorts в MP4 или MP3. Ссылка на видео в плейлисте сохраняет только '
-                                            'это видео, не весь список. Видео с возрастным ограничением, которые '
-                                            'требуют входа, пропускаются.</li><li><a '
-                                            'href="/instagram-downloader/">Instagram</a> — открытые Reels, '
-                                            'видеопосты, фото и слайды карусели. Не Stories, Highlights и не '
-                                            'закрытые аккаунты.</li><li><a href="/tiktok-downloader/">TikTok</a> — '
-                                            'открытые видео, обычно без водяного знака, если TikTok отдаёт такой '
-                                            'файл, и фотослайды. Не Stories.</li><li><a '
-                                            'href="/facebook-downloader/">Facebook</a> — открытые видео (один '
-                                            'файл, HD если есть) и открытые фото.</li><li><a '
-                                            'href="/twitter-downloader/">X (Twitter)</a> — открытые видео и '
-                                            'изображения.</li><li><a href="/pinterest-downloader/">Pinterest</a> — '
-                                            'открытые пины: картинка, слайды карусели или видео.</li><li><a '
-                                            'href="/reddit-downloader/">Reddit</a> — открытые видео, изображения и '
-                                            'галереи без входа в Reddit.</li><li><a '
-                                            'href="/vimeo-downloader/">Vimeo</a> — открытые видео в MP4 или MP3. '
-                                            'Видео Vimeo, доступные только после входа, пропускаются.</li><li><a '
-                                            'href="/dailymotion-downloader/">Dailymotion</a> — открытые видео. Без '
-                                            'входа в Dailymotion открытый файл часто бывает только '
-                                            '288p.</li></ul>'],
+                                            '<ul><li><a href="/youtube-downloader/">YouTube</a> — открытые видео и Shorts в MP4 или MP3. Ссылка на видео в плейлисте сохраняет только это видео, не весь список. Видео с возрастным ограничением, которые требуют входа, пропускаются.</li><li><a href="/instagram-downloader/">Instagram</a> — открытые Reels, видеопосты, фото и слайды карусели. Не Stories, Highlights и не закрытые аккаунты.</li><li><a href="/tiktok-downloader/">TikTok</a> — открытые видео без водяного знака TikTok, и фотослайды. Не Stories.</li><li><a href="/facebook-downloader/">Facebook</a> — открытые видео (один файл, HD если есть) и открытые фото.</li><li><a href="/twitter-downloader/">X (Twitter)</a> — открытые видео и изображения.</li><li><a href="/pinterest-downloader/">Pinterest</a> — открытые пины: картинка, слайды карусели или видео.</li><li><a href="/reddit-downloader/">Reddit</a> — открытые видео, изображения и галереи без входа в Reddit.</li><li><a href="/vimeo-downloader/">Vimeo</a> — открытые видео в MP4 или MP3. Видео Vimeo, доступные только после входа, пропускаются.</li><li><a href="/dailymotion-downloader/">Dailymotion</a> — открытые видео. Без входа в Dailymotion открытый файл часто бывает только 288p.</li></ul>'],
                                            ['Библиотеки изображений',
                                             '<ul><li><a href="/wikimedia-downloader/">Wikimedia</a> — текущий '
                                             'открытый файл со страницы файла Commons или Википедии, не старые '
@@ -2726,7 +2562,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                          'विभिन्न साइटों की लिंक एक सूची में आ सकती हैं, इस पेज पर 33 तक।'),
                                         ('एक ZIP सहेजें', 'ऑटो मिश्रित प्रकारों को सही फ़ाइल में रखता है।')],
                               'sections': [['वीडियो और मिश्रित नेटवर्क',
-                                            'YouTube: वीडियो और Shorts, MP4 या MP3; प्लेलिस्ट क्रॉल नहीं; आयु-सीमित वीडियो जिनके लिए लॉग इन चाहिए, छूटते हैं। TikTok: वीडियो अक्सर बिना वॉटरमार्क प्लेयर फ़ाइल के, और फ़ोटो स्लाइडशो; Stories नहीं। Vimeo: केवल खुले वीडियो, पासवर्ड नहीं। '],
+                                            'YouTube: वीडियो और Shorts, MP4 या MP3; प्लेलिस्ट क्रॉल नहीं; आयु-सीमित वीडियो जिनके लिए लॉग इन चाहिए, छूटते हैं। TikTok: वीडियो बिना TikTok वॉटरमार्क के, और फ़ोटो स्लाइडशो; Stories नहीं। Vimeo: केवल खुले वीडियो, पासवर्ड नहीं। '],
                                            ['फ़ोटो, कैरसेल और एल्बम',
                                             'Instagram: Reels, वीडियो, फ़ोटो, कैरसेल; Stories और हाइलाइट्स नहीं। '
                                             'Facebook: खुले वीडियो और फ़ोटो; एक वीडियो से एक सबसे अच्छी फ़ाइल; '
@@ -2968,7 +2804,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                          'trên trang này.'),
                                         ('Lưu một ZIP', 'Tự động giữ mỗi loại đúng tệp.')],
                               'sections': [['Video và mạng hỗn hợp',
-                                            'YouTube: video và Shorts, MP4 hoặc MP3; không quét danh sách phát; video giới hạn độ tuổi cần đăng nhập bị bỏ qua. TikTok: video thường từ tệp trình phát không thủy ấn, và trình chiếu ảnh; không gồm Stories. Vimeo: chỉ video mở, không mật khẩu. Dailymotion: video mở.'],
+                                            'YouTube: video và Shorts, MP4 hoặc MP3; không quét danh sách phát; video giới hạn độ tuổi cần đăng nhập bị bỏ qua. TikTok: video không thủy ấn TikTok, và trình chiếu ảnh; không gồm Stories. Vimeo: chỉ video mở, không mật khẩu. Dailymotion: video mở.'],
                                            ['Ảnh, carousel và album',
                                             'Instagram: Reels, video, ảnh, carousel; không gồm Stories và '
                                             'Highlights. Facebook: video và ảnh mở; một tệp tốt nhất mỗi video; '
@@ -3205,7 +3041,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                          'يمكن أن تشترك روابط مواقع مختلفة في قائمة واحدة، حتى 33 في هذه الصفحة.'),
                                         ('احفظ ZIP واحدًا', 'يبقي «تلقائي» كل نوع في الملف الصحيح.')],
                               'sections': [['فيديو وشبكات مختلطة',
-                                            'YouTube: فيديوهات وShorts، MP4 أو MP3؛ لا زحف إلى قوائم التشغيل؛ تُتخطى الفيديوهات مقيدة العمر التي تحتاج تسجيل دخول. TikTok: فيديو غالبًا من ملف مشغّل بلا علامة مائية، وعروض صور؛ بلا Stories. Vimeo: فيديوهات مفتوحة فقط، بلا كلمة مرور. '],
+                                            'YouTube: فيديوهات وShorts، MP4 أو MP3؛ لا زحف إلى قوائم التشغيل؛ تُتخطى الفيديوهات مقيدة العمر التي تحتاج تسجيل دخول. TikTok: فيديو بلا علامة TikTok المائية، وعروض صور؛ بلا Stories. Vimeo: فيديوهات مفتوحة فقط، بلا كلمة مرور. '],
                                            ['صور وcarousel وألبومات',
                                             'Instagram: Reels وفيديو وصور وcarousel؛ بلا Stories وHighlights. '
                                             'Facebook: فيديو وصور مفتوحة؛ ملف واحد أفضل لكل فيديو؛ غالبًا ما تُحجب '
@@ -3831,15 +3667,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                               'crumb': 'Ondersteunde sites',
                               'tool': True,
                               'sections': [['De twaalf netwerken',
-                                            'YouTube (video’s en Shorts, geen hele afspeellijst), Instagram '
-                                            '(Reels, video’s, foto’s, carrousels; geen Stories of Highlights), '
-                                            'TikTok (video’s en dia’s; vaak zonder watermerk als er een '
-                                            'afspeelbestand is), Facebook (één best videobestand, HD als het er '
-                                            'is), X (x.com en twitter.com), Pinterest (pins, geen heel bord), '
-                                            'Reddit (media, geen platte tekst), Vimeo (geen wachtwoord), '
-                                            'Dailymotion (zonder aanmelding vaak 288p), Imgur (een openbaar album '
-                                            'geeft een bestand per foto), Flickr (losse foto’s, geen fotostream) '
-                                            'en Wikimedia (alleen het huidige bestand).'],
+                                            'YouTube (video’s en Shorts, geen hele afspeellijst), Instagram (Reels, video’s, foto’s, carrousels; geen Stories of Highlights), TikTok (video’s en dia’s, zonder het TikTok-watermerk), Facebook (één best videobestand, HD als het er is), X (x.com en twitter.com), Pinterest (pins, geen heel bord), Reddit (media, geen platte tekst), Vimeo (geen wachtwoord), Dailymotion (zonder aanmelding vaak 288p), Imgur (een openbaar album geeft een bestand per foto), Flickr (losse foto’s, geen fotostream) en Wikimedia (alleen het huidige bestand).'],
                                            ['Wat voor alle sites geldt',
                                             'Alleen wat zonder aanmelding openbaar is. Collecties worden niet afgelopen, op een openbaar Imgur-album na. 33 links, 720p en ongeveer 10 minuten.'],
                                            ['Sites die we niet claimen',

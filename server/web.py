@@ -79,6 +79,8 @@ BLOCK_HINTS = (
     'certain audiences', "isn't available to everyone", 'not available to everyone',
     'blocked by', 'blocked in your country', 'not available in your country', 'geo-restricted',
     'geo restricted', 'ip address has been blocked', 'access denied',
+    # TikTok listed only the watermarked copy: another address (the cheap proxy) often gets the clean files.
+    'only with the tiktok watermark',
 )
 ACTIVE = ('queued', 'extracting', 'downloading')
 
@@ -1130,6 +1132,7 @@ def _publish(job):
 def _pump(src, out, size, **ctx):
     """Copy a file to the visitor and log how many bytes left this server and whether the copy finished."""
     sent, finished = 0, False
+    ctx['via'] = ctx.pop('kind', '')   # log_event's first argument is called kind; passing it twice raised TypeError after every pump
     try:
         while True:
             chunk = src.read(1 << 16)

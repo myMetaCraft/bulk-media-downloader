@@ -19,7 +19,7 @@ Download only content you created or have the right to save. The site does not l
 - Instagram: public Reels, video posts, single photos, and carousel slides.
   Copy: On Instagram, open the Reel or post, tap the paper plane or the three dots, then Copy link. A video becomes an MP4. A photo becomes a picture. A carousel becomes one file per slide. Private accounts and Stories are skipped.
 - TikTok: public videos as MP4, the sound as MP3, or a photo slideshow as pictures.
-  Copy: On TikTok, tap Share, then Copy link. Short vm.tiktok.com links work. The downloader asks TikTok for the file the player uses, which is often the copy without the logo. If TikTok only offers the logo version, that is the file you get.
+  Copy: On TikTok, tap Share, then Copy link. Short vm.tiktok.com links work. The downloader saves the clean file TikTok serves to its player, without the TikTok watermark, and never the copy marked with the logo. If only the marked copy is available, you get an error for that link instead.
 - Facebook: public videos as MP4 and public photo posts as pictures.
   Copy: On Facebook, open a public video or photo post, tap Share, then Copy link. A video that only appears after you log in cannot be saved. This page does not log in and does not download Stories.
 - X: public videos and images.

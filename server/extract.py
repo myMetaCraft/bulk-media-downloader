@@ -307,6 +307,11 @@ COOKIE_PAUSE_SECONDS = 1800
 _cookies_paused_until = 0.0
 
 
+def watermark_only(error):
+    """True when the lookup failed because TikTok offered only the watermarked copy (see engine.tiktok_format_selector)."""
+    return 'only with the tiktok watermark' in str(error or '').lower()
+
+
 def cookies_paused():
     return time.time() < _cookies_paused_until
 
@@ -472,7 +477,7 @@ def video_choice(url, quality, proxy=None, match_filter=None, cookies=None, clie
             if not clients and engine.youtube_retry_clients(item, error):
                 return video_choice(url, quality, proxy, match_filter, cookies, clients=engine.YOUTUBE_FALLBACK_CLIENTS)
             if (not format_override and 'requested format is not available' in str(error).lower()
-                    and item['platform'] not in ('youtube', 'facebook')):
+                    and item['platform'] not in ('youtube', 'facebook', 'tiktok')):
                 # Every format is taller than the cap (Imgur gives one 854x918 file, with no audio track).
                 # The smallest one comes closest to the cap, so it is served instead of an error.
                 print(f"format fallback: {url} quality={quality} -> smallest available", flush=True)
@@ -483,6 +488,9 @@ def video_choice(url, quality, proxy=None, match_filter=None, cookies=None, clie
         if refusals:
             raise RuntimeError(str(refusals[-1]))
         title = str(info.get('title') or item.get('title') or '')[:140]
+        if item['platform'] == 'tiktok' and quality != 'audio' and engine.tiktok_watermarked(info):
+            # Belt and braces: the selector never picks it, but a watermarked file must never leave this server.
+            raise RuntimeError(engine.TIKTOK_WATERMARK_MESSAGE)
         print(f"format choice: {url} platform={item['platform']} quality={quality} chosen={info.get('format_id')} "
               f"ext={info.get('ext')} protocol={info.get('protocol')} height={info.get('height')} "
               f"formats={len(info.get('formats') or [])}", flush=True)
@@ -863,7 +871,8 @@ def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
             needs_server = False
             medias = []
             # One short anonymous retry for Instagram's bare 400 before the account is used.
-            if attempt or not bad_request(error):
+            # TikTok sometimes lists only the watermarked copy for one request; the next lookup usually has the clean files.
+            if attempt or not (bad_request(error) or watermark_only(error)):
                 break
             time.sleep(RETRY_400_SECONDS)
     # Anonymous first. Cookies are used only when that pass is gated or answered 400,
