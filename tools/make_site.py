@@ -1190,7 +1190,7 @@ page('/', 'Bulk Video Downloader: Download Multiple Videos at Once',
 <div class="platforms">
 {plat('YouTube', 'Videos and Shorts as MP4, up to 720p, or MP3.', ['Video'], '/youtube-downloader/')}
 {plat('Instagram', 'Reels, video posts, single photos and carousel slides.', ['Video', 'Photo'], '/instagram-downloader/')}
-{plat('TikTok', 'Videos, usually without the watermark, and photo slideshows.', ['Video', 'Photo'], '/tiktok-downloader/')}
+{plat('TikTok', 'Videos without the TikTok watermark, and photo slideshows.', ['Video', 'Photo'], '/tiktok-downloader/')}
 {plat('Facebook', 'Public videos, Reels, and photo posts.', ['Video', 'Photo'], '/facebook-downloader/')}
 {plat('X', 'Videos and images on public posts.', ['Video', 'Photo'], '/twitter-downloader/')}
 {plat('Pinterest', 'Pins with a picture, a carousel, or a video.', ['Video', 'Photo'], '/pinterest-downloader/')}
@@ -1275,9 +1275,9 @@ platform_page('/instagram-photo-downloader/', 'Instagram photos',
 
 platform_page('/tiktok-downloader/', 'TikTok',
               'TikTok Downloader Without Watermark: Many Videos at Once',
-              'Download TikTok videos without the watermark when TikTok serves that file. Paste up to 33 links and save MP4 or a photo slideshow in one ZIP.',
+              'Download TikTok videos without the watermark. Paste up to 33 links and save MP4 or a photo slideshow in one ZIP.',
               'TikTok downloader <span class="m">without a watermark</span>',
-              'Paste TikTok links and save each public video as MP4. The extractor asks TikTok for the player file, which is usually the copy without the watermark.',
+              'Paste TikTok links and save each public video as MP4 without the TikTok watermark. No logo, no @username on top of the picture.',
               'In TikTok, tap Share on a video, then Copy link. Short links like vm.tiktok.com work too.',
               """<h2>What you get</h2>
 <p>Each TikTok is saved as an MP4 file named after the creator and the caption, up to 720p on the website. Choose Audio (MP3) if you only need the sound. A link that fails is listed in the ZIP and the rest of the batch goes on.</p>
@@ -1443,12 +1443,12 @@ landing('/tiktok-downloader/', 'TikTok downloader',
 <h2>Save TikTok, many links at once</h2>
 <p>A typical TikTok downloader takes one address and hands you one file. Here the list is the job. You can save TikTok videos in a batch of up to 33 and take them home as one ZIP. Nothing to install. A deleted video, a private video, or a video TikTok refuses to a server is marked on its row. The rest of the list continues. From one address you can start about 120 links per hour, and one batch can be about 1 GB.</p>
 <p>When TikTok sends a creator name and a caption, the file name uses those, so a batch of ten videos is not ten files all called video.mp4. If you chose MP3, the ZIP contains audio. Slideshow photos stay images. Nothing is posted back to TikTok.</p>
-<h2>Without a watermark, when TikTok serves that file</h2>
-<p>Inside the app, the video is drawn with a logo. The file the player streams is often an MP4 without that logo. This downloader asks TikTok for that player file and prefers the copy that is not labelled as a watermark. It does not paint over a logo, and it is not a watermark remover. If TikTok only returns the version with the logo, that is the file you get. The <a href="/tiktok-downloader-no-watermark/">TikTok downloader without watermark</a> explains that request. It uses this same box.</p>
+<h2>Without the TikTok watermark, every time</h2>
+<p>Inside the app, a video is drawn with the TikTok logo and the creator's @username. The file TikTok's own player streams has neither. This downloader saves that clean file, and it never saves the copy TikTok marks with its logo. If TikTok ever offers only the marked copy for a post, that row shows an error and nothing is saved, so a watermarked file never ends up in your ZIP. Nothing is painted over, cropped or edited. Text or a logo the creator put into the video themselves stays, because it is part of the video. The <a href="/tiktok-downloader-no-watermark/">TikTok downloader without watermark</a> explains the same thing. It uses this same box.</p>
 <h2>On a phone and on a computer</h2>
 <p>On a phone, copy the link in the TikTok app, then open this page in Chrome, Safari, Firefox, or Edge and paste. On a computer, copy the address from tiktok.com. The ZIP saves through the browser. After you unzip, each video is an ordinary MP4 you can play offline, within the limits above.</p>
 <h2>What this TikTok downloader does not do</h2>
-<p>It does not download private accounts. It does not download Stories. It does not log in. It does not offer a picture taller than 720p. It does not promise a watermark-free file when TikTok does not offer one. It does not remove a logo from a file that already has one. It does not crawl a profile: you paste each video you want.</p>""",
+<p>It does not download private accounts. It does not download Stories. It does not log in. It does not offer a picture taller than 720p. It does not remove logos or text the creator added to the video. It does not crawl a profile: you paste each video you want.</p>""",
         [('How do I download a TikTok video?', 'Copy the link of a public video, paste it here, and press Download. You get an MP4 inside one ZIP. It runs in the browser.'),
          ('Can I save a TikTok as MP4?', 'Yes. Auto or Video (MP4) saves one MP4, up to 720p and about 10 minutes on this page.'),
          ('Can I convert TikTok to MP3?', 'Yes. Choose Audio (MP3). The sound is saved at 192 kbps. Photo slideshows are skipped in that mode.'),
@@ -1456,7 +1456,7 @@ landing('/tiktok-downloader/', 'TikTok downloader',
          ('How do I download a TikTok photo slideshow?', 'Leave Auto selected. Each public slide is saved as its own picture. The TikTok photo downloader is the same box.'),
          ('How many TikTok links at once?', 'Up to 33 on this page, in one ZIP, and about 120 links per hour from one address.'),
          ('Do I need an extension or a TikTok account?', 'No. A browser and a public link are enough. This site never logs in to TikTok.'),
-         ('Can I download a video without a watermark?', 'The downloader prefers the player file TikTok serves without the logo. If TikTok only offers the logo version, that is what is saved. It is not a watermark remover. The no-watermark page explains the same request.'),
+         ('Can I download a video without a watermark?', 'Yes. TikTok videos are saved without the TikTok watermark: the downloader takes the clean file TikTok serves to its player, never the copy marked with the logo. If only the marked copy is available for a post, you get an error for that link instead of a watermarked file.'),
          ('Where is the ZIP saved?', 'Your browser saves it, usually in Downloads. On iPhone, use Files.'),
          ('Can I save videos from a private account?', 'No. Stories are not supported either.')],
         [('Copy the TikTok link', 'Tap Share, then Copy link. Short vm.tiktok.com and vt.tiktok.com links work.'),
@@ -1465,12 +1465,12 @@ landing('/tiktok-downloader/', 'TikTok downloader',
 
 landing('/tiktok-downloader-no-watermark/', 'TikTok no watermark',
         'TikTok Downloader Without Watermark - No Watermark MP4',
-        'Download a TikTok video without a watermark when TikTok serves that file. Paste up to 33 links and save MP4 or MP3. Not a watermark remover.',
+        'Download TikTok videos without the watermark, every time. Paste up to 33 links and save MP4 or MP3. Not a watermark remover: it saves TikTok\'s clean file.',
         'TikTok Downloader Without Watermark',
-        'Save a public TikTok video as MP4. The file is usually the one TikTok serves without the watermark. Paste up to 33 links and download one ZIP.',
+        'Save a public TikTok video as MP4 without the TikTok watermark. Paste up to 33 links and download one ZIP.',
         """<h2>How a TikTok download without a watermark works</h2>
-<p>Inside the TikTok app, a video is drawn with a logo and a username. The file the player streams is often a separate MP4 without that logo. This downloader asks TikTok for the player file and prefers the copy that is not labelled as a watermark. If that copy is missing, it saves the file TikTok did return, logo included. It does not paint over a corner, crop a logo out, or run a remover on a frame. There is no switch that forces a clean file when TikTok did not offer one.</p>
-<p>The box is the same bulk tool as the <a href="/tiktok-downloader/">TikTok video downloader</a>. The <a href="/supported-sites/">supported sites</a> note says the same thing: public videos, usually without the watermark when TikTok serves that file.</p>
+<p>Inside the TikTok app, a video is drawn with a logo and a username. TikTok keeps a separate clean MP4 without them, and its own player streams that file. This downloader asks TikTok for that clean file and saves it. It never saves the copy TikTok labels as watermarked, and it checks every file before it reaches your ZIP. If TikTok offers only the marked copy for a post, that link fails with a clear message and nothing is saved, so you never receive a watermarked video by surprise. It does not paint over a corner, crop a logo out, or run a remover on a frame: the clean file is simply the one TikTok serves.</p>
+<p>The box is the same bulk tool as the <a href="/tiktok-downloader/">TikTok video downloader</a>. The <a href="/supported-sites/">supported sites</a> note says the same thing: public videos without the TikTok watermark.</p>
 <h2>How to download a TikTok video without a watermark</h2>
 <h3>Copy the link</h3>
 <p>Open a video that plays without you signing in. Tap Share, then Copy link. A full tiktok.com/@name/video/… address works. So do short vm.tiktok.com and vt.tiktok.com links, when they point at that public video. A profile, a sound page, or a search page is not one video. Copy each video you want before you paste.</p>
@@ -1488,10 +1488,11 @@ landing('/tiktok-downloader-no-watermark/', 'TikTok no watermark',
 <h2>On a phone and on a computer</h2>
 <p>In the TikTok app, open the public video, tap Share, then Copy link. Paste it on this page in Chrome, Safari, Firefox, or Edge. On a computer, copy the address from the bar on tiktok.com. If TikTok asks you to log in before the video plays, this downloader cannot play it either. Android and a computer usually save the ZIP in Downloads. On iPhone, open it in Files, then move the MP4 into Photos if you want it in the camera roll.</p>
 <h2>What this page does not do</h2>
-<p>It is not a watermark remover. It does not edit a frame. It does not promise a clean MP4 when TikTok only offered the logo version. It does not download private accounts or Stories. It does not log in. It does not offer 1080p or 4K. It does not crawl a profile: you paste each video you want. If a public video still fails, the row gives the reason and the rest of the batch continues.</p>""",
-        [('How do I download a TikTok video without a watermark?', 'Paste the public video link and press Download. The downloader prefers the MP4 TikTok serves without the logo. If TikTok only offers the logo version, that is what is saved.'),
-         ('Is this a watermark remover?', 'No. It does not paint over, crop, or filter a logo. It saves the file TikTok already serves, and it prefers the one that is not labelled as a watermark.'),
-         ('What if the saved MP4 still has a logo?', 'TikTok did not offer a copy without one for that post. This page cannot invent a cleaner file.'),
+<p>It is not a watermark remover. It does not edit a frame. It does not remove a logo or text the creator put into the video themselves. It does not download private accounts or Stories. It does not log in. It does not offer 1080p or 4K. It does not crawl a profile: you paste each video you want. If a public video still fails, the row gives the reason and the rest of the batch continues.</p>""",
+        [('How do I download a TikTok video without a watermark?', 'Paste the public video link and press Download. You get the MP4 TikTok serves without the logo and without the @username.'),
+         ('Is this a watermark remover?', 'No. It does not paint over, crop, or filter a logo. TikTok already keeps a clean file for its player. This site saves that file and never the copy marked with the watermark.'),
+         ('What if TikTok only has the watermarked copy?', 'Then that link shows an error and nothing is saved, instead of a watermarked file. Try the link again in a minute.'),
+         ('Why does the video still show a logo or text?', 'Some creators add their own logo, text or an end card inside the video. That is part of the video, not the TikTok watermark, and it stays.'),
          ('Is the download MP4?', 'Yes for video. Choose Audio (MP3) for the sound only, at 192 kbps. Photo posts are saved as pictures in Auto mode.'),
          ('Can I paste more than one link?', 'Yes. Up to 33, in one ZIP. A failed link does not cancel the others. About 120 links per hour are allowed from one address.'),
          ('Is it HD?', 'The quality menu stops at 720p. 480p and 360p are smaller choices. 1080p and 4K are not offered here.'),
@@ -1501,7 +1502,7 @@ landing('/tiktok-downloader-no-watermark/', 'TikTok no watermark',
          ('Can I download a private TikTok?', 'No. Stories are not supported. This site does not log in.')],
         [('Copy the TikTok link', 'Tap Share, then Copy link, on a public video. vm.tiktok.com and vt.tiktok.com short links work.'),
          ('Paste up to 33 links', 'Add each video, or paste a list into one field. Other public sites can share the batch.'),
-         ('Download one ZIP', 'MP4 keeps the video, usually without the watermark when TikTok serves that file. MP3 keeps only the sound.')])
+         ('Download one ZIP', 'MP4 keeps the video without the TikTok watermark. MP3 keeps only the sound.')])
 
 landing('/facebook-downloader/', 'Facebook downloader',
         'Facebook Video Downloader - FB Videos to MP4 (HD, Bulk)',
@@ -1763,7 +1764,7 @@ HOWTOS = [
     ('tiktok', 'TikTok', '/tiktok-downloader/',
      'public videos as MP4, the sound as MP3, or a photo slideshow as pictures',
      'On TikTok, tap Share, then Copy link. Short vm.tiktok.com links work.',
-     'The downloader asks TikTok for the file the player uses, which is often the copy without the logo. If TikTok only offers the logo version, that is the file you get.'),
+     'The downloader saves the clean file TikTok serves to its player, without the TikTok watermark, and never the copy marked with the logo. If only the marked copy is available, you get an error for that link instead.'),
     ('facebook', 'Facebook', '/facebook-downloader/',
      'public videos as MP4 and public photo posts as pictures',
      'On Facebook, open a public video or photo post, tap Share, then Copy link.',
