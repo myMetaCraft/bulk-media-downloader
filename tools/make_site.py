@@ -1053,6 +1053,7 @@ def render(slug, p):
         candidate = f'{prefix}{slug}' if prefix else slug
         return candidate if candidate in PAGES else slug
     footer_note = (STRINGS.get(lang) or STRINGS['en']).get('footer_note') or STRINGS['en']['footer_note']
+    tt_nowm_link = '<a href="/tiktok-downloader-no-watermark/">TikTok no watermark</a>' if lang == 'en' else ''
     fb_reels_link = '<a href="/facebook-reels-downloader/">Facebook Reels</a>' if lang == 'en' else ''
     def footer_page_link(english_slug, fallback):
         href = loc_href(english_slug)
@@ -1109,7 +1110,7 @@ def render(slug, p):
 <section class="end"><h2 data-i18n="{end_key}">{end_fallback}</h2><a class="btn" data-i18n="end_btn" href="{home}">Open the downloader</a></section>
 </main>
 <footer>
-<nav><a href="{home}" data-i18n="nav_home">Home</a>{nav}<a href="{loc_href('/instagram-downloader/')}">Instagram</a><a href="{loc_href('/tiktok-downloader/')}">TikTok</a><a href="{loc_href('/youtube-downloader/')}">YouTube</a><a href="{loc_href('/twitter-downloader/')}">X</a><a href="{loc_href('/pinterest-downloader/')}">Pinterest</a><a href="{loc_href('/imgur-downloader/')}">Imgur</a><a href="{loc_href('/flickr-downloader/')}">Flickr</a><a href="{loc_href('/wikimedia-downloader/')}">Wikimedia</a>{fb_reels_link}{guide_links}<a href="/privacy/" data-i18n="nav_privacy">Privacy</a><a href="/terms/" data-i18n="nav_terms">Terms</a><a href="{loc_href('/troubleshooting/')}">Help</a><button type="button" class="text-link" id="cookie-settings" data-i18n="cookie_settings">Cookie settings</button></nav>
+<nav><a href="{home}" data-i18n="nav_home">Home</a>{nav}<a href="{loc_href('/instagram-downloader/')}">Instagram</a><a href="{loc_href('/tiktok-downloader/')}">TikTok</a><a href="{loc_href('/youtube-downloader/')}">YouTube</a><a href="{loc_href('/twitter-downloader/')}">X</a><a href="{loc_href('/pinterest-downloader/')}">Pinterest</a><a href="{loc_href('/imgur-downloader/')}">Imgur</a><a href="{loc_href('/flickr-downloader/')}">Flickr</a><a href="{loc_href('/wikimedia-downloader/')}">Wikimedia</a>{tt_nowm_link}{fb_reels_link}{guide_links}<a href="/privacy/" data-i18n="nav_privacy">Privacy</a><a href="/terms/" data-i18n="nav_terms">Terms</a><a href="{loc_href('/troubleshooting/')}">Help</a><button type="button" class="text-link" id="cookie-settings" data-i18n="cookie_settings">Cookie settings</button></nav>
 <p data-i18n="footer_note">{esc(footer_note)}</p>
 <p><a href="https://taxiro.ai/">Taxiro – free AI detector</a></p>
 </footer>
@@ -1140,7 +1141,8 @@ RELATED = """<h2>Downloaders for each site</h2>
 <li><a href="/instagram-downloader/">Instagram downloader</a></li>
 <li><a href="/instagram-reels-downloader/">Instagram Reels downloader</a></li>
 <li><a href="/instagram-photo-downloader/">Instagram photo downloader</a></li>
-<li><a href="/tiktok-downloader/">TikTok downloader without watermark</a></li>
+<li><a href="/tiktok-downloader/">TikTok video downloader</a></li>
+<li><a href="/tiktok-downloader-no-watermark/">TikTok downloader without watermark</a></li>
 <li><a href="/facebook-downloader/">Facebook video downloader</a></li>
 <li><a href="/facebook-reels-downloader/">Facebook Reels downloader</a></li>
 <li><a href="/twitter-downloader/">Twitter video downloader</a></li>
@@ -1421,80 +1423,126 @@ landing('/youtube-downloader/', 'YouTube downloader',
          ('Save MP4 or MP3', 'Pick the format and download one ZIP.')])
 
 landing('/tiktok-downloader/', 'TikTok downloader',
-        'TikTok Downloader - Download TikTok Video Without Watermark',
-        'TikTok downloader for public videos. The player file is usually MP4 without a watermark. Paste up to 33 links, or a slideshow, and save one ZIP.',
+        'TikTok Downloader - Download TikTok Videos (MP4, Bulk)',
+        'TikTok video downloader for public videos. Download a TikTok video as MP4 or MP3, or save a photo slideshow. Up to 33 links, one ZIP. No login.',
         'TikTok Video Downloader',
-        'Download TikTok videos without the watermark when TikTok serves that player file. Paste up to 33 links and save one ZIP of MP4, MP3, or slideshow photos.',
-        """<h2>How to download TikTok videos</h2>
-<h3>Find the video and copy the link</h3>
-<p>Open TikTok and play the video you want, so you know it is the right one. Tap Share, then Copy link. Check that the link is on your clipboard. Short links such as vm.tiktok.com work, and so do full tiktok.com links. Do this for each video before you paste the list.</p>
-<h3>Paste the links</h3>
-<p>Come back to this page and press Add link for each video, or paste several links into one field. Up to 33. You do not type a username, and you do not connect a TikTok account.</p>
-<h3>Save the file</h3>
-<p>Press Download. A video is saved as MP4, up to 720p on this page. Choose Audio (MP3) if you only want the sound. A photo slideshow is saved as pictures when you leave Auto selected. Then download one ZIP.</p>
-<h2>TikTok without a watermark</h2>
-<p>Inside TikTok, the video is drawn with a logo. The file the player streams is often a clean MP4 without that logo. This downloader asks TikTok for that player file. It does not paint over a logo, and it does not run a separate remover. If TikTok only returns the version with the logo, that is the file you get. There is no switch for a logo version versus a clean version. This page makes that one request for every link in the list.</p>
-<h2>MP4 and MP3</h2>
-<p>Video (MP4) keeps the picture and the sound in one file. Audio (MP3) keeps the sound. Both follow the limits: about 10 minutes, and 720p for video. This is not an unlimited HD claim. 720p is the cap on this page, even when TikTok has a taller file. A shorter video makes a smaller MP4. Picking 480p or 360p in the quality menu makes it smaller still, which matters on a phone with little free space. The ZIP is one download either way, so you are not saving ten separate files from ten result pages.</p>
-<h2>Photo slideshows</h2>
-<p>Some TikTok posts are a sequence of photos rather than a video. Auto mode saves those as pictures, one file per image, when TikTok shows them without a login. They are not turned into a video.</p>
-<h2>Many TikTok links, one ZIP</h2>
-<p>Paste a list. TikTok links can share that list with YouTube or Instagram links. Each public video that succeeds goes into the same ZIP. A deleted video, a private video, or a video TikTok refuses to a server is marked on its row, and the other links continue. failures.txt inside the ZIP lists what did not save. You do not install an extension to do this.</p>
+        'Download TikTok videos as MP4, save the sound as MP3, or keep a photo slideshow as pictures. Paste up to 33 public links and save one ZIP.',
+        """<h2>How to download a TikTok video</h2>
+<h3>Copy the link</h3>
+<p>Open the public video in TikTok so you know it is the right one. Tap Share, then Copy link. A full tiktok.com address and a short vm.tiktok.com or vt.tiktok.com link both work. Copy each video before you paste. You do not paste a username, and you do not connect a TikTok account.</p>
+<h3>Paste up to 33 links</h3>
+<p>Press Add link for each video, or paste several links into one field and they split into rows. The counter stops at 33. TikTok links can sit next to YouTube or Instagram links in the same batch. The <a href="/">bulk video downloader</a> on the home page uses the same rows.</p>
+<h3>Save one ZIP</h3>
+<p>Leave Auto selected, or choose Video (MP4) or Audio (MP3), then press Download. Your browser saves one ZIP, usually in Downloads. On an iPhone it opens through Files. A link that fails is listed in failures.txt. The other links still finish.</p>
+<h2>TikTok to MP4</h2>
+<p>Choose Video (MP4), or leave Auto on a video link. The result is one MP4 with the picture and the sound together, so it plays in a normal player. The quality menu on this page stops at 720p. You can pick 480p or 360p when you want a smaller file. A video longer than about 10 minutes is refused. An HD TikTok download on this page means 720p. 1080p and 4K are not offered.</p>
+<h2>TikTok to MP3</h2>
+<p>Choose Audio (MP3) when you want the sound and not the picture. The server saves the soundtrack at 192 kbps. The same limit of about 10 minutes applies. Photo slideshows have no useful soundtrack in this mode and are skipped. The <a href="/tiktok-to-mp3/">TikTok to MP3</a> page is the same box, with notes for a sound-only batch.</p>
+<h2>TikTok photo downloader</h2>
+<p>Some public TikTok posts are a sequence of photos, not a video. Auto mode saves each picture as its own file, in the order of the slideshow, when TikTok shows the post without a login. The slides are not turned into a video. Choosing MP3 skips those pictures, so leave Auto on if the list mixes videos and photo posts. The <a href="/tiktok-photo-downloader/">TikTok photo downloader</a> is the same tool, with notes for slideshows.</p>
+<h2>Save TikTok, many links at once</h2>
+<p>A typical TikTok downloader takes one address and hands you one file. Here the list is the job. You can save TikTok videos in a batch of up to 33 and take them home as one ZIP. Nothing to install. A deleted video, a private video, or a video TikTok refuses to a server is marked on its row. The rest of the list continues. From one address you can start about 120 links per hour, and one batch can be about 1 GB.</p>
+<p>When TikTok sends a creator name and a caption, the file name uses those, so a batch of ten videos is not ten files all called video.mp4. If you chose MP3, the ZIP contains audio. Slideshow photos stay images. Nothing is posted back to TikTok.</p>
+<h2>Without a watermark, when TikTok serves that file</h2>
+<p>Inside the app, the video is drawn with a logo. The file the player streams is often an MP4 without that logo. This downloader asks TikTok for that player file and prefers the copy that is not labelled as a watermark. It does not paint over a logo, and it is not a watermark remover. If TikTok only returns the version with the logo, that is the file you get. The <a href="/tiktok-downloader-no-watermark/">TikTok downloader without watermark</a> explains that request. It uses this same box.</p>
 <h2>On a phone and on a computer</h2>
-<p>On a phone, copy the link from TikTok, then open this page in the browser and paste. The ZIP saves through the browser. On a computer, copy the link from tiktok.com and paste it here. A phone and a computer use the same page.</p>
-<h2>After the ZIP downloads</h2>
-<p>Unzip on your phone or computer and you have ordinary MP4 files. They play in the phone's player, or in VLC or QuickTime. When TikTok sends a creator name and a caption, the file name uses those, so a batch of ten videos is not ten files all called video.mp4. If you chose MP3, the ZIP contains audio instead. Slideshow photos stay images. Nothing is posted back to TikTok, and this page does not ask you to install anything.</p>
+<p>On a phone, copy the link in the TikTok app, then open this page in Chrome, Safari, Firefox, or Edge and paste. On a computer, copy the address from tiktok.com. The ZIP saves through the browser. After you unzip, each video is an ordinary MP4 you can play offline, within the limits above.</p>
 <h2>What this TikTok downloader does not do</h2>
-<p>It does not download private accounts. It does not download Stories. It does not log in. It does not promise a watermark-free file when TikTok does not offer one. It does not remove a logo from a file that already has one.</p>""",
-        [('How do I download a TikTok without a watermark?', 'Paste the video link. The downloader requests the file the TikTok player uses, which is usually the MP4 without the logo. If TikTok only offers the logo version, that is what is saved.'),
-         ('Do I have to pay?', 'No. The page is free and takes up to 33 links at once.'),
-         ('Do I need an extension?', 'No. A browser and the link are enough.'),
-         ('Where are TikTok videos saved?', 'In one ZIP from your browser, usually the Downloads folder. On iPhone, use Files.'),
-         ('Do I need a TikTok account?', 'No. Only public videos that play without a login can be saved.'),
-         ('Can I save videos from a private account?', 'No.'),
-         ('How do I copy a TikTok link?', 'Tap Share on the video, then Copy link. vm.tiktok.com links work.'),
-         ('Does it work on iPhone and Android?', 'Yes, in the phone browser. Copy the link in TikTok, paste it on this page, and save the ZIP.'),
-         ('Is the download MP4?', 'Yes for video. Choose Audio (MP3) for the sound only. Photo posts are saved as pictures in Auto mode.'),
-         ('Is it HD?', 'Up to 720p on this page. Taller than that is not offered here.'),
-         ('Can I paste more than one TikTok link?', 'Yes. Up to 33, saved as one ZIP. A failed link does not cancel the others.')],
-        [('Copy the TikTok link', 'Tap Share, then Copy link. Short vm.tiktok.com links work.'),
-         ('Add each link', 'Press Add link, or paste several links into one field. No TikTok login.'),
-         ('Download the ZIP', 'Video is MP4. Slideshows stay pictures in Auto mode.')])
+<p>It does not download private accounts. It does not download Stories. It does not log in. It does not offer a picture taller than 720p. It does not promise a watermark-free file when TikTok does not offer one. It does not remove a logo from a file that already has one. It does not crawl a profile: you paste each video you want.</p>""",
+        [('How do I download a TikTok video?', 'Copy the link of a public video, paste it here, and press Download. You get an MP4 inside one ZIP. It runs in the browser.'),
+         ('Can I save a TikTok as MP4?', 'Yes. Auto or Video (MP4) saves one MP4, up to 720p and about 10 minutes on this page.'),
+         ('Can I convert TikTok to MP3?', 'Yes. Choose Audio (MP3). The sound is saved at 192 kbps. Photo slideshows are skipped in that mode.'),
+         ('Is this a TikTok video downloader HD?', 'The quality menu stops at 720p. You can also pick 480p or 360p. 1080p and 4K are not offered here.'),
+         ('How do I download a TikTok photo slideshow?', 'Leave Auto selected. Each public slide is saved as its own picture. The TikTok photo downloader is the same box.'),
+         ('How many TikTok links at once?', 'Up to 33 on this page, in one ZIP, and about 120 links per hour from one address.'),
+         ('Do I need an extension or a TikTok account?', 'No. A browser and a public link are enough. This site never logs in to TikTok.'),
+         ('Can I download a video without a watermark?', 'The downloader prefers the player file TikTok serves without the logo. If TikTok only offers the logo version, that is what is saved. It is not a watermark remover. The no-watermark page explains the same request.'),
+         ('Where is the ZIP saved?', 'Your browser saves it, usually in Downloads. On iPhone, use Files.'),
+         ('Can I save videos from a private account?', 'No. Stories are not supported either.')],
+        [('Copy the TikTok link', 'Tap Share, then Copy link. Short vm.tiktok.com and vt.tiktok.com links work.'),
+         ('Add each link', 'Press Add link, or paste several links into one field, up to 33. No TikTok login.'),
+         ('Download the ZIP', 'MP4 keeps the video. MP3 keeps the sound. Slideshows stay pictures in Auto mode.')])
+
+landing('/tiktok-downloader-no-watermark/', 'TikTok no watermark',
+        'TikTok Downloader Without Watermark - No Watermark MP4',
+        'Download a TikTok video without a watermark when TikTok serves that file. Paste up to 33 links and save MP4 or MP3. Not a watermark remover.',
+        'TikTok Downloader Without Watermark',
+        'Save a public TikTok video as MP4. The file is usually the one TikTok serves without the watermark. Paste up to 33 links and download one ZIP.',
+        """<h2>How a TikTok download without a watermark works</h2>
+<p>Inside the TikTok app, a video is drawn with a logo and a username. The file the player streams is often a separate MP4 without that logo. This downloader asks TikTok for the player file and prefers the copy that is not labelled as a watermark. If that copy is missing, it saves the file TikTok did return, logo included. It does not paint over a corner, crop a logo out, or run a remover on a frame. There is no switch that forces a clean file when TikTok did not offer one.</p>
+<p>The box is the same bulk tool as the <a href="/tiktok-downloader/">TikTok video downloader</a>. The <a href="/supported-sites/">supported sites</a> note says the same thing: public videos, usually without the watermark when TikTok serves that file.</p>
+<h2>How to download a TikTok video without a watermark</h2>
+<h3>Copy the link</h3>
+<p>Open a video that plays without you signing in. Tap Share, then Copy link. A full tiktok.com/@name/video/… address works. So do short vm.tiktok.com and vt.tiktok.com links, when they point at that public video. A profile, a sound page, or a search page is not one video. Copy each video you want before you paste.</p>
+<h3>Paste up to 33 links</h3>
+<p>Press Add link for each video, or paste several links into one field and they split into rows. The counter stops at 33. You can put YouTube or Instagram links in the same list. You do not connect a TikTok account, and this site does not ask for a password.</p>
+<h3>Save one ZIP</h3>
+<p>Leave Auto selected, or choose Video (MP4), then press Download. Each public video that succeeds becomes one MP4 in a single ZIP. Choose Audio (MP3) first if you only want the sound. Your browser saves the ZIP, usually in Downloads. On an iPhone it opens through Files. Keep the tab open until the file arrives.</p>
+<h2>MP4, MP3, and photo slideshows</h2>
+<p>Video (MP4) keeps the picture and the sound in one file. The quality menu on this page stops at 720p, and you can pick 480p or 360p for a smaller file. A video longer than about 10 minutes is refused. 720p is the cap on this page, even when TikTok has a taller file. A shorter video makes a smaller MP4, which matters on a phone with little free space.</p>
+<p>Audio (MP3) keeps the soundtrack at 192 kbps and drops the picture. There is no logo in that file, because there is no picture. The <a href="/tiktok-to-mp3/">TikTok to MP3</a> page is the same box, with notes for sound-only batches. The 10-minute limit still applies.</p>
+<p>A photo slideshow is not a video. Auto mode saves each picture as its own file, in order, when TikTok shows the post without a login. Those slides are not sent through a watermark tool. Choosing MP3 skips them. The <a href="/tiktok-photo-downloader/">TikTok photo downloader</a> covers slideshows.</p>
+<h2>Many links, one ZIP</h2>
+<p>A one-link saver makes you repeat the paste for every video. Here the list is one job: up to 33 addresses, about 120 links per hour from one address, and about 1 GB for the batch. A deleted video, a private video, or a video TikTok refuses is marked on its row. The other links continue, and failures.txt inside the ZIP lists what did not save. You do not install an extension.</p>
+<p>When TikTok sends a creator name and a caption, the file name uses those, so a batch is not a pile of files all called video.mp4. The MP4 plays in the phone player, or in VLC or QuickTime. Nothing is posted back to TikTok.</p>
+<h2>On a phone and on a computer</h2>
+<p>In the TikTok app, open the public video, tap Share, then Copy link. Paste it on this page in Chrome, Safari, Firefox, or Edge. On a computer, copy the address from the bar on tiktok.com. If TikTok asks you to log in before the video plays, this downloader cannot play it either. Android and a computer usually save the ZIP in Downloads. On iPhone, open it in Files, then move the MP4 into Photos if you want it in the camera roll.</p>
+<h2>What this page does not do</h2>
+<p>It is not a watermark remover. It does not edit a frame. It does not promise a clean MP4 when TikTok only offered the logo version. It does not download private accounts or Stories. It does not log in. It does not offer 1080p or 4K. It does not crawl a profile: you paste each video you want. If a public video still fails, the row gives the reason and the rest of the batch continues.</p>""",
+        [('How do I download a TikTok video without a watermark?', 'Paste the public video link and press Download. The downloader prefers the MP4 TikTok serves without the logo. If TikTok only offers the logo version, that is what is saved.'),
+         ('Is this a watermark remover?', 'No. It does not paint over, crop, or filter a logo. It saves the file TikTok already serves, and it prefers the one that is not labelled as a watermark.'),
+         ('What if the saved MP4 still has a logo?', 'TikTok did not offer a copy without one for that post. This page cannot invent a cleaner file.'),
+         ('Is the download MP4?', 'Yes for video. Choose Audio (MP3) for the sound only, at 192 kbps. Photo posts are saved as pictures in Auto mode.'),
+         ('Can I paste more than one link?', 'Yes. Up to 33, in one ZIP. A failed link does not cancel the others. About 120 links per hour are allowed from one address.'),
+         ('Is it HD?', 'The quality menu stops at 720p. 480p and 360p are smaller choices. 1080p and 4K are not offered here.'),
+         ('Do photo slideshows lose a watermark?', 'A slideshow is saved as pictures, not run through a remover. Use Auto, or the TikTok photo downloader, for the slides.'),
+         ('Do I need the TikTok app or an account?', 'No account on TikTok, and no account here. Copy the link in the app or from tiktok.com, then paste it in the browser.'),
+         ('Where is the file saved?', 'Your browser saves one ZIP, usually in Downloads. On iPhone, use Files.'),
+         ('Can I download a private TikTok?', 'No. Stories are not supported. This site does not log in.')],
+        [('Copy the TikTok link', 'Tap Share, then Copy link, on a public video. vm.tiktok.com and vt.tiktok.com short links work.'),
+         ('Paste up to 33 links', 'Add each video, or paste a list into one field. Other public sites can share the batch.'),
+         ('Download one ZIP', 'MP4 keeps the video, usually without the watermark when TikTok serves that file. MP3 keeps only the sound.')])
 
 landing('/facebook-downloader/', 'Facebook downloader',
-        'Facebook Video Downloader Online - Download Facebook Videos',
-        'Facebook video downloader for public videos and photo posts. Paste up to 33 links and save one ZIP. No software and no Facebook login.',
+        'Facebook Video Downloader - FB Videos to MP4 (HD, Bulk)',
+        'Facebook video downloader for public videos. Save a Facebook video as MP4 online. Paste up to 33 links and get one ZIP. No Facebook login.',
         'Facebook Video Downloader',
-        'Download public Facebook videos as MP4, and public photo posts as pictures. Paste up to 33 links and save one ZIP.',
-        """<h2>How to download Facebook videos</h2>
+        'Save video from Facebook as MP4. Paste up to 33 public links into this FB video downloader and download one ZIP online.',
+        """<h2>How to download a Facebook video online</h2>
 <h3>Copy the video link</h3>
-<p>Open the public video or post on Facebook. Tap Share, then Copy link. Use the link of a post anyone can open. If Facebook only shows the video after you log in, this page cannot see it either.</p>
-<h3>Paste it with your other links</h3>
-<p>Press Add link for each post, or paste several links into one field. Facebook links can sit next to YouTube or Instagram links in the same batch. The <a href="/">bulk video downloader</a> on the homepage uses the same rows.</p>
-<h3>Download one ZIP</h3>
-<p>Press Download. A public video is saved as MP4, up to 720p and about 10 minutes. A public photo post is saved as pictures when Auto is selected. Your browser then saves one ZIP. If a browser plays a file instead of saving it, use your browser's save command on that file. The ZIP button is the normal path.</p>
-<h2>Public videos and public photos</h2>
-<p>Video posts become MP4. When Facebook splits picture and sound, the server joins them into one file. Photo posts become image files, one per picture. A public Reel is a video too. The <a href="/facebook-reels-downloader/">Facebook Reels downloader</a> uses the same box, with notes for facebook.com/reel and fb.watch links. You choose Video (MP4) or Audio (MP3) before the batch starts.</p>
-<h2>Many Facebook links at once</h2>
-<p>One-link Facebook tools make you repeat the paste for every video. Here the list is one job. A link Facebook blocks is marked with the reason, often because the server is not logged in. The other links still finish, and failures.txt records the misses.</p>
-<p>Facebook frequently refuses data-center addresses. That is a real limit, not a hidden success. When it happens you will see it on the row. Waiting and trying again sometimes helps. Sending your Facebook password will not, because this site never asks for it and would not use it.</p>
+<p>Open a video or post that anyone can watch without signing in. Tap Share, then Copy link. A facebook.com address and an fb.watch short link both work when they point at a public post. A profile, a Page home, or a group wall is not one video. If Facebook only shows the video after you log in, this page cannot see it either.</p>
+<h3>Paste up to 33 links</h3>
+<p>Press Add link for each post, or paste several links into one field and they split into rows. Facebook links can sit next to YouTube or Instagram links. The <a href="/">home page</a> uses the same rows. The download runs in the browser. There is nothing to install and no account on this site.</p>
+<h3>Save one ZIP</h3>
+<p>Leave Auto selected, or choose Video (MP4), then press Download. Your browser saves one ZIP, usually in Downloads. On an iPhone it opens through Files. If a browser plays a single file instead of saving it, use the ZIP, which is a file save. A link that fails is listed in failures.txt. The other links still finish.</p>
+<h2>Facebook to MP4</h2>
+<p>A public video becomes one MP4. When Facebook splits picture and sound, the server joins them into one file before the ZIP is built, so the file plays in a normal player. Choose Audio (MP3) first if you only want the sound, saved at 192 kbps. The <a href="/facebook-to-mp3/">Facebook to MP3</a> page is the same box, with notes for a sound-only batch. A public photo post stays pictures when you leave Auto selected. The <a href="/facebook-photo-downloader/">Facebook photo downloader</a> covers still posts. Choosing MP3 skips those pictures.</p>
+<h2>HD, and the 720p cap</h2>
+<p>People look for a Facebook video downloader HD. This page saves one file per video: the HD copy when Facebook offers a public HD file, otherwise the SD copy. It does not save both. The quality menu goes up to 720p, and you can pick 480p or 360p for a smaller file. A video longer than about 10 minutes is refused. That is the same cap as the rest of this site. There is no 1080p or 4K choice.</p>
+<h2>Facebook Reels</h2>
+<p>A public Reel is a video too. facebook.com/reel/… and fb.watch links that point at a public Reel work in this box. The <a href="/facebook-reels-downloader/">Facebook Reels downloader</a> uses the same tool, with notes for Reel links. You still paste each Reel you want. A profile is not a list of every Reel on that profile.</p>
+<h2>An FB downloader for a list</h2>
+<p>If you were looking for an FB downloader, this is that page for public videos. A one-link tool makes you repeat the paste for every video. Here you save video from Facebook in a batch of up to 33, one ZIP. About 120 links per hour are allowed from one address, and one batch can be about 1 GB. A link Facebook blocks is marked with the reason, often because the server is not logged in. The other links still finish, and failures.txt records the misses.</p>
+<p>Facebook frequently refuses data-center addresses. That is a real limit. When it happens you will see it on the row. Waiting and trying that link again sometimes helps. Sending a Facebook password will not, because this site never asks for one and would not use it.</p>
 <h2>On a phone and on a computer</h2>
-<p>The page works in a phone browser and on a computer. No extension. Android and iPhone both save the ZIP through the browser. On a computer the file lands in Downloads. You can then move the MP4 into your camera roll or a folder.</p>
+<p>In the Facebook app, open the public video, use Share, then Copy link. On a computer, copy the facebook.com or fb.watch address from the bar. Paste it here in Chrome, Safari, Firefox, or Edge. Nothing to install. Android and a computer usually save the ZIP in Downloads. On iPhone, open it in Files, then move the MP4 into Photos if you want it in the camera roll.</p>
 <h2>What this Facebook downloader does not do</h2>
-<p>It does not download private videos. It does not download videos in private groups. It does not include a private-video mode that depends on you being logged into Facebook in another tab. It does not download Stories. It does not claim Facebook Live recordings. It does not repair a video that Facebook published with the sound removed. If a video is public and still fails, the row says why, and the rest of the batch continues.</p>""",
-        [('How do I download a Facebook video?', 'Copy the link of a public video, paste it here with any other links, and download one ZIP of MP4 files.'),
-         ('Where is the video saved?', 'Your browser saves one ZIP, usually in Downloads. On a phone, move the MP4 out of the ZIP into your camera roll if you want it there.'),
+<p>It does not download private videos, videos in private groups, or friends-only posts. It does not include a private-video mode that depends on you being logged into Facebook in another tab. It does not download Stories. It does not claim a live video that never published a file. It does not repair a video that Facebook published with the sound removed. If a public video still fails, the row says why, and the rest of the batch continues.</p>""",
+        [('How do I download a Facebook video?', 'Copy the link of a public video, paste it here with any other public links, and download one ZIP of MP4 files.'),
+         ('How do I save video from Facebook as MP4?', 'Auto or Video (MP4) saves each public video as one MP4. Picture and sound are joined when Facebook splits them.'),
+         ('Can I use this FB video downloader on a phone?', 'Yes. Chrome, Safari, Firefox, or Edge on Android and iPhone. The download is online. Nothing to install.'),
+         ('Is there an HD download?', 'The page saves the HD file when Facebook offers a public HD file, otherwise the SD file. The quality menu stops at 720p. 1080p and 4K are not choices here.'),
+         ('Where is the video saved?', 'Your browser saves one ZIP, usually in Downloads. On iPhone, use Files, then move the MP4 into Photos if you want it in the camera roll.'),
          ('Why does a video play instead of download?', 'Some browsers open a media file. Use the ZIP, which is a file save. If a single file opens in a tab, use the browser save command.'),
-         ('Does it work on a phone?', 'Yes, in Chrome, Safari, Firefox, or Edge on Android and iPhone. Nothing to install.'),
          ('Can I download private Facebook videos?', 'No. There is no private-video mode. If the video needs a Facebook login, it is skipped.'),
+         ('Can I download Facebook Reels?', 'Yes, when the Reel is public. facebook.com/reel and fb.watch links work. The Facebook Reels downloader uses this same box.'),
          ('Can I download Facebook photos?', 'Yes, when the photo post is public. Leave Auto selected so pictures are kept.'),
-         ('Does Facebook Live work?', 'This page does not claim live recordings. Use a public video that has already been posted as a normal video.'),
-         ('Do you store the videos?', 'Files the server has to hold are deleted about an hour after the ZIP is ready. The videos people watch remain on Facebook. This site does not keep a library of them.'),
-         ('Is it free?', 'Yes. Up to 33 links, 720p, and about 10 minutes per video. No account on this site.'),
-         ('Why was my link blocked?', 'Facebook often refuses visitors that are not logged in, especially from a data-center address. The reason is written on that row.')],
-        [('Copy the Facebook link', 'Use Share on a public post, then Copy link.'),
-         ('Paste up to 33 links', 'Facebook links can share a batch with other sites.'),
-         ('Download the ZIP', 'Public videos become MP4. Public photos stay pictures in Auto mode.')])
+         ('Does Facebook Live work?', 'This page does not claim a live video that never published a file. Use a public video that has already been posted as a normal video.'),
+         ('Do you store the videos?', 'Files the server has to hold are deleted about an hour after the ZIP is ready. This site does not keep a library of Facebook videos.'),
+         ('Why was my link blocked?', 'Facebook often refuses visitors that are not logged in, especially from a data-center address. The reason is written on that row. The other links still finish.')],
+        [('Copy the Facebook link', 'Use Share on a public post, then Copy link. facebook.com and fb.watch links both work when the post is public.'),
+         ('Paste up to 33 links', 'Facebook links can share a batch with other sites. A Reel can sit in the same list.'),
+         ('Download the ZIP', 'Public videos become MP4. Public photos stay pictures in Auto mode. MP3 keeps only the sound.')])
 
 landing('/facebook-reels-downloader/', 'Facebook Reels downloader',
         'Facebook Reels Downloader - Download Reels as MP4',
