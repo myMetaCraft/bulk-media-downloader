@@ -4,7 +4,7 @@ Videos come through yt-dlp (Instagram, TikTok, YouTube and many more sites). Pho
 yt-dlp answer (the full-size picture of every slide); TikTok photo posts are read from the post's page.
 Everything is fetched from the user's own connection, without logging in: only public posts.
 """
-import copy, os, re, json, time, zipfile, threading, itertools, shutil
+import copy, os, re, json, time, zipfile, threading, itertools, shutil, types
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
@@ -23,6 +23,41 @@ QUALITIES = {
     '720': 'Up to 720p',
     'audio': 'Audio only (MP3)',
 }
+
+
+def safe_deepcopy(obj, memo=None):
+    """Deep-copy a yt-dlp info dict, including playlist `entries` that come back as a generator.
+
+    copy.deepcopy() raises TypeError: cannot pickle 'generator' object, which used to fail a
+    YouTube playlist link mid-batch. Generators are turned into lists so the copy can be processed
+    again; other values fall back to copy.deepcopy.
+    """
+    if memo is None:
+        memo = {}
+    oid = id(obj)
+    if oid in memo:
+        return memo[oid]
+    typ = type(obj)
+    if typ is dict:
+        out = {}
+        memo[oid] = out
+        for key, value in obj.items():
+            out[key] = safe_deepcopy(value, memo)
+        return out
+    if typ is list:
+        out = []
+        memo[oid] = out
+        out.extend(safe_deepcopy(value, memo) for value in obj)
+        return out
+    if typ is tuple:
+        items = [safe_deepcopy(value, memo) for value in obj]
+        return tuple(items)
+    if typ is types.GeneratorType:
+        return [safe_deepcopy(value, memo) for value in obj]
+    try:
+        return copy.deepcopy(obj)
+    except Exception:
+        return obj
 
 IMAGE_EXT = {'image/jpeg': '.jpg', 'image/jpg': '.jpg', 'image/png': '.png', 'image/webp': '.webp', 'image/heic': '.heic', 'image/avif': '.avif'}
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
@@ -614,7 +649,7 @@ def _download_once(item, quality, folder, overrides=None, info=None):
     with YoutubeDL(_options(quality, folder, item, done, log, overrides)) as ydl:
         if info is not None:
             # A saved lookup: yt-dlp picks the format again from its list and downloads, with no page requests.
-            info = ydl.process_ie_result(copy.deepcopy(info), download=False)
+            info = ydl.process_ie_result(safe_deepcopy(info), download=False)
         else:
             try:
                 info = ydl.extract_info(ytdlp_url(item['url']), download=False)

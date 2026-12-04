@@ -431,7 +431,9 @@ def new_job(text, quality, who, photos=False, tier='free', over_limit_ok=False, 
             job['vid'], job['first'] = seen['vid'], seen['first']
             created.update(vid=seen['vid'], first=seen['first'], returning=seen['returning'])
         else:
-            created['visitor'] = ip_hash(who)
+            # No bmd_vid (API clients, old pages, or blocked storage). Do not invent an identity
+            # from the IP; those jobs are counted as unknown, not as new visitors.
+            created['unknown'] = True
         log_event('job_created', **created)
         for it in job['items']:
             _enqueue('instagram' if it['platform'] == 'instagram' else 'other', job['tier'], (jid, it['n']))

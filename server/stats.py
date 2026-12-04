@@ -167,7 +167,7 @@ def _cost(bytes_n, tier, rates):
 
 def summarize(log_dir, days=14, start=None, end=None, now=None):
     start_day, end_day, since, until = range_bounds(days, start, end, now)
-    jobs = items_ok = items_fail = 0
+    jobs = items_ok = items_fail = unknown = 0
     countries = Counter()
     langs = Counter()
     platforms = Counter()
@@ -192,6 +192,8 @@ def summarize(log_dir, days=14, start=None, end=None, now=None):
         platform = ev.get('platform') or '?'
         if kind == 'job_created':
             jobs += 1
+            if not ev.get('vid'):
+                unknown += 1
             countries[country] += 1
             langs[lang] += 1
             plats = ev.get('platforms')
@@ -231,11 +233,13 @@ def summarize(log_dir, days=14, start=None, end=None, now=None):
     try:
         import visitors
         ret = visitors.returns(start=start_day, end=end_day, today=end_day)
+        ret['unknown'] = unknown
     except Exception:
-        ret = {'new': 0, 'returning': 0, 'visitors': 0, 'visit_days': 0,
+        ret = {'new': 0, 'returning': 0, 'visitors': 0, 'unknown': 0, 'visit_days': 0,
                'd1': {'eligible': 0, 'returned': 0, 'rate': None},
                'd7': {'eligible': 0, 'returned': 0, 'rate': None},
                'd30': {'eligible': 0, 'returned': 0, 'rate': None}}
+        ret['unknown'] = unknown
 
     return {
         'days': (date.fromisoformat(end_day) - date.fromisoformat(start_day)).days + 1,
@@ -295,6 +299,7 @@ def render(report):
         f"Jobs: {report.get('jobs', 0)}   items ok: {report.get('items_ok', 0)}   items failed: {report.get('items_fail', 0)}",
         f"Time to file: avg {wait.get('avg', 0)}s  p50 {wait.get('p50', 0)}s  p90 {wait.get('p90', 0)}s  (n={wait.get('n', 0)})",
         f"Visitors: new {ret.get('new', 0)}  returning {ret.get('returning', 0)}  "
+        f"unknown {ret.get('unknown', 0)}  "
         f"D1 {_rate(ret.get('d1'))}  D7 {_rate(ret.get('d7'))}  D30 {_rate(ret.get('d30'))}",
         f"Proxy cost (estimated): ${report.get('proxy_cost_total') or 0:.2f}",
         '',
@@ -353,7 +358,8 @@ def weekly(report):
         f"Failures: {_top(report.get('by_fail'))}",
         f"Time to file: avg {wait.get('avg', 0)}s, p90 {wait.get('p90', 0)}s",
         f"Proxy: {_top(report.get('proxy_bytes_by_tier'))}  |  est. ${report.get('proxy_cost_total') or 0:.2f}",
-        f"Visitors: new {ret.get('new', 0)}, returning {ret.get('returning', 0)}  |  "
+        f"Visitors: new {ret.get('new', 0)}, returning {ret.get('returning', 0)}, "
+        f"unknown {ret.get('unknown', 0)}  |  "
         f"D1 {_rate(ret.get('d1'))}  D7 {_rate(ret.get('d7'))}  D30 {_rate(ret.get('d30'))}",
     ]
     return '\n'.join(lines) + '\n'
