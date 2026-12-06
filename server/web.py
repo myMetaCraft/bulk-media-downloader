@@ -248,7 +248,7 @@ def _duration_filter_for(limit):
         dur = info.get('duration') or 0
         if limit and dur > limit:
             mins = max(1, int(limit) // 60)
-            return f'This video is longer than {mins} minutes on your plan.'
+            return f'This video is longer than {mins} minutes. The free limit on this website is {mins} minutes.'
         return None
     return filt
 

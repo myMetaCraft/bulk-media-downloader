@@ -275,7 +275,7 @@ def hiker_plan(url, photos_too, data, max_duration=0):
     length = hikerapi.duration(data)
     if max_duration and length > max_duration:
         mins = max(1, int(max_duration) // 60)
-        raise RuntimeError(f'This video is longer than {mins} minutes on your plan.')
+        raise RuntimeError(f'This video is longer than {mins} minutes. The free limit on this website is {mins} minutes.')
     assets = []
     for index, (media, ext) in enumerate(hikerapi.media_items(data, photos_too), 1):
         assets.append({'name': _name_from_url(media, index, ext), 'upstream': media, 'size': 0,
@@ -420,6 +420,24 @@ def _streamed(info):
     if _still(info) or _progressive(info):
         return False
     return bool(_http_url(info) or info.get('manifest_url') or info.get('fragments'))
+
+
+FACEBOOK_NOT_A_POST = ('This Facebook link is not a public video, reel or post (or the file link has expired). '
+                       'Open the post itself and paste its link.')
+FACEBOOK_POST_WORDS = ('/videos/', '/video/', '/reel', '/watch', '/posts/', '/share/', '/photo', '/permalink',
+                       '/story', '/groups/', 'fb.watch', 'v=', 'fbid=')
+
+
+def _facebook_not_a_post(url):
+    """True for a Facebook address that is a profile, a saved list, or an expired CDN file, not a post."""
+    parts = urlparse(url or '')
+    host = (parts.hostname or '').lower()
+    if host.endswith('fbcdn.net'):
+        return True
+    if not host.endswith('facebook.com'):
+        return False
+    target = (parts.path + '?' + parts.query).lower()
+    return not any(word in target for word in FACEBOOK_POST_WORDS)
 
 
 FACEBOOK_NO_FILE = 'This Facebook live video has ended and no downloadable file was published.'
@@ -823,6 +841,126 @@ def _pinterest_plan(url, quality, proxy=None):
     return {'title': title, 'assets': assets}
 
 
+# ------------------------------------------------------------------ X (Twitter) fallback
+X_STATUS_RE = re.compile(r'^https?://(?:www\.|mobile\.)?(?:x|twitter|fxtwitter|vxtwitter)\.com/[^/?#]+/status(?:es)?/(\d+)'
+                         r'(?:/(video|photo)/(\d+))?', re.I)
+X_FALLBACK_API = 'https://api.fxtwitter.com/i/status/{id}'
+FALLBACK_UA = 'BulkMediaDownloader/1.0 (+https://bulkmediadownloader.com)'
+
+
+def _x_variant_pick(video, cap):
+    """The best MP4 of one X video that fits the quality cap (by the shorter side, so tall videos are not penalised)."""
+    rows = []
+    for fmt in video.get('formats') or []:
+        address = fmt.get('url') or ''
+        if (fmt.get('container') or '').lower() != 'mp4' or not address:
+            continue
+        m = re.search(r'/(\d{2,5})x(\d{2,5})/', address)
+        side = min(int(m.group(1)), int(m.group(2))) if m else 0
+        rows.append((side, int(fmt.get('bitrate') or 0), address))
+    if not rows and video.get('url') and '.mp4' in video['url']:
+        return video['url']
+    if not rows:
+        return ''
+    fits = [r for r in rows if not cap or not r[0] or r[0] <= cap]
+    pool = fits or [min(rows)]
+    return max(pool, key=lambda r: (r[0], r[1]))[2]
+
+
+def _x_plan(url, quality, photos_too, fetch=None):
+    """Media of an X post from the public FixTweet API, for posts yt-dlp cannot read (sensitive posts, posts
+    with several videos). -> {'title', 'assets'} or None. Deleted or private posts stay an error."""
+    m = X_STATUS_RE.match(url or '')
+    if not m or quality == 'audio':
+        return None
+    tweet_id, kind, index = m.group(1), (m.group(2) or '').lower(), int(m.group(3) or 0)
+    try:
+        if fetch:
+            data = fetch(tweet_id)
+        else:
+            req = Request(X_FALLBACK_API.format(id=tweet_id), headers={'User-Agent': FALLBACK_UA, 'Accept': 'application/json'})
+            with urlopen(req, timeout=15) as response:
+                data = json.loads(response.read(2_000_000).decode('utf-8', 'replace'))
+    except Exception as error:
+        print('x fallback:', type(error).__name__, flush=True)
+        return None
+    tweet = (data or {}).get('tweet') or {}
+    media = tweet.get('media') or {}
+    try:
+        cap = int(quality)
+    except (TypeError, ValueError):
+        cap = 0
+    videos = [v for v in media.get('all') or [] if v.get('type') in ('video', 'gif')]
+    photos = [v for v in media.get('all') or [] if v.get('type') == 'photo']
+    if kind == 'video' and index:
+        videos = videos[index - 1:index]
+        photos = []
+    elif kind == 'photo' and index:
+        photos = photos[index - 1:index]
+        videos = []
+    addresses = [_x_variant_pick(v, cap) for v in videos]
+    if photos_too or not addresses:
+        for photo in photos:
+            address = photo.get('url') or ''
+            if address:
+                if 'pbs.twimg.com' in address:
+                    address += ('&' if '?' in address else '?') + 'name=orig'
+                addresses.append(address)
+    addresses = [a for a in addresses if a]
+    if not addresses:
+        return None
+    title = re.sub(r'\s+', ' ', str(tweet.get('text') or '')).strip()
+    title = re.sub(r'https?://\S+', '', title).strip()[:100] or str((tweet.get('author') or {}).get('screen_name') or 'X post')
+    who = re.sub(r'[^\w.-]+', '', str((tweet.get('author') or {}).get('screen_name') or 'x'))[:30] or 'x'
+    assets = []
+    for i, a in enumerate(addresses, 1):
+        ext = 'mp4' if '.mp4' in a else 'jpg'
+        assets.append({'name': f'{who}-{tweet_id}-{i}.{ext}' if len(addresses) > 1 else f'{who}-{tweet_id}.{ext}',
+                       'upstream': a, 'size': 0})
+    print(f'x fallback: {url} -> {len(assets)} file(s)', flush=True)
+    return {'title': title, 'assets': assets}
+
+
+# ------------------------------------------------------------------ Wikimedia fallback
+WIKI_HOST_RE = re.compile(r'(?:^|\.)(?:wikipedia|wikimedia)\.org$', re.I)
+
+
+def _wikimedia_plan(url, fetch=None):
+    """The original file of a Wikipedia/Commons file page through the MediaWiki API, with the identifying
+    User-Agent Wikimedia asks for. Their pages answer a browser-like agent from a server with HTTP 429."""
+    parts = urlparse(url or '')
+    host = (parts.hostname or '').lower()
+    if not WIKI_HOST_RE.search(host):
+        return None
+    m = re.match(r'^/wiki/([^/:]+:[^/]+)$', parts.path)
+    title = unquote(m.group(1)) if m else ''
+    if not title:
+        from urllib.parse import parse_qs
+        title = (parse_qs(parts.query).get('title') or [''])[0]
+        if ':' not in title:
+            return None
+    try:
+        from urllib.parse import urlencode
+        api = f'https://{host}/w/api.php?' + urlencode({'action': 'query', 'format': 'json', 'prop': 'imageinfo',
+                                                        'iiprop': 'url|mime', 'titles': title})
+        if fetch:
+            data = fetch(api)
+        else:
+            req = Request(api, headers={'User-Agent': FALLBACK_UA, 'Accept': 'application/json'})
+            with urlopen(req, timeout=15) as response:
+                data = json.loads(response.read(1_000_000).decode('utf-8', 'replace'))
+    except Exception as error:
+        print('wikimedia api:', type(error).__name__, flush=True)
+        return None
+    for page in ((data or {}).get('query') or {}).get('pages', {}).values():
+        info = (page.get('imageinfo') or [{}])[0]
+        address = info.get('url') or ''
+        if address:
+            return {'title': title.split(':', 1)[1].rsplit('.', 1)[0].replace('_', ' ')[:140],
+                    'assets': [{'name': _name_from_url(address, 1, 'bin'), 'upstream': address, 'size': 0}]}
+    return None
+
+
 def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
     """-> {title, assets:[{name, upstream, delivery, size}]}. Raises when nothing can be found."""
     import engine
@@ -927,6 +1065,14 @@ def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
         if extra:
             title = title or extra.get('title') or ''
             assets = extra['assets']
+    if not medias and not needs_server and engine.platform(url) in ('x', 'wikimedia'):
+        # yt-dlp and gallery-dl found no video: sensitive X posts and posts with several videos, and Wikimedia
+        # pages that answer a server with 429, still have their files in a public API.
+        extra = _x_plan(url, quality, photos_too) if engine.platform(url) == 'x' else _wikimedia_plan(url)
+        if extra and extra.get('assets'):
+            title = title or extra.get('title') or ''
+            assets = extra['assets']
+            video_error = None
     if not assets:
         if reddit_empty:
             raise RuntimeError(_reddit_empty_message(reddit_empty))
@@ -941,6 +1087,8 @@ def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
     try:
         return _finish(title, assets, url, proxy, meta)
     except RuntimeError as err:
+        if 'refused to send' in str(err).lower() and _facebook_not_a_post(url):
+            raise RuntimeError(FACEBOOK_NOT_A_POST) from err
         extra = _pinterest_plan(url, quality, proxy)
         if extra and extra.get('assets') and (
             'refused to send' in str(err).lower() or 'http 403' in str(err).lower()
