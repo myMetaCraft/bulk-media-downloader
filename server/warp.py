@@ -18,7 +18,9 @@ import uuid
 PROXY_URL = (os.environ.get('WARP_PROXY_URL') or '').strip()
 PLATFORMS = {p.strip().lower() for p in os.environ.get('WARP_PLATFORMS', 'youtube').split(',') if p.strip()}
 STATE_DIR = os.environ.get('WARP_STATE_DIR', '/data/warp')
-ANSWER_WAIT_SECONDS = int(os.environ.get('WARP_ANSWER_WAIT_SECONDS', '75') or 75)
+ANSWER_WAIT_SECONDS = int(os.environ.get('WARP_ANSWER_WAIT_SECONDS', '240') or 240)
+COOLDOWN_SECONDS = int(os.environ.get('WARP_REREG_MIN_SECONDS', '120') or 120)
+_DENIED = {'until': 0}
 _LOCK = threading.Lock()
 
 
@@ -56,7 +58,7 @@ def usable(now=None):
     return int(state().get('pause_until') or 0) <= now
 
 
-def wait_idle(timeout=60):
+def wait_idle(timeout=240):
     """A renewal takes about 20 s; links that start during it wait instead of hitting a half-ready proxy."""
     deadline = time.time() + timeout
     while time.time() < deadline and state().get('busy'):
@@ -71,8 +73,8 @@ def rotate(seen_generation, reason='bot check'):
     with _LOCK:
         if generation() != seen_generation:
             return True   # another link already renewed it
-        if not os.path.isdir(STATE_DIR):
-            return False
+        if not os.path.isdir(STATE_DIR) or time.time() < _DENIED['until']:
+            return False   # the host just said no (rate limit or pause): do not ask again at once
         rid = uuid.uuid4().hex[:10]
         tmp = os.path.join(STATE_DIR, 'request.tmp')
         try:
@@ -92,5 +94,7 @@ def rotate(seen_generation, reason='bot check'):
             print(f'warp renewal: no answer for {rid}', flush=True)
             return False
         ok = answer.get('result') == 'ok' and int(answer.get('gen') or 0) != seen_generation
+        if answer.get('result') in ('rate_limited', 'paused', 'no_clean_exit', 'failed'):
+            _DENIED['until'] = time.time() + COOLDOWN_SECONDS
         print(f"warp renewal id={rid} reason={reason} result={answer.get('result')} gen={answer.get('gen')}", flush=True)
         return ok

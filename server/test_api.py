@@ -2803,6 +2803,7 @@ class WarpTierTest(_CleanWeb, unittest.TestCase):
         self._saved = (warp.PROXY_URL, warp.STATE_DIR, warp.ANSWER_WAIT_SECONDS, web.ipv6pool.pick, web.CHEAP_LOCAL)
         warp.PROXY_URL, warp.STATE_DIR, warp.ANSWER_WAIT_SECONDS = 'socks5://127.0.0.1:40000', self.dir, 3
         web.ipv6pool.pick = lambda: None
+        warp._DENIED['until'] = 0
         self.state(gen=1)
 
     def tearDown(self):
@@ -2878,6 +2879,16 @@ class WarpTierTest(_CleanWeb, unittest.TestCase):
         self.host_answers('rate_limited', 1)
         web._run_item(job, it, 'other')
         self.assertEqual(it['proxy_tier'], 'cheap')
+
+    def test_after_a_refusal_it_does_not_ask_again_at_once(self):
+        warp.COOLDOWN_SECONDS = 120
+        self.addCleanup(setattr, warp, 'COOLDOWN_SECONDS', 120)
+        self.host_answers('rate_limited', 1)
+        self.assertFalse(warp.rotate(1))
+        started = time.time()
+        self.assertFalse(warp.rotate(1))      # answered from memory, no request file, no waiting
+        self.assertLess(time.time() - started, 0.5)
+        self.assertFalse(os.path.exists(os.path.join(self.dir, 'request')))
 
     def test_without_the_setting_nothing_changes(self):
         warp.PROXY_URL = ''
