@@ -801,6 +801,11 @@ def _options(quality, folder, item, done_files, log, overrides=None):
             opts['format_sort'] = ['res', 'ext:mp4:m4a']
     if overrides:
         opts.update(overrides)
+    # Through a WARP SOCKS exit YouTube is asked over IPv4 only. Over IPv6 the same exits are bot-checked far
+    # more often (measured: the IPv6 side of a WARP exit passes 1 in 5 lookups, its IPv4 side 5 in 5).
+    if (item.get('platform') == 'youtube' and str(opts.get('proxy') or '').lower().startswith('socks')
+            and not opts.get('source_address')):
+        opts['source_address'] = '0.0.0.0'
     return opts
 
 

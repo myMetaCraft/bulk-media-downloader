@@ -32,7 +32,7 @@ say() { echo "$(date '+%Y-%m-%d %H:%M:%S') warp-rotate id=$ID reason=$REASON $*"
 canary() {
   docker exec "$CONTAINER" true >/dev/null 2>&1 || return 0
   for v in jNQXAC9IVRw 9bZkp7q19f0; do
-    docker exec "$CONTAINER" timeout 45 yt-dlp --proxy "socks5://127.0.0.1:$PORT" --skip-download --print id \
+    docker exec "$CONTAINER" timeout 45 yt-dlp -4 --proxy "socks5://127.0.0.1:$PORT" --skip-download --print id \
       "https://www.youtube.com/watch?v=$v" >/dev/null 2>&1 || return 1
   done
 }

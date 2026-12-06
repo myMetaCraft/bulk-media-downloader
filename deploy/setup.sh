@@ -29,9 +29,19 @@ if [ "$(id -u)" = "0" ] && command -v systemctl >/dev/null 2>&1; then
   systemctl restart bmd-ipv6-anyip.service || echo 'IPv6 any-address setup failed; YouTube uses the default address'
 fi
 
-# Free Cloudflare WARP exit for YouTube (anonymous, proxy mode only). Runs only when .env sets WARP_PROXY_URL.
-if [ "$(id -u)" = "0" ] && grep -Eq '^WARP_PROXY_URL=.+' .env && command -v systemctl >/dev/null 2>&1; then
-  sh ./warp-install.sh || echo 'WARP setup failed; YouTube keeps using the other ways'
+# Free Cloudflare WARP exits (anonymous, proxy mode only). The official client runs when .env sets WARP_PROXY_URL;
+# extra anonymous registrations (one local SOCKS port each) run when .env lists WARP_EXITS_YOUTUBE / WARP_EXITS_INSTAGRAM.
+exits_in() { grep -E "^$1=.+" .env | head -1 | cut -d= -f2- | tr ',' '\n' | grep -c . || true; }
+YT_EXITS=$(exits_in WARP_EXITS_YOUTUBE); IG_EXITS=$(exits_in WARP_EXITS_INSTAGRAM)
+if [ "$(id -u)" = "0" ] && command -v systemctl >/dev/null 2>&1 && { grep -Eq '^WARP_PROXY_URL=.+' .env || [ "${YT_EXITS:-0}" -gt 0 ] || [ "${IG_EXITS:-0}" -gt 0 ]; }; then
+  if grep -Eq '^WARP_PROXY_URL=.+' .env; then
+    sh ./warp-install.sh || echo 'WARP setup failed; YouTube keeps using the other ways'
+  fi
+  if [ "${YT_EXITS:-0}" -gt 0 ] || [ "${IG_EXITS:-0}" -gt 0 ]; then
+    cp 'bmd-wireproxy@.service' /etc/systemd/system/'bmd-wireproxy@.service'
+    systemctl daemon-reload
+    WARP_EXITS_YOUTUBE=${YT_EXITS:-0} WARP_EXITS_INSTAGRAM=${IG_EXITS:-0} sh ./warp-exits.sh || echo 'extra WARP exits failed; the other exits and ways keep working'
+  fi
   sed "s#/opt/bmd/deploy#$(pwd)#" bmd-warp-watch.service > /etc/systemd/system/bmd-warp-watch.service
   systemctl daemon-reload
   systemctl enable bmd-warp-watch.service >/dev/null 2>&1 || true

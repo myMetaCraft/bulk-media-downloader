@@ -482,9 +482,9 @@ def _next(kind):
     return None
 
 
-def _local_proxy(tier):
+def _local_proxy(tier, it=None):
     if tier == 'warp':
-        return warp.proxy_url() if warp.usable() else None
+        return (it or {}).get('warp_exit')     # the exit this link was given (see _assign_warp)
     if tier == 'cheap':
         return CHEAP_LOCAL or None
     if tier == 'residential':
@@ -494,7 +494,7 @@ def _local_proxy(tier):
 
 def _item_proxy(job, it, tier):
     """The local proxy for this link, tagged with the job and link so its bytes are counted and capped."""
-    base = _local_proxy(tier)
+    base = _local_proxy(tier, it)
     if not base or not job or it is None or tier == 'warp':
         return base   # WARP is free and is not behind the paid counter, so it carries no tag
     return proxycount.tagged(base, job['id'], it['n'])
@@ -517,8 +517,21 @@ def _empty_for_visitors(it, raw):
 
 
 def _warp_for(it):
-    """The free WARP exit, for platforms that use it (YouTube), while it is usable."""
-    return warp.uses(it.get('platform')) and warp.usable()
+    """A free WARP exit this link has not tried yet, for platforms that use WARP."""
+    platform = (it.get('platform') or '').lower()
+    return warp.uses(platform) and warp.usable(platform, it.get('warp_tried') or ())
+
+
+def _assign_warp(it):
+    """Give the link the next ready WARP exit of its platform's pool (each exit at most once per link)."""
+    tried = it.setdefault('warp_tried', [])
+    url = warp.pick((it.get('platform') or '').lower(), tried)
+    if not url:
+        return False
+    tried.append(url)
+    it['warp_exit'] = url
+    it['proxy_tier'] = 'warp'
+    return True
 
 
 def _advance_proxy(it, job=None):
@@ -526,9 +539,7 @@ def _advance_proxy(it, job=None):
     The paid steps never go past the job's cap."""
     tier = it.get('proxy_tier')
     platform = (it.get('platform') or '').lower()
-    if tier is None and _warp_for(it):
-        it['proxy_tier'] = 'warp'
-        it['warp_gen'] = warp.generation()
+    if tier in (None, 'warp') and _assign_warp(it):
         return True
     if _job_over_proxy_cap(job):
         return False
@@ -547,7 +558,9 @@ def _assign_initial_proxy(it, job=None):
         return
     platform = (it.get('platform') or '').lower()
     if platform in PROXY_FIRST_PLATFORMS and not _job_over_proxy_cap(job):
-        if CHEAP_LOCAL:
+        if _assign_warp(it):
+            it['direct_skipped'] = True
+        elif CHEAP_LOCAL:
             it['proxy_tier'] = 'cheap'
             it['direct_skipped'] = True
         elif RES_LOCAL:
@@ -555,9 +568,7 @@ def _assign_initial_proxy(it, job=None):
             it['direct_skipped'] = True
         return
     if _direct_refused(platform):
-        if _warp_for(it):
-            it['proxy_tier'] = 'warp'
-            it['warp_gen'] = warp.generation()
+        if _assign_warp(it):
             it['direct_skipped'] = True
         elif CHEAP_LOCAL:
             it['proxy_tier'] = 'cheap'
@@ -714,7 +725,7 @@ def _fetch_upstream(job, it, url, headers=None, proxy_ok=False):
     or when the planning check found that only the proxy can read this file (proxy_ok)."""
     tier = it.get('proxy_extract') or ('cheap' if proxy_ok else None)
     first = None
-    if _proxy_bound(it, url) and _local_proxy(tier):
+    if _proxy_bound(it, url) and _local_proxy(tier, it):
         # A direct read of this address always ends in 403. Skip both doomed tries (about 1.6 s).
         first = RuntimeError('HTTP Error 403: address bound to the extraction proxy')
     else:
@@ -900,8 +911,6 @@ def _run_item(job, it, kind):
         print('failed:', it['url'], '-> collection link refused', flush=True)
         return
     _assign_initial_proxy(it, job)
-    if it.get('proxy_tier') == 'warp':
-        warp.wait_idle()
     proxy = _item_proxy(job, it, it.get('proxy_tier'))
     source = None
     if not proxy and (it.get('platform') or '').lower() in ROTATE_PLATFORMS:
@@ -994,22 +1003,15 @@ def _run_item(job, it, kind):
                        and (it.get('platform') or '').lower() in CHEAP_RETRY_PLATFORMS and not _job_over_proxy_cap(job))
         if cheap_again:
             it['cheap_retried'] = True
-        # WARP was bot-checked: ask for a fresh anonymous registration once for this link (the host limits
-        # how often that can happen) and try WARP again; if it cannot be renewed, go on to the paid proxy.
-        warp_again = False
-        if refused and it.get('proxy_tier') == 'warp' and not it.get('warp_renewed'):
-            it['warp_renewed'] = True
-            warp_again = warp.rotate(it.get('warp_gen', 0), f"{it['platform']} bot check")
-            if warp_again:
-                it['warp_gen'] = warp.generation()
-        # WARP is being renewed (or restarted) while this link was running: the local SOCKS port refuses for a
-        # moment. Try WARP once more instead of dropping to the paid proxy.
+        # A WARP exit was bot-checked: put it aside (the host renews its anonymous registration in the background,
+        # within its limits) and go on to the next exit of the pool, then the paid proxy.
+        # A SOCKS port that refuses means that exit is being renewed or restarted: also move on to the next exit.
         low = raw.lower()
-        warp_conn = (it.get('proxy_tier') == 'warp' and not it.get('warp_conn_retried')
+        warp_conn = (it.get('proxy_tier') == 'warp' and not refused
                      and 'socks' in low and ('refused' in low or 'failed to establish' in low or 'timed out' in low))
-        if warp_conn:
-            it['warp_conn_retried'] = True
-        if (refused or warp_conn) and (cheap_again or warp_again or warp_conn or _advance_proxy(it, job)):
+        if it.get('proxy_tier') == 'warp' and (refused or warp_conn) and it.get('warp_exit'):
+            warp.bad(it['warp_exit'], f"{it['platform']} bot check" if refused else 'connection refused', renew=refused)
+        if (refused or warp_conn) and (cheap_again or _advance_proxy(it, job)):
             it['files'] = []
             it['assets'] = []
             it.pop('info', None)
@@ -1020,7 +1022,7 @@ def _run_item(job, it, kind):
                 _enqueue(kind, job.get('tier') or 'free', (job['id'], it['n']), front=True)
             with WAKE:
                 WAKE.notify_all()
-            print('proxy fallback for', it['platform'], it.get('proxy_tier'), 'again' if (cheap_again or warp_again or warp_conn) else '', flush=True)
+            print('proxy fallback for', it['platform'], it.get('proxy_tier'), 'again' if cheap_again else '', flush=True)
             return
         if any(w in msg.lower() for w in RATE_WORDS) and it['tries'] < len(RETRY_AFTER):
             it['not_before'] = time.time() + RETRY_AFTER[it['tries']]
@@ -1601,7 +1603,7 @@ class H(BaseHTTPRequestHandler):
                                         'bucket': bool(_s3), 'jobs': len(JOBS),
                                         'proxy_bytes': {name: counter.snapshot() for name, counter in COUNTERS.items()},
                                         'proxy_job_cap_mb': proxycount.JOB_CAP_BYTES // (1024 * 1024),
-                                        'warp': bool(warp.enabled() and warp.usable()),
+                                        'warp': bool(warp.enabled() and warp.usable('youtube')),
                                         'ipv6_rotation': bool(ipv6pool.network()),
                                         'hikerapi': dict(hikerapi.calls, enabled=hikerapi.enabled())})
         if path == '/api/config':
