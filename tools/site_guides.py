@@ -94,29 +94,48 @@ def _add_guides(page, TOOL, LIMITS_TABLE=""):
              ('Download one ZIP', 'Press Download. Your browser saves a ZIP of the MP3 files that worked.'),
          ])
 
-    page('/youtube-to-mp3/', 'YouTube to MP3: Convert Many Videos at Once',
-         'Convert many public YouTube videos to MP3 at once. Paste up to 33 links, or mix in TikTok and others, and save one ZIP.',
-         'YouTube to MP3 for <span class="m">a whole list at once</span>',
+    page('/youtube-to-mp3/', 'YouTube to MP3 Converter: Many Videos at Once',
+         'YouTube to MP3 converter for lists of videos. Paste up to 33 YouTube links, get 192 kbps MP3 files in one ZIP. No extension, no login.',
+         'YouTube to MP3 converter for <span class="m">a whole list at once</span>',
          f"""
-<h1>YouTube to MP3 for many videos at once</h1>
-<p class="lead">Paste a list of public YouTube or Shorts links, choose Audio (MP3), and save one ZIP of sound files. You can also add public TikTok or Instagram video links in the same batch.</p>
+<h1>YouTube to MP3 converter for many videos at once</h1>
+<p class="lead">Paste a list of public YouTube or Shorts links, choose Audio (MP3), and save one ZIP of sound files. You can add public TikTok or Instagram video links to the same batch.</p>
 {TOOL}
 <p class="small">Limits: up to 33 links, about 10 minutes per video.</p>
 <div class="prose">
-<h2>A list of YouTube links, one ZIP of MP3 files</h2>
-<p>Copy each watch or Shorts link (youtube.com/watch, youtu.be, or youtube.com/shorts). Press Add link, or paste several addresses into one field and they split into rows. Set the format to Audio (MP3) and press Download. The picture is discarded; the sound is saved as 192 kbps MP3.</p>
-<p>Members-only videos, private videos, and age-restricted videos that need a Google login cannot be converted here. The site never logs in to YouTube. A video longer than the limit is refused on that row only.</p>
+<h2>How to convert a YouTube link to MP3</h2>
+<h3>Copy the video link</h3>
+<p>Open the public video on YouTube, press Share, then Copy link. A youtube.com/watch address, a short youtu.be link, and a youtube.com/shorts link all work. Copy as many videos as you need before you come back.</p>
+<h3>Paste the links and choose Audio (MP3)</h3>
+<p>Press Add link for each address, or paste several links into one field and they split into rows. Open the format menu in the box above and pick Audio (MP3). If you leave it on Auto or Video (MP4), you get the picture too.</p>
+<h3>Download one ZIP</h3>
+<p>Press Download. The server takes the sound track of each video and saves it as a 192 kbps MP3, named after the video. When the rows finish, your browser saves one ZIP. On a computer or Android it usually lands in Downloads. On an iPhone, open it in Files.</p>
+<h2>What you get</h2>
+<p>One MP3 file per video, 192 kbps, with the picture left out. A video that fails does not cancel the others. The reason is shown on that row and written to failures.txt in the ZIP. There is no extension to install and no account on this site, so it works the same on a phone and on a computer.</p>
+<h2>YouTube video to MP3, Shorts, and music videos</h2>
+<p>A normal public video, a Short, and a public music video are all treated the same way: paste the link and get the sound. If you want the vertical clip instead of only its sound, use the <a href="/youtube-shorts-downloader/">YouTube Shorts downloader</a>. If you want the picture, use <a href="/youtube-video-downloader/">YouTube to MP4</a>.</p>
+<p>A video longer than about 10 minutes is refused on its row, so a long mix or a full-length set will not convert here. Members-only videos, private videos, purchased films, and age-restricted videos that ask you to sign in cannot be converted, because the site never logs in to YouTube.</p>
 <h2>Not just YouTube</h2>
-<p>Unlike a YouTube-only converter, this downloader can put TikTok, Instagram, or Vimeo video links in the same MP3 batch. That is the bulk, multi-network design: one list, one ZIP. If you also want the pictures or the MP4 files, use the <a href="/youtube-downloader/">YouTube video downloader</a> with Auto or Video (MP4) instead.</p>
-<p>Related: <a href="/mp3-downloader/">MP3 downloader</a>, <a href="/how-to/youtube/">YouTube bulk guide</a>, <a href="/troubleshooting/">troubleshooting</a>.</p>
+<p>Unlike a YouTube-only converter, this downloader can put TikTok, Instagram, Vimeo, or other public video links in the same MP3 batch. That is the bulk, multi-network design: one list, one ZIP. See the <a href="/mp3-downloader/">MP3 downloader</a> for the other sites, or the <a href="/youtube-downloader/">YouTube video downloader</a> for MP4.</p>
+<p>Convert only videos you made, or that you have the right to save, such as your own uploads or music that is licensed for reuse. See the <a href="/terms/">terms</a>.</p>
+<p>Related: <a href="/mp3-downloader/">MP3 downloader</a>, <a href="/how-to/youtube/">YouTube bulk guide</a>, <a href="/soundcloud-downloader/">SoundCloud to MP3</a>, <a href="/troubleshooting/">troubleshooting</a>.</p>
 </div>
 """,
          tool=True, crumb='YouTube to MP3',
          faq=[
+             ('How do I convert a YouTube link to MP3?', 'Copy the link of a public video, paste it in the box, set the format to Audio (MP3), and press Download. You get a 192 kbps MP3 in a ZIP.'),
              ('Does a playlist link convert every video?', 'No. A link to one video in a playlist converts that video only. Add each video you want, up to 33 on this page.'),
+             ('What is the MP3 quality?', '192 kbps. The sound comes from the audio that YouTube already serves for the video, so a low-quality upload stays low quality.'),
              ('Are Shorts supported?', 'Yes. A public Shorts link is treated like any other public YouTube video.'),
+             ('How long can the video be?', 'About 10 minutes. A longer video is refused on its row, and the other links still finish.'),
              ('Can I mix TikTok links into a YouTube to MP3 batch?', 'Yes. Every public video this downloader can read can share the same MP3 batch.'),
-             ('Is this free?', 'Yes, with the limits above. No extension and no YouTube login.'),
+             ('Do I need an extension or an account?', 'No. It runs in your browser page, with no extension and no login on this site.'),
+             ('Is this free?', 'Yes, with the limits above.'),
+         ],
+         howto=[
+             ('Copy the YouTube links', 'Press Share, then Copy link, on each public video or Short.'),
+             ('Choose Audio (MP3)', 'Paste up to 33 links into the box and set the format to Audio (MP3).'),
+             ('Download one ZIP', 'Press Download. Your browser saves a ZIP of 192 kbps MP3 files.'),
          ])
 
     page('/tiktok-to-mp3/', 'TikTok to MP3: Sound From Many Videos at Once',
@@ -266,11 +285,12 @@ def _add_guides(page, TOOL, LIMITS_TABLE=""):
 <li><a href="/instagram-downloader/">Instagram</a> — public Reels, video posts, photos, and carousel slides. Not Stories, Highlights, or private accounts.</li>
 <li><a href="/tiktok-downloader/">TikTok</a> — public videos without the TikTok watermark (see the <a href="/tiktok-downloader-no-watermark/">no-watermark page</a>), and photo slideshows. Not Stories.</li>
 <li><a href="/facebook-downloader/">Facebook</a> — public videos (one file, HD when it exists), <a href="/facebook-reels-downloader/">Reels</a>, and public photo posts. facebook.com/reel and fb.watch links work when the Reel is public.</li>
-<li><a href="/twitter-downloader/">X (Twitter)</a> — public videos and images.</li>
+<li><a href="/twitter-downloader/">X (Twitter)</a> — public videos and images, and GIFs saved as looping MP4 (see the <a href="/twitter-gif-downloader/">GIF page</a>).</li>
 <li><a href="/pinterest-downloader/">Pinterest</a> — public pins: picture, carousel slides, or video.</li>
 <li><a href="/reddit-downloader/">Reddit</a> — public videos, images, and galleries, without a Reddit login.</li>
 <li><a href="/vimeo-downloader/">Vimeo</a> — public videos as MP4 or MP3. Login-only Vimeo videos are skipped.</li>
 <li><a href="/dailymotion-downloader/">Dailymotion</a> — public videos. Without a Dailymotion login the public file is often only 288p.</li>
+<li><a href="/soundcloud-downloader/">SoundCloud</a> — public tracks as MP3, up to about 10 minutes. Only for audio you have the right to save.</li>
 </ul>
 <h2>Image libraries</h2>
 <ul>
