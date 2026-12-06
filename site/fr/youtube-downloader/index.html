@@ -246,7 +246,7 @@ html.no-ads .ad-slot{display:none !important}
 <div class="prose">
 
 <h2>Comment télécharger plusieurs vidéos YouTube à la fois</h2>
-<p>Ouvrez la vidéo ou le Short et copiez l’adresse. Fonctionnent youtube.com/watch?v=…, youtu.be/… et youtube.com/shorts/…. Un lien vers une vidéo dans une playlist n’enregistre que cette vidéo, pas toute la liste. Une chaîne ou la page d’accueil n’est pas un fichier vidéo.</p>
+<p>Ouvrez la vidéo ou le Short et copiez l’adresse. Fonctionnent youtube.com/watch?v=…, youtu.be/…, youtube.com/shorts/… et une page de playlist youtube.com/playlist?list=…. Oui, si vous collez une page de playlist (youtube.com/playlist?list=…). Chaque vidéo devient sa propre ligne, jusqu’à 33 dans une tâche — la même limite que pour les liens collés. Si la playlist est plus longue, seules les 33 premières sont incluses et la page l’indique. Un lien vers une vidéo dans une playlist (watch?v=…&list=…) n’enregistre toujours que cette vidéo. Une page de chaîne ou un Mix YouTube ne télécharge pas toutes les vidéos.</p>
 <p>Les vidéos réservées aux membres, les vidéos privées et celles avec restriction d’âge qui demandent une connexion ne peuvent pas être enregistrées, car ce site n’entre pas dans Google. Collez la liste dans le cadre ci-dessus, jusqu’à 33 sur cette page, et appuyez sur Télécharger. Vous pouvez aussi ajouter des liens Instagram ou TikTok publics au même lot.</p>
 <h2>MP4, MP3 et Shorts</h2>
 <p>Auto ou Vidéo (MP4) conserve la vidéo, jusqu’à 720p sur cette page, y compris 720×1280 pour un Short vertical. Audio (MP3) garde le son à 192 kbps et ignore l’image.</p>
@@ -686,6 +686,7 @@ window.bmdTrack = function (name, params) {
       var msg = (job.phase === 'packing' ? t('packing') : t('keep_open'));
       box.append(el('div', 'small', ok + ' ' + t('of') + ' ' + job.items.length + ' ' + t('done_word') + '. ' + msg));
     }
+    if (job.notice) box.append(el('div', 'small', job.notice));
     job.items.forEach(function (i) {
       var st = normState(i.state);
       var row = el('div', 'it'), what = el('div');
@@ -831,7 +832,7 @@ window.bmdTrack = function (name, params) {
       .then(function (j) {
         reported = {};
         if (window.bmdTrack) submitted.forEach(function (u) { window.bmdTrack('link_submitted', {platform: platformOf(u)}); });
-        job = {id: j.id, done: false, phase: 'running', items: submitted.map(function (u, n) { return {n: n, url: u, platform: platformOf(u), state: 'queued', percent: 0, title: '', error: '', links: []}; })};
+        job = {id: j.id, done: false, phase: j.phase || 'running', notice: j.notice || '', items: (j.items && j.items.length) ? j.items : submitted.map(function (u, n) { return {n: n, url: u, platform: platformOf(u), state: 'queued', percent: 0, title: '', error: '', links: []}; })};
         if (window.turnstile && turnstileKey) { try { turnstile.reset(); } catch (e) {} }
         renderJob(); poll();
       })

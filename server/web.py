@@ -395,9 +395,15 @@ def over_hour_limit(who, adding, now=None):
     return len(seen) + int(adding) > LINKS_PER_HOUR
 
 
-def new_job(text, quality, who, photos=False, tier='free', over_limit_ok=False, country='', lang='', vid=''):
+def new_job(text, quality, who, photos=False, tier='free', over_limit_ok=False, country='', lang='', vid='', prepared=None):
     limits = tiers.limits_for(tier, MAX_LINKS, _cap(), MAX_DURATION)
-    links = engine.links_in(text, limit=limits['max_links'] + 1)
+    if prepared is None:
+        try:
+            links, notice = engine.expand_job_links(text, limits['max_links'])
+        except engine.TooManyLinks:
+            raise ValueError(f'Up to {limits["max_links"]} links at once on the {limits["name"]} plan.')
+    else:
+        links, notice = prepared
     if not links:
         raise ValueError('No links found. Paste links that start with https://')
     if len(links) > limits['max_links']:
@@ -415,7 +421,7 @@ def new_job(text, quality, who, photos=False, tier='free', over_limit_ok=False, 
         seen = visitors.remember(vid, when=now)
         job = {'id': jid, 'who': who, 'created': now, 'expires': now + KEEP, 'quality': quality, 'photos': bool(photos),
                'tier': limits['name'], 'limits': limits, 'folder': folder, 'country': country, 'lang': lang,
-               'done': False, 'zip': None, 'zip_error': None, 'bytes': 0,
+               'done': False, 'zip': None, 'zip_error': None, 'bytes': 0, 'notice': notice or '',
                'items': [{'n': i, 'url': u, 'platform': engine.platform(u), 'state': 'queued', 'percent': 0,
                           'title': '', 'files': [], 'links': [], 'assets': [], 'delivery': '',
                           'error': '', 'tries': 0, 'not_before': 0, 'use_proxy': False}
@@ -1257,12 +1263,15 @@ def downloads_idle():
 
 def public(job):
     phase = 'done' if job['done'] is True else ('packing' if job['done'] == 'packing' else 'running')
-    return {'id': job['id'], 'done': job['done'] is True, 'phase': phase, 'expires': job['expires'],
-            'zip': job['zip'], 'zip_error': job['zip_error'], 'client_zip': bool(job.get('client_zip')),
-            'proxy': job.get('proxy') or {'extract': False, 'media': False, 'bytes': 0},
-            'items': [{k: it[k] for k in ('n', 'url', 'platform', 'state', 'percent', 'title', 'error', 'links', 'delivery')
-                       if k in it}
-                      for it in job['items']]}
+    out = {'id': job['id'], 'done': job['done'] is True, 'phase': phase, 'expires': job['expires'],
+           'zip': job['zip'], 'zip_error': job['zip_error'], 'client_zip': bool(job.get('client_zip')),
+           'proxy': job.get('proxy') or {'extract': False, 'media': False, 'bytes': 0},
+           'items': [{k: it[k] for k in ('n', 'url', 'platform', 'state', 'percent', 'title', 'error', 'links', 'delivery')
+                      if k in it}
+                     for it in job['items']]}
+    if job.get('notice'):
+        out['notice'] = job['notice']
+    return out
 
 
 def config_public(limits=None):
@@ -1775,7 +1784,11 @@ class H(BaseHTTPRequestHandler):
             limits = self._limits()
             quality, save_photos = resolve_request(body, limits['max_quality'])
             text = str(body.get('text', ''))
-            adding = len(engine.links_in(text, limit=limits['max_links'] + 1))
+            try:
+                prepared = engine.expand_job_links(text, limits['max_links'])
+            except engine.TooManyLinks:
+                raise ValueError(f'Up to {limits["max_links"]} links at once on the {limits["name"]} plan.')
+            adding = len(prepared[0])
             past_limit = over_hour_limit(self.who(), adding)
             # The check is off until the hour limit is hit, and off entirely when no secret is set.
             if past_limit and TURNSTILE_SECRET:
@@ -1784,11 +1797,11 @@ class H(BaseHTTPRequestHandler):
                     return self.send_json(429, {'error': turned, 'turnstile_required': True})
             country, lang = self.visitor_country_lang()
             jid = new_job(text, quality, self.who(), save_photos, limits['name'], over_limit_ok=past_limit and bool(TURNSTILE_SECRET),
-                          country=country, lang=lang, vid=str(body.get('vid') or ''))
+                          country=country, lang=lang, vid=str(body.get('vid') or ''), prepared=prepared)
             email = self._session_email()
             if email and fastspring.premium_for_email(email):
                 auth.add_month_links(email, len(JOBS[jid]['items']))
-            return self.send_json(200, {'id': jid})
+            return self.send_json(200, public(JOBS[jid]))
         except PermissionError as e:
             return self.send_json(429, {'error': str(e)})
         except ValueError as e:

@@ -246,7 +246,7 @@ html.no-ads .ad-slot{display:none !important}
 <div class="prose">
 
 <h2>So laden Sie viele YouTube-Videos auf einmal herunter</h2>
-<p>Öffnen Sie das Video oder das Short und kopieren Sie die Adresse. Es funktionieren youtube.com/watch?v=…, youtu.be/… und youtube.com/shorts/…. Ein Link zu einem Video in einer Playlist lädt nur dieses Video, nicht die ganze Liste. Ein Kanal oder die Startseite ist keine Videodatei.</p>
+<p>Öffnen Sie das Video oder das Short und kopieren Sie die Adresse. Es funktionieren youtube.com/watch?v=…, youtu.be/…, youtube.com/shorts/… und eine Playlist-Seite youtube.com/playlist?list=…. Ja, wenn Sie eine Playlist-Seite einfügen (youtube.com/playlist?list=…). Jedes Video wird zu einer eigenen Zeile, bis zu 33 in einem Auftrag — dasselbe Limit wie bei eingefügten Links. Ist die Playlist länger, werden nur die ersten 33 übernommen und die Seite sagt das. Ein Link zu einem Video in einer Playlist (watch?v=…&list=…) speichert weiter nur dieses Video. Eine Kanal-Seite oder ein YouTube-Mix lädt nicht jedes Video herunter.</p>
 <p>Mitglieder-Videos, private Videos und altersbeschränkte Videos, die eine Anmeldung verlangen, können nicht gespeichert werden, weil diese Seite sich nicht bei Google anmeldet. Fügen Sie die Liste in das Feld oben ein, bis zu 33 auf dieser Seite, und tippen Sie auf Herunterladen. Sie können öffentliche Instagram- oder TikTok-Links in denselben Auftrag aufnehmen.</p>
 <h2>MP4, MP3 und Shorts</h2>
 <p>Auto oder Video (MP4) behält das Video, auf dieser Seite bis 720p, einschließlich 720×1280 bei einem Hochkant-Short. Audio (MP3) behält den Ton mit 192 kbit/s und lässt das Bild weg.</p>
@@ -686,6 +686,7 @@ window.bmdTrack = function (name, params) {
       var msg = (job.phase === 'packing' ? t('packing') : t('keep_open'));
       box.append(el('div', 'small', ok + ' ' + t('of') + ' ' + job.items.length + ' ' + t('done_word') + '. ' + msg));
     }
+    if (job.notice) box.append(el('div', 'small', job.notice));
     job.items.forEach(function (i) {
       var st = normState(i.state);
       var row = el('div', 'it'), what = el('div');
@@ -831,7 +832,7 @@ window.bmdTrack = function (name, params) {
       .then(function (j) {
         reported = {};
         if (window.bmdTrack) submitted.forEach(function (u) { window.bmdTrack('link_submitted', {platform: platformOf(u)}); });
-        job = {id: j.id, done: false, phase: 'running', items: submitted.map(function (u, n) { return {n: n, url: u, platform: platformOf(u), state: 'queued', percent: 0, title: '', error: '', links: []}; })};
+        job = {id: j.id, done: false, phase: j.phase || 'running', notice: j.notice || '', items: (j.items && j.items.length) ? j.items : submitted.map(function (u, n) { return {n: n, url: u, platform: platformOf(u), state: 'queued', percent: 0, title: '', error: '', links: []}; })};
         if (window.turnstile && turnstileKey) { try { turnstile.reset(); } catch (e) {} }
         renderJob(); poll();
       })

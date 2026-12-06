@@ -124,7 +124,7 @@ def _add_guides(page, TOOL, LIMITS_TABLE=""):
          tool=True, crumb='YouTube to MP3',
          faq=[
              ('How do I convert a YouTube link to MP3?', 'Copy the link of a public video, paste it in the box, set the format to Audio (MP3), and press Download. You get a 192 kbps MP3 in a ZIP.'),
-             ('Does a playlist link convert every video?', 'No. A link to one video in a playlist converts that video only. Add each video you want, up to 33 on this page.'),
+             ('Does a playlist link convert every video?', 'Yes, if you paste a playlist page (youtube.com/playlist?list=…). Each video is converted to MP3 as its own row, up to 33 in one job. If the playlist is longer, only the first 33 are included and the page tells you. A watch?v=…&list=… link still converts that one video. A channel page or a YouTube Mix does not convert every video.'),
              ('What is the MP3 quality?', '192 kbps. The sound comes from the audio that YouTube already serves for the video, so a low-quality upload stays low quality.'),
              ('Are Shorts supported?', 'Yes. A public Shorts link is treated like any other public YouTube video.'),
              ('How long can the video be?', 'About 10 minutes. A longer video is refused on its row, and the other links still finish.'),
@@ -281,7 +281,7 @@ def _add_guides(page, TOOL, LIMITS_TABLE=""):
 <div class="prose">
 <h2>Video and photo networks</h2>
 <ul>
-<li><a href="/youtube-downloader/">YouTube</a> — public videos and Shorts as MP4, or MP3. A playlist link saves that one video, not the whole playlist. Age-restricted videos that need a login are skipped.</li>
+<li><a href="/youtube-downloader/">YouTube</a> — public videos and Shorts as MP4, or MP3. A youtube.com/playlist?list=… page downloads the videos in that list, up to 33 in one job. A watch?v=…&list=… link still saves that one video. Age-restricted videos that need a login are skipped.</li>
 <li><a href="/instagram-downloader/">Instagram</a> — public Reels, video posts, photos, and carousel slides. Not Stories, Highlights, or private accounts.</li>
 <li><a href="/tiktok-downloader/">TikTok</a> — public videos without the TikTok watermark (see the <a href="/tiktok-downloader-no-watermark/">no-watermark page</a>), and photo slideshows. Not Stories.</li>
 <li><a href="/facebook-downloader/">Facebook</a> — public videos (one file, HD when it exists), <a href="/facebook-reels-downloader/">Reels</a>, and public photo posts. facebook.com/reel and fb.watch links work when the Reel is public.</li>

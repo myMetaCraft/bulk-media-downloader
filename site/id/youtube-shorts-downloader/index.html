@@ -249,7 +249,7 @@ html.no-ads .ad-slot{display:none !important}
 <p>Di halaman ini setiap Short adalah MP4 hingga 720p pada sisi pendek, jadi Short vertikal dapat berukuran 720×1280, atau hanya suaranya sebagai MP3 192 kbps. Untuk video biasa, gunakan <a href="/id/youtube-downloader/">pengunduh YouTube</a> atau halaman <a href="/id/youtube-video-downloader/">YouTube ke MP4</a>.</p>
 <p>Shorts dengan batasan usia memerlukan login dan tidak dapat diunduh. Jika YouTube meminta konfirmasi bahwa Anda bukan bot, tunggu sebentar dan coba lagi baris itu.</p>
 <h2>Yang tidak dilakukan halaman ini</h2>
-<p>Tidak masuk ke Google. Tidak mengunduh seluruh saluran atau seluruh playlist: tautan ke Short di dalam playlist hanya menyimpan Short itu. Baris yang gagal masuk ke failures.txt.</p>
+<p>Tidak masuk ke Google. Halaman playlist mengunduh video itu, hingga 33 dalam satu tugas. Tautan ke Short di dalam playlist hanya menyimpan Short itu. Halaman saluran tidak mengunduh semua Short. Baris yang gagal masuk ke failures.txt.</p>
 <p>Lihat juga: <a href="/id/youtube-to-mp3/">YouTube ke MP3</a>, <a href="/id/how-to/youtube/">panduan massal YouTube</a>, <a href="/id/tiktok-downloader/">TikTok</a>.</p>
 
 
@@ -683,6 +683,7 @@ window.bmdTrack = function (name, params) {
       var msg = (job.phase === 'packing' ? t('packing') : t('keep_open'));
       box.append(el('div', 'small', ok + ' ' + t('of') + ' ' + job.items.length + ' ' + t('done_word') + '. ' + msg));
     }
+    if (job.notice) box.append(el('div', 'small', job.notice));
     job.items.forEach(function (i) {
       var st = normState(i.state);
       var row = el('div', 'it'), what = el('div');
@@ -828,7 +829,7 @@ window.bmdTrack = function (name, params) {
       .then(function (j) {
         reported = {};
         if (window.bmdTrack) submitted.forEach(function (u) { window.bmdTrack('link_submitted', {platform: platformOf(u)}); });
-        job = {id: j.id, done: false, phase: 'running', items: submitted.map(function (u, n) { return {n: n, url: u, platform: platformOf(u), state: 'queued', percent: 0, title: '', error: '', links: []}; })};
+        job = {id: j.id, done: false, phase: j.phase || 'running', notice: j.notice || '', items: (j.items && j.items.length) ? j.items : submitted.map(function (u, n) { return {n: n, url: u, platform: platformOf(u), state: 'queued', percent: 0, title: '', error: '', links: []}; })};
         if (window.turnstile && turnstileKey) { try { turnstile.reset(); } catch (e) {} }
         renderJob(); poll();
       })

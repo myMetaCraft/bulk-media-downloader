@@ -4025,10 +4025,9 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                         ('Tylko TikTok?', 'Nie. Do jednego zadania możesz dodać 12 serwisów.'),
                                         ('Stories?', 'Nieobsługiwane. Strona się nie loguje.')]},
         '/youtube-downloader/': {'title': 'Downloader YouTube: filmy i Shorts hurtowo',
-                                 'desc': 'Publiczne filmy i Shorts z YouTube, do 33 w ZIP-ie. Playlisty strona nie '
-                                         'przegląda. MP4 albo MP3 (192 kbps). Inne serwisy możesz dodać do listy.',
+                                 'desc': 'Publiczne filmy i Shorts z YouTube, do 33 w ZIP-ie. Strona playlisty YouTube pobiera do 33 filmów w jednym zadaniu. MP4 albo MP3 (192 kbps). Inne serwisy możesz dodać do listy.',
                                  'h1': 'Downloader YouTube do <span class="m">wielu linków naraz</span>',
-                                 'lead': 'Wklej listę publicznych filmów albo Shorts i zapisz jeden ZIP. Do 33 pozycji i 720p. Pionowy Short ma limit na krótszym boku (720×1280). Link do playlisty albo kanału nie ściąga całej zawartości. To samo narzędzie jest powyżej.',
+                                 'lead': 'Wklej listę publicznych filmów albo Shorts i zapisz jeden ZIP. Do 33 pozycji i 720p. Pionowy Short ma limit na krótszym boku (720×1280). Strona playlisty YouTube pobiera do 33 filmów w jednym zadaniu. Strona kanału nie ściąga całej zawartości. To samo narzędzie jest powyżej.',
                                  'crumb': 'Downloader YouTube',
                                  'tool': True,
                                  'howto': [('Skopiuj link każdego filmu',
@@ -4050,7 +4049,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                'TikTok, Instagram i Vimeo mogą być w tym samym ZIP-ie. Gdy są '
                                                'zdjęcia, zostaw Auto. MP3 pomija zdjęcia.']],
                                  'faq': [('Playlista jednym linkiem?',
-                                          'Nie. Wklej link każdego filmu. Do 33 pozycji.'),
+                                          'Tak, jeśli wkleisz stronę playlisty (youtube.com/playlist?list=…). Każdy film trafia do osobnego wiersza, do 33 w jednym zadaniu — ten sam limit co przy wklejonych linkach. Jeśli playlista jest dłuższa, wchodzi tylko pierwszych 33 i strona o tym informuje. Link do jednego filmu w playliście (watch?v=…&list=…) nadal zapisuje tylko ten film. Strona kanału albo YouTube Mix nie pobiera wszystkich filmów.'),
                                          ('Shorts i długi film w jednym ZIP-ie?', 'Tak. Shorts zostaje pionowy.'),
                                          ('Filmy z ograniczeniem wieku?',
                                           'Te, które wymagają logowania Google, są pomijane.'),
@@ -4381,7 +4380,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                          'Ja. Laat Auto aan als er foto’s bij zitten.')]},
         '/youtube-downloader/': {'title': 'YouTube-downloader: video’s en Shorts in bulk',
                                  'desc': 'Openbare YouTube-video’s en Shorts, tot 33, als MP4 of MP3 in een ZIP. '
-                                         'Een playlistlink opent niet de hele lijst. Andere sites kun je '
+                                         'Een playlistpagina (youtube.com/playlist?list=…) downloadt tot 33 video’s in één opdracht. Andere sites kun je '
                                          'toevoegen.',
                                  'h1': 'YouTube-downloader voor <span class="m">meerdere video’s tegelijk</span>',
                                  'lead': 'Plak openbare YouTube-video’s en Shorts, tot 33 op deze site, en '
@@ -4411,7 +4410,7 @@ LANDERS = {'es': {'/pinterest-downloader/': {'title': 'Descargar Pinterest: pine
                                                'overgeslagen. De reden staat in de rij en in failures.txt. '
                                                'Ongeveer een uur na de ZIP verdwijnt de serverkopie.']],
                                  'faq': [('Opent één playlistlink alle video’s?',
-                                          'Nee. Plak de link van elke video die je nodig hebt.'),
+                                          'Ja, als je een playlistpagina plakt (youtube.com/playlist?list=…). Elke video wordt een eigen rij, tot 33 in één opdracht — dezelfde limiet als geplakte links. Is de playlist langer, dan gaan alleen de eerste 33 mee en zegt de pagina dat. Een link naar één video in een playlist (watch?v=…&list=…) slaat nog steeds alleen die video op. Een kanaalpagina of een YouTube-mix downloadt niet elke video.'),
                                          ('Ook Shorts?',
                                           'Ja. De 720p-limiet geldt op de korte zijde, dus 720×1280 verticaal.'),
                                          ('Leeftijdsbeperking?',

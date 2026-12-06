@@ -249,7 +249,7 @@ html.no-ads .ad-slot{display:none !important}
 <p>Sur cette page chaque Short est un MP4 jusqu’à 720p sur le petit côté, donc un Short vertical peut faire 720×1280, ou seulement le son en MP3 à 192 kbps. Pour les vidéos ordinaires, utilisez le <a href="/fr/youtube-downloader/">téléchargeur YouTube</a> ou la page <a href="/fr/youtube-video-downloader/">YouTube vers MP4</a>.</p>
 <p>Les Shorts soumis à une restriction d’âge nécessitent une connexion et ne peuvent pas être téléchargés. Si YouTube demande de confirmer que vous n’êtes pas un robot, attendez un peu et réessayez cette ligne.</p>
 <h2>Ce que cette page ne fait pas</h2>
-<p>Elle ne se connecte pas à Google. Elle ne télécharge pas toute une chaîne ni toute une playlist : un lien vers un Short dans une playlist n’enregistre que ce Short. Les lignes en échec vont dans failures.txt.</p>
+<p>Elle ne se connecte pas à Google. Une page de playlist télécharge ces vidéos, jusqu’à 33 dans une tâche. Un lien vers un Short dans une playlist n’enregistre que ce Short. Une page de chaîne ne télécharge pas tous les Shorts. Les lignes en échec vont dans failures.txt.</p>
 <p>Voir aussi : <a href="/fr/youtube-to-mp3/">YouTube vers MP3</a>, <a href="/fr/how-to/youtube/">guide YouTube en lot</a>, <a href="/fr/tiktok-downloader/">TikTok</a>.</p>
 
 
@@ -683,6 +683,7 @@ window.bmdTrack = function (name, params) {
       var msg = (job.phase === 'packing' ? t('packing') : t('keep_open'));
       box.append(el('div', 'small', ok + ' ' + t('of') + ' ' + job.items.length + ' ' + t('done_word') + '. ' + msg));
     }
+    if (job.notice) box.append(el('div', 'small', job.notice));
     job.items.forEach(function (i) {
       var st = normState(i.state);
       var row = el('div', 'it'), what = el('div');
@@ -828,7 +829,7 @@ window.bmdTrack = function (name, params) {
       .then(function (j) {
         reported = {};
         if (window.bmdTrack) submitted.forEach(function (u) { window.bmdTrack('link_submitted', {platform: platformOf(u)}); });
-        job = {id: j.id, done: false, phase: 'running', items: submitted.map(function (u, n) { return {n: n, url: u, platform: platformOf(u), state: 'queued', percent: 0, title: '', error: '', links: []}; })};
+        job = {id: j.id, done: false, phase: j.phase || 'running', notice: j.notice || '', items: (j.items && j.items.length) ? j.items : submitted.map(function (u, n) { return {n: n, url: u, platform: platformOf(u), state: 'queued', percent: 0, title: '', error: '', links: []}; })};
         if (window.turnstile && turnstileKey) { try { turnstile.reset(); } catch (e) {} }
         renderJob(); poll();
       })

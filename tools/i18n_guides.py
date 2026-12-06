@@ -3423,15 +3423,13 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                 'Dźwięk (MP3) bierze publiczną ścieżkę w 192 kbps. '],
                                ['Czego strona nie obsługuje',
                                 'Prywatne treści, Stories, Highlights, hasła i YouTube z ograniczeniem wieku '
-                                'wymagającym logowania Google odpadają. Playlist, tablic, profili i photostreamów '
-                                'strona nie przegląda w całości. Wyjątkiem jest publiczny album Imgura. Wikimedia '
-                                'to tylko bieżący plik.'],
+                                'wymagającym logowania Google odpadają. Strona playlisty YouTube pobiera do 33 filmów w jednym zadaniu. Tablic, profili i photostreamów strona nie przegląda w całości. Wyjątkiem jest publiczny album Imgura. Wikimedia to tylko bieżący plik.'],
                                ['Jak powstaje ZIP',
                                 'ZIP powstaje w przeglądarce. Porażki trafiają do failures.txt, reszta idzie '
                                 'dalej. Około godziny po przygotowaniu kopia na serwerze jest usuwana.']],
                   'faq': [('Stories albo Highlights?', 'Nie. W żadnym serwisie, bo strona się nie loguje.'),
                           ('Playlista jednym linkiem?',
-                           'Nie. Wklej każdy potrzebny film. Wyjątkiem jest publiczny album Imgura.'),
+                           'Strona playlisty YouTube (youtube.com/playlist?list=…) pobiera filmy z listy, do 33 w jednym zadaniu. Jeśli playlista jest dłuższa, wchodzi tylko pierwszych 33 i strona o tym informuje. Publiczny album Imgura też się rozwija. Link watch?v=…&list=… nadal zapisuje tylko ten film. Tablice, profile, kanały i YouTube Mix nie są pobierane jako cała kolekcja.'),
                           ('Jakość MP3?', '192 kbps.'),
                           ('Czy są reklamy?', 'Obecnie wyłączone.'),
                           ('Czy po porażce zostają inne pliki?',
@@ -3495,7 +3493,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                            ['Czego nie obsługujemy',
                                             'Prywatne treści, hasła, chronione konta, zamknięte grupy, '
                                             'ograniczenie wieku wymagające logowania Google, Stories, Highlights, '
-                                            'sam tekst, całe playlisty, tablice, profile, photostreamy oraz stare '
+                                            'sam tekst, całe kanały, tablice, profile, photostreamy (strona playlisty YouTube pobiera do 33 filmów) oraz stare '
                                             'wersje i całe kategorie Wikimedia. Ta lista nie jest obietnicą '
                                             'przyszłej obsługi.']],
                               'faq': [('Posty wymagające logowania?', 'Nie. Tylko to, co otwiera się bez konta.'),
@@ -3694,7 +3692,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                   'sections': [['Wat je hier wél in één taak doet',
                                                 'Een mislukte rij gaat naar failures.txt en stopt de rest niet.'],
                                                ['Waar we niet omheen praten',
-                                                'De site logt niet in. Stories, Highlights, privéposts en leeftijdsbeperkte YouTube-video’s die een Google-aanmelding vragen, ontbreken hier bewust. De kwaliteit is 720p en ongeveer 10 minuten. Een playlist, bord of profiel wordt niet als collectie afgelopen, op een openbaar Imgur-album na.'],
+                                                'De site logt niet in. Stories, Highlights, privéposts en leeftijdsbeperkte YouTube-video’s die een Google-aanmelding vragen, ontbreken hier bewust. De kwaliteit is 720p en ongeveer 10 minuten. Een YouTube-playlistpagina downloadt tot 33 video’s in één opdracht. Borden, profielen en kanalen worden niet als collectie afgelopen, op een openbaar Imgur-album na.'],
                                                ['Snelheid en eerlijke vergelijking',
                                                 'Wachttijd hangt af van de bron, de lengte van de bestanden, de '
                                                 'wachtrij en je verbinding. We publiceren geen verzonnen scores '

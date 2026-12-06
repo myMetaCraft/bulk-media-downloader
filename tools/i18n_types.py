@@ -1684,8 +1684,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                ('Puis-je télécharger YouTube en MP3 ?',
                                                 'Oui. Choisissez Audio (MP3) ; le débit est de 192 kbps.'),
                                                ('Un lien de playlist télécharge-t-il toute la playlist ?',
-                                                'Un lien vers une vidéo dans une playlist n’enregistre que cette '
-                                                'vidéo.'),
+                                                'Oui, si vous collez une page de playlist (youtube.com/playlist?list=…). Chaque vidéo devient sa propre ligne, jusqu’à 33 dans une tâche. Un lien watch?v=…&list=… n’enregistre toujours que cette vidéo.'),
                                                ('Et les vidéos avec restriction d’âge ?',
                                                 'Elles ne peuvent pas être téléchargées. Ce site ne se connecte '
                                                 'pas à Google.')],
@@ -2435,9 +2434,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                   'auf dieser Seite.')],
                                        'sections': [['Was Sie erhalten',
                                                      'YouTube hält Bild und Ton oft getrennt; der Server fügt sie zu einem MP4 zusammen. Auf dieser Website ist das höchste Bild 720p. Videos länger als etwa 10 Minuten werden auf dieser Seite abgelehnt.',
-                                                     'Ein Link zu einem Video in einer Playlist lädt nur dieses '
-                                                     'Video herunter, nicht die ganze Liste. Kopieren Sie jedes '
-                                                     'gewünschte Video, bis zu 33 auf dieser Seite.'],
+                                                     'Eine Playlist-Seite (youtube.com/playlist?list=…) lädt die Videos der Liste herunter, jedes in einer eigenen Zeile, bis zu 33 in einem Auftrag. Ist die Playlist länger, werden nur die ersten 33 übernommen und die Seite sagt das. Ein watch?v=…&list=…-Link speichert weiter nur dieses Video.'],
                                                     ['Was diese Seite nicht tut',
                                                      'Sie meldet sich nicht bei Google an. Altersbeschränkte, '
                                                      'mitglieder-only oder private Videos können nicht gespeichert '
@@ -2451,8 +2448,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                ('Kann ich YouTube als MP3 herunterladen?',
                                                 'Ja. Wählen Sie Audio (MP3); die Bitrate ist 192 kbps.'),
                                                ('Lädt ein Playlist-Link die ganze Playlist herunter?',
-                                                'Ein Link zu einem Video in einer Playlist lädt nur dieses Video '
-                                                'herunter.'),
+                                                'Ja, wenn Sie eine Playlist-Seite einfügen (youtube.com/playlist?list=…). Jedes Video wird zu einer eigenen Zeile, bis zu 33 in einem Auftrag. Ein watch?v=…&list=…-Link speichert weiter nur dieses Video.'),
                                                ('Und altersbeschränkte Videos?',
                                                 'Sie können nicht heruntergeladen werden. Diese Website meldet '
                                                 'sich nicht bei Google an.')],
@@ -3159,10 +3155,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                       'possono scaricare. Se YouTube chiede di confermare che non '
                                                       'sei un robot, aspetta un po’ e riprova quella riga.'],
                                                      ['Cosa questa pagina non fa',
-                                                      'Non accede a Google. Non scarica un intero canale né '
-                                                      'un’intera playlist: un link a uno Short in una playlist '
-                                                      'salva solo quello Short. Le righe non riuscite vanno in '
-                                                      'failures.txt.',
+                                                      'Non accede a Google. Una pagina playlist scarica quei video, fino a 33 in un lavoro. Un link a uno Short in una playlist salva solo quello Short. Una pagina canale non scarica tutti gli Short. Le righe non riuscite vanno in failures.txt.',
                                                       'Vedi anche: <a href="/youtube-to-mp3/">YouTube in MP3</a>, '
                                                       '<a href="/how-to/youtube/">guida collettiva YouTube</a>, <a '
                                                       'href="/tiktok-downloader/">TikTok</a>.']],
@@ -3193,9 +3186,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                   'Il server unisce immagine e audio in un MP4, fino a 720p su questa pagina.')],
                                        'sections': [['Cosa ottieni',
                                                      'YouTube spesso tiene immagine e audio separati; il server li unisce in un MP4. Su questo sito l’immagine più alta è 720p. I video più lunghi di circa 10 minuti vengono rifiutati su questa pagina.',
-                                                     'Un link a un video in una playlist scarica solo quel video, '
-                                                     'non l’intera lista. Copia ogni video che vuoi, fino a 33 '
-                                                     'su questa pagina.'],
+                                                     'Una pagina playlist (youtube.com/playlist?list=…) scarica i video di quell’elenco, ciascuno in una riga, fino a 33 in un lavoro. Un link watch?v=…&list=… salva ancora solo quel video.'],
                                                     ['Cosa questa pagina non fa',
                                                      'Non accede a Google. I video con limite di età, solo per i '
                                                      'membri o privati non si possono salvare. Questa pagina non '
@@ -3209,7 +3200,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                ('Posso scaricare YouTube come MP3?',
                                                 'Sì. Scegli Audio (MP3); il bitrate è 192 kbps.'),
                                                ('Un link di playlist scarica tutta la playlist?',
-                                                'Un link a un video in una playlist scarica solo quel video.'),
+                                                'Sì, se incolli una pagina playlist (youtube.com/playlist?list=…). Ogni video diventa una riga propria, fino a 33 in un unico lavoro — lo stesso limite dei link incollati. Se la playlist è più lunga, vengono inclusi solo i primi 33 e la pagina lo indica. Un link a un video dentro una playlist (watch?v=…&list=…) salva ancora solo quel video. Una pagina canale o un Mix YouTube non scarica ogni video.'),
                                                ('E i video con limite di età?',
                                                 'Non si possono scaricare. Questo sito non accede a Google.')],
                                        'tool': True},
@@ -3297,8 +3288,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                            'href="/troubleshooting/">errori di download</a>.']],
                              'faq': [('Che qualità ha l’MP3?', '192 kbps, dalla traccia audio pubblica del video.'),
                                      ('Un link di playlist converte tutti i video?',
-                                      'No. Se il link è un video in una playlist, viene convertito solo quel '
-                                      'video. Copia ogni video che vuoi, fino a 33 su questo sito.'),
+                                      'Sì, se incolli una pagina playlist (youtube.com/playlist?list=…). Ogni video è convertito in MP3 nella propria riga, fino a 33 in un unico lavoro. Un link watch?v=…&list=… converte ancora solo quel video.'),
                                      ('Posso mescolare TikTok o Instagram nello stesso ZIP di MP3?',
                                       'Sì. Incolla entrambi e scegli Audio (MP3).'),
                                      ('Perché un video è fallito?',
@@ -3910,9 +3900,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                   '720p di halaman ini.')],
                                        'sections': [['Yang Anda dapatkan',
                                                      'YouTube sering memisahkan gambar dan suara; server menggabungkannya menjadi satu MP4. Di situs ini gambar tertinggi adalah 720p. Video lebih dari sekitar 10 menit ditolak di halaman ini.',
-                                                     'Tautan ke video di dalam playlist hanya mengunduh video itu, '
-                                                     'bukan seluruh daftar. Salin setiap video yang Anda inginkan, '
-                                                     'hingga 33 di halaman ini.'],
+                                                     'Halaman playlist (youtube.com/playlist?list=…) mengunduh video dalam daftar itu, masing-masing sebagai baris sendiri, hingga 33 dalam satu tugas. Tautan watch?v=…&list=… tetap hanya menyimpan video itu.'],
                                                     ['Yang tidak dilakukan halaman ini',
                                                      'Tidak masuk ke Google. Video berbatas usia, khusus anggota, '
                                                      'atau pribadi tidak dapat disimpan. Halaman ini tidak '
@@ -3926,7 +3914,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                ('Bisakah saya mengunduh YouTube sebagai MP3?',
                                                 'Ya. Pilih Audio (MP3); kualitasnya 192 kbps.'),
                                                ('Apakah tautan playlist mengunduh seluruh playlist?',
-                                                'Tautan ke satu video dalam playlist hanya mengunduh video itu.'),
+                                                'Ya, jika Anda menempel halaman playlist (youtube.com/playlist?list=…). Setiap video menjadi baris sendiri, hingga 33 dalam satu tugas — batas yang sama dengan tautan yang ditempel. Jika playlist lebih panjang, hanya 33 video pertama yang disertakan dan halaman memberi tahu Anda. Tautan ke satu video di dalam playlist (watch?v=…&list=…) tetap hanya menyimpan video itu. Halaman saluran atau YouTube Mix tidak mengunduh setiap video.'),
                                                ('Bagaimana dengan video berbatas usia?',
                                                 'Tidak dapat diunduh. Situs ini tidak masuk ke Google.')],
                                        'tool': True},
@@ -4013,7 +4001,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                            'href="/troubleshooting/">kesalahan unduhan</a>.']],
                              'faq': [('Kualitas MP3-nya berapa?', '192 kbps, dari jalur suara publik video itu.'),
                                      ('Apakah tautan playlist mengonversi setiap video?',
-                                      'Tidak. Jika tautannya adalah video dalam playlist, hanya video itu yang dikonversi. Salin setiap video yang Anda inginkan, hingga 33 di halaman ini.'),
+                                      'Ya, jika Anda menempel halaman playlist (youtube.com/playlist?list=…). Setiap video dikonversi ke MP3 sebagai baris sendiri, hingga 33 dalam satu tugas. Jika playlist lebih panjang, hanya 33 video pertama yang disertakan dan halaman memberi tahu Anda. Tautan watch?v=…&list=… tetap hanya mengonversi video itu. Halaman saluran atau YouTube Mix tidak mengonversi setiap video.'),
                                      ('Bisakah saya mencampur TikTok atau Instagram dalam ZIP MP3 yang sama?',
                                       'Ya. Tempel keduanya dan pilih Audio (MP3).'),
                                      ('Mengapa satu video gagal?',
@@ -8369,19 +8357,17 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                  'Treści wymagające logowania Google są pomijane.'),
                                                 ('Wszystkie Shorts z kanału?', 'Nie. Wklej link każdego Shorts.')]},
         '/youtube-video-downloader/': {'title': 'Downloader filmów YouTube: zwykłe filmy hurtowo',
-                                       'desc': 'Publiczne zwykłe filmy YouTube, do 33 w ZIP-ie. Playlisty strona '
-                                               'nie przegląda. MP4 do 720p albo MP3. Shorts możesz dodać do listy.',
+                                       'desc': 'Publiczne zwykłe filmy YouTube, do 33 w ZIP-ie. Strona playlisty YouTube pobiera do 33 filmów w jednym zadaniu. MP4 do 720p albo MP3. Shorts możesz dodać do listy.',
                                        'h1': 'Zwykłe filmy YouTube <span class="m">wielu naraz</span>',
                                        'lead': 'Zrób listę publicznych filmów watch albo youtu.be i zapisz MP4 '
-                                               'albo MP3 w ZIP-ie. Całej playlisty ani kanału strona nie '
-                                               'przegląda. Shorts możesz dodać do tego samego zadania. To samo '
+                                               'albo MP3 w ZIP-ie. Strona playlisty YouTube pobiera do 33 filmów w jednym zadaniu. Strony kanału nie przegląda. Shorts możesz dodać do tego samego zadania. To samo '
                                                'narzędzie jest powyżej.',
                                        'crumb': 'Filmy YouTube',
                                        'tool': True,
                                        'howto': [('Skopiuj link każdego filmu',
                                                   'Weź publiczny adres watch albo youtu.be.'),
                                                  ('Zrób listę',
-                                                  'Do 33 pozycji. Link playlisty to tylko ten jeden film.'),
+                                                  'Do 33 pozycji. Strona playlisty YouTube pobiera do 33 filmów w jednym zadaniu. Link do jednego filmu w playliście to tylko ten jeden film.'),
                                                  ('Wybierz format i zapisz',
                                                   'Auto albo MP4 to obraz, Dźwięk (MP3) to tylko dźwięk w 192 '
                                                   'kbps.')],
@@ -8391,7 +8377,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                      'wieku wymagające logowania Google są pomijane.'],
                                                     ['Jakość, długość, dźwięk',
                                                      'Gdy obraz i dźwięk są osobno, składamy jeden MP4. W tym samym ZIP-ie mogą być Shorts i Vimeo.']],
-                                       'faq': [('Cała playlista?', 'Nie. Wklej link każdego potrzebnego filmu.'),
+                                       'faq': [('Cała playlista?', 'Tak, jeśli wkleisz stronę playlisty (youtube.com/playlist?list=…). Każdy film trafia do osobnego wiersza, do 33 w jednym zadaniu — ten sam limit co przy wklejonych linkach. Jeśli playlista jest dłuższa, wchodzi tylko pierwszych 33 i strona o tym informuje. Link do jednego filmu w playliście (watch?v=…&list=…) nadal zapisuje tylko ten film. Strona kanału albo YouTube Mix nie pobiera wszystkich filmów.'),
                                                ('Shorts razem?', 'Tak. Shorts zostaje pionowy.'),
                                                ('Długość?',
                                                 'Około 10 minut. Powyżej odrzucany jest tylko ten wiersz.'),
@@ -8426,11 +8412,11 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                      ('Czy zostaje obraz?', 'Nie. Dźwięk (MP3) to tylko dźwięk.')]},
         '/youtube-to-mp3/': {'title': 'YouTube do MP3: dźwięk z wielu filmów',
                              'desc': 'Dźwięk z publicznych filmów i Shorts YouTube, 192 kbps MP3, do 33 w ZIP-ie. '
-                                     'Playlisty strona nie przegląda. Dźwięk z innych serwisów możesz dodać do '
+                                     'Strona playlisty YouTube pobiera do 33 filmów w jednym zadaniu. Dźwięk z innych serwisów możesz dodać do '
                                      'listy.',
                              'h1': 'YouTube do MP3, <span class="m">wielu naraz</span>',
                              'lead': 'Wklej publiczne linki YouTube, wybierz „Dźwięk (MP3)”, a publiczna ścieżka '
-                                     'trafi do ZIP-a w 192 kbps. Całej playlisty strona nie przegląda. To samo '
+                                     'trafi do ZIP-a w 192 kbps. Strona playlisty YouTube pobiera do 33 filmów w jednym zadaniu. To samo '
                                      'narzędzie jest powyżej.',
                              'crumb': 'YouTube do MP3',
                              'tool': True,
@@ -8445,7 +8431,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                            'jednego filmu. Wklej każdy potrzebny tytuł.'],
                                           ['Jakość, długość, inne serwisy',
                                            '192 kbps. Na tę samą listę możesz dodać publiczne filmy TikToka albo Vimeo i zapisać sam dźwięk w tym samym formacie.']],
-                             'faq': [('Cała playlista jednym MP3?', 'Nie. Wklej link każdego filmu.'),
+                             'faq': [('Cała playlista jednym MP3?', 'Tak, jeśli wkleisz stronę playlisty (youtube.com/playlist?list=…). Każdy film trafia do osobnego wiersza, do 33 w jednym zadaniu — ten sam limit co przy wklejonych linkach. Jeśli playlista jest dłuższa, wchodzi tylko pierwszych 33 i strona o tym informuje. Link do jednego filmu w playliście (watch?v=…&list=…) nadal zapisuje tylko ten film. Strona kanału albo YouTube Mix nie pobiera wszystkich filmów.'),
                                      ('Jakość?', '192 kbps. Wyżej jej nie podnosimy.'),
                                      ('Shorts też?', 'Tak. Jeśli są publiczne, zapisuje się tylko dźwięk.'),
                                      ('Inne serwisy w tym samym ZIP-ie?', 'Tak. Zostaw format Dźwięk (MP3).')]},
@@ -8811,9 +8797,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                         'sections': [['720p op de korte zijde',
                                                       'Bij een verticale Short is de limiet 720×1280: de limiet zit op de korte zijde, niet op 720p in de hoogte. Leeftijdsbeperkte Shorts die een Google-aanmelding vragen, worden overgeslagen.'],
                                                      ['Geen hele Shorts-afspeellijst',
-                                                      'Een playlist- of kanaallink opent niet alle Shorts. Plak '
-                                                      'elke Short die je nodig hebt. Geslaagde bestanden komen in '
-                                                      'één ZIP; mislukte rijen staan in failures.txt.']],
+                                                      'Een playlistpagina downloadt die video’s, tot 33 in één opdracht. Een link naar één Short in een playlist slaat alleen die Short op. Een kanaalpagina downloadt niet alle Shorts. Geslaagde bestanden komen in één ZIP; mislukte rijen staan in failures.txt.']],
                                         'faq': [('Is 720p dan 720 breed of hoog?',
                                                  'De limiet is de korte zijde. Verticaal is dat 720×1280.'),
                                                 ('Eén afspeellijst voor alle Shorts?',
@@ -8821,7 +8805,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                 ('Ook MP3?', 'Ja, 192 kbps van het openbare spoor.'),
                                                 ('Gewone video’s ernaast?', 'Ja.')]},
         '/youtube-video-downloader/': {'title': 'YouTube-videodownloader: lange video’s in bulk',
-                                       'desc': 'Openbare YouTube-video’s, tot 33 in een ZIP als MP4 of MP3. Tot 720p en ongeveer 10 minuten. Een playlistlink opent niet alles.',
+                                       'desc': 'Openbare YouTube-video’s, tot 33 in een ZIP als MP4 of MP3. Tot 720p en ongeveer 10 minuten. Een playlistpagina downloadt tot 33 video’s in één opdracht.',
                                        'h1': 'YouTube-videodownloader voor <span class="m">meerdere links '
                                              'tegelijk</span>',
                                        'lead': 'Plak openbare YouTube-video’s en sla ze op als MP4 of als MP3 van '
@@ -8845,7 +8829,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                                      'die een Google-aanmelding vragen, worden overgeslagen.']],
                                        'faq': [('Werkt een video van 20 minuten?',
                                                 'De limiet is ongeveer 10 minuten. '),
-                                               ('Playlist in één keer?', 'Nee. Elke video apart plakken.'),
+                                               ('Playlist in één keer?', 'Ja, als je een playlistpagina plakt (youtube.com/playlist?list=…). Elke video wordt een eigen rij, tot 33 in één opdracht — dezelfde limiet als geplakte links. Is de playlist langer, dan gaan alleen de eerste 33 mee en zegt de pagina dat. Een link naar één video in een playlist (watch?v=…&list=…) slaat nog steeds alleen die video op. Een kanaalpagina of een YouTube-mix downloadt niet elke video.'),
                                                ('1080p?', 'Nee, deze site slaat video op tot 720p.'),
                                                ('Shorts in dezelfde ZIP?', 'Ja.')]},
         '/mp3-downloader/': {'title': 'MP3-downloader: audio van meerdere video’s tegelijk',
@@ -8906,7 +8890,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                           ['Tijdslimiet en mixen',
                                            'Je kunt TikTok of Vimeo in dezelfde MP3-lijst zetten. Wil je ook het beeld, gebruik dan Auto of Video (MP4) in een aparte taak.']],
                              'faq': [('Ook Shorts naar MP3?', 'Ja, als ze openbaar zijn.'),
-                                     ('Playlist in één keer?', 'Nee. Elke video apart.'),
+                                     ('Playlist in één keer?', 'Ja, als je een playlistpagina plakt (youtube.com/playlist?list=…). Elke video wordt als eigen rij naar MP3 omgezet, tot 33 in één opdracht. Is de playlist langer, dan gaan alleen de eerste 33 mee en zegt de pagina dat. Een watch?v=…&list=…-link zet nog steeds alleen die video om. Een kanaalpagina of een YouTube-mix zet niet elke video om.'),
                                      ('Hogere bitrate dan 192?', 'Nee.'),
                                      ('Blijft de video ook bewaard?',
                                       'Niet in de MP3-modus. Gebruik Auto of MP4 als je het beeld wilt.')]},
@@ -8938,7 +8922,7 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                     ('192 kbps?', 'Ja, niet hoger.'),
                                     ('YouTube ernaast in dezelfde MP3-lijst?',
                                      'Ja, als die video’s openbaar zijn.'),
-                                    ('Een heel profiel?', 'Nee. Elke video apart plakken.')]},
+                                    ('Een heel profiel?', 'Ja, als je een playlistpagina plakt (youtube.com/playlist?list=…). Elke video wordt een eigen rij, tot 33 in één opdracht — dezelfde limiet als geplakte links. Is de playlist langer, dan gaan alleen de eerste 33 mee en zegt de pagina dat. Een link naar één video in een playlist (watch?v=…&list=…) slaat nog steeds alleen die video op. Een kanaalpagina of een YouTube-mix downloadt niet elke video.')]},
         '/vimeo-to-mp3/': {'title': 'Vimeo naar MP3: meerdere video’s tegelijk',
                            'desc': 'Openbare Vimeo-video’s naar MP3 van 192 kbps, tot 33 in een ZIP. Video’s met '
                                    'een wachtwoord vallen af. Andere videosites kun je toevoegen.',

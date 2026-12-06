@@ -2388,6 +2388,123 @@ class TikTokWatermarkTest(unittest.TestCase):
         self.assertIn('TikTok watermark', str(caught.exception))
 
 
+class YouTubePlaylistExpandTest(unittest.TestCase):
+    """A playlist page becomes one job row per video, capped at the link limit."""
+
+    PLAYLIST = 'https://www.youtube.com/playlist?list=PL5aqr5w5fRe4DNaRNypkQp7snKVvR5qcp'
+    WATCH_IN_LIST = 'https://www.youtube.com/watch?v=bEFNh4qEJTA&list=PL5aqr5w5fRe4DNaRNypkQp7snKVvR5qcp'
+
+    def _ids(self, n):
+        # 11-character ids: aaaaaaaaaa1, aaaaaaaaaa2, ...
+        return ['aaaaaaaaaa' + str(i) for i in range(1, n + 1)]
+
+    def _watch(self, vid):
+        return 'https://www.youtube.com/watch?v=' + vid
+
+    def test_playlist_page_is_detected_and_watch_list_is_not(self):
+        self.assertTrue(engine.is_youtube_playlist_page(self.PLAYLIST))
+        self.assertTrue(engine.is_youtube_playlist_page('https://youtube.com/playlist?list=PLabc'))
+        self.assertTrue(engine.is_youtube_playlist_page('https://music.youtube.com/playlist?list=PLabc'))
+        self.assertFalse(engine.is_youtube_playlist_page(self.WATCH_IN_LIST))
+        self.assertFalse(engine.is_youtube_playlist_page('https://youtu.be/bEFNh4qEJTA?list=PLabc'))
+        self.assertFalse(engine.is_youtube_playlist_page('https://www.youtube.com/shorts/bEFNh4qEJTA'))
+        self.assertFalse(engine.is_youtube_playlist_page('https://www.youtube.com/watch?v=bEFNh4qEJTA'))
+        self.assertFalse(engine.is_youtube_playlist_page('https://www.youtube.com/@GoogleChrome/videos'))
+        self.assertFalse(engine.is_youtube_playlist_page('https://www.tiktok.com/@a/video/1'))
+
+    def test_expand_turns_a_playlist_into_watch_urls_and_caps_them(self):
+        ids = self._ids(5)
+        all_watch = [self._watch(v) for v in ids]
+
+        def lookup(url, limit):
+            self.assertEqual(url, self.PLAYLIST)
+            return all_watch, 5
+
+        links, notice = engine.expand_job_links(self.PLAYLIST, 3, lookup=lookup)
+        self.assertEqual(links, all_watch[:3])
+        self.assertIn('first 3', notice)
+        self.assertIn('stops at 3', notice)
+
+    def test_watch_with_list_stays_one_video(self):
+        called = []
+
+        def lookup(url, limit):
+            called.append(url)
+            return [self._watch('zzzzzzzzzzz')], 1
+
+        links, notice = engine.expand_job_links(self.WATCH_IN_LIST, 3, lookup=lookup)
+        self.assertFalse(called)
+        self.assertEqual(len(links), 1)
+        self.assertIn('bEFNh4qEJTA', links[0])
+        self.assertEqual(notice, '')
+
+    def test_mixed_links_fill_up_to_the_cap_and_tell_the_user(self):
+        singles = ['https://good.example/a', 'https://good.example/b']
+        playlist_watch = [self._watch(v) for v in self._ids(4)]
+
+        def lookup(url, limit):
+            return playlist_watch, 4
+
+        text = singles[0] + '\n' + self.PLAYLIST + '\n' + singles[1]
+        links, notice = engine.expand_job_links(text, 3, lookup=lookup)
+        self.assertEqual(links, [singles[0], playlist_watch[0], playlist_watch[1]])
+        self.assertIn('first 2', notice)
+        self.assertIn('stops at 3', notice)
+
+    def test_too_many_pasted_links_still_rejected_before_expand(self):
+        four = '\n'.join(f'https://good.example/{i}' for i in range(4))
+        with self.assertRaises(engine.TooManyLinks):
+            engine.expand_job_links(four, 3, lookup=lambda url, limit: (_ for _ in ()).throw(AssertionError('lookup')))
+
+    def test_failed_lookup_keeps_the_original_playlist_url(self):
+        def lookup(url, limit):
+            raise RuntimeError('offline')
+
+        links, notice = engine.expand_job_links(self.PLAYLIST, 3, lookup=lookup)
+        self.assertEqual(links, [self.PLAYLIST])
+        self.assertEqual(notice, '')
+
+    def test_new_job_creates_one_item_per_video_and_public_returns_the_notice(self):
+        watches = [self._watch(v) for v in self._ids(5)]
+
+        def lookup(url, limit):
+            return watches, 5
+
+        saved = engine.playlist_video_urls
+        engine.playlist_video_urls = lookup
+        try:
+            jid = web.new_job(self.PLAYLIST, '720', '203.0.113.70')
+        finally:
+            engine.playlist_video_urls = saved
+        job = web.JOBS[jid]
+        self.assertEqual([it['url'] for it in job['items']], watches[:3])
+        self.assertEqual(len(job['items']), 3)
+        self.assertIn('first 3', job['notice'])
+        pub = web.public(job)
+        self.assertEqual(len(pub['items']), 3)
+        self.assertIn('first 3', pub['notice'])
+        self.assertTrue(all(it['platform'] == 'youtube' for it in pub['items']))
+
+    def test_new_job_does_not_expand_a_watch_list_link(self):
+        saved = engine.playlist_video_urls
+
+        def lookup(url, limit):
+            raise AssertionError('should not expand a watch?v=&list= link')
+
+        engine.playlist_video_urls = lookup
+        try:
+            jid = web.new_job(self.WATCH_IN_LIST, 'audio', '203.0.113.71')
+        finally:
+            engine.playlist_video_urls = saved
+        job = web.JOBS[jid]
+        self.assertEqual(len(job['items']), 1)
+        self.assertIn('bEFNh4qEJTA', job['items'][0]['url'])
+        self.assertFalse(job.get('notice'))
+        self.assertNotIn('notice', web.public(job))
+
+
+
+
 if __name__ == '__main__':
     try:
         unittest.main()

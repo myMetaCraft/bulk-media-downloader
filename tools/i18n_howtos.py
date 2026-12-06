@@ -1553,8 +1553,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                              'crumb': 'YouTube',
                              'tool': True,
                              'howto': [('Copiez chaque lien YouTube',
-                                        'Copiez une adresse watch, youtu.be ou Shorts pour chaque vidéo publique. '
-                                        'Un lien de playlist n’enregistre que cette vidéo.'),
+                                        'Copiez une adresse watch, youtu.be ou Shorts, ou collez une page de playlist youtube.com/playlist?list=…. Une page de playlist télécharge les vidéos de la liste, jusqu’à 33. Un lien watch?v=…&list=… n’enregistre que cette vidéo.'),
                                        ('Constituez la liste',
                                         'Collez jusqu’à 33 liens dans le téléchargeur YouTube ou sur la page '
                                         'd’accueil. Vous pouvez mélanger d’autres réseaux pris en charge.'),
@@ -1568,7 +1567,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'des Shorts verticaux dans la même liste. Un lien d’intégration '
                                            'youtube-nocookie.com qui pointe encore vers une vidéo publique est '
                                            'aussi accepté.',
-                                           'Un lien qui ouvre une playlist, une chaîne ou la page d’accueil YouTube n’est pas un fichier unique. Si l’adresse est une vidéo dans une playlist (elle a encore un identifiant watch?v=), seule cette vidéo est enregistrée, pas le reste. Pour en télécharger plusieurs, copiez chaque lien et ajoutez-le sur sa ligne, jusqu’à 33 sur cette page.',
+                                           'Oui, si vous collez une page de playlist (youtube.com/playlist?list=…). Chaque vidéo devient sa propre ligne, jusqu’à 33 dans une tâche — la même limite que pour les liens collés. Si la playlist est plus longue, seules les 33 premières sont incluses et la page l’indique. Un lien vers une vidéo dans une playlist (watch?v=…&list=…) n’enregistre toujours que cette vidéo. Une page de chaîne ou un Mix YouTube ne télécharge pas toutes les vidéos.',
                                            'Ce site ne se connecte jamais à Google. Les vidéos privées, réservées '
                                            'aux membres, les films achetés et celles qui demandent de « se '
                                            'connecter pour confirmer votre âge » ne peuvent pas être enregistrées. '
@@ -4051,7 +4050,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'href="/troubleshooting/">kesalahan unduhan</a>, <a '
                                            'href="/limits/">batas</a>.']],
                              'faq': [('Apakah tautan playlist mengunduh setiap video?',
-                                      'Tidak. Jika tautannya adalah video dalam playlist, hanya video itu yang disimpan. Salin setiap video yang Anda inginkan, hingga 33 di situs ini.'),
+                                      'Ya, jika Anda menempel halaman playlist (youtube.com/playlist?list=…). Setiap video menjadi baris sendiri, hingga 33 dalam satu tugas — batas yang sama dengan tautan yang ditempel. Jika playlist lebih panjang, hanya 33 video pertama yang disertakan dan halaman memberi tahu Anda. Tautan ke satu video di dalam playlist (watch?v=…&list=…) tetap hanya menyimpan video itu. Halaman saluran atau YouTube Mix tidak mengunduh setiap video.'),
                                      ('Apakah Shorts disimpan dalam 720p?',
                                       'Ya, hingga 720×1280 di situs ini, karena batas ada di sisi yang lebih pendek. '),
                                      ('Bolehkah saya mencampur tautan TikTok atau Instagram dengan YouTube?',
@@ -8332,8 +8331,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                        ('문서 링크는요?', '문서 내용은 따라가지 않습니다.'),
                                        ('다른 사이트도요?', '네. "자동"을 유지하고, ZIP은 하나입니다.')]}},
  'pl': {'/how-to/youtube/': {'title': 'Jak zapisać wiele filmów YouTube naraz',
-                             'desc': 'Publiczne filmy i Shorts YouTube, do 33 w ZIP-ie. Playlisty strona nie '
-                                     'przegląda. Inne serwisy możesz dodać do tej samej listy.',
+                             'desc': 'Publiczne filmy i Shorts YouTube, do 33 w ZIP-ie. Strona playlisty YouTube pobiera do 33 filmów w jednym zadaniu. Inne serwisy możesz dodać do tej samej listy.',
                              'h1': 'Jak zapisać wiele filmów YouTube naraz',
                              'lead': 'Ta strona to hurtowy downloader YouTube. Publiczne filmy i Shorts wklejasz '
                                      'do 33 i zapisujesz ZIP. Na listę możesz dodać też inne serwisy. To '
@@ -8370,7 +8368,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'href="/youtube-to-mp3/">YouTube do MP3</a> i <a '
                                            'href="/troubleshooting/">rozwiązywanie problemów</a>.']],
                              'faq': [('Playlista jednym linkiem?',
-                                      'Nie. Wklej link każdego filmu. Do 33 pozycji.'),
+                                      'Tak, jeśli wkleisz stronę playlisty (youtube.com/playlist?list=…). Każdy film trafia do osobnego wiersza, do 33 w jednym zadaniu — ten sam limit co przy wklejonych linkach. Jeśli playlista jest dłuższa, wchodzi tylko pierwszych 33 i strona o tym informuje. Link do jednego filmu w playliście (watch?v=…&list=…) nadal zapisuje tylko ten film. Strona kanału albo YouTube Mix nie pobiera wszystkich filmów.'),
                                      ('Shorts i długi film w jednym ZIP-ie?', 'Tak. Shorts zostaje pionowy.'),
                                      ('Filmy z ograniczeniem wieku?',
                                       'Te, które wymagają logowania Google, są pomijane.'),
@@ -8849,7 +8847,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                            'Kijk in failures.txt en plak alleen die links opnieuw als ze openbaar '
                                            'zijn. Zie ook de <a href="/youtube-downloader/">YouTube-downloader</a> '
                                            'en <a href="/troubleshooting/">problemen oplossen</a>.']],
-                             'faq': [('Opent één playlist alle video’s?', 'Nee. Elke video apart plakken.'),
+                             'faq': [('Opent één playlist alle video’s?', 'Ja, als je een playlistpagina plakt (youtube.com/playlist?list=…). Elke video wordt een eigen rij, tot 33 in één opdracht — dezelfde limiet als geplakte links. Is de playlist langer, dan gaan alleen de eerste 33 mee en zegt de pagina dat. Een link naar één video in een playlist (watch?v=…&list=…) slaat nog steeds alleen die video op. Een kanaalpagina of een YouTube-mix downloadt niet elke video.'),
                                      ('Ook Shorts?', 'Ja. De 720p-limiet geldt op de korte zijde.'),
                                      ('Leeftijdsbeperking?',
                                       'Als Google-aanmelding nodig is, wordt de rij overgeslagen.'),
@@ -9111,7 +9109,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                                'href="/limits/">limieten</a>.']],
                                  'faq': [
                                          ('Ook MP3?', 'Ja.'),
-                                         ('Een heel kanaal?', 'Nee. Elke video apart.'),
+                                         ('Een heel kanaal?', 'Ja, als je een playlistpagina plakt (youtube.com/playlist?list=…). Elke video wordt als eigen rij naar MP3 omgezet, tot 33 in één opdracht. Is de playlist langer, dan gaan alleen de eerste 33 mee en zegt de pagina dat. Een watch?v=…&list=…-link zet nog steeds alleen die video om. Een kanaalpagina of een YouTube-mix zet niet elke video om.'),
                                          ('Andere sites?', 'Ja.')]},
         '/how-to/imgur/': {'title': 'Zo sla je meerdere Imgur-beelden tegelijk op',
                            'desc': 'Openbare Imgur-beelden, video’s en albums, tot 33 in een ZIP. Een openbaar '

@@ -248,7 +248,7 @@ html.no-ads .ad-slot{display:none !important}
 <h2>720p op de korte zijde</h2>
 <p>Bij een verticale Short is de limiet 720×1280: de limiet zit op de korte zijde, niet op 720p in de hoogte. Leeftijdsbeperkte Shorts die een Google-aanmelding vragen, worden overgeslagen.</p>
 <h2>Geen hele Shorts-afspeellijst</h2>
-<p>Een playlist- of kanaallink opent niet alle Shorts. Plak elke Short die je nodig hebt. Geslaagde bestanden komen in één ZIP; mislukte rijen staan in failures.txt.</p>
+<p>Een playlistpagina downloadt die video’s, tot 33 in één opdracht. Een link naar één Short in een playlist slaat alleen die Short op. Een kanaalpagina downloadt niet alle Shorts. Geslaagde bestanden komen in één ZIP; mislukte rijen staan in failures.txt. Geslaagde bestanden komen in één ZIP; mislukte rijen staan in failures.txt.</p>
 
 
 </div>
@@ -681,6 +681,7 @@ window.bmdTrack = function (name, params) {
       var msg = (job.phase === 'packing' ? t('packing') : t('keep_open'));
       box.append(el('div', 'small', ok + ' ' + t('of') + ' ' + job.items.length + ' ' + t('done_word') + '. ' + msg));
     }
+    if (job.notice) box.append(el('div', 'small', job.notice));
     job.items.forEach(function (i) {
       var st = normState(i.state);
       var row = el('div', 'it'), what = el('div');
@@ -826,7 +827,7 @@ window.bmdTrack = function (name, params) {
       .then(function (j) {
         reported = {};
         if (window.bmdTrack) submitted.forEach(function (u) { window.bmdTrack('link_submitted', {platform: platformOf(u)}); });
-        job = {id: j.id, done: false, phase: 'running', items: submitted.map(function (u, n) { return {n: n, url: u, platform: platformOf(u), state: 'queued', percent: 0, title: '', error: '', links: []}; })};
+        job = {id: j.id, done: false, phase: j.phase || 'running', notice: j.notice || '', items: (j.items && j.items.length) ? j.items : submitted.map(function (u, n) { return {n: n, url: u, platform: platformOf(u), state: 'queued', percent: 0, title: '', error: '', links: []}; })};
         if (window.turnstile && turnstileKey) { try { turnstile.reset(); } catch (e) {} }
         renderJob(); poll();
       })
