@@ -448,11 +448,14 @@ def _facebook_no_formats(error):
     return 'no video formats' in text or 'no formats found' in text
 
 
-def video_choice(url, quality, proxy=None, match_filter=None, cookies=None, clients=None, format_override=None):
+def video_choice(url, quality, proxy=None, match_filter=None, cookies=None, clients=None, format_override=None,
+                 source_address=None, notes=None):
     """-> (title, [file records], needs_server_merge, meta). Raises the yt-dlp error.
 
     meta['info'] is the lookup itself when the server has to save the video, so the download does not
-    look the post up a second time.
+    look the post up a second time. source_address binds every request of this lookup to one local
+    address (a rotated IPv6 address for YouTube). notes (a dict) gets 'reduced' when a long video is
+    saved at the small size.
     """
     import engine
     from yt_dlp import YoutubeDL
@@ -462,20 +465,12 @@ def video_choice(url, quality, proxy=None, match_filter=None, cookies=None, clie
     overrides = {}
     if proxy:
         overrides['proxy'] = proxy
+    if source_address and not proxy:
+        overrides['source_address'] = source_address
     if match_filter:
         overrides['match_filter'] = match_filter
-    opts = engine._options(quality if quality != 'audio' else 'audio', '/tmp', item, [], engine._Log(item), overrides or None)
-    # Anonymous first. A cookies file is added only by the caller on the fallback attempt.
-    opts.pop('cookiefile', None)
-    if cookies and os.path.isfile(cookies):
-        opts['cookiefile'] = cookies
-    opts['skip_download'] = True
-    opts['simulate'] = True
-    if format_override:
-        opts['format'] = format_override
-        opts.pop('format_sort', None)
     # A video over the length limit is refused by the filter and yt-dlp then returns nothing. Keep the reason
-    # so the visitor is told "longer than 10 minutes" instead of "nothing to download".
+    # so the visitor is told "longer than 60 minutes" instead of "nothing to download".
     refusals = []
     if match_filter:
         inner = match_filter
@@ -485,21 +480,53 @@ def video_choice(url, quality, proxy=None, match_filter=None, cookies=None, clie
             if reason:
                 refusals.append(reason)
             return reason
-        opts['match_filter'] = match_filter
-    with YoutubeDL(opts) as ydl:
+
+    def build(q):
+        opts = engine._options(q if q != 'audio' else 'audio', '/tmp', item, [], engine._Log(item), overrides or None)
+        # Anonymous first. A cookies file is added only by the caller on the fallback attempt.
+        opts.pop('cookiefile', None)
+        if cookies and os.path.isfile(cookies):
+            opts['cookiefile'] = cookies
+        opts['skip_download'] = True
+        opts['simulate'] = True
+        if format_override:
+            opts['format'] = format_override
+            opts.pop('format_sort', None)
+        if match_filter:
+            opts['match_filter'] = match_filter
+        return opts
+
+    def retry_kwargs():
+        return {'source_address': source_address, 'notes': notes}
+
+    with YoutubeDL(build(quality)) as ydl:
         try:
             raw = engine.safe_deepcopy(ydl.extract_info(engine.ytdlp_url(url), download=False, process=False) or {})
+            if engine.is_collection_info(raw):
+                raise RuntimeError(engine.COLLECTION_MESSAGE)
             saved = engine.safe_deepcopy(raw)
-            info = ydl.process_ie_result(raw, download=False) or {}
+            use, reduced = engine.long_video_quality(quality, raw.get('duration'))
+            if reduced and not format_override:
+                item['reduced'] = True
+                if notes is not None:
+                    notes['reduced'] = int(use)
+                with YoutubeDL(build(use)) as small:
+                    info = small.process_ie_result(raw, download=False) or {}
+            else:
+                info = ydl.process_ie_result(raw, download=False) or {}
         except Exception as error:
+            if str(error) == engine.COLLECTION_MESSAGE:
+                raise
             if not clients and engine.youtube_retry_clients(item, error):
-                return video_choice(url, quality, proxy, match_filter, cookies, clients=engine.YOUTUBE_FALLBACK_CLIENTS)
+                return video_choice(url, quality, proxy, match_filter, cookies, clients=engine.YOUTUBE_FALLBACK_CLIENTS,
+                                    **retry_kwargs())
             if (not format_override and 'requested format is not available' in str(error).lower()
                     and item['platform'] not in ('youtube', 'facebook', 'tiktok')):
                 # Every format is taller than the cap (Imgur gives one 854x918 file, with no audio track).
                 # The smallest one comes closest to the cap, so it is served instead of an error.
                 print(f"format fallback: {url} quality={quality} -> smallest available", flush=True)
-                return video_choice(url, quality, proxy, match_filter, cookies, clients, format_override='wv*+wa/wv*/w/b')
+                return video_choice(url, quality, proxy, match_filter, cookies, clients, format_override='wv*+wa/wv*/w/b',
+                                    **retry_kwargs())
             if item['platform'] == 'facebook' and _facebook_no_formats(error):
                 raise RuntimeError(FACEBOOK_NO_FILE) from error
             raise
@@ -549,7 +576,9 @@ def video_choice(url, quality, proxy=None, match_filter=None, cookies=None, clie
                 return title, [], True, _with_info(_choice_meta(info, [info]), saved)
             raise RuntimeError(FACEBOOK_NO_FILE)
         requested = [entry for entry in (info.get('requested_formats') or []) if entry]
-        if len(requested) > 1 or quality == 'audio':
+        if len(requested) > 1 or quality == 'audio' or item['platform'] == 'youtube':
+            # YouTube file addresses carry the IP that looked them up (a rotated IPv6 address or the proxy),
+            # so a browser cannot read them: the server saves the file with the same address.
             return title, [], True, _with_info(_choice_meta(info, requested or [info]), saved)
         if _still(info):
             return title, [], False, _choice_meta(info, [])
@@ -961,7 +990,7 @@ def _wikimedia_plan(url, fetch=None):
     return None
 
 
-def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
+def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None, source_address=None, notes=None):
     """-> {title, assets:[{name, upstream, delivery, size}]}. Raises when nothing can be found."""
     import engine
     url = engine.resolve_tiktok_short(url)
@@ -1001,7 +1030,8 @@ def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
 
     for attempt in range(2):
         try:
-            title, medias, needs_server, meta = _take(video_choice(url, quality, proxy, match_filter, cookies=None))
+            title, medias, needs_server, meta = _take(video_choice(url, quality, proxy, match_filter, cookies=None,
+                                                                    source_address=source_address, notes=notes))
             video_error = None
             break
         except Exception as error:
@@ -1022,7 +1052,8 @@ def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
         or (not video_error and not medias and not needs_server)
     ):
         try:
-            title, medias, needs_server, meta = _take(video_choice(url, quality, proxy, match_filter, cookies=cookies))
+            title, medias, needs_server, meta = _take(video_choice(url, quality, proxy, match_filter, cookies=cookies,
+                                                                    source_address=source_address, notes=notes))
             video_error = None
         except Exception as again:
             if bad_request(again):

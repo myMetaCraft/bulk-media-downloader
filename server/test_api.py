@@ -36,13 +36,14 @@ import auth  # noqa: E402
 import mailer  # noqa: E402
 import stripepay  # noqa: E402
 import proxycount  # noqa: E402
+import ipv6pool  # noqa: E402
 import web  # noqa: E402
 
 ORIG_IMAGES = photos.download_images
 ORIG_PLAN = extract.plan
 
 
-def server_plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
+def server_plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None, **_kw):
     return {'title': 'clip', 'delivery': 'server', 'assets': [], 'reason': 'test'}
 
 
@@ -377,7 +378,7 @@ class ApiTest(unittest.TestCase):
         item = {'url': 'https://www.youtube.com/watch?v=jNQXAC9IVRw', 'platform': 'youtube',
                 'title': '', 'error': '', 'percent': 0, 'files': []}
         opts = engine._options('720', '/tmp', item, [], engine._Log(item))
-        self.assertEqual(opts['extractor_args']['youtube']['player_client'], ['web_embedded'])
+        self.assertEqual(opts['extractor_args']['youtube']['player_client'], ['default'])
         self.assertIn('height<=720', opts['format'])
         self.assertIn('[aspect_ratio<1][width<=720]', opts['format'])
         self.assertEqual(opts['format_sort'][0], 'res:720')
@@ -388,7 +389,7 @@ class ApiTest(unittest.TestCase):
         self.assertIn('[aspect_ratio<1][width<=1080]', hd['format'])
         self.assertIn('bv*', hd['format'])
         audio = engine._options('audio', '/tmp', item, [], engine._Log(item))
-        self.assertEqual(audio['format'], 'ba/b')
+        self.assertEqual(audio['format'], 'ba[ext=m4a]/ba')   # YouTube MP3: the audio stream only, never the video
         self.assertEqual(web.quality_for({'quality': '1080', 'tier': 'free'}, item), '720')
         self.assertEqual(web.quality_for({'quality': '480', 'tier': 'free'}, item), '480')
         self.assertEqual(web.quality_for({'quality': 'audio', 'tier': 'free'}, item), 'audio')
@@ -428,7 +429,7 @@ class ApiTest(unittest.TestCase):
         real_choice = extract.video_choice
         real_access = extract.access
 
-        def gated(url, quality, proxy=None, match_filter=None, cookies=None):
+        def gated(url, quality, proxy=None, match_filter=None, cookies=None, **_kw):
             calls.append(cookies)
             if not cookies:
                 raise RuntimeError('Instagram sent an empty media response')
@@ -444,7 +445,7 @@ class ApiTest(unittest.TestCase):
                 self.assertEqual(first['assets'][0]['delivery'], 'direct')
             calls.clear()
 
-            def opened(url, quality, proxy=None, match_filter=None, cookies=None):
+            def opened(url, quality, proxy=None, match_filter=None, cookies=None, **_kw):
                 calls.append(cookies)
                 return 'reel', ['https://scontent.cdninstagram.com/v/reel.mp4'], False
 
@@ -462,7 +463,7 @@ class ApiTest(unittest.TestCase):
         real_choice = extract.video_choice
         real_access = extract.access
 
-        def empty_then_login(url, quality, proxy=None, match_filter=None, cookies=None):
+        def empty_then_login(url, quality, proxy=None, match_filter=None, cookies=None, **_kw):
             calls.append(cookies)
             if not cookies:
                 return 'Video by segmentzerostories', [], False
@@ -502,13 +503,13 @@ class ApiTest(unittest.TestCase):
         extract.RETRY_400_SECONDS = 0
         extract._cookies_paused_until = 0.0
 
-        def flaky(url, quality, proxy=None, match_filter=None, cookies=None):
+        def flaky(url, quality, proxy=None, match_filter=None, cookies=None, **_kw):
             calls.append(cookies)
             if len(calls) == 1:
                 raise RuntimeError(bad)
             return 'Video by czechcloud_kick', ['https://scontent.cdninstagram.com/v/reel.mp4'], False
 
-        def always_bad(url, quality, proxy=None, match_filter=None, cookies=None):
+        def always_bad(url, quality, proxy=None, match_filter=None, cookies=None, **_kw):
             calls.append(cookies)
             raise RuntimeError(bad)
 
@@ -534,7 +535,7 @@ class ApiTest(unittest.TestCase):
         web.RES_LOCAL = 'http://res.example:9'
         steps = []
 
-        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None, **_kw):
             steps.append(proxy)
             raise RuntimeError(bad)
 
@@ -565,7 +566,7 @@ class ApiTest(unittest.TestCase):
         calls = []
         real_choice = extract.video_choice
 
-        def choice(url, quality, proxy=None, match_filter=None, cookies=None):
+        def choice(url, quality, proxy=None, match_filter=None, cookies=None, **_kw):
             calls.append(cookies)
             raise RuntimeError(bad if cookies else gated)
 
@@ -612,7 +613,7 @@ class ApiTest(unittest.TestCase):
     def test_direct_lookup_and_download_do_not_use_a_proxy(self):
         steps = []
 
-        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None, **_kw):
             steps.append(('extract', proxy))
             return {'title': 'clip', 'delivery': 'server', 'assets': [], 'reason': 'merge'}
 
@@ -633,7 +634,7 @@ class ApiTest(unittest.TestCase):
     def test_a_cors_open_url_is_not_downloaded_on_the_server(self):
         downloads = []
 
-        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None, **_kw):
             return {'title': 'clip', 'delivery': 'direct', 'assets': [
                 {'name': 'a.mp4', 'upstream': 'https://cdn.tiktok.com/a.mp4', 'delivery': 'direct', 'size': 4},
             ]}
@@ -649,10 +650,13 @@ class ApiTest(unittest.TestCase):
         self.assertFalse(job['items'][0].get('proxy_media'))
 
     def test_blocked_lookup_then_direct_media_then_proxy_media(self):
+        saved_first = web.PROXY_FIRST_PLATFORMS
+        web.PROXY_FIRST_PLATFORMS = {'instagram', 'youtube'}   # these proxy mechanics are tested on a proxy-first platform
+        self.addCleanup(setattr, web, 'PROXY_FIRST_PLATFORMS', saved_first)
         web.CHEAP_LOCAL = 'http://proxy.example:9'
         steps = []
 
-        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None, **_kw):
             steps.append(('extract', proxy))
             if proxy is None:
                 raise RuntimeError('HTTP Error 403: Forbidden')
@@ -687,10 +691,13 @@ class ApiTest(unittest.TestCase):
         self.assertIn('proxy', web.public(job))
 
     def test_proxy_extract_keeps_media_direct_when_that_read_works(self):
+        saved_first = web.PROXY_FIRST_PLATFORMS
+        web.PROXY_FIRST_PLATFORMS = {'instagram', 'youtube'}   # these proxy mechanics are tested on a proxy-first platform
+        self.addCleanup(setattr, web, 'PROXY_FIRST_PLATFORMS', saved_first)
         web.CHEAP_LOCAL = 'http://proxy.example:9'
         steps = []
 
-        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None, **_kw):
             steps.append(('extract', proxy))
             if proxy is None:
                 raise RuntimeError('Sign in to confirm you’re not a bot')
@@ -736,7 +743,7 @@ class ApiTest(unittest.TestCase):
         web.RES_LOCAL = ''
         steps = []
 
-        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None, **_kw):
             steps.append((url, proxy))
             raise RuntimeError(raw)
 
@@ -768,7 +775,7 @@ class ApiTest(unittest.TestCase):
         web.RES_LOCAL = ''
         steps = []
 
-        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None, **_kw):
             steps.append(proxy)
             raise RuntimeError('HTTP Error 403: Forbidden')
 
@@ -781,10 +788,13 @@ class ApiTest(unittest.TestCase):
         self.assertFalse(job['items'][0].get('proxy_extract'))
 
     def test_an_ordinary_media_error_does_not_switch_on_the_proxy(self):
+        saved_first = web.PROXY_FIRST_PLATFORMS
+        web.PROXY_FIRST_PLATFORMS = {'instagram', 'youtube'}   # these proxy mechanics are tested on a proxy-first platform
+        self.addCleanup(setattr, web, 'PROXY_FIRST_PLATFORMS', saved_first)
         web.CHEAP_LOCAL = 'http://proxy.example:9'
         steps = []
 
-        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None, **_kw):
             steps.append(('extract', proxy))
             if proxy is None:
                 raise RuntimeError('HTTP Error 403: Forbidden')
@@ -808,11 +818,14 @@ class ApiTest(unittest.TestCase):
         self.assertFalse(it.get('proxy_media'))
 
     def test_extract_falls_through_cheap_then_residential(self):
+        saved_first = web.PROXY_FIRST_PLATFORMS
+        web.PROXY_FIRST_PLATFORMS = {'instagram', 'youtube'}   # these proxy mechanics are tested on a proxy-first platform
+        self.addCleanup(setattr, web, 'PROXY_FIRST_PLATFORMS', saved_first)
         web.CHEAP_LOCAL = 'http://cheap.example:9'
         web.RES_LOCAL = 'http://residential.example:9'
         steps = []
 
-        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None, **_kw):
             steps.append(proxy)
             raise RuntimeError('blocked in your country')
 
@@ -827,6 +840,9 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(it['state'], 'error')
 
     def test_tunnel_reads_direct_then_the_extract_proxy(self):
+        saved_first = web.PROXY_FIRST_PLATFORMS
+        web.PROXY_FIRST_PLATFORMS = {'instagram', 'youtube'}   # these proxy mechanics are tested on a proxy-first platform
+        self.addCleanup(setattr, web, 'PROXY_FIRST_PLATFORMS', saved_first)
         web.CHEAP_LOCAL = 'http://proxy.example:9'
         calls = []
 
@@ -1607,7 +1623,7 @@ class HikerApiTest(unittest.TestCase):
     def test_gated_reel_goes_straight_to_hikerapi_and_is_cached(self):
         calls = []
 
-        def choice(url, quality, proxy=None, match_filter=None, cookies=None):
+        def choice(url, quality, proxy=None, match_filter=None, cookies=None, **_kw):
             calls.append(cookies)
             raise RuntimeError(GATED)
 
@@ -1640,7 +1656,7 @@ class HikerApiTest(unittest.TestCase):
         self.assertEqual(self.requests, [])
 
     def test_free_limit_and_premium(self):
-        def choice(url, quality, proxy=None, match_filter=None, cookies=None):
+        def choice(url, quality, proxy=None, match_filter=None, cookies=None, **_kw):
             raise RuntimeError(GATED)
 
         extract.video_choice = choice
@@ -1661,7 +1677,7 @@ class HikerApiTest(unittest.TestCase):
         self.assertEqual(it['state'], 'done')
 
     def test_hikerapi_error_or_missing_key_keeps_the_old_message(self):
-        def choice(url, quality, proxy=None, match_filter=None, cookies=None):
+        def choice(url, quality, proxy=None, match_filter=None, cookies=None, **_kw):
             raise RuntimeError(GATED)
 
         extract.video_choice = choice
@@ -2033,6 +2049,9 @@ class FormatAndSiteTest(unittest.TestCase):
             extract._readable([{'upstream': 'https://i.imgur.com/b.jpg'}], 'https://i.imgur.com/b.jpg')
 
     def test_a_proxy_checked_file_is_tunnelled_through_the_cheap_proxy(self):
+        saved_first = web.PROXY_FIRST_PLATFORMS
+        web.PROXY_FIRST_PLATFORMS = {'instagram', 'youtube'}   # these proxy mechanics are tested on a proxy-first platform
+        self.addCleanup(setattr, web, 'PROXY_FIRST_PLATFORMS', saved_first)
         web.CHEAP_LOCAL = 'http://cheap.example:9'
         calls = []
 
@@ -2054,13 +2073,17 @@ class FormatAndSiteTest(unittest.TestCase):
         self.assertEqual(calls, [None, 'http://cheap.example:9'])
         self.assertEqual(it['proxy_media'], 'cheap')
 
-    def test_a_refused_youtube_lookup_sends_the_next_links_straight_to_the_cheap_proxy(self):
+    def test_youtube_tries_a_fresh_ipv6_address_first_then_the_cheap_proxy(self):
         web.CHEAP_LOCAL = 'http://cheap.example:9'
         web.RES_LOCAL = ''
         steps = []
+        addresses = iter(['2001:db8::1:1', '2001:db8::2:2', '2001:db8::3:3'])
+        saved_pick = web.ipv6pool.pick
+        web.ipv6pool.pick = lambda: next(addresses)
+        self.addCleanup(setattr, web.ipv6pool, 'pick', saved_pick)
 
-        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
-            steps.append(proxy)
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None, source_address=None, notes=None):
+            steps.append((proxy, source_address))
             if proxy is None:
                 raise RuntimeError("ERROR: [youtube] x: Sign in to confirm you\u2019re not a bot")
             return {'title': 't', 'delivery': 'tunnel', 'reason': '',
@@ -2071,26 +2094,25 @@ class FormatAndSiteTest(unittest.TestCase):
                           '720', '203.0.113.202')
         job = web.JOBS[jid]
         first, second = job['items']
+        web._run_item(job, first, 'other')       # direct from a fresh address: bot check, so it is queued for the proxy
+        self.assertEqual(first['state'], 'queued')
+        self.assertEqual(first.get('proxy_tier'), 'cheap')
         web._run_item(job, first, 'other')
-        self.assertTrue(first.get('direct_skipped'))
         self.assertEqual(first['state'], 'done')
-        web._run_item(job, second, 'other')
-        # YouTube never tries this server's IP, even after the old skip window would have ended.
-        self.assertEqual(steps, ['http://cheap.example:9', 'http://cheap.example:9'])
-        self.assertTrue(second['direct_skipped'])
-        self.assertEqual(second['state'], 'done')
-        web.DIRECT_REFUSED['youtube'] = time.time() - 1
-        steps.clear()
-        jid = web.new_job('https://www.youtube.com/watch?v=ccccccccccc', '720', '203.0.113.203')
-        web._run_item(web.JOBS[jid], web.JOBS[jid]['items'][0], 'other')
-        self.assertEqual(steps, ['http://cheap.example:9'])
-        self.assertTrue(web.JOBS[jid]['items'][0].get('direct_skipped'))
+        web._run_item(job, second, 'other')      # the next link still tries this server first, on a new address
+        self.assertEqual(steps, [(None, '2001:db8::1:1'), ('http://cheap.example:9', None), (None, '2001:db8::2:2'),
+                                 ('http://cheap.example:9', None)][:len(steps)])
+        self.assertEqual(steps[2], (None, '2001:db8::2:2'))
+        self.assertFalse(web._direct_refused('youtube'))
 
     def test_a_server_video_reuses_its_lookup_through_the_proxy(self):
+        saved_first = web.PROXY_FIRST_PLATFORMS
+        web.PROXY_FIRST_PLATFORMS = {'instagram', 'youtube'}   # these proxy mechanics are tested on a proxy-first platform
+        self.addCleanup(setattr, web, 'PROXY_FIRST_PLATFORMS', saved_first)
         web.CHEAP_LOCAL = 'http://cheap.example:9'
         steps = []
 
-        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None, **_kw):
             return {'title': 't', 'delivery': 'server', 'assets': [], 'reason': 'merge', 'info': {'id': 'saved'}}
 
         def download_info(item, quality, folder, info, overrides=None):
@@ -2200,11 +2222,14 @@ class Dec3FixesTest(unittest.TestCase):
             os.remove(path)
 
     def test_flaky_proxy_media_retries_then_uses_residential(self):
+        saved_first = web.PROXY_FIRST_PLATFORMS
+        web.PROXY_FIRST_PLATFORMS = {'instagram', 'youtube'}   # these proxy mechanics are tested on a proxy-first platform
+        self.addCleanup(setattr, web, 'PROXY_FIRST_PLATFORMS', saved_first)
         web.CHEAP_LOCAL = 'http://cheap.example:9'
         web.RES_LOCAL = 'http://residential.example:9'
         steps = []
 
-        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None):
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None, **_kw):
             steps.append(('extract', proxy))
             return {'title': 't', 'delivery': 'server', 'assets': [], 'reason': 'merge', 'info': {'id': proxy or 'none'}}
 
@@ -2388,119 +2413,276 @@ class TikTokWatermarkTest(unittest.TestCase):
         self.assertIn('TikTok watermark', str(caught.exception))
 
 
-class YouTubePlaylistExpandTest(unittest.TestCase):
-    """A playlist page becomes one job row per video, capped at the link limit."""
+class _CleanWeb:
+    """Same clean slate as ApiTest: no jobs, queues, cache or proxies left over from another test."""
+
+    def setUp(self):
+        engine._download = fake_download
+        extract.plan = server_plan
+        web.SEEN.clear()
+        web.JOBS.clear()
+        web.CACHE._items.clear()
+        web.DIRECT_REFUSED.clear()
+        for kind in ('instagram', 'other'):
+            for level in ('premium', 'free'):
+                web.QUEUE[kind][level].clear()
+        self._cheap, self._res, self._counters = web.CHEAP_LOCAL, web.RES_LOCAL, dict(web.COUNTERS)
+        web.CHEAP_LOCAL = web.RES_LOCAL = ''
+
+    def tearDown(self):
+        web.CHEAP_LOCAL, web.RES_LOCAL = self._cheap, self._res
+        web.COUNTERS.clear()
+        web.COUNTERS.update(self._counters)
+
+
+class CollectionLinkTest(_CleanWeb, unittest.TestCase):
+    """Every video is pasted on its own: playlists, channels, profiles and other collections are refused per row."""
 
     PLAYLIST = 'https://www.youtube.com/playlist?list=PL5aqr5w5fRe4DNaRNypkQp7snKVvR5qcp'
     WATCH_IN_LIST = 'https://www.youtube.com/watch?v=bEFNh4qEJTA&list=PL5aqr5w5fRe4DNaRNypkQp7snKVvR5qcp'
 
-    def _ids(self, n):
-        # 11-character ids: aaaaaaaaaa1, aaaaaaaaaa2, ...
-        return ['aaaaaaaaaa' + str(i) for i in range(1, n + 1)]
+    COLLECTIONS = [
+        PLAYLIST,
+        'https://music.youtube.com/playlist?list=PLabc',
+        'https://www.youtube.com/@GoogleChrome/videos',
+        'https://www.youtube.com/@GoogleChrome',
+        'https://www.youtube.com/channel/UC1234567890abcdefghijkl',
+        'https://www.youtube.com/c/somebody',
+        'https://www.youtube.com/watch?list=PLabc',
+        'https://www.tiktok.com/@khaby.lame',
+        'https://www.tiktok.com/tag/cats',
+        'https://www.tiktok.com/music/original-sound-123',
+        'https://www.instagram.com/natgeo/',
+        'https://www.instagram.com/natgeo/reels/',
+        'https://www.instagram.com/stories/natgeo/',
+        'https://www.instagram.com/explore/tags/cats/',
+        'https://x.com/NASA',
+        'https://twitter.com/NASA/media',
+        'https://vimeo.com/showcase/1234',
+        'https://vimeo.com/channels/staffpicks',
+        'https://vimeo.com/someuser',
+        'https://soundcloud.com/artist/sets/best-of',
+        'https://soundcloud.com/artist',
+        'https://soundcloud.com/artist/tracks',
+        'https://www.dailymotion.com/playlist/x6hynp',
+        'https://www.pinterest.com/someone/recipes/',
+        'https://www.reddit.com/r/videos/',
+        'https://www.reddit.com/user/someone/submitted/',
+        'https://www.flickr.com/photos/someone/albums/7215',
+        'https://imgur.com/user/someone',
+    ]
+    SINGLES = [
+        WATCH_IN_LIST,
+        'https://www.youtube.com/watch?v=bEFNh4qEJTA',
+        'https://youtu.be/bEFNh4qEJTA?list=PLabc',
+        'https://www.youtube.com/shorts/bEFNh4qEJTA',
+        'https://www.tiktok.com/@name/video/7300000000000000000',
+        'https://www.tiktok.com/@name/photo/7300000000000000000',
+        'https://vm.tiktok.com/ZMabc/',
+        'https://www.instagram.com/p/DgTyJOlNawY/',
+        'https://www.instagram.com/reel/DgTyJOlNawY/',
+        'https://www.instagram.com/natgeo/p/DgTyJOlNawY/',
+        'https://www.instagram.com/stories/natgeo/3300000000000000000/',
+        'https://x.com/someone/status/123/video/2',
+        'https://twitter.com/someone/status/123',
+        'https://vimeo.com/76979871',
+        'https://player.vimeo.com/video/76979871',
+        'https://soundcloud.com/artist/a-track',
+        'https://www.dailymotion.com/video/x8abc12',
+        'https://www.pinterest.com/pin/123456789/',
+        'https://pin.it/abc',
+        'https://www.reddit.com/r/videos/comments/abc123/title/',
+        'https://www.reddit.com/r/videos/s/AbCdEf',
+        'https://www.flickr.com/photos/someone/52012345678/',
+        'https://imgur.com/a/abcde',
+        'https://www.facebook.com/watch/?v=123',
+        'https://example.com/video.mp4',
+    ]
 
-    def _watch(self, vid):
-        return 'https://www.youtube.com/watch?v=' + vid
+    def test_collection_links_are_detected_and_single_posts_are_not(self):
+        for url in self.COLLECTIONS:
+            self.assertTrue(engine.is_collection_link(url), url)
+        for url in self.SINGLES:
+            self.assertFalse(engine.is_collection_link(url), url)
 
-    def test_playlist_page_is_detected_and_watch_list_is_not(self):
-        self.assertTrue(engine.is_youtube_playlist_page(self.PLAYLIST))
-        self.assertTrue(engine.is_youtube_playlist_page('https://youtube.com/playlist?list=PLabc'))
-        self.assertTrue(engine.is_youtube_playlist_page('https://music.youtube.com/playlist?list=PLabc'))
-        self.assertFalse(engine.is_youtube_playlist_page(self.WATCH_IN_LIST))
-        self.assertFalse(engine.is_youtube_playlist_page('https://youtu.be/bEFNh4qEJTA?list=PLabc'))
-        self.assertFalse(engine.is_youtube_playlist_page('https://www.youtube.com/shorts/bEFNh4qEJTA'))
-        self.assertFalse(engine.is_youtube_playlist_page('https://www.youtube.com/watch?v=bEFNh4qEJTA'))
-        self.assertFalse(engine.is_youtube_playlist_page('https://www.youtube.com/@GoogleChrome/videos'))
-        self.assertFalse(engine.is_youtube_playlist_page('https://www.tiktok.com/@a/video/1'))
-
-    def test_expand_turns_a_playlist_into_watch_urls_and_caps_them(self):
-        ids = self._ids(5)
-        all_watch = [self._watch(v) for v in ids]
-
-        def lookup(url, limit):
-            self.assertEqual(url, self.PLAYLIST)
-            return all_watch, 5
-
-        links, notice = engine.expand_job_links(self.PLAYLIST, 3, lookup=lookup)
-        self.assertEqual(links, all_watch[:3])
-        self.assertIn('first 3', notice)
-        self.assertIn('stops at 3', notice)
-
-    def test_watch_with_list_stays_one_video(self):
-        called = []
-
-        def lookup(url, limit):
-            called.append(url)
-            return [self._watch('zzzzzzzzzzz')], 1
-
-        links, notice = engine.expand_job_links(self.WATCH_IN_LIST, 3, lookup=lookup)
-        self.assertFalse(called)
-        self.assertEqual(len(links), 1)
-        self.assertIn('bEFNh4qEJTA', links[0])
+    def test_paste_is_never_expanded_and_the_link_cap_stays(self):
+        links, notice = engine.expand_job_links(self.PLAYLIST + '\nhttps://good.example/a', 33)
+        self.assertEqual(links, [self.PLAYLIST, 'https://good.example/a'])
         self.assertEqual(notice, '')
-
-    def test_mixed_links_fill_up_to_the_cap_and_tell_the_user(self):
-        singles = ['https://good.example/a', 'https://good.example/b']
-        playlist_watch = [self._watch(v) for v in self._ids(4)]
-
-        def lookup(url, limit):
-            return playlist_watch, 4
-
-        text = singles[0] + '\n' + self.PLAYLIST + '\n' + singles[1]
-        links, notice = engine.expand_job_links(text, 3, lookup=lookup)
-        self.assertEqual(links, [singles[0], playlist_watch[0], playlist_watch[1]])
-        self.assertIn('first 2', notice)
-        self.assertIn('stops at 3', notice)
-
-    def test_too_many_pasted_links_still_rejected_before_expand(self):
         four = '\n'.join(f'https://good.example/{i}' for i in range(4))
         with self.assertRaises(engine.TooManyLinks):
-            engine.expand_job_links(four, 3, lookup=lambda url, limit: (_ for _ in ()).throw(AssertionError('lookup')))
+            engine.expand_job_links(four, 3)
 
-    def test_failed_lookup_keeps_the_original_playlist_url(self):
-        def lookup(url, limit):
-            raise RuntimeError('offline')
+    def test_a_playlist_row_is_refused_in_every_mode_and_a_watch_list_link_is_one_video(self):
+        saved = extract.plan
+        calls = []
 
-        links, notice = engine.expand_job_links(self.PLAYLIST, 3, lookup=lookup)
-        self.assertEqual(links, [self.PLAYLIST])
-        self.assertEqual(notice, '')
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None, **_kw):
+            calls.append(url)
+            return {'title': 't', 'delivery': 'link', 'assets': [{'name': 'a.mp4', 'upstream': 'https://cdn.example/a.mp4',
+                                                                 'delivery': 'link'}]}
 
-    def test_new_job_creates_one_item_per_video_and_public_returns_the_notice(self):
-        watches = [self._watch(v) for v in self._ids(5)]
-
-        def lookup(url, limit):
-            return watches, 5
-
-        saved = engine.playlist_video_urls
-        engine.playlist_video_urls = lookup
+        extract.plan = plan
         try:
-            jid = web.new_job(self.PLAYLIST, '720', '203.0.113.70')
+            for quality in ('720', 'audio'):
+                calls.clear()
+                jid = web.new_job(self.PLAYLIST + '\n' + self.WATCH_IN_LIST, quality, '203.0.113.70')
+                job = web.JOBS[jid]
+                self.assertEqual(len(job['items']), 2)
+                for it in job['items']:
+                    web._run_item(job, it, 'other')
+                playlist, single = job['items']
+                self.assertEqual(playlist['state'], 'error')
+                self.assertEqual(playlist['error'], "Collections aren't supported. Paste each video link separately.")
+                self.assertEqual(single['state'], 'done')
+                self.assertEqual(calls, [self.WATCH_IN_LIST])
+                self.assertNotIn('notice', web.public(job))
         finally:
-            engine.playlist_video_urls = saved
-        job = web.JOBS[jid]
-        self.assertEqual([it['url'] for it in job['items']], watches[:3])
-        self.assertEqual(len(job['items']), 3)
-        self.assertIn('first 3', job['notice'])
-        pub = web.public(job)
-        self.assertEqual(len(pub['items']), 3)
-        self.assertIn('first 3', pub['notice'])
-        self.assertTrue(all(it['platform'] == 'youtube' for it in pub['items']))
+            extract.plan = saved
 
-    def test_new_job_does_not_expand_a_watch_list_link(self):
-        saved = engine.playlist_video_urls
+    def test_a_collection_extractor_is_refused_but_a_multi_video_post_is_not(self):
+        self.assertTrue(engine.is_collection_info({'_type': 'playlist', 'extractor_key': 'YoutubeTab'}))
+        self.assertTrue(engine.is_collection_info({'_type': 'playlist', 'extractor_key': 'TikTokUser'}))
+        self.assertTrue(engine.is_collection_info({'_type': 'playlist', 'extractor_key': 'SoundcloudSet'}))
+        self.assertTrue(engine.is_collection_info({'_type': 'playlist', 'extractor_key': 'VimeoAlbum'}))
+        self.assertTrue(engine.is_collection_info({'_type': 'playlist', 'extractor_key': 'InstagramUser'}))
+        self.assertFalse(engine.is_collection_info({'_type': 'playlist', 'extractor_key': 'Twitter'}))
+        self.assertFalse(engine.is_collection_info({'_type': 'playlist', 'extractor_key': 'Instagram'}))
+        self.assertFalse(engine.is_collection_info({'_type': 'playlist', 'extractor_key': 'ImgurAlbum'}))
+        self.assertFalse(engine.is_collection_info({'_type': 'video', 'extractor_key': 'Youtube'}))
 
-        def lookup(url, limit):
-            raise AssertionError('should not expand a watch?v=&list= link')
 
-        engine.playlist_video_urls = lookup
+class LongVideoTest(_CleanWeb, unittest.TestCase):
+    """Up to 10 minutes keeps 720p; 10-60 minutes is saved at 360p; MP3 is audio only; over 60 minutes is refused."""
+
+    def test_quality_rule(self):
+        self.assertEqual(engine.long_video_quality('720', 300), ('720', False))
+        self.assertEqual(engine.long_video_quality('720', 600), ('720', False))
+        self.assertEqual(engine.long_video_quality('720', 601), ('360', True))
+        self.assertEqual(engine.long_video_quality('best', 1800), ('360', True))
+        self.assertEqual(engine.long_video_quality('360', 1800), ('360', False))
+        self.assertEqual(engine.long_video_quality('audio', 3000), ('audio', False))
+
+    def test_hour_limit_and_message(self):
+        filt = web._duration_filter_for(web.MAX_DURATION)
+        self.assertEqual(web.MAX_DURATION, 3600)
+        self.assertIsNone(filt({'duration': 1800}))
+        self.assertIsNone(filt({'duration': 3600}))
+        self.assertIn('longer than 60 minutes', filt({'duration': 3601}))
+
+    def test_reduced_options_pick_the_light_360p_file_and_mp3_is_audio_only(self):
+        item = {'url': 'https://www.youtube.com/watch?v=abcdefghijk', 'platform': 'youtube', 'title': '', 'reduced': 360}
+        opts = engine._options('360', '/tmp', item, [], engine._Log(item))
+        self.assertIn('[height<=360]', opts['format'])
+        self.assertIn('+size', opts['format_sort'])
+        audio = engine._options('audio', '/tmp', dict(item, reduced=None), [], engine._Log(item))
+        self.assertEqual(audio['format'], 'ba[ext=m4a]/ba')
+        self.assertNotIn('/b', audio['format'].replace('/ba', ''))
+        tiktok = {'url': 'https://www.tiktok.com/@a/video/1', 'platform': 'tiktok', 'title': '', 'reduced': 360}
+        self.assertIs(engine._options('360', '/tmp', tiktok, [], engine._Log(tiktok))['format'], engine.tiktok_format_selector)
+
+    def test_a_long_video_row_is_saved_small_and_says_so(self):
+        saved = extract.plan, engine.download_info
+        seen = []
+
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None, source_address=None, notes=None):
+            notes['reduced'] = 360
+            return {'title': 'long talk', 'delivery': 'server', 'assets': [], 'reason': 'merge', 'duration': 1800,
+                    'info': {'id': 'x'}}
+
+        def download_info(item, quality, folder, info, overrides=None):
+            seen.append(quality)
+            path = os.path.join(folder, 'talk.mp4')
+            with open(path, 'wb') as handle:
+                handle.write(b'small')
+            item['files'] = [path]
+
+        extract.plan, engine.download_info = plan, download_info
         try:
-            jid = web.new_job(self.WATCH_IN_LIST, 'audio', '203.0.113.71')
+            jid = web.new_job('https://www.youtube.com/watch?v=abcdefghijk', '720', '203.0.113.80')
+            job = web.JOBS[jid]
+            it = job['items'][0]
+            web._run_item(job, it, 'other')
+            self.assertEqual(it['state'], 'done')
+            self.assertEqual(seen, ['360'])
+            self.assertEqual(web.public(job)['items'][0]['note'], engine.LONG_VIDEO_NOTE)
         finally:
-            engine.playlist_video_urls = saved
-        job = web.JOBS[jid]
-        self.assertEqual(len(job['items']), 1)
-        self.assertIn('bEFNh4qEJTA', job['items'][0]['url'])
-        self.assertFalse(job.get('notice'))
-        self.assertNotIn('notice', web.public(job))
+            extract.plan, engine.download_info = saved
+
+
+class ProxyCapTest(_CleanWeb, unittest.TestCase):
+    """Each job may use about 100 MB of the paid proxy; its bytes are counted under its own tag."""
+
+    def test_tagged_url_and_counting(self):
+        url = proxycount.tagged('http://127.0.0.1:4000', 'abc123', 2)
+        self.assertEqual(url, 'http://abc123.2:x@127.0.0.1:4000')
+        self.assertEqual(proxycount.tagged('http://proxy.example:9', 'abc', 1), 'http://proxy.example:9')
+        header = b'CONNECT a:443 HTTP/1.1\r\nProxy-Authorization: Basic ' + base64.b64encode(b'abc123.2:x') + b'\r\n\r\n'
+        self.assertEqual(proxycount._tag_of(header), 'abc123.2')
+        self.assertNotIn(b'Proxy-Authorization', proxycount._strip_auth(header))
+        counter = proxycount.Counter('cheap')
+        cap = proxycount.JOB_CAP_BYTES
+        self.assertTrue(counter.add('in', cap - 10, 'abc123.0'))
+        self.assertFalse(counter.over_cap('abc123'))
+        self.assertFalse(counter.add('in', 20, 'abc123.1'))
+        self.assertTrue(counter.over_cap('abc123'))
+        self.assertEqual(counter.tag_bytes('abc123', 1), 20)
+        self.assertEqual(counter.tag_bytes('abc123'), cap + 10)
+        self.assertFalse(counter.over_cap('other'))
+        counter.forget('abc123')
+        self.assertFalse(counter.over_cap('abc123'))
+
+    def test_a_capped_job_stops_with_a_clear_message_and_no_more_proxy(self):
+        saved = extract.plan, web.CHEAP_LOCAL, dict(web.COUNTERS)
+        web.CHEAP_LOCAL = 'http://127.0.0.1:9'
+        counter = proxycount.Counter('cheap')
+        web.COUNTERS.clear()
+        web.COUNTERS['cheap'] = counter
+
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None, **_kw):
+            if proxy is None:
+                raise RuntimeError("ERROR: [youtube] x: Sign in to confirm you\u2019re not a bot")
+            counter.add('in', proxycount.JOB_CAP_BYTES + 1, proxy.split('//')[1].split(':')[0])
+            raise RuntimeError('Unable to connect to proxy: Tunnel connection failed: 403 PROXY_JOB_CAP')
+
+        extract.plan = plan
+        try:
+            jid = web.new_job('https://www.youtube.com/watch?v=abcdefghijk\nhttps://www.youtube.com/watch?v=bbbbbbbbbbb',
+                              '720', '203.0.113.90')
+            job = web.JOBS[jid]
+            first, second = job['items']
+            web._run_item(job, first, 'other')      # direct: bot check -> queued for the proxy
+            web._run_item(job, first, 'other')      # proxy: over the cap
+            self.assertEqual(first['state'], 'error')
+            self.assertIn('more than 100 MB', first['error'])
+            self.assertGreater(first['proxy_bytes'], proxycount.JOB_CAP_BYTES)
+            web._run_item(job, second, 'other')     # direct bot check, and the proxy is not offered again
+            self.assertEqual(second['state'], 'error')
+            self.assertIsNone(second.get('proxy_tier'))
+        finally:
+            extract.plan, web.CHEAP_LOCAL = saved[0], saved[1]
+            web.COUNTERS.clear()
+            web.COUNTERS.update(saved[2])
+
+
+class Ipv6PoolTest(unittest.TestCase):
+    def test_reads_the_global_64_from_the_kernel_table(self):
+        import tempfile
+        rows = ('00000000000000000000000000000001 01 80 10 80       lo\n'
+                'fe800000000000009000aafffe9fb9d6 02 40 20 80     eth0\n'
+                '2a0104f9c01d16e10000000000000001 02 40 00 80     eth0\n')
+        with tempfile.NamedTemporaryFile('w', delete=False) as handle:
+            handle.write(rows)
+        try:
+            net = ipv6pool._from_proc(handle.name)
+        finally:
+            os.remove(handle.name)
+        self.assertEqual(str(net), '2a01:4f9:c01d:16e1::/64')
+        picks = {ipv6pool._pick(net) for _ in range(20)}
+        self.assertEqual(len(picks), 20)
+        for addr in picks:
+            self.assertTrue(addr.startswith('2a01:4f9:c01d:16e1:'))
+            self.assertNotEqual(addr, '2a01:4f9:c01d:16e1::1')
 
 
 class FailureFallbackTest(unittest.TestCase):

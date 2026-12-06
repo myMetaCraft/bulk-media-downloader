@@ -24,6 +24,7 @@ import extractcache
 import hikerapi
 import photos
 import proxycount
+import ipv6pool
 import auth
 import fastspring
 import stripepay
@@ -47,7 +48,9 @@ def _int_env(name, default):
 MAX_LINKS = _int_env('MAX_LINKS', 33)
 KEEP = _int_env('KEEP_SECONDS', 3600)
 LINKS_PER_HOUR = _int_env('LINKS_PER_HOUR', 120)
-MAX_DURATION = _int_env('MAX_DURATION_SECONDS', 600)
+# Hard length limit. Videos longer than engine.FULL_QUALITY_SECONDS (10 minutes) and up to this one are
+# saved at engine.LONG_VIDEO_HEIGHT (360p); MP3 is audio only at any allowed length.
+MAX_DURATION = _int_env('MAX_DURATION_SECONDS', 3600)
 YOUTUBE_FREE_MAX_HEIGHT = _int_env('YOUTUBE_FREE_MAX_HEIGHT', 720)
 YOUTUBE_FREE_MAX_MB = _int_env('YOUTUBE_FREE_MAX_MB', 300)
 MAX_FILE_BYTES = _int_env('MAX_FILE_BYTES', 300_000_000)
@@ -58,7 +61,16 @@ WORK = os.environ.get('WORK_DIR', '/tmp/bmd')
 # PROXY_URL is the old name. It is the cheap proxy when PROXY_URL_CHEAP is unset.
 CHEAP_UPSTREAM = (os.environ.get('PROXY_URL_CHEAP') or os.environ.get('PROXY_URL') or '').strip()
 RES_UPSTREAM = (os.environ.get('PROXY_URL_RESIDENTIAL') or '').strip()
+# Platforms that may fall back to the residential proxy after the cheap one.
 RES_PLATFORMS = {p.strip().lower() for p in os.environ.get('PROXY_PLATFORMS', 'instagram,youtube').split(',') if p.strip()}
+# Platforms whose lookups start on the cheap proxy. YouTube is not one of them any more: it starts on this
+# server's own address (a random IPv6 address from its free /64 per link) and uses the proxy only after a
+# bot check or a 403.
+PROXY_FIRST_PLATFORMS = {p.strip().lower() for p in os.environ.get('PROXY_FIRST_PLATFORMS', 'instagram').split(',') if p.strip()}
+# Platforms whose links each get their own random IPv6 source address (when the server has a /64).
+ROTATE_PLATFORMS = {p.strip().lower() for p in os.environ.get('ROTATE_PLATFORMS', 'youtube').split(',') if p.strip()}
+PROXY_CAP_MESSAGE = ('This link needed more than {mb} MB through our backup connection, so it was stopped to keep '
+                     'costs down. Try it again later.')
 EXTRACT_CACHE_SECONDS = _int_env('EXTRACT_CACHE_SECONDS', 600)
 PROXY_FRAGMENT_THREADS = max(1, _int_env('PROXY_FRAGMENT_THREADS', 16))
 CHEAP_LOCAL = ''
@@ -248,7 +260,7 @@ def _duration_filter_for(limit):
         dur = info.get('duration') or 0
         if limit and dur > limit:
             mins = max(1, int(limit) // 60)
-            return f'This video is longer than {mins} minutes. The free limit on this website is {mins} minutes.'
+            return f'This video is longer than {mins} minutes. The limit on this website is {mins} minutes.'
         return None
     return filt
 
@@ -367,11 +379,14 @@ def _enqueue(kind, tier, pair, front=False):
         line.append(pair)
 
 
-# Platforms in PROXY_PLATFORMS (YouTube, Instagram) always start on the cheap proxy.
-# DIRECT_SKIP is only for other sites: after a refusal from this server's address, the next links of
-# that platform go straight to the cheap proxy for a while. Once the window ends, they try direct again.
+# Platforms in PROXY_FIRST_PLATFORMS (Instagram) always start on the cheap proxy.
+# DIRECT_SKIP is for sites named in DIRECT_SKIP_PLATFORMS (none by default): after a refusal from this
+# server's address, the next links of that platform go straight to the cheap proxy for a while.
+# YouTube is not skipped: every link tries a fresh IPv6 address first, which costs nothing.
 DIRECT_SKIP_SECONDS = _int_env('DIRECT_SKIP_SECONDS', 900)
-DIRECT_SKIP_PLATFORMS = {p.strip().lower() for p in os.environ.get('DIRECT_SKIP_PLATFORMS', 'youtube').split(',') if p.strip()}
+DIRECT_SKIP_PLATFORMS = {p.strip().lower() for p in os.environ.get('DIRECT_SKIP_PLATFORMS', '').split(',') if p.strip()}
+# The cheap proxy hands out a new address per connection, so one more cheap try usually passes a bot check.
+CHEAP_RETRY_PLATFORMS = {p.strip().lower() for p in os.environ.get('CHEAP_RETRY_PLATFORMS', 'youtube').split(',') if p.strip()}
 DIRECT_REFUSED = {}
 
 
@@ -474,6 +489,22 @@ def _local_proxy(tier):
     return None
 
 
+def _item_proxy(job, it, tier):
+    """The local proxy for this link, tagged with the job and link so its bytes are counted and capped."""
+    base = _local_proxy(tier)
+    if not base or not job or it is None:
+        return base
+    return proxycount.tagged(base, job['id'], it['n'])
+
+
+def _job_over_proxy_cap(job):
+    return bool(job) and any(c.over_cap(job['id']) for c in COUNTERS.values())
+
+
+def _proxy_cap_message():
+    return PROXY_CAP_MESSAGE.format(mb=max(1, proxycount.JOB_CAP_BYTES // (1024 * 1024)))
+
+
 EMPTY_MEANS_BLOCKED = ('erome.com',)
 
 
@@ -482,8 +513,10 @@ def _empty_for_visitors(it, raw):
     return ('nothing to download' in (raw or '').lower() and any(host == h or host.endswith('.' + h) for h in EMPTY_MEANS_BLOCKED))
 
 
-def _advance_proxy(it):
-    """Cheap proxy first. Residential only for platforms named in PROXY_PLATFORMS."""
+def _advance_proxy(it, job=None):
+    """Cheap proxy first. Residential only for platforms named in PROXY_PLATFORMS. Never past the job's cap."""
+    if _job_over_proxy_cap(job):
+        return False
     tier = it.get('proxy_tier')
     platform = (it.get('platform') or '').lower()
     if tier is None and CHEAP_LOCAL:
@@ -495,12 +528,12 @@ def _advance_proxy(it):
     return False
 
 
-def _assign_initial_proxy(it):
-    """YouTube and Instagram never leave this server's IP. Other sites may still try direct first."""
-    if it.get('proxy_tier') is not None:
+def _assign_initial_proxy(it, job=None):
+    """Instagram starts on the proxy. YouTube and other sites try this server's own address first."""
+    if it.get('proxy_tier') is not None or _job_over_proxy_cap(job):
         return
     platform = (it.get('platform') or '').lower()
-    if platform in RES_PLATFORMS:
+    if platform in PROXY_FIRST_PLATFORMS:
         if CHEAP_LOCAL:
             it['proxy_tier'] = 'cheap'
             it['direct_skipped'] = True
@@ -531,11 +564,9 @@ def _store_proxy(job):
 
 
 def _add_proxy_bytes(job, it, tier, before):
-    added = 0
-    after = _counter_snap(tier)
-    if before and after:
-        added = max(0, after['in'] - before['in']) + max(0, after['out'] - before['out'])
-    it['proxy_bytes'] = int(it.get('proxy_bytes') or 0) + added
+    """The link's exact proxy bytes, counted under its own tag by proxycount (both tiers together)."""
+    exact = sum(c.tag_bytes(job['id'], it['n']) for c in COUNTERS.values())
+    it['proxy_bytes'] = max(int(it.get('proxy_bytes') or 0), exact)
     return _store_proxy(job)
 
 
@@ -679,7 +710,7 @@ def _fetch_upstream(job, it, url, headers=None, proxy_ok=False):
             except Exception as error:
                 first = error
     blocked = _blocked(str(first)) or 'http error 429' in str(first).lower()
-    proxy = _local_proxy(tier) if tier and blocked else None
+    proxy = _item_proxy(job, it, tier) if tier and blocked and not _job_over_proxy_cap(job) else None
     if not proxy:
         raise first
     before = _counter_snap(tier)
@@ -700,9 +731,11 @@ def _download_tunnel_file(job, it, asset):
     overrides = {}
     if asset.get('format_id'):
         overrides['format'] = asset['format_id']
-    proxy = _local_proxy(it.get('proxy_extract'))
+    proxy = _item_proxy(job, it, it.get('proxy_extract'))
     if proxy:
         overrides['proxy'] = proxy
+    elif it.get('source_address'):
+        overrides['source_address'] = it['source_address']
     saved = dict(it)
     saved['files'] = []
     try:
@@ -746,6 +779,8 @@ def _boot_proxies():
 def quality_for(job, it):
     """Free YouTube stays at or under YOUTUBE_FREE_MAX_HEIGHT. Audio and other sites are unchanged."""
     quality = str(job.get('quality') or '')
+    if quality != 'audio' and it.get('reduced'):
+        return str(it['reduced'])
     if it.get('platform') != 'youtube' or quality == 'audio' or job.get('tier') == 'premium':
         return quality
     cap = YOUTUBE_FREE_MAX_HEIGHT if YOUTUBE_FREE_MAX_HEIGHT in HEIGHTS else 720
@@ -768,7 +803,7 @@ def youtube_free_refusal(job, it, chosen, limits):
     limit = int(limits.get('max_duration') or 0)
     if limit and duration > limit:
         mins = max(1, limit // 60)
-        return f'This YouTube video is longer than {mins} minutes. Free downloads stop at that length.'
+        return f'This YouTube video is longer than {mins} minutes. Downloads stop at that length.'
     if str(job.get('quality') or '') == 'audio':
         return None
     try:
@@ -842,8 +877,22 @@ def _run_item(job, it, kind):
     shutil.rmtree(sub, ignore_errors=True)
     os.makedirs(sub, exist_ok=True)
     limits = job.get('limits') or tiers.limits_for('free', MAX_LINKS, _cap(), MAX_DURATION)
-    _assign_initial_proxy(it)
-    proxy = _local_proxy(it.get('proxy_tier'))
+    if engine.is_collection_link(it['url']):
+        it['state'], it['error'], it['files'], it['assets'] = 'error', engine.COLLECTION_MESSAGE, [], []
+        print('failed:', it['url'], '-> collection link refused', flush=True)
+        return
+    _assign_initial_proxy(it, job)
+    proxy = _item_proxy(job, it, it.get('proxy_tier'))
+    source = None
+    if not proxy and (it.get('platform') or '').lower() in ROTATE_PLATFORMS:
+        # A fresh address from the server's own IPv6 /64 for this link: lookup and download both use it,
+        # because YouTube binds its file addresses to the IP that asked.
+        source = ipv6pool.pick()
+    if source:
+        it['source_address'] = source
+        print(f"yt source job={job['id']} link={it['n']} addr={source}", flush=True)
+    else:
+        it.pop('source_address', None)
     filt = _duration_filter_for(limits['max_duration'])
     quality = quality_for(job, it)
     key = extractcache.cache_key(it['url'], quality, job.get('photos'), limits['max_duration'])
@@ -857,17 +906,25 @@ def _run_item(job, it, kind):
             before = _counter_snap(it.get('proxy_tier')) if proxy else None
             if proxy:
                 it['proxy_extract'] = it.get('proxy_tier')
+            notes = {}
             try:
-                chosen = extract.plan(it['url'], quality, job.get('photos'), proxy, COOKIES_FILE or None, filt)
+                chosen = extract.plan(it['url'], quality, job.get('photos'), proxy, COOKIES_FILE or None, filt,
+                                      source_address=it.get('source_address'), notes=notes)
             finally:
                 if proxy:
                     _add_proxy_bytes(job, it, it.get('proxy_tier'), before)
+            if notes.get('reduced'):
+                chosen['reduced'] = notes['reduced']
             # The lookup itself rides along to the server download, so that does not look the post up again.
             it['info'] = chosen.pop('info', None)
             _remember_chosen(it, chosen)
             # A proxy-extracted URL can be tied to that proxy's address, so it is not reused for a direct visitor.
             if not proxy:
                 CACHE.put(key, chosen, extractcache.ttl_for(chosen, EXTRACT_CACHE_SECONDS))
+        if chosen.get('reduced'):
+            # A long video: the download uses the small size too, and the row says why.
+            it['reduced'] = chosen['reduced']
+            it['note'] = engine.LONG_VIDEO_NOTE
         refusal = youtube_free_refusal(job, it, chosen, limits)
         if refusal:
             raise RuntimeError(refusal)
@@ -885,6 +942,12 @@ def _run_item(job, it, kind):
     except Exception as e:
         msg = engine.friendly(e)
         raw = str(e)
+        if 'proxy_job_cap' in raw.lower() or (it.get('proxy_tier') and _job_over_proxy_cap(job)):
+            # This job used up its proxy allowance (about 100 MB). Stop here with a clear reason.
+            _add_proxy_bytes(job, it, it.get('proxy_tier'), None)
+            it['state'], it['error'], it['files'], it['assets'] = 'error', _proxy_cap_message(), [], []
+            print('failed:', it['url'], '-> proxy cap for this job', flush=True)
+            return
         # Age or login gate: HikerAPI right away (it is billed, so only here and as a last resort).
         if _hiker_eligible(job, it) and extract._gated(raw):
             try:
@@ -908,10 +971,10 @@ def _run_item(job, it, kind):
         # The cheap proxy hands out a new address per connection, so one more cheap try usually passes
         # a bot check. That comes before any dearer proxy.
         cheap_again = (refused and it.get('proxy_tier') == 'cheap' and not it.get('cheap_retried')
-                       and (it.get('platform') or '').lower() in DIRECT_SKIP_PLATFORMS)
+                       and (it.get('platform') or '').lower() in CHEAP_RETRY_PLATFORMS and not _job_over_proxy_cap(job))
         if cheap_again:
             it['cheap_retried'] = True
-        if refused and (cheap_again or _advance_proxy(it)):
+        if refused and (cheap_again or _advance_proxy(it, job)):
             it['files'] = []
             it['assets'] = []
             it.pop('info', None)
@@ -955,17 +1018,20 @@ def _fetch_media(job, it, sub, match_filter, proxy):
         # Every HLS piece through the proxy waits on its own proxy connection (1-8 s), so more of them
         # run at once. The bytes are the same; only the waiting overlaps.
         overrides['concurrent_fragment_downloads'] = PROXY_FRAGMENT_THREADS
+    elif it.get('source_address'):
+        # The same IPv6 address that made the lookup: YouTube file addresses only open for that IP.
+        overrides['source_address'] = it['source_address']
     try:
         info = it.get('info')
         if info:
             try:
-                engine.download_info(it, job['quality'], sub, info, overrides or None)
+                engine.download_info(it, quality_for(job, it), sub, info, overrides or None)
                 return None
             except Exception as error:
                 # A saved lookup can go stale (signed URLs expire). The ordinary path looks it up again.
                 print('saved lookup failed:', type(error).__name__, str(error)[:160], flush=True)
                 it['files'] = []
-        engine._download(it, job['quality'], sub, overrides or None)
+        engine._download(it, quality_for(job, it), sub, overrides or None)
         return None
     except Exception as error:
         return error
@@ -996,7 +1062,7 @@ def _download_on_server(job, it, sub, match_filter):
     file only when that direct read is blocked, which is what an IP-bound URL does.
     """
     it['state'] = 'downloading'
-    if (it.get('info') and it.get('proxy_extract') and _local_proxy(it['proxy_extract'])
+    if (it.get('info') and it.get('proxy_extract') and _item_proxy(job, it, it['proxy_extract'])
             and (it.get('platform') or '').lower() == 'youtube'):
         # YouTube media addresses from a proxy lookup carry the proxy's IP; a direct try would only be refused.
         # Other sites keep the direct try first, which saves proxy data when their CDN is not address-bound.
@@ -1004,7 +1070,7 @@ def _download_on_server(job, it, sub, match_filter):
     else:
         err = _fetch_media(job, it, sub, match_filter, None)
     if err and it.get('proxy_extract') and _blocked(f'{err}\n{engine.friendly(err)}'):
-        proxy = _local_proxy(it['proxy_extract'])
+        proxy = _item_proxy(job, it, it['proxy_extract'])
         if proxy:
             it['files'] = []
             err = _fetch_media(job, it, sub, match_filter, proxy)
@@ -1015,7 +1081,7 @@ def _download_on_server(job, it, sub, match_filter):
     # proxy (a new address), then re-extract and download through the residential proxy.
     if err and _media_unreliable(err) and it.get('proxy_extract') and not it.get('media_retried'):
         it['media_retried'] = True
-        proxy = _local_proxy(it['proxy_extract'])
+        proxy = _item_proxy(job, it, it['proxy_extract'])
         if proxy:
             it['files'] = []
             it.pop('info', None)
@@ -1024,8 +1090,9 @@ def _download_on_server(job, it, sub, match_filter):
                 it['proxy_media'] = it['proxy_extract']
                 _store_proxy(job)
     if (err and _media_unreliable(err) and (it.get('platform') or '').lower() in RES_PLATFORMS
-            and it.get('proxy_extract') != 'residential' and _local_proxy('residential')):
-        res = _local_proxy('residential')
+            and it.get('proxy_extract') != 'residential' and _local_proxy('residential')
+            and not _job_over_proxy_cap(job)):
+        res = _item_proxy(job, it, 'residential')
         it['files'] = []
         it.pop('info', None)
         it['proxy_tier'] = it['proxy_extract'] = 'residential'
@@ -1253,6 +1320,8 @@ def janitor():
             if stuck or (job['done'] is True and now > job['expires']):
                 with LOCK:
                     JOBS.pop(jid, None)
+                for counter in COUNTERS.values():
+                    counter.forget(jid)
                 shutil.rmtree(job['folder'], ignore_errors=True)
                 _delete_prefix(jid + '/')
 
@@ -1266,7 +1335,7 @@ def public(job):
     out = {'id': job['id'], 'done': job['done'] is True, 'phase': phase, 'expires': job['expires'],
            'zip': job['zip'], 'zip_error': job['zip_error'], 'client_zip': bool(job.get('client_zip')),
            'proxy': job.get('proxy') or {'extract': False, 'media': False, 'bytes': 0},
-           'items': [{k: it[k] for k in ('n', 'url', 'platform', 'state', 'percent', 'title', 'error', 'links', 'delivery')
+           'items': [{k: it[k] for k in ('n', 'url', 'platform', 'state', 'percent', 'title', 'error', 'note', 'links', 'delivery')
                       if k in it}
                      for it in job['items']]}
     if job.get('notice'):
@@ -1496,6 +1565,8 @@ class H(BaseHTTPRequestHandler):
             return self.send_json(200, {'ok': True, 'yt_dlp': __version__, 'deno': bool(engine._tool('deno')),
                                         'bucket': bool(_s3), 'jobs': len(JOBS),
                                         'proxy_bytes': {name: counter.snapshot() for name, counter in COUNTERS.items()},
+                                        'proxy_job_cap_mb': proxycount.JOB_CAP_BYTES // (1024 * 1024),
+                                        'ipv6_rotation': bool(ipv6pool.network()),
                                         'hikerapi': dict(hikerapi.calls, enabled=hikerapi.enabled())})
         if path == '/api/config':
             return self.send_json(200, config_public(self._limits()))
@@ -1827,7 +1898,11 @@ def main():
           f'quality cap { _cap() }p; duration {MAX_DURATION}s; workers {WORKERS}+1 instagram; '
           f'proxy cheap: {"on" if CHEAP_UPSTREAM else "off"}; residential: {"on" if RES_UPSTREAM else "off"}; '
           f'turnstile: {"on" if TURNSTILE_SECRET else "off"}', flush=True)
-    ThreadingHTTPServer(('0.0.0.0', port), H).serve_forever()
+    v6 = ipv6pool.status()
+    print(f"ipv6 rotation: {'on ' + v6['prefix'] if v6['rotation'] else 'off (' + v6['reason'] + ')'}; "
+          f"proxy cap per job: {proxycount.JOB_CAP_BYTES // (1024 * 1024)} MB", flush=True)
+    # On the host network (docker-compose.yml) BIND_HOST is 127.0.0.1, so only Caddy on this machine reaches it.
+    ThreadingHTTPServer((os.environ.get('BIND_HOST', '0.0.0.0'), port), H).serve_forever()
 
 
 if __name__ == '__main__':
