@@ -37,6 +37,7 @@ import mailer  # noqa: E402
 import stripepay  # noqa: E402
 import proxycount  # noqa: E402
 import ipv6pool  # noqa: E402
+import warp  # noqa: E402
 import web  # noqa: E402
 
 ORIG_IMAGES = photos.download_images
@@ -2791,3 +2792,105 @@ if __name__ == '__main__':
         unittest.main()
     finally:
         shutil.rmtree(ROOT, ignore_errors=True)
+
+
+class WarpTierTest(_CleanWeb, unittest.TestCase):
+    """YouTube: direct, then free WARP (renewed once when bot-checked), then the paid proxy."""
+
+    def setUp(self):
+        super().setUp()
+        self.dir = tempfile.mkdtemp()
+        self._saved = (warp.PROXY_URL, warp.STATE_DIR, warp.ANSWER_WAIT_SECONDS, web.ipv6pool.pick, web.CHEAP_LOCAL)
+        warp.PROXY_URL, warp.STATE_DIR, warp.ANSWER_WAIT_SECONDS = 'socks5://127.0.0.1:40000', self.dir, 3
+        web.ipv6pool.pick = lambda: None
+        self.state(gen=1)
+
+    def tearDown(self):
+        warp.PROXY_URL, warp.STATE_DIR, warp.ANSWER_WAIT_SECONDS, web.ipv6pool.pick, web.CHEAP_LOCAL = self._saved
+        shutil.rmtree(self.dir, ignore_errors=True)
+        super().tearDown()
+
+    def state(self, **kw):
+        base = {'gen': 0, 'busy': False, 'result': 'ok', 'answered': '', 'pause_until': 0}
+        base.update(kw)
+        with open(os.path.join(self.dir, 'state.json'), 'w') as fh:
+            json.dump(base, fh)
+
+    def host_answers(self, result, gen):
+        """Stands in for deploy/warp-watch.sh: answers the request file once it appears."""
+        def run():
+            path = os.path.join(self.dir, 'request')
+            for _ in range(60):
+                if os.path.exists(path):
+                    rid = open(path).read().split('\n')[0]
+                    os.remove(path)
+                    self.state(gen=gen, result=result, answered=rid)
+                    return
+                time.sleep(0.05)
+        t = threading.Thread(target=run, daemon=True)
+        t.start()
+        return t
+
+    def plan_for(self, steps, ok_on):
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None, source_address=None, notes=None):
+            steps.append(proxy)
+            if proxy not in ok_on:
+                raise RuntimeError("ERROR: [youtube] x: Sign in to confirm you\u2019re not a bot")
+            return {'title': 't', 'delivery': 'tunnel', 'reason': '',
+                    'assets': [{'name': 'a.mp4', 'upstream': 'https://rr1.googlevideo.com/a', 'delivery': 'tunnel'}]}
+        return plan
+
+    def one_job(self):
+        jid = web.new_job('https://www.youtube.com/watch?v=aaaaaaaaaaa', '720', '203.0.113.210')
+        job = web.JOBS[jid]
+        return job, job['items'][0]
+
+    def test_a_bot_check_goes_to_warp_which_is_free_and_untagged(self):
+        steps = []
+        extract.plan = self.plan_for(steps, {'socks5://127.0.0.1:40000'})
+        job, it = self.one_job()
+        web._run_item(job, it, 'other')
+        self.assertEqual((it['state'], it['proxy_tier']), ('queued', 'warp'))
+        web._run_item(job, it, 'other')
+        self.assertEqual(it['state'], 'done')
+        self.assertEqual(steps, [None, 'socks5://127.0.0.1:40000'])
+        self.assertEqual(it.get('proxy_bytes', 0), 0)
+
+    def test_a_bot_checked_warp_is_renewed_once_then_tried_again(self):
+        steps = []
+        extract.plan = self.plan_for(steps, set())
+        job, it = self.one_job()
+        web._run_item(job, it, 'other')                    # direct refused -> warp
+        self.host_answers('ok', 2)
+        web._run_item(job, it, 'other')                    # warp refused -> renewed -> warp again
+        self.assertEqual((it['state'], it['proxy_tier']), ('queued', 'warp'))
+        self.assertEqual(it['warp_gen'], 2)
+        web._run_item(job, it, 'other')                    # refused again: no second renewal, no loop
+        self.assertEqual(it['state'], 'error')
+        self.assertEqual(steps, [None, 'socks5://127.0.0.1:40000', 'socks5://127.0.0.1:40000'])
+
+    def test_a_refused_renewal_moves_on_to_the_paid_proxy(self):
+        web.CHEAP_LOCAL = 'http://cheap.example:9'
+        steps = []
+        extract.plan = self.plan_for(steps, {web.proxycount.tagged('http://cheap.example:9', 'x')})
+        job, it = self.one_job()
+        web._run_item(job, it, 'other')
+        self.host_answers('rate_limited', 1)
+        web._run_item(job, it, 'other')
+        self.assertEqual(it['proxy_tier'], 'cheap')
+
+    def test_without_the_setting_nothing_changes(self):
+        warp.PROXY_URL = ''
+        self.assertFalse(warp.usable())
+        job, it = self.one_job()
+        self.assertFalse(web._advance_proxy(it, job))
+
+    def test_a_paused_warp_is_skipped(self):
+        self.state(gen=1, pause_until=int(time.time()) + 600)
+        job, it = self.one_job()
+        self.assertFalse(web._advance_proxy(it, job))
+
+    def test_other_platforms_never_use_warp(self):
+        jid = web.new_job('https://vimeo.com/123456789', '720', '203.0.113.211')
+        it = web.JOBS[jid]['items'][0]
+        self.assertFalse(web._advance_proxy(it, web.JOBS[jid]))

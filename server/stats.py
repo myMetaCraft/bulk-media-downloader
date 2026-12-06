@@ -155,6 +155,7 @@ def proxy_rates():
         'residential': rate('PROXY_USD_PER_GB_RESIDENTIAL', None),
         'hiker': rate('PROXY_USD_PER_GB_HIKER', None),
         'direct': 0.0,
+        'warp': 0.0,   # free Cloudflare WARP exit
     }
 
 

@@ -70,6 +70,7 @@ Set these on the Railway service. Nothing below has to be set for a normal free-
 | `PROXY_PLATFORMS` | `instagram,youtube` | which platforms may fall through to the residential proxy |
 | `PROXY_FIRST_PLATFORMS` | `instagram` | platforms whose lookup starts on the cheap proxy; all others start direct |
 | `PROXY_JOB_CAP_MB` | `100` | most paid-proxy bytes one job may use; above it the proxy is off for that job and the link fails with a clear message |
+| `WARP_PROXY_URL` | unset | optional free Cloudflare WARP SOCKS5 exit (`socks5://127.0.0.1:40000`) for `WARP_PLATFORMS` (default `youtube`): used after a direct try is bot-checked and before the paid proxy. `deploy/setup.sh` installs it in proxy mode with an anonymous registration (no account). On a bot check the API asks `deploy/warp-rotate.sh` for a fresh registration, at most every `WARP_REREG_MIN_SECONDS` (120) and `WARP_REREG_MAX_PER_HOUR` (6) times per hour, and WARP is paused 30 minutes after 3 failures in a row. Log: `/data/logs/warp.log` |
 | `ROTATE_PLATFORMS` | `youtube` | platforms whose links get a random source address from the server's IPv6 /64 (`deploy/ipv6-anyip.sh`); `YT_IPV6_ROTATE=0` turns it off |
 | `EXTRACT_CACHE_SECONDS` | `600` | remember a successful lookup, and never longer than the media URL's `expire` timestamp |
 | `LICENSES` | unset | extra premium tokens, or `token:premium`. Keys issued by FastSpring are stored separately |
