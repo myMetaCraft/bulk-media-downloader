@@ -2880,6 +2880,27 @@ class WarpTierTest(_CleanWeb, unittest.TestCase):
         web._run_item(job, it, 'other')
         self.assertEqual(it['proxy_tier'], 'cheap')
 
+    def test_a_socks_port_that_refuses_during_a_renewal_is_retried_on_warp(self):
+        web.CHEAP_LOCAL = 'http://cheap.example:9'
+        steps = []
+        ok = {'socks5://127.0.0.1:40000'}
+
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None, source_address=None, notes=None):
+            steps.append(proxy)
+            if proxy is None:
+                raise RuntimeError("ERROR: [youtube] x: Sign in to confirm you\u2019re not a bot")
+            if len(steps) == 2:
+                raise RuntimeError("Unable to download API page: SocksHTTPSConnection(host='www.youtube.com', port=443): "
+                                   "Failed to establish a new connection: [Errno 111] Connection refused")
+            return {'title': 't', 'delivery': 'tunnel', 'reason': '',
+                    'assets': [{'name': 'a.mp4', 'upstream': 'https://rr1.googlevideo.com/a', 'delivery': 'tunnel'}]}
+        extract.plan = plan
+        job, it = self.one_job()
+        for _ in range(3):
+            web._run_item(job, it, 'other')
+        self.assertEqual(it['state'], 'done')
+        self.assertEqual(steps, [None, 'socks5://127.0.0.1:40000', 'socks5://127.0.0.1:40000'])
+
     def test_after_a_refusal_it_does_not_ask_again_at_once(self):
         warp.COOLDOWN_SECONDS = 120
         self.addCleanup(setattr, warp, 'COOLDOWN_SECONDS', 120)
