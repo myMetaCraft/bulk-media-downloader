@@ -5,7 +5,8 @@ it as a userspace WireGuard-to-SOCKS5 proxy (wireproxy) on 127.0.0.1 only, so on
 uses it and the server's own routes are untouched. Nothing is bought: PROTON_EXITS is just the list of local ports.
 
   PROTON_EXITS=socks5://127.0.0.1:40201,socks5://127.0.0.1:40202   (empty = Proton is off)
-  PROTON_PLATFORMS=youtube,instagram                                (platforms that may use it)
+  PROTON_EXITS_YOUTUBE=... / PROTON_EXITS_INSTAGRAM=...            (optional order per platform)
+  PROTON_PLATFORMS=youtube,instagram
 
 Adding another config is: put it at /data/proton/wgN.conf, run deploy/proton-exits.sh, and add
 socks5://127.0.0.1:(40200+N) to PROTON_EXITS. Order of a link's fallbacks: direct (YouTube: IPv6 rotation), WARP exits,
@@ -16,16 +17,28 @@ import os
 import threading
 import time
 
-EXITS = [u.strip() for u in os.environ.get('PROTON_EXITS', '').split(',') if u.strip()]
+def _list(name):
+    return [u.strip() for u in os.environ.get(name, '').split(',') if u.strip()]
+
+
+EXITS = _list('PROTON_EXITS')
+# Optional per-platform lists. Empty means use PROTON_EXITS. Put the exits that already work for that
+# platform first: pick() then tries them in list order, not round robin.
+PLATFORM_EXITS = {
+    'youtube': _list('PROTON_EXITS_YOUTUBE'),
+    'instagram': _list('PROTON_EXITS_INSTAGRAM'),
+}
 PLATFORMS = {p.strip().lower() for p in os.environ.get('PROTON_PLATFORMS', 'youtube,instagram').split(',') if p.strip()}
 COOLDOWN_SECONDS = int(os.environ.get('PROTON_EXIT_COOLDOWN_SECONDS', '300') or 300)
 _COOLING = {}     # exit url -> time until which it is set aside
-_NEXT = {'n': 0}
 _LOCK = threading.Lock()
 
 
 def exits(platform):
-    return list(EXITS) if (platform or '').lower() in PLATFORMS else []
+    platform = (platform or '').lower()
+    if platform not in PLATFORMS:
+        return []
+    return list(PLATFORM_EXITS.get(platform) or EXITS)
 
 
 def enabled():
@@ -37,18 +50,17 @@ def uses(platform):
 
 
 def pick(platform, tried=()):
-    """The next exit this link has not tried, round robin; a set-aside exit is used only when no other is left.
-    None when every exit was tried."""
+    """The next exit this link has not tried, in the platform's list order (so working exits can be first).
+    A set-aside exit is used only when no other is left. None when every exit was tried."""
     pool = [u for u in exits(platform) if u not in tried]
     if not pool:
         return None
     now = time.time()
     with _LOCK:
         ready = [u for u in pool if _COOLING.get(u, 0) <= now]
-        chosen = ready or [min(pool, key=lambda u: _COOLING.get(u, 0))]
-        start = _NEXT['n'] % len(chosen)
-        _NEXT['n'] += 1
-        return chosen[start]
+        if ready:
+            return ready[0]
+        return min(pool, key=lambda u: _COOLING.get(u, 0))
 
 
 def usable(platform, tried=()):
@@ -57,7 +69,7 @@ def usable(platform, tried=()):
 
 def bad(url, reason='bot check'):
     """This exit was refused: put it aside for a while."""
-    if url not in EXITS:
+    if url not in set(EXITS) | {u for group in PLATFORM_EXITS.values() for u in group}:
         return
     with _LOCK:
         _COOLING[url] = time.time() + COOLDOWN_SECONDS
@@ -67,4 +79,3 @@ def bad(url, reason='bot check'):
 def clear():
     with _LOCK:
         _COOLING.clear()
-        _NEXT['n'] = 0

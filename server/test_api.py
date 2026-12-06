@@ -3020,18 +3020,19 @@ class ProtonTierTest(_CleanWeb, unittest.TestCase):
         super().setUp()
         self.dir = tempfile.mkdtemp()
         self._saved = (warp.PROXY_URL, warp.STATE_DIR, dict(warp.EXTRA), set(warp.PLATFORMS), web.ipv6pool.pick,
-                       list(proton.EXITS), set(proton.PLATFORMS), web.PROXY_FIRST_PLATFORMS)
+                       list(proton.EXITS), dict(proton.PLATFORM_EXITS), set(proton.PLATFORMS), web.PROXY_FIRST_PLATFORMS)
         warp.PROXY_URL, warp.STATE_DIR = '', self.dir
         warp.EXTRA = {'youtube': list(self.WARP), 'instagram': list(self.WARP)}
         warp.PLATFORMS = {'youtube', 'instagram'}
         proton.EXITS, proton.PLATFORMS = list(self.PROTON), {'youtube', 'instagram'}
+        proton.PLATFORM_EXITS = {'youtube': [], 'instagram': []}
         web.ipv6pool.pick = lambda: None
         warp.clear()
         proton.clear()
 
     def tearDown(self):
         (warp.PROXY_URL, warp.STATE_DIR, warp.EXTRA, warp.PLATFORMS, web.ipv6pool.pick,
-         proton.EXITS, proton.PLATFORMS, web.PROXY_FIRST_PLATFORMS) = self._saved
+         proton.EXITS, proton.PLATFORM_EXITS, proton.PLATFORMS, web.PROXY_FIRST_PLATFORMS) = self._saved
         warp.clear()
         proton.clear()
         shutil.rmtree(self.dir, ignore_errors=True)
@@ -3148,6 +3149,15 @@ class ProtonTierTest(_CleanWeb, unittest.TestCase):
 
     def test_more_configs_are_just_more_ports(self):
         proton.EXITS.append('socks5://127.0.0.1:40203')
-        seen = {proton.pick('youtube') for _ in range(6)}
-        self.assertEqual(seen, set(proton.EXITS))
+        first = proton.pick('youtube')
+        self.assertEqual(first, proton.EXITS[0])
+        self.assertEqual(proton.pick('youtube', (first,)), proton.EXITS[1])
         self.assertIsNone(proton.pick('youtube', tuple(proton.EXITS)))
+
+    def test_youtube_can_prefer_a_working_exit_first(self):
+        milan = 'socks5://127.0.0.1:40202'
+        proton.PLATFORM_EXITS['youtube'] = [milan, self.PROTON[0]]
+        self.assertEqual(proton.exits('youtube'), [milan, self.PROTON[0]])
+        self.assertEqual(proton.pick('youtube'), milan)
+        self.assertEqual(proton.exits('instagram'), self.PROTON)
+        self.assertEqual(proton.pick('instagram'), self.PROTON[0])
