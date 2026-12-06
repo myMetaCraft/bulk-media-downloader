@@ -249,7 +249,7 @@ html.no-ads .ad-slot{display:none !important}
 <p>Auf dieser Seite ist jedes Short ein MP4 bis 720p auf der kurzen Seite, also kann ein vertikales Short 720×1280 haben, oder nur der Ton als MP3 mit 192 kbps. Für gewöhnliche Videos nutzen Sie den <a href="/de/youtube-downloader/">YouTube-Downloader</a> oder die Seite <a href="/de/youtube-video-downloader/">YouTube zu MP4</a>.</p>
 <p>Altersbeschränkte Shorts brauchen eine Anmeldung und können nicht heruntergeladen werden. Wenn YouTube bestätigt haben möchte, dass Sie kein Roboter sind, warten Sie etwas und versuchen Sie diese Zeile erneut.</p>
 <h2>Was diese Seite nicht tut</h2>
-<p>Sie meldet sich nicht bei Google an. Sie lädt nicht einen ganzen Kanal oder eine ganze Playlist herunter: ein Link zu einem Short in einer Playlist speichert nur dieses Short. Fehlgeschlagene Zeilen stehen in failures.txt.</p>
+<p>Sie meldet sich nicht bei Google an. Eine Playlist-Seite lädt diese Videos herunter, bis zu 33 in einem Auftrag. Ein Link zu einem Short in einer Playlist speichert nur dieses Short. Eine Kanal-Seite lädt nicht alle Shorts herunter. Fehlgeschlagene Zeilen stehen in failures.txt.</p>
 <p>Siehe auch: <a href="/de/youtube-to-mp3/">YouTube zu MP3</a>, <a href="/de/how-to/youtube/">YouTube-Sammelanleitung</a>, <a href="/de/tiktok-downloader/">TikTok</a>.</p>
 
 
@@ -683,6 +683,7 @@ window.bmdTrack = function (name, params) {
       var msg = (job.phase === 'packing' ? t('packing') : t('keep_open'));
       box.append(el('div', 'small', ok + ' ' + t('of') + ' ' + job.items.length + ' ' + t('done_word') + '. ' + msg));
     }
+    if (job.notice) box.append(el('div', 'small', job.notice));
     job.items.forEach(function (i) {
       var st = normState(i.state);
       var row = el('div', 'it'), what = el('div');
@@ -828,7 +829,7 @@ window.bmdTrack = function (name, params) {
       .then(function (j) {
         reported = {};
         if (window.bmdTrack) submitted.forEach(function (u) { window.bmdTrack('link_submitted', {platform: platformOf(u)}); });
-        job = {id: j.id, done: false, phase: 'running', items: submitted.map(function (u, n) { return {n: n, url: u, platform: platformOf(u), state: 'queued', percent: 0, title: '', error: '', links: []}; })};
+        job = {id: j.id, done: false, phase: j.phase || 'running', notice: j.notice || '', items: (j.items && j.items.length) ? j.items : submitted.map(function (u, n) { return {n: n, url: u, platform: platformOf(u), state: 'queued', percent: 0, title: '', error: '', links: []}; })};
         if (window.turnstile && turnstileKey) { try { turnstile.reset(); } catch (e) {} }
         renderJob(); poll();
       })

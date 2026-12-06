@@ -246,7 +246,7 @@ html.no-ads .ad-slot{display:none !important}
 <ol class="steps"><li><h3>Skopiuj link Shorts</h3>Weź youtube.com/shorts albo adres z udostępniania.</li><li><h3>Zrób listę</h3>Do 33 pozycji. Możesz dodać zwykłe filmy YouTube albo TikToka.</li><li><h3>Zapisz ZIP</h3>Wybierz Auto albo MP4 i naciśnij „Pobierz”.</li></ol>
 <div class="prose">
 <h2>Zostaje pionowy, playlisty nie są przeglądane</h2>
-<p>Publiczne Shorts. Ograniczenie wieku wymagające logowania Google jest pomijane. Link kanału albo playlisty nie ściąga wszystkich Shorts. Wklej każdy potrzebny film.</p>
+<p>Publiczne Shorts. Ograniczenie wieku wymagające logowania Google jest pomijane. Strona playlisty pobiera te Shorts, do 33 w jednym zadaniu. Link do jednego Shorta zapisuje tylko ten Short. Strona kanału nie ściąga wszystkich Shorts.</p>
 <h2>Jakość i inne krótkie filmy</h2>
 <p>Do 720p, limit to krótszy bok (720×1280). W tym samym ZIP-ie mogą być zwykłe poziome filmy, TikTok i Reels. Sam dźwięk to Dźwięk (MP3), 192 kbps.</p>
 
@@ -681,6 +681,7 @@ window.bmdTrack = function (name, params) {
       var msg = (job.phase === 'packing' ? t('packing') : t('keep_open'));
       box.append(el('div', 'small', ok + ' ' + t('of') + ' ' + job.items.length + ' ' + t('done_word') + '. ' + msg));
     }
+    if (job.notice) box.append(el('div', 'small', job.notice));
     job.items.forEach(function (i) {
       var st = normState(i.state);
       var row = el('div', 'it'), what = el('div');
@@ -826,7 +827,7 @@ window.bmdTrack = function (name, params) {
       .then(function (j) {
         reported = {};
         if (window.bmdTrack) submitted.forEach(function (u) { window.bmdTrack('link_submitted', {platform: platformOf(u)}); });
-        job = {id: j.id, done: false, phase: 'running', items: submitted.map(function (u, n) { return {n: n, url: u, platform: platformOf(u), state: 'queued', percent: 0, title: '', error: '', links: []}; })};
+        job = {id: j.id, done: false, phase: j.phase || 'running', notice: j.notice || '', items: (j.items && j.items.length) ? j.items : submitted.map(function (u, n) { return {n: n, url: u, platform: platformOf(u), state: 'queued', percent: 0, title: '', error: '', links: []}; })};
         if (window.turnstile && turnstileKey) { try { turnstile.reset(); } catch (e) {} }
         renderJob(); poll();
       })

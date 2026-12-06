@@ -248,7 +248,7 @@ html.no-ads .ad-slot{display:none !important}
 <h2>Wat je hier wél in één taak doet</h2>
 <p>Een mislukte rij gaat naar failures.txt en stopt de rest niet.</p>
 <h2>Waar we niet omheen praten</h2>
-<p>De site logt niet in. Stories, Highlights, privéposts en leeftijdsbeperkte YouTube-video’s die een Google-aanmelding vragen, ontbreken hier bewust. De kwaliteit is 720p en ongeveer 10 minuten. Een playlist, bord of profiel wordt niet als collectie afgelopen, op een openbaar Imgur-album na.</p>
+<p>De site logt niet in. Stories, Highlights, privéposts en leeftijdsbeperkte YouTube-video’s die een Google-aanmelding vragen, ontbreken hier bewust. De kwaliteit is 720p en ongeveer 10 minuten. Een YouTube-playlistpagina downloadt tot 33 video’s in één opdracht. Borden, profielen en kanalen worden niet als collectie afgelopen, op een openbaar Imgur-album na.</p>
 <h2>Snelheid en eerlijke vergelijking</h2>
 <p>Wachttijd hangt af van de bron, de lengte van de bestanden, de wachtrij en je verbinding. We publiceren geen verzonnen scores tegen genoemde concurrenten en we zeggen niet dat deze site altijd de snelste is. Het verschil dat we wél hard maken, is de combinatie van meerdere netwerken en één bulk-ZIP.</p>
 <h2>Advertenties</h2>
@@ -685,6 +685,7 @@ window.bmdTrack = function (name, params) {
       var msg = (job.phase === 'packing' ? t('packing') : t('keep_open'));
       box.append(el('div', 'small', ok + ' ' + t('of') + ' ' + job.items.length + ' ' + t('done_word') + '. ' + msg));
     }
+    if (job.notice) box.append(el('div', 'small', job.notice));
     job.items.forEach(function (i) {
       var st = normState(i.state);
       var row = el('div', 'it'), what = el('div');
@@ -830,7 +831,7 @@ window.bmdTrack = function (name, params) {
       .then(function (j) {
         reported = {};
         if (window.bmdTrack) submitted.forEach(function (u) { window.bmdTrack('link_submitted', {platform: platformOf(u)}); });
-        job = {id: j.id, done: false, phase: 'running', items: submitted.map(function (u, n) { return {n: n, url: u, platform: platformOf(u), state: 'queued', percent: 0, title: '', error: '', links: []}; })};
+        job = {id: j.id, done: false, phase: j.phase || 'running', notice: j.notice || '', items: (j.items && j.items.length) ? j.items : submitted.map(function (u, n) { return {n: n, url: u, platform: platformOf(u), state: 'queued', percent: 0, title: '', error: '', links: []}; })};
         if (window.turnstile && turnstileKey) { try { turnstile.reset(); } catch (e) {} }
         renderJob(); poll();
       })

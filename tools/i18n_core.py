@@ -411,8 +411,7 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
               'platforms_h': 'Obsługiwane serwisy',
               'platforms_p': 'Do tej samej listy możesz wrzucić publiczne linki z poniższych serwisów. Na stronie '
                              'każdego downloadera jest to samo narzędzie.',
-              'plats': {'youtube': 'Filmy i Shorts jako MP4 (do 720p) albo MP3. Całej playlisty strona nie '
-                                   'przegląda.',
+              'plats': {'youtube': 'Filmy i Shorts jako MP4 (do 720p) albo MP3. Strona playlisty YouTube pobiera do 33 filmów w jednym zadaniu.',
                         'instagram': 'Publiczne Reels, filmy, zdjęcia i karuzele. Stories i Highlights nie są '
                                      'obsługiwane.',
                         'tiktok': 'Filmy bez znaku wodnego TikToka i pokazy zdjęć.',
@@ -446,7 +445,7 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
                        'Około godziny po przygotowaniu ZIP-a kopia na serwerze jest usuwana. ZIP powstaje w '
                        'przeglądarce.'),
                       ('Playlista jednym linkiem?',
-                       'Nie. Wklej link każdego potrzebnego filmu. Wyjątkiem jest publiczny album Imgura.')]},
+                       'Strona playlisty YouTube (youtube.com/playlist?list=…) pobiera filmy z listy, do 33 w jednym zadaniu. Jeśli playlista jest dłuższa, wchodzi tylko pierwszych 33 i strona o tym informuje. Publiczny album Imgura też się rozwija. Link watch?v=…&list=… nadal zapisuje tylko ten film. Tablice, profile, kanały i YouTube Mix nie są pobierane jako cała kolekcja.')]},
         },
  'nl': {'/': {'title': 'Bulk-downloader voor meerdere video’s tegelijk',
               'desc': 'Bewaar openbare video’s en foto’s van 12 sites, zoals YouTube, Instagram en TikTok. Plak '
@@ -527,6 +526,6 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
                        'Ongeveer een uur nadat de ZIP klaar is, wordt de serverkopie verwijderd. De ZIP zelf '
                        'ontstaat in de browser.'),
                       ('Een afspeellijst met één link?',
-                       'Nee. Plak de link van elke video die je nodig hebt. De uitzondering is een openbaar '
+                       'Ja, als je een playlistpagina plakt (youtube.com/playlist?list=…). Elke video wordt een eigen rij, tot 33 in één opdracht — dezelfde limiet als geplakte links. Is de playlist langer, dan gaan alleen de eerste 33 mee en zegt de pagina dat. Een link naar één video in een playlist (watch?v=…&list=…) slaat nog steeds alleen die video op. Een kanaalpagina of een YouTube-mix downloadt niet elke video. De uitzondering is een openbaar '
                        'Imgur-album.')]},
         }}

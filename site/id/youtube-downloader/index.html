@@ -246,7 +246,7 @@ html.no-ads .ad-slot{display:none !important}
 <div class="prose">
 
 <h2>Cara mengunduh banyak video YouTube sekaligus</h2>
-<p>Buka video atau Short dan salin alamatnya. Yang berfungsi: youtube.com/watch?v=…, youtu.be/…, dan youtube.com/shorts/…. Tautan ke video di dalam playlist hanya mengunduh video itu, bukan seluruh daftar. Saluran atau beranda bukan file video.</p>
+<p>Buka video atau Short dan salin alamatnya. Yang berfungsi: youtube.com/watch?v=…, youtu.be/…, youtube.com/shorts/…, dan halaman playlist youtube.com/playlist?list=…. Ya, jika Anda menempel halaman playlist (youtube.com/playlist?list=…). Setiap video menjadi baris sendiri, hingga 33 dalam satu tugas — batas yang sama dengan tautan yang ditempel. Jika playlist lebih panjang, hanya 33 video pertama yang disertakan dan halaman memberi tahu Anda. Tautan ke satu video di dalam playlist (watch?v=…&list=…) tetap hanya menyimpan video itu. Halaman saluran atau YouTube Mix tidak mengunduh setiap video.</p>
 <p>Video khusus anggota, video privat, dan video batasan usia yang meminta masuk akun tidak dapat disimpan, karena situs ini tidak masuk ke Google. Tempel daftarnya di kotak atas, hingga 33 di halaman ini, lalu ketuk Unduh. Anda juga dapat menambahkan tautan publik Instagram atau TikTok ke batch yang sama.</p>
 <h2>MP4, MP3, dan Shorts</h2>
 <p>Auto atau Video (MP4) menyimpan video, hingga 720p di halaman ini, termasuk 720×1280 untuk Short vertikal. Audio (MP3) menyimpan suara pada 192 kbps dan melewati gambar.</p>
@@ -686,6 +686,7 @@ window.bmdTrack = function (name, params) {
       var msg = (job.phase === 'packing' ? t('packing') : t('keep_open'));
       box.append(el('div', 'small', ok + ' ' + t('of') + ' ' + job.items.length + ' ' + t('done_word') + '. ' + msg));
     }
+    if (job.notice) box.append(el('div', 'small', job.notice));
     job.items.forEach(function (i) {
       var st = normState(i.state);
       var row = el('div', 'it'), what = el('div');
@@ -831,7 +832,7 @@ window.bmdTrack = function (name, params) {
       .then(function (j) {
         reported = {};
         if (window.bmdTrack) submitted.forEach(function (u) { window.bmdTrack('link_submitted', {platform: platformOf(u)}); });
-        job = {id: j.id, done: false, phase: 'running', items: submitted.map(function (u, n) { return {n: n, url: u, platform: platformOf(u), state: 'queued', percent: 0, title: '', error: '', links: []}; })};
+        job = {id: j.id, done: false, phase: j.phase || 'running', notice: j.notice || '', items: (j.items && j.items.length) ? j.items : submitted.map(function (u, n) { return {n: n, url: u, platform: platformOf(u), state: 'queued', percent: 0, title: '', error: '', links: []}; })};
         if (window.turnstile && turnstileKey) { try { turnstile.reset(); } catch (e) {} }
         renderJob(); poll();
       })

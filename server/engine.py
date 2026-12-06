@@ -107,6 +107,166 @@ def links_in(text, limit=None):
     return out[: MAX_LINKS if limit is None else limit]
 
 
+# A pasted YouTube playlist page is expanded into one watch URL per video (capped
+# at the job's link limit). A watch?v=…&list=… link stays a single video.
+_YT_ID_RE = re.compile(r'^[0-9A-Za-z_-]{11}$')
+_YT_PATH_ID_RE = re.compile(r'/(?:shorts|embed|live|v)/([0-9A-Za-z_-]{11})(?:/|$)', re.I)
+
+
+class TooManyLinks(ValueError):
+    """More pasted links than the job cap, before playlists are expanded."""
+
+
+def youtube_video_id(url):
+    """The 11-character video id if this URL points at one video, else ''."""
+    parts = urlsplit(url or '')
+    host = (parts.hostname or '').lower()
+    if not (host.endswith('youtube.com') or host.endswith('youtu.be') or host.endswith('youtube-nocookie.com')):
+        return ''
+    query = dict(parse_qsl(parts.query, keep_blank_values=True))
+    video = query.get('v') or query.get('video_id') or ''
+    if _YT_ID_RE.fullmatch(video):
+        return video
+    path = parts.path or ''
+    if host.endswith('youtu.be'):
+        seg = path.strip('/').split('/')[0] if path.strip('/') else ''
+        if _YT_ID_RE.fullmatch(seg):
+            return seg
+    m = _YT_PATH_ID_RE.search(path)
+    return m.group(1) if m else ''
+
+
+def is_youtube_playlist_page(url):
+    """True for an official playlist page (no video id). watch?v=…&list=… is False."""
+    if platform(url) != 'youtube' or youtube_video_id(url):
+        return False
+    parts = urlsplit(url or '')
+    path = (parts.path or '').lower()
+    query = dict(parse_qsl(parts.query, keep_blank_values=True))
+    if '/playlist' in path:
+        return True
+    # A bare ?list= on /watch or / without a video id is still a playlist page.
+    if query.get('list'):
+        return True
+    return False
+
+
+def _watch_url(video_id):
+    return f'https://www.youtube.com/watch?v={video_id}'
+
+
+def _entry_video_id(entry):
+    if not isinstance(entry, dict):
+        return ''
+    for key in ('id', 'url', 'webpage_url', 'original_url'):
+        value = entry.get(key) or ''
+        if _YT_ID_RE.fullmatch(str(value)):
+            return value
+        found = youtube_video_id(str(value))
+        if found:
+            return found
+    return ''
+
+
+def playlist_video_urls(url, limit):
+    """Watch URLs for videos on a playlist page, at most `limit`, plus the playlist size if known.
+
+    Uses a flat yt-dlp listing (no file download). Tests should pass a `lookup` instead of calling this.
+    """
+    limit = int(limit)
+    if limit <= 0:
+        return [], 0
+    from yt_dlp import YoutubeDL
+    opts = {
+        'quiet': True,
+        'no_warnings': True,
+        'extract_flat': 'in_playlist',
+        'skip_download': True,
+        'noplaylist': False,
+        'playlist_items': f'1:{limit + 1}',
+        'ignoreerrors': True,
+        'socket_timeout': 20,
+    }
+    with YoutubeDL(opts) as ydl:
+        info = ydl.extract_info(ytdlp_url(url), download=False) or {}
+    info = safe_deepcopy(info)
+    urls, seen = [], set()
+    for entry in info.get('entries') or []:
+        vid = _entry_video_id(entry)
+        if not vid or vid in seen:
+            continue
+        seen.add(vid)
+        urls.append(_watch_url(vid))
+        if len(urls) >= limit + 1:
+            break
+    total = info.get('playlist_count')
+    try:
+        total = int(total) if total is not None else None
+    except (TypeError, ValueError):
+        total = None
+    return urls, total
+
+
+def _cap_notice(included, limit, from_playlist=True):
+    if from_playlist:
+        return (
+            f'Only the first {included} videos from the playlist were included. '
+            f'This job stops at {limit} videos, the same as the link limit.'
+        )
+    return (
+        f'Only the first {limit} videos were included. '
+        f'This job stops at {limit} videos, the same as the link limit.'
+    )
+
+
+def expand_job_links(text, limit, lookup=None):
+    """Pasted links with YouTube playlist pages expanded into watch URLs, capped at `limit`.
+
+    Raises TooManyLinks when the visitor pasted more than `limit` links (same rule as before).
+    `lookup(url, room)` may replace playlist_video_urls in tests. Returns (links, notice).
+    """
+    lookup = lookup or playlist_video_urls
+    pasted = links_in(text, limit=limit + 1)
+    if not pasted:
+        return [], ''
+    if len(pasted) > limit:
+        raise TooManyLinks('too many links')
+    out, notes = [], []
+    leftover = False
+    for url in pasted:
+        if len(out) >= limit:
+            leftover = True
+            break
+        if not is_youtube_playlist_page(url):
+            out.append(url)
+            continue
+        room = limit - len(out)
+        try:
+            videos, total = lookup(url, room)
+        except Exception as e:
+            print('playlist expand failed:', type(e).__name__, flush=True)
+            videos, total = [], None
+        videos = list(videos or [])
+        if not videos:
+            out.append(url)
+            continue
+        used = videos[:room]
+        out.extend(used)
+        more = len(videos) > room
+        if not more and total is not None:
+            try:
+                more = int(total) > len(used)
+            except (TypeError, ValueError):
+                more = False
+        if more:
+            notes.append(_cap_notice(len(used), limit, from_playlist=True))
+    if leftover:
+        notes.append(_cap_notice(limit, limit, from_playlist=False))
+    # Keep the first distinct message so two truncated playlists do not repeat it.
+    notice = ' '.join(dict.fromkeys(notes))
+    return out, notice
+
+
 TIKTOK_SHORT_HOSTS = ('vm.tiktok.com', 'vt.tiktok.com')
 
 
@@ -532,7 +692,7 @@ def _options(quality, folder, item, done_files, log, overrides=None):
         'outtmpl': {'default': os.path.join(folder, '%(uploader,channel,creator,uploader_id|unknown).40B - %(title,description|post).60B [%(id)s].%(ext)s')},
         'windowsfilenames': True,
         'noplaylist': True,                 # a video link inside a playlist: only that video
-        'playlist_items': '1:100',          # a playlist or a post with many slides: at most 100
+        'playlist_items': '1:33',           # safety cap if a raw playlist URL is not expanded first
         'ignore_no_formats_error': item['platform'] == 'instagram',    # Instagram photo slides have no video: we take their pictures ourselves
         'quiet': True, 'no_warnings': True, 'noprogress': True,
         'logger': log,

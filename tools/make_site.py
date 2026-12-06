@@ -552,6 +552,7 @@ TOOL_JS = r"""<script>
       var msg = (job.phase === 'packing' ? t('packing') : t('keep_open'));
       box.append(el('div', 'small', ok + ' ' + t('of') + ' ' + job.items.length + ' ' + t('done_word') + '. ' + msg));
     }
+    if (job.notice) box.append(el('div', 'small', job.notice));
     job.items.forEach(function (i) {
       var st = normState(i.state);
       var row = el('div', 'it'), what = el('div');
@@ -697,7 +698,7 @@ TOOL_JS = r"""<script>
       .then(function (j) {
         reported = {};
         if (window.bmdTrack) submitted.forEach(function (u) { window.bmdTrack('link_submitted', {platform: platformOf(u)}); });
-        job = {id: j.id, done: false, phase: 'running', items: submitted.map(function (u, n) { return {n: n, url: u, platform: platformOf(u), state: 'queued', percent: 0, title: '', error: '', links: []}; })};
+        job = {id: j.id, done: false, phase: j.phase || 'running', notice: j.notice || '', items: (j.items && j.items.length) ? j.items : submitted.map(function (u, n) { return {n: n, url: u, platform: platformOf(u), state: 'queued', percent: 0, title: '', error: '', links: []}; })};
         if (window.turnstile && turnstileKey) { try { turnstile.reset(); } catch (e) {} }
         renderJob(); poll();
       })
@@ -1328,14 +1329,14 @@ platform_page('/youtube-video-downloader/', 'YouTube to MP4',
               'In YouTube, tap Share under a video, then Copy link. Links like youtu.be/… and youtube.com/watch?v=… both work.',
               """<h2>What you get</h2>
 <p>YouTube keeps the picture and the sound apart; the server joins them into one MP4. On the website the tallest picture is 720p. Videos longer than about 10 minutes are refused here.</p>
-<p>A link to a video inside a playlist downloads only that video.</p>
+<p>A youtube.com/playlist?list=… page downloads the videos in that list, each as its own row, up to 33 in one job. If the playlist is longer, only the first 33 are included and the page tells you. A link to one video inside a playlist (watch?v=…&list=…) still saves that video only. A channel page or a YouTube Mix does not download every video.</p>
 <h2>Good to know</h2>
 <ul><li>Age-restricted and members-only videos need a login and cannot be downloaded.</li>
 <li>This page saves up to 720p. It does not offer 4K.</li>
 <li>For Shorts, see the <a href="/youtube-shorts-downloader/">YouTube Shorts downloader</a>.</li></ul>""",
               [('Can I download YouTube videos in 4K?', 'Not on this website. Video stops at 720p.'),
                ('Can I download YouTube as MP3?', 'Yes. Choose Audio (MP3) as the format.'),
-               ('Does a playlist link download the whole playlist?', 'A link to one video in a playlist downloads that video only.')])
+               ('Does a playlist link download the whole playlist?', 'Yes, if you paste a playlist page (youtube.com/playlist?list=…). Each video becomes its own row, up to 33 in one job — the same cap as pasted links. If the playlist is longer, only the first 33 are included and the page tells you. A link to one video inside a playlist (watch?v=…&list=…) still saves that video only. A channel page or a YouTube Mix does not download every video.')])
 
 # ------------------------------------------------------------------ keyword landings
 def landing(slug, crumb, title, description, h1, lead, body_html, faq, howto):
@@ -1406,7 +1407,7 @@ landing('/youtube-downloader/', 'YouTube downloader',
 <h3>Copy the video URL</h3>
 <p>Open the video on YouTube. Tap Share, then Copy link. A youtu.be short link and a youtube.com/watch link are the same kind of link here. For a Short, copy the youtube.com/shorts link the same way. Copy every video you want before you paste.</p>
 <h3>Paste the list</h3>
-<p>Press Add link for each video, or paste several links into one field and they split into rows. The counter stops at 33. A link that points at one video inside a playlist saves that video only. It does not walk the rest of the playlist.</p>
+<p>Press Add link for each video, or paste several links into one field and they split into rows. The counter stops at 33. A youtube.com/playlist?list=… page downloads the videos in that list, each as its own row, up to 33. If the playlist is longer, only the first 33 are included and the page tells you. A watch?v=…&list=… link still saves that video only.</p>
 <h3>Choose MP4 or MP3 and download</h3>
 <p>Leave Auto selected, or choose Video (MP4) or Audio (MP3). Press Download. When the rows finish, save one ZIP. You do not install a browser add-on.</p>
 <h2>YouTube to MP4</h2>
@@ -1420,13 +1421,13 @@ landing('/youtube-downloader/', 'YouTube downloader',
 <h2>On a phone and on a computer</h2>
 <p>The page works in a phone browser and on a computer. No helper extension. The ZIP is a normal download: Downloads on a computer or Android, Files on an iPhone. After you unzip, each video is an MP4 you can play offline, within the limits above.</p>
 <h2>Which YouTube links work</h2>
-<p>Paste youtube.com/watch links, youtu.be links, and youtube.com/shorts links that point at one public video. A channel page, a playlist page, or a YouTube Mix does not download every video on that page. Copy each video on its own. A live stream that is still broadcasting is not a finished file here. Use the video after it is a normal upload, and only if it is within the 10-minute limit.</p>
+<p>Paste youtube.com/watch links, youtu.be links, and youtube.com/shorts links that point at one public video. A youtube.com/playlist?list=… page downloads the videos in that list, each as its own row, up to 33 in one job. If the playlist is longer, only the first 33 are included and the page tells you. A channel page or a YouTube Mix does not download every video. A watch?v=…&list=… link still saves that one video. A live stream that is still broadcasting is not a finished file here. Use the video after it is a normal upload, and only if it is within the 10-minute limit.</p>
 <h2>What this page does not do</h2>
-<p>It does not offer 4K, 2K, or 1080p. The cap is 720p. It does not download subtitles or a transcript. It does not download a whole playlist from a playlist link. It does not bypass an age gate. If YouTube blocks the server, a proxy can be configured by the operator later. It is not turned on unless they set it, and this page does not pretend every video will succeed.</p>""",
+<p>It does not offer 4K, 2K, or 1080p. The cap is 720p. It does not download subtitles or a transcript. A playlist page downloads up to 33 videos in one job; a longer playlist is cut off at that cap and the page tells you. A watch?v=…&list=… link still saves that one video. It does not bypass an age gate. If YouTube blocks the server, a proxy can be configured by the operator later. It is not turned on unless they set it, and this page does not pretend every video will succeed.</p>""",
         [('How do I download YouTube videos?', 'Copy the video link, paste up to 33 links in the box, choose MP4 or MP3, and download one ZIP.'),
          ('Can I download YouTube as MP4?', 'Yes. Auto or Video (MP4) saves an MP4 up to 720p. Picture and sound are joined when YouTube splits them.'),
          ('Can I download YouTube as MP3?', 'Yes. Choose Audio (MP3). This page still refuses videos longer than about 10 minutes.'),
-         ('Does a playlist download every video?', 'No. A link to one video inside a playlist saves that video only.'),
+         ('Does a playlist download every video?', 'Yes, if you paste a playlist page (youtube.com/playlist?list=…). Each video becomes its own row, up to 33 in one job — the same cap as pasted links. If the playlist is longer, only the first 33 are included and the page tells you. A link to one video inside a playlist (watch?v=…&list=…) still saves that video only. A channel page or a YouTube Mix does not download every video.'),
          ('Can I download YouTube in 4K?', 'No. This website stops at 720p.'),
          ('Do Shorts work?', 'Yes. Paste the Shorts link. The file stays vertical, up to 720p.'),
          ('Why did YouTube block a video?', 'YouTube sometimes asks a server to prove it is not a bot. That row fails and the rest of the list continues. Age-restricted and private videos are skipped because this site does not log in.'),
@@ -1434,7 +1435,7 @@ landing('/youtube-downloader/', 'YouTube downloader',
          ('Where is the file saved?', 'Your browser saves one ZIP, usually in Downloads.'),
          ('Is it free?', 'Yes. Up to 33 links at once and about 120 links per hour from one address. No account.')],
         [('Copy the YouTube link', 'Use Share, then Copy link. youtu.be and youtube.com/watch links both work.'),
-         ('Add each link', 'Press Add link, or paste a list into one field. A playlist link saves only the video in that URL.'),
+         ('Add each link', 'Press Add link, or paste a list into one field. A playlist page (youtube.com/playlist?list=…) downloads the videos in that list, up to 33. A video link with &list= still saves that video only.'),
          ('Save MP4 or MP3', 'Pick the format and download one ZIP.')])
 
 landing('/tiktok-downloader/', 'TikTok downloader',

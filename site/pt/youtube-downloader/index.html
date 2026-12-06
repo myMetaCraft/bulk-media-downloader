@@ -246,7 +246,7 @@ html.no-ads .ad-slot{display:none !important}
 <div class="prose">
 
 <h2>Como baixar muitos vídeos do YouTube de uma vez</h2>
-<p>Abra o vídeo ou o Short e copie o endereço. Funcionam youtube.com/watch?v=…, youtu.be/… e youtube.com/shorts/…. Um link para um vídeo dentro de uma playlist baixa só esse vídeo, não a playlist inteira. Um canal ou a página inicial não é um arquivo de vídeo.</p>
+<p>Abra o vídeo ou o Short e copie o endereço. Funcionam youtube.com/watch?v=…, youtu.be/…, youtube.com/shorts/… e uma página de playlist youtube.com/playlist?list=…. Sim, se você colar uma página de playlist (youtube.com/playlist?list=…). Cada vídeo vira a sua própria linha, até 33 num trabalho — o mesmo limite dos links colados. Se a playlist for mais longa, só os primeiros 33 entram e a página avisa. Um link para um vídeo dentro de uma playlist (watch?v=…&list=…) ainda grava só esse vídeo. Uma página de canal ou um Mix do YouTube não baixa todos os vídeos.</p>
 <p>Vídeos só para membros, privados e com restrição de idade que pedem login não podem ser salvos, porque este site não entra no Google. Cole a lista na caixa acima, até 33 nesta página, e toque em Baixar. Você também pode adicionar links públicos do Instagram ou do TikTok no mesmo lote.</p>
 <h2>MP4, MP3 e Shorts</h2>
 <p>Auto ou Vídeo (MP4) guarda o vídeo, até 720p nesta página, inclusive 720×1280 num Short vertical. Áudio (MP3) mantém o som a 192 kbps e ignora a imagem.</p>
@@ -686,6 +686,7 @@ window.bmdTrack = function (name, params) {
       var msg = (job.phase === 'packing' ? t('packing') : t('keep_open'));
       box.append(el('div', 'small', ok + ' ' + t('of') + ' ' + job.items.length + ' ' + t('done_word') + '. ' + msg));
     }
+    if (job.notice) box.append(el('div', 'small', job.notice));
     job.items.forEach(function (i) {
       var st = normState(i.state);
       var row = el('div', 'it'), what = el('div');
@@ -831,7 +832,7 @@ window.bmdTrack = function (name, params) {
       .then(function (j) {
         reported = {};
         if (window.bmdTrack) submitted.forEach(function (u) { window.bmdTrack('link_submitted', {platform: platformOf(u)}); });
-        job = {id: j.id, done: false, phase: 'running', items: submitted.map(function (u, n) { return {n: n, url: u, platform: platformOf(u), state: 'queued', percent: 0, title: '', error: '', links: []}; })};
+        job = {id: j.id, done: false, phase: j.phase || 'running', notice: j.notice || '', items: (j.items && j.items.length) ? j.items : submitted.map(function (u, n) { return {n: n, url: u, platform: platformOf(u), state: 'queued', percent: 0, title: '', error: '', links: []}; })};
         if (window.turnstile && turnstileKey) { try { turnstile.reset(); } catch (e) {} }
         renderJob(); poll();
       })
