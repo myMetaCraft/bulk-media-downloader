@@ -1,0 +1,15 @@
+[Unit]
+Description=Anonymous Cloudflare WARP SOCKS5 exit %i (wireproxy, 127.0.0.1 only)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/opt/warp-multi/bin/wireproxy -s -c /data/warp-multi/%i/wireproxy.conf
+Restart=always
+RestartSec=5
+Nice=10
+MemoryMax=96M
+CPUQuota=40%
+
+[Install]
+WantedBy=multi-user.target
