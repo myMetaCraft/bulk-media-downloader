@@ -24,7 +24,8 @@ EXTRA = {
 }
 PLATFORMS = {p.strip().lower() for p in os.environ.get('WARP_PLATFORMS', 'youtube').split(',') if p.strip()}
 STATE_DIR = os.environ.get('WARP_STATE_DIR', '/data/warp')
-COOLDOWN_SECONDS = int(os.environ.get('WARP_EXIT_COOLDOWN_SECONDS', '600') or 600)
+COOLDOWN_SECONDS = int(os.environ.get('WARP_EXIT_COOLDOWN_SECONDS', '120') or 120)
+MAX_TRIES = int(os.environ.get('WARP_MAX_TRIES_PER_LINK', '4') or 4)   # exits one link may try before the paid proxy
 _COOLING = {}     # exit url -> (until, generation when it was put aside)
 _LOCK = threading.Lock()
 _NEXT = {'n': 0}
@@ -91,10 +92,18 @@ def _ready(url, now):
     return True
 
 
+def _available(url, now):
+    """Not paused and not mid-renewal (a set-aside exit still counts: see pick)."""
+    st = state(url)
+    return not (int(st.get('pause_until') or 0) > now or st.get('busy'))
+
+
 def pick(platform, tried=()):
-    """The next ready exit of a platform not yet tried by this link, spread round robin; None when there is none."""
+    """The next ready exit of a platform not yet tried by this link, spread round robin. When every exit is set
+    aside, the one set aside longest ago (it may have recovered) is tried rather than refusing the link; a link
+    never tries more than MAX_TRIES exits. None when there is none."""
     pool = exits(platform)
-    if not pool:
+    if not pool or len(tried) >= MAX_TRIES:
         return None
     now = time.time()
     with _LOCK:
@@ -104,14 +113,20 @@ def pick(platform, tried=()):
             if url not in tried and _ready(url, now):
                 _NEXT['n'] = (start + k + 1) % len(pool)
                 return url
+        aside = [u for u in pool if u not in tried and _available(u, now)]
+        if aside:
+            return min(aside, key=lambda u: (_COOLING.get(u) or (0, 0))[0])
     return None
 
 
 def usable(platform='youtube', tried=()):
-    """True while at least one exit of the platform's pool is ready and not yet tried."""
+    """True while this link may still try an exit of the platform's pool."""
+    pool = exits(platform)
+    if not pool or len(tried) >= MAX_TRIES:
+        return False
     now = time.time()
     with _LOCK:
-        return any(u not in tried and _ready(u, now) for u in exits(platform))
+        return any(u not in tried and _available(u, now) for u in pool)
 
 
 def bad(url, reason='bot check', renew=True):

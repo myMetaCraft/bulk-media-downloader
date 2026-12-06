@@ -2903,6 +2903,21 @@ class WarpTierTest(_CleanWeb, unittest.TestCase):
         self.assertEqual(steps, [None, self.OFFICIAL, self.EXTRA[0]])
         self.assertFalse(os.path.exists(os.path.join(self.dir, 'request')))
 
+    def test_when_every_exit_is_set_aside_the_oldest_is_tried_not_refused(self):
+        for url in (self.OFFICIAL, *self.EXTRA):
+            warp.bad(url)
+            time.sleep(0.01)
+        self.assertEqual(warp.pick('youtube'), self.OFFICIAL)
+        self.assertEqual(warp.pick('youtube', (self.OFFICIAL,)), self.EXTRA[0])
+        self.assertTrue(warp.usable('youtube'))
+
+    def test_a_link_never_tries_more_than_the_limit(self):
+        old = warp.MAX_TRIES
+        warp.MAX_TRIES = 2
+        self.addCleanup(setattr, warp, 'MAX_TRIES', old)
+        self.assertIsNone(warp.pick('youtube', (self.OFFICIAL, self.EXTRA[0])))
+        self.assertFalse(warp.usable('youtube', (self.OFFICIAL, self.EXTRA[0])))
+
     def test_a_set_aside_exit_is_skipped_until_it_is_renewed(self):
         warp.bad(self.OFFICIAL)
         self.assertNotIn(self.OFFICIAL, [warp.pick('youtube') for _ in range(4)])
