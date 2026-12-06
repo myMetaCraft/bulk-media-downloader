@@ -4,7 +4,7 @@ Extraction tools (yt-dlp, gallery-dl) are pointed at 127.0.0.1 so every request
 is measured. The listener is not reachable from outside the machine. Media uses
 it only after a direct download of a proxy-extracted URL fails.
 """
-import base64, select, socket, threading
+import base64, select, socket, threading, time
 from urllib.parse import urlparse
 
 
@@ -15,6 +15,18 @@ class Counter:
         self.inbound = 0
         self.outbound = 0
         self.requests = 0
+        self.refusal = ''
+        self.refused_at = 0.0
+
+    def refused(self, status_line):
+        """The upstream proxy refused a tunnel (for example `407 TRAFFIC_EXHAUSTED` when the plan has no data left)."""
+        with self._lock:
+            self.refusal = status_line[:80]
+            self.refused_at = time.time()
+
+    def ok(self):
+        with self._lock:
+            self.refusal = ''
 
     def add(self, direction, n):
         with self._lock:
@@ -29,7 +41,12 @@ class Counter:
 
     def snapshot(self):
         with self._lock:
-            return {'in': self.inbound, 'out': self.outbound, 'requests': self.requests}
+            return {'in': self.inbound, 'out': self.outbound, 'requests': self.requests,
+                    'refusal': self.refusal, 'refused_ago': int(time.time() - self.refused_at) if self.refusal else None}
+
+
+class UpstreamRefused(OSError):
+    """The upstream proxy answered the CONNECT with something other than 200. Carries its status line."""
 
 
 def _read_headers(sock):
@@ -56,9 +73,13 @@ def _connect_upstream(upstream, host, port, counter):
     counter.add('out', len(request))
     reply = _read_headers(remote)
     counter.add('in', len(reply))
-    if b' 200 ' not in reply.split(b'\r\n', 1)[0]:
+    status = reply.split(b'\r\n', 1)[0]
+    if b' 200 ' not in status:
         remote.close()
-        raise OSError('upstream proxy refused the tunnel')
+        line = status.decode('latin1', 'replace').strip() or 'HTTP/1.1 502 Bad Gateway'
+        counter.refused(line.split(' ', 1)[-1])
+        raise UpstreamRefused(line)
+    counter.ok()
     return remote
 
 
@@ -97,7 +118,14 @@ def _handle(client, upstream, counter):
         parts = line.split(' ')
         if len(parts) >= 2 and parts[0].upper() == 'CONNECT':
             host, _, port = parts[1].partition(':')
-            remote = _connect_upstream(upstream, host, int(port or 443), counter)
+            try:
+                remote = _connect_upstream(upstream, host, int(port or 443), counter)
+            except UpstreamRefused as refusal:
+                # Pass the upstream's own status on (407 TRAFFIC_EXHAUSTED), so the caller can tell
+                # "no proxy data left" from a dropped connection.
+                client.sendall(str(refusal).encode('latin1', 'replace') + b'\r\n\r\n')
+                client.close()
+                return
             client.sendall(b'HTTP/1.1 200 Connection Established\r\n\r\n')
             _splice(client, remote, counter)
             return

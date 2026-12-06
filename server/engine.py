@@ -339,6 +339,8 @@ def friendly(msg):
                 return 'This batch reached the free 1 GB size limit. Split the links into a smaller job.'
             return first[:220]
         return first[:220]
+    if 'traffic_exhausted' in m or 'traffic exhausted' in m:
+        return 'Downloads from this site are paused for a short while on our side. Please try again later.'
     if 'rate-limit' in m or 'rate limit' in m or 'too many requests' in m or ' 429' in m:
         return 'The site is limiting downloads right now. Wait a few minutes and retry this link.'
     if 'sign in to confirm' in m and 'bot' in m:

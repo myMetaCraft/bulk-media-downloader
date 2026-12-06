@@ -2568,6 +2568,42 @@ class FailureFallbackTest(unittest.TestCase):
         self.assertEqual(web.meta.fail_reason(text), 'too_long')
 
 
+class ProxyExhaustedTest(unittest.TestCase):
+    """A proxy plan with no data left (407 TRAFFIC_EXHAUSTED) must be visible, not a vague "connection failed"."""
+
+    def test_refusal_is_passed_on_and_recorded(self):
+        import socket
+        import proxycount
+        upstream = socket.socket()
+        upstream.bind(('127.0.0.1', 0))
+        upstream.listen(2)
+
+        def serve():
+            conn, _ = upstream.accept()
+            conn.recv(4096)
+            conn.sendall(b'HTTP/1.1 407 TRAFFIC_EXHAUSTED\r\n\r\n')
+            conn.close()
+
+        threading.Thread(target=serve, daemon=True).start()
+        local, counter = proxycount.start(f'http://user:pass@127.0.0.1:{upstream.getsockname()[1]}', 'cheap')
+        port = int(local.rsplit(':', 1)[1])
+        client = socket.create_connection(('127.0.0.1', port), timeout=10)
+        client.sendall(b'CONNECT www.youtube.com:443 HTTP/1.1\r\nHost: www.youtube.com:443\r\n\r\n')
+        reply = client.recv(4096)
+        client.close()
+        upstream.close()
+        self.assertTrue(reply.startswith(b'HTTP/1.1 407 TRAFFIC_EXHAUSTED'), reply)
+        snap = counter.snapshot()
+        self.assertEqual(snap['refusal'], '407 TRAFFIC_EXHAUSTED')
+        self.assertIsNotNone(snap['refused_ago'])
+
+    def test_message_and_category(self):
+        error = "ERROR: [youtube] abc: Unable to download API page: Tunnel connection failed: 407 TRAFFIC_EXHAUSTED"
+        text = engine.friendly(error)
+        self.assertIn('paused for a short while', text)
+        self.assertEqual(web.meta.fail_reason(text), 'proxy_exhausted')
+
+
 if __name__ == '__main__':
     try:
         unittest.main()
