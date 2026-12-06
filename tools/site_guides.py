@@ -9,7 +9,7 @@ def register(ctx):
     LIMITS_TABLE = ctx.get('LIMITS_TABLE') or ''
     import site_types
     site_types.register(page, TOOL, LIMITS_TABLE)
-    _add_guides(page, TOOL, LIMITS_TABLE)
+    _add_guides(page, TOOL, LIMITS_TABLE, hide_soundcloud=ctx.get('HIDE_SOUNDCLOUD_UNTIL_ADSENSE'))
     _rewrite_howtos(ctx)
 
 
@@ -63,7 +63,7 @@ def _add_landers(page, platform_page, TOOL):
     )
 
 
-def _add_guides(page, TOOL, LIMITS_TABLE=""):
+def _add_guides(page, TOOL, LIMITS_TABLE="", hide_soundcloud=False):
     page('/mp3-downloader/', 'MP3 Downloader: Sound From Many Videos at Once',
          'Extract MP3 from many public videos at once. Mix YouTube, TikTok, Instagram and more, up to 33 links, in one ZIP.',
          'MP3 downloader for <span class="m">many links at once</span>',
@@ -118,7 +118,7 @@ def _add_guides(page, TOOL, LIMITS_TABLE=""):
 <h2>Not just YouTube</h2>
 <p>Unlike a YouTube-only converter, this downloader can put TikTok, Instagram, Vimeo, or other public video links in the same MP3 batch. That is the bulk, multi-network design: one list, one ZIP. See the <a href="/mp3-downloader/">MP3 downloader</a> for the other sites, or the <a href="/youtube-downloader/">YouTube video downloader</a> for MP4.</p>
 <p>Convert only videos you made, or that you have the right to save, such as your own uploads or music that is licensed for reuse. See the <a href="/terms/">terms</a>.</p>
-<p>Related: <a href="/mp3-downloader/">MP3 downloader</a>, <a href="/how-to/youtube/">YouTube bulk guide</a>, <a href="/soundcloud-downloader/">SoundCloud to MP3</a>, <a href="/troubleshooting/">troubleshooting</a>.</p>
+<p>Related: <a href="/mp3-downloader/">MP3 downloader</a>, <a href="/how-to/youtube/">YouTube bulk guide</a>, {"" if hide_soundcloud else '<a href="/soundcloud-downloader/">SoundCloud to MP3</a>, '}<a href="/troubleshooting/">troubleshooting</a>.</p>
 </div>
 """,
          tool=True, crumb='YouTube to MP3',
@@ -290,7 +290,7 @@ def _add_guides(page, TOOL, LIMITS_TABLE=""):
 <li><a href="/reddit-downloader/">Reddit</a> — public videos, images, and galleries, without a Reddit login.</li>
 <li><a href="/vimeo-downloader/">Vimeo</a> — public videos as MP4 or MP3. Login-only Vimeo videos are skipped.</li>
 <li><a href="/dailymotion-downloader/">Dailymotion</a> — public videos. Without a Dailymotion login the public file is often only 288p.</li>
-<li><a href="/soundcloud-downloader/">SoundCloud</a> — public tracks as MP3, up to 60 minutes. Only for audio you have the right to save.</li>
+{"" if hide_soundcloud else '<li><a href="/soundcloud-downloader/">SoundCloud</a> — public tracks as MP3, up to 60 minutes. Only for audio you have the right to save.</li>'}
 </ul>
 <h2>Image libraries</h2>
 <ul>

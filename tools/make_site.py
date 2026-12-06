@@ -1,5 +1,5 @@
 """Writes the website into site/ (run: python tools/make_site.py)."""
-import os, json, html, datetime
+import os, json, html, datetime, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, 'site')
@@ -12,6 +12,12 @@ NAME = 'Bulk Media Downloader'
 GA_MEASUREMENT_ID = 'G-F0VVLE71P2'
 # Set True and re-run this script to show Adsterra banners again. Leave False to keep ads off.
 ADS_ENABLED = False
+# Hide the SoundCloud marketing page from Google and from internal links
+# until AdSense is approved (copyright risk during review). The API still
+# accepts SoundCloud URLs. To restore the page: set this to False, rerun
+# python tools/make_site.py, and publish the updated site/ output.
+HIDE_SOUNDCLOUD_UNTIL_ADSENSE = True
+SOUNDCLOUD_LANDING_SLUG = '/soundcloud-downloader/'
 
 CSS = """
 :root{--paper:#eef1f6;--card:#fff;--ink:#0e1b2e;--muted:#55657c;--line:#d5dce7;--cobalt:#2346d9;--cobalt-dark:#1a36ad;--marker:#f6d743}
@@ -1035,8 +1041,11 @@ def render(slug, p):
     crumb_name = (p.get('crumb') or '').strip() or (p.get('h1') or p.get('title') or '').strip()
     if p['crumb'] and crumb_name:
         def list_item(position, name, item_url):
-            return {'@type': 'ListItem', 'position': position, 'name': name,
-                    'item': {'@type': 'WebPage', '@id': item_url, 'name': name, 'url': item_url}}
+            # Google's BreadcrumbList docs want a text name plus a URL string
+            # on every ListItem. A nested WebPage object can make Search Console
+            # report a missing name.
+            name = (name or '').strip() or NAME
+            return {'@type': 'ListItem', 'position': position, 'name': name, 'item': item_url}
         graph[2]['breadcrumb'] = {'@id': url + '#breadcrumb'}
         graph.append({'@type': 'BreadcrumbList', '@id': url + '#breadcrumb', 'itemListElement': [
             list_item(1, NAME, DOMAIN + home),
@@ -1170,8 +1179,9 @@ RELATED = """<h2>Downloaders for each site</h2>
 <li><a href="/flickr-downloader/">Flickr downloader</a></li>
 <li><a href="/wikimedia-downloader/">Wikimedia downloader</a></li>
 <li><a href="/mp3-downloader/">MP3 downloader</a></li>
-<li><a href="/soundcloud-downloader/">SoundCloud downloader</a></li>
 </ul>"""
+if not HIDE_SOUNDCLOUD_UNTIL_ADSENSE:
+    RELATED = RELATED[:-5] + '<li><a href="/soundcloud-downloader/">SoundCloud downloader</a></li>\n</ul>'
 
 page('/', 'Bulk Video Downloader: Download Multiple Videos at Once',
      'Download multiple videos at once. Paste up to 33 YouTube, Instagram, TikTok, Facebook, or X links and save one ZIP of MP4, MP3, or photos.',
@@ -2195,6 +2205,92 @@ def _redirect_stub(target):
 """
 
 
+
+def _is_soundcloud_landing(slug, p=None):
+    english = (p or {}).get('english_slug') if p else None
+    return (english or slug) == SOUNDCLOUD_LANDING_SLUG or str(slug).endswith(SOUNDCLOUD_LANDING_SLUG)
+
+
+def _strip_soundcloud_landing_links(html):
+    """Drop nav/footer/body links to the hidden SoundCloud landing. Keep the page itself."""
+    if not html or 'soundcloud-downloader' not in html.lower():
+        return html
+    def drop_li(match):
+        return '' if 'soundcloud-downloader' in match.group(0).lower() else match.group(0)
+    html = re.sub(r'<li\b[^>]*>.*?</li>', drop_li, html, flags=re.I | re.S)
+    html = re.sub(
+        r'<a\s+[^>]*href="[^"]*soundcloud-downloader/?[^"]*"[^>]*>.*?</a>\s*,?\s*',
+        '',
+        html,
+        flags=re.I | re.S,
+    )
+    html = re.sub(r',\s*,', ',', html)
+    html = re.sub(r',\s*</', '</', html)
+    return html
+
+
+def _apply_soundcloud_visibility():
+    """Noindex the SoundCloud landing and remove internal links while the flag is on."""
+    if not HIDE_SOUNDCLOUD_UNTIL_ADSENSE:
+        return
+    for slug, p in PAGES.items():
+        if _is_soundcloud_landing(slug, p):
+            p['robots'] = 'noindex, follow'
+        if p.get('body'):
+            p['body'] = _strip_soundcloud_landing_links(p['body'])
+        faq = p.get('faq') or []
+        if faq:
+            p['faq'] = [(q, _strip_soundcloud_landing_links(a) if isinstance(a, str) else a) for q, a in faq]
+        howto = p.get('howto') or []
+        if howto:
+            p['howto'] = [
+                (name, _strip_soundcloud_landing_links(text) if isinstance(text, str) else text)
+                for name, text in howto
+            ]
+
+
+def _validate_breadcrumb_schema(site_dir=SITE):
+    """Fail the build if any BreadcrumbList ListItem is missing name or item."""
+    missing = []
+    checked = 0
+    for dirpath, _, files in os.walk(site_dir):
+        for name in files:
+            if name != 'index.html':
+                continue
+            path = os.path.join(dirpath, name)
+            html_text = open(path, encoding='utf-8', errors='replace').read()
+            blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html_text, re.S)
+            crumbs = []
+            def walk(obj):
+                if isinstance(obj, dict):
+                    if obj.get('@type') == 'BreadcrumbList':
+                        crumbs.append(obj)
+                    for value in obj.values():
+                        walk(value)
+                elif isinstance(obj, list):
+                    for value in obj:
+                        walk(value)
+            for block in blocks:
+                try:
+                    walk(json.loads(block))
+                except json.JSONDecodeError as exc:
+                    missing.append((os.path.relpath(path, site_dir), f'invalid JSON-LD: {exc}'))
+            for crumb in crumbs:
+                for element in crumb.get('itemListElement') or []:
+                    checked += 1
+                    name = element.get('name')
+                    item = element.get('item')
+                    item_ok = (isinstance(item, str) and item.strip()) or (
+                        isinstance(item, dict) and (item.get('url') or item.get('@id'))
+                    )
+                    if not (isinstance(name, str) and name.strip()) or not item_ok:
+                        missing.append((os.path.relpath(path, site_dir), element))
+    if missing:
+        preview = '; '.join(f'{path}: {detail}' for path, detail in missing[:8])
+        raise SystemExit(f'breadcrumb schema errors ({len(missing)}): {preview}')
+    print(f'breadcrumb schema ok: {checked} ListItems')
+
+
 def write():
     _faq_page()
     _howto_pages()
@@ -2205,6 +2301,7 @@ def write():
     if '/' in PAGES:
         PAGES['/']['body'] = PAGES['/']['body'].replace('__HOWTO_LINKS__', HOWTO_LINKS)
     retired = _retire_paid_pages()
+    _apply_soundcloud_visibility()
     _check_meta_lengths()
     existing_lastmods = _load_existing_lastmods()
     PAGE_LASTMODS.clear()
@@ -2248,6 +2345,7 @@ def write():
                                          body='<h1>This page does not exist.</h1><p class="lead">Go to the <a href="/">home page</a>.</p>',
                                          faq=[], crumb=None)).replace('<meta name="robots" content="index, follow, max-image-preview:large">',
                                                                       '<meta name="robots" content="noindex">'))
+    _validate_breadcrumb_schema()
     print('wrote', len(PAGES), 'pages')
 
 
