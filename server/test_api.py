@@ -2970,6 +2970,34 @@ class WarpTierTest(_CleanWeb, unittest.TestCase):
         web._assign_initial_proxy(it, web.JOBS[jid])
         self.assertEqual((it['proxy_tier'], it['warp_exit']), ('warp', 'socks5://127.0.0.1:40101'))
 
+    def test_pick_prefers_an_exit_whose_address_is_not_flagged(self):
+        self.state(self.OFFICIAL, ip='104.28.222.16')
+        self.state(self.EXTRA[0], ip='104.28.222.16')
+        self.state(self.EXTRA[1], ip='104.28.222.18')
+        warp.flag_ip('104.28.222.16')
+        self.assertEqual({warp.pick('youtube') for _ in range(6)}, {self.EXTRA[1]})
+
+    def test_a_bot_check_sets_aside_every_exit_on_the_same_address(self):
+        self.state(self.OFFICIAL, ip='104.28.222.16')
+        self.state(self.EXTRA[0], ip='104.28.222.16')
+        self.state(self.EXTRA[1], ip='104.28.222.18')
+        warp.bad(self.OFFICIAL)
+        self.assertTrue(os.path.exists(os.path.join(self.dir, 'request')))
+        self.assertFalse(os.path.exists(os.path.join(self.dir, 'request.40001')))  # siblings renew later, one at a time
+        self.assertTrue(warp.ip_flagged('104.28.222.16'))
+        self.assertEqual({warp.pick('youtube') for _ in range(6)}, {self.EXTRA[1]})
+        # after the set-aside time, a clean address is still preferred over the flagged ones
+        warp._COOLING[self.OFFICIAL] = (time.time() - 1, 1)
+        warp._COOLING[self.EXTRA[0]] = (time.time() - 1, 1)
+        self.assertEqual({warp.pick('youtube') for _ in range(6)}, {self.EXTRA[1]})
+
+    def test_when_every_exit_is_on_a_flagged_address_one_is_still_tried(self):
+        for url in (self.OFFICIAL, *self.EXTRA):
+            self.state(url, ip='104.28.222.16')
+        warp.flag_ip('104.28.222.16')
+        self.assertIsNotNone(warp.pick('youtube'))
+        self.assertTrue(warp.usable('youtube'))
+
     def test_youtube_through_a_socks_exit_is_asked_over_ipv4_only(self):
         item = {'platform': 'youtube', 'url': 'u', 'title': '', 'error': '', 'percent': 0, 'files': []}
         log = engine._Log(item)

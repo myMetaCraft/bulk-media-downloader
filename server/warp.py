@@ -6,9 +6,11 @@ the server's own routes (SSH, every other site) are never touched:
   * extra anonymous registrations, each its own wireproxy SOCKS port (WARP_EXITS_YOUTUBE / WARP_EXITS_INSTAGRAM,
     comma separated socks5:// URLs; deploy/warp-exits.sh creates them).
 A link that a direct try could not read goes through one exit of its platform's pool before the paid proxy. When
-an exit is bot-checked it is put aside, the host is asked (files in WARP_STATE_DIR, because the exits live outside
-the container) to renew its anonymous registration in the background, and the link moves on to the next exit.
-The host scripts rate limit renewals, so a ban can never turn into a loop.
+an exit is bot-checked it is put aside, its IPv4 address is flagged, and every other exit of the same pool that
+currently shares that address is put aside with it. The host is asked (files in WARP_STATE_DIR, because the exits
+live outside the container) to renew the failing exit in the background until it lands on an address that is not
+flagged, within the usual registration limits, so a ban can never turn into a loop. pick() prefers exits whose
+current address is not flagged.
 """
 import json
 import os
@@ -26,7 +28,9 @@ PLATFORMS = {p.strip().lower() for p in os.environ.get('WARP_PLATFORMS', 'youtub
 STATE_DIR = os.environ.get('WARP_STATE_DIR', '/data/warp')
 COOLDOWN_SECONDS = int(os.environ.get('WARP_EXIT_COOLDOWN_SECONDS', '120') or 120)
 MAX_TRIES = int(os.environ.get('WARP_MAX_TRIES_PER_LINK', '4') or 4)   # exits one link may try before the paid proxy
+FLAG_SECONDS = int(os.environ.get('WARP_FLAGGED_IP_SECONDS', '1800') or 1800)
 _COOLING = {}     # exit url -> (until, generation when it was put aside)
+_FLAGGED = {'ips': {}, 'loaded': 0}   # ip -> until (unix seconds)
 _LOCK = threading.Lock()
 _NEXT = {'n': 0}
 
@@ -51,6 +55,22 @@ def uses(platform):
     return bool(exits(platform))
 
 
+def _all_urls():
+    out = [PROXY_URL] if PROXY_URL else []
+    for group in EXTRA.values():
+        out.extend(group)
+    return [u for u in out if u]
+
+
+def _same_pool(url):
+    """The other exits that share this exit's platform pool (YouTube includes the official client)."""
+    if url == PROXY_URL or url in EXTRA.get('youtube', []):
+        return ([PROXY_URL] if PROXY_URL else []) + list(EXTRA.get('youtube', []))
+    if url in EXTRA.get('instagram', []):
+        return list(EXTRA.get('instagram', []))
+    return [url] if url else []
+
+
 def _name(url):
     """The exit's file name: its port for an extra registration, '' for the official client."""
     if url == PROXY_URL:
@@ -61,6 +81,10 @@ def _name(url):
 def _state_path(url):
     name = _name(url)
     return os.path.join(STATE_DIR, f'state-{name}.json' if name else 'state.json')
+
+
+def _flagged_path():
+    return os.path.join(STATE_DIR, 'flagged-ips')
 
 
 def state(url=None):
@@ -77,8 +101,82 @@ def generation(url):
     return int(state(url).get('gen') or 0)
 
 
+def _exit_ip(url):
+    """The last IPv4 address the host recorded for this exit, or '' if it does not yet know."""
+    return str(state(url).get('ip') or '').strip()
+
+
+def _load_flagged(now=None):
+    """Read flagged-ips from disk when it has changed; drop addresses whose flag has expired."""
+    now = time.time() if now is None else now
+    path = _flagged_path()
+    try:
+        mtime = os.path.getmtime(path)
+    except OSError:
+        _FLAGGED['ips'] = {}
+        _FLAGGED['loaded'] = now
+        return
+    if mtime > _FLAGGED['loaded']:
+        ips = {}
+        try:
+            with open(path) as fh:
+                for line in fh:
+                    parts = line.split()
+                    if len(parts) >= 2 and parts[1].lstrip('-').isdigit():
+                        until = int(parts[1])
+                        if until > now:
+                            ips[parts[0]] = until
+        except OSError:
+            ips = {}
+        _FLAGGED['ips'] = ips
+        _FLAGGED['loaded'] = mtime
+    for ip, until in list(_FLAGGED['ips'].items()):
+        if until <= now:
+            _FLAGGED['ips'].pop(ip, None)
+
+
+def _save_flagged():
+    path = _flagged_path()
+    tmp = path + '.tmp'
+    now = time.time()
+    lines = [f'{ip} {until}\n' for ip, until in sorted(_FLAGGED['ips'].items()) if until > now]
+    try:
+        os.makedirs(STATE_DIR, exist_ok=True)
+        with open(tmp, 'w') as fh:
+            fh.writelines(lines)
+        os.replace(tmp, path)
+        _FLAGGED['loaded'] = os.path.getmtime(path)
+    except OSError:
+        return
+
+
+def _flag_ip(ip, seconds=None):
+    """Remember that this IPv4 address was bot-checked (callers hold _LOCK). Extends, never shortens, the flag."""
+    if not ip:
+        return
+    until = int(time.time() + (FLAG_SECONDS if seconds is None else seconds))
+    _load_flagged()
+    if _FLAGGED['ips'].get(ip, 0) < until:
+        _FLAGGED['ips'][ip] = until
+        _save_flagged()
+
+
+def flag_ip(ip, seconds=None):
+    """Remember that this IPv4 address was bot-checked. Used by tests and by bad()."""
+    with _LOCK:
+        _flag_ip(ip, seconds)
+
+
+def ip_flagged(ip, now=None):
+    if not ip:
+        return False
+    now = time.time() if now is None else now
+    _load_flagged(now)
+    return _FLAGGED['ips'].get(ip, 0) > now
+
+
 def _ready(url, now):
-    """Not paused by the host, not mid-renewal, and not put aside after a bot check (until it was renewed)."""
+    """Not paused, not mid-renewal, not put aside, and not currently on a flagged address."""
     st = state(url)
     if int(st.get('pause_until') or 0) > now or st.get('busy'):
         return False
@@ -89,19 +187,22 @@ def _ready(url, now):
             _COOLING.pop(url, None)
         else:
             return False
+    if ip_flagged(_exit_ip(url), now):
+        return False
     return True
 
 
 def _available(url, now):
-    """Not paused and not mid-renewal (a set-aside exit still counts: see pick)."""
+    """Not paused and not mid-renewal (a set-aside or flagged exit still counts: see pick)."""
     st = state(url)
     return not (int(st.get('pause_until') or 0) > now or st.get('busy'))
 
 
 def pick(platform, tried=()):
-    """The next ready exit of a platform not yet tried by this link, spread round robin. When every exit is set
-    aside, the one set aside longest ago (it may have recovered) is tried rather than refusing the link; a link
-    never tries more than MAX_TRIES exits. None when there is none."""
+    """The next ready exit of a platform not yet tried by this link, spread round robin, preferring exits whose
+    address is not flagged. When every exit is set aside or flagged, the one set aside longest ago (preferring a
+    clean address if any) is tried rather than refusing the link; a link never tries more than MAX_TRIES exits.
+    None when there is none."""
     pool = exits(platform)
     if not pool or len(tried) >= MAX_TRIES:
         return None
@@ -115,7 +216,9 @@ def pick(platform, tried=()):
                 return url
         aside = [u for u in pool if u not in tried and _available(u, now)]
         if aside:
-            return min(aside, key=lambda u: (_COOLING.get(u) or (0, 0))[0])
+            clean = [u for u in aside if not ip_flagged(_exit_ip(u), now)]
+            chosen = min(clean or aside, key=lambda u: (_COOLING.get(u) or (0, 0))[0])
+            return chosen
     return None
 
 
@@ -130,11 +233,22 @@ def usable(platform='youtube', tried=()):
 
 
 def bad(url, reason='bot check', renew=True):
-    """This exit was bot-checked: put it aside and ask the host (without waiting) for a fresh registration."""
-    if url not in ([PROXY_URL] + sum(EXTRA.values(), [])):
+    """This exit was bot-checked: put it aside, flag its IPv4 address, put every other exit of the same pool
+    that currently shares that address aside with it, and ask the host (without waiting) to renew this exit.
+    Other exits on the flagged address are renewed later, one at a time, by the host watcher, within the limits."""
+    if url not in _all_urls():
         return
+    now = time.time()
+    siblings = 0
     with _LOCK:
-        _COOLING[url] = (time.time() + COOLDOWN_SECONDS, generation(url))
+        ip = _exit_ip(url)
+        _COOLING[url] = (now + COOLDOWN_SECONDS, generation(url))
+        if ip:
+            _flag_ip(ip)
+            for other in _same_pool(url):
+                if other != url and _exit_ip(other) == ip:
+                    _COOLING[other] = (now + COOLDOWN_SECONDS, generation(other))
+                    siblings += 1
     name = _name(url)
     if not renew or not os.path.isdir(STATE_DIR):
         return
@@ -148,11 +262,20 @@ def bad(url, reason='bot check', renew=True):
         os.replace(tmp, path)
     except OSError:
         return
-    print(f'warp exit {name or "official"} set aside: {reason}; renewal requested', flush=True)
+    extra = f'; address {ip} flagged' if ip else ''
+    if siblings:
+        extra += f'; {siblings} other exit{"s" if siblings != 1 else ""} on the same address set aside'
+    print(f'warp exit {name or "official"} set aside: {reason}{extra}; renewal requested', flush=True)
 
 
 def clear():
-    """Forget every exit put aside (tests)."""
+    """Forget every exit put aside and every flagged address (tests)."""
     with _LOCK:
         _COOLING.clear()
         _NEXT['n'] = 0
+        _FLAGGED['ips'] = {}
+        _FLAGGED['loaded'] = 0
+        try:
+            os.remove(_flagged_path())
+        except OSError:
+            pass
