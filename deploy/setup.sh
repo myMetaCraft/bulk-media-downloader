@@ -48,6 +48,14 @@ if [ "$(id -u)" = "0" ] && command -v systemctl >/dev/null 2>&1 && { grep -Eq '^
   systemctl restart bmd-warp-watch.service || true
 fi
 
+# Paid Proton VPN exits (the owner's own WireGuard configs in /data/proton/wgN.conf, never in git). Needs the wireproxy
+# binary that warp-exits.sh installs. Skipped when no config is there.
+if [ "$(id -u)" = "0" ] && command -v systemctl >/dev/null 2>&1 && ls /data/proton/wg[0-9]*.conf >/dev/null 2>&1; then
+  cp 'bmd-wireproxy@.service' /etc/systemd/system/'bmd-wireproxy@.service'
+  systemctl daemon-reload
+  sh ./proton-exits.sh || echo 'Proton exits failed; the other exits and ways keep working'
+fi
+
 docker compose up -d --build
 docker compose ps
 

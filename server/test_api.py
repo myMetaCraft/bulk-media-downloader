@@ -37,6 +37,7 @@ import mailer  # noqa: E402
 import stripepay  # noqa: E402
 import proxycount  # noqa: E402
 import ipv6pool  # noqa: E402
+import proton  # noqa: E402
 import warp  # noqa: E402
 import web  # noqa: E402
 
@@ -3008,3 +3009,145 @@ class WarpTierTest(_CleanWeb, unittest.TestCase):
         item['platform'] = 'vimeo'
         opts = engine._options('720', '/tmp', item, [], log, {'proxy': self.OFFICIAL})
         self.assertNotIn('source_address', opts)
+
+
+class ProtonTierTest(_CleanWeb, unittest.TestCase):
+    """WARP exits first, then the Proton exits, then the paid proxy (skipped while it answers 407)."""
+    WARP = ['socks5://127.0.0.1:40001', 'socks5://127.0.0.1:40002']
+    PROTON = ['socks5://127.0.0.1:40201', 'socks5://127.0.0.1:40202']
+
+    def setUp(self):
+        super().setUp()
+        self.dir = tempfile.mkdtemp()
+        self._saved = (warp.PROXY_URL, warp.STATE_DIR, dict(warp.EXTRA), set(warp.PLATFORMS), web.ipv6pool.pick,
+                       list(proton.EXITS), set(proton.PLATFORMS), web.PROXY_FIRST_PLATFORMS)
+        warp.PROXY_URL, warp.STATE_DIR = '', self.dir
+        warp.EXTRA = {'youtube': list(self.WARP), 'instagram': list(self.WARP)}
+        warp.PLATFORMS = {'youtube', 'instagram'}
+        proton.EXITS, proton.PLATFORMS = list(self.PROTON), {'youtube', 'instagram'}
+        web.ipv6pool.pick = lambda: None
+        warp.clear()
+        proton.clear()
+
+    def tearDown(self):
+        (warp.PROXY_URL, warp.STATE_DIR, warp.EXTRA, warp.PLATFORMS, web.ipv6pool.pick,
+         proton.EXITS, proton.PLATFORMS, web.PROXY_FIRST_PLATFORMS) = self._saved
+        warp.clear()
+        proton.clear()
+        shutil.rmtree(self.dir, ignore_errors=True)
+        super().tearDown()
+
+    def plan_for(self, steps, ok_on):
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None, source_address=None, notes=None):
+            steps.append(proxy)
+            if proxy not in ok_on:
+                raise RuntimeError("ERROR: [youtube] x: Sign in to confirm you\u2019re not a bot")
+            return {'title': 't', 'delivery': 'tunnel', 'reason': '',
+                    'assets': [{'name': 'a.mp4', 'upstream': 'https://rr1.googlevideo.com/a', 'delivery': 'tunnel'}]}
+        return plan
+
+    def one_job(self, url='https://www.youtube.com/watch?v=aaaaaaaaaaa'):
+        jid = web.new_job(url, '720', '203.0.113.220')
+        job = web.JOBS[jid]
+        return job, job['items'][0]
+
+    def run_until_done(self, job, it, limit=12):
+        for _ in range(limit):
+            web._run_item(job, it, 'other')
+            if it['state'] in ('done', 'error'):
+                break
+
+    def exhausted_cheap(self, ago=0):
+        counter = web.proxycount.Counter('cheap')
+        counter.refused('HTTP/1.1 407 TRAFFIC_EXHAUSTED')
+        counter.refused_at = time.time() - ago
+        web.COUNTERS['cheap'] = counter
+
+    def test_proton_comes_after_every_warp_exit_and_is_untagged(self):
+        steps = []
+        extract.plan = self.plan_for(steps, {self.PROTON[0]})
+        job, it = self.one_job()
+        self.run_until_done(job, it)
+        self.assertEqual(it['state'], 'done')
+        self.assertEqual(steps, [None, *self.WARP, self.PROTON[0]])
+        self.assertEqual(it['proxy_tier'], 'proton')
+        self.assertEqual(it.get('proxy_bytes', 0), 0)
+
+    def test_a_refused_proton_exit_is_set_aside_and_the_next_one_tried(self):
+        steps = []
+        extract.plan = self.plan_for(steps, {self.PROTON[1]})
+        job, it = self.one_job()
+        self.run_until_done(job, it)
+        self.assertEqual(it['state'], 'done')
+        self.assertEqual(steps[-2:], [self.PROTON[0], self.PROTON[1]])
+        self.assertNotEqual(proton.pick('youtube'), self.PROTON[0])
+
+    def test_every_hop_is_tried_once_then_the_paid_proxy(self):
+        web.CHEAP_LOCAL = 'http://cheap.example:9'
+        steps = []
+        extract.plan = self.plan_for(steps, {web.proxycount.tagged('http://cheap.example:9', 'x')})
+        job, it = self.one_job()
+        self.run_until_done(job, it)
+        self.assertEqual(it['proxy_tier'], 'cheap')
+        self.assertEqual(steps[:5], [None, *self.WARP, *self.PROTON][:5])
+        self.assertEqual(len(steps), 6)
+
+    def test_a_paid_proxy_that_answered_407_is_skipped(self):
+        web.CHEAP_LOCAL = 'http://cheap.example:9'
+        self.exhausted_cheap()
+        steps = []
+        extract.plan = self.plan_for(steps, set())
+        job, it = self.one_job()
+        self.run_until_done(job, it)
+        self.assertEqual(it['state'], 'error')
+        self.assertEqual(steps, [None, *self.WARP, *self.PROTON])
+
+    def test_an_old_407_is_tried_again(self):
+        web.CHEAP_LOCAL = 'http://cheap.example:9'
+        self.exhausted_cheap(ago=web.PROXY_EXHAUSTED_SKIP_SECONDS + 5)
+        job, it = self.one_job()
+        self.assertFalse(web._proxy_exhausted('cheap'))
+        self.assertTrue(web._paid_ready('cheap'))
+
+    def test_instagram_goes_warp_then_proton_then_the_paid_proxy(self):
+        web.PROXY_FIRST_PLATFORMS = {'instagram'}
+        web.CHEAP_LOCAL = 'http://cheap.example:9'
+        job, it = self.one_job('https://www.instagram.com/p/BQ0eAlwhDrw/')
+        web._assign_initial_proxy(it, job)
+        self.assertEqual(it['proxy_tier'], 'warp')
+        for _ in self.WARP[1:]:
+            self.assertTrue(web._advance_proxy(it, job))
+            self.assertEqual(it['proxy_tier'], 'warp')
+        self.assertTrue(web._advance_proxy(it, job))
+        self.assertEqual((it['proxy_tier'], it['proton_exit']), ('proton', self.PROTON[0]))
+        self.assertTrue(web._advance_proxy(it, job))
+        self.assertEqual(it['proton_exit'], self.PROTON[1])
+        self.assertTrue(web._advance_proxy(it, job))
+        self.assertEqual(it['proxy_tier'], 'cheap')
+
+    def test_instagram_skips_an_exhausted_paid_proxy_at_the_start(self):
+        web.PROXY_FIRST_PLATFORMS = {'instagram'}
+        warp.EXTRA['instagram'] = []
+        proton.EXITS = []
+        web.CHEAP_LOCAL = 'http://cheap.example:9'
+        self.exhausted_cheap()
+        job, it = self.one_job('https://www.instagram.com/p/BQ0eAlwhDrw/')
+        web._assign_initial_proxy(it, job)
+        self.assertIsNone(it.get('proxy_tier'))
+
+    def test_without_the_setting_nothing_changes(self):
+        proton.EXITS = []
+        warp.EXTRA = {'youtube': [], 'instagram': []}
+        self.assertFalse(proton.enabled())
+        job, it = self.one_job()
+        self.assertFalse(web._advance_proxy(it, job))
+
+    def test_other_platforms_never_use_proton(self):
+        self.assertEqual(proton.exits('vimeo'), [])
+        self.assertIsNone(proton.pick('vimeo'))
+
+    def test_more_configs_are_just_more_ports(self):
+        proton.EXITS.append('socks5://127.0.0.1:40203')
+        seen = {proton.pick('youtube') for _ in range(6)}
+        self.assertEqual(seen, set(proton.EXITS))
+        self.assertIsNone(proton.pick('youtube', tuple(proton.EXITS)))

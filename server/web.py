@@ -25,6 +25,7 @@ import hikerapi
 import photos
 import proxycount
 import ipv6pool
+import proton
 import warp
 import auth
 import fastspring
@@ -485,6 +486,8 @@ def _next(kind):
 def _local_proxy(tier, it=None):
     if tier == 'warp':
         return (it or {}).get('warp_exit')     # the exit this link was given (see _assign_warp)
+    if tier == 'proton':
+        return (it or {}).get('proton_exit')   # the Proton exit this link was given (see _assign_proton)
     if tier == 'cheap':
         return CHEAP_LOCAL or None
     if tier == 'residential':
@@ -495,8 +498,8 @@ def _local_proxy(tier, it=None):
 def _item_proxy(job, it, tier):
     """The local proxy for this link, tagged with the job and link so its bytes are counted and capped."""
     base = _local_proxy(tier, it)
-    if not base or not job or it is None or tier == 'warp':
-        return base   # WARP is free and is not behind the paid counter, so it carries no tag
+    if not base or not job or it is None or tier in ('warp', 'proton'):
+        return base   # WARP and Proton are not behind the paid counter, so they carry no tag
     return proxycount.tagged(base, job['id'], it['n'])
 
 
@@ -534,19 +537,53 @@ def _assign_warp(it):
     return True
 
 
+def _assign_proton(it):
+    """Give the link the next Proton exit of its platform (each exit at most once per link)."""
+    tried = it.setdefault('proton_tried', [])
+    url = proton.pick((it.get('platform') or '').lower(), tried)
+    if not url:
+        return False
+    tried.append(url)
+    it['proton_exit'] = url
+    it['proxy_tier'] = 'proton'
+    return True
+
+
+# A paid proxy that answered "407 TRAFFIC_EXHAUSTED" (no data left) is skipped for this long, then tried once
+# again, so a top-up is noticed and a dead proxy does not cost every link a failed hop.
+PROXY_EXHAUSTED_SKIP_SECONDS = _int_env('PROXY_EXHAUSTED_SKIP_SECONDS', 1800)
+
+
+def _proxy_exhausted(tier):
+    counter = COUNTERS.get(tier or '')
+    if not counter:
+        return False
+    snap = counter.snapshot()
+    refusal = str(snap.get('refusal') or '').lower()
+    ago = snap.get('refused_ago')
+    return ('407' in refusal or 'exhausted' in refusal) and ago is not None and ago < PROXY_EXHAUSTED_SKIP_SECONDS
+
+
+def _paid_ready(tier):
+    """The local paid proxy of this tier exists and is not known to be out of data."""
+    return bool(_local_proxy(tier)) and not _proxy_exhausted(tier)
+
+
 def _advance_proxy(it, job=None):
-    """Free WARP first (YouTube), then the cheap proxy, then residential for platforms named in PROXY_PLATFORMS.
-    The paid steps never go past the job's cap."""
+    """Free WARP first, then Proton, then the cheap proxy, then residential for platforms named in PROXY_PLATFORMS.
+    The paid steps never go past the job's cap, and a paid proxy that is out of data (407) is skipped."""
     tier = it.get('proxy_tier')
     platform = (it.get('platform') or '').lower()
     if tier in (None, 'warp') and _assign_warp(it):
         return True
+    if tier in (None, 'warp', 'proton') and _assign_proton(it):
+        return True
     if _job_over_proxy_cap(job):
         return False
-    if tier in (None, 'warp') and CHEAP_LOCAL:
+    if tier in (None, 'warp', 'proton') and _paid_ready('cheap'):
         it['proxy_tier'] = 'cheap'
         return True
-    if platform in RES_PLATFORMS and RES_LOCAL and tier != 'residential':
+    if platform in RES_PLATFORMS and tier != 'residential' and _paid_ready('residential'):
         it['proxy_tier'] = 'residential'
         return True
     return False
@@ -558,19 +595,19 @@ def _assign_initial_proxy(it, job=None):
         return
     platform = (it.get('platform') or '').lower()
     if platform in PROXY_FIRST_PLATFORMS and not _job_over_proxy_cap(job):
-        if _assign_warp(it):
+        if _assign_warp(it) or _assign_proton(it):
             it['direct_skipped'] = True
-        elif CHEAP_LOCAL:
+        elif _paid_ready('cheap'):
             it['proxy_tier'] = 'cheap'
             it['direct_skipped'] = True
-        elif RES_LOCAL:
+        elif _paid_ready('residential'):
             it['proxy_tier'] = 'residential'
             it['direct_skipped'] = True
         return
     if _direct_refused(platform):
-        if _assign_warp(it):
+        if _assign_warp(it) or _assign_proton(it):
             it['direct_skipped'] = True
-        elif CHEAP_LOCAL:
+        elif _paid_ready('cheap'):
             it['proxy_tier'] = 'cheap'
             it['direct_skipped'] = True
 
@@ -1011,6 +1048,12 @@ def _run_item(job, it, kind):
                      and 'socks' in low and ('refused' in low or 'failed to establish' in low or 'timed out' in low))
         if it.get('proxy_tier') == 'warp' and (refused or warp_conn) and it.get('warp_exit'):
             warp.bad(it['warp_exit'], f"{it['platform']} bot check" if refused else 'connection refused', renew=refused)
+        # The same for a Proton exit: a bot check or a refused connection sets it aside and the next hop is tried.
+        proton_conn = (it.get('proxy_tier') == 'proton' and not refused
+                       and 'socks' in low and ('refused' in low or 'failed to establish' in low or 'timed out' in low))
+        if it.get('proxy_tier') == 'proton' and (refused or proton_conn) and it.get('proton_exit'):
+            proton.bad(it['proton_exit'], f"{it['platform']} bot check" if refused else 'connection refused')
+        warp_conn = warp_conn or proton_conn
         if (refused or warp_conn) and (cheap_again or _advance_proxy(it, job)):
             it['files'] = []
             it['assets'] = []
@@ -1604,6 +1647,7 @@ class H(BaseHTTPRequestHandler):
                                         'proxy_bytes': {name: counter.snapshot() for name, counter in COUNTERS.items()},
                                         'proxy_job_cap_mb': proxycount.JOB_CAP_BYTES // (1024 * 1024),
                                         'warp': bool(warp.enabled() and warp.usable('youtube')),
+                                        'proton': bool(proton.enabled()),
                                         'ipv6_rotation': bool(ipv6pool.network()),
                                         'hikerapi': dict(hikerapi.calls, enabled=hikerapi.enabled())})
         if path == '/api/config':

@@ -156,6 +156,7 @@ def proxy_rates():
         'hiker': rate('PROXY_USD_PER_GB_HIKER', None),
         'direct': 0.0,
         'warp': 0.0,   # free Cloudflare WARP exit
+        'proton': 0.0, # the owner's Proton VPN (flat subscription, no per-GB cost)
     }
 
 
