@@ -1002,7 +1002,14 @@ def _run_item(job, it, kind):
             warp_again = warp.rotate(it.get('warp_gen', 0), f"{it['platform']} bot check")
             if warp_again:
                 it['warp_gen'] = warp.generation()
-        if refused and (cheap_again or warp_again or _advance_proxy(it, job)):
+        # WARP is being renewed (or restarted) while this link was running: the local SOCKS port refuses for a
+        # moment. Try WARP once more instead of dropping to the paid proxy.
+        low = raw.lower()
+        warp_conn = (it.get('proxy_tier') == 'warp' and not it.get('warp_conn_retried')
+                     and 'socks' in low and ('refused' in low or 'failed to establish' in low or 'timed out' in low))
+        if warp_conn:
+            it['warp_conn_retried'] = True
+        if (refused or warp_conn) and (cheap_again or warp_again or warp_conn or _advance_proxy(it, job)):
             it['files'] = []
             it['assets'] = []
             it.pop('info', None)
@@ -1013,7 +1020,7 @@ def _run_item(job, it, kind):
                 _enqueue(kind, job.get('tier') or 'free', (job['id'], it['n']), front=True)
             with WAKE:
                 WAKE.notify_all()
-            print('proxy fallback for', it['platform'], it.get('proxy_tier'), 'again' if (cheap_again or warp_again) else '', flush=True)
+            print('proxy fallback for', it['platform'], it.get('proxy_tier'), 'again' if (cheap_again or warp_again or warp_conn) else '', flush=True)
             return
         if any(w in msg.lower() for w in RATE_WORDS) and it['tries'] < len(RETRY_AFTER):
             it['not_before'] = time.time() + RETRY_AFTER[it['tries']]
