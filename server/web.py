@@ -25,6 +25,7 @@ import hikerapi
 import photos
 import proxycount
 import ipv6pool
+import warp
 import auth
 import fastspring
 import stripepay
@@ -381,8 +382,8 @@ def _enqueue(kind, tier, pair, front=False):
 
 # Platforms in PROXY_FIRST_PLATFORMS (Instagram) always start on the cheap proxy.
 # DIRECT_SKIP is for sites named in DIRECT_SKIP_PLATFORMS (none by default): after a refusal from this
-# server's address, the next links of that platform go straight to the cheap proxy for a while.
-# YouTube is not skipped: every link tries a fresh IPv6 address first, which costs nothing.
+# server's address, the next links of that platform skip the direct try for a while and go straight to free
+# WARP (YouTube) or the cheap proxy. Without it, every YouTube link tries a fresh IPv6 address first.
 DIRECT_SKIP_SECONDS = _int_env('DIRECT_SKIP_SECONDS', 900)
 DIRECT_SKIP_PLATFORMS = {p.strip().lower() for p in os.environ.get('DIRECT_SKIP_PLATFORMS', '').split(',') if p.strip()}
 # The cheap proxy hands out a new address per connection, so one more cheap try usually passes a bot check.
@@ -482,6 +483,8 @@ def _next(kind):
 
 
 def _local_proxy(tier):
+    if tier == 'warp':
+        return warp.proxy_url() if warp.usable() else None
     if tier == 'cheap':
         return CHEAP_LOCAL or None
     if tier == 'residential':
@@ -492,8 +495,8 @@ def _local_proxy(tier):
 def _item_proxy(job, it, tier):
     """The local proxy for this link, tagged with the job and link so its bytes are counted and capped."""
     base = _local_proxy(tier)
-    if not base or not job or it is None:
-        return base
+    if not base or not job or it is None or tier == 'warp':
+        return base   # WARP is free and is not behind the paid counter, so it carries no tag
     return proxycount.tagged(base, job['id'], it['n'])
 
 
@@ -513,13 +516,23 @@ def _empty_for_visitors(it, raw):
     return ('nothing to download' in (raw or '').lower() and any(host == h or host.endswith('.' + h) for h in EMPTY_MEANS_BLOCKED))
 
 
+def _warp_for(it):
+    """The free WARP exit, for platforms that use it (YouTube), while it is usable."""
+    return warp.uses(it.get('platform')) and warp.usable()
+
+
 def _advance_proxy(it, job=None):
-    """Cheap proxy first. Residential only for platforms named in PROXY_PLATFORMS. Never past the job's cap."""
-    if _job_over_proxy_cap(job):
-        return False
+    """Free WARP first (YouTube), then the cheap proxy, then residential for platforms named in PROXY_PLATFORMS.
+    The paid steps never go past the job's cap."""
     tier = it.get('proxy_tier')
     platform = (it.get('platform') or '').lower()
-    if tier is None and CHEAP_LOCAL:
+    if tier is None and _warp_for(it):
+        it['proxy_tier'] = 'warp'
+        it['warp_gen'] = warp.generation()
+        return True
+    if _job_over_proxy_cap(job):
+        return False
+    if tier in (None, 'warp') and CHEAP_LOCAL:
         it['proxy_tier'] = 'cheap'
         return True
     if platform in RES_PLATFORMS and RES_LOCAL and tier != 'residential':
@@ -530,10 +543,10 @@ def _advance_proxy(it, job=None):
 
 def _assign_initial_proxy(it, job=None):
     """Instagram starts on the proxy. YouTube and other sites try this server's own address first."""
-    if it.get('proxy_tier') is not None or _job_over_proxy_cap(job):
+    if it.get('proxy_tier') is not None:
         return
     platform = (it.get('platform') or '').lower()
-    if platform in PROXY_FIRST_PLATFORMS:
+    if platform in PROXY_FIRST_PLATFORMS and not _job_over_proxy_cap(job):
         if CHEAP_LOCAL:
             it['proxy_tier'] = 'cheap'
             it['direct_skipped'] = True
@@ -541,9 +554,14 @@ def _assign_initial_proxy(it, job=None):
             it['proxy_tier'] = 'residential'
             it['direct_skipped'] = True
         return
-    if CHEAP_LOCAL and _direct_refused(platform):
-        it['proxy_tier'] = 'cheap'
-        it['direct_skipped'] = True
+    if _direct_refused(platform):
+        if _warp_for(it):
+            it['proxy_tier'] = 'warp'
+            it['warp_gen'] = warp.generation()
+            it['direct_skipped'] = True
+        elif CHEAP_LOCAL:
+            it['proxy_tier'] = 'cheap'
+            it['direct_skipped'] = True
 
 
 def _counter_snap(tier):
@@ -882,6 +900,8 @@ def _run_item(job, it, kind):
         print('failed:', it['url'], '-> collection link refused', flush=True)
         return
     _assign_initial_proxy(it, job)
+    if it.get('proxy_tier') == 'warp':
+        warp.wait_idle()
     proxy = _item_proxy(job, it, it.get('proxy_tier'))
     source = None
     if not proxy and (it.get('platform') or '').lower() in ROTATE_PLATFORMS:
@@ -942,7 +962,7 @@ def _run_item(job, it, kind):
     except Exception as e:
         msg = engine.friendly(e)
         raw = str(e)
-        if 'proxy_job_cap' in raw.lower() or (it.get('proxy_tier') and _job_over_proxy_cap(job)):
+        if 'proxy_job_cap' in raw.lower() or (it.get('proxy_tier') in ('cheap', 'residential') and _job_over_proxy_cap(job)):
             # This job used up its proxy allowance (about 100 MB). Stop here with a clear reason.
             _add_proxy_bytes(job, it, it.get('proxy_tier'), None)
             it['state'], it['error'], it['files'], it['assets'] = 'error', _proxy_cap_message(), [], []
@@ -974,7 +994,15 @@ def _run_item(job, it, kind):
                        and (it.get('platform') or '').lower() in CHEAP_RETRY_PLATFORMS and not _job_over_proxy_cap(job))
         if cheap_again:
             it['cheap_retried'] = True
-        if refused and (cheap_again or _advance_proxy(it, job)):
+        # WARP was bot-checked: ask for a fresh anonymous registration once for this link (the host limits
+        # how often that can happen) and try WARP again; if it cannot be renewed, go on to the paid proxy.
+        warp_again = False
+        if refused and it.get('proxy_tier') == 'warp' and not it.get('warp_renewed'):
+            it['warp_renewed'] = True
+            warp_again = warp.rotate(it.get('warp_gen', 0), f"{it['platform']} bot check")
+            if warp_again:
+                it['warp_gen'] = warp.generation()
+        if refused and (cheap_again or warp_again or _advance_proxy(it, job)):
             it['files'] = []
             it['assets'] = []
             it.pop('info', None)
@@ -985,7 +1013,7 @@ def _run_item(job, it, kind):
                 _enqueue(kind, job.get('tier') or 'free', (job['id'], it['n']), front=True)
             with WAKE:
                 WAKE.notify_all()
-            print('proxy fallback for', it['platform'], it.get('proxy_tier'), 'again' if cheap_again else '', flush=True)
+            print('proxy fallback for', it['platform'], it.get('proxy_tier'), 'again' if (cheap_again or warp_again) else '', flush=True)
             return
         if any(w in msg.lower() for w in RATE_WORDS) and it['tries'] < len(RETRY_AFTER):
             it['not_before'] = time.time() + RETRY_AFTER[it['tries']]
@@ -1566,6 +1594,7 @@ class H(BaseHTTPRequestHandler):
                                         'bucket': bool(_s3), 'jobs': len(JOBS),
                                         'proxy_bytes': {name: counter.snapshot() for name, counter in COUNTERS.items()},
                                         'proxy_job_cap_mb': proxycount.JOB_CAP_BYTES // (1024 * 1024),
+                                        'warp': bool(warp.enabled() and warp.usable()),
                                         'ipv6_rotation': bool(ipv6pool.network()),
                                         'hikerapi': dict(hikerapi.calls, enabled=hikerapi.enabled())})
         if path == '/api/config':

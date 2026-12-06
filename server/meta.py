@@ -88,7 +88,7 @@ def fail_reason(message):
 
 
 def proxy_tier(it):
-    """Which paid path this item used, if any: residential, cheap, hiker, or direct."""
+    """Which paid path this item used, if any: residential, cheap, hiker, warp (free), or direct."""
     it = it or {}
     for key in ('proxy_media', 'proxy_extract', 'proxy_tier'):
         value = (it.get(key) or '').strip()

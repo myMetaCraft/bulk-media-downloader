@@ -1,0 +1,15 @@
+[Unit]
+Description=Bulk Media Downloader: keep the free WARP SOCKS5 exit for YouTube alive and renew its anonymous registration when asked
+After=warp-svc.service network-online.target
+Wants=warp-svc.service
+
+[Service]
+Type=simple
+Environment=WARP_STATE_DIR=/data/warp
+Environment=LOG_DIR=/data/logs
+ExecStart=/bin/sh /opt/bmd/deploy/warp-watch.sh
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

@@ -14,7 +14,7 @@ if [ ! -f .env ]; then
   exit 0
 fi
 
-mkdir -p /data/work /data/logs/caddy /data/geo
+mkdir -p /data/work /data/logs/caddy /data/geo /data/warp
 # Cookies must stay owner-readable only, including after a deploy replaces the file.
 if [ -f /data/cookies.txt ]; then
   chmod 600 /data/cookies.txt
@@ -27,6 +27,15 @@ if [ "$(id -u)" = "0" ] && command -v systemctl >/dev/null 2>&1; then
   systemctl daemon-reload
   systemctl enable bmd-ipv6-anyip.service >/dev/null 2>&1 || true
   systemctl restart bmd-ipv6-anyip.service || echo 'IPv6 any-address setup failed; YouTube uses the default address'
+fi
+
+# Free Cloudflare WARP exit for YouTube (anonymous, proxy mode only). Runs only when .env sets WARP_PROXY_URL.
+if [ "$(id -u)" = "0" ] && grep -Eq '^WARP_PROXY_URL=.+' .env && command -v systemctl >/dev/null 2>&1; then
+  sh ./warp-install.sh || echo 'WARP setup failed; YouTube keeps using the other ways'
+  sed "s#/opt/bmd/deploy#$(pwd)#" bmd-warp-watch.service > /etc/systemd/system/bmd-warp-watch.service
+  systemctl daemon-reload
+  systemctl enable bmd-warp-watch.service >/dev/null 2>&1 || true
+  systemctl restart bmd-warp-watch.service || true
 fi
 
 docker compose up -d --build
