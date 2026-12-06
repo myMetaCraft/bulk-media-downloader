@@ -9,6 +9,36 @@ DIR=${WARP_STATE_DIR:-/data/warp}
 HERE=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
 PORT=${WARP_PORT:-40000}
 mkdir -p "$DIR"
+# Queue at most one renewal for a YouTube exit whose recorded IPv4 address is still flagged.
+# Official client first, then the extra exits. Does nothing when no address is flagged, or a request is already pending.
+sweep_flagged() {
+  [ -s "$DIR/flagged-ips" ] || return 0
+  now=$(date +%s)
+  awk -v now="$now" '$2+0>now {n++} END{exit !n}' "$DIR/flagged-ips" || return 0
+  ip_of() { sed -n 's/.*"ip":"\([^"]*\)".*/\1/p' "$1" 2>/dev/null | head -1; }
+  is_flagged() { awk -v ip="$1" -v now="$now" '$1==ip && $2+0>now {found=1} END{exit !found}' "$DIR/flagged-ips"; }
+  queue() { # path reason
+    [ -s "$1" ] && return 1
+    printf 'sweep\n%s\n' "$2" > "$1.tmp" && mv "$1.tmp" "$1"
+  }
+  if [ -s "$DIR/state.json" ]; then
+    ip=$(ip_of "$DIR/state.json")
+    if [ -n "$ip" ] && is_flagged "$ip"; then
+      queue "$DIR/request" "flagged address $ip" && return 0
+    fi
+  fi
+  for f in "$DIR"/state-4000[0-9].json "$DIR"/state-4000[0-9][0-9].json; do
+    [ -s "$f" ] || continue
+    port=${f##*state-}; port=${port%.json}
+    case "$port" in *[!0-9]*) continue;; esac
+    [ "$port" -ge 40100 ] && continue
+    ip=$(ip_of "$f")
+    if [ -n "$ip" ] && is_flagged "$ip"; then
+      queue "$DIR/request.$port" "flagged address $ip" && return 0
+    fi
+  done
+}
+
 tick=0
 while true; do
   if [ -s "$DIR/request" ]; then
@@ -25,6 +55,9 @@ while true; do
     sh "$HERE/warp-exit-rotate.sh" "$name" "${id:-req}" "${reason:-bot check}"
   done
   tick=$((tick + 1))
+  if [ $((tick % 30)) -eq 0 ]; then
+    sweep_flagged
+  fi
   if [ $((tick % 30)) -eq 0 ] && command -v warp-cli >/dev/null 2>&1; then
     if ! warp-cli --accept-tos status 2>&1 | grep -q Connected; then
       if warp-cli --accept-tos registration show >/dev/null 2>&1; then

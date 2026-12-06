@@ -2,7 +2,7 @@
 # Renew one extra anonymous WARP registration (a wireproxy exit made by warp-exits.sh), within strict limits.
 # A registration is a new device (no account, no sign-in). After renewing, YouTube exits are verified with two
 # YouTube lookups over IPv4 through the exit (run inside the API container), and renewed again, up to
-# WARP_REREG_TRIES times, if they are still bot-checked. Instagram exits are only checked for traffic.
+# WARP_REREG_TRIES times, if they are still bot-checked or landed on an IPv4 address YouTube already flagged. Instagram exits are only checked for traffic.
 # Limits, so it can never loop: one exit at most every WARP_REREG_MIN_SECONDS, all extra exits together at most
 # WARP_REREG_MAX_PER_HOUR registrations per hour, and after 3 sessions in a row without a clean exit this exit is
 # left alone for WARP_REREG_FAIL_PAUSE seconds (the API then uses the other exits and the paid proxy).
@@ -31,6 +31,11 @@ num() { [ -s "$S/$1" ] && cat "$S/$1" || echo 0; }
 gen=$(num gen); fails=$(num fails); pause_until=$(num pause_until)
 say() { echo "$(date '+%Y-%m-%d %H:%M:%S') warp-exit-rotate exit=$NAME id=$ID reason=$REASON $*" >> "$LOG"; }
 exit_ip() { curl -s -m 12 -x "socks5://127.0.0.1:$PORT" https://api.ipify.org 2>/dev/null; }
+# An IPv4 address YouTube just bot-checked (written by the API as "ip until"). Instagram ignores this list.
+ip_flagged() {
+  [ "$KIND" = youtube ] && [ -n "$1" ] && [ -s "$DIR/flagged-ips" ] || return 1
+  awk -v ip="$1" -v now="$(date +%s)" '$1==ip && $2+0>now {found=1} END{exit !found}' "$DIR/flagged-ips"
+}
 state() { # busy result ip
   printf '{"gen":%s,"busy":%s,"result":"%s","answered":"%s","ip":"%s","fails":%s,"pause_until":%s}\n' \
     "$gen" "$1" "$2" "$ID" "$3" "$fails" "$pause_until" > "$DIR/state-$PORT.json.tmp" && mv "$DIR/state-$PORT.json.tmp" "$DIR/state-$PORT.json"
@@ -71,6 +76,10 @@ while [ $try -lt "$TRIES" ]; do
   while [ $i -lt 8 ]; do sleep 2; i=$((i + 1)); new=$(exit_ip); [ -n "$new" ] && break; done
   if [ -z "$new" ]; then say "try $try: started but no traffic"; continue; fi
   gen=$((gen + 1)); echo "$gen" > "$S/gen"
+  if ip_flagged "$new"; then
+    result=no_clean_exit; say "try $try: new anonymous registration, exit $old -> $new, address is flagged; trying again"
+    sleep 8; continue
+  fi
   if canary; then result=ok; say "try $try: new anonymous registration, exit $old -> $new, check passed (generation $gen)"; break; fi
   result=no_clean_exit; say "try $try: new anonymous registration, exit $new, YouTube still bot-checked"
   sleep 8
