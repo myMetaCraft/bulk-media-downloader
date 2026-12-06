@@ -68,7 +68,7 @@ class GeoAndMetaTest(unittest.TestCase):
         self.assertEqual(meta.item_kind({'quality': 'audio'}, {}), 'mp3')
         self.assertEqual(meta.item_kind({}, {'assets': [{'name': 'a.jpg'}]}), 'photo')
         self.assertEqual(meta.item_kind({}, {'assets': [{'name': 'a.mp4'}]}), 'video')
-        self.assertEqual(meta.fail_reason('This video is longer than 10 minutes on your plan.'), 'too_long')
+        self.assertEqual(meta.fail_reason('This video is longer than 10 minutes. The free limit on this website is 10 minutes.'), 'too_long')
         self.assertEqual(meta.fail_reason('This post is private or needs a login.'), 'private')
         self.assertEqual(meta.fail_reason('This TikTok video came back only with the TikTok watermark'), 'watermark')
 

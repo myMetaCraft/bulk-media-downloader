@@ -1684,7 +1684,7 @@ class HikerApiTest(unittest.TestCase):
         web._run_item(job, it, 'other')
         self.assertEqual(it['state'], 'done')
         self.assertEqual(len(self.requests), 1)
-        extract.video_choice = lambda *a, **k: (_ for _ in ()).throw(RuntimeError('This video is longer than 10 minutes on your plan.'))
+        extract.video_choice = lambda *a, **k: (_ for _ in ()).throw(RuntimeError('This video is longer than 10 minutes. The free limit on this website is 10 minutes.'))
         job, it = self._job('https://www.instagram.com/p/LongOne1/', '203.0.113.157')
         web._run_item(job, it, 'other')
         self.assertEqual(it['state'], 'error')
@@ -2503,6 +2503,69 @@ class YouTubePlaylistExpandTest(unittest.TestCase):
         self.assertNotIn('notice', web.public(job))
 
 
+class FailureFallbackTest(unittest.TestCase):
+    """X posts yt-dlp cannot read, Wikimedia pages that answer 429, and clearer Facebook / length messages."""
+
+    TWEET = {'tweet': {'text': 'front or back? https://t.co/abc', 'author': {'screen_name': 'someone'}, 'media': {'all': [
+        {'type': 'video', 'url': 'https://video.twimg.com/amplify_video/1/vid/avc1/720x1216/best.mp4?tag=14', 'formats': [
+            {'container': 'm3u8', 'url': 'https://video.twimg.com/amplify_video/1/pl/x.m3u8?tag=14'},
+            {'container': 'mp4', 'bitrate': 632000, 'url': 'https://video.twimg.com/amplify_video/1/vid/avc1/320x568/small.mp4?tag=14'},
+            {'container': 'mp4', 'bitrate': 950000, 'url': 'https://video.twimg.com/amplify_video/1/vid/avc1/480x852/mid.mp4?tag=14'},
+            {'container': 'mp4', 'bitrate': 2176000, 'url': 'https://video.twimg.com/amplify_video/1/vid/avc1/720x1216/best.mp4?tag=14'}]},
+        {'type': 'video', 'url': 'https://video.twimg.com/amplify_video/2/vid/avc1/848x478/second.mp4?tag=29', 'formats': [
+            {'container': 'mp4', 'bitrate': 832000, 'url': 'https://video.twimg.com/amplify_video/2/vid/avc1/848x478/second.mp4?tag=29'}]},
+        {'type': 'photo', 'url': 'https://pbs.twimg.com/media/abc.jpg'}]}}}
+
+    def test_x_fallback_picks_each_video_and_respects_the_cap(self):
+        got = extract._x_plan('https://x.com/someone/status/123', '720', False, fetch=lambda i: self.TWEET)
+        self.assertEqual([a['upstream'].split('/')[-1].split('?')[0] for a in got['assets']], ['best.mp4', 'second.mp4'])
+        low = extract._x_plan('https://x.com/someone/status/123', '480', False, fetch=lambda i: self.TWEET)
+        self.assertIn('mid.mp4', low['assets'][0]['upstream'])
+        self.assertEqual(got['title'], 'front or back?')
+
+    def test_x_fallback_video_index_photos_and_audio(self):
+        one = extract._x_plan('https://x.com/someone/status/123/video/2', '720', True, fetch=lambda i: self.TWEET)
+        self.assertEqual(len(one['assets']), 1)
+        self.assertIn('second.mp4', one['assets'][0]['upstream'])
+        both = extract._x_plan('https://x.com/someone/status/123', '720', True, fetch=lambda i: self.TWEET)
+        self.assertEqual(len(both['assets']), 3)
+        self.assertTrue(both['assets'][2]['upstream'].endswith('abc.jpg?name=orig'))
+        self.assertIsNone(extract._x_plan('https://x.com/someone/status/123', 'audio', False, fetch=lambda i: self.TWEET))
+        self.assertIsNone(extract._x_plan('https://example.com/a/status/1', '720', False, fetch=lambda i: self.TWEET))
+
+    def test_x_fallback_gone_tweet_stays_an_error(self):
+        self.assertIsNone(extract._x_plan('https://x.com/a/status/9', '720', False,
+                                          fetch=lambda i: {'code': 404, 'message': 'NOT_FOUND'}))
+
+    def test_wikimedia_api_gives_the_original_file(self):
+        seen = []
+
+        def fetch(api):
+            seen.append(api)
+            return {'query': {'pages': {'1': {'imageinfo': [{'url': 'https://upload.wikimedia.org/wikipedia/commons/a/ab/Kamikaze_WW2_USN.gif'}]}}}}
+
+        got = extract._wikimedia_plan('https://id.wikipedia.org/wiki/Berkas:Kamikaze_WW2_USN.gif', fetch=fetch)
+        self.assertEqual(got['assets'][0]['name'], 'Kamikaze_WW2_USN.gif')
+        self.assertIn('titles=Berkas%3AKamikaze_WW2_USN.gif', seen[0])
+        self.assertTrue(seen[0].startswith('https://id.wikipedia.org/w/api.php?'))
+        self.assertIsNone(extract._wikimedia_plan('https://example.org/wiki/File:A.gif', fetch=fetch))
+        self.assertIsNone(extract._wikimedia_plan('https://en.wikipedia.org/wiki/Cat', fetch=fetch))
+
+    def test_facebook_profile_saved_list_and_cdn_links_are_not_posts(self):
+        for url in ('https://www.facebook.com/brooke.strain.7',
+                    'https://www.facebook.com/saved/?list_id=1181407951428871',
+                    'https://scontent.faly1-2.fna.fbcdn.net/v/t51/x.jpg?stp=1'):
+            self.assertTrue(extract._facebook_not_a_post(url), url)
+        for url in ('https://www.facebook.com/reel/123', 'https://www.facebook.com/watch/?v=1',
+                    'https://www.facebook.com/100088571423231/posts/1165016673127369/',
+                    'https://www.facebook.com/share/v/abc/', 'https://fb.watch/abc/', 'https://example.com/x'):
+            self.assertFalse(extract._facebook_not_a_post(url), url)
+
+    def test_long_video_message_does_not_mention_a_plan(self):
+        text = web._duration_filter_for(600)({'duration': 700})
+        self.assertNotIn('plan', text)
+        self.assertIn('longer than 10 minutes', text)
+        self.assertEqual(web.meta.fail_reason(text), 'too_long')
 
 
 if __name__ == '__main__':
