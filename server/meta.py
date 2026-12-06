@@ -58,6 +58,8 @@ def fail_reason(message):
         return 'other'
     if 'watermark' in m:
         return 'watermark'
+    if 'paused for a short while on our side' in m or 'traffic_exhausted' in m:
+        return 'proxy_exhausted'
     if 'live stream' in m:
         return 'live'
     if 'longer than' in m or 'minutes on your plan' in m:
