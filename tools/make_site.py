@@ -1159,6 +1159,7 @@ RELATED = """<h2>Downloaders for each site</h2>
 <li><a href="/facebook-downloader/">Facebook video downloader</a></li>
 <li><a href="/facebook-reels-downloader/">Facebook Reels downloader</a></li>
 <li><a href="/twitter-downloader/">Twitter video downloader</a></li>
+<li><a href="/twitter-gif-downloader/">Twitter GIF downloader</a></li>
 <li><a href="/pinterest-downloader/">Pinterest downloader</a></li>
 <li><a href="/reddit-downloader/">Reddit video downloader</a></li>
 <li><a href="/vimeo-downloader/">Vimeo downloader</a></li>
@@ -1167,6 +1168,7 @@ RELATED = """<h2>Downloaders for each site</h2>
 <li><a href="/flickr-downloader/">Flickr downloader</a></li>
 <li><a href="/wikimedia-downloader/">Wikimedia downloader</a></li>
 <li><a href="/mp3-downloader/">MP3 downloader</a></li>
+<li><a href="/soundcloud-downloader/">SoundCloud downloader</a></li>
 </ul>"""
 
 page('/', 'Bulk Video Downloader: Download Multiple Videos at Once',
@@ -1610,7 +1612,7 @@ landing('/twitter-downloader/', 'Twitter video downloader',
 <h2>Twitter video downloader and X video downloader</h2>
 <p>X and Twitter are the same posts here. A link you copied last year on twitter.com and a link you copy today on x.com both point at a public post, and both can sit in one list. The file is an ordinary MP4 when the post has a video. This is a bulk save: up to 33 posts, one ZIP, not a separate download for every status.</p>
 <h2>Videos and images</h2>
-<p>Video posts are MP4. When X splits picture and sound, the server joins them into one file. Image posts, and pictures attached to a post, are saved as image files. Choose Audio (MP3) only when you want the sound of a video and not the pictures. The <a href="/twitter-photo-downloader/">X photo downloader</a> is the same box with notes for still images. Protected accounts and posts that only appear when you are logged in cannot be saved.</p>
+<p>Video posts are MP4. When X splits picture and sound, the server joins them into one file. Image posts, and pictures attached to a post, are saved as image files. Choose Audio (MP3) only when you want the sound of a video and not the pictures. The <a href="/twitter-photo-downloader/">X photo downloader</a> is the same box with notes for still images. A GIF on a post is saved as a short looping MP4; see the <a href="/twitter-gif-downloader/">Twitter GIF downloader</a>. Protected accounts and posts that only appear when you are logged in cannot be saved.</p>
 <h2>Several posts, one ZIP</h2>
 <p>Paste the posts you actually need, not a whole profile. This page does not crawl an account or a search. It saves the posts whose links you pasted. A failed post is listed in failures.txt, and the others still finish. Videos longer than about 10 minutes are refused on this page.</p>
 <h2>Phone and computer</h2>
@@ -1629,33 +1631,110 @@ landing('/twitter-downloader/', 'Twitter video downloader',
          ('Paste up to 33 links', 'x.com and twitter.com links both work. A profile link is not enough.'),
          ('Download one ZIP', 'Auto keeps the video, the images, or both. MP4 is the video file.')])
 
-landing('/pinterest-downloader/', 'Pinterest downloader',
-        'Pinterest Downloader - Save Pins, Images, and Videos',
-        'Pinterest downloader for public pins. Save the picture, each carousel slide, or the video as MP4. Paste up to 33 pin links and get one ZIP.',
-        'Pinterest Downloader',
-        'Download public Pinterest pins: the image, a carousel, or the video. Paste up to 33 links and save one ZIP.',
-        """<h2>How to download a pin</h2>
-<h3>Copy the pin link</h3>
-<p>Open the pin, tap Share, and copy the link. A pin.it short link works as well as a full pinterest.com link.</p>
-<h3>Paste your pins</h3>
-<p>Paste up to 33 links. Leave Auto selected so a video pin and an image pin can share the batch.</p>
+landing('/twitter-gif-downloader/', 'Twitter GIF downloader',
+        'Twitter GIF Downloader - Save X GIFs as MP4',
+        'Twitter GIF downloader for public X posts. Paste up to 33 tweet links and save each GIF as a looping MP4 in one ZIP. No login, no app.',
+        'Twitter GIF Downloader',
+        'Download GIFs from tweets. Paste the link of a public X post with a GIF and save it as a small looping MP4. Up to 33 links, one ZIP.',
+        """<h2>How to download a GIF from a tweet</h2>
+<h3>Copy the post link</h3>
+<p>Open the post that holds the GIF on X, the site that used to be called Twitter. Press Share, then Copy link. Both x.com and twitter.com addresses work. Use the link of the post itself, not the link of the account.</p>
+<h3>Paste the link</h3>
+<p>Press Add link for each post, or paste several links into one field and they split into rows. This Twitter GIF downloader stops at 33. Leave the format on Auto.</p>
 <h3>Download</h3>
-<p>An image pin is saved as a picture. A carousel is one picture per slide. A video pin is an MP4 up to 720p and about 10 minutes. Then save one ZIP.</p>
-<h2>Images, carousels, and video</h2>
-<p>This page saves the media on the pin, not a screenshot of the Pinterest page. Idea pins that Pinterest only shows to logged-in visitors cannot be saved. The site does not ask for a Pinterest password.</p>
-<h2>A list of pins</h2>
-<p>Paste every pin you need. One failed pin does not cancel the others. The ZIP holds the files that worked and a short failure report.</p>
+<p>Press Download. Each GIF is saved as an MP4 file, and your browser saves one ZIP with all of them. Open the ZIP and play the files; they loop the way the GIF did on X.</p>
+<h2>Why the file is an MP4 and not a .gif</h2>
+<p>When someone attaches a GIF to a post, X does not keep a .gif file. It turns the GIF into a short looping video with no sound, and that video is the file this page saves. The picture is the same, the file is much smaller than a real GIF, and it plays in any phone gallery, video player, or editor. If you need a real .gif for a chat app or a website, open the MP4 in any video-to-GIF converter.</p>
+<h2>Download many GIFs at once</h2>
+<p>Most tools take one tweet at a time. Here you paste every post you need, up to 33 links, and press Download once. A post that has no GIF or video is listed as failed with the message that nothing was found to download, and the other posts still finish. The reasons are also copied into failures.txt in the ZIP.</p>
+<h2>GIFs, videos, and pictures on the same post</h2>
+<p>The same box saves videos and images from X. A post with a normal video becomes an MP4 up to 720p. A post with pictures is saved as picture files. See the <a href="/twitter-downloader/">Twitter video downloader</a> and the <a href="/twitter-photo-downloader/">X photo downloader</a> if you want those instead of a GIF.</p>
 <h2>Phone and computer</h2>
-<p>Use Pinterest to copy the link, then this page in your browser to download. No extension on either a phone or a computer.</p>""",
-        [('Can I download a Pinterest video?', 'Yes, when the pin has a public video. It is saved as MP4 up to 720p.'),
+<p>Copy the link in the X app, then paste it in your browser on this page. No extension, no app, and no account on this site. On an Android phone or a computer the ZIP usually lands in Downloads. On an iPhone, open it in Files.</p>
+<h2>What this page does not do</h2>
+<p>It does not log in to X, so GIFs in protected accounts, or in posts that show only when you are signed in, cannot be saved. It does not crawl a profile or a search for GIFs; it saves the posts whose links you paste. Save a GIF only when you made it or have the right to reuse it.</p>""",
+        [('How do I download a GIF from Twitter?', 'Copy the link of the public post that has the GIF, paste it here, and press Download. The GIF is saved as a looping MP4 inside a ZIP.'),
+         ('Why is the GIF an MP4?', 'X stores every GIF as a short looping video with no sound. This page saves that video, so the file is an MP4, not a .gif.'),
+         ('Can I turn the MP4 into a .gif file?', 'Yes. Open the MP4 in any video-to-GIF converter. This page only downloads the file X serves.'),
+         ('Do x.com and twitter.com links both work?', 'Yes. Either form of a public post link is accepted.'),
+         ('Can I download several GIFs at once?', 'Yes. Paste up to 33 post links and download one ZIP. About 120 links per hour are allowed from one address.'),
+         ('Do I need a Twitter or X account?', 'No. Only GIFs in public posts that open without a login can be saved.'),
+         ('What if the post has no GIF?', 'That row shows that nothing was found to download. A text-only post has no file, and the other links still finish.'),
+         ('Where is the file saved?', 'Your browser saves one ZIP, usually in Downloads. On iPhone, use Files.')],
+        [('Copy the post link', 'Open the post with the GIF on X, press Share, then Copy link.'),
+         ('Paste up to 33 links', 'x.com and twitter.com links both work. An account link is not enough.'),
+         ('Download one ZIP', 'Each GIF is saved as a looping MP4 file.')])
+
+landing('/soundcloud-downloader/', 'SoundCloud downloader',
+        'SoundCloud Downloader - SoundCloud to MP3 in Bulk',
+        'SoundCloud to MP3 for public tracks you may save. Paste up to 33 SoundCloud links, choose Audio (MP3), and get one ZIP. No account, no app.',
+        'SoundCloud Downloader',
+        'Convert SoundCloud tracks to MP3. Paste up to 33 public track links, choose Audio (MP3), and save one ZIP. Only for audio you have the right to save.',
+        """<h2>How to convert SoundCloud to MP3</h2>
+<h3>Copy the track link</h3>
+<p>Open the public track on soundcloud.com or in the SoundCloud app, press Share, then Copy link. The address looks like soundcloud.com/artist/track-name. Copy one link for each track you want.</p>
+<h3>Paste the links and choose Audio (MP3)</h3>
+<p>Press Add link for each track, or paste several links into one field and they split into rows. Open the format menu in the box above and pick Audio (MP3). The box stops at 33 links.</p>
+<h3>Download one ZIP</h3>
+<p>Press Download. Each track is saved as a 192 kbps MP3 named after the track, and your browser saves one ZIP. On a computer or Android it usually lands in Downloads. On an iPhone, open it in Files.</p>
+<h2>What this page is for</h2>
+<p>SoundCloud is full of work that belongs to the artist. Use this page for your own uploads, for tracks whose artist allows downloading or reuse, such as a Creative Commons licence or a free download, and for audio you otherwise have permission to keep. Saving a track does not give you the right to re-upload or sell it. See the <a href="/terms/">terms</a>.</p>
+<h2>Many tracks, one ZIP</h2>
+<p>Most SoundCloud converters take one link at a time. Here you paste every track you need and press Download once. A track that fails does not stop the others. The reason appears on that row and in failures.txt inside the ZIP. You can also mix SoundCloud links with YouTube, TikTok, or other public links in the same list; the <a href="/mp3-downloader/">MP3 downloader</a> and the <a href="/youtube-to-mp3/">YouTube to MP3</a> page use the same box.</p>
+<h2>Limits you should know</h2>
+<ul>
+<li>A track longer than about 10 minutes is refused on its row, so a long DJ mix will not convert here.</li>
+<li>Private tracks and anything that needs a SoundCloud login cannot be saved, because this site never logs in.</li>
+<li>This page is for track links. Paste one link per track, up to 33 at a time.</li>
+<li>The MP3 is made from the audio SoundCloud serves for the public track. A track that SoundCloud plays only as a short preview for visitors who are not signed in may give only that preview.</li>
+</ul>
+<h2>Phone and computer</h2>
+<p>Copy the link in the SoundCloud app, then paste it in your browser on this page. There is no extension and no account on this site.</p>""",
+        [('How do I convert SoundCloud to MP3?', 'Copy the link of a public track, paste it here, set the format to Audio (MP3), and press Download. You get a 192 kbps MP3 inside a ZIP.'),
+         ('Is it legal to download from SoundCloud?', 'Only for audio you made or have permission to keep, such as your own uploads or tracks that the artist allows to be downloaded or reused. Respect the licence and the artist.'),
+         ('Can I download many tracks at once?', 'Yes. Paste up to 33 track links and download one ZIP. About 120 links per hour are allowed from one address.'),
+         ('What is the MP3 quality?', '192 kbps. It is made from the audio SoundCloud serves for the track.'),
+         ('Why did a long track fail?', 'Audio longer than about 10 minutes is refused on its row. The other links still finish.'),
+         ('Can I download private tracks?', 'No. The site never logs in to SoundCloud, so private tracks and tracks that need a login cannot be saved.'),
+         ('Do I need a SoundCloud account or an app?', 'No account and no app. It runs in your browser.'),
+         ('Where is the file saved?', 'Your browser saves one ZIP, usually in Downloads. On iPhone, use Files.')],
+        [('Copy the track link', 'Press Share, then Copy link, on a public SoundCloud track.'),
+         ('Paste links and choose Audio (MP3)', 'Add up to 33 links and set the format to Audio (MP3).'),
+         ('Download one ZIP', 'Each track is saved as a 192 kbps MP3 file.')])
+
+landing('/pinterest-downloader/', 'Pinterest downloader',
+        'Pinterest Downloader: Save Pin Images and Videos',
+        'Pinterest downloader for images, photos and videos. Paste up to 33 public pin or pin.it links and save them all in one ZIP. No login.',
+        'Pinterest Downloader for Images and Videos',
+        'Download Pinterest images, photos, and videos from public pins. Paste up to 33 pin links and save one ZIP, with no Pinterest account.',
+        """<h2>How to download from Pinterest</h2>
+<h3>Copy the pin link</h3>
+<p>Open the pin in the Pinterest app or on pinterest.com, press Share, and choose Copy link. A full pinterest.com/pin address and a short pin.it link both work. Copy every pin you want before you come back here.</p>
+<h3>Paste your pins</h3>
+<p>Press Add link for each pin, or paste several links into one field and they split into rows. The counter stops at 33. Leave the format on Auto, so a picture pin and a video pin can share the same list.</p>
+<h3>Download the ZIP</h3>
+<p>Press Download. When the rows finish, your browser saves one ZIP with a file for every pin that worked, and a short failure report for the ones that did not.</p>
+<h2>Download Pinterest images and photos</h2>
+<p>A picture pin is saved as an image file, the one Pinterest serves for that pin, so it opens in any gallery or editor. A carousel pin is saved as one picture per slide, in order. This page saves the media on the pin, not a screenshot of the Pinterest page, so there is no frame, button, or comment around the picture.</p>
+<h2>Download a Pinterest video</h2>
+<p>A pin with a public video becomes an MP4, up to 720p and about 10 minutes. You do not need the Pinterest app or an extension to save it. If you mostly collect video pins, the <a href="/pinterest-video-downloader/">Pinterest video downloader</a> page has notes for that case; it uses the same box.</p>
+<h2>A whole list of pins in one go</h2>
+<p>Most Pinterest downloaders take one pin at a time. Here you paste the pins you need, up to 33 links, and press Download once. One pin that fails does not stop the others. This page saves the pins whose links you paste. It does not crawl a board or a profile for you.</p>
+<h2>Phone and computer</h2>
+<p>Use Pinterest to copy the link, then this page in your browser to download. On an Android phone or a computer the ZIP usually lands in Downloads. On an iPhone, open it in Files. There is no extension on either device and no account on this site.</p>
+<h2>What this page does not do</h2>
+<p>It does not log in to Pinterest, so private boards, secret pins, and pins that Pinterest shows only to signed-in visitors cannot be saved. If a pin is removed or private, that row shows the reason and the rest of the list still finishes. The <a href="/how-to/pinterest/">bulk Pinterest guide</a> walks through a long list step by step.</p>""",
+        [('How do I download a Pinterest image?', 'Copy the link of a public pin, paste it here, and press Download. A picture pin is saved as an image file in a ZIP.'),
+         ('Can I download a Pinterest video?', 'Yes, when the pin has a public video. It is saved as MP4 up to 720p.'),
          ('Are carousel pins supported?', 'Yes. Each public slide is its own picture.'),
          ('Do I need a Pinterest account?', 'No. Only pins that open without a login can be saved.'),
-         ('Do short pin.it links work?', 'Yes.'),
-         ('How many pins at once?', 'Up to 33, in one ZIP.'),
-         ('Where are the files saved?', 'In one ZIP from your browser.')],
-        [('Copy the pin link', 'Use Share. pin.it links are fine.'),
-         ('Paste up to 33 pins', 'One link per line.'),
-         ('Download the ZIP', 'Auto saves pictures and video together.')])
+         ('Do short pin.it links work?', 'Yes. So do full pinterest.com/pin links.'),
+         ('Can I download a whole board?', 'No. Paste the pins you want, one link each, up to 33 at a time. A board link is not a list of files.'),
+         ('How many pins at once?', 'Up to 33, in one ZIP. About 120 links per hour are allowed from one address.'),
+         ('Where are the files saved?', 'Your browser saves one ZIP, usually in Downloads. On iPhone, use Files.')],
+        [('Copy the pin link', 'Press Share, then Copy link. pin.it links are fine.'),
+         ('Paste up to 33 pins', 'Add each link, or paste a list into one field.'),
+         ('Download the ZIP', 'Auto saves pictures and videos together.')])
 
 landing('/reddit-downloader/', 'Reddit downloader',
         'Reddit Video Downloader - Save Public Videos and Galleries',
