@@ -20,6 +20,15 @@ if [ -f /data/cookies.txt ]; then
   chmod 600 /data/cookies.txt
 fi
 
+# YouTube source rotation over the server's own IPv6 /64 (free with the server). A systemd unit runs
+# the same script at every boot, so it survives reboots and deploys.
+if [ "$(id -u)" = "0" ] && command -v systemctl >/dev/null 2>&1; then
+  sed "s#/opt/bmd/deploy#$(pwd)#" bmd-ipv6-anyip.service > /etc/systemd/system/bmd-ipv6-anyip.service
+  systemctl daemon-reload
+  systemctl enable bmd-ipv6-anyip.service >/dev/null 2>&1 || true
+  systemctl restart bmd-ipv6-anyip.service || echo 'IPv6 any-address setup failed; YouTube uses the default address'
+fi
+
 docker compose up -d --build
 docker compose ps
 

@@ -7,10 +7,12 @@ services:
     env_file:
       - .env
     restart: unless-stopped
-    expose:
-      - "8080"
+    # Host network: YouTube requests use random source addresses from the server's own IPv6 /64
+    # (deploy/ipv6-anyip.sh). The API listens on 127.0.0.1 only; Caddy on this machine is the way in.
+    network_mode: host
     environment:
       LOG_DIR: ${LOG_DIR:-/data/logs}
+      BIND_HOST: 127.0.0.1
     volumes:
       - /data:/data
     logging:
@@ -21,9 +23,8 @@ services:
   caddy:
     image: caddy:2
     restart: unless-stopped
-    ports:
-      - "80:80"
-      - "443:443"
+    # Host network too, so it reaches the API on 127.0.0.1:8080. It listens on 80 and 443 (ufw allows them).
+    network_mode: host
     environment:
       SITE_ADDRESS: ${SITE_ADDRESS:-api.bulkmediadownloader.com}
     volumes:

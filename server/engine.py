@@ -107,14 +107,17 @@ def links_in(text, limit=None):
     return out[: MAX_LINKS if limit is None else limit]
 
 
-# A pasted YouTube playlist page is expanded into one watch URL per video (capped
-# at the job's link limit). A watch?v=…&list=… link stays a single video.
+# Every video is pasted on its own. A link to a collection (a playlist, channel, profile, user page,
+# hashtag or sound page, showcase, set, board...) is refused on its own row instead of being walked.
+# A post with several videos or photos (an X post, an Instagram carousel, an Imgur album) is one post,
+# not a collection, and still saves everything in it. A watch?v=...&list=... link saves that one video.
+COLLECTION_MESSAGE = "Collections aren't supported. Paste each video link separately."
 _YT_ID_RE = re.compile(r'^[0-9A-Za-z_-]{11}$')
 _YT_PATH_ID_RE = re.compile(r'/(?:shorts|embed|live|v)/([0-9A-Za-z_-]{11})(?:/|$)', re.I)
 
 
 class TooManyLinks(ValueError):
-    """More pasted links than the job cap, before playlists are expanded."""
+    """More pasted links than the job cap."""
 
 
 def youtube_video_id(url):
@@ -137,7 +140,7 @@ def youtube_video_id(url):
 
 
 def is_youtube_playlist_page(url):
-    """True for an official playlist page (no video id). watch?v=…&list=… is False."""
+    """True for an official playlist page (no video id). watch?v=...&list=... is False."""
     if platform(url) != 'youtube' or youtube_video_id(url):
         return False
     parts = urlsplit(url or '')
@@ -151,120 +154,129 @@ def is_youtube_playlist_page(url):
     return False
 
 
-def _watch_url(video_id):
-    return f'https://www.youtube.com/watch?v={video_id}'
+_IG_SINGLE = ('p', 'reel', 'reels', 'tv', 'share')
+_IG_RESERVED = {'explore', 'accounts', 'about', 'developer', 'legal', 'direct', 'stories', 'web', 'api', 'graphql'}
+_SC_LISTS = {'sets', 'tracks', 'likes', 'reposts', 'albums', 'popular-tracks', 'followers', 'following', 'comments',
+             'spotlight', 'toptracks'}
+_SC_RESERVED = {'discover', 'search', 'stream', 'charts', 'you', 'upload', 'stations', 'feed', 'tags', 'people'}
+_X_RESERVED_SINGLE = ('i/broadcasts/', 'i/spaces/', 'i/web/status/')
 
 
-def _entry_video_id(entry):
-    if not isinstance(entry, dict):
-        return ''
-    for key in ('id', 'url', 'webpage_url', 'original_url'):
-        value = entry.get(key) or ''
-        if _YT_ID_RE.fullmatch(str(value)):
-            return value
-        found = youtube_video_id(str(value))
-        if found:
-            return found
-    return ''
+def is_collection_link(url):
+    """True when a link points at many videos or posts rather than one post."""
+    parts = urlsplit(url or '')
+    host = (parts.hostname or '').lower()
+    host = host[4:] if host.startswith('www.') else host
+    host = host[2:] if host.startswith('m.') else host
+    path = parts.path or '/'
+    segs = [s for s in path.split('/') if s]
+    low = [s.lower() for s in segs]
+    plat = platform(url)
+    if plat == 'youtube':
+        if youtube_video_id(url):
+            return False
+        if host.endswith('youtu.be'):
+            return False   # malformed short link: let the lookup say what is wrong
+        if low and low[0] in ('clip', 'post', 'attribution_link', 'redirect', 'oembed'):
+            return False
+        return True        # playlist, channel, @handle, /c/, /user/, search, feed, home
+    if plat == 'tiktok':
+        if is_tiktok_short(url) or host.startswith(('vm.', 'vt.')):
+            return False
+        if any(s in ('video', 'photo') for s in low) or (low and low[0] in ('embed', 'player', 'v')):
+            return False
+        if low and (low[0].startswith('@') or low[0] in ('tag', 'music', 'discover', 'search', 'channel', 'explore',
+                                                        'collection', 'live', 'foryou', 'following')):
+            return True
+        return False
+    if plat == 'instagram':
+        if any(s in _IG_SINGLE and i + 1 < len(low) for i, s in enumerate(low)):
+            return False   # /p/<id>, /reel/<id>, /reels/<id>, /tv/<id>, /share/<id>
+        if low[:1] == ['stories']:
+            # /stories/<user>/<id>/ is one story; /stories/<user>/ is all of them.
+            return len(low) < 3
+        if low[:2] == ['explore', 'tags'] or low[:2] == ['explore', 'locations']:
+            return True
+        if low and low[0] not in _IG_RESERVED:
+            return True    # a profile, or its /reels/, /tagged/ or /saved/ tab
+        return False
+    if plat == 'x':
+        if 'status' in low or 'statuses' in low:
+            return False
+        joined = '/'.join(low) + '/'
+        if any(joined.startswith(p) for p in _X_RESERVED_SINGLE):
+            return False
+        return bool(low)   # a profile, its media tab, a list, a hashtag or a search
+    if plat == 'vimeo':
+        if host.startswith('player.'):
+            return False
+        if any(s.isdigit() and len(s) >= 5 for s in segs):
+            return False
+        return bool(low)   # showcase, album, channel, group, user page
+    if plat == 'dailymotion':
+        if host == 'dai.ly' or 'video' in low or 'embed' in low:
+            return False
+        return bool(low)   # playlist or user page
+    if plat == 'pinterest':
+        if host.endswith('pin.it') or 'pin' in low:
+            return False
+        return bool(low)   # a profile or a board
+    if plat == 'reddit':
+        if host.endswith('redd.it') or 'comments' in low or 'gallery' in low or (len(low) >= 4 and low[2] == 's'):
+            return False
+        return bool(low) and low[0] in ('r', 'u', 'user')
+    if plat == 'flickr':
+        if host.endswith('flic.kr'):
+            return False
+        if low[:1] == ['photos'] and len(low) >= 3 and low[2].isdigit():
+            return False
+        return low[:1] in (['photos'], ['groups'], ['people'], ['search'])
+    if host.endswith('soundcloud.com'):
+        if host.startswith('on.'):
+            return False
+        if not low or low[0] in _SC_RESERVED:
+            return bool(low)
+        if len(low) == 1:
+            return True    # an artist page
+        return low[1] in _SC_LISTS
+    if host.endswith('imgur.com'):
+        return low[:1] == ['user']
+    if host.endswith('twitch.tv'):
+        return not ('videos' in low and len(low) >= 2 and low[-1].isdigit()) and 'clip' not in low and not host.startswith('clips.')
+    if host.endswith('bandcamp.com'):
+        return 'track' not in low
+    return False
 
 
-def playlist_video_urls(url, limit):
-    """Watch URLs for videos on a playlist page, at most `limit`, plus the playlist size if known.
-
-    Uses a flat yt-dlp listing (no file download). Tests should pass a `lookup` instead of calling this.
-    """
-    limit = int(limit)
-    if limit <= 0:
-        return [], 0
-    from yt_dlp import YoutubeDL
-    opts = {
-        'quiet': True,
-        'no_warnings': True,
-        'extract_flat': 'in_playlist',
-        'skip_download': True,
-        'noplaylist': False,
-        'playlist_items': f'1:{limit + 1}',
-        'ignoreerrors': True,
-        'socket_timeout': 20,
-    }
-    with YoutubeDL(opts) as ydl:
-        info = ydl.extract_info(ytdlp_url(url), download=False) or {}
-    info = safe_deepcopy(info)
-    urls, seen = [], set()
-    for entry in info.get('entries') or []:
-        vid = _entry_video_id(entry)
-        if not vid or vid in seen:
-            continue
-        seen.add(vid)
-        urls.append(_watch_url(vid))
-        if len(urls) >= limit + 1:
-            break
-    total = info.get('playlist_count')
-    try:
-        total = int(total) if total is not None else None
-    except (TypeError, ValueError):
-        total = None
-    return urls, total
+# yt-dlp extractors that walk a list of videos. A post with several videos or photos comes back as a
+# playlist too, from a post extractor (Twitter, Instagram, Imgur album, Reddit), so only these are refused.
+COLLECTION_EXTRACTOR_RE = re.compile(
+    r'(Playlist|Tab|Channel|User|Profile|Showcase|Search|Hashtag|Tag$|Music|Sound$|Collection|Board|Feed|'
+    r'Subreddit|Likes|Favou?rites|Series|Season|Category|Stories|Set$|Sets$)', re.I)
+COLLECTION_EXTRACTORS = {'vimeoalbum', 'bandcampalbum', 'soundcloudset', 'soundclouduser', 'soundcloudplaylist'}
 
 
-def _cap_notice(included, limit, from_playlist=True):
-    if from_playlist:
-        return (
-            f'Only the first {included} videos from the playlist were included. '
-            f'This job stops at {limit} videos, the same as the link limit.'
-        )
-    return (
-        f'Only the first {limit} videos were included. '
-        f'This job stops at {limit} videos, the same as the link limit.'
-    )
+def is_collection_info(info):
+    """True when a yt-dlp lookup (process=False) is a list of videos from a collection extractor."""
+    if not isinstance(info, dict) or info.get('_type') not in ('playlist', 'url', 'url_transparent'):
+        return False
+    if info.get('_type') != 'playlist':
+        return False
+    key = str(info.get('extractor_key') or info.get('ie_key') or info.get('extractor') or '')
+    if key.lower().replace(':', '') in COLLECTION_EXTRACTORS:
+        return True
+    return bool(COLLECTION_EXTRACTOR_RE.search(key))
 
 
 def expand_job_links(text, limit, lookup=None):
-    """Pasted links with YouTube playlist pages expanded into watch URLs, capped at `limit`.
-
-    Raises TooManyLinks when the visitor pasted more than `limit` links (same rule as before).
-    `lookup(url, room)` may replace playlist_video_urls in tests. Returns (links, notice).
-    """
-    lookup = lookup or playlist_video_urls
+    """Pasted links, capped at `limit`. Collections are no longer expanded: each becomes one row that is
+    refused with COLLECTION_MESSAGE. Raises TooManyLinks above the cap. Returns (links, notice)."""
     pasted = links_in(text, limit=limit + 1)
     if not pasted:
         return [], ''
     if len(pasted) > limit:
         raise TooManyLinks('too many links')
-    out, notes = [], []
-    leftover = False
-    for url in pasted:
-        if len(out) >= limit:
-            leftover = True
-            break
-        if not is_youtube_playlist_page(url):
-            out.append(url)
-            continue
-        room = limit - len(out)
-        try:
-            videos, total = lookup(url, room)
-        except Exception as e:
-            print('playlist expand failed:', type(e).__name__, flush=True)
-            videos, total = [], None
-        videos = list(videos or [])
-        if not videos:
-            out.append(url)
-            continue
-        used = videos[:room]
-        out.extend(used)
-        more = len(videos) > room
-        if not more and total is not None:
-            try:
-                more = int(total) > len(used)
-            except (TypeError, ValueError):
-                more = False
-        if more:
-            notes.append(_cap_notice(len(used), limit, from_playlist=True))
-    if leftover:
-        notes.append(_cap_notice(limit, limit, from_playlist=False))
-    # Keep the first distinct message so two truncated playlists do not repeat it.
-    notice = ' '.join(dict.fromkeys(notes))
-    return out, notice
+    return pasted, ''
 
 
 TIKTOK_SHORT_HOSTS = ('vm.tiktok.com', 'vt.tiktok.com')
@@ -561,8 +573,34 @@ def _tool(name):
     return shutil.which(name)
 
 
-YOUTUBE_CLIENTS = [c.strip() for c in os.environ.get('YOUTUBE_CLIENTS', 'web_embedded').split(',') if c.strip()]
-YOUTUBE_FALLBACK_CLIENTS = [c.strip() for c in os.environ.get('YOUTUBE_FALLBACK_CLIENTS', 'mweb,tv,ios').split(',') if c.strip()]
+# yt-dlp's own default client set (kept current by yt-dlp, with PO tokens from the bgutil plugin), then a
+# second set for a video those refuse for a reason other than a bot check. No account cookies.
+YOUTUBE_CLIENTS = [c.strip() for c in os.environ.get('YOUTUBE_CLIENTS', 'default').split(',') if c.strip()]
+YOUTUBE_FALLBACK_CLIENTS = [c.strip() for c in os.environ.get('YOUTUBE_FALLBACK_CLIENTS', 'tv_simply,mweb,web_safari').split(',') if c.strip()]
+
+# Long videos: up to FULL_QUALITY_SECONDS a video keeps the asked quality (720p on the website). Longer ones,
+# up to the hard length limit (60 minutes on the website), are saved at LONG_VIDEO_HEIGHT to keep them small.
+FULL_QUALITY_SECONDS = int(os.environ.get('FULL_QUALITY_SECONDS', '600') or 600)
+LONG_VIDEO_HEIGHT = int(os.environ.get('LONG_VIDEO_HEIGHT', '360') or 360)
+LONG_VIDEO_NOTE = f'Long video: saved at {LONG_VIDEO_HEIGHT}p to keep the file small.'
+
+
+def long_video_quality(quality, duration):
+    """-> (quality to use, reduced). Audio is never changed. A video over FULL_QUALITY_SECONDS goes to LONG_VIDEO_HEIGHT."""
+    try:
+        duration = float(duration or 0)
+    except (TypeError, ValueError):
+        duration = 0
+    quality = str(quality or 'best')
+    if quality == 'audio' or not FULL_QUALITY_SECONDS or duration <= FULL_QUALITY_SECONDS:
+        return quality, False
+    try:
+        asked = int(quality)
+    except (TypeError, ValueError):
+        asked = 10 ** 6   # 'best'
+    if asked <= LONG_VIDEO_HEIGHT:
+        return quality, False
+    return str(LONG_VIDEO_HEIGHT), True
 
 
 def capped_format(height, missing_ok=False):
@@ -724,13 +762,19 @@ def _options(quality, folder, item, done_files, log, overrides=None):
     if extractor_args:
         opts['extractor_args'] = extractor_args
     if quality == 'audio':
-        opts['format'] = 'ba/b'
+        # YouTube always has an audio-only stream: never fetch the whole video just to keep its sound.
+        opts['format'] = 'ba[ext=m4a]/ba' if platform == 'youtube' else 'ba/b'
         opts['postprocessors'] = [{'key': 'FFmpegExtractAudio', 'preferredcodec': 'mp3', 'preferredquality': '192'}]
     else:
         opts['merge_output_format'] = 'mp4'
         opts['postprocessors'] = [{'key': 'FFmpegVideoRemuxer', 'preferedformat': 'mp4'}]
         height = {'1080': 1080, '720': 720, '480': 480, '360': 360}.get(quality)
-        if platform == 'youtube' and height:
+        if height and height <= LONG_VIDEO_HEIGHT and item.get('reduced') and platform not in ('tiktok', 'facebook', 'instagram'):
+            # A long video at the small size: the lightest file at that height. TikTok keeps its own selector
+            # (never the watermarked copy); Facebook and Instagram keep theirs.
+            opts['format'] = capped_format(height, missing_ok=platform != 'youtube')
+            opts['format_sort'] = [f'res:{height}', 'vcodec:h264', '+size', 'ext:mp4:m4a']
+        elif platform == 'youtube' and height:
             # The cap is on the short side, so a vertical Short gets 720x1280 like a landscape video gets 1280x720.
             # Highest resolution under the cap first; h264 and a plain https file only break ties at that size.
             opts['format'] = capped_format(height)

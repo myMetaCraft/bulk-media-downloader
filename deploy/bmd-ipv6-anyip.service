@@ -1,0 +1,13 @@
+[Unit]
+Description=Bulk Media Downloader: use any address of the server's IPv6 /64 (YouTube source rotation)
+After=network-online.target
+Wants=network-online.target
+Before=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh /opt/bmd/deploy/ipv6-anyip.sh
+
+[Install]
+WantedBy=multi-user.target

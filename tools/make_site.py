@@ -560,6 +560,7 @@ TOOL_JS = r"""<script>
       what.append(el('div', 't', itemTitle(i)));
       if (st === 'downloading' || st === 'extracting') { var bar = el('div', 'bar'), fill = el('i'); fill.style.width = Math.max(4, i.percent || 8) + '%'; bar.append(fill); what.append(bar); }
       if (i.error) what.append(el('div', 'e', i.error));
+      if (i.note) what.append(el('div', 'small', i.note));
       if (i.links && i.links.length) {
         var files = el('div', 'files');
         i.links.forEach(function (link) {
@@ -749,7 +750,7 @@ LIMITS_TABLE = """
     <tr><th scope="row">Links per hour</th><td>About 120 from one address</td></tr>
     <tr><th scope="row">Size of one batch</th><td>About 1 GB</td></tr>
     <tr><th scope="row">Video quality</th><td>720p (720×1280 for a vertical Short; the cap is the shorter side)</td></tr>
-    <tr><th scope="row">Video length</th><td>About 10 minutes</td></tr>
+    <tr><th scope="row">Video length</th><td>Up to 60 minutes (360p over 10 minutes)</td></tr>
     <tr><th scope="row">Ads</th><td>Currently off</td></tr>
     <tr><th scope="row">Private posts, Stories, Highlights</th><td>Not supported (the site does not log in)</td></tr>
   </tbody>
@@ -1014,7 +1015,7 @@ def render(slug, p):
                       'browserRequirements': 'Requires JavaScript. Works in a phone or computer browser.',
                       'offers': [
                           {'@type': 'Offer', 'name': 'Free', 'price': '0', 'priceCurrency': 'USD',
-                           'description': 'Up to 33 links at once, video up to 720p, about 10 minutes.'},
+                           'description': 'Up to 33 links at once, video up to 720p (360p over 10 minutes), up to 60 minutes.'},
                       ],
                       'description': 'Paste public links and download the videos and photos as one ZIP.'})
     steps = p.get('howto') or ([
@@ -1180,7 +1181,7 @@ page('/', 'Bulk Video Downloader: Download Multiple Videos at Once',
   <p class="lead">Download multiple videos at once. Add up to 33 public links, or paste a list into one field, and save one ZIP on your device. No account and no extension.</p>
   {TOOL}
 </section>
-<p class="small">On this page: video up to 720p and about 10 minutes. Photos are saved as pictures. See the <a href="/limits/">limits</a>.</p>
+<p class="small">On this page: video up to 720p (360p over 10 minutes) and up to 60 minutes. Photos are saved as pictures. See the <a href="/limits/">limits</a>.</p>
 
 <h2>How to download multiple videos at once</h2>
 <ol class="steps">
@@ -1198,7 +1199,7 @@ page('/', 'Bulk Video Downloader: Download Multiple Videos at Once',
 <h2>On a phone and on a computer</h2>
 <p>The page works in Chrome, Firefox, Safari, and Edge, on a phone, a tablet, or a computer. You do not install anything. On a computer the ZIP usually lands in Downloads. On an iPhone it opens through Files. Android saves it to the browser's Downloads folder.</p>
 <h2>What this page will not do</h2>
-<p>It does not log in, so private posts, members-only videos, and anything behind a password are skipped. It does not download Stories. Video on this page stops at 720p and about 10 minutes, and a batch stops at 33 links, with about 120 links per hour from one address. A site that blocks a data-center address shows the reason on that row. The other rows continue.</p>
+<p>It does not log in, so private posts, members-only videos, and anything behind a password are skipped. It does not download Stories. Video on this page stops at 720p (360p over 10 minutes) and up to 60 minutes, and a batch stops at 33 links, with about 120 links per hour from one address. A site that blocks a data-center address shows the reason on that row. The other rows continue.</p>
 <p>Download only what you made or have the right to save. See the <a href="/terms/">terms</a>.</p>
 </div>
 <h2 id="platforms">Supported platforms</h2>
@@ -1224,7 +1225,7 @@ __HOWTO_LINKS__
     ('Add each link', 'Press Add link for each address. Pasting several links into one field splits them into rows, up to 33.'),
     ('Download one ZIP', 'Choose Auto, MP4, or MP3. Your browser saves the ZIP.'),
 ], faq=[
-    ('Is this bulk video downloader free?', 'Yes. The page needs no account. A batch is up to 33 links, about 120 links per hour from one address. Video is up to 720p and about 10 minutes. Photos are saved as pictures.'),
+    ('Is this bulk video downloader free?', 'Yes. The page needs no account. A batch is up to 33 links, about 120 links per hour from one address. Video is up to 720p (360p over 10 minutes) and up to 60 minutes. Photos are saved as pictures.'),
     ('How do I download multiple videos at once?', 'Copy a link into the first field. Press Add link for the next one, or paste several links into one field and they split into rows. Then press Download. You get one ZIP of the files that worked, plus a short report of the ones that failed.'),
     ('Do I need an extension?', 'No. The box on this page is the downloader. It works in a phone or computer browser.'),
     ('Where is the ZIP saved?', 'Your browser saves it, usually in Downloads. On an iPhone it opens through Files.'),
@@ -1242,7 +1243,7 @@ def platform_page(slug, crumb, title, desc, h1, lead, copy_steps, details_html, 
 <p class="lead">{lead}</p>
 {TOOL}
 {LIMITS_TABLE}
-<p class="small" style="margin-top:12px">On this website, up to 33 links. Video is up to 720p and about 10 minutes. Auto also saves photos where the site has them.</p>
+<p class="small" style="margin-top:12px">On this website, up to 33 links. Video is up to 720p (360p over 10 minutes) and up to 60 minutes. Auto also saves photos where the site has them.</p>
 <h2>How to download {crumb} in bulk</h2>
 <ol class="steps">
   <li><h3>Copy the links</h3>{copy_steps}</li>
@@ -1323,20 +1324,20 @@ platform_page('/youtube-shorts-downloader/', 'YouTube Shorts',
 
 platform_page('/youtube-video-downloader/', 'YouTube to MP4',
               'YouTube to MP4: Save a List of Videos',
-              'YouTube to MP4 for many links at once. The server joins picture and sound into one MP4, up to 720p and about 10 minutes, then you download one ZIP.',
+              'YouTube to MP4 for many links at once. Picture and sound joined into one MP4, 720p (360p over 10 min), videos up to 60 min, saved in one ZIP.',
               'YouTube to MP4',
               'Paste a list of YouTube links and save each public video as one MP4, or as MP3. The main guide is the <a href="/youtube-downloader/">YouTube video downloader</a>.',
               'In YouTube, tap Share under a video, then Copy link. Links like youtu.be/… and youtube.com/watch?v=… both work.',
               """<h2>What you get</h2>
-<p>YouTube keeps the picture and the sound apart; the server joins them into one MP4. On the website the tallest picture is 720p. Videos longer than about 10 minutes are refused here.</p>
-<p>A youtube.com/playlist?list=… page downloads the videos in that list, each as its own row, up to 33 in one job. If the playlist is longer, only the first 33 are included and the page tells you. A link to one video inside a playlist (watch?v=…&list=…) still saves that video only. A channel page or a YouTube Mix does not download every video.</p>
+<p>YouTube keeps the picture and the sound apart; the server joins them into one MP4. On the website the tallest picture is 720p. A video from 10 to 60 minutes is saved at 360p to keep the file small, and its row says so. Videos longer than 60 minutes are refused here.</p>
+<p>A link to a video inside a playlist downloads only that video.</p>
 <h2>Good to know</h2>
 <ul><li>Age-restricted and members-only videos need a login and cannot be downloaded.</li>
 <li>This page saves up to 720p. It does not offer 4K.</li>
 <li>For Shorts, see the <a href="/youtube-shorts-downloader/">YouTube Shorts downloader</a>.</li></ul>""",
               [('Can I download YouTube videos in 4K?', 'Not on this website. Video stops at 720p.'),
                ('Can I download YouTube as MP3?', 'Yes. Choose Audio (MP3) as the format.'),
-               ('Does a playlist link download the whole playlist?', 'Yes, if you paste a playlist page (youtube.com/playlist?list=…). Each video becomes its own row, up to 33 in one job — the same cap as pasted links. If the playlist is longer, only the first 33 are included and the page tells you. A link to one video inside a playlist (watch?v=…&list=…) still saves that video only. A channel page or a YouTube Mix does not download every video.')])
+               ('Does a playlist link download the whole playlist?', 'No. A link to one video in a playlist downloads that video only. A playlist page (youtube.com/playlist?list=…), a channel, or a Mix is not downloaded: that row says collections are not supported, so paste each video link separately.')])
 
 # ------------------------------------------------------------------ keyword landings
 def landing(slug, crumb, title, description, h1, lead, body_html, faq, howto):
@@ -1369,7 +1370,7 @@ landing('/instagram-downloader/', 'Instagram video downloader',
 <h2>Instagram videos, photos, Reels, and carousels</h2>
 <p>If you were looking for an Insta downloader or an IG download, this is that page for public posts. Paste the Reel, video, or photo link. Stories are not part of that list.</p>
 <h3>Video downloader</h3>
-<p>A public video post is saved as MP4. Instagram often stores picture and sound separately. When that happens the server joins them into one file before the ZIP is built. Videos longer than about 10 minutes are refused on this page. Choose Audio (MP3) if you only want the sound of a video or a Reel.</p>
+<p>A public video post is saved as MP4. Instagram often stores picture and sound separately. When that happens the server joins them into one file before the ZIP is built. Videos longer than 60 minutes are refused on this page. Choose Audio (MP3) if you only want the sound of a video or a Reel.</p>
 <h3>Download Instagram photos</h3>
 <p>A public photo post is saved as a picture in the size Instagram offers to someone who is not logged in. Keep Auto selected. Choosing MP3 skips photos, because an MP3 job is only the soundtrack. The <a href="/instagram-photo-downloader/">Instagram photo downloader</a> is the same box with notes for still posts.</p>
 <h3>Reels downloader</h3>
@@ -1382,7 +1383,7 @@ landing('/instagram-downloader/', 'Instagram video downloader',
 <h2>On your phone and on a computer</h2>
 <p>Use Chrome, Firefox, Safari, or Edge. Nothing to install, and no account on this site. On Android the ZIP goes to the browser Downloads folder. On iPhone, save it into Files, then move the pictures or videos into Photos if you want them in the camera roll. On a computer, open the ZIP and the files are ordinary MP4 and image files you can drop into a folder.</p>
 <h2>What this Instagram downloader does not do</h2>
-<p>Stories are not supported. Private accounts are not supported. A post that only appears after you log in cannot be saved, because this site does not log in. There is no separate IGTV product. A long public video is just a video, with the same 720p and 10-minute limits. The page does not promise the original upload when Instagram only shows a smaller file to logged-out visitors.</p>""",
+<p>Stories are not supported. Private accounts are not supported. A post that only appears after you log in cannot be saved, because this site does not log in. There is no separate IGTV product. A long public video is just a video, with the same 720p and 60-minute limits. The page does not promise the original upload when Instagram only shows a smaller file to logged-out visitors.</p>""",
         [('How do I download an Instagram video?', 'Copy the link of a public Reel or video post, paste it here, and press Download. You get an MP4 inside one ZIP. It runs in the browser.'),
          ('What can I download from Instagram?', 'Public Reels and video posts as MP4, public photos as pictures, and every slide of a public carousel. Audio (MP3) keeps only the sound of a video or Reel.'),
          ('Do I need to log in or create an account?', 'No. Only posts that open without an Instagram login can be saved. This page never asks for your password.'),
@@ -1400,20 +1401,20 @@ landing('/instagram-downloader/', 'Instagram video downloader',
 
 landing('/youtube-downloader/', 'YouTube downloader',
         'YouTube Video Downloader - Download YouTube Videos as MP4',
-        'YouTube downloader for many links at once. Save MP4 up to 720p, or MP3, in one ZIP. No extension. About 10 minutes per video on this page.',
+        'YouTube downloader for many links at once. MP4 up to 720p (360p over 10 min) or MP3, in one ZIP. No extension. Videos up to 60 minutes.',
         'YouTube Video Downloader',
         'Download YouTube videos as MP4 or MP3. Paste up to 33 links, including Shorts, and save one ZIP.',
         """<h2>How to download YouTube videos</h2>
 <h3>Copy the video URL</h3>
 <p>Open the video on YouTube. Tap Share, then Copy link. A youtu.be short link and a youtube.com/watch link are the same kind of link here. For a Short, copy the youtube.com/shorts link the same way. Copy every video you want before you paste.</p>
 <h3>Paste the list</h3>
-<p>Press Add link for each video, or paste several links into one field and they split into rows. The counter stops at 33. A youtube.com/playlist?list=… page downloads the videos in that list, each as its own row, up to 33. If the playlist is longer, only the first 33 are included and the page tells you. A watch?v=…&list=… link still saves that video only.</p>
+<p>Press Add link for each video, or paste several links into one field and they split into rows. The counter stops at 33. A link that points at one video inside a playlist saves that video only. It does not walk the rest of the playlist.</p>
 <h3>Choose MP4 or MP3 and download</h3>
 <p>Leave Auto selected, or choose Video (MP4) or Audio (MP3). Press Download. When the rows finish, save one ZIP. You do not install a browser add-on.</p>
 <h2>YouTube to MP4</h2>
-<p>YouTube often keeps the picture and the sound as two streams. This downloader joins them into one MP4 so the file plays in a normal player. On this page the picture stops at 720p. You can also pick 480p or 360p in the quality menu if you want a smaller file. Videos longer than about 10 minutes are refused here. A page that talks only about the joined MP4 file is the <a href="/youtube-video-downloader/">YouTube to MP4</a> note. The box is the same.</p>
+<p>YouTube often keeps the picture and the sound as two streams. This downloader joins them into one MP4 so the file plays in a normal player. On this page the picture stops at 720p. You can also pick 480p or 360p in the quality menu if you want a smaller file. A video from 10 to 60 minutes is saved at 360p, and longer videos are refused here. A page that talks only about the joined MP4 file is the <a href="/youtube-video-downloader/">YouTube to MP4</a> note. The box is the same.</p>
 <h2>YouTube to MP3</h2>
-<p>Choose Audio (MP3) when you want the soundtrack and not the picture. The server extracts the audio and the ZIP contains MP3 files. This is still limited to videos of about 10 minutes on this page. It is not a music store, and it does not write artist tags beyond what the extractor already knows.</p>
+<p>Choose Audio (MP3) when you want the soundtrack and not the picture. The server extracts the audio and the ZIP contains MP3 files. MP3 works for videos up to 60 minutes on this page; the audio is not reduced for long videos. It is not a music store, and it does not write artist tags beyond what the extractor already knows.</p>
 <h2>YouTube Shorts</h2>
 <p>Shorts stay vertical. Paste them in the same list as ordinary videos. The <a href="/youtube-shorts-downloader/">YouTube Shorts downloader</a> is the same tool with notes for short vertical videos. Age-restricted Shorts need a login and are skipped.</p>
 <h2>Many YouTube videos, one ZIP</h2>
@@ -1421,13 +1422,13 @@ landing('/youtube-downloader/', 'YouTube downloader',
 <h2>On a phone and on a computer</h2>
 <p>The page works in a phone browser and on a computer. No helper extension. The ZIP is a normal download: Downloads on a computer or Android, Files on an iPhone. After you unzip, each video is an MP4 you can play offline, within the limits above.</p>
 <h2>Which YouTube links work</h2>
-<p>Paste youtube.com/watch links, youtu.be links, and youtube.com/shorts links that point at one public video. A youtube.com/playlist?list=… page downloads the videos in that list, each as its own row, up to 33 in one job. If the playlist is longer, only the first 33 are included and the page tells you. A channel page or a YouTube Mix does not download every video. A watch?v=…&list=… link still saves that one video. A live stream that is still broadcasting is not a finished file here. Use the video after it is a normal upload, and only if it is within the 10-minute limit.</p>
+<p>Paste youtube.com/watch links, youtu.be links, and youtube.com/shorts links that point at one public video. A channel page, a playlist page, or a YouTube Mix does not download every video on that page. Copy each video on its own. A live stream that is still broadcasting is not a finished file here. Use the video after it is a normal upload, and only if it is within the 60-minute limit.</p>
 <h2>What this page does not do</h2>
-<p>It does not offer 4K, 2K, or 1080p. The cap is 720p. It does not download subtitles or a transcript. A playlist page downloads up to 33 videos in one job; a longer playlist is cut off at that cap and the page tells you. A watch?v=…&list=… link still saves that one video. It does not bypass an age gate. If YouTube blocks the server, a proxy can be configured by the operator later. It is not turned on unless they set it, and this page does not pretend every video will succeed.</p>""",
+<p>It does not offer 4K, 2K, or 1080p. The cap is 720p. It does not download subtitles or a transcript. It does not download a whole playlist from a playlist link. It does not bypass an age gate. If YouTube blocks the server, a proxy can be configured by the operator later. It is not turned on unless they set it, and this page does not pretend every video will succeed.</p>""",
         [('How do I download YouTube videos?', 'Copy the video link, paste up to 33 links in the box, choose MP4 or MP3, and download one ZIP.'),
          ('Can I download YouTube as MP4?', 'Yes. Auto or Video (MP4) saves an MP4 up to 720p. Picture and sound are joined when YouTube splits them.'),
-         ('Can I download YouTube as MP3?', 'Yes. Choose Audio (MP3). This page still refuses videos longer than about 10 minutes.'),
-         ('Does a playlist download every video?', 'Yes, if you paste a playlist page (youtube.com/playlist?list=…). Each video becomes its own row, up to 33 in one job — the same cap as pasted links. If the playlist is longer, only the first 33 are included and the page tells you. A link to one video inside a playlist (watch?v=…&list=…) still saves that video only. A channel page or a YouTube Mix does not download every video.'),
+         ('Can I download YouTube as MP3?', 'Yes. Choose Audio (MP3). MP3 works for videos up to 60 minutes. Longer videos are refused.'),
+         ('Does a playlist download every video?', 'No. A link to one video inside a playlist saves that video only. A playlist page (youtube.com/playlist?list=…), a channel, or a Mix is not downloaded: that row says collections are not supported, so paste each video link separately.'),
          ('Can I download YouTube in 4K?', 'No. This website stops at 720p.'),
          ('Do Shorts work?', 'Yes. Paste the Shorts link. The file stays vertical, up to 720p.'),
          ('Why did YouTube block a video?', 'YouTube sometimes asks a server to prove it is not a bot. That row fails and the rest of the list continues. Age-restricted and private videos are skipped because this site does not log in.'),
@@ -1435,7 +1436,7 @@ landing('/youtube-downloader/', 'YouTube downloader',
          ('Where is the file saved?', 'Your browser saves one ZIP, usually in Downloads.'),
          ('Is it free?', 'Yes. Up to 33 links at once and about 120 links per hour from one address. No account.')],
         [('Copy the YouTube link', 'Use Share, then Copy link. youtu.be and youtube.com/watch links both work.'),
-         ('Add each link', 'Press Add link, or paste a list into one field. A playlist page (youtube.com/playlist?list=…) downloads the videos in that list, up to 33. A video link with &list= still saves that video only.'),
+         ('Add each link', 'Press Add link, or paste a list into one field. A playlist link saves only the video in that URL.'),
          ('Save MP4 or MP3', 'Pick the format and download one ZIP.')])
 
 landing('/tiktok-downloader/', 'TikTok downloader',
@@ -1451,9 +1452,9 @@ landing('/tiktok-downloader/', 'TikTok downloader',
 <h3>Save one ZIP</h3>
 <p>Leave Auto selected, or choose Video (MP4) or Audio (MP3), then press Download. Your browser saves one ZIP, usually in Downloads. On an iPhone it opens through Files. A link that fails is listed in failures.txt. The other links still finish.</p>
 <h2>TikTok to MP4</h2>
-<p>Choose Video (MP4), or leave Auto on a video link. The result is one MP4 with the picture and the sound together, so it plays in a normal player. The quality menu on this page stops at 720p. You can pick 480p or 360p when you want a smaller file. A video longer than about 10 minutes is refused. An HD TikTok download on this page means 720p. 1080p and 4K are not offered.</p>
+<p>Choose Video (MP4), or leave Auto on a video link. The result is one MP4 with the picture and the sound together, so it plays in a normal player. The quality menu on this page stops at 720p. You can pick 480p or 360p when you want a smaller file. A video longer than 60 minutes is refused. An HD TikTok download on this page means 720p. 1080p and 4K are not offered.</p>
 <h2>TikTok to MP3</h2>
-<p>Choose Audio (MP3) when you want the sound and not the picture. The server saves the soundtrack at 192 kbps. The same limit of about 10 minutes applies. Photo slideshows have no useful soundtrack in this mode and are skipped. The <a href="/tiktok-to-mp3/">TikTok to MP3</a> page is the same box, with notes for a sound-only batch.</p>
+<p>Choose Audio (MP3) when you want the sound and not the picture. The server saves the soundtrack at 192 kbps. MP3 works for videos up to 60 minutes. Photo slideshows have no useful soundtrack in this mode and are skipped. The <a href="/tiktok-to-mp3/">TikTok to MP3</a> page is the same box, with notes for a sound-only batch.</p>
 <h2>TikTok photo downloader</h2>
 <p>Some public TikTok posts are a sequence of photos, not a video. Auto mode saves each picture as its own file, in the order of the slideshow, when TikTok shows the post without a login. The slides are not turned into a video. Choosing MP3 skips those pictures, so leave Auto on if the list mixes videos and photo posts. The <a href="/tiktok-photo-downloader/">TikTok photo downloader</a> is the same tool, with notes for slideshows.</p>
 <h2>Save TikTok, many links at once</h2>
@@ -1466,7 +1467,7 @@ landing('/tiktok-downloader/', 'TikTok downloader',
 <h2>What this TikTok downloader does not do</h2>
 <p>It does not download private accounts. It does not download Stories. It does not log in. It does not offer a picture taller than 720p. It does not remove logos or text the creator added to the video. It does not crawl a profile: you paste each video you want.</p>""",
         [('How do I download a TikTok video?', 'Copy the link of a public video, paste it here, and press Download. You get an MP4 inside one ZIP. It runs in the browser.'),
-         ('Can I save a TikTok as MP4?', 'Yes. Auto or Video (MP4) saves one MP4, up to 720p and about 10 minutes on this page.'),
+         ('Can I save a TikTok as MP4?', 'Yes. Auto or Video (MP4) saves one MP4, up to 720p (360p over 10 minutes) and up to 60 minutes on this page.'),
          ('Can I convert TikTok to MP3?', 'Yes. Choose Audio (MP3). The sound is saved at 192 kbps. Photo slideshows are skipped in that mode.'),
          ('Is this a TikTok video downloader HD?', 'The quality menu stops at 720p. You can also pick 480p or 360p. 1080p and 4K are not offered here.'),
          ('How do I download a TikTok photo slideshow?', 'Leave Auto selected. Each public slide is saved as its own picture. The TikTok photo downloader is the same box.'),
@@ -1495,8 +1496,8 @@ landing('/tiktok-downloader-no-watermark/', 'TikTok no watermark',
 <h3>Save one ZIP</h3>
 <p>Leave Auto selected, or choose Video (MP4), then press Download. Each public video that succeeds becomes one MP4 in a single ZIP. Choose Audio (MP3) first if you only want the sound. Your browser saves the ZIP, usually in Downloads. On an iPhone it opens through Files. Keep the tab open until the file arrives.</p>
 <h2>MP4, MP3, and photo slideshows</h2>
-<p>Video (MP4) keeps the picture and the sound in one file. The quality menu on this page stops at 720p, and you can pick 480p or 360p for a smaller file. A video longer than about 10 minutes is refused. 720p is the cap on this page, even when TikTok has a taller file. A shorter video makes a smaller MP4, which matters on a phone with little free space.</p>
-<p>Audio (MP3) keeps the soundtrack at 192 kbps and drops the picture. There is no logo in that file, because there is no picture. The <a href="/tiktok-to-mp3/">TikTok to MP3</a> page is the same box, with notes for sound-only batches. The 10-minute limit still applies.</p>
+<p>Video (MP4) keeps the picture and the sound in one file. The quality menu on this page stops at 720p, and you can pick 480p or 360p for a smaller file. A video longer than 60 minutes is refused. 720p is the cap on this page, even when TikTok has a taller file. A shorter video makes a smaller MP4, which matters on a phone with little free space.</p>
+<p>Audio (MP3) keeps the soundtrack at 192 kbps and drops the picture. There is no logo in that file, because there is no picture. The <a href="/tiktok-to-mp3/">TikTok to MP3</a> page is the same box, with notes for sound-only batches. The 60-minute limit still applies.</p>
 <p>A photo slideshow is not a video. Auto mode saves each picture as its own file, in order, when TikTok shows the post without a login. Those slides are not sent through a watermark tool. Choosing MP3 skips them. The <a href="/tiktok-photo-downloader/">TikTok photo downloader</a> covers slideshows.</p>
 <h2>Many links, one ZIP</h2>
 <p>A one-link saver makes you repeat the paste for every video. Here the list is one job: up to 33 addresses, about 120 links per hour from one address, and about 1 GB for the batch. A deleted video, a private video, or a video TikTok refuses is marked on its row. The other links continue, and failures.txt inside the ZIP lists what did not save. You do not install an extension.</p>
@@ -1535,7 +1536,7 @@ landing('/facebook-downloader/', 'Facebook downloader',
 <h2>Facebook to MP4</h2>
 <p>A public video becomes one MP4. When Facebook splits picture and sound, the server joins them into one file before the ZIP is built, so the file plays in a normal player. Choose Audio (MP3) first if you only want the sound, saved at 192 kbps. The <a href="/facebook-to-mp3/">Facebook to MP3</a> page is the same box, with notes for a sound-only batch. A public photo post stays pictures when you leave Auto selected. The <a href="/facebook-photo-downloader/">Facebook photo downloader</a> covers still posts. Choosing MP3 skips those pictures.</p>
 <h2>HD, and the 720p cap</h2>
-<p>People look for a Facebook video downloader HD. This page saves one file per video: the HD copy when Facebook offers a public HD file, otherwise the SD copy. It does not save both. The quality menu goes up to 720p, and you can pick 480p or 360p for a smaller file. A video longer than about 10 minutes is refused. That is the same cap as the rest of this site. There is no 1080p or 4K choice.</p>
+<p>People look for a Facebook video downloader HD. This page saves one file per video: the HD copy when Facebook offers a public HD file, otherwise the SD copy. It does not save both. The quality menu goes up to 720p, and you can pick 480p or 360p for a smaller file. A video longer than 60 minutes is refused. That is the same cap as the rest of this site. There is no 1080p or 4K choice.</p>
 <h2>Facebook Reels</h2>
 <p>A public Reel is a video too. facebook.com/reel/… and fb.watch links that point at a public Reel work in this box. The <a href="/facebook-reels-downloader/">Facebook Reels downloader</a> uses the same tool, with notes for Reel links. You still paste each Reel you want. A profile is not a list of every Reel on that profile.</p>
 <h2>An FB downloader for a list</h2>
@@ -1575,7 +1576,7 @@ landing('/facebook-reels-downloader/', 'Facebook Reels downloader',
 <p>Leave Auto selected, or choose Video (MP4), then press Download. Each public Reel becomes one MP4. Choose Audio (MP3) first if you only want the sound, saved at 192 kbps. When the rows finish, your browser saves one ZIP, usually in Downloads. On an iPhone it opens through Files.</p>
 <h2>Public Reels, as MP4</h2>
 <p>A Facebook Reel is a short public video. This downloader asks Facebook for that video and keeps one file: the HD copy when Facebook offers a public HD file, otherwise the SD copy. It does not save both. When Facebook splits picture and sound, the server joins them into one MP4 before the ZIP is built.</p>
-<p>The quality menu on this page goes up to 720p, and you can pick 480p or 360p for a smaller file. A Reel longer than about 10 minutes is refused. That is the same cap as the rest of this site, not a promise of the original upload.</p>
+<p>The quality menu on this page goes up to 720p, and you can pick 480p or 360p for a smaller file. A Reel longer than 60 minutes is refused. That is the same cap as the rest of this site, not a promise of the original upload.</p>
 <h2>Convert a Facebook Reel to MP4 or MP3</h2>
 <p>Video (MP4) is the normal result. Audio (MP3) keeps the soundtrack and drops the picture. There is no separate converter to install. Set the format, then press Download. Photo posts have no soundtrack in MP3 mode; use Auto on the <a href="/facebook-photo-downloader/">Facebook photo downloader</a> if the list also has pictures.</p>
 <h2>Many Reels, one ZIP</h2>
@@ -1615,11 +1616,11 @@ landing('/twitter-downloader/', 'Twitter video downloader',
 <h2>Videos and images</h2>
 <p>Video posts are MP4. When X splits picture and sound, the server joins them into one file. Image posts, and pictures attached to a post, are saved as image files. Choose Audio (MP3) only when you want the sound of a video and not the pictures. The <a href="/twitter-photo-downloader/">X photo downloader</a> is the same box with notes for still images. A GIF on a post is saved as a short looping MP4; see the <a href="/twitter-gif-downloader/">Twitter GIF downloader</a>. Protected accounts and posts that only appear when you are logged in cannot be saved.</p>
 <h2>Several posts, one ZIP</h2>
-<p>Paste the posts you actually need, not a whole profile. This page does not crawl an account or a search. It saves the posts whose links you pasted. A failed post is listed in failures.txt, and the others still finish. Videos longer than about 10 minutes are refused on this page.</p>
+<p>Paste the posts you actually need, not a whole profile. This page does not crawl an account or a search. It saves the posts whose links you pasted. A failed post is listed in failures.txt, and the others still finish. Videos longer than 60 minutes are refused on this page.</p>
 <h2>Phone and computer</h2>
 <p>Copy the link in the X app, then paste it in your browser on this page. No extension and no account on this site. The same steps work on a computer from x.com or twitter.com. On Android and a computer the ZIP usually lands in Downloads. On iPhone, open it in Files.</p>
 <h2>What this page does not do</h2>
-<p>It does not log in to X. It does not open protected accounts. It does not download a profile from one link. It does not promise a taller file than the public post already offers. The cap on this page is 720p and about 10 minutes.</p>""",
+<p>It does not log in to X. It does not open protected accounts. It does not download a profile from one link. It does not promise a taller file than the public post already offers. The cap on this page is 720p (360p over 10 minutes) and up to 60 minutes.</p>""",
         [('How do I save videos from Twitter?', 'Copy the link of a public post on X or Twitter, paste up to 33 links, and download one ZIP of MP4 files.'),
          ('Does it work with X and Twitter links?', 'Yes. This X video downloader accepts x.com and twitter.com links to a public post.'),
          ('Is the file MP4?', 'Yes for a public video. Choose Audio (MP3) if you only want the sound. Auto also keeps pictures when the post has them.'),
@@ -1684,7 +1685,7 @@ landing('/soundcloud-downloader/', 'SoundCloud downloader',
 <p>Most SoundCloud converters take one link at a time. Here you paste every track you need and press Download once. A track that fails does not stop the others. The reason appears on that row and in failures.txt inside the ZIP. You can also mix SoundCloud links with YouTube, TikTok, or other public links in the same list; the <a href="/mp3-downloader/">MP3 downloader</a> and the <a href="/youtube-to-mp3/">YouTube to MP3</a> page use the same box.</p>
 <h2>Limits you should know</h2>
 <ul>
-<li>A track longer than about 10 minutes is refused on its row, so a long DJ mix will not convert here.</li>
+<li>A track longer than 60 minutes is refused on its row, so a very long DJ mix will not convert here.</li>
 <li>Private tracks and anything that needs a SoundCloud login cannot be saved, because this site never logs in.</li>
 <li>This page is for track links. Paste one link per track, up to 33 at a time.</li>
 <li>The MP3 is made from the audio SoundCloud serves for the public track. A track that SoundCloud plays only as a short preview for visitors who are not signed in may give only that preview.</li>
@@ -1695,7 +1696,7 @@ landing('/soundcloud-downloader/', 'SoundCloud downloader',
          ('Is it legal to download from SoundCloud?', 'Only for audio you made or have permission to keep, such as your own uploads or tracks that the artist allows to be downloaded or reused. Respect the licence and the artist.'),
          ('Can I download many tracks at once?', 'Yes. Paste up to 33 track links and download one ZIP. About 120 links per hour are allowed from one address.'),
          ('What is the MP3 quality?', '192 kbps. It is made from the audio SoundCloud serves for the track.'),
-         ('Why did a long track fail?', 'Audio longer than about 10 minutes is refused on its row. The other links still finish.'),
+         ('Why did a long track fail?', 'Audio longer than 60 minutes is refused on its row. The other links still finish.'),
          ('Can I download private tracks?', 'No. The site never logs in to SoundCloud, so private tracks and tracks that need a login cannot be saved.'),
          ('Do I need a SoundCloud account or an app?', 'No account and no app. It runs in your browser.'),
          ('Where is the file saved?', 'Your browser saves one ZIP, usually in Downloads. On iPhone, use Files.')],
@@ -1718,7 +1719,7 @@ landing('/pinterest-downloader/', 'Pinterest downloader',
 <h2>Download Pinterest images and photos</h2>
 <p>A picture pin is saved as an image file, the one Pinterest serves for that pin, so it opens in any gallery or editor. A carousel pin is saved as one picture per slide, in order. This page saves the media on the pin, not a screenshot of the Pinterest page, so there is no frame, button, or comment around the picture.</p>
 <h2>Download a Pinterest video</h2>
-<p>A pin with a public video becomes an MP4, up to 720p and about 10 minutes. You do not need the Pinterest app or an extension to save it. If you mostly collect video pins, the <a href="/pinterest-video-downloader/">Pinterest video downloader</a> page has notes for that case; it uses the same box.</p>
+<p>A pin with a public video becomes an MP4, up to 720p (360p over 10 minutes) and up to 60 minutes. You do not need the Pinterest app or an extension to save it. If you mostly collect video pins, the <a href="/pinterest-video-downloader/">Pinterest video downloader</a> page has notes for that case; it uses the same box.</p>
 <h2>A whole list of pins in one go</h2>
 <p>Most Pinterest downloaders take one pin at a time. Here you paste the pins you need, up to 33 links, and press Download once. One pin that fails does not stop the others. This page saves the pins whose links you paste. It does not crawl a board or a profile for you.</p>
 <h2>Phone and computer</h2>
@@ -1774,7 +1775,7 @@ landing('/vimeo-downloader/', 'Vimeo downloader',
 <h3>Paste the list</h3>
 <p>Paste up to 33 links. Choose Video (MP4) or Audio (MP3).</p>
 <h3>Download</h3>
-<p>Each public video is an MP4 up to 720p and about 10 minutes, or an MP3 if you chose audio. The ZIP is saved by your browser.</p>
+<p>Each public video is an MP4 up to 720p (360p over 10 minutes) and up to 60 minutes, or an MP3 if you chose audio. The ZIP is saved by your browser.</p>
 <h2>Public videos only</h2>
 <p>Password-protected videos and videos that require a Vimeo account are skipped. This page saves video, not a still frame from the player. It does not log in.</p>
 <h2>A list, one ZIP</h2>
@@ -1782,7 +1783,7 @@ landing('/vimeo-downloader/', 'Vimeo downloader',
         [('Can I download a private Vimeo video?', 'No. Only videos anyone can play without logging in.'),
          ('Is there an MP3 option?', 'Yes. Choose Audio (MP3).'),
          ('How many at once?', 'Up to 33 links, in one ZIP.'),
-         ('What quality?', 'Up to 720p, and about 10 minutes, on this page.'),
+         ('What quality?', 'Up to 720p (360p over 10 minutes), and up to 60 minutes, on this page.'),
          ('Do I need an extension?', 'No.'),
          ('Where is the file saved?', 'Your browser saves one ZIP.')],
         [('Copy the Vimeo link', 'Use Share, then Copy link.'),
@@ -1800,7 +1801,7 @@ landing('/dailymotion-downloader/', 'Dailymotion downloader',
 <h3>Add each link</h3>
 <p>Press Add link for each video, or paste several links into one field. Choose MP4 or MP3.</p>
 <h3>Download the ZIP</h3>
-<p>When Dailymotion splits picture and sound, they are joined into one MP4. This page stops at 720p and about 10 minutes. Your browser saves one ZIP.</p>
+<p>When Dailymotion splits picture and sound, they are joined into one MP4. This page stops at 720p (360p over 10 minutes) and up to 60 minutes. Your browser saves one ZIP.</p>
 <h2>Public videos</h2>
 <p>Private videos, and videos limited to a country or an age check that needs a login, may fail. The reason is on that row. This page saves the video, not a still image from the player. It does not log in.</p>
 <h2>Several videos at once</h2>
@@ -1920,7 +1921,7 @@ def _howto_pages():
 </ol>
 <div class="prose">
 <p>{esc(extra)}</p>
-<p>On this page a batch is up to 33 links, video is up to 720p, and a video longer than about 10 minutes is refused. About 120 links per hour are allowed from one address, and one batch can be about 1 GB. Ads are currently off.</p>
+<p>On this page a batch is up to 33 links, video is up to 720p, and a video longer than 60 minutes is refused. About 120 links per hour are allowed from one address, and one batch can be about 1 GB. Ads are currently off.</p>
 <p>Download only content you created or have the right to save. The site does not log in, so private posts are skipped.</p>
 <p>More on this site: <a href="{downloader}">{name} downloader</a>, <a href="/">bulk downloader</a>, <a href="/faq/">FAQ</a>, <a href="/limits/">limits</a>.</p>
 </div>"""
@@ -1932,8 +1933,8 @@ def _faq_page():
     faq = [
         ('What does Bulk Media Downloader do?', 'It is a website that downloads a list of public links as one ZIP in your browser. Paste the links, press Download, and save the files that worked.'),
         ('Which sites can I use?', 'YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion, Wikimedia, Imgur, and Flickr. Other public links are accepted when the downloader can read them.'),
-        ('Is it free?', 'Yes. This page allows 33 links at once, video up to 720p, and about 10 minutes per video. Photos are saved as pictures when the site provides them.'),
-        ('Does anything cost money?', 'No. Nothing is sold on this site. Everyone gets the same limits: 33 links at once, about 120 links per hour, about 1 GB per batch, video up to 720p and about 10 minutes.'),
+        ('Is it free?', 'Yes. This page allows 33 links at once, video up to 720p (360p over 10 minutes), and up to 60 minutes per video. Photos are saved as pictures when the site provides them.'),
+        ('Does anything cost money?', 'No. Nothing is sold on this site. Everyone gets the same limits: 33 links at once, about 120 links per hour, about 1 GB per batch, video up to 720p (360p over 10 minutes) and up to 60 minutes.'),
         ('Are there ads?', 'Ads are currently off for every visitor.'),
         ('Do I need to install anything?', 'No. Open the downloader in a phone or computer browser.'),
         ('Can I download private posts?', 'No. The site does not log in. Stories and posts that only appear after a login are skipped.'),
@@ -1975,7 +1976,7 @@ def _llms_text(full=False):
         '## Limits',
         '',
         '- Up to 33 links at once, about 120 links per hour from one address, about 1 GB per batch.',
-        '- Video up to 720p, about 10 minutes per video. Photos are saved as pictures when the site provides them.',
+        '- Video up to 720p (360p over 10 minutes), up to 60 minutes per video. Photos are saved as pictures when the site provides them.',
         '- Nothing is sold and there is no account. Ads are currently off for every visitor.',
         '',
         '## Platforms the downloader recognizes',

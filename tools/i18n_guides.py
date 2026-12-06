@@ -37,7 +37,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'Highlights no están admitidos. Use un enlace público que se abra en '
                                             'una ventana privada del navegador, sin cuenta.'],
                                            ['Duración, calidad y límite por hora',
-                                            'En esta página se rechaza un vídeo de más de unos 10 minutos, y la calidad llega hasta 720p (720×1280 en un Short vertical). Un lote se detiene en 33 enlaces. Desde una misma dirección puede iniciar unos 120 enlaces por hora.'],
+                                            'En esta página se rechaza un vídeo de más de unos 60 minutos, y la calidad llega hasta 720p (720×1280 en un Short vertical). Un lote se detiene en 33 enlaces. Desde una misma dirección puede iniciar unos 120 enlaces por hora.'],
                                            ['«El sitio está limitando las descargas ahora mismo»',
                                             'Instagram, y a veces otras redes, ralentizan o bloquean direcciones '
                                             'de centros de datos. Espere unos minutos y reintente solo las filas '
@@ -70,7 +70,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                        'Sin iniciar sesión en Dailymotion, el archivo público suele ser de 288p. '),
                                       ]},
         '/limits/': {'title': 'Límites de descarga de este sitio',
-                     'desc': 'Límites reales: 33 enlaces a la vez, 720p, unos 10 minutos por vídeo y unos 120 enlaces por hora.',
+                     'desc': 'Límites reales: 33 enlaces a la vez, 720p, unos 60 minutos por vídeo y unos 120 enlaces por hora.',
                      'h1': 'Límites de descarga en este sitio',
                      'lead': 'Estos son los límites que el servidor aplica de verdad. Valen para todas las redes '
                              'admitidas, también en una lista mezclada.',
@@ -84,7 +84,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                      'sections': [['Gratis, sin cuenta',
                                    '<ul><li>Hasta 33 enlaces en un lote.</li><li>Vídeo hasta 720p. En un vídeo '
                                    'vertical, como un Short de YouTube, eso son hasta 720×1280 (el tope es el lado '
-                                   'más corto).</li><li>Unos 10 minutos por vídeo (600 segundos).</li><li>Unos 120 '
+                                   'más corto).</li><li>Unos 60 minutos por vídeo (3600 segundos).</li><li>Unos 120 '
                                    'enlaces por hora desde una dirección.</li><li>Las fotos y las diapositivas de '
                                    'un carrusel se guardan como imágenes en modo Auto.</li><li>No hay inicio de '
                                    'sesión en Instagram, YouTube ni en las otras redes, así que las publicaciones '
@@ -135,7 +135,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                            'Wikimedia, Imgur y Flickr. También se aceptan otros enlaces públicos cuando el '
                            'descargador puede leerlos.'),
                           ('¿Es gratis?',
-                           'Sí. Esta página permite 33 enlaces a la vez, vídeo hasta 720p y unos 10 minutos '
+                           'Sí. Esta página permite 33 enlaces a la vez, vídeo hasta 720p y unos 60 minutos '
                            'por vídeo. Las fotos se guardan como imágenes cuando el sitio las ofrece.'),
                           
                           
@@ -192,7 +192,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'no cierre la pestaña hasta que el navegador guarde el '
                                                 'ZIP.</li></ol>'],
                                                ['Límites que conviene tener en cuenta',
-                                                'Límites: 720p, unos 10 minutos por vídeo, 33 enlaces, unos 120 enlaces por hora desde una dirección. Las publicaciones privadas, las Stories y los vídeos que exigen inicio de sesión se omiten.',
+                                                'Límites: 720p, unos 60 minutos por vídeo, 33 enlaces, unos 120 enlaces por hora desde una dirección. Las publicaciones privadas, las Stories y los vídeos que exigen inicio de sesión se omiten.',
                                                 'Guías por sitio: <a href="/how-to/youtube/">YouTube</a>, <a '
                                                 'href="/how-to/instagram/">Instagram</a>, <a '
                                                 'href="/how-to/tiktok/">TikTok</a>, <a '
@@ -278,7 +278,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'Instagram, YouTube, Facebook, X o una mezcla en el mismo trabajo, '
                                                 'una página solo de TikTok no hará ese trabajo.'],
                                                ['Límites con franqueza',
-                                                'Este sitio no inicia sesión, así que no puede guardar publicaciones privadas, Stories ni vídeos de YouTube con restricción de edad que piden una cuenta de Google. Algunos sitios de un solo enlace pueden parecer capaces de abrir un post protegido si usan cuentas propias; aquí no lo hacemos. Dailymotion suele ofrecer solo 288p sin iniciar sesión. La calidad se detiene en 720p y unos 10 minutos. Esas restricciones están documentadas en <a href="/limits/">límites</a> y en <a href="/troubleshooting/">errores de descarga</a>.'],
+                                                'Este sitio no inicia sesión, así que no puede guardar publicaciones privadas, Stories ni vídeos de YouTube con restricción de edad que piden una cuenta de Google. Algunos sitios de un solo enlace pueden parecer capaces de abrir un post protegido si usan cuentas propias; aquí no lo hacemos. Dailymotion suele ofrecer solo 288p sin iniciar sesión. La calidad se detiene en 720p y unos 60 minutos. Esas restricciones están documentadas en <a href="/limits/">límites</a> y en <a href="/troubleshooting/">errores de descarga</a>.'],
                                                ['Anuncios y extensiones',
                                                 'Los anuncios están ahora apagados en todas las páginas. No hay '
                                                 'redirección al cargar ni un intersticial a pantalla completa. No '
@@ -327,7 +327,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'mesmo motivo. Stories e Highlights não são suportados. Use um link '
                                             'público que abra numa janela anônima, sem conta.'],
                                            ['Duração, qualidade e limite por hora',
-                                            'Nesta página, um vídeo com mais de cerca de 10 minutos é recusado, e a qualidade vai até 720p (720×1280 num Short vertical). Um lote para em 33 links. De um mesmo endereço você pode iniciar cerca de 120 links por hora.'],
+                                            'Nesta página, um vídeo com mais de cerca de 60 minutos é recusado, e a qualidade vai até 720p (720×1280 num Short vertical). Um lote para em 33 links. De um mesmo endereço você pode iniciar cerca de 120 links por hora.'],
                                            ['“O site está limitando os downloads agora”',
                                             'O Instagram, e às vezes outros sites, atrasam ou bloqueiam endereços '
                                             'de data center. Espere alguns minutos e tente de novo só as linhas '
@@ -358,7 +358,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                        'Sem login no Dailymotion, o arquivo público costuma ser 288p. '),
                                       ]},
         '/limits/': {'title': 'Limites de download deste site',
-                     'desc': 'Limites reais: 33 links de uma vez, 720p, cerca de 10 minutos por vídeo e cerca de 120 links por hora.',
+                     'desc': 'Limites reais: 33 links de uma vez, 720p, cerca de 60 minutos por vídeo e cerca de 120 links por hora.',
                      'h1': 'Limites de download neste site',
                      'lead': 'Estes são os limites que o servidor realmente aplica. Valem para todas as redes '
                              'suportadas, inclusive numa lista misturada.',
@@ -372,7 +372,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                      'sections': [['Grátis, sem conta',
                                    '<ul><li>Até 33 links num lote.</li><li>Vídeo até 720p. Num vídeo vertical, '
                                    'como um Short do YouTube, isso significa até 720×1280 (o teto é o lado mais '
-                                   'curto).</li><li>Cerca de 10 minutos por vídeo (600 segundos).</li><li>Cerca de '
+                                   'curto).</li><li>Cerca de 60 minutos por vídeo (3600 segundos).</li><li>Cerca de '
                                    '120 links por hora a partir de um endereço.</li><li>Fotos e slides de '
                                    'carrossel são salvos como imagens no modo Auto.</li><li>Não há login no '
                                    'Instagram, no YouTube nem nas outras redes, então posts privados e Stories são '
@@ -478,7 +478,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'menos que queira só MP4 ou só MP3.</li><li>Toque em Baixar e '
                                                 'mantenha a aba aberta até o navegador salvar o ZIP.</li></ol>'],
                                                ['Limites a ter em conta',
-                                                'Limites: 720p, cerca de 10 minutos por vídeo, 33 links, cerca de 120 links por hora a partir de um endereço. Posts privados, Stories e vídeos que exigem login são pulados.',
+                                                'Limites: 720p, cerca de 60 minutos por vídeo, 33 links, cerca de 120 links por hora a partir de um endereço. Posts privados, Stories e vídeos que exigem login são pulados.',
                                                 'Guias por site: <a href="/how-to/youtube/">YouTube</a>, <a '
                                                 'href="/how-to/instagram/">Instagram</a>, <a '
                                                 'href="/how-to/tiktok/">TikTok</a>, <a '
@@ -567,7 +567,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'parecer capazes de abrir um post protegido se usam contas '
                                                 'próprias; aqui não fazemos isso. O Dailymotion costuma oferecer '
                                                 'só 288p sem login. A qualidade para em 720p e cerca de '
-                                                '10 minutos. Essas restrições estão em <a '
+                                                '60 minutos. Essas restrições estão em <a '
                                                 'href="/limits/">limites</a> e em <a '
                                                 'href="/troubleshooting/">erros de download</a>.'],
                                                ['Anúncios e extensões',
@@ -622,7 +622,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'lien public qui s’ouvre dans une fenêtre de navigation privée, sans '
                                             'compte.'],
                                            ['Durée, qualité et limite horaire',
-                                            'Sur cette page, une vidéo de plus d’environ 10 minutes est refusée, et la qualité s’arrête à 720p (720×1280 pour un Short vertical). Un lot s’arrête à 33 liens. Depuis une même adresse, vous pouvez lancer environ 120 liens par heure.'],
+                                            'Sur cette page, une vidéo de plus d’environ 60 minutes est refusée, et la qualité s’arrête à 720p (720×1280 pour un Short vertical). Un lot s’arrête à 33 liens. Depuis une même adresse, vous pouvez lancer environ 120 liens par heure.'],
                                            ['« Le site limite les téléchargements en ce moment »',
                                             'Instagram, et parfois d’autres sites, ralentissent ou bloquent les '
                                             'adresses de centres de données. Attendez quelques minutes et '
@@ -657,7 +657,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                        'Sans connexion Dailymotion, le fichier public est souvent en 288p. '),
                                       ]},
         '/limits/': {'title': 'Limites de téléchargement de ce site',
-                     'desc': 'Limites réelles : 33 liens à la fois, 720p, environ 10 minutes par vidéo et environ 120 liens par heure.',
+                     'desc': 'Limites réelles : 33 liens à la fois, 720p, environ 60 minutes par vidéo et environ 120 liens par heure.',
                      'h1': 'Limites de téléchargement sur ce site',
                      'lead': 'Voici les limites que le serveur applique réellement. Elles valent pour tous les '
                              'réseaux pris en charge, y compris une liste mélangée.',
@@ -672,7 +672,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                      'sections': [['Gratuit, sans compte',
                                    '<ul><li>Jusqu’à 33 liens dans un lot.</li><li>Vidéo jusqu’en 720p. Pour une '
                                    'vidéo verticale, comme un Short YouTube, cela signifie jusqu’à 720×1280 (le '
-                                   'plafond porte sur le petit côté).</li><li>Environ 10 minutes par vidéo (600 '
+                                   'plafond porte sur le petit côté).</li><li>Environ 60 minutes par vidéo (3600 '
                                    'secondes).</li><li>Environ 120 liens par heure depuis une adresse.</li><li>Les '
                                    'photos et les diapositives d’un carrousel sont enregistrées comme images en '
                                    'mode Auto.</li><li>Pas de connexion à Instagram, YouTube ni aux autres sites, '
@@ -790,7 +790,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'laissez l’onglet ouvert jusqu’à ce que le navigateur enregistre '
                                                 'le ZIP.</li></ol>'],
                                                ['Limites à prévoir',
-                                                'Limites : 720p, environ 10 minutes par vidéo, 33 liens, environ 120 liens par heure depuis une adresse. Les publications privées, les Stories et les vidéos qui exigent une connexion sont ignorées.',
+                                                'Limites : 720p, environ 60 minutes par vidéo, 33 liens, environ 120 liens par heure depuis une adresse. Les publications privées, les Stories et les vidéos qui exigent une connexion sont ignorées.',
                                                 'Guides par site : <a href="/how-to/youtube/">YouTube</a>, <a '
                                                 'href="/how-to/instagram/">Instagram</a>, <a '
                                                 'href="/how-to/tiktok/">TikTok</a>, <a '
@@ -885,7 +885,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'un lien peuvent sembler ouvrir une publication protégée s’ils '
                                                 'utilisent leurs propres comptes ; nous ne le faisons pas ici. '
                                                 'Dailymotion fournit souvent seulement de la 288p sans connexion. '
-                                                'La qualité s’arrête à 720p et environ 10 minutes. Ces '
+                                                'La qualité s’arrête à 720p et environ 60 minutes. Ces '
                                                 'contraintes sont documentées dans <a href="/limits/">limites</a> '
                                                 'et <a href="/troubleshooting/">erreurs de téléchargement</a>.'],
                                                ['Publicités et extensions',
@@ -941,7 +941,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'öffentlichen Link, der in einem privaten Browserfenster ohne Konto '
                                             'öffnet.'],
                                            ['Länge, Qualität und Stundenlimit',
-                                            'Auf dieser Seite wird ein Video länger als etwa 10 Minuten abgelehnt, und die Qualität endet bei 720p (720×1280 bei einem Hochformat-Short). Ein Auftrag endet bei 33 Links. Von einer Adresse aus können Sie etwa 120 Links pro Stunde starten.'],
+                                            'Auf dieser Seite wird ein Video länger als etwa 60 Minuten abgelehnt, und die Qualität endet bei 720p (720×1280 bei einem Hochformat-Short). Ein Auftrag endet bei 33 Links. Von einer Adresse aus können Sie etwa 120 Links pro Stunde starten.'],
                                            ['„Die Seite begrenzt Downloads gerade“',
                                             'Instagram und manchmal andere Seiten verlangsamen oder sperren '
                                             'Rechenzentrumsadressen. Warten Sie ein paar Minuten und versuchen Sie '
@@ -974,7 +974,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                        'Ohne Dailymotion-Anmeldung ist die öffentliche Datei oft nur 288p. '),
                                       ]},
         '/limits/': {'title': 'Download-Limits dieser Seite',
-                     'desc': 'Tatsächliche Limits: 33 Links auf einmal, 720p, etwa 10 Minuten pro Video und etwa 120 Links pro Stunde.',
+                     'desc': 'Tatsächliche Limits: 33 Links auf einmal, 720p, etwa 60 Minuten pro Video und etwa 120 Links pro Stunde.',
                      'h1': 'Download-Limits auf dieser Seite',
                      'lead': 'Das sind die Limits, die der Server wirklich durchsetzt. Sie gelten für jedes '
                              'unterstützte Netz, auch in einer gemischten Liste.',
@@ -990,7 +990,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                      'sections': [['Kostenlos, ohne Konto',
                                    '<ul><li>Bis zu 33 Links in einem Auftrag.</li><li>Video bis 720p. Bei einem '
                                    'Hochformat-Video wie einem YouTube-Short heißt das bis zu 720×1280 (die Kappe '
-                                   'gilt für die kürzere Seite).</li><li>Etwa 10 Minuten pro Video (600 '
+                                   'gilt für die kürzere Seite).</li><li>Etwa 60 Minuten pro Video (3600 '
                                    'Sekunden).</li><li>Etwa 120 Links pro Stunde von einer Adresse.</li><li>Fotos '
                                    'und Karussell-Folien werden im Auto-Modus als Bilder '
                                    'gespeichert.</li><li>Keine Anmeldung bei Instagram, YouTube oder den anderen '
@@ -1105,7 +1105,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'Herunterladen und lassen Sie den Tab offen, bis der Browser die '
                                                 'ZIP speichert.</li></ol>'],
                                                ['Limits, die Sie einplanen sollten',
-                                                'Grenzen: 720p, etwa 10 Minuten pro Video, 33 Links, etwa 120 Links pro Stunde von einer Adresse. Private Beiträge, Stories und Videos, die eine Anmeldung verlangen, werden übersprungen.',
+                                                'Grenzen: 720p, etwa 60 Minuten pro Video, 33 Links, etwa 120 Links pro Stunde von einer Adresse. Private Beiträge, Stories und Videos, die eine Anmeldung verlangen, werden übersprungen.',
                                                 'Anleitungen nach Seite: <a href="/how-to/youtube/">YouTube</a>, '
                                                 '<a href="/how-to/instagram/">Instagram</a>, <a '
                                                 'href="/how-to/tiktok/">TikTok</a>, <a '
@@ -1196,7 +1196,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'Auftrag brauchen, erledigt eine reine TikTok-Seite diese Aufgabe '
                                                 'nicht.'],
                                                ['Ehrlich benannte Limits',
-                                                'Diese Seite meldet sich nicht an und kann deshalb keine privaten Beiträge, keine Stories und keine altersbeschränkten YouTube-Videos speichern, die ein Google-Konto brauchen. Manche Einzellink-Seiten scheinen einen geschützten Beitrag zu öffnen, wenn sie eigene Konten nutzen; das tun wir hier nicht. Dailymotion liefert ohne Anmeldung oft nur 288p. Die Qualität endet bei 720p und etwa 10 Minuten. Diese Grenzen stehen unter <a href="/limits/">Limits</a> und <a href="/troubleshooting/">Download-Fehler</a>.'],
+                                                'Diese Seite meldet sich nicht an und kann deshalb keine privaten Beiträge, keine Stories und keine altersbeschränkten YouTube-Videos speichern, die ein Google-Konto brauchen. Manche Einzellink-Seiten scheinen einen geschützten Beitrag zu öffnen, wenn sie eigene Konten nutzen; das tun wir hier nicht. Dailymotion liefert ohne Anmeldung oft nur 288p. Die Qualität endet bei 720p und etwa 60 Minuten. Diese Grenzen stehen unter <a href="/limits/">Limits</a> und <a href="/troubleshooting/">Download-Fehler</a>.'],
                                                ['Werbung und Erweiterungen',
                                                 'Werbung ist derzeit auf allen Seiten aus. Es gibt keine '
                                                 'Weiterleitung beim Laden und kein vollflächiges Interstitial. Sie '
@@ -1247,7 +1247,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'pubblico che si apre in una finestra privata del browser, senza '
                                             'account.'],
                                            ['Durata, qualità e limite orario',
-                                            'Su questa pagina un video più lungo di circa 10 minuti viene rifiutato e la qualità arriva fino a 720p (720×1280 per uno Short verticale). Un lotto si ferma a 33 link. Dallo stesso indirizzo puoi avviare circa 120 link all’ora.'],
+                                            'Su questa pagina un video più lungo di circa 60 minuti viene rifiutato e la qualità arriva fino a 720p (720×1280 per uno Short verticale). Un lotto si ferma a 33 link. Dallo stesso indirizzo puoi avviare circa 120 link all’ora.'],
                                            ['«Il sito sta limitando i download in questo momento»',
                                             'Instagram, e a volte altri siti, rallentano o bloccano gli indirizzi '
                                             'dei data center. Aspetta qualche minuto e riprova solo le righe non '
@@ -1279,7 +1279,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                        'Senza accesso a Dailymotion il file pubblico è spesso a 288p. '),
                                       ]},
         '/limits/': {'title': 'Limiti di download di questo sito',
-                     'desc': 'Limiti reali: 33 link alla volta, 720p, circa 10 minuti per video e circa 120 link all’ora.',
+                     'desc': 'Limiti reali: 33 link alla volta, 720p, circa 60 minuti per video e circa 120 link all’ora.',
                      'h1': 'Limiti di download su questo sito',
                      'lead': 'Questi sono i limiti che il server applica davvero. Valgono per tutte le reti '
                              'supportate, anche in un elenco misto.',
@@ -1294,7 +1294,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                      'sections': [['Gratuito, senza account',
                                    '<ul><li>Fino a 33 link in un lotto.</li><li>Video fino a 720p. Per un video '
                                    'verticale, come uno Short di YouTube, significa fino a 720×1280 (il tetto è il '
-                                   'lato più corto).</li><li>Circa 10 minuti per video (600 '
+                                   'lato più corto).</li><li>Circa 60 minuti per video (3600 '
                                    'secondi).</li><li>Circa 120 link all’ora da un indirizzo.</li><li>Foto e '
                                    'diapositive di un carosello vengono salvate come immagini in modalità '
                                    'Auto.</li><li>Nessun accesso a Instagram, YouTube o agli altri siti, quindi i '
@@ -1402,7 +1402,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'MP3.</li><li>Tocca Scarica e tieni aperta la scheda finché il '
                                                 'browser non salva lo ZIP.</li></ol>'],
                                                ['Limiti da tenere presenti',
-                                                'Limiti: 720p, circa 10 minuti per video, 33 link, circa 120 link all’ora da un indirizzo. Post privati, Stories e video che richiedono l’accesso vengono saltati in entrambi i piani.',
+                                                'Limiti: 720p, circa 60 minuti per video, 33 link, circa 120 link all’ora da un indirizzo. Post privati, Stories e video che richiedono l’accesso vengono saltati in entrambi i piani.',
                                                 'Guide per sito: <a href="/how-to/youtube/">YouTube</a>, <a '
                                                 'href="/how-to/instagram/">Instagram</a>, <a '
                                                 'href="/how-to/tiktok/">TikTok</a>, <a '
@@ -1490,7 +1490,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'un account Google. Alcuni siti da un solo link possono sembrare '
                                                 'in grado di aprire un post protetto se usano account propri; qui '
                                                 'non lo facciamo. Dailymotion offre spesso solo 288p senza '
-                                                'accesso. La qualità si ferma a 720p e circa 10 minuti. '
+                                                'accesso. La qualità si ferma a 720p e circa 60 minuti. '
                                                 'Queste restrizioni sono in <a href="/limits/">limiti</a> e in <a '
                                                 'href="/troubleshooting/">errori di download</a>.'],
                                                ['Annunci ed estensioni',
@@ -1543,7 +1543,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'tidak didukung. Gunakan tautan publik yang terbuka di jendela pribadi '
                                             'browser, tanpa akun.'],
                                            ['Durasi, kualitas, dan batas per jam',
-                                            'Di halaman ini, video yang lebih panjang dari sekitar 10 menit ditolak, dan kualitas berhenti di 720p (720×1280 untuk Short vertikal). Satu batch berhenti di 33 tautan. Dari satu alamat Anda dapat memulai sekitar 120 tautan per jam.'],
+                                            'Di halaman ini, video yang lebih panjang dari sekitar 60 menit ditolak, dan kualitas berhenti di 720p (720×1280 untuk Short vertikal). Satu batch berhenti di 33 tautan. Dari satu alamat Anda dapat memulai sekitar 120 tautan per jam.'],
                                            ['“Situs sedang membatasi unduhan saat ini”',
                                             'Instagram, dan kadang situs lain, memperlambat atau memblokir alamat '
                                             'pusat data. Tunggu beberapa menit dan coba lagi hanya baris yang '
@@ -1574,7 +1574,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                        'Tanpa masuk ke Dailymotion, berkas publik sering hanya 288p. '),
                                       ]},
         '/limits/': {'title': 'Batas unduhan di situs ini',
-                     'desc': 'Batas yang benar-benar berlaku: 33 tautan sekaligus, 720p, sekitar 10 menit per video, dan sekitar 120 tautan per jam.',
+                     'desc': 'Batas yang benar-benar berlaku: 33 tautan sekaligus, 720p, sekitar 60 menit per video, dan sekitar 120 tautan per jam.',
                      'h1': 'Batas unduhan di situs ini',
                      'lead': 'Ini adalah batas yang benar-benar ditegakkan server. Berlaku untuk semua jaringan '
                              'yang didukung, termasuk daftar campuran.',
@@ -1588,7 +1588,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                      'sections': [['Gratis, tanpa akun',
                                    '<ul><li>Hingga 33 tautan dalam satu batch.</li><li>Video hingga 720p. Untuk '
                                    'video vertikal seperti YouTube Short, itu berarti hingga 720×1280 (batasnya '
-                                   'adalah sisi yang lebih pendek).</li><li>Sekitar 10 menit per video (600 '
+                                   'adalah sisi yang lebih pendek).</li><li>Sekitar 60 menit per video (3600 '
                                    'detik).</li><li>Sekitar 120 tautan per jam dari satu alamat.</li><li>Foto dan '
                                    'slide karusel disimpan sebagai gambar dalam mode Auto.</li><li>Tidak ada masuk '
                                    'ke Instagram, YouTube, atau situs lain, jadi postingan pribadi dan Stories '
@@ -1697,7 +1697,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'hanya MP3.</li><li>Ketuk Unduh dan biarkan tab tetap terbuka '
                                                 'sampai browser menyimpan ZIP.</li></ol>'],
                                                ['Batas yang perlu direncanakan',
-                                                'Batas: 720p, sekitar 10 menit per video, 33 tautan, sekitar 120 tautan per jam dari satu alamat. Postingan pribadi, Stories, dan video yang memerlukan masuk dilewati.',
+                                                'Batas: 720p, sekitar 60 menit per video, 33 tautan, sekitar 120 tautan per jam dari satu alamat. Postingan pribadi, Stories, dan video yang memerlukan masuk dilewati.',
                                                 'Panduan per situs: <a href="/how-to/youtube/">YouTube</a>, <a '
                                                 'href="/how-to/instagram/">Instagram</a>, <a '
                                                 'href="/how-to/tiktok/">TikTok</a>, <a '
@@ -1785,7 +1785,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'campuran dalam pekerjaan yang sama, halaman khusus TikTok tidak '
                                                 'akan mengerjakan itu.'],
                                                ['Batas yang jujur',
-                                                'Situs ini tidak masuk, jadi tidak dapat menyimpan postingan pribadi, Stories, atau video YouTube yang dibatasi usia dan membutuhkan akun Google. Beberapa situs satu tautan mungkin tampak mampu membuka postingan yang terkunci jika mereka memakai akun sendiri; kami tidak melakukan itu di sini. Dailymotion sering hanya menyediakan 288p tanpa masuk. Kualitas berhenti di 720p dan sekitar 10 menit. Batasan itu didokumentasikan di <a href="/limits/">batas</a> dan <a href="/troubleshooting/">error unduhan</a>.'],
+                                                'Situs ini tidak masuk, jadi tidak dapat menyimpan postingan pribadi, Stories, atau video YouTube yang dibatasi usia dan membutuhkan akun Google. Beberapa situs satu tautan mungkin tampak mampu membuka postingan yang terkunci jika mereka memakai akun sendiri; kami tidak melakukan itu di sini. Dailymotion sering hanya menyediakan 288p tanpa masuk. Kualitas berhenti di 720p dan sekitar 60 menit. Batasan itu didokumentasikan di <a href="/limits/">batas</a> dan <a href="/troubleshooting/">error unduhan</a>.'],
                                                ['Iklan dan ekstensi',
                                                 'Iklan saat ini dimatikan di setiap halaman. Tidak ada pengalihan '
                                                 'saat memuat dan tidak ada iklan layar penuh. Anda tidak memasang '
@@ -1834,7 +1834,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             've Highlights desteklenmez. Hesapsız, gizli pencerede açılan herkese '
                                             'açık bir bağlantı kullanın.'],
                                            ['Süre, kalite ve saatlik sınır',
-                                            'Bu sayfada yaklaşık 10 dakikadan uzun bir video reddedilir ve kalite 720p’de durur (dikey bir Short için 720×1280). Bir parti 33 bağlantıda biter. Aynı adresten saatte yaklaşık 120 bağlantı başlatabilirsiniz.'],
+                                            'Bu sayfada yaklaşık 60 dakikadan uzun bir video reddedilir ve kalite 720p’de durur (dikey bir Short için 720×1280). Bir parti 33 bağlantıda biter. Aynı adresten saatte yaklaşık 120 bağlantı başlatabilirsiniz.'],
                                            ['“Site şu anda indirmeleri kısıtlıyor”',
                                             'Instagram ve bazen diğer siteler, veri merkezi adreslerini yavaşlatır '
                                             'veya engeller. Birkaç dakika bekleyin ve yalnızca başarısız satırları '
@@ -1866,7 +1866,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                        'Dailymotion’a giriş olmadan herkese açık dosya çoğu zaman yalnızca 288p’dir. '),
                                       ]},
         '/limits/': {'title': 'Bu sitedeki indirme sınırları',
-                     'desc': 'Gerçek sınırlar: bir seferde 33 bağlantı, 720p, video başına yaklaşık 10 dakika ve saatte yaklaşık 120 bağlantı.',
+                     'desc': 'Gerçek sınırlar: bir seferde 33 bağlantı, 720p, video başına yaklaşık 60 dakika ve saatte yaklaşık 120 bağlantı.',
                      'h1': 'Bu sitedeki indirme sınırları',
                      'lead': 'Bunlar sunucunun gerçekten uyguladığı sınırlardır. Desteklenen her ağ için, karışık '
                              'bir listede de geçerlidir.',
@@ -1880,7 +1880,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                      'sections': [['Ücretsiz, hesapsız',
                                    '<ul><li>Bir partide en fazla 33 bağlantı.</li><li>Video en fazla 720p. YouTube '
                                    'Short gibi dikey bir videoda bu, en fazla 720×1280 demektir (tavan kısa '
-                                   'kenardadır).</li><li>Video başına yaklaşık 10 dakika (600 saniye).</li><li>Bir '
+                                   'kenardadır).</li><li>Video başına yaklaşık 60 dakika (3600 saniye).</li><li>Bir '
                                    'adresten saatte yaklaşık 120 bağlantı.</li><li>Fotoğraflar ve karusel '
                                    'slaytları Auto kipinde resim olarak kaydedilir.</li><li>Instagram, YouTube '
                                    'veya diğer sitelere giriş yoktur, bu yüzden özel gönderiler ve Stories '
@@ -1933,7 +1933,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                            'kabul edilir.'),
                           ('Ücretsiz midir?',
                            'Evet. Bu sayfa bir seferde 33 bağlantıya, 720p’ye kadar videoya ve video başına '
-                           'yaklaşık 10 dakikaya izin verir. Siteler sunduğunda fotoğraflar resim olarak '
+                           'yaklaşık 60 dakikaya izin verir. Siteler sunduğunda fotoğraflar resim olarak '
                            'kaydedilir.'),
                           
                           
@@ -1990,7 +1990,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'Auto’yu bırakın.</li><li>İndir’e dokunun ve tarayıcı ZIP’i '
                                                 'kaydedene kadar sekmeyi açık tutun.</li></ol>'],
                                                ['Akılda tutulması gereken sınırlar',
-                                                'Sınırlar: 720p, video başına yaklaşık 10 dakika, 33 bağlantı, bir adresten saatte yaklaşık 120 bağlantı. Özel gönderiler, Stories ve giriş isteyen videolar atlanır.',
+                                                'Sınırlar: 720p, video başına yaklaşık 60 dakika, 33 bağlantı, bir adresten saatte yaklaşık 120 bağlantı. Özel gönderiler, Stories ve giriş isteyen videolar atlanır.',
                                                 'Site kılavuzları: <a href="/how-to/youtube/">YouTube</a>, <a '
                                                 'href="/how-to/instagram/">Instagram</a>, <a '
                                                 'href="/how-to/tiktok/">TikTok</a>, <a '
@@ -2083,7 +2083,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'Bazı tek bağlantılı siteler, kendi hesaplarını kullanıyorlarsa '
                                                 'korumalı bir gönderiyi açıyor gibi görünebilir; biz burada bunu '
                                                 'yapmayız. Dailymotion giriş olmadan çoğu zaman yalnızca 288p '
-                                                'sunar. Kalite 720p ve yaklaşık 10 dakikada durur. Bu '
+                                                'sunar. Kalite 720p ve yaklaşık 60 dakikada durur. Bu '
                                                 'kısıtlar <a href="/limits/">sınırlar</a> ve <a '
                                                 'href="/troubleshooting/">indirme hataları</a> sayfalarında '
                                                 'belgelenir.'],
@@ -2136,7 +2136,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'Используйте открытую ссылку, которая открывается в приватном окне '
                                             'браузера без аккаунта.'],
                                            ['Длительность, качество и лимит в час',
-                                            'На этой странице видео длиннее примерно 10 минут отклоняется, а качество останавливается на 720p (720×1280 для вертикального Short). Пакет ограничен 33 ссылками. С одного адреса можно начать примерно 120 ссылок в час.'],
+                                            'На этой странице видео длиннее примерно 60 минут отклоняется, а качество останавливается на 720p (720×1280 для вертикального Short). Пакет ограничен 33 ссылками. С одного адреса можно начать примерно 120 ссылок в час.'],
                                            ['«Сайт сейчас ограничивает загрузки»',
                                             'Instagram и иногда другие сайты замедляют или блокируют адреса '
                                             'центров обработки данных. Подождите несколько минут и повторите '
@@ -2166,7 +2166,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                        'Без входа в Dailymotion открытый файл часто бывает только 288p. '),
                                       ]},
         '/limits/': {'title': 'Лимиты загрузки на этом сайте',
-                     'desc': 'Реальные лимиты: 33 ссылки за раз, 720p, около 10 минут на видео и около 120 ссылок в час.',
+                     'desc': 'Реальные лимиты: 33 ссылки за раз, 720p, около 60 минут на видео и около 120 ссылок в час.',
                      'h1': 'Лимиты загрузки на этом сайте',
                      'lead': 'Это лимиты, которые сервер действительно применяет. Они действуют для всех '
                              'поддерживаемых сетей, в том числе в смешанном списке.',
@@ -2181,7 +2181,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                      'sections': [['Бесплатно, без аккаунта',
                                    '<ul><li>До 33 ссылок в одном пакете.</li><li>Видео до 720p. Для вертикального '
                                    'ролика, например YouTube Short, это до 720×1280 (ограничение по короткой '
-                                   'стороне).</li><li>Около 10 минут на видео (600 секунд).</li><li>Около 120 '
+                                   'стороне).</li><li>Около 60 минут на видео (3600 секунд).</li><li>Около 120 '
                                    'ссылок в час с одного адреса.</li><li>Фото и слайды карусели сохраняются как '
                                    'изображения в режиме «Авто».</li><li>Входа в Instagram, YouTube и другие сайты '
                                    'нет, поэтому закрытые посты и Stories пропускаются.</li></ul>'],
@@ -2229,7 +2229,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                            'Wikimedia, Imgur и Flickr. Другие открытые ссылки принимаются, если загрузчик может их '
                            'прочитать.'),
                           ('Это бесплатно?',
-                           'Да. Эта страница позволяет 33 ссылки за раз, видео до 720p и около 10 минут на '
+                           'Да. Эта страница позволяет 33 ссылки за раз, видео до 720p и около 60 минут на '
                            'видео. Фото сохраняются как изображения, если сайт их отдаёт.'),
                           
                           
@@ -2287,7 +2287,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'только MP3.</li><li>Нажмите «Скачать» и не закрывайте вкладку, '
                                                 'пока браузер не сохранит ZIP.</li></ol>'],
                                                ['Какие лимиты закладывать',
-                                                'Лимиты: 720p, около 10 минут на видео, 33 ссылки, около 120 ссылок в час с одного адреса. Закрытые посты, Stories и видео, для которых нужен вход, пропускаются.',
+                                                'Лимиты: 720p, около 60 минут на видео, 33 ссылки, около 120 ссылок в час с одного адреса. Закрытые посты, Stories и видео, для которых нужен вход, пропускаются.',
                                                 'Руководства по сайтам: <a href="/how-to/youtube/">YouTube</a>, <a '
                                                 'href="/how-to/instagram/">Instagram</a>, <a '
                                                 'href="/how-to/tiktok/">TikTok</a>, <a '
@@ -2372,7 +2372,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'YouTube, Facebook, X или смесь, страница только для TikTok эту '
                                                 'работу не сделает.'],
                                                ['Честные ограничения',
-                                                'Этот сайт не входит в аккаунты, поэтому не может сохранять закрытые посты, Stories и видео YouTube с возрастным ограничением, для которых нужен аккаунт Google. Некоторые сайты на одну ссылку могут выглядеть так, будто открывают защищённый пост, если используют собственные аккаунты; здесь мы этого не делаем. Dailymotion без входа часто даёт только 288p. Качество останавливается на 720p и примерно 10 минутах. Эти ограничения описаны в разделах <a href="/limits/">лимиты</a> и <a href="/troubleshooting/">ошибки загрузки</a>.'],
+                                                'Этот сайт не входит в аккаунты, поэтому не может сохранять закрытые посты, Stories и видео YouTube с возрастным ограничением, для которых нужен аккаунт Google. Некоторые сайты на одну ссылку могут выглядеть так, будто открывают защищённый пост, если используют собственные аккаунты; здесь мы этого не делаем. Dailymotion без входа часто даёт только 288p. Качество останавливается на 720p и примерно 60 минутах. Эти ограничения описаны в разделах <a href="/limits/">лимиты</a> и <a href="/troubleshooting/">ошибки загрузки</a>.'],
                                                ['Реклама и расширения',
                                                 'Реклама сейчас отключена на всех страницах. Нет перенаправления '
                                                 'при загрузке и нет полноэкранного межстраничного объявления. '
@@ -2419,7 +2419,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'छूट जाते हैं। Stories और हाइलाइट्स समर्थित नहीं हैं। अगर बिना खाते '
                                             'ब्राउज़र पोस्ट न खोले, तो यह टूल भी नहीं खोलेगा।'],
                                            ['समय, गुणवत्ता और घंटे की सीमा',
-                                            'इस पेज पर वीडियो लगभग 10 मिनट और 720p तक है, एक बैच में 33 लिंक, और एक पते से लगभग 120 लिंक प्रति घंटा। उससे लंबा या बड़ा वीडियो केवल उसी पंक्ति में अस्वीकृत होता है। '],
+                                            'इस पेज पर वीडियो लगभग 60 मिनट और 720p तक है, एक बैच में 33 लिंक, और एक पते से लगभग 120 लिंक प्रति घंटा। उससे लंबा या बड़ा वीडियो केवल उसी पंक्ति में अस्वीकृत होता है। '],
                                            ['Facebook और डेटा-सेंटर पते',
                                             'Facebook अक्सर डेटा-सेंटर पते को मना कर देता है। यह वास्तविक सीमा है। '
                                             'पंक्ति पर कारण दिखता है। थोड़ी देर बाद केवल वे लिंक दोहराना कभी-कभी '
@@ -2447,15 +2447,15 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                        'Facebook अक्सर डेटा-सेंटर पते रोकता है। कारण पंक्ति पर लिखा होता है; थोड़ी '
                                        'देर बाद केवल वे लिंक दोहराएँ।')]},
         '/limits/': {'title': 'इस साइट की डाउनलोड सीमाएँ',
-                     'desc': 'सीमाएँ: 33 लिंक, 720p, लगभग 10 मिनट, घंटे में लगभग 120। ',
+                     'desc': 'सीमाएँ: 33 लिंक, 720p, लगभग 60 मिनट, घंटे में लगभग 120। ',
                      'h1': 'डाउनलोड सीमाएँ',
-                     'lead': 'इस पेज पर एक साथ 33 लिंक, वीडियो 720p और लगभग 10 मिनट तक, एक पते से लगभग 120 लिंक प्रति घंटा। नीचे की तालिका वही है जो अन्य पेजों पर है।',
+                     'lead': 'इस पेज पर एक साथ 33 लिंक, वीडियो 720p और लगभग 60 मिनट तक, एक पते से लगभग 120 लिंक प्रति घंटा। नीचे की तालिका वही है जो अन्य पेजों पर है।',
                      'crumb': 'सीमाएँ',
                      'tool': True,
                      'howto': [],
                      'sections': [['यह पेज क्या देता है',
                                    'एक बैच में 33 लिंक तक। वीडियो 720p तक; खड़े Short या Reel पर सीमा छोटी भुजा पर '
-                                   'है (720×1280)। हर वीडियो लगभग 10 मिनट तक। एक नेटवर्क पते से लगभग 120 लिंक '
+                                   'है (720×1280)। हर वीडियो लगभग 60 मिनट तक। एक नेटवर्क पते से लगभग 120 लिंक '
                                    'प्रति घंटा। फ़ोटो और कैरसेल ऑटो पर चित्र बनते हैं। खाता ज़रूरी नहीं। इस समय '
                                    'विज्ञापन बंद हैं।'],
                                   
@@ -2486,7 +2486,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                            'Wikimedia, Imgur और Flickr। उन्हें एक सूची में मिलाया जा सकता है। विवरण: <a '
                            'href="/supported-sites/">समर्थित साइटें</a>।'),
                           ('क्या यह मुफ़्त है?',
-                           'हाँ। इस पेज पर 33 लिंक, वीडियो 720p और लगभग 10 मिनट, एक पते से लगभग 120 लिंक प्रति '
+                           'हाँ। इस पेज पर 33 लिंक, वीडियो 720p और लगभग 60 मिनट, एक पते से लगभग 120 लिंक प्रति '
                            'घंटा। खाता नहीं चाहिए।'),
                           
                           ('क्या एक्सटेंशन या ऐप चाहिए?',
@@ -2536,7 +2536,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'फ़ोटो हैं, ऑटो रखें। कैरसेल और गैलरी ऑटो पर हर स्लाइड की एक फ़ाइल '
                                                 'देते हैं।'],
                                                ['सीमाएँ और अगला कदम',
-                                                'यह पेज: 720p, लगभग 10 मिनट, 33 लिंक, घंटे में लगभग 120। निजी '
+                                                'यह पेज: 720p, लगभग 60 मिनट, 33 लिंक, घंटे में लगभग 120। निजी '
                                                 'पोस्ट और Stories नहीं। एक असफल पंक्ति बाकी को नहीं रोकती।',
                                                 'देखें <a href="/limits/">सीमाएँ</a>, <a '
                                                 'href="/how-to/youtube/">नेटवर्क गाइड</a>, <a '
@@ -2608,7 +2608,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'पोस्ट और Stories नहीं मिलते — यह सीमा साफ़ कही जाती है, छिपी '
                                                 'सफलता नहीं।'],
                                                ['विज्ञापन',
-                                                'इस समय हर आगंतुक के लिए विज्ञापन बंद हैं। सीमाएँ 33 लिंक, 720p और लगभग 10 मिनट हैं। हम प्रतियोगियों के स्कोर नहीं गढ़ते, और यह नहीं कहते कि यह पृष्ठ हर दूसरी साइट से तेज़ है। YouTube जैसे कुछ स्रोत प्रॉक्सी के कारण धीमे हो सकते हैं।'],
+                                                'इस समय हर आगंतुक के लिए विज्ञापन बंद हैं। सीमाएँ 33 लिंक, 720p और लगभग 60 मिनट हैं। हम प्रतियोगियों के स्कोर नहीं गढ़ते, और यह नहीं कहते कि यह पृष्ठ हर दूसरी साइट से तेज़ है। YouTube जैसे कुछ स्रोत प्रॉक्सी के कारण धीमे हो सकते हैं।'],
                                                ['कब दूसरा टूल ठीक हो',
                                                 'अगर आपको एक ही TikTok लिंक चाहिए और आप उस साइट के इंटरफ़ेस से '
                                                 'परिचित हैं, तो एक-लिंक टूल काफ़ी हो सकता है। अगर आपको कई नेटवर्क '
@@ -2654,7 +2654,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'trợ. Nếu trình duyệt không mở bài khi chưa có tài khoản, công cụ này '
                                             'cũng không mở được.'],
                                            ['Giới hạn thời lượng, chất lượng và theo giờ',
-                                            'Trên trang này, video khoảng 10 phút và tối đa 720p, 33 liên kết mỗi lô, và khoảng 120 liên kết mỗi giờ từ một địa chỉ. Video dài hơn hoặc lớn hơn chỉ bị từ chối trên dòng đó. '],
+                                            'Trên trang này, video khoảng 60 phút và tối đa 720p, 33 liên kết mỗi lô, và khoảng 120 liên kết mỗi giờ từ một địa chỉ. Video dài hơn hoặc lớn hơn chỉ bị từ chối trên dòng đó. '],
                                            ['Facebook và địa chỉ trung tâm dữ liệu',
                                             'Facebook thường từ chối địa chỉ trung tâm dữ liệu. Đó là giới hạn '
                                             'thật. Lý do hiện trên dòng. Đợi rồi chỉ thử lại các liên kết đó đôi '
@@ -2683,15 +2683,15 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                        'Facebook thường chặn địa chỉ trung tâm dữ liệu. Lý do nằm trên dòng; đợi '
                                        'rồi chỉ thử lại các liên kết đó.')]},
         '/limits/': {'title': 'Giới hạn tải xuống trên trang này',
-                     'desc': 'Giới hạn: 33 liên kết, 720p, khoảng 10 phút, khoảng 120 mỗi giờ. ',
+                     'desc': 'Giới hạn: 33 liên kết, 720p, khoảng 60 phút, khoảng 120 mỗi giờ. ',
                      'h1': 'Giới hạn tải xuống',
-                     'lead': 'Trên trang này: 33 liên kết một lúc, video tối đa 720p và khoảng 10 phút, khoảng 120 liên kết mỗi giờ từ một địa chỉ. Bảng dưới đây giống các trang khác.',
+                     'lead': 'Trên trang này: 33 liên kết một lúc, video tối đa 720p và khoảng 60 phút, khoảng 120 liên kết mỗi giờ từ một địa chỉ. Bảng dưới đây giống các trang khác.',
                      'crumb': 'Giới hạn',
                      'tool': True,
                      'howto': [],
                      'sections': [['Trang này cho gì',
                                    'Tối đa 33 liên kết mỗi lô. Video tối đa 720p; với Short hoặc Reel dọc, giới '
-                                   'hạn là cạnh ngắn hơn (720×1280). Mỗi video khoảng 10 phút. Khoảng 120 liên kết '
+                                   'hạn là cạnh ngắn hơn (720×1280). Mỗi video khoảng 60 phút. Khoảng 120 liên kết '
                                    'mỗi giờ từ một địa chỉ mạng. Ảnh và carousel thành hình khi để Tự động. Không '
                                    'cần tài khoản. Quảng cáo hiện đang tắt.'],
                                   
@@ -2723,7 +2723,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                            'Wikimedia, Imgur và Flickr. Chúng có thể chung một danh sách. Chi tiết: <a '
                            'href="/supported-sites/">các trang được hỗ trợ</a>.'),
                           ('Có miễn phí không?',
-                           'Có. Trên trang này: 33 liên kết, video 720p và khoảng 10 phút, khoảng 120 liên '
+                           'Có. Trên trang này: 33 liên kết, video 720p và khoảng 60 phút, khoảng 120 liên '
                            'kết mỗi giờ từ một địa chỉ. Không cần tài khoản.'),
                           
                           ('Có cần tiện ích hay ứng dụng không?',
@@ -2775,7 +2775,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'động. Carousel và bộ sưu tập, với Tự động, cho một tệp mỗi '
                                                 'slide.'],
                                                ['Giới hạn và bước tiếp',
-                                                'Trang này: 720p, khoảng 10 phút, 33 liên kết, khoảng 120 mỗi '
+                                                'Trang này: 720p, khoảng 60 phút, 33 liên kết, khoảng 120 mỗi '
                                                 'giờ. Không gồm bài riêng tư và Stories. Một dòng thất bại không '
                                                 'dừng phần còn lại.',
                                                 'Xem <a href="/limits/">giới hạn</a>, <a '
@@ -2853,7 +2853,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'đăng nhập, nên bài riêng tư và Stories không có — giới hạn này '
                                                 'được nói rõ, không phải thành công giấu.'],
                                                ['Quảng cáo',
-                                                'Hiện quảng cáo đang tắt với mọi khách. Giới hạn là 33 liên kết, 720p và khoảng 10 phút. Chúng tôi không bịa điểm số đối thủ, và không nói rằng trang này nhanh hơn mọi trang khác. Một số nguồn như YouTube có thể chậm hơn vì proxy.'],
+                                                'Hiện quảng cáo đang tắt với mọi khách. Giới hạn là 33 liên kết, 720p và khoảng 60 phút. Chúng tôi không bịa điểm số đối thủ, và không nói rằng trang này nhanh hơn mọi trang khác. Một số nguồn như YouTube có thể chậm hơn vì proxy.'],
                                                ['Khi nào công cụ khác vẫn ổn',
                                                 'Nếu bạn chỉ cần một liên kết TikTok và đã quen giao diện trang '
                                                 'đó, công cụ một liên kết có thể đủ. Nếu bạn cần một danh sách '
@@ -2898,7 +2898,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'فقط. Stories وHighlights غير مدعومة. إذا لم يفتح المتصفح المنشور بلا '
                                             'حساب فلن تفتحه هذه الأداة أيضًا.'],
                                            ['حدود المدة والجودة والساعة',
-                                            'في هذه الصفحة الفيديو نحو 10 دقائق وحتى 720p، و33 رابطًا في الدفعة، ونحو 120 رابطًا في الساعة من عنوان واحد. يُرفض الفيديو الأطول أو الأكبر في ذلك الصف فقط. '],
+                                            'في هذه الصفحة الفيديو نحو 60 دقيقة وحتى 720p، و33 رابطًا في الدفعة، ونحو 120 رابطًا في الساعة من عنوان واحد. يُرفض الفيديو الأطول أو الأكبر في ذلك الصف فقط. '],
                                            ['Facebook وعناوين مراكز البيانات',
                                             'كثيرًا ما يرفض Facebook عناوين مراكز البيانات. هذا حد حقيقي. يظهر '
                                             'السبب في الصف. الانتظار ثم إعادة تلك الروابط فقط قد يساعد أحيانًا. '
@@ -2925,15 +2925,15 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                        'غالبًا ما يحجب Facebook عناوين مراكز البيانات. السبب في الصف؛ انتظر ثم أعد '
                                        'تلك الروابط فقط.')]},
         '/limits/': {'title': 'حدود التنزيل في هذا الموقع',
-                     'desc': 'الحدود: 33 رابطًا و720p ونحو 10 دقائق ونحو 120 في الساعة. ',
+                     'desc': 'الحدود: 33 رابطًا و720p ونحو 60 دقيقة ونحو 120 في الساعة. ',
                      'h1': 'حدود التنزيل',
-                     'lead': 'في هذه الصفحة: 33 رابطًا دفعة واحدة، فيديو حتى 720p ونحو 10 دقائق، ونحو 120 رابطًا في الساعة من عنوان واحد. الجدول أدناه هو نفسه في الصفحات الأخرى.',
+                     'lead': 'في هذه الصفحة: 33 رابطًا دفعة واحدة، فيديو حتى 720p ونحو 60 دقيقة، ونحو 120 رابطًا في الساعة من عنوان واحد. الجدول أدناه هو نفسه في الصفحات الأخرى.',
                      'crumb': 'الحدود',
                      'tool': True,
                      'howto': [],
                      'sections': [['ماذا تعطي هذه الصفحة',
                                    'حتى 33 رابطًا في الدفعة. فيديو حتى 720p؛ مع Short أو Reel عمودي الحد هو الضلع '
-                                   'الأقصر (720×1280). كل فيديو نحو 10 دقائق. نحو 120 رابطًا في الساعة من عنوان '
+                                   'الأقصر (720×1280). كل فيديو نحو 60 دقيقة. نحو 120 رابطًا في الساعة من عنوان '
                                    'شبكة واحد. تصبح الصور والـ carousel صورًا مع «تلقائي». لا يلزم حساب. الإعلانات '
                                    'متوقفة حاليًا.'],
                                   
@@ -2964,7 +2964,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                            'وWikimedia وImgur وFlickr. يمكن أن تشترك في قائمة واحدة. التفاصيل: <a '
                            'href="/supported-sites/">المواقع المدعومة</a>.'),
                           ('هل هو مجاني؟',
-                           'نعم. في هذه الصفحة: 33 رابطًا وفيديو 720p ونحو 10 دقائق ونحو 120 رابطًا في الساعة '
+                           'نعم. في هذه الصفحة: 33 رابطًا وفيديو 720p ونحو 60 دقيقة ونحو 120 رابطًا في الساعة '
                            'من عنوان واحد. لا يلزم حساب.'),
                           
                           ('هل أحتاج إضافة أو تطبيقًا؟',
@@ -3014,7 +3014,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'فاترك «تلقائي». يعطي الـ carousel والمعرض، مع «تلقائي»، ملفًا لكل '
                                                 'شريحة.'],
                                                ['الحدود والخطوة التالية',
-                                                'هذه الصفحة: 720p ونحو 10 دقائق و33 رابطًا ونحو 120 في '
+                                                'هذه الصفحة: 720p ونحو 60 دقيقة و33 رابطًا ونحو 120 في '
                                                 'الساعة. بلا منشورات خاصة وبلا Stories. صف فاشل لا يوقف البقية.',
                                                 'انظر <a href="/limits/">الحدود</a> و<a '
                                                 'href="/how-to/youtube/">أدلة الشبكات</a> و<a '
@@ -3084,7 +3084,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'وتكتمل بقية القائمة. الموقع لا يسجّل الدخول، لذلك لا منشورات خاصة '
                                                 'ولا Stories — يُقال هذا الحد بوضوح لا كنجاح مخفي.'],
                                                ['الإعلانات',
-                                                'الإعلانات متوقفة حاليًا لكل زائر. الحدود 33 رابطًا و720p ونحو 10 دقائق. لا نختلق درجات للمنافسين، ولا نقول إن هذه الصفحة أسرع من كل موقع آخر. قد تكون بعض المصادر مثل YouTube أبطأ بسبب الوكيل.'],
+                                                'الإعلانات متوقفة حاليًا لكل زائر. الحدود 33 رابطًا و720p ونحو 60 دقيقة. لا نختلق درجات للمنافسين، ولا نقول إن هذه الصفحة أسرع من كل موقع آخر. قد تكون بعض المصادر مثل YouTube أبطأ بسبب الوكيل.'],
                                                ['متى تظل أداة أخرى مناسبة',
                                                 'إذا كنت تحتاج رابط TikTok واحدًا وتعرف واجهة ذلك الموقع، فقد تكفي '
                                                 'أداة الرابط الواحد. إذا احتجت قائمة متعددة الشبكات وأرشيفًا '
@@ -3112,7 +3112,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                            ['非公開、ログイン、Stories',
                                             'このサイトはどのネットワークにも入りません。非公開、友だち限定、パスワード付き、保護されたアカウント、Googleログインが必要な年齢制限のYouTube、Stories、ハイライトは、やり直しても開きません。ブラウザのシークレットウィンドウで、アカウントなしに開くか確認してください。'],
                                            ['長さ、画質、件数',
-                                            '上限は約10分と720p、一度に33件、1つのアドレスから1時間あたり約120件です。それを超えるとその行、またはしばらくの間、拒否されます。Dailymotionはログインなしで288pだけのことが多いです。'],
+                                            '上限は約60分と720p、一度に33件、1つのアドレスから1時間あたり約120件です。それを超えるとその行、またはしばらくの間、拒否されます。Dailymotionはログインなしで288pだけのことが多いです。'],
                                            ['特定のサイトで止まりやすいとき',
                                             'Facebookはデータセンターのアドレスを拒むことがよくあります。InstagramやTikTokも、短い間リクエストを制限することがあります。数分待って、失敗したリンクだけを再実行すると、通ることがあります。パスワードを入れても、ここの制限は解けません。'],
                                            ['ZIPとブラウザ',
@@ -3122,18 +3122,18 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                       ('なぜFacebookだけ失敗しやすいのですか？', 'データセンターのアドレスを拒むことが多いです。理由は行に出ます。'),
                                       ('ZIPが途中で止まりました。', 'ページを開いたままにして、もう一度試してください。サーバー上のコピーは、準備後約1時間で削除されます。')]},
         '/limits/': {'title': 'このサイトのダウンロード制限',
-                     'desc': '上限は33件、720p、約10分、1時間あたり約120件。',
+                     'desc': '上限は33件、720p、約60分、1時間あたり約120件。',
                      'h1': 'このサイトの制限',
                      'lead': 'このサイトはログインせず、非公開投稿やStoriesは開きません。下の表がこのサイトの制限です。同じツールは上にあります。',
                      'crumb': '制限',
                      'tool': True,
                      'sections': [['このページ',
-                                   '一度に33件のリンク、動画は最大720p（縦型のShortやReelは短い辺が上限で、720×1280）、長さは約10分、1つのアドレスから1時間あたり約120件です。アカウントは不要です。広告は現在オフです。'],
+                                   '一度に33件のリンク、動画は最大720p（縦型のShortやReelは短い辺が上限で、720×1280）、長さは約60分、1つのアドレスから1時間あたり約120件です。アカウントは不要です。広告は現在オフです。'],
                                   
                                   
                                   ['ZIPと保存期間',
                                    'ZIPはブラウザで作ります。失敗した行はfailures.txtに入ります。準備ができた約1時間後に、サーバー上のコピーは削除されます。']],
-                     'faq': [('無料で使えますか？', 'はい。33件、720p、約10分、アカウントなしで使えます。'),
+                     'faq': [('無料で使えますか？', 'はい。33件、720p、約60分、アカウントなしで使えます。'),
                              ('広告はありますか？', '現在オフです。'),
                              ]},
         '/faq/': {'title': 'よくある質問：一括ダウンローダーについて',
@@ -3166,7 +3166,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 '自動（動画または写真）は、動画をMP4、写真を画像のままにします。カルーセルやギャラリー、公開のImgurアルバムは、公開スライスごとにファイルになります。音声（MP3）は192 '
                                                 'kbpsの音だけを取り、静止画はスキップします。'],
                                                ['上限を超えないために',
-                                                '上限は720p、約10分、33件、1時間あたり約120件です。元にない画質は作りません。'],
+                                                '上限は720p、約60分、33件、1時間あたり約120件です。元にない画質は作りません。'],
                                                ['終わったあと',
                                                 'ZIPはブラウザで作ります。準備ができた約1時間後に、サーバー上のコピーは削除されます。失敗したリンクだけを、新しいリストに貼ってやり直せます。']],
                                   'faq': [('何サイトを混ぜられますか？', '同じリストに12サイトまで入れられます。'),
@@ -3228,7 +3228,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             '연령 제한 YouTube, 스토리, 하이라이트는 다시 시도해도 열리지 않습니다. 브라우저의 시크릿 창에서 계정 없이 열리는지 '
                                             '확인하세요.'],
                                            ['길이, 화질, 건수',
-                                            '한도는 약 10분과 720p, 한 번에 33개, 한 주소에서 시간당 약 120개입니다. 이를 넘으면 그 행이, 또는 잠시 동안 거절됩니다. Dailymotion은 로그인 없이 288p만인 경우가 많습니다.'],
+                                            '한도는 약 60분과 720p, 한 번에 33개, 한 주소에서 시간당 약 120개입니다. 이를 넘으면 그 행이, 또는 잠시 동안 거절됩니다. Dailymotion은 로그인 없이 288p만인 경우가 많습니다.'],
                                            ['특정 사이트에서 자주 멈출 때',
                                             'Facebook은 데이터 센터 주소를 거절하는 일이 많습니다. Instagram이나 TikTok도 짧은 시간 요청을 제한할 '
                                             '수 있습니다. 몇 분 기다렸다가 실패한 링크만 다시 실행하면 통과되는 경우가 있습니다. 비밀번호를 넣어도 여기 한도는 풀리지 '
@@ -3241,19 +3241,19 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                       ('왜 Facebook만 실패하기 쉬운가요?', '데이터 센터 주소를 거절하는 경우가 많습니다. 이유는 행에 나옵니다.'),
                                       ('ZIP이 중간에 멈췄습니다.', '페이지를 연 채로 두고 다시 시도하세요. 서버의 복사본은 준비 후 약 1시간 뒤에 삭제됩니다.')]},
         '/limits/': {'title': '이 사이트의 다운로드 한도',
-                     'desc': '한도는 33개, 720p, 약 10분, 시간당 약 120개. ',
+                     'desc': '한도는 33개, 720p, 약 60분, 시간당 약 120개. ',
                      'h1': '이 사이트의 한도',
                      'lead': '이 사이트는 로그인하지 않으며, 비공개 게시물이나 스토리는 열리지 않습니다. 아래 표가 이 사이트의 한도입니다. 같은 도구는 위에 있습니다.',
                      'crumb': '한도',
                      'tool': True,
                      'sections': [['이 페이지',
-                                   '한 번에 링크 33개, 동영상은 최대 720p(세로 Short나 Reel은 짧은 변이 한도이며 720×1280), 길이는 약 10분, 한 주소에서 시간당 약 120개입니다. 계정은 필요 없습니다. 광고는 현재 꺼져 있습니다.'],
+                                   '한 번에 링크 33개, 동영상은 최대 720p(세로 Short나 Reel은 짧은 변이 한도이며 720×1280), 길이는 약 60분, 한 주소에서 시간당 약 120개입니다. 계정은 필요 없습니다. 광고는 현재 꺼져 있습니다.'],
                                   
                                   
                                   ['ZIP과 보관 기간',
                                    'ZIP은 브라우저에서 만듭니다. 실패한 행은 failures.txt에 들어갑니다. 준비가 된 뒤 약 1시간이 지나면 서버의 복사본은 '
                                    '삭제됩니다.']],
-                     'faq': [('무료로 쓸 수 있나요?', '네. 33개, 720p, 약 10분, 계정 없이 쓸 수 있습니다.'),
+                     'faq': [('무료로 쓸 수 있나요?', '네. 33개, 720p, 약 60분, 계정 없이 쓸 수 있습니다.'),
                              ('광고가 있나요?', '현재 꺼져 있습니다.'),
                              ]},
         '/faq/': {'title': '자주 묻는 질문: 일괄 다운로더에 대해',
@@ -3292,7 +3292,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 '자동(동영상 또는 사진)은 동영상을 MP4로, 사진은 이미지로 둡니다. 캐러셀이나 갤러리, 공개 Imgur 앨범은 '
                                                 '공개 슬라이스마다 파일이 됩니다. 오디오(MP3)는 192 kbps의 소리만 가져오며 정지 이미지는 건너뜁니다.'],
                                                ['한도를 넘지 않으려면',
-                                                '한도는 720p, 약 10분, 33개, 시간당 약 120개입니다. 원본에 없는 화질은 만들지 않습니다.'],
+                                                '한도는 720p, 약 60분, 33개, 시간당 약 120개입니다. 원본에 없는 화질은 만들지 않습니다.'],
                                                ['끝난 뒤',
                                                 'ZIP은 브라우저에서 만듭니다. 준비가 된 뒤 약 1시간이 지나면 서버의 복사본은 삭제됩니다. 실패한 링크만 새 '
                                                 '목록에 붙여넣어 다시 시도할 수 있습니다.']],
@@ -3374,7 +3374,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                             'też za drugim razem. W oknie incognito sprawdź, czy adres otwiera się '
                                             'bez konta.'],
                                            ['Długość, jakość, liczba',
-                                            'Około 10 minut i 720p, 33 naraz, około 120 linków na godzinę z jednego adresu. Powyżej odrzucany jest ten wiersz albo następuje krótka przerwa. Dailymotion bez logowania często ma tylko 288p.'],
+                                            'Około 60 minut i 720p, 33 naraz, około 120 linków na godzinę z jednego adresu. Powyżej odrzucany jest ten wiersz albo następuje krótka przerwa. Dailymotion bez logowania często ma tylko 288p.'],
                                            ['Gdy jeden serwis często się zatrzymuje',
                                             'Facebook często odrzuca adresy centrów danych. Instagram i TikTok '
                                             'bywają przez chwilę ograniczać żądania. Poczekaj kilka minut i '
@@ -3401,13 +3401,13 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                      'crumb': 'Limity',
                      'tool': True,
                      'sections': [['Ta strona',
-                                   '33 linki naraz, film do 720p (pionowy Short albo Reel ma limit na krótszym boku, 720×1280), około 10 minut, około 120 linków na godzinę z jednego adresu. Konto nie jest potrzebne. Reklamy są obecnie wyłączone.'],
+                                   '33 linki naraz, film do 720p (pionowy Short albo Reel ma limit na krótszym boku, 720×1280), około 60 minut, około 120 linków na godzinę z jednego adresu. Konto nie jest potrzebne. Reklamy są obecnie wyłączone.'],
                                   
                                   
                                   ['ZIP i czas przechowywania',
                                    'ZIP powstaje w przeglądarce. Nieudane wiersze trafiają do failures.txt. Około '
                                    'godziny po przygotowaniu kopia na serwerze jest usuwana.']],
-                     'faq': [('Czy to wystarczy?', 'Tak. 33 linki, 720p, około 10 minut, bez konta.'),
+                     'faq': [('Czy to wystarczy?', 'Tak. 33 linki, 720p, około 60 minut, bez konta.'),
                              
                              ('Czy są reklamy?', 'Obecnie wyłączone.'),
                              ]},
@@ -3423,13 +3423,15 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                 'Dźwięk (MP3) bierze publiczną ścieżkę w 192 kbps. '],
                                ['Czego strona nie obsługuje',
                                 'Prywatne treści, Stories, Highlights, hasła i YouTube z ograniczeniem wieku '
-                                'wymagającym logowania Google odpadają. Strona playlisty YouTube pobiera do 33 filmów w jednym zadaniu. Tablic, profili i photostreamów strona nie przegląda w całości. Wyjątkiem jest publiczny album Imgura. Wikimedia to tylko bieżący plik.'],
+                                'wymagającym logowania Google odpadają. Playlist, tablic, profili i photostreamów '
+                                'strona nie przegląda w całości. Wyjątkiem jest publiczny album Imgura. Wikimedia '
+                                'to tylko bieżący plik.'],
                                ['Jak powstaje ZIP',
                                 'ZIP powstaje w przeglądarce. Porażki trafiają do failures.txt, reszta idzie '
                                 'dalej. Około godziny po przygotowaniu kopia na serwerze jest usuwana.']],
                   'faq': [('Stories albo Highlights?', 'Nie. W żadnym serwisie, bo strona się nie loguje.'),
                           ('Playlista jednym linkiem?',
-                           'Strona playlisty YouTube (youtube.com/playlist?list=…) pobiera filmy z listy, do 33 w jednym zadaniu. Jeśli playlista jest dłuższa, wchodzi tylko pierwszych 33 i strona o tym informuje. Publiczny album Imgura też się rozwija. Link watch?v=…&list=… nadal zapisuje tylko ten film. Tablice, profile, kanały i YouTube Mix nie są pobierane jako cała kolekcja.'),
+                           'Nie. Wklej każdy potrzebny film. Wyjątkiem jest publiczny album Imgura.'),
                           ('Jakość MP3?', '192 kbps.'),
                           ('Czy są reklamy?', 'Obecnie wyłączone.'),
                           ('Czy po porażce zostają inne pliki?',
@@ -3455,7 +3457,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'każdy publiczny slajd. Dźwięk (MP3) bierze tylko dźwięk w 192 '
                                                 'kbps i pomija nieruchome zdjęcia.'],
                                                ['Jak nie przekroczyć limitu',
-                                                'Limit 720p, około 10 minut, 33 pozycje, około 120 linków na godzinę. Jakości, której nie ma w źródle, ta strona nie stworzy.'],
+                                                'Limit 720p, około 60 minut, 33 pozycje, około 120 linków na godzinę. Jakości, której nie ma w źródle, ta strona nie stworzy.'],
                                                ['Po zakończeniu',
                                                 'ZIP powstaje w przeglądarce. Około godziny po przygotowaniu kopia '
                                                 'na serwerze jest usuwana. Nieudane linki możesz wkleić do nowej '
@@ -3493,7 +3495,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                            ['Czego nie obsługujemy',
                                             'Prywatne treści, hasła, chronione konta, zamknięte grupy, '
                                             'ograniczenie wieku wymagające logowania Google, Stories, Highlights, '
-                                            'sam tekst, całe kanały, tablice, profile, photostreamy (strona playlisty YouTube pobiera do 33 filmów) oraz stare '
+                                            'sam tekst, całe playlisty, tablice, profile, photostreamy oraz stare '
                                             'wersje i całe kategorie Wikimedia. Ta lista nie jest obietnicą '
                                             'przyszłej obsługi.']],
                               'faq': [('Posty wymagające logowania?', 'Nie. Tylko to, co otwiera się bez konta.'),
@@ -3524,7 +3526,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'też znaczy, że nie przekazujesz hasła. Zapisujemy tylko to, co '
                                                 'jest publiczne.'],
                                                ['Fakty o jakości, cenie i reklamach',
-                                                'Limit 720p, około 10 minut i 33 pozycje. Jeśli publiczny plik Dailymotion ma 288p, więcej nie powstanie. Reklamy są obecnie wyłączone. Nie podajemy liczb, że jesteśmy zawsze szybsi od innych.'],
+                                                'Limit 720p, około 60 minut i 33 pozycje. Jeśli publiczny plik Dailymotion ma 288p, więcej nie powstanie. Reklamy są obecnie wyłączone. Nie podajemy liczb, że jesteśmy zawsze szybsi od innych.'],
                                                ['Jak powstaje ZIP i jak długo jest trzymany',
                                                 'ZIP powstaje w przeglądarce. Około godziny po przygotowaniu kopia '
                                                 'na serwerze jest usuwana. Zapisuj tylko to, do czego masz prawo. '
@@ -3574,13 +3576,13 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                       ('MP3 en mijn foto’s zijn weg.',
                                        'In de MP3-modus worden stilstaande beelden overgeslagen. Gebruik Auto.')]},
         '/limits/': {'title': 'Downloadlimieten van deze site',
-                     'desc': '33 links tegelijk, 720p, ongeveer 10 minuten per video en ongeveer 120 links per uur.',
+                     'desc': '33 links tegelijk, 720p, ongeveer 60 minuten per video en ongeveer 120 links per uur.',
                      'h1': 'Limieten',
                      'lead': 'Het hulpmiddel hierboven werkt binnen de limieten tot je bent aangemeld.',
                      'crumb': 'Limieten',
                      'tool': True,
                      'sections': [['Limieten',
-                                   '33 links per taak, video tot 720p (bij een verticale Short of Reel op de korte zijde, 720×1280), ongeveer 10 minuten, en ongeveer 120 links per uur vanaf één adres. Een account is niet nodig. Advertenties staan momenteel uit.'],
+                                   '33 links per taak, video tot 720p (bij een verticale Short of Reel op de korte zijde, 720×1280), ongeveer 60 minuten, en ongeveer 120 links per uur vanaf één adres. Een account is niet nodig. Advertenties staan momenteel uit.'],
                                   
                                   ['Wat nooit opengaat',
                                    'Privéberichten, Stories, Highlights, wachtwoordbestanden en leeftijdsbeperkte '
@@ -3647,7 +3649,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                                 'stopt de rest niet; de reden staat in de rij en in failures.txt. '
                                                 'Ongeveer een uur later verdwijnt de serverkopie.'],
                                                ['Limieten in het kort',
-                                                '720p, ongeveer 10 minuten, ongeveer 120 links per uur vanaf één adres. ']],
+                                                '720p, ongeveer 60 minuten, ongeveer 120 links per uur vanaf één adres. ']],
                                   'faq': [('Kan ik sites mengen in één taak?',
                                            'Ja. Dat is juist het punt: één ZIP.'),
                                           ('Moet ik een account maken?', 'Niet voor deze site.'),
@@ -3667,7 +3669,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                               'sections': [['De twaalf netwerken',
                                             'YouTube (video’s en Shorts, geen hele afspeellijst), Instagram (Reels, video’s, foto’s, carrousels; geen Stories of Highlights), TikTok (video’s en dia’s, zonder het TikTok-watermerk), Facebook (één best videobestand, HD als het er is), X (x.com en twitter.com), Pinterest (pins, geen heel bord), Reddit (media, geen platte tekst), Vimeo (geen wachtwoord), Dailymotion (zonder aanmelding vaak 288p), Imgur (een openbaar album geeft een bestand per foto), Flickr (losse foto’s, geen fotostream) en Wikimedia (alleen het huidige bestand).'],
                                            ['Wat voor alle sites geldt',
-                                            'Alleen wat zonder aanmelding openbaar is. Collecties worden niet afgelopen, op een openbaar Imgur-album na. 33 links, 720p en ongeveer 10 minuten.'],
+                                            'Alleen wat zonder aanmelding openbaar is. Collecties worden niet afgelopen, op een openbaar Imgur-album na. 33 links, 720p en ongeveer 60 minuten.'],
                                            ['Sites die we niet claimen',
                                             'Deze pagina is geen lijst van elke denkbare dienst. Als een netwerk '
                                             'hier niet staat, behandelt de site die link niet als ondersteund. We '
@@ -3692,7 +3694,7 @@ GUIDES = {'es': {'/troubleshooting/': {'title': 'Solucionar errores de descarga 
                                   'sections': [['Wat je hier wél in één taak doet',
                                                 'Een mislukte rij gaat naar failures.txt en stopt de rest niet.'],
                                                ['Waar we niet omheen praten',
-                                                'De site logt niet in. Stories, Highlights, privéposts en leeftijdsbeperkte YouTube-video’s die een Google-aanmelding vragen, ontbreken hier bewust. De kwaliteit is 720p en ongeveer 10 minuten. Een YouTube-playlistpagina downloadt tot 33 video’s in één opdracht. Borden, profielen en kanalen worden niet als collectie afgelopen, op een openbaar Imgur-album na.'],
+                                                'De site logt niet in. Stories, Highlights, privéposts en leeftijdsbeperkte YouTube-video’s die een Google-aanmelding vragen, ontbreken hier bewust. De kwaliteit is 720p en ongeveer 60 minuten. Een playlist, bord of profiel wordt niet als collectie afgelopen, op een openbaar Imgur-album na.'],
                                                ['Snelheid en eerlijke vergelijking',
                                                 'Wachttijd hangt af van de bron, de lengte van de bestanden, de '
                                                 'wachtrij en je verbinding. We publiceren geen verzonnen scores '

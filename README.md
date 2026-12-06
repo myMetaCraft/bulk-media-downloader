@@ -55,7 +55,9 @@ Set these on the Railway service. Nothing below has to be set for a normal free-
 | `MAX_LINKS` | `33` | links in one job |
 | `LINKS_PER_HOUR` | `120` | per visitor IP, counted in memory |
 | `MAX_QUALITY` | `720` | tallest video allowed (`360`, `480`, `720` or `1080`) |
-| `MAX_DURATION_SECONDS` | `600` | longer videos are refused |
+| `MAX_DURATION_SECONDS` | `3600` | longer videos are refused |
+| `FULL_QUALITY_SECONDS` | `600` | a video longer than this is saved at `LONG_VIDEO_HEIGHT` and its row says so (MP3 keeps full audio) |
+| `LONG_VIDEO_HEIGHT` | `360` | picture height for long videos |
 | `YOUTUBE_FREE_MAX_HEIGHT` | `720` | tallest YouTube picture for a free visitor. Premium can go higher. Other sites ignore this |
 | `YOUTUBE_FREE_MAX_MB` | `300` | a free YouTube video larger than this is refused before the file is pulled through the proxy |
 | `MAX_FILE_BYTES` | `300000000` | yt-dlp per-file cap |
@@ -66,6 +68,9 @@ Set these on the Railway service. Nothing below has to be set for a normal free-
 | `PROXY_URL_CHEAP` | unset | optional HTTP proxy. Tried after a direct lookup is blocked. Media uses it only if a direct download of that result fails |
 | `PROXY_URL_RESIDENTIAL` | unset | optional second proxy, only after the cheap one fails, and only for platforms in `PROXY_PLATFORMS` |
 | `PROXY_PLATFORMS` | `instagram,youtube` | which platforms may fall through to the residential proxy |
+| `PROXY_FIRST_PLATFORMS` | `instagram` | platforms whose lookup starts on the cheap proxy; all others start direct |
+| `PROXY_JOB_CAP_MB` | `100` | most paid-proxy bytes one job may use; above it the proxy is off for that job and the link fails with a clear message |
+| `ROTATE_PLATFORMS` | `youtube` | platforms whose links get a random source address from the server's IPv6 /64 (`deploy/ipv6-anyip.sh`); `YT_IPV6_ROTATE=0` turns it off |
 | `EXTRACT_CACHE_SECONDS` | `600` | remember a successful lookup, and never longer than the media URL's `expire` timestamp |
 | `LICENSES` | unset | extra premium tokens, or `token:premium`. Keys issued by FastSpring are stored separately |
 | `FASTSPRING_STORE` | unset | popup storefront path. Also put it in `site/config.js`. The server repeats it on `/api/config` and does not treat it as a secret |
@@ -103,7 +108,9 @@ Inline advertisement slots live in `site/ads.js` and on the downloader pages onl
 
 On the API host, a private stats page lives at `/stats` (for example `https://api.bulkmediadownloader.com/stats`). It is not on the public website, is not linked from anywhere, and sends `noindex`. The page stays off until `STATS_PASSWORD` is set on the server. Do not commit that password. The same numbers can be printed with `python server/stats.py --log-dir /data/logs --days 14` or `sh deploy/job-stats.sh --weekly`. Country lookup uses the free DB-IP Lite Country database (CC BY 4.0), which is downloaded at start and about once a month into `/data/geo`. Logs still keep about 14 days and never include raw IP addresses.
 
-`GET /healthz` includes `proxy_bytes` with `in`, `out` and `requests` for each proxy that was started. Each finished job also logs `proxy job=... extract=yes|no media=yes|no bytes=...`. That byte count is what the proxy carried for the job, lookup plus any media that could not be fetched directly. The same summary is on the job status as `proxy`.
+Pasted collection links (playlists, channels, profiles, boards, albums, sets, hashtag or sound pages) are refused per row: "Collections aren't supported. Paste each video link separately." A single post with several photos or videos (Instagram carousel, X post with two videos, Reddit gallery) still saves everything in it.
+
+`GET /healthz` includes `proxy_job_cap_mb`, `ipv6_rotation`, and `proxy_bytes` with `in`, `out` and `requests` for each proxy that was started. Each finished job also logs `proxy job=... extract=yes|no media=yes|no bytes=...`. That byte count is what the proxy carried for the job, lookup plus any media that could not be fetched directly. The same summary is on the job status as `proxy`.
 
 ### Hetzner VPS
 
