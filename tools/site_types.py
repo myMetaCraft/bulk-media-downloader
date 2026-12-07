@@ -114,10 +114,10 @@ def register(page, TOOL, LIMITS_TABLE):
         """
 <h2>Video pins, not a whole board</h2>
 <p>This page is for public Pinterest pins that have a video. Each pin is saved as MP4, up to 720p on this page when Pinterest offers that size. Paste the pin address itself. A board, a profile, or a search page is not a single file and will not download the whole board for you; copy each pin you want.</p>
-<p>The box is the same bulk tool as the <a href="/pinterest-downloader/">Pinterest downloader</a>. You can mix video pins with image pins, or with YouTube and Instagram links, in one list. Leave Auto selected if the list also contains still images. Choose Audio (MP3) only when you want the sound of a video pin at 192 kbps.</p>
+<p>The box is the same bulk tool as the <a href="/pinterest-downloader/">Pinterest downloader</a>. You can mix video pins with image pins, or with YouTube and Instagram links, in one list. Leave Auto selected if the list also contains still images. Choose Audio (MP3) only when you want the sound of a video pin at 192 kbps. Still photos and carousels are covered on the <a href="/pinterest-image-downloader/">Pinterest image downloader</a>.</p>
 <h2>What this page will not do</h2>
 <p>It does not log in to Pinterest. Secret pins and boards you can only see when signed in cannot be saved. It does not crawl a board and invent a list of every pin. If a pin is unavailable, that row shows the reason and is listed in failures.txt.</p>
-<p>Related: <a href="/pinterest-downloader/">Pinterest downloader</a>, <a href="/how-to/pinterest/">bulk Pinterest guide</a>, <a href="/mp3-downloader/">MP3 downloader</a>.</p>
+<p>Related: <a href="/pinterest-downloader/">Pinterest downloader</a>, <a href="/pinterest-image-downloader/">Pinterest images</a>, <a href="/how-to/pinterest/">bulk Pinterest guide</a>, <a href="/mp3-downloader/">MP3 downloader</a>.</p>
 """,
         [
             ('Can I paste a board link and get every pin?', 'No. Copy each public pin you want. A board link is not a list of files.'),
@@ -129,6 +129,41 @@ def register(page, TOOL, LIMITS_TABLE):
             ('Copy each video pin', 'Open the public pin and copy the pin link, not a board or a profile.'),
             ('Paste up to 33 links', 'Video pins can share a batch with image pins or other sites.'),
             ('Download the ZIP', 'Video pins become MP4. Leave Auto on if the list also has pictures.'),
+        ],
+    )
+
+    add(
+        '/pinterest-image-downloader/',
+        'Pinterest Image Downloader - Save Pin Photos in Bulk',
+        'Save public pin photos in bulk. Paste up to 33 links and download one ZIP of pictures. Free, no install.',
+        'Pinterest Image Downloader',
+        'Paste public Pinterest pin links and save the still photos in one ZIP. A carousel keeps every slide. Up to 33 links, free, with no Pinterest account.',
+        'Pinterest images',
+        """
+<h2>Copy a pin, not a board</h2>
+<p>Open the public pin and copy its link. A pin address looks like pinterest.com/pin/&lt;id&gt;. A short pin.it link works when it points at that one pin. On a phone, use Share, then Copy link.</p>
+<p>This Pinterest image downloader saves the pins you paste. It does not open a board, a profile, or a search page and download every pin on it. Add each pin link separately, up to 33.</p>
+<h2>Still images, carousels, and video pins</h2>
+<p>Leave Auto selected. A still pin is saved as a picture: the largest image Pinterest serves publicly for that pin, which is the originals file when the pin lists one. A carousel, or any single pin that holds several photos, saves every slide as its own file. A video pin becomes an MP4, up to 720p (360p over 10 minutes) and up to 60 minutes. Notes for video pins are on the <a href="/pinterest-video-downloader/">Pinterest video downloader</a>. It uses the same box.</p>
+<p>The same list works as a Pinterest photo downloader or a Pinterest picture downloader. To download Pinterest images, paste the pin links and press Download once. You get one ZIP.</p>
+<h2>Mix pins with other sites</h2>
+<p>The box is the same bulk tool as the <a href="/pinterest-downloader/">Pinterest downloader</a>. You can mix pin links with YouTube, Instagram, Flickr, or other supported sites, up to 33, and still get one ZIP. There is no extension and no app. Ads are currently off.</p>
+<h2>What fails</h2>
+<p>The site never logs in to Pinterest. A pin that only appears after you sign in cannot be saved. A shop pin or an article pin with no public image has nothing to download, and that row says so. A removed pin fails the same way. The reason is on that row and in failures.txt. The other links still finish.</p>
+<p>A public pin is not automatically yours to reuse. Download only images you created or have the right to keep. See the <a href="/terms/">terms</a>.</p>
+<p>Related: <a href="/pinterest-downloader/">Pinterest downloader</a>, <a href="/pinterest-video-downloader/">Pinterest videos</a>, <a href="/how-to/pinterest/">bulk Pinterest guide</a>.</p>
+""",
+        [
+            ('How do I download Pinterest images?', 'Copy a public pin link, pinterest.com/pin/id or a pin.it link to that pin, paste up to 33, and press Download. Auto saves the still image.'),
+            ('Does a carousel save every photo?', 'Yes. A carousel, or one pin with several photos, saves each public slide as its own file in the ZIP.'),
+            ('What size is the picture?', 'The largest image Pinterest serves publicly for that pin. When the pin lists an originals file, that is the one saved.'),
+            ('Can I paste a board or a profile?', 'No. Add each pin link separately. Boards, profiles, and search pages are not expanded.'),
+            ('What if the pin is a video, a shop pin, or login-only?', 'A public video pin is saved as MP4, up to 720p. A shop or article pin with no public image, a removed pin, and a pin that needs a login cannot be saved.'),
+        ],
+        [
+            ('Copy each pin link', 'Copy pinterest.com/pin/id or a pin.it link to one public pin. A board or profile is not enough.'),
+            ('Paste up to 33 links', 'Add each pin, or paste a list into one field. Other sites can share the batch.'),
+            ('Download one ZIP', 'Leave Auto selected. Still pins and carousel slides are saved as pictures.'),
         ],
     )
 

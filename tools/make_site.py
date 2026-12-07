@@ -1172,6 +1172,7 @@ RELATED = """<h2>Downloaders for each site</h2>
 <li><a href="/twitter-downloader/">Twitter video downloader</a></li>
 <li><a href="/twitter-gif-downloader/">Twitter GIF downloader</a></li>
 <li><a href="/pinterest-downloader/">Pinterest downloader</a></li>
+<li><a href="/pinterest-image-downloader/">Pinterest image downloader</a></li>
 <li><a href="/reddit-downloader/">Reddit video downloader</a></li>
 <li><a href="/vimeo-downloader/">Vimeo downloader</a></li>
 <li><a href="/dailymotion-downloader/">Dailymotion downloader</a></li>
@@ -1183,12 +1184,12 @@ RELATED = """<h2>Downloaders for each site</h2>
 if not HIDE_SOUNDCLOUD_UNTIL_ADSENSE:
     RELATED = RELATED[:-5] + '<li><a href="/soundcloud-downloader/">SoundCloud downloader</a></li>\n</ul>'
 
-page('/', 'Bulk Video Downloader: Download Multiple Videos at Once',
-     'Download multiple videos at once. Paste up to 33 YouTube, Instagram, TikTok, Facebook, or X links and save one ZIP of MP4, MP3, or photos.',
-     'Bulk Video Downloader', f"""
+page('/', 'Bulk Video Downloader - Batch Download Multiple Videos Free',
+     'Paste up to 33 links and save one ZIP of MP4, MP3, or photos. Free, no install. Download your batch now.',
+     'Bulk Video Downloader: Batch Download Many Links at Once', f"""
 <section class="hero">
-  <h1>Bulk Video Downloader</h1>
-  <p class="lead">Download multiple videos at once. Add up to 33 public links, or paste a list into one field, and save one ZIP on your device. No account and no extension.</p>
+  <h1>Bulk Video Downloader: Batch Download Many Links at Once</h1>
+  <p class="lead">Download multiple videos at once. Paste a list of up to 33 public links and save one ZIP on your device. Free, with no account and no extension.</p>
   {TOOL}
 </section>
 <p class="small">On this page: video up to 720p (360p over 10 minutes) and up to 60 minutes. Photos are saved as pictures. See the <a href="/limits/">limits</a>.</p>
@@ -1201,6 +1202,9 @@ page('/', 'Bulk Video Downloader: Download Multiple Videos at Once',
 </ol>
 {LIMITS_TABLE}
 <div class="prose">
+<h2>Batch download a list of links</h2>
+<p>Bulk Media Downloader takes the whole list. Paste your links, one per line, up to 33. One Download click builds one ZIP, and YouTube, Instagram, TikTok, and the other sites on this page can share that batch.</p>
+<p>Use it as a batch video downloader when the list is videos, as a bulk downloader when the list also has photos, or as a bulk link downloader when every row is a different site. A multiple video downloader list still stops at 33 links and about 120 links per hour from one address.</p>
 <h2>One ZIP, not one download per link</h2>
 <p>Most downloaders take a single address and hand you one file. This page is a bulk video downloader: the list is the job. Successful files go into one ZIP named for the batch. A link that fails is written into failures.txt inside that ZIP, and the rest of the list still finishes.</p>
 <p>When the file host allows a web page to read the file, your browser fetches it directly. When it does not, the server streams the file or joins separate picture and sound into one MP4, and the ZIP is still built in your browser. Files the server has to hold are deleted about an hour after the ZIP is ready.</p>
@@ -1727,7 +1731,7 @@ landing('/pinterest-downloader/', 'Pinterest downloader',
 <h3>Download the ZIP</h3>
 <p>Press Download. When the rows finish, your browser saves one ZIP with a file for every pin that worked, and a short failure report for the ones that did not.</p>
 <h2>Download Pinterest images and photos</h2>
-<p>A picture pin is saved as an image file, the one Pinterest serves for that pin, so it opens in any gallery or editor. A carousel pin is saved as one picture per slide, in order. This page saves the media on the pin, not a screenshot of the Pinterest page, so there is no frame, button, or comment around the picture.</p>
+<p>A picture pin is saved as an image file, the one Pinterest serves for that pin, so it opens in any gallery or editor. A carousel pin is saved as one picture per slide, in order. This page saves the media on the pin, not a screenshot of the Pinterest page, so there is no frame, button, or comment around the picture. The <a href="/pinterest-image-downloader/">Pinterest image downloader</a> has the steps for still photos and carousels. It uses the same box.</p>
 <h2>Download a Pinterest video</h2>
 <p>A pin with a public video becomes an MP4, up to 720p (360p over 10 minutes) and up to 60 minutes. You do not need the Pinterest app or an extension to save it. If you mostly collect video pins, the <a href="/pinterest-video-downloader/">Pinterest video downloader</a> page has notes for that case; it uses the same box.</p>
 <h2>A whole list of pins in one go</h2>
