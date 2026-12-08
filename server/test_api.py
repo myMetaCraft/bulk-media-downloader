@@ -2788,6 +2788,87 @@ class ProxyExhaustedTest(unittest.TestCase):
         self.assertEqual(web.meta.fail_reason(text), 'proxy_exhausted')
 
 
+class MediaFallbackToProtonTest(unittest.TestCase):
+    """The lookup worked through a WARP exit but the file download was refused (403): try Proton before any paid proxy."""
+
+    WARP = 'socks5://127.0.0.1:40005'
+    PROTON = ['socks5://127.0.0.1:40201', 'socks5://127.0.0.1:40202', 'socks5://127.0.0.1:40203', 'socks5://127.0.0.1:40204']
+
+    def setUp(self):
+        self.saved = (engine.download_info, engine._download, extract.plan, web.RES_LOCAL, web.CHEAP_LOCAL,
+                      list(proton.EXITS), dict(proton.PLATFORM_EXITS), web._proxy_exhausted)
+        proton.EXITS = list(self.PROTON)
+        proton.PLATFORM_EXITS = {'youtube': [], 'instagram': []}
+        proton._COOLING.clear()
+        web.RES_LOCAL = 'http://residential.example:9'
+        self.steps = []
+
+    def tearDown(self):
+        (engine.download_info, engine._download, extract.plan, web.RES_LOCAL, web.CHEAP_LOCAL,
+         proton.EXITS, proton.PLATFORM_EXITS, web._proxy_exhausted) = self.saved
+        proton._COOLING.clear()
+
+    def _item(self):
+        jid = web.new_job('https://www.youtube.com/watch?v=fffffffffff', '720', '203.0.113.221')
+        job = web.JOBS[jid]
+        it = job['items'][0]
+        it.update(proxy_tier='warp', proxy_extract='warp', warp_exit=self.WARP, info={'id': 'warp-lookup'})
+        return job, it
+
+    def _wire(self, good_proton):
+        steps = self.steps
+
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None, **_kw):
+            steps.append(('extract', proxy))
+            return {'title': 't', 'delivery': 'server', 'assets': [], 'reason': 'merge', 'info': {'id': proxy}}
+
+        def fetch(item, quality, folder, overrides=None, info=None):
+            proxy = (overrides or {}).get('proxy')
+            steps.append(('media', proxy))
+            if proxy != good_proton:
+                raise RuntimeError('ERROR: unable to download video data: HTTP Error 403: Forbidden')
+            path = os.path.join(folder, 'clip.mp4')
+            with open(path, 'wb') as handle:
+                handle.write(b'video-bytes')
+            item['files'] = [path]
+
+        extract.plan = plan
+        engine.download_info = lambda item, quality, folder, info, overrides=None: fetch(item, quality, folder, overrides, info)
+        engine._download = fetch
+
+    def test_refused_file_falls_to_proton_not_the_paid_proxy(self):
+        self._wire(self.PROTON[1])      # first Proton exit is refused too, the second works
+        web._proxy_exhausted = lambda tier: True
+        job, it = self._item()
+        sub = tempfile.mkdtemp()
+        web._download_on_server(job, it, sub, None)
+        self.assertEqual(it.get('proxy_media'), 'proton')
+        self.assertEqual(it.get('proxy_extract'), 'proton')
+        self.assertTrue(it['files'])
+        media = [p for kind, p in self.steps if kind == 'media']
+        self.assertIn(self.PROTON[0], media)
+        self.assertIn(self.PROTON[1], media)
+        self.assertNotIn('http://residential.example:9', media)
+        self.assertNotIn(('extract', 'http://residential.example:9'), self.steps)
+
+    def test_paid_proxy_is_skipped_when_exhausted_even_after_proton_fails(self):
+        self._wire('socks5://nothing')   # no exit works
+        web._proxy_exhausted = lambda tier: True
+        job, it = self._item()
+        with self.assertRaises(Exception):
+            web._download_on_server(job, it, tempfile.mkdtemp(), None)
+        media = [p for kind, p in self.steps if kind == 'media']
+        self.assertNotIn('http://residential.example:9', media)
+        self.assertEqual(len({p for p in media if p in self.PROTON}), web.MEDIA_FREE_HOPS)
+
+    def test_paid_proxy_still_used_last_when_it_has_data(self):
+        self._wire('http://residential.example:9')
+        web._proxy_exhausted = lambda tier: False
+        job, it = self._item()
+        web._download_on_server(job, it, tempfile.mkdtemp(), None)
+        self.assertEqual(it.get('proxy_media'), 'residential')
+
+
 if __name__ == '__main__':
     try:
         unittest.main()

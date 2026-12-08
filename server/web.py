@@ -1135,6 +1135,41 @@ def _media_unreliable(err):
     ))
 
 
+MEDIA_FREE_HOPS = max(0, _int_env('MEDIA_FREE_HOPS', 3))   # Proton exits tried after a refused file download
+
+
+def _media_route_failed(err):
+    """The file download (not the lookup) failed in a way another exit can fix: 403, bot check, empty file, TLS."""
+    return _media_unreliable(err) or _blocked(f'{err}\n{engine.friendly(err)}')
+
+
+def _reextract_and_fetch(job, it, sub, match_filter, tier):
+    """Look the link up again through the proxy of `tier` ('proton' or 'residential') and save the file there.
+    -> the error, or None when the file was saved."""
+    it['files'] = []
+    it.pop('info', None)
+    it['proxy_tier'] = it['proxy_extract'] = tier
+    proxy = _item_proxy(job, it, tier)
+    limits = job.get('limits') or tiers.limits_for('free', MAX_LINKS, _cap(), MAX_DURATION)
+    try:
+        chosen = extract.plan(
+            it['url'], quality_for(job, it), job.get('photos'), proxy, COOKIES_FILE or None,
+            _duration_filter_for(limits['max_duration']))
+        if chosen.get('title'):
+            it['title'] = chosen['title']
+        it['info'] = chosen.pop('info', None)
+        _remember_chosen(it, chosen)
+        if chosen.get('assets'):
+            it['assets'] = chosen['assets']
+    except Exception as error:
+        return error
+    err = _fetch_media(job, it, sub, match_filter, proxy)
+    if err is None:
+        it['proxy_media'] = tier
+        _store_proxy(job)
+    return err
+
+
 def _download_on_server(job, it, sub, match_filter):
     """Save a merged file or an MP3 on this machine.
 
@@ -1169,32 +1204,22 @@ def _download_on_server(job, it, sub, match_filter):
             if err is None:
                 it['proxy_media'] = it['proxy_extract']
                 _store_proxy(job)
+    # The lookup went through a free exit (WARP or Proton) but the file itself was refused (403, bot check, empty
+    # file): look the link up again through the next free Proton exits before any paid proxy.
+    if (err and _media_route_failed(err) and (it.get('platform') or '').lower() in RES_PLATFORMS
+            and it.get('proxy_extract') in ('warp', 'proton')):
+        hops = 0
+        while err and _media_route_failed(err) and hops < MEDIA_FREE_HOPS and _assign_proton(it):
+            hops += 1
+            if any(w in str(err).lower() for w in ('not a bot', 'sign in to confirm')) and it.get('proton_exit'):
+                proton.bad(it['proton_exit'], f"{it['platform']} bot check")
+            print(f"media fallback for {it['platform']}: proton hop {hops}", flush=True)
+            err = _reextract_and_fetch(job, it, sub, match_filter, 'proton')
+    # Paid residential proxy: only when it is configured, not out of data (407), and the job is under its cap.
     if (err and _media_unreliable(err) and (it.get('platform') or '').lower() in RES_PLATFORMS
-            and it.get('proxy_extract') != 'residential' and _local_proxy('residential')
+            and it.get('proxy_extract') != 'residential' and _paid_ready('residential')
             and not _job_over_proxy_cap(job)):
-        res = _item_proxy(job, it, 'residential')
-        it['files'] = []
-        it.pop('info', None)
-        it['proxy_tier'] = it['proxy_extract'] = 'residential'
-        limits = job.get('limits') or tiers.limits_for('free', MAX_LINKS, _cap(), MAX_DURATION)
-        try:
-            chosen = extract.plan(
-                it['url'], quality_for(job, it), job.get('photos'), res, COOKIES_FILE or None,
-                _duration_filter_for(limits['max_duration']))
-            if chosen.get('title'):
-                it['title'] = chosen['title']
-            it['info'] = chosen.pop('info', None)
-            _remember_chosen(it, chosen)
-            if chosen.get('assets'):
-                it['assets'] = chosen['assets']
-        except Exception as error:
-            err = error
-            chosen = None
-        if chosen is not None:
-            err = _fetch_media(job, it, sub, match_filter, res)
-            if err is None:
-                it['proxy_media'] = 'residential'
-                _store_proxy(job)
+        err = _reextract_and_fetch(job, it, sub, match_filter, 'residential')
     it.pop('info', None)   # a lookup can be large (every format); it is not needed once the file is saved
     files = [f for f in it.get('files') or [] if os.path.isfile(f) and not _still_frame(f)]
     if job.get('photos') and not any(a.get('upstream') for a in it.get('assets') or []):
