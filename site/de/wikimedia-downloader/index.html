@@ -292,6 +292,16 @@ html.no-ads .ad-slot{display:none !important}
   function loadGa() {
     if (window.__bmdGaLoaded) return;
     window.__bmdGaLoaded = true;
+    /* Load Google Analytics after the page has loaded and the browser is idle,
+       so its start-up does not delay an early tap or key press. */
+    var later = function () {
+      if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(insertGa, {timeout: 3000});
+      else insertGa();
+    };
+    if (document.readyState === 'complete') setTimeout(later, 1000);
+    else window.addEventListener('load', function () { setTimeout(later, 1000); });
+  }
+  function insertGa() {
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GID;
@@ -608,9 +618,10 @@ window.bmdTrack = function (name, params) {
   function fetchBytes(url) {
     return fetch(url, {mode: 'cors'}).then(function (r) {
       if (!r.ok) throw new Error('http ' + r.status);
-      return r.arrayBuffer();
-    }).then(function (buf) { return new Uint8Array(buf); });
+      return r.blob();
+    });
   }
+  function dataSize(d) { return d ? (typeof d.size === 'number' ? d.size : (d.length || 0)) : 0; }
   function zipProgress(done, total, bytes) {
     var mb = (bytes / 1048576).toFixed(1).replace(/\.0$/, '');
     $('err').textContent = t('building') + ' ' + done + '/' + total + ' · ' + mb + ' MB';
@@ -652,10 +663,10 @@ window.bmdTrack = function (name, params) {
             throw new Error('pack');
           }).then(function (data) {
             files.push({name: uniqueName(link.name || 'file', used), data: data});
-            zipProgress(files.length, tasks.length, files.reduce(function (sum, f) { return sum + f.data.length; }, 0));
+            zipProgress(files.length, tasks.length, files.reduce(function (sum, f) { return sum + dataSize(f.data); }, 0));
           }).catch(function () {
             failures.push((item.url || '') + '\n  ' + (link.name || url));
-            zipProgress(files.length + failures.length, tasks.length, files.reduce(function (sum, f) { return sum + f.data.length; }, 0));
+            zipProgress(files.length + failures.length, tasks.length, files.reduce(function (sum, f) { return sum + dataSize(f.data); }, 0));
           });
         });
       });
@@ -664,14 +675,53 @@ window.bmdTrack = function (name, params) {
     runPool(tasks, 4).then(function () {
       if (!files.length) { $('err').textContent = t('nothing'); ping('zip_empty', 0, failures.length, 0); return; }
       if (failures.length) files.push({name: 'failures.txt', data: new TextEncoder().encode('Bulk Media Downloader\nThese links could not be packed into the ZIP.\n\n' + failures.join('\n\n') + '\n')});
-      var blob = zipStore(files), a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'Bulk Media Downloader.zip';
-      document.body.appendChild(a); a.click(); a.remove();
-      ping('zip', files.length - (failures.length ? 1 : 0), failures.length, blob.size || 0);
-      $('err').textContent = '';
-      renderJob();
+      zipInBackground(files).then(function (blob) {
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'Bulk Media Downloader.zip';
+        document.body.appendChild(a); a.click(); a.remove();
+        ping('zip', files.length - (failures.length ? 1 : 0), failures.length, blob.size || 0);
+        $('err').textContent = '';
+        renderJob();
+      }).catch(function (e) { $('err').textContent = e.message || t('zip_fail'); });
     }).catch(function (e) { $('err').textContent = e.message || t('zip_fail'); });
+  }
+  /* Build the ZIP on a background thread (zip-worker.js) so the page can still react to taps.
+     Falls back to building it on this thread if workers are not available or the worker fails. */
+  function zipInBackground(files) {
+    return new Promise(function (resolve) {
+      var worker = null, url = null, settled = false;
+      function fallback() {
+        if (settled) return;
+        settled = true;
+        if (worker) { try { worker.terminate(); } catch (e) {} }
+        setTimeout(function () {
+          Promise.all(files.map(function (file) {
+            if (file.data instanceof Blob) return file.data.arrayBuffer().then(function (buf) { return {name: file.name, data: new Uint8Array(buf)}; });
+            return Promise.resolve(file);
+          })).then(function (ready) { resolve(zipStore(ready)); }, function (e) { resolve(Promise.reject(e)); });
+        }, 0);
+      }
+      if (typeof Worker !== 'function') { fallback(); return; }
+      try {
+        url = new URL('/zip-worker.js', location.href).href;
+        worker = new Worker(url);
+      } catch (e) { fallback(); return; }
+      worker.onmessage = function (e) {
+        if (settled) return;
+        if (e.data && e.data.blob) {
+          settled = true;
+          worker.terminate();
+          resolve(e.data.blob);
+        } else {
+          fallback();
+        }
+      };
+      worker.onerror = function (e) { if (e && e.preventDefault) e.preventDefault(); fallback(); };
+      try {
+        worker.postMessage({files: files.map(function (file) { return {name: file.name, data: file.data}; })});
+      } catch (e) { fallback(); }
+    });
   }
   function renderJob() {
     var box = $('res'); box.hidden = false; box.replaceChildren();

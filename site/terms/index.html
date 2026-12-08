@@ -201,6 +201,16 @@ html.no-ads .ad-slot{display:none !important}
   function loadGa() {
     if (window.__bmdGaLoaded) return;
     window.__bmdGaLoaded = true;
+    /* Load Google Analytics after the page has loaded and the browser is idle,
+       so its start-up does not delay an early tap or key press. */
+    var later = function () {
+      if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(insertGa, {timeout: 3000});
+      else insertGa();
+    };
+    if (document.readyState === 'complete') setTimeout(later, 1000);
+    else window.addEventListener('load', function () { setTimeout(later, 1000); });
+  }
+  function insertGa() {
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GID;
