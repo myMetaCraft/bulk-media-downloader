@@ -257,7 +257,7 @@ def _add_guides(page, TOOL, LIMITS_TABLE="", hide_soundcloud=False):
 </ol>
 <h2>Limits to keep in mind</h2>
 <p>Limits: 720p (360p over 10 minutes), up to 60 minutes per video, 33 links, about 120 links per hour from one address. Private posts, Stories, and login-only videos are skipped.</p>
-<p>Per-site guides: <a href="/how-to/youtube/">YouTube</a>, <a href="/how-to/instagram/">Instagram</a>, <a href="/how-to/tiktok/">TikTok</a>, <a href="/how-to/facebook/">Facebook</a>, <a href="/how-to/x/">X</a>. Also <a href="/supported-sites/">supported sites</a> and <a href="/compare-downloaders/">how this compares to single-link tools</a>.</p>
+<p>Per-site guides: <a href="/how-to/youtube/">YouTube</a>, <a href="/how-to/instagram/">Instagram</a>, <a href="/how-to/tiktok/">TikTok</a>, <a href="/how-to/facebook/">Facebook</a>, <a href="/how-to/x/">X</a>. Also <a href="/supported-sites/">supported sites</a>, the <a href="/video-link-downloader/">video link downloader</a> (how to copy a link on a phone or a computer), and <a href="/compare-downloaders/">how this compares to single-link tools</a>.</p>
 </div>
 """,
          tool=True, crumb='Bulk download guide',
@@ -282,6 +282,7 @@ def _add_guides(page, TOOL, LIMITS_TABLE="", hide_soundcloud=False):
 {LIMITS_TABLE}
 
 <div class="prose">
+<p>The <a href="/video-link-downloader/">video link downloader</a> uses this same box. It walks through copying a link on a phone or a computer, then pasting one address or up to 33.</p>
 <h2>Video and photo networks</h2>
 <ul>
 <li><a href="/youtube-downloader/">YouTube</a> — public videos and Shorts as MP4, or MP3. A playlist link saves that one video, not the whole playlist. Age-restricted videos that need a login are skipped.</li>

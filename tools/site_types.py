@@ -292,3 +292,57 @@ def register(page, TOOL, LIMITS_TABLE):
             ('Download the ZIP', 'Each public video becomes a 192 kbps MP3 in one archive.'),
         ],
     )
+
+    add(
+        '/video-link-downloader/',
+        'Video Link Downloader - Download Video via Link',
+        'Online video downloader. Download video via link or from a URL. Paste up to 33, pick MP4, MP3, or photos, get one ZIP. Free.',
+        'Video Link Downloader',
+        'Paste a public video link, or up to 33 links, and download the file. Pick MP4, MP3, or photos. You get one ZIP. Free, in the browser, with no account.',
+        'Video link downloader',
+        """
+<h2>Copy the link on a phone</h2>
+<p>Open the public post so you can see the video or the photos without signing in. Use Share, then Copy link. On YouTube, Share is under the video. On Instagram, use the paper plane or the three dots. On TikTok, Facebook, X, and Pinterest, Share is the usual path. If the only share action is to send the post to someone else, open that same post in the phone browser and copy the address from the bar.</p>
+<h2>Copy the link on a computer</h2>
+<p>Open the post and copy the address from the bar, or use Share and then Copy link. A short link is fine when it points at one public post: youtu.be, vm.tiktok.com, fb.watch, pin.it, or x.com. Copy the post itself. A profile, a channel, a playlist, a board, or an album is not one file.</p>
+<h2>Paste one link, or up to 33</h2>
+<p>To download a video using a link, paste that one address and press Download. To download a video through several links, press Add link for each one, or paste a block of links into one field and they split into rows. The counter stops at 33. YouTube, Instagram, TikTok, and the other sites below can share that list.</p>
+<h2>MP4, MP3, or photos, then one ZIP</h2>
+<p>Leave Auto selected when the list mixes videos and photos. Auto saves a video as MP4 and a photo post as pictures. Choose Video (MP4) when you want a video file. Choose Audio (MP3) when you want only the sound; that choice skips still photos. Press Download. Your browser saves one ZIP, usually in Downloads. On an iPhone it opens through Files. A link that fails is listed in failures.txt, and the other links still finish.</p>
+<h2>Which sites' links work</h2>
+<p>This online video downloader reads public links from the sites we document. It is not a downloader for every website. To download a video from a URL, the URL has to be a public post the tool can read:</p>
+<ul>
+<li><a href="/youtube-downloader/">YouTube</a> and the <a href="/youtube-video-downloader/">YouTube to MP4</a> page — one public video or Short. A playlist link saves only that one video.</li>
+<li><a href="/instagram-downloader/">Instagram</a> — public Reels, video posts, photos, and carousel slides. Not Stories.</li>
+<li><a href="/tiktok-downloader/">TikTok</a> — public videos without the TikTok watermark, and photo slideshows. Not Stories.</li>
+<li><a href="/facebook-downloader/">Facebook</a> — public videos, Reels, and photo posts.</li>
+<li><a href="/twitter-downloader/">X (Twitter)</a> — public videos, images, and GIFs saved as looping MP4.</li>
+<li><a href="/pinterest-downloader/">Pinterest</a> — a public pin with a picture, a carousel, or a video.</li>
+<li><a href="/reddit-downloader/">Reddit</a> — public videos, images, and galleries.</li>
+<li><a href="/vimeo-downloader/">Vimeo</a> — public videos as MP4 or MP3.</li>
+<li><a href="/dailymotion-downloader/">Dailymotion</a> — public videos. Without a login the file is often only 288p.</li>
+</ul>
+<p>Public photos from <a href="/imgur-downloader/">Imgur</a>, <a href="/flickr-downloader/">Flickr</a>, and <a href="/wikimedia-downloader/">Wikimedia</a> can sit in the same batch when you leave Auto selected. The full list, and the cases we do not cover, is on <a href="/supported-sites/">supported sites</a>. The <a href="/bulk-download-guide/">bulk download guide</a> is the longer version of the paste-and-ZIP steps.</p>
+<h2>What a link will not do</h2>
+<p>Private posts, members-only videos, and anything that only appears after a login cannot be saved, because this site never logs in. Stories are not supported. A playlist, a profile, a channel, a board, or an album is not expanded into every file it contains. Paste each post you want. If a playlist address also points at one video, only that video is saved.</p>
+<h2>Quality and length</h2>
+<p>Video on this page is up to 720p. A video longer than 10 minutes is saved at 360p, and a video longer than 60 minutes is refused. There is no 1080p or 4K choice. Photos are the size the site shows to someone who is not logged in, not a hidden original. About 120 links per hour are allowed from one address. The same numbers are on <a href="/limits/">limits</a>.</p>
+<p>Download only what you made or have the right to save. See the <a href="/terms/">terms</a>.</p>
+<p>Related: <a href="/youtube-downloader/">YouTube</a>, <a href="/instagram-downloader/">Instagram</a>, <a href="/tiktok-downloader/">TikTok</a>, <a href="/twitter-downloader/">X</a>, <a href="/supported-sites/">supported sites</a>.</p>
+""",
+        [
+            ('How do I download a video via a link?', 'Copy the link of a public post, paste it in the box, and press Download. You get an MP4, an MP3, or pictures inside one ZIP, depending on the format you picked.'),
+            ('Can I download a video from a URL on my phone?', 'Yes. Copy the link in the phone browser or with Share, then paste it on this page in Chrome, Safari, Firefox, or Edge. Nothing to install.'),
+            ('How many links can I paste?', 'Up to 33 in one batch, and about 120 links per hour from one address. You get one ZIP.'),
+            ('Which sites work?', 'Public links from YouTube, Instagram, TikTok, Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion, and the photo libraries on the supported sites page. This is not a downloader for every website.'),
+            ('Will a playlist, profile, or channel link download everything?', 'No. Those links are not expanded. A playlist link that points at one video saves only that video. Paste each post yourself.'),
+            ('Can I get 1080p or 4K?', 'No. Video stops at 720p. A video over 10 minutes is saved at 360p, and a video over 60 minutes is refused.'),
+            ('Are private posts and Stories supported?', 'No. This site does not log in, so private posts, login-only videos, and Stories are skipped.'),
+            ('Where is the ZIP saved?', 'Your browser saves it, usually in Downloads. On an iPhone it opens through Files.'),
+        ],
+        [
+            ('Copy the link', 'On a phone, use Share and Copy link. On a computer, copy the address of one public post.'),
+            ('Paste up to 33 links', 'Add each link, or paste a list into one field. Leave Auto on for a mix of video and photos.'),
+            ('Download one ZIP', 'MP4 keeps the video, MP3 keeps the sound, and Auto also keeps photos.'),
+        ],
+    )
