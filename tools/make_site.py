@@ -1032,7 +1032,7 @@ _YT_NOTE = '<p class="hint" id="yt-cap">YouTube is saved up to 720p.</p>'
 _KEEP_YT_NOTE = {
     '/', '/mp3-downloader/', '/faq/', '/limits/', '/troubleshooting/',
     '/supported-sites/', '/bulk-download-guide/', '/compare-downloaders/',
-    '/privacy/', '/terms/', '/video-link-downloader/',
+    '/privacy/', '/terms/', '/video-link-downloader/', '/mp4-downloader/',
 }
 
 
@@ -1238,6 +1238,7 @@ RELATED = """<h2>Downloaders for each site</h2>
 <li><a href="/wikimedia-downloader/">Wikimedia downloader</a></li>
 <li><a href="/mp3-downloader/">MP3 downloader</a></li>
 <li><a href="/video-link-downloader/">Video link downloader</a></li>
+<li><a href="/mp4-downloader/">MP4 downloader</a></li>
 </ul>"""
 if not HIDE_SOUNDCLOUD_UNTIL_ADSENSE:
     RELATED = RELATED[:-5] + '<li><a href="/soundcloud-downloader/">SoundCloud downloader</a></li>\n</ul>'
@@ -1261,7 +1262,7 @@ page('/', 'Bulk Video Downloader - Batch Download Multiple Videos Free',
 {LIMITS_TABLE}
 <div class="prose">
 <h2>Batch download a list of links</h2>
-<p>Bulk Media Downloader takes the whole list. Paste your links, one per line, up to 33. One Download click builds one ZIP, and YouTube, Instagram, TikTok, and the other sites on this page can share that batch. The <a href="/video-link-downloader/">video link downloader</a> shows how to copy a link on a phone or a computer and paste one or many.</p>
+<p>Bulk Media Downloader takes the whole list. Paste your links, one per line, up to 33. One Download click builds one ZIP, and YouTube, Instagram, TikTok, and the other sites on this page can share that batch. The <a href="/video-link-downloader/">video link downloader</a> shows how to copy a link on a phone or a computer and paste one or many. The <a href="/mp4-downloader/">MP4 downloader</a> is the same box when you want the video saved as MP4.</p>
 <p>Use it as a batch video downloader when the list is videos, as a bulk downloader when the list also has photos, or as a bulk link downloader when every row is a different site. A multiple video downloader list still stops at 33 links and about 120 links per hour from one address.</p>
 <h2>One ZIP, not one download per link</h2>
 <p>Most downloaders take a single address and hand you one file. This page is a bulk video downloader: the list is the job. Successful files go into one ZIP named for the batch. A link that fails is written into failures.txt inside that ZIP, and the rest of the list still finishes.</p>
