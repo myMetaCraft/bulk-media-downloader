@@ -283,6 +283,7 @@ def _add_guides(page, TOOL, LIMITS_TABLE="", hide_soundcloud=False):
 
 <div class="prose">
 <p>The <a href="/video-link-downloader/">video link downloader</a> uses this same box. It walks through copying a link on a phone or a computer, then pasting one address or up to 33.</p>
+<p>The <a href="/mp4-downloader/">MP4 downloader</a> uses this same box when you want the video file, as MP4, from those links.</p>
 <h2>Video and photo networks</h2>
 <ul>
 <li><a href="/youtube-downloader/">YouTube</a> — public videos and Shorts as MP4, or MP3. A playlist link saves that one video, not the whole playlist. Age-restricted videos that need a login are skipped.</li>
