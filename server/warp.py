@@ -25,6 +25,10 @@ EXTRA = {
     'instagram': [u.strip() for u in os.environ.get('WARP_EXITS_INSTAGRAM', '').split(',') if u.strip()],
 }
 PLATFORMS = {p.strip().lower() for p in os.environ.get('WARP_PLATFORMS', 'youtube').split(',') if p.strip()}
+# Sites with no pool of their own (everything except YouTube and Instagram) borrow the YouTube pool as a free hop
+# before the paid proxy. WARP_FALLBACK_OTHERS=0 turns that off.
+FALLBACK_OTHERS = os.environ.get('WARP_FALLBACK_OTHERS', '1').strip().lower() not in ('0', 'false', 'no', 'off')
+OWN_POOLS = ('youtube', 'instagram')
 STATE_DIR = os.environ.get('WARP_STATE_DIR', '/data/warp')
 COOLDOWN_SECONDS = int(os.environ.get('WARP_EXIT_COOLDOWN_SECONDS', '120') or 120)
 MAX_TRIES = int(os.environ.get('WARP_MAX_TRIES_PER_LINK', '4') or 4)   # exits one link may try before the paid proxy
@@ -38,6 +42,8 @@ _NEXT = {'n': 0}
 def exits(platform):
     """The exit URLs of a platform's pool: the official client first (YouTube only), then the extra registrations."""
     platform = (platform or '').lower()
+    if shared(platform):
+        return ([PROXY_URL] if PROXY_URL else []) + list(EXTRA.get('youtube', []))
     if platform not in PLATFORMS:
         return []
     out = []
@@ -45,6 +51,12 @@ def exits(platform):
         out.append(PROXY_URL)
     out.extend(EXTRA.get(platform, []))
     return out
+
+
+def shared(platform):
+    """True for a site that has no pool of its own and borrows the YouTube exits as a free hop (see FALLBACK_OTHERS)."""
+    platform = (platform or '').lower()
+    return FALLBACK_OTHERS and platform not in OWN_POOLS and platform not in PLATFORMS
 
 
 def enabled():

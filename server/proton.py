@@ -29,6 +29,10 @@ PLATFORM_EXITS = {
     'instagram': _list('PROTON_EXITS_INSTAGRAM'),
 }
 PLATFORMS = {p.strip().lower() for p in os.environ.get('PROTON_PLATFORMS', 'youtube,instagram').split(',') if p.strip()}
+# Sites with no Proton list of their own (everything except YouTube and Instagram) use PROTON_EXITS as a free hop
+# before the paid proxy. PROTON_FALLBACK_OTHERS=0 turns that off.
+FALLBACK_OTHERS = os.environ.get('PROTON_FALLBACK_OTHERS', '1').strip().lower() not in ('0', 'false', 'no', 'off')
+OWN_POOLS = ('youtube', 'instagram')
 COOLDOWN_SECONDS = int(os.environ.get('PROTON_EXIT_COOLDOWN_SECONDS', '300') or 300)
 _COOLING = {}     # exit url -> time until which it is set aside
 _LOCK = threading.Lock()
@@ -36,9 +40,17 @@ _LOCK = threading.Lock()
 
 def exits(platform):
     platform = (platform or '').lower()
+    if shared(platform):
+        return list(EXITS)
     if platform not in PLATFORMS:
         return []
     return list(PLATFORM_EXITS.get(platform) or EXITS)
+
+
+def shared(platform):
+    """True for a site with no Proton list of its own that borrows PROTON_EXITS as a free hop (see FALLBACK_OTHERS)."""
+    platform = (platform or '').lower()
+    return FALLBACK_OTHERS and platform not in OWN_POOLS and platform not in PLATFORMS
 
 
 def enabled():
