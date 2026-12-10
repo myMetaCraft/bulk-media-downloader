@@ -321,6 +321,7 @@ def register(page, TOOL, LIMITS_TABLE):
 <li><a href="/reddit-downloader/">Reddit</a> — public videos, images, and galleries.</li>
 <li><a href="/vimeo-downloader/">Vimeo</a> — public videos as MP4 or MP3.</li>
 <li><a href="/dailymotion-downloader/">Dailymotion</a> — public videos. Without a login the file is often only 288p.</li>
+<li><a href="/telegram-video-downloader/">Telegram</a> — one public channel post at https://t.me/channel/123. A /s web-preview link does not work. Private chats and whole channels are not saved.</li>
 </ul>
 <p>Public photos from <a href="/imgur-downloader/">Imgur</a>, <a href="/flickr-downloader/">Flickr</a>, and <a href="/wikimedia-downloader/">Wikimedia</a> can sit in the same batch when you leave Auto selected. The full list, and the cases we do not cover, is on <a href="/supported-sites/">supported sites</a>. The <a href="/bulk-download-guide/">bulk download guide</a> is the longer version of the paste-and-ZIP steps.</p>
 <h2>What a link will not do</h2>
@@ -402,5 +403,63 @@ def register(page, TOOL, LIMITS_TABLE):
             ('Copy a public video link', 'On a phone, use Share and Copy link. On a computer, copy the address of one public post.'),
             ('Choose Video (MP4)', 'Paste up to 33 links. Set Video (MP4), or leave Auto on if the list also has photos.'),
             ('Download one ZIP', 'Your browser saves one ZIP of the MP4 files that worked.'),
+        ],
+    )
+
+    add(
+        '/telegram-video-downloader/',
+        'Telegram Video Downloader - Save Videos from t.me Links',
+        'Paste a public t.me post to download Telegram video as MP4. Up to 33 links, one ZIP, no sign-up. Remove /s from web-preview links.',
+        'Telegram Video Downloader',
+        'Paste a public Telegram channel post, or up to 33 links, and save each video as MP4 in one ZIP. No sign-up. The file comes from Telegram\'s CDN.',
+        'Telegram video downloader',
+        """
+<h2>How to download a Telegram video by link</h2>
+<p>Copy the link of one public channel post, paste it in the box, and press Download. You get that post's MP4 inside one ZIP. This page is a Telegram downloader for the post link. It is not an app to install, and you do not sign up.</p>
+<ol class="steps">
+<li><h3>Copy the post link</h3>In the Telegram app on iPhone or Android, long-press the post, then tap Copy Link. On Telegram Desktop or Telegram Web, right-click the post and choose Copy Post Link.</li>
+<li><h3>Paste up to 33 links</h3>One post per line. Press Add link for the next address, or paste a block of links into one field and they split into rows. A Telegram link download uses that post address, not the channel name on its own. You can mix other sites in the same list.</li>
+<li><h3>Download one ZIP</h3>Press Download once. Your browser saves one ZIP. On an iPhone it opens through Files. On Android and on a computer it lands in Downloads.</li>
+</ol>
+<p>A link that fails is listed in failures.txt, and the other links still finish.</p>
+<h2>Which links work</h2>
+<p>The link that works is one post in a public channel. The address is https://t.me/, then the channel name, then a slash, then the post number. https://t.me/telegram/295 is that kind of link, and the file saved from it is the post's MP4. The file is delivered straight from Telegram's CDN.</p>
+<p>The web-preview form does not work. An address with /s/ in it, such as https://t.me/s/telegram/295, returns nothing to download. Delete the /s so the link is https://t.me/telegram/295, then paste it again.</p>
+<ul>
+<li>Works: https://t.me/channel/123, a public channel and one post number.</li>
+<li>Does not work: https://t.me/s/channel/123. Remove /s.</li>
+<li>Does not work: a channel with no post number, such as https://t.me/channel. That address is the whole channel.</li>
+<li>Does not work: a private chat, a private group, a private channel, a secret chat, or an invite link.</li>
+</ul>
+<h2>Many videos at once</h2>
+<p>This is the same box as every other page. Paste up to 33 links, one per line. The list can mix a Telegram post with YouTube, Instagram, TikTok, or another site this downloader reads. One Download click builds one ZIP. There is no sign-up and nothing to install.</p>
+<p>A whole channel is not a batch. Collections are not supported, so a channel link is not opened and turned into every post. Copy each post you want and paste those links separately.</p>
+<h2>Quality and the MP4</h2>
+<p>A public channel post that has a video is saved as MP4. The quality menu offers up to 720p, or 480p or 360p when you want a smaller file. A video longer than 10 minutes is saved at 360p, and a video longer than 60 minutes is refused. There is no 1080p and no 4K. The same numbers are on <a href="/limits/">limits</a>.</p>
+<p>The MP4 is the public file for that post, delivered straight from Telegram's CDN. Choose Video (MP4) when every row is a video, or leave Auto selected. Audio (MP3) keeps only the sound, at 192 kbps. A post with no public video has nothing to save, and that row is listed in failures.txt.</p>
+<h2>Private channels and limits</h2>
+<p>This site never logs in to Telegram. A private chat, a private group, a private channel, a secret chat, and an invite link cannot be saved. Anything that only appears after you sign in is skipped. There is no private-video mode.</p>
+<p>About 120 links per hour are allowed from one address. One batch stops at 33 links and about 1 GB. Files the server has to hold are deleted after about an hour, so keep the ZIP on your device. The other rows still finish when one post fails.</p>
+<h2>On a phone and on a computer</h2>
+<p>On iPhone or Android, open the public channel in the Telegram app, long-press the post, and tap Copy Link. Come back to this page in Chrome, Safari, Firefox, or Edge and paste it.</p>
+<p>On Telegram Desktop or Telegram Web, right-click the post and choose Copy Post Link. You can also copy a t.me address from the browser bar when it already has the channel name and the post number, and when it does not contain /s/.</p>
+<p>On a computer the ZIP usually lands in Downloads. On an iPhone it opens through Files. Android saves it to the browser's Downloads folder.</p>
+<p>Download only a video you made or have the right to save. A public link is not permission to keep someone else's work. See the <a href="/terms/">terms</a>.</p>
+<p>Related: <a href="/video-link-downloader/">video link downloader</a>, <a href="/mp4-downloader/">MP4 downloader</a>, <a href="/twitter-downloader/">X</a>, <a href="/supported-sites/">supported sites</a>.</p>
+""",
+        [
+            ('How do I download a Telegram video from a t.me link?', 'Copy the post link, paste it in the box, and press Download. A public channel post such as https://t.me/telegram/295 comes back as that post\'s MP4 inside one ZIP.'),
+            ('Which Telegram link format works?', 'One post in a public channel: https://t.me/channel/123, with the channel name and the post number. Copy Link on a phone and Copy Post Link on Desktop or Web produce that address.'),
+            ('Why does a t.me/s link say nothing to download?', 'https://t.me/s/channel/123 is the web-preview address. Remove /s so the link is https://t.me/channel/123, then paste it again.'),
+            ('Can I save a private chat, group, channel, or secret chat?', 'No. This site does not log in to Telegram. Private chats, private groups, private channels, secret chats, and invite links cannot be saved.'),
+            ('Can I download a whole Telegram channel?', 'No. Collections are not supported. A channel address without a post number does not become every video in that channel. Paste each post link on its own line.'),
+            ('How many Telegram videos can I save at once?', 'Up to 33 links in one batch, one per line, and about 120 links per hour from one address. One Download click builds one ZIP. You can mix Telegram posts with links from other sites. No sign-up.'),
+            ('What file do I get, and at what quality?', 'An MP4, delivered straight from Telegram\'s CDN. The menu offers up to 720p, or 480p or 360p for a smaller file. A video over 10 minutes is saved at 360p. A video over 60 minutes is refused. There is no 1080p or 4K.'),
+            ('Do I need to install a Telegram downloader?', 'No. Nothing to install, and no account on this site. Paste the link in your browser. A post that only opens after a Telegram login cannot be saved.'),
+        ],
+        [
+            ('Copy the post link', 'On iPhone or Android, long-press the post and tap Copy Link. On Telegram Desktop or Web, right-click the post and choose Copy Post Link.'),
+            ('Paste up to 33 links', 'One public post per line, as https://t.me/channel/123. Remove /s from a web-preview link. Other sites can share the list.'),
+            ('Download one ZIP', 'Press Download once. Your browser saves one ZIP of the MP4 files that worked.'),
         ],
     )

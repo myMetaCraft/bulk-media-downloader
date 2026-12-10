@@ -299,6 +299,7 @@ def _add_guides(page, TOOL, LIMITS_TABLE="", hide_soundcloud=False):
 <li><a href="/reddit-downloader/">Reddit</a> — public videos, <a href="/reddit-image-downloader/">images</a>, and galleries, without a Reddit login.</li>
 <li><a href="/vimeo-downloader/">Vimeo</a> — public videos as MP4 or MP3. Login-only Vimeo videos are skipped.</li>
 <li><a href="/dailymotion-downloader/">Dailymotion</a> — public videos. Without a Dailymotion login the public file is often only 288p.</li>
+<li><a href="/telegram-video-downloader/">Telegram</a> — one public channel post, https://t.me/channel/123. Not the /s web preview, not a private chat or channel, and not a whole channel.</li>
 {"" if hide_soundcloud else '<li><a href="/soundcloud-downloader/">SoundCloud</a> — public tracks as MP3, up to 60 minutes. Only for audio you have the right to save.</li>'}
 </ul>
 <h2>Image libraries</h2>
