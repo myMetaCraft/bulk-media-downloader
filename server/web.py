@@ -1093,7 +1093,8 @@ def _run_item(job, it, kind):
         # An IPv6 hop to a site that has no IPv6 address cannot connect at all: go on to the next step.
         ipv6_conn = (it.get('proxy_tier') == 'ipv6' and not refused
                      and any(w in low for w in ('network is unreachable', 'no route to host', 'no address associated',
-                                                'cannot assign requested address', 'address family not supported')))
+                                                'cannot assign requested address', 'address family not supported',
+                                                'address family for hostname', 'failed to resolve')))
         warp_conn = warp_conn or ipv6_conn
         if (refused or warp_conn) and (cheap_again or _advance_proxy(it, job)):
             it['files'] = []
