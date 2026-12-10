@@ -490,62 +490,85 @@ TYPES = {'es': {'/instagram-reels-downloader/': {'title': 'Descargar Reels de In
                                        'Facebook.'),
                                       ('¿Puedo mezclar Facebook y YouTube en un ZIP de MP3?',
                                        'Sí. Pegue ambos y elija Audio (MP3).')]},
-        '/facebook-photo-downloader/': {'title': 'Descargar fotos de Facebook, en lote y públicas',
-                                        'desc': 'Descargue publicaciones de fotos públicas de Facebook en lote. '
-                                                'Pegue hasta 33 enlaces y guarde las imágenes en un ZIP, sin '
-                                                'iniciar sesión.',
-                                        'h1': 'Descargador de fotos de Facebook para <span class="m">imágenes '
-                                              'públicas</span>',
-                                        'lead': 'Pegue publicaciones de fotos públicas de Facebook y guarde las '
-                                                'imágenes en un ZIP, hasta 33 enlaces. Puede mezclarlas con vídeos '
-                                                'u otras redes. El sitio no inicia sesión.',
+        '/facebook-photo-downloader/': {'title': 'Descargar fotos de Facebook por enlace, gratis y en lote',
+                                        'desc': 'Descargar fotos de Facebook con solo el enlace: pega hasta 33 publicaciones públicas y guarda las imágenes '
+                                                'en un ZIP. Gratis, sin cuenta ni programas.',
+                                        'h1': 'Descargar fotos de Facebook <span class="m">con el enlace, varias a la vez</span>',
+                                        'lead': 'Pega el enlace de una publicación pública de Facebook y guarda sus fotos en tu dispositivo. Añade hasta 33 '
+                                                'enlaces, solos o mezclados con vídeos de Facebook, Instagram u otras redes, y descárgalo todo en un ZIP. '
+                                                'Gratis, sin iniciar sesión y sin instalar nada.',
                                         'crumb': 'Fotos de Facebook',
                                         'tool': True,
-                                        'howto': [('Copie cada publicación de foto pública',
-                                                   'Abra la foto pública y copie el enlace (Compartir y Copiar '
-                                                   'enlace, o la barra: facebook.com).'),
-                                                  ('Añada hasta 33 enlaces',
-                                                   'Péguelos en el descargador o en la página de inicio. Puede '
-                                                   'mezclar otras redes. Deje Auto.'),
-                                                  ('Descargue el ZIP',
-                                                   'Pulse Descargar. Cada foto pública se guarda como imagen en un '
-                                                   'ZIP.')],
-                                        'sections': [['Publicaciones de fotos públicas, un ZIP',
-                                                      'Esta página guarda las publicaciones de fotos públicas de '
-                                                      'Facebook como imágenes. Deje Auto, para que las fotos sigan '
-                                                      'siendo fotos. Si un enlace es un vídeo, Auto lo guarda como '
-                                                      'MP4; el modo Audio (MP3) omite las imágenes, así que no lo '
-                                                      'use en un lote de fotos.',
-                                                      'El recuadro es la misma herramienta masiva que el <a '
-                                                      'href="/facebook-downloader/">descargador de Facebook</a>. '
-                                                      'Puede mezclar fotos de Facebook con Instagram, Flickr u '
-                                                      'otras redes, hasta 33 en esta página.'],
-                                                     ['Cómo copiar el enlace',
-                                                      'Abra la publicación pública y copie la dirección. En la '
-                                                      'app, use Compartir y Copiar enlace. Compruebe el enlace en '
-                                                      'una ventana privada: si Facebook pide iniciar sesión, este '
-                                                      'sitio tampoco puede abrirla. Las publicaciones solo para '
-                                                      'amigos o de un grupo cerrado se omiten.'],
-                                                     ['Lo que esta página no hace',
-                                                      'No inicia sesión en Facebook. No abre álbumes completos ni '
-                                                      'un perfil a partir de un solo enlace: copie cada '
-                                                      'publicación que quiera. No entrega una copia SD y una HD de '
-                                                      'un vídeo; de un vídeo público guarda un solo archivo, el '
-                                                      'mejor, en HD si existe.',
-                                                      'Relacionado: <a href="/facebook-downloader/">vídeos de '
-                                                      'Facebook</a>, <a href="/facebook-to-mp3/">Facebook a '
-                                                      'MP3</a>, <a href="/how-to/facebook/">guía masiva de '
-                                                      'Facebook</a>.']],
-                                        'faq': [('¿Hace falta una cuenta de Facebook?',
-                                                 'No. Solo se guardan las fotos que se abren sin iniciar sesión.'),
-                                                ('¿Puedo descargar un álbum entero con un enlace?',
-                                                 'No. Añada el enlace de cada publicación pública, hasta 33 en esta página.'),
-                                                ('¿Puedo mezclar vídeos o Instagram en el mismo ZIP?',
-                                                 'Sí. Deje Auto para que las fotos sigan siendo imágenes y los '
-                                                 'vídeos, MP4.'),
-                                                ('¿Por qué se omitió una foto?',
-                                                 'Puede ser solo para amigos, de un grupo cerrado o exigir inicio '
-                                                 'de sesión. Lea esa fila y failures.txt.')]},
+                                        'howto': [('Copia el enlace de la publicación',
+                                                   'En Facebook abre la foto o la publicación pública, pulsa Compartir y elige Copiar enlace. En el ordenador '
+                                                   'también puedes copiar la dirección de la barra del navegador.'),
+                                                  ('Pega hasta 33 enlaces',
+                                                   'Pégalos en el cuadro de arriba, uno por fila, o pulsa Añadir enlace para cada uno. Deja Auto para que las '
+                                                   'fotos se guarden como imágenes.'),
+                                                  ('Descarga el ZIP',
+                                                   'Pulsa Descargar todo (ZIP). Cada foto pública se guarda como un archivo de imagen, en el tamaño que '
+                                                   'Facebook ofrece sin iniciar sesión.')],
+                                        'sections': [['Cómo descargar fotos de Facebook con el enlace',
+                                                      'Esta página guarda las fotos de publicaciones públicas de Facebook. No hace falta cuenta, programa ni '
+                                                      'extensión: basta con el enlace de la publicación. Cada foto se guarda como un archivo de imagen '
+                                                      'independiente, tal como la sirve Facebook, sin volver a comprimirla y sin marca de agua.',
+                                                      'Si la publicación tiene varias fotos, todas van al ZIP. Deja Auto seleccionado: así las fotos siguen '
+                                                      'siendo fotos y, si pegas también un vídeo, se guarda como MP4. El modo Audio (MP3) omite las imágenes, '
+                                                      'así que no lo uses en un lote de fotos.'],
+                                                     ['Qué enlaces de Facebook puedes pegar',
+                                                      '<ul><li>El enlace de una foto, que suele tener la forma facebook.com/photo/?fbid=… o '
+                                                      'facebook.com/photo.php?fbid=….</li><li>El enlace de una publicación con fotos de una página o de un '
+                                                      'perfil público (facebook.com/…/posts/…).</li><li>El enlace corto que te da el botón Compartir de la '
+                                                      'app (facebook.com/share/p/…).</li></ul>',
+                                                      'Antes de pegarlo, ábrelo en una ventana privada del navegador. Si se ve sin iniciar sesión, esta '
+                                                      'página también puede guardarlo. Si Facebook pide una cuenta, la foto no es pública y no se puede '
+                                                      'descargar.'],
+                                                     ['Descargar varias fotos de Facebook a la vez',
+                                                      'Aquí no tienes que repetir el proceso foto por foto: pega hasta 33 enlaces, pulsa Descargar y '
+                                                      'recibirás un solo ZIP con todo lo que haya salido bien. Puedes mezclar fotos de Facebook con vídeos de '
+                                                      'Facebook, con fotos de <a href="/instagram-photo-downloader/">Instagram</a>, con imágenes de <a '
+                                                      'href="/flickr-downloader/">Flickr</a> o de <a href="/pinterest-downloader/">Pinterest</a>, en la misma '
+                                                      'lista.',
+                                                      'Si un enlace falla, el resto del lote sigue adelante. El motivo aparece en esa fila y queda anotado en '
+                                                      'failures.txt, dentro del ZIP.'],
+                                                     ['Calidad de las fotos',
+                                                      'Se guarda el archivo más grande que Facebook entrega a un visitante que no ha iniciado sesión. No pasa '
+                                                      'por ningún conversor ni se redimensiona: lo que descargas es la misma imagen que ve cualquiera que '
+                                                      'abra esa publicación pública.'],
+                                                     ['Álbumes, perfiles y fotos privadas',
+                                                      'La página no descarga un álbum entero ni un perfil a partir de un solo enlace. Abre cada foto o '
+                                                      'publicación que quieras y pega su enlace, hasta 33 por lote. Tampoco abre fotos solo para amigos, '
+                                                      'grupos cerrados ni Stories, porque este sitio nunca inicia sesión en Facebook.',
+                                                      'A veces Facebook rechaza las peticiones que llegan desde un servidor. Si te pasa, espera unos minutos '
+                                                      'y reintenta solo ese enlace.'],
+                                                     ['En el móvil: iPhone y Android',
+                                                      'Funciona en el navegador del móvil, sin app. En Facebook pulsa Compartir y Copiar enlace, vuelve al '
+                                                      'navegador y pega. Al terminar, el ZIP se guarda en Descargas en Android y, en el iPhone, se abre desde '
+                                                      'la app Archivos.',
+                                                      'Relacionado: <a href="/facebook-downloader/">descargar vídeos de Facebook</a>, <a '
+                                                      'href="/facebook-to-mp3/">Facebook a MP3</a>, <a href="/how-to/facebook/">guía para descargar de '
+                                                      'Facebook en lote</a>.']],
+                                        'faq': [('¿Cómo descargo una foto de Facebook con el enlace?',
+                                                 'Abre la foto o la publicación pública, pulsa Compartir y Copiar enlace, pégalo en el cuadro de esta página '
+                                                 'y pulsa Descargar. La foto se guarda como imagen dentro de un ZIP.'),
+                                                ('¿Puedo descargar varias fotos de Facebook a la vez?',
+                                                 'Sí. Pega hasta 33 enlaces en una sola lista y recibirás un único ZIP. Si una publicación tiene varias '
+                                                 'fotos, se guardan todas.'),
+                                                ('¿Se descargan en alta calidad?',
+                                                 'Se guarda el tamaño más grande que Facebook ofrece sin iniciar sesión. La página no recomprime ni '
+                                                 'redimensiona la imagen y no añade marcas de agua.'),
+                                                ('¿Puedo descargar fotos privadas o solo para amigos?',
+                                                 'No. Solo se guardan las fotos que se abren sin iniciar sesión. Este sitio nunca entra en tu cuenta de '
+                                                 'Facebook.'),
+                                                ('¿Puedo descargar un álbum completo de Facebook?',
+                                                 'No con un solo enlace. Pega el enlace de cada foto o publicación que quieras, hasta 33 por lote.'),
+                                                ('¿Hace falta cuenta, programa o extensión?',
+                                                 'No. Funciona en el navegador, en el ordenador y en el móvil, y no pide registro.'),
+                                                ('¿Puedo mezclar vídeos o fotos de Instagram en el mismo ZIP?',
+                                                 'Sí. Deja Auto para que las fotos sigan siendo imágenes y los vídeos se guarden como MP4.'),
+                                                ('¿Por qué no se descargó una foto?',
+                                                 'Suele ser porque es solo para amigos, de un grupo cerrado o exige iniciar sesión, o porque Facebook rechazó '
+                                                 'la petición. Lee el motivo en esa fila y en failures.txt, y reintenta pasados unos minutos.')]},
         '/reddit-image-downloader/': {'title': 'Descargar imágenes de Reddit y de galerías',
                                       'desc': 'Descargue imágenes públicas de Reddit y diapositivas de galerías en '
                                               'lote. Pegue hasta 33 enlaces de publicaciones y guárdelas en un '
