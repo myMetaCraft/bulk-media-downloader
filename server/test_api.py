@@ -3012,6 +3012,30 @@ class FreeFallbackForOtherSitesTest(_CleanWeb, unittest.TestCase):
         self.assertTrue(all(p in self.WARP and src is None for p, src in seen[1:3]))
         self.assertEqual(seen[3:], [(self.PROTON[0], None), (self.PROTON[1], None), (None, '2001:db8::1234')])
 
+    def test_a_site_without_ipv6_moves_on_to_the_paid_proxy_after_the_ipv6_hop(self):
+        web.CHEAP_LOCAL = self.PAID
+        seen = []
+
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None, source_address=None, notes=None):
+            seen.append((proxy, source_address))
+            if source_address:
+                raise RuntimeError("ERROR: Unable to download JSON metadata: Failed to resolve 'api.example.com' "
+                                   "([Errno -9] Address family for hostname not supported)")
+            if proxy == self.PAID:
+                return {'title': 't', 'delivery': 'tunnel', 'reason': '',
+                        'assets': [{'name': 'a.mp4', 'upstream': 'https://cdn.example/a', 'delivery': 'tunnel'}]}
+            raise RuntimeError('ERROR: Unable to download webpage: HTTP Error 403: Forbidden')
+        extract.plan = plan
+        job, it = self.one_job()
+        for _ in range(10):
+            web._run_item(job, it, 'other')
+            if it['state'] != 'queued':
+                break
+        self.assertEqual(it['state'], 'done')
+        self.assertEqual(seen[-2][1], '2001:db8::1234')
+        self.assertIsNotNone(seen[-1][0])
+        self.assertEqual(it['proxy_tier'], 'cheap')
+
     def test_a_site_refusal_does_not_set_a_youtube_exit_aside(self):
         def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None, source_address=None, notes=None):
             raise RuntimeError('ERROR: Unable to download webpage: HTTP Error 403: Forbidden')
