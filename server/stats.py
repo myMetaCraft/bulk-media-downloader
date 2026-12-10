@@ -157,6 +157,7 @@ def proxy_rates():
         'direct': 0.0,
         'warp': 0.0,   # free Cloudflare WARP exit
         'proton': 0.0, # the owner's Proton VPN (flat subscription, no per-GB cost)
+        'ipv6': 0.0,   # a random address from the server's own free IPv6 /64
     }
 
 

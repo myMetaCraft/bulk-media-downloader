@@ -71,6 +71,12 @@ RES_PLATFORMS = {p.strip().lower() for p in os.environ.get('PROXY_PLATFORMS', 'i
 PROXY_FIRST_PLATFORMS = {p.strip().lower() for p in os.environ.get('PROXY_FIRST_PLATFORMS', 'instagram').split(',') if p.strip()}
 # Platforms whose links each get their own random IPv6 source address (when the server has a /64).
 ROTATE_PLATFORMS = {p.strip().lower() for p in os.environ.get('ROTATE_PLATFORMS', 'youtube').split(',') if p.strip()}
+# Sites that have no free pool of their own (everything except YouTube and Instagram) try, after this server's own
+# address, up to this many WARP exits, then this many Proton exits, then a random IPv6 address from the server's /64,
+# and only then the paid proxy. SHARED_IPV6=0 skips the IPv6 step.
+SHARED_WARP_HOPS = max(0, _int_env('SHARED_WARP_HOPS', 2))
+SHARED_PROTON_HOPS = max(0, _int_env('SHARED_PROTON_HOPS', 2))
+SHARED_IPV6 = os.environ.get('SHARED_IPV6', '1').strip().lower() not in ('0', 'false', 'no', 'off')
 PROXY_CAP_MESSAGE = ('This link needed more than {mb} MB through our backup connection, so it was stopped to keep '
                      'costs down. Try it again later.')
 EXTRACT_CACHE_SECONDS = _int_env('EXTRACT_CACHE_SECONDS', 600)
@@ -488,6 +494,8 @@ def _local_proxy(tier, it=None):
         return (it or {}).get('warp_exit')     # the exit this link was given (see _assign_warp)
     if tier == 'proton':
         return (it or {}).get('proton_exit')   # the Proton exit this link was given (see _assign_proton)
+    if tier == 'ipv6':
+        return None   # no proxy: the link keeps this server and uses a random source address (it['source_address'])
     if tier == 'cheap':
         return CHEAP_LOCAL or None
     if tier == 'residential':
@@ -511,12 +519,16 @@ def _proxy_cap_message():
     return PROXY_CAP_MESSAGE.format(mb=max(1, proxycount.JOB_CAP_BYTES // (1024 * 1024)))
 
 
-EMPTY_MEANS_BLOCKED = ('erome.com',)
+# imgur.com answers a server address with 429, which reads here as an empty gallery or "not a video or animated image";
+# the same link opens through WARP or Proton, so it takes the free hops like a block does.
+EMPTY_MEANS_BLOCKED = ('erome.com', 'imgur.com')
+EMPTY_MARKERS = ('nothing to download', 'is not a video or animated image')
 
 
 def _empty_for_visitors(it, raw):
     host = (urllib.parse.urlsplit(it.get('url') or '').hostname or '').lower()
-    return ('nothing to download' in (raw or '').lower() and any(host == h or host.endswith('.' + h) for h in EMPTY_MEANS_BLOCKED))
+    low = (raw or '').lower()
+    return (any(m in low for m in EMPTY_MARKERS) and any(host == h or host.endswith('.' + h) for h in EMPTY_MEANS_BLOCKED))
 
 
 def _warp_for(it):
@@ -528,7 +540,10 @@ def _warp_for(it):
 def _assign_warp(it):
     """Give the link the next ready WARP exit of its platform's pool (each exit at most once per link)."""
     tried = it.setdefault('warp_tried', [])
-    url = warp.pick((it.get('platform') or '').lower(), tried)
+    platform = (it.get('platform') or '').lower()
+    if warp.shared(platform) and len(tried) >= SHARED_WARP_HOPS:
+        return False
+    url = warp.pick(platform, tried)
     if not url:
         return False
     tried.append(url)
@@ -540,12 +555,27 @@ def _assign_warp(it):
 def _assign_proton(it):
     """Give the link the next Proton exit of its platform (each exit at most once per link)."""
     tried = it.setdefault('proton_tried', [])
-    url = proton.pick((it.get('platform') or '').lower(), tried)
+    platform = (it.get('platform') or '').lower()
+    if proton.shared(platform) and len(tried) >= SHARED_PROTON_HOPS:
+        return False
+    url = proton.pick(platform, tried)
     if not url:
         return False
     tried.append(url)
     it['proton_exit'] = url
     it['proxy_tier'] = 'proton'
+    return True
+
+
+def _assign_ipv6(it):
+    """Third free hop for a site without a pool of its own: a random source address from this server's IPv6 /64
+    (once per link). YouTube already starts on such an address and Instagram is not offered it."""
+    platform = (it.get('platform') or '').lower()
+    if (not SHARED_IPV6 or platform in ('youtube', 'instagram') or platform in ROTATE_PLATFORMS
+            or it.get('ipv6_tried') or ipv6pool.network() is None):
+        return False
+    it['ipv6_tried'] = True
+    it['proxy_tier'] = 'ipv6'
     return True
 
 
@@ -570,7 +600,8 @@ def _paid_ready(tier):
 
 
 def _advance_proxy(it, job=None):
-    """Free WARP first, then Proton, then the cheap proxy, then residential for platforms named in PROXY_PLATFORMS.
+    """Free WARP first, then Proton, then (sites without a pool of their own) a random IPv6 address of this server,
+    then the cheap proxy, then residential for platforms named in PROXY_PLATFORMS.
     The paid steps never go past the job's cap, and a paid proxy that is out of data (407) is skipped."""
     tier = it.get('proxy_tier')
     platform = (it.get('platform') or '').lower()
@@ -578,9 +609,11 @@ def _advance_proxy(it, job=None):
         return True
     if tier in (None, 'warp', 'proton') and _assign_proton(it):
         return True
+    if tier in (None, 'warp', 'proton') and _assign_ipv6(it):
+        return True
     if _job_over_proxy_cap(job):
         return False
-    if tier in (None, 'warp', 'proton') and _paid_ready('cheap'):
+    if tier in (None, 'warp', 'proton', 'ipv6') and _paid_ready('cheap'):
         it['proxy_tier'] = 'cheap'
         return True
     if platform in RES_PLATFORMS and tier != 'residential' and _paid_ready('residential'):
@@ -605,7 +638,7 @@ def _assign_initial_proxy(it, job=None):
             it['direct_skipped'] = True
         return
     if _direct_refused(platform):
-        if _assign_warp(it) or _assign_proton(it):
+        if _assign_warp(it) or _assign_proton(it) or _assign_ipv6(it):
             it['direct_skipped'] = True
         elif _paid_ready('cheap'):
             it['proxy_tier'] = 'cheap'
@@ -950,7 +983,7 @@ def _run_item(job, it, kind):
     _assign_initial_proxy(it, job)
     proxy = _item_proxy(job, it, it.get('proxy_tier'))
     source = None
-    if not proxy and (it.get('platform') or '').lower() in ROTATE_PLATFORMS:
+    if not proxy and ((it.get('platform') or '').lower() in ROTATE_PLATFORMS or it.get('proxy_tier') == 'ipv6'):
         # A fresh address from the server's own IPv6 /64 for this link: lookup and download both use it,
         # because YouTube binds its file addresses to the IP that asked.
         source = ipv6pool.pick()
@@ -1046,14 +1079,22 @@ def _run_item(job, it, kind):
         low = raw.lower()
         warp_conn = (it.get('proxy_tier') == 'warp' and not refused
                      and 'socks' in low and ('refused' in low or 'failed to establish' in low or 'timed out' in low))
-        if it.get('proxy_tier') == 'warp' and (refused or warp_conn) and it.get('warp_exit'):
+        # A site without a pool of its own that refuses a WARP or Proton exit is that site's rule, not a sign the exit is
+        # burned: only a dead connection sets such an exit aside, so YouTube keeps its exits.
+        site_refusal = refused and (warp.shared(it.get('platform')) or proton.shared(it.get('platform')))
+        if it.get('proxy_tier') == 'warp' and (refused or warp_conn) and it.get('warp_exit') and not site_refusal:
             warp.bad(it['warp_exit'], f"{it['platform']} bot check" if refused else 'connection refused', renew=refused)
         # The same for a Proton exit: a bot check or a refused connection sets it aside and the next hop is tried.
         proton_conn = (it.get('proxy_tier') == 'proton' and not refused
                        and 'socks' in low and ('refused' in low or 'failed to establish' in low or 'timed out' in low))
-        if it.get('proxy_tier') == 'proton' and (refused or proton_conn) and it.get('proton_exit'):
+        if it.get('proxy_tier') == 'proton' and (refused or proton_conn) and it.get('proton_exit') and not site_refusal:
             proton.bad(it['proton_exit'], f"{it['platform']} bot check" if refused else 'connection refused')
         warp_conn = warp_conn or proton_conn
+        # An IPv6 hop to a site that has no IPv6 address cannot connect at all: go on to the next step.
+        ipv6_conn = (it.get('proxy_tier') == 'ipv6' and not refused
+                     and any(w in low for w in ('network is unreachable', 'no route to host', 'no address associated',
+                                                'cannot assign requested address', 'address family not supported')))
+        warp_conn = warp_conn or ipv6_conn
         if (refused or warp_conn) and (cheap_again or _advance_proxy(it, job)):
             it['files'] = []
             it['assets'] = []

@@ -2167,6 +2167,9 @@ class Dec3FixesTest(unittest.TestCase):
     def test_empty_erome_page_is_retried_through_the_proxy(self):
         self.assertTrue(web._empty_for_visitors({'url': 'https://www.erome.com/a/x'}, 'Nothing to download was found in this post.'))
         self.assertFalse(web._empty_for_visitors({'url': 'https://example.com/a'}, 'Nothing to download was found in this post.'))
+        self.assertTrue(web._empty_for_visitors({'url': 'https://imgur.com/gallery/abc'}, 'Nothing to download was found in this post.'))
+        self.assertTrue(web._empty_for_visitors({'url': 'https://imgur.com/gallery/abc'}, 'ERROR: [Imgur] abc: abc is not a video or animated image'))
+        self.assertFalse(web._empty_for_visitors({'url': 'https://example.com/a'}, 'ERROR: [Imgur] abc: abc is not a video or animated image'))
 
     def test_go_redirect_logs_via_and_returns_302(self):
         import io, contextlib
@@ -2869,6 +2872,171 @@ class MediaFallbackToProtonTest(unittest.TestCase):
         self.assertEqual(it.get('proxy_media'), 'residential')
 
 
+class FreeFallbackForOtherSitesTest(_CleanWeb, unittest.TestCase):
+    """Sites without a pool of their own (vimeo, imgur, any other site): this server, then WARP, then Proton,
+    then a random IPv6 address, and only then the paid proxy (skipped while it answers 407)."""
+    WARP = ['socks5://127.0.0.1:40001', 'socks5://127.0.0.1:40002', 'socks5://127.0.0.1:40003']
+    PROTON = ['socks5://127.0.0.1:40201', 'socks5://127.0.0.1:40202', 'socks5://127.0.0.1:40203']
+    PAID = 'http://cheap.example:9'
+
+    def setUp(self):
+        super().setUp()
+        self.dir = tempfile.mkdtemp()
+        self._saved = (warp.PROXY_URL, warp.STATE_DIR, dict(warp.EXTRA), set(warp.PLATFORMS), web.ipv6pool.pick,
+                       web.ipv6pool.network, list(proton.EXITS), dict(proton.PLATFORM_EXITS), set(proton.PLATFORMS),
+                       web.PROXY_FIRST_PLATFORMS)
+        warp.PROXY_URL, warp.STATE_DIR = '', self.dir
+        warp.EXTRA = {'youtube': list(self.WARP), 'instagram': []}
+        warp.PLATFORMS = {'youtube'}
+        proton.EXITS, proton.PLATFORMS = list(self.PROTON), {'youtube', 'instagram'}
+        proton.PLATFORM_EXITS = {'youtube': [], 'instagram': []}
+        web.ipv6pool.network = lambda: object()
+        web.ipv6pool.pick = lambda: '2001:db8::1234'
+        warp.clear()
+        proton.clear()
+
+    def tearDown(self):
+        (warp.PROXY_URL, warp.STATE_DIR, warp.EXTRA, warp.PLATFORMS, web.ipv6pool.pick, web.ipv6pool.network,
+         proton.EXITS, proton.PLATFORM_EXITS, proton.PLATFORMS, web.PROXY_FIRST_PLATFORMS) = self._saved
+        warp.clear()
+        proton.clear()
+        shutil.rmtree(self.dir, ignore_errors=True)
+        super().tearDown()
+
+    def exhausted_cheap(self):
+        counter = web.proxycount.Counter('cheap')
+        counter.refused('HTTP/1.1 407 TRAFFIC_EXHAUSTED')
+        web.COUNTERS['cheap'] = counter
+
+    def one_job(self, url='https://vimeo.com/123456789'):
+        jid = web.new_job(url, '720', '203.0.113.230')
+        job = web.JOBS[jid]
+        return job, job['items'][0]
+
+    def steps(self, it, job):
+        out = [it.get('proxy_tier')]
+        while web._advance_proxy(it, job):
+            out.append(it['proxy_tier'])
+        return out
+
+    def test_order_is_direct_warp_proton_ipv6_paid(self):
+        web.CHEAP_LOCAL = self.PAID
+        for url in ('https://vimeo.com/123456789', 'https://example.org/clip.mp4'):
+            job, it = self.one_job(url)
+            web._assign_initial_proxy(it, job)
+            self.assertIsNone(it.get('proxy_tier'), 'the first try is this server\'s own address')
+            self.assertEqual(self.steps(it, job),
+                             [None, 'warp', 'warp', 'proton', 'proton', 'ipv6', 'cheap'])
+            self.assertEqual(len(it['warp_tried']), web.SHARED_WARP_HOPS)
+            self.assertTrue(set(it['warp_tried']) <= set(self.WARP))
+            self.assertEqual(it['proton_tried'], self.PROTON[:web.SHARED_PROTON_HOPS])
+
+    def test_an_exhausted_paid_proxy_is_never_the_next_step(self):
+        web.CHEAP_LOCAL = self.PAID
+        self.exhausted_cheap()
+        job, it = self.one_job()
+        self.assertEqual(self.steps(it, job), [None, 'warp', 'warp', 'proton', 'proton', 'ipv6'])
+
+    def test_no_ipv6_step_when_the_server_has_no_prefix(self):
+        web.ipv6pool.network = lambda: None
+        web.CHEAP_LOCAL = self.PAID
+        job, it = self.one_job()
+        self.assertEqual(self.steps(it, job), [None, 'warp', 'warp', 'proton', 'proton', 'cheap'])
+
+    def test_youtube_and_instagram_are_unchanged(self):
+        web.CHEAP_LOCAL = self.PAID
+        job, it = self.one_job('https://www.youtube.com/watch?v=aaaaaaaaaaa')
+        self.assertEqual(self.steps(it, job), [None, 'warp', 'warp', 'warp', 'proton', 'proton', 'proton', 'cheap'])
+        job, it = self.one_job('https://www.instagram.com/p/BQ0eAlwhDrw/')
+        self.assertNotIn('ipv6', self.steps(it, job))
+
+    def test_ipv6_hop_uses_a_source_address_and_no_proxy(self):
+        job, it = self.one_job()
+        it['proxy_tier'] = 'proton'
+        it['proton_tried'] = list(self.PROTON)
+        self.assertTrue(web._advance_proxy(it, job))
+        self.assertEqual(it['proxy_tier'], 'ipv6')
+        self.assertIsNone(web._item_proxy(job, it, 'ipv6'))
+        seen = {}
+
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None, source_address=None, notes=None):
+            seen.update(proxy=proxy, source=source_address)
+            return {'title': 't', 'delivery': 'tunnel', 'reason': '',
+                    'assets': [{'name': 'a.mp4', 'upstream': 'https://cdn.example/a', 'delivery': 'tunnel'}]}
+        extract.plan = plan
+        web._run_item(job, it, 'other')
+        self.assertEqual(it['state'], 'done')
+        self.assertEqual(seen, {'proxy': None, 'source': '2001:db8::1234'})
+
+    def test_blocked_site_walks_the_free_chain_then_succeeds_on_proton(self):
+        web.CHEAP_LOCAL = self.PAID
+        self.exhausted_cheap()
+        seen = []
+
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None, source_address=None, notes=None):
+            seen.append((proxy, source_address))
+            if proxy != self.PROTON[0]:
+                raise RuntimeError('ERROR: Unable to download webpage: HTTP Error 403: Forbidden')
+            return {'title': 't', 'delivery': 'tunnel', 'reason': '',
+                    'assets': [{'name': 'a.mp4', 'upstream': 'https://cdn.example/a', 'delivery': 'tunnel'}]}
+        extract.plan = plan
+        job, it = self.one_job()
+        for _ in range(6):
+            web._run_item(job, it, 'other')
+            if it['state'] != 'queued':
+                break
+        self.assertEqual(it['state'], 'done')
+        self.assertEqual(len(seen), 4)
+        self.assertIsNone(seen[0][0])
+        self.assertTrue(seen[1][0] in self.WARP and seen[2][0] in self.WARP and seen[1][0] != seen[2][0])
+        self.assertEqual(seen[3][0], self.PROTON[0])
+        self.assertNotIn(self.PAID, [p for p, _s in seen])
+
+    def test_all_free_hops_refused_ends_in_a_clear_error_not_the_exhausted_proxy(self):
+        web.CHEAP_LOCAL = self.PAID
+        self.exhausted_cheap()
+        seen = []
+
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None, source_address=None, notes=None):
+            seen.append((proxy, source_address))
+            raise RuntimeError('ERROR: Unable to download webpage: HTTP Error 403: Forbidden')
+        extract.plan = plan
+        job, it = self.one_job()
+        for _ in range(10):
+            web._run_item(job, it, 'other')
+            if it['state'] != 'queued':
+                break
+        self.assertEqual(it['state'], 'error')
+        self.assertEqual(len(seen), 6)
+        self.assertEqual(seen[0], (None, None))
+        self.assertTrue(all(p in self.WARP and src is None for p, src in seen[1:3]))
+        self.assertEqual(seen[3:], [(self.PROTON[0], None), (self.PROTON[1], None), (None, '2001:db8::1234')])
+
+    def test_a_site_refusal_does_not_set_a_youtube_exit_aside(self):
+        def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None, source_address=None, notes=None):
+            raise RuntimeError('ERROR: Unable to download webpage: HTTP Error 403: Forbidden')
+        extract.plan = plan
+        job, it = self.one_job()
+        for _ in range(10):
+            web._run_item(job, it, 'other')
+            if it['state'] != 'queued':
+                break
+        self.assertIn(warp.pick('youtube'), self.WARP)
+        self.assertEqual(proton.pick('youtube'), self.PROTON[0])
+        self.assertFalse(warp._COOLING)
+        self.assertFalse(proton._COOLING)
+
+    def test_settings_can_turn_the_fallback_off(self):
+        saved = (warp.FALLBACK_OTHERS, proton.FALLBACK_OTHERS, web.SHARED_IPV6)
+        warp.FALLBACK_OTHERS = proton.FALLBACK_OTHERS = web.SHARED_IPV6 = False
+        try:
+            web.CHEAP_LOCAL = self.PAID
+            job, it = self.one_job()
+            self.assertEqual(self.steps(it, job), [None, 'cheap'])
+        finally:
+            warp.FALLBACK_OTHERS, proton.FALLBACK_OTHERS, web.SHARED_IPV6 = saved
+
+
 if __name__ == '__main__':
     try:
         unittest.main()
@@ -3029,10 +3197,15 @@ class WarpTierTest(_CleanWeb, unittest.TestCase):
         job, it = self.one_job()
         self.assertFalse(web._advance_proxy(it, job))
 
-    def test_other_platforms_never_use_warp(self):
-        jid = web.new_job('https://vimeo.com/123456789', '720', '203.0.113.211')
-        it = web.JOBS[jid]['items'][0]
-        self.assertFalse(web._advance_proxy(it, web.JOBS[jid]))
+    def test_other_platforms_do_not_use_warp_when_the_fallback_is_off(self):
+        saved = warp.FALLBACK_OTHERS
+        warp.FALLBACK_OTHERS = False
+        try:
+            jid = web.new_job('https://vimeo.com/123456789', '720', '203.0.113.211')
+            it = web.JOBS[jid]['items'][0]
+            self.assertFalse(web._advance_proxy(it, web.JOBS[jid]))
+        finally:
+            warp.FALLBACK_OTHERS = saved
 
     def test_instagram_has_no_pool_unless_one_is_configured(self):
         self.assertFalse(warp.uses('instagram'))
@@ -3224,9 +3397,14 @@ class ProtonTierTest(_CleanWeb, unittest.TestCase):
         job, it = self.one_job()
         self.assertFalse(web._advance_proxy(it, job))
 
-    def test_other_platforms_never_use_proton(self):
-        self.assertEqual(proton.exits('vimeo'), [])
-        self.assertIsNone(proton.pick('vimeo'))
+    def test_other_platforms_do_not_use_proton_when_the_fallback_is_off(self):
+        saved = proton.FALLBACK_OTHERS
+        proton.FALLBACK_OTHERS = False
+        try:
+            self.assertEqual(proton.exits('vimeo'), [])
+            self.assertIsNone(proton.pick('vimeo'))
+        finally:
+            proton.FALLBACK_OTHERS = saved
 
     def test_more_configs_are_just_more_ports(self):
         proton.EXITS.append('socks5://127.0.0.1:40203')
