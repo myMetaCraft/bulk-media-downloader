@@ -1775,6 +1775,72 @@ class FormatAndSiteTest(unittest.TestCase):
         # Other sites use the same short-side cap.
         self.assertIn('[aspect_ratio<1][width<=?720]', engine.capped_format(720, missing_ok=True))
 
+    FLICKR_PHOTO = 'https://www.flickr.com/photos/dennisfox/55699007522/'
+    FLICKR_VIDEO = 'https://www.flickr.com/photos/nasa2explore/52508738666/'
+
+    def _fake_gallery_dl(self, urls, seen=None):
+        class Result:
+            stdout = '\n'.join(urls) + '\n'
+        def run(cmd, **kwargs):
+            if seen is not None:
+                seen.append(cmd)
+            return Result()
+        return run
+
+    def test_flickr_photo_is_read_with_gallery_dl_when_yt_dlp_fails_502(self):
+        seen = []
+        got = extract._flickr_plan(self.FLICKR_PHOTO, 'socks5://127.0.0.1:40001',
+                                   run=self._fake_gallery_dl(['https://live.staticflickr.com/65535/55699007522_085550d841_h.jpg'], seen))
+        self.assertEqual([a['upstream'] for a in got['assets']],
+                         ['https://live.staticflickr.com/65535/55699007522_085550d841_h.jpg'])
+        self.assertTrue(got['assets'][0]['name'].endswith('.jpg'))
+        self.assertIn('--proxy', seen[0])
+        self.assertIn('socks5://127.0.0.1:40001', seen[0])
+        self.assertIsNone(extract._flickr_plan('https://example.com/a', run=self._fake_gallery_dl(['https://x/a.jpg'])))
+
+    def test_flickr_video_keeps_only_the_mp4_and_the_ipv6_address_is_passed(self):
+        seen = []
+        video = 'https://live.staticflickr.com/video/52508738666/ffa3bac8fb/720p.mp4?s=abc'
+        got = extract._flickr_plan(self.FLICKR_VIDEO, source_address='2001:db8::1',
+                                   run=self._fake_gallery_dl(['https://live.staticflickr.com/x_b.jpg', video], seen))
+        self.assertEqual([a['upstream'] for a in got['assets']], [video])
+        self.assertIn('--source-address', seen[0])
+        self.assertNotIn('--proxy', seen[0])
+
+    def test_flickr_plan_none_when_nothing_is_found(self):
+        self.assertIsNone(extract._flickr_plan(self.FLICKR_PHOTO, run=self._fake_gallery_dl([])))
+
+    def _plan_flickr(self, url, quality, photos_too, urls):
+        def boom(*a, **k):
+            raise RuntimeError('ERROR: [Flickr] 1: Unable to download JSON metadata: HTTP Error 502: Bad Gateway')
+        extract.video_choice = boom
+        extract.image_urls = lambda *a, **k: []
+        extract._deliver = lambda asset, page, proxy=None: 'direct'
+        real = extract._flickr_plan
+        extract._flickr_plan = lambda u, proxy=None, source_address=None, **kw: real(
+            u, proxy, source_address, run=self._fake_gallery_dl(urls))
+        try:
+            return ORIG_PLAN(url, quality, photos_too)
+        finally:
+            extract._flickr_plan = real
+
+    def test_flickr_photo_works_in_video_mode_and_auto_mode(self):
+        photo = 'https://live.staticflickr.com/65535/55699007522_085550d841_h.jpg'
+        for photos_too in (False, True):
+            got = self._plan_flickr(self.FLICKR_PHOTO, '720', photos_too, [photo])
+            self.assertEqual([a['upstream'] for a in got['assets']], [photo])
+
+    def test_flickr_video_is_delivered_when_yt_dlp_fails(self):
+        video = 'https://live.staticflickr.com/video/52508738666/ffa3bac8fb/720p.mp4?s=abc'
+        got = self._plan_flickr(self.FLICKR_VIDEO, '720', True, [video])
+        self.assertEqual([a['upstream'] for a in got['assets']], [video])
+
+    def test_flickr_audio_mode_and_other_sites_still_report_the_error(self):
+        with self.assertRaises(RuntimeError):
+            self._plan_flickr(self.FLICKR_VIDEO, 'audio', False, ['https://live.staticflickr.com/video/1/a/720p.mp4'])
+        with self.assertRaises(RuntimeError):
+            self._plan_flickr('https://vimeo.com/123456789', '720', True, ['https://live.staticflickr.com/x.jpg'])
+
     def test_vimeo_links_use_the_public_player(self):
         self.assertEqual(engine.ytdlp_url('https://vimeo.com/1235251718'), 'https://player.vimeo.com/video/1235251718')
         self.assertEqual(engine.ytdlp_url('https://vimeo.com/channels/staffpicks/1235251718'),
