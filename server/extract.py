@@ -990,6 +990,48 @@ def _wikimedia_plan(url, fetch=None):
     return None
 
 
+FLICKR_MEDIA_EXT = ('jpg', 'jpeg', 'png', 'webp', 'gif', 'avif', 'heic', 'mp4')
+
+
+def _flickr_plan(url, proxy=None, source_address=None, limit=4, run=None):
+    """The picture or video of one Flickr photo page, read with gallery-dl. yt-dlp's Flickr extractor asks
+    Flickr's photos.getInfo API with an anonymous key, and that call now answers 502 for every photo and video;
+    gallery-dl uses another public key and still gets the largest public size (or the 720p video file)."""
+    if engine_platform(url) != 'flickr':
+        return None
+    cmd = [
+        sys.executable, '-m', 'gallery_dl',
+        '--quiet', '--no-input', '--no-colors', '--retries', '2', '--http-timeout', '25',
+        '--range', f'1-{int(limit)}', '--filesize-min', '2k',
+        '--filter', 'extension in (%s)' % ', '.join(repr(e) for e in FLICKR_MEDIA_EXT),
+        '--get-urls',
+    ]
+    if proxy:
+        cmd.extend(['--proxy', proxy])
+    elif source_address:
+        cmd.extend(['--source-address', source_address])
+    cmd.append(url)
+    try:
+        result = (run or subprocess.run)(cmd, capture_output=True, text=True, timeout=90)
+    except Exception as error:
+        print('flickr gallery-dl:', type(error).__name__, flush=True)
+        return None
+    found = [line.strip() for line in (result.stdout or '').splitlines() if line.startswith('http')]
+    found = [media for media in found if not _old_revision(media)][:limit]
+    if not found:
+        return None
+    videos = [m for m in found if '.mp4' in m.split('?', 1)[0].lower()]
+    medias = videos[:1] or found
+    fallback_ext = 'mp4' if videos else 'jpg'
+    return {'title': '', 'assets': [{'name': _name_from_url(media, index, fallback_ext), 'upstream': media, 'size': 0}
+                                    for index, media in enumerate(medias, 1)]}
+
+
+def engine_platform(url):
+    import engine
+    return engine.platform(url)
+
+
 def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None, source_address=None, notes=None):
     """-> {title, assets:[{name, upstream, delivery, size}]}. Raises when nothing can be found."""
     import engine
@@ -1100,6 +1142,14 @@ def plan(url, quality, photos_too, proxy=None, cookies=None, match_filter=None, 
         # yt-dlp and gallery-dl found no video: sensitive X posts and posts with several videos, and Wikimedia
         # pages that answer a server with 429, still have their files in a public API.
         extra = _x_plan(url, quality, photos_too) if engine.platform(url) == 'x' else _wikimedia_plan(url)
+        if extra and extra.get('assets'):
+            title = title or extra.get('title') or ''
+            assets = extra['assets']
+            video_error = None
+    if not assets and not needs_server and quality != 'audio' and engine_platform(url) == 'flickr':
+        # yt-dlp's Flickr extractor fails (502) on photos and videos alike, and a video-only request never asked
+        # gallery-dl for the picture: read the page's file with gallery-dl.
+        extra = _flickr_plan(url, proxy, source_address)
         if extra and extra.get('assets'):
             title = title or extra.get('title') or ''
             assets = extra['assets']
