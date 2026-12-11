@@ -64,7 +64,8 @@ def uses(platform):
 def pick(platform, tried=()):
     """The next exit this link has not tried, in the platform's list order (so working exits can be first).
     A set-aside exit is used only when no other is left. None when every exit was tried."""
-    pool = [u for u in exits(platform) if u not in tried]
+    import warp as _warp
+    pool = [u for u in exits(platform) if u not in tried and _warp.alive(u)]
     if not pool:
         return None
     now = time.time()
@@ -76,7 +77,8 @@ def pick(platform, tried=()):
 
 
 def usable(platform, tried=()):
-    return any(u not in tried for u in exits(platform))
+    import warp as _warp
+    return any(u not in tried and _warp.alive(u) for u in exits(platform))
 
 
 def bad(url, reason='bot check'):
