@@ -1308,7 +1308,10 @@ def _download_on_server(job, it, sub, match_filter):
         err = RuntimeError('HTTP Error 403: Forbidden (lookup made through the proxy)')
     else:
         err = _fetch_media(job, it, sub, match_filter, None)
-    if err and it.get('proxy_extract') and _blocked(f'{err}\n{engine.friendly(err)}'):
+    # A file read refused on this server's address (403, 429 from i.imgur.com, a dead connection...) goes through
+    # the route that made the lookup.
+    if err and it.get('proxy_extract') and (_blocked(f'{err}\n{engine.friendly(err)}')
+                                            or _retryable(str(err), engine.friendly(err))):
         proxy = _item_proxy(job, it, it['proxy_extract'])
         if proxy:
             it['files'] = []
