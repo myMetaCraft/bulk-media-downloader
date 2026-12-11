@@ -31,7 +31,7 @@ def register(page, TOOL, LIMITS_TABLE):
 <p>Open the public post in Instagram, tap the paper plane or the three dots, then Copy link. Use the post address itself, not a profile or a hashtag page. Stories and Highlights are not supported, even if they contain several frames. Private accounts, and posts that Instagram only shows after a login, cannot be saved.</p>
 <h2>What this page will not do</h2>
 <p>It does not log in to Instagram. It does not download Stories or Highlights. It does not turn a profile into a list of every carousel the account ever posted; you paste the posts you want, one link per row. If a carousel is unavailable, that row shows the reason and is listed in failures.txt; the rest of the batch still finishes.</p>
-<p>Related: <a href="/instagram-photo-downloader/">Instagram photos</a>, <a href="/instagram-reels-downloader/">Reels</a>, <a href="/instagram-to-mp3/">Instagram to MP3</a>, <a href="/how-to/instagram/">bulk Instagram guide</a>.</p>
+<p>Related: <a href="/instagram-photo-downloader/">Instagram photos</a>, <a href="/instagram-reels-downloader/">Reels</a>, <a href="/instagram-to-mp3/">Instagram to MP3</a>, <a href="/instagram-to-mp4/">Instagram to MP4</a>, <a href="/how-to/instagram/">bulk Instagram guide</a>.</p>
 """,
         [
             ('Does every slide become its own file?', 'Yes. Photos stay pictures and video slides become MP4, numbered in the same order as the post.'),
@@ -257,7 +257,7 @@ def register(page, TOOL, LIMITS_TABLE):
 <p>The box is the same bulk tool as the <a href="/instagram-downloader/">Instagram downloader</a>. Paste up to 33 links, or mix Instagram videos with TikTok or YouTube links in one MP3 batch. Only public posts that open without a login can be saved. Stories and Highlights are not supported.</p>
 <h2>Limits and failures</h2>
 <p>This page caps each item at 60 minutes and 33 links per batch. A Reel that Instagram only shows after a login is skipped, with the reason on that row and in failures.txt. The rest of the list still finishes. Keep the ZIP; server copies are deleted after about an hour.</p>
-<p>Related: <a href="/instagram-reels-downloader/">Reels</a>, <a href="/tiktok-to-mp3/">TikTok to MP3</a>, <a href="/mp3-downloader/">MP3 downloader</a>, <a href="/how-to/instagram/">bulk Instagram guide</a>.</p>
+<p>Related: <a href="/instagram-reels-downloader/">Reels</a>, <a href="/tiktok-to-mp3/">TikTok to MP3</a>, <a href="/mp3-downloader/">MP3 downloader</a>, <a href="/instagram-to-mp4/">Instagram to MP4</a>, <a href="/how-to/instagram/">bulk Instagram guide</a>.</p>
 """,
         [
             ('What bitrate is the MP3?', '192 kbps, from the public sound of the Reel or video post.'),
@@ -387,7 +387,7 @@ def register(page, TOOL, LIMITS_TABLE):
 <h2>MP4 or MP3</h2>
 <p>Video (MP4) keeps the picture and the sound in one file that plays in a normal player. When a site stores them apart, the server joins them before the ZIP is built. Audio (MP3) keeps only the sound, at 192 kbps, and skips still photos. For a sound-only batch, use the <a href="/mp3-downloader/">MP3 downloader</a>.</p>
 <p>Keep the ZIP. Files the server has to hold are deleted after about an hour. About 120 links per hour are allowed from one address. Download only what you made or have the right to save. See the <a href="/terms/">terms</a>. If you want the steps for copying a link, the <a href="/video-link-downloader/">video link downloader</a> walks through that. This page is about the MP4 you get back.</p>
-<p>Related: <a href="/facebook-downloader/">Facebook to MP4</a>, <a href="/instagram-downloader/">Instagram to MP4</a>, <a href="/tiktok-downloader/">TikTok to MP4</a>, <a href="/twitter-downloader/">Twitter to MP4</a>, <a href="/youtube-shorts-downloader/">YouTube Shorts to MP4</a>, <a href="/supported-sites/">supported sites</a>.</p>
+<p>Related: <a href="/facebook-downloader/">Facebook to MP4</a>, <a href="/instagram-downloader/">Instagram to MP4</a>, <a href="/instagram-to-mp4/">Instagram to MP4 converter</a>, <a href="/tiktok-downloader/">TikTok to MP4</a>, <a href="/twitter-downloader/">Twitter to MP4</a>, <a href="/youtube-shorts-downloader/">YouTube Shorts to MP4</a>, <a href="/supported-sites/">supported sites</a>.</p>
 """,
         [
             ('How do I download a video as MP4 from a link?', 'Copy the link of one public video, paste it in the box, set Video (MP4), and press Download. You get an MP4 inside one ZIP.'),
@@ -461,5 +461,57 @@ def register(page, TOOL, LIMITS_TABLE):
             ('Copy the post link', 'On iPhone or Android, long-press the post and tap Copy Link. On Telegram Desktop or Web, right-click the post and choose Copy Post Link.'),
             ('Paste up to 33 links', 'One public post per line, as https://t.me/channel/123. Remove /s from a web-preview link. Other sites can share the list.'),
             ('Download one ZIP', 'Press Download once. Your browser saves one ZIP of the MP4 files that worked.'),
+        ],
+    )
+
+    add(
+        '/instagram-to-mp4/',
+        'Instagram to MP4 Converter - Download Videos as MP4',
+        'Instagram to MP4 converter. Paste public Reels or video links, up to 33, and save Reels to MP4 in one ZIP. Up to 720p, no login.',
+        'Instagram to MP4',
+        'Paste a public Instagram Reel or video post, or up to 33 links, choose Video (MP4), and save the files in one ZIP.',
+        'Instagram to MP4',
+        """
+<h2>How to save an Instagram video as MP4</h2>
+<p>Copy the link of one public Reel or video post, paste it in the box, set the format to Video (MP4), and press Download. You get that post's MP4 inside one ZIP. This page is an Instagram to MP4 converter for the video file. It is not an app to install, and you do not sign up.</p>
+<ol class="steps">
+<li><h3>Copy the post link</h3>In the Instagram app, open the Reel or the video post, tap the paper plane or the three dots, then Copy link. On a computer, copy the address from the bar. A reel link, a /p/ post link, and a short instagr.am link to that one public post all work.</li>
+<li><h3>Paste one link, or up to 33</h3>Press Add link for each extra address, or paste a block of links into one field and they split into rows. The counter stops at 33. An Instagram link to MP4 is that post address. A username, a profile, or a hashtag page is not a file.</li>
+<li><h3>Choose Video (MP4) and download one ZIP</h3>Set the format to Video (MP4). Press Download once. Your browser saves one ZIP. On an iPhone it opens through Files. On Android and on a computer it lands in Downloads.</li>
+</ol>
+<p>A link that fails is listed in failures.txt, and the other links still finish.</p>
+<h2>The MP4 you get</h2>
+<p>A public Reel or a public video post becomes one MP4. Instagram often stores the picture and the sound apart. When that happens, the server joins them into one file before the ZIP is built, so it plays in a normal player. A Reel stays vertical, in the same shape as on Instagram.</p>
+<p>The Instagram MP4 is the public copy Instagram shows to someone who is not logged in. It is not a hidden original, and this page does not turn it into 1080p or 4K. This Instagram MP4 downloader reads the post you paste. The <a href="/instagram-downloader/">Instagram downloader</a> is the same box when the list also has photos. This page is about the video file.</p>
+<h2>Reels and video posts</h2>
+<p>An Instagram Reel to MP4 is the same job as a video post: copy the link and paste it here. Instagram Reels to MP4 works as a list too. Paste several Reel links, up to 33, and they share one ZIP. Notes for a Reel-only list are on the <a href="/instagram-reels-downloader/">Instagram Reels downloader</a>. It uses the same box.</p>
+<p>To convert an Instagram video to MP4, the address has to be one public post. Copy each Reel or video you want. An Instagram video download as MP4 starts from that link, not from the account name.</p>
+<h2>Quality</h2>
+<p>The cap on this page is 720p. The quality menu also offers 480p and 360p when you want a smaller file. A video longer than 10 minutes is saved at 360p, and a video longer than 60 minutes is refused. There is no 1080p and no 4K. If Instagram only offers a shorter public file, that is the file you get. The same numbers are on <a href="/limits/">limits</a>.</p>
+<h2>One link or many, one ZIP</h2>
+<p>Paste one link when you have one post. Paste up to 33 when you have a list. One Download click builds one ZIP. Instagram is read one post at a time, so a long list can take a few minutes. If Instagram starts refusing requests, wait and retry the rows that failed. The other rows still finish.</p>
+<p>About 120 links per hour are allowed from one address. One batch stops at about 1 GB. Files the server has to hold are deleted after about an hour, so keep the ZIP on your device. You can mix a public Instagram video with another site this downloader reads, in the same list.</p>
+<h2>Carousel videos</h2>
+<p>A carousel can mix photos and video slides. Each video slide is saved as its own MP4. The slides are not joined into one long video. A photo slide is not an MP4, so Video (MP4) does not keep it. If you also want the pictures, leave Auto selected on the <a href="/instagram-carousel-downloader/">Instagram carousel downloader</a>. That page saves photo slides as pictures and video slides as separate MP4s.</p>
+<h2>Stories, Highlights, and private accounts</h2>
+<p>This site does not log in to Instagram. Stories and Highlights are not supported. A private account, and a post that only appears after you sign in, cannot be saved. There is no private-video mode. If you cannot open the post without logging in, this page cannot open it either. A photo-only post has no video file in Video (MP4) mode, and that row is listed in failures.txt.</p>
+<h2>The video file, or only the sound</h2>
+<p>Video (MP4) keeps the picture and the sound in one file. Audio (MP3) keeps only the sound, at 192 kbps, and skips photos. For a sound-only batch, use <a href="/instagram-to-mp3/">Instagram to MP3</a>. The <a href="/mp4-downloader/">MP4 downloader</a> is the same box for videos from other sites.</p>
+<p>Download only a video you made or have the right to save. A public link is not permission to keep someone else's work. See the <a href="/terms/">terms</a>. The longer steps for a mixed Instagram list are on the <a href="/how-to/instagram/">bulk Instagram guide</a>.</p>
+<p>Related: <a href="/instagram-downloader/">Instagram downloader</a>, <a href="/instagram-reels-downloader/">Reels</a>, <a href="/instagram-to-mp3/">Instagram to MP3</a>, <a href="/mp4-downloader/">MP4 downloader</a>, <a href="/instagram-carousel-downloader/">Instagram carousels</a>, <a href="/how-to/instagram/">bulk Instagram guide</a>.</p>
+""",
+        [
+            ('How do I convert an Instagram video to MP4?', 'Copy the link of a public Reel or video post, paste it in the box, set Video (MP4), and press Download. You get an MP4 inside one ZIP.'),
+            ('Can I save an Instagram Reel as MP4?', 'Yes. A public Reel is saved as one vertical MP4, up to 720p. Paste several Reel links, up to 33, and they share one ZIP.'),
+            ('What does an Instagram link have to look like?', 'One public post: a reel link, a /p/ post link, or a short instagr.am link to that post. A profile, a hashtag, or an explore page is not a file.'),
+            ('What quality is the MP4?', 'Up to 720p. You can pick 480p or 360p for a smaller file. A video over 10 minutes is saved at 360p. A video over 60 minutes is refused. There is no 1080p or 4K. If Instagram only offers a shorter public file, that is what you get.'),
+            ('Does a carousel become one MP4?', 'No. Each video slide is its own MP4. Photo slides are not videos. To keep the pictures as well, use Auto on the Instagram carousel downloader.'),
+            ('Can I download Stories, Highlights, or a private account?', 'No. This site does not log in to Instagram, so Stories, Highlights, private accounts, and posts that only appear after a login are skipped.'),
+            ('Can I keep only the sound?', 'Yes. Choose Audio (MP3), or use the Instagram to MP3 page. That saves the sound at 192 kbps and skips photos.'),
+        ],
+        [
+            ('Copy the post link', 'Open a public Reel or video post, then Copy link. A profile or a hashtag page is not enough.'),
+            ('Paste up to 33 links', 'Add each post, or paste a list into one field. Other sites can share the batch.'),
+            ('Choose Video (MP4)', 'Press Download once. Your browser saves one ZIP of the MP4 files that worked.'),
         ],
     )
