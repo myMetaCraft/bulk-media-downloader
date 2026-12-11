@@ -1222,6 +1222,7 @@ RELATED = """<h2>Downloaders for each site</h2>
 <li><a href="/instagram-downloader/">Instagram downloader</a></li>
 <li><a href="/instagram-reels-downloader/">Instagram Reels downloader</a></li>
 <li><a href="/instagram-photo-downloader/">Instagram photo downloader</a></li>
+<li><a href="/instagram-to-mp4/">Instagram to MP4</a></li>
 <li><a href="/tiktok-downloader/">TikTok video downloader</a></li>
 <li><a href="/tiktok-downloader-no-watermark/">TikTok downloader without watermark</a></li>
 <li><a href="/facebook-downloader/">Facebook video downloader</a></li>
@@ -1343,7 +1344,8 @@ platform_page('/instagram-reels-downloader/', 'Instagram Reels',
 <h2>Good to know</h2>
 <ul><li>Only public reels can be downloaded. This page never asks for your Instagram login.</li>
 <li>If Instagram shows a reel only to logged-in users, that row shows the reason, and the rest of the batch goes on.</li>
-<li>If Instagram starts limiting downloads, wait a few minutes and press Retry on the reels that failed.</li></ul>""",
+<li>If Instagram starts limiting downloads, wait a few minutes and press Retry on the reels that failed.</li></ul>
+<p>The <a href="/instagram-to-mp4/">Instagram to MP4</a> page is the same box when you want the Reel saved as an MP4 file.</p>""",
               [('How many reels can I download at once?', 'Up to 33 on this page, in one ZIP.'),
                ('Are the reels saved in full quality?', 'Up to 720p as MP4.'),
                ('Do I need an Instagram account?', 'No. Only public reels are downloaded, without logging in.'),
