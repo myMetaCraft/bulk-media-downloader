@@ -96,6 +96,54 @@ ORIGINS = {o.strip().rstrip('/') for o in os.environ.get(
 HEIGHTS = (360, 480, 720, 1080)
 RETRY_AFTER = [60, 180]
 RATE_WORDS = ('limiting downloads', 'too many requests', 'rate limit', 'rate-limit')
+# A link that failed for a reason the route may cause (dead exit, timeout, bot check, 403/429, geo block...) is tried
+# again through every other route the server has; a final answer (private, deleted, unsupported, too long, no media,
+# collection link) is never retried. LINK_ROUTE_SECONDS caps the time one link may spend moving between routes.
+LINK_ROUTE_SECONDS = _int_env('LINK_ROUTE_SECONDS', 600)
+RETRYABLE_WORDS = (
+    'connection refused', 'timed out', 'timeout', 'failed to establish', 'connection reset', 'connection aborted',
+    'remote end closed', 'network is unreachable', 'no route to host', 'unable to download api page',
+    'unable to download webpage', 'unable to download json metadata', 'unable to download video data',
+    'transporterror', 'proxyerror', 'socks', 'eof occurred', 'ssl:', 'http error 403', 'http error 429',
+    'http error 5', '403: forbidden', '429', 'too many requests', 'rate limit', 'rate-limit', 'refused to send',
+    'not available in your country', 'geo restrict', 'geo-restrict', 'georestrict', 'blocked it in your country',
+    'not made this video available in your country', 'confirm you', 'not a bot', 'sign in to confirm',
+    'source address', 'no remote ipv6', 'cannot assign requested address', 'address family',
+    'the connection failed', 'temporarily unavailable', 'try again later', 'requested format is not available',
+    'nothing to download', 'no video formats found', 'is not a video or animated image',
+)
+FINAL_WORDS = (
+    'unsupported url', 'is not supported', 'private', 'has been removed', 'been deleted', 'was deleted',
+    'no longer available', 'does not exist', "doesn't exist", 'not found (404)', 'http error 404', 'http error 410',
+    'longer than', 'too long', 'collection', "aren't supported", 'no video could be found in this tweet',
+    'not a public video', 'age-restricted', 'age restricted', 'members-only', 'members only', 'premieres in',
+    'live event will begin', 'copyright', 'terminated', 'proxy_job_cap',
+)
+
+
+def _final_failure(raw, msg):
+    low = f'{raw or ""} {msg or ""}'.lower()
+    return any(w in low for w in FINAL_WORDS)
+
+
+def _retryable(raw, msg):
+    """A failure another route may fix (and not a final answer from the site)."""
+    if _final_failure(raw, msg):
+        return False
+    low = f'{raw or ""} {msg or ""}'.lower()
+    return any(w in low for w in RETRYABLE_WORDS)
+
+
+def _route_time_left(it):
+    start = it.setdefault('route_started', time.time())
+    return time.time() - start < LINK_ROUTE_SECONDS
+
+
+def _note_route(it, tier, ok=None):
+    routes = it.setdefault('routes', [])
+    name = tier or ('ipv6' if it.get('source_address') else 'direct')
+    if not routes or routes[-1] != name:
+        routes.append(name)
 # YouTube and Instagram lookups start on the cheap proxy so this server's IP is never shown to them.
 # Other sites still try a direct lookup first; the proxy is used when that is blocked.
 # Media bytes use the proxy only when a direct download of the extracted URL fails (YouTube
@@ -494,6 +542,8 @@ def _local_proxy(tier, it=None):
         return (it or {}).get('warp_exit')     # the exit this link was given (see _assign_warp)
     if tier == 'proton':
         return (it or {}).get('proton_exit')   # the Proton exit this link was given (see _assign_proton)
+    if tier == 'direct':
+        return None   # the server's own address, no rotated source
     if tier == 'ipv6':
         return None   # no proxy: the link keeps this server and uses a random source address (it['source_address'])
     if tier == 'cheap':
@@ -570,9 +620,7 @@ def _assign_proton(it):
 def _assign_ipv6(it):
     """Third free hop for a site without a pool of its own: a random source address from this server's IPv6 /64
     (once per link). YouTube already starts on such an address and Instagram is not offered it."""
-    platform = (it.get('platform') or '').lower()
-    if (not SHARED_IPV6 or platform in ('youtube', 'instagram') or platform in ROTATE_PLATFORMS
-            or it.get('ipv6_tried') or ipv6pool.network() is None):
+    if not SHARED_IPV6 or it.get('ipv6_tried') or ipv6pool.network() is None:
         return False
     it['ipv6_tried'] = True
     it['proxy_tier'] = 'ipv6'
@@ -582,6 +630,15 @@ def _assign_ipv6(it):
 # A paid proxy that answered "407 TRAFFIC_EXHAUSTED" (no data left) is skipped for this long, then tried once
 # again, so a top-up is noticed and a dead proxy does not cost every link a failed hop.
 PROXY_EXHAUSTED_SKIP_SECONDS = _int_env('PROXY_EXHAUSTED_SKIP_SECONDS', 1800)
+
+
+def _assign_direct(it):
+    """The server's own address (no proxy, no rotated source), once per link, before the paid proxy."""
+    if it.get('direct_tried'):
+        return False
+    it['direct_tried'] = True
+    it['proxy_tier'] = 'direct'
+    return True
 
 
 def _proxy_exhausted(tier):
@@ -605,15 +662,19 @@ def _advance_proxy(it, job=None):
     The paid steps never go past the job's cap, and a paid proxy that is out of data (407) is skipped."""
     tier = it.get('proxy_tier')
     platform = (it.get('platform') or '').lower()
+    if tier is None and not it.get('direct_skipped') and not it.get('source_address'):
+        it['direct_tried'] = True   # the first try already used the server's own address
     if tier in (None, 'warp') and _assign_warp(it):
         return True
     if tier in (None, 'warp', 'proton') and _assign_proton(it):
         return True
     if tier in (None, 'warp', 'proton') and _assign_ipv6(it):
         return True
+    if tier in (None, 'warp', 'proton', 'ipv6') and _assign_direct(it):
+        return True
     if _job_over_proxy_cap(job):
         return False
-    if tier in (None, 'warp', 'proton', 'ipv6') and _paid_ready('cheap'):
+    if tier in (None, 'warp', 'proton', 'ipv6', 'direct') and _paid_ready('cheap'):
         it['proxy_tier'] = 'cheap'
         return True
     if platform in RES_PLATFORMS and tier != 'residential' and _paid_ready('residential'):
@@ -980,18 +1041,24 @@ def _run_item(job, it, kind):
         it['state'], it['error'], it['files'], it['assets'] = 'error', engine.COLLECTION_MESSAGE, [], []
         print('failed:', it['url'], '-> collection link refused', flush=True)
         return
+    it['url'] = engine.desktop_link(it['url'])
+    _route_time_left(it)
     _assign_initial_proxy(it, job)
     proxy = _item_proxy(job, it, it.get('proxy_tier'))
     source = None
-    if not proxy and ((it.get('platform') or '').lower() in ROTATE_PLATFORMS or it.get('proxy_tier') == 'ipv6'):
+    if not proxy and it.get('proxy_tier') != 'direct' and (
+            (it.get('platform') or '').lower() in ROTATE_PLATFORMS or it.get('proxy_tier') == 'ipv6'):
         # A fresh address from the server's own IPv6 /64 for this link: lookup and download both use it,
         # because YouTube binds its file addresses to the IP that asked.
         source = ipv6pool.pick()
     if source:
         it['source_address'] = source
-        print(f"yt source job={job['id']} link={it['n']} addr={source}", flush=True)
+        it['ipv6_tried'] = True
     else:
         it.pop('source_address', None)
+        if not proxy and it.get('proxy_tier') in (None, 'direct'):
+            it['direct_tried'] = True
+    _note_route(it, it.get('proxy_tier'))
     filt = _duration_filter_for(limits['max_duration'])
     quality = quality_for(job, it)
     key = extractcache.cache_key(it['url'], quality, job.get('photos'), limits['max_duration'])
@@ -1096,7 +1163,22 @@ def _run_item(job, it, kind):
                                                 'cannot assign requested address', 'address family not supported',
                                                 'address family for hostname', 'failed to resolve')))
         warp_conn = warp_conn or ipv6_conn
-        if (refused or warp_conn) and (cheap_again or _advance_proxy(it, job)):
+        # A dead WARP/Proton exit without the word "socks" in the error (yt-dlp often says only "Connection refused"):
+        # skip that exit for a while and go on to the next route.
+        if it.get('proxy_tier') in ('warp', 'proton') and not refused and any(
+                w in low for w in ('connection refused', 'failed to establish', 'timed out')):
+            exit_url = it.get('warp_exit') if it.get('proxy_tier') == 'warp' else it.get('proton_exit')
+            if 'refused' in low:
+                warp.mark_dead(exit_url)
+            if it.get('proxy_tier') == 'warp' and exit_url:
+                warp.bad(exit_url, 'connection refused', renew=False)
+            elif exit_url:
+                proton.bad(exit_url, 'connection refused')
+        # Every other retryable failure (network, 403/429, geo block, a bot check the words above missed, an empty
+        # answer that may be the address) also walks the remaining routes, within the per-link time limit.
+        retry_any = (not _final_failure(raw, msg)) and _retryable(raw, msg)
+        within_time = _route_time_left(it)
+        if (refused or warp_conn or retry_any) and within_time and (cheap_again or _advance_proxy(it, job)):
             it['files'] = []
             it['assets'] = []
             it.pop('info', None)
@@ -1128,7 +1210,7 @@ def _run_item(job, it, kind):
             except hikerapi.LimitReached as limit:
                 msg = str(limit)
         it['state'], it['error'], it['files'] = 'error', msg, []
-        print('failed:', it['url'], '->', raw[:300], flush=True)
+        print('failed:', it['url'], '->', raw[:300], '| routes:', ','.join(it.get('routes') or []), flush=True)
 
 
 def _fetch_media(job, it, sub, match_filter, proxy):
@@ -1355,7 +1437,7 @@ def _log_results(job):
                       error=(it.get('error') or '')[:120], files=len(links), bytes=size,
                       delivery=sorted({str(l.get('delivery')) for l in links}) or None,
                       wait=wait, proxy_bytes=int(it.get('proxy_bytes') or 0),
-                      proxy=meta.proxy_tier(it))
+                      proxy=meta.proxy_tier(it), routes=list(it.get('routes') or [])[:12])
         if not ok:
             fields['fail'] = meta.fail_reason(it.get('error'))
         log_event('item_result', **fields)

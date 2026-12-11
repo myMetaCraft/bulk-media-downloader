@@ -39,6 +39,30 @@ sweep_flagged() {
   done
 }
 
+# Watchdog: start any wireproxy exit (yt*, ig*, proton*) that is enabled but not running, about once a minute.
+# An exit without a profile (its registration is gone) is queued for a new registration within the usual limits.
+watchdog() {
+  for d in /data/warp-multi/*/; do
+    [ -d "$d" ] || continue
+    name=$(basename "$d")
+    case "$name" in *.new) continue;; esac
+    unit="bmd-wireproxy@$name"
+    systemctl is-enabled --quiet "$unit" 2>/dev/null || continue
+    systemctl is-active --quiet "$unit" && continue
+    if [ -s "$d/wireproxy.conf" ] && { [ -s "$d/wgcf-profile.conf" ] || ! grep -q wgcf-profile "$d/wireproxy.conf"; }; then
+      systemctl start "$unit" >/dev/null 2>&1
+      echo "$(date '+%Y-%m-%d %H:%M:%S') warp-watch watchdog: $name was stopped; started again" >> "${LOG_DIR:-/data/logs}/warp.log"
+    else
+      case "$name" in
+        yt[1-9]*) port=$((40000 + ${name#yt}));;
+        ig[1-9]*) port=$((40100 + ${name#ig}));;
+        *) continue;;
+      esac
+      [ -s "$DIR/request.$port" ] || printf 'watchdog\nregistration missing\n' > "$DIR/request.$port"
+    fi
+  done
+}
+
 tick=0
 while true; do
   if [ -s "$DIR/request" ]; then
@@ -57,6 +81,7 @@ while true; do
   tick=$((tick + 1))
   if [ $((tick % 30)) -eq 0 ]; then
     sweep_flagged
+    watchdog
   fi
   if [ $((tick % 30)) -eq 0 ] && command -v warp-cli >/dev/null 2>&1; then
     if ! warp-cli --accept-tos status 2>&1 | grep -q Connected; then

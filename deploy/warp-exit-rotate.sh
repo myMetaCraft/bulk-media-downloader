@@ -64,11 +64,20 @@ while [ $try -lt "$TRIES" ]; do
   try=$((try + 1))
   if [ "$(wc -l < "$DIR/history-exits")" -ge "$MAX" ]; then say "stopped: hourly limit of $MAX registrations reached"; break; fi
   echo "$(date +%s)" >> "$DIR/history-exits"
-  systemctl stop "bmd-wireproxy@$NAME" >/dev/null 2>&1
-  rm -f "$DATA/wgcf-account.toml" "$DATA/wgcf-profile.conf"
-  if ! (cd "$DATA" && "$BIN/wgcf" register --accept-tos >/dev/null 2>&1 && "$BIN/wgcf" generate >/dev/null 2>&1); then
-    say "try $try: registration refused by Cloudflare"; sleep 15; continue
+  # Register into a scratch folder first. Only a successful new registration replaces the old one, so a refusal
+  # (Cloudflare's rate limit) never leaves this exit stopped: the old registration keeps running.
+  NEWD="$DATA.new"; rm -rf "$NEWD"; mkdir -p "$NEWD"; chmod 700 "$NEWD"
+  if ! (cd "$NEWD" && "$BIN/wgcf" register --accept-tos >/dev/null 2>&1 && "$BIN/wgcf" generate >/dev/null 2>&1) \
+     || [ ! -s "$NEWD/wgcf-profile.conf" ]; then
+    rm -rf "$NEWD"
+    say "try $try: registration refused by Cloudflare; old registration kept"
+    if [ -s "$DATA/wgcf-profile.conf" ]; then systemctl start "bmd-wireproxy@$NAME" >/dev/null 2>&1; fi
+    sleep 15; continue
   fi
+  systemctl stop "bmd-wireproxy@$NAME" >/dev/null 2>&1
+  mv -f "$NEWD/wgcf-account.toml" "$DATA/wgcf-account.toml"
+  mv -f "$NEWD/wgcf-profile.conf" "$DATA/wgcf-profile.conf"
+  rm -rf "$NEWD"
   chmod 600 "$DATA"/* 2>/dev/null
   printf 'WGConfig = %s/wgcf-profile.conf\n\n[Socks5]\nBindAddress = 127.0.0.1:%s\n' "$DATA" "$PORT" > "$DATA/wireproxy.conf"
   systemctl start "bmd-wireproxy@$NAME" >/dev/null 2>&1
@@ -87,6 +96,10 @@ done
 if [ "$result" = ok ]; then fails=0; else
   fails=$((fails + 1))
   if [ "$fails" -ge 3 ]; then pause_until=$(( $(date +%s) + PAUSE )); echo "$pause_until" > "$S/pause_until"; say "paused ${PAUSE}s after $fails sessions without a clean exit"; fi
+fi
+# Never leave the exit stopped, whatever happened above.
+if [ -s "$DATA/wgcf-profile.conf" ] && ! systemctl is-active --quiet "bmd-wireproxy@$NAME"; then
+  systemctl start "bmd-wireproxy@$NAME" >/dev/null 2>&1; say "exit was stopped; started again"
 fi
 echo "$fails" > "$S/fails"
 say "session result=$result tries=$try"

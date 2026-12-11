@@ -10,6 +10,7 @@ from http.server import ThreadingHTTPServer
 ROOT = tempfile.mkdtemp(prefix='bmd-test-')
 os.environ['WORK_DIR'] = ROOT
 os.environ['YTDLP_UPDATE'] = '0'
+os.environ['EXIT_HEALTH_CHECK'] = '0'
 os.environ['MAX_LINKS'] = '3'
 os.environ['LINKS_PER_HOUR'] = '5'
 os.environ['MAX_JOB_BYTES'] = '100000'
@@ -2162,15 +2163,17 @@ class FormatAndSiteTest(unittest.TestCase):
                           '720', '203.0.113.202')
         job = web.JOBS[jid]
         first, second = job['items']
-        web._run_item(job, first, 'other')       # direct from a fresh address: bot check, so it is queued for the proxy
+        web._run_item(job, first, 'other')       # a fresh IPv6 address: bot check, so the server's own address is next
         self.assertEqual(first['state'], 'queued')
+        self.assertEqual(first.get('proxy_tier'), 'direct')
+        web._run_item(job, first, 'other')       # the server's own address (no rotated source): bot check again
         self.assertEqual(first.get('proxy_tier'), 'cheap')
         web._run_item(job, first, 'other')
         self.assertEqual(first['state'], 'done')
+        self.assertEqual(first.get('routes'), ['ipv6', 'direct', 'cheap'])
         web._run_item(job, second, 'other')      # the next link still tries this server first, on a new address
-        self.assertEqual(steps, [(None, '2001:db8::1:1'), ('http://cheap.example:9', None), (None, '2001:db8::2:2'),
-                                 ('http://cheap.example:9', None)][:len(steps)])
-        self.assertEqual(steps[2], (None, '2001:db8::2:2'))
+        self.assertEqual(steps[:3], [(None, '2001:db8::1:1'), (None, None), ('http://cheap.example:9', None)])
+        self.assertEqual(steps[3], (None, '2001:db8::2:2'))
         self.assertFalse(web._direct_refused('youtube'))
 
     def test_a_server_video_reuses_its_lookup_through_the_proxy(self):
@@ -3012,9 +3015,10 @@ class FreeFallbackForOtherSitesTest(_CleanWeb, unittest.TestCase):
     def test_youtube_and_instagram_are_unchanged(self):
         web.CHEAP_LOCAL = self.PAID
         job, it = self.one_job('https://www.youtube.com/watch?v=aaaaaaaaaaa')
-        self.assertEqual(self.steps(it, job), [None, 'warp', 'warp', 'warp', 'proton', 'proton', 'proton', 'cheap'])
+        # every route the server has: WARP, Proton, a rotated IPv6 address, then the paid proxy last
+        self.assertEqual(self.steps(it, job), [None, 'warp', 'warp', 'warp', 'proton', 'proton', 'proton', 'ipv6', 'cheap'])
         job, it = self.one_job('https://www.instagram.com/p/BQ0eAlwhDrw/')
-        self.assertNotIn('ipv6', self.steps(it, job))
+        self.assertEqual(self.steps(it, job)[-1], 'cheap')
 
     def test_ipv6_hop_uses_a_source_address_and_no_proxy(self):
         job, it = self.one_job()
@@ -3355,6 +3359,52 @@ class WarpTierTest(_CleanWeb, unittest.TestCase):
         self.assertNotIn('source_address', opts)
 
 
+class AllRoutesTest(unittest.TestCase):
+    def test_retryable_and_final_failures(self):
+        r = web._retryable
+        self.assertTrue(r("ERROR: [youtube] x: Unable to download API page: [Errno 111] Connection refused", ''))
+        self.assertTrue(r('HTTP Error 429: Too Many Requests', ''))
+        self.assertTrue(r('HTTP Error 403: Forbidden', ''))
+        self.assertTrue(r('The site refused to send this file to our server.', ''))
+        self.assertTrue(r('This video is not available in your country', ''))
+        self.assertTrue(r("No remote IPv6 addresses available for connect. Can't use \"2001:db8::1\" as source address", ''))
+        self.assertFalse(r('ERROR: [twitter] 1: No video could be found in this tweet', ''))
+        self.assertFalse(r('ERROR: Unsupported URL: https://diskwala.com/app/1', ''))
+        self.assertFalse(r('Private video. Sign in if you have been granted access', ''))
+        self.assertFalse(r('', 'This video is longer than 60 minutes. The limit on this website is 60 minutes.'))
+        self.assertFalse(r('', "Collections aren't supported. Paste each video link separately."))
+        self.assertFalse(r('This video has been removed by the uploader', ''))
+
+    def test_mobile_facebook_becomes_desktop(self):
+        self.assertEqual(engine.desktop_link('https://m.facebook.com/story.php?id=1'), 'https://www.facebook.com/story.php?id=1')
+        self.assertEqual(engine.desktop_link('https://mbasic.facebook.com/reel/1'), 'https://www.facebook.com/reel/1')
+        self.assertEqual(engine.desktop_link('https://mobile.twitter.com/a/status/1'), 'https://x.com/a/status/1')
+        self.assertEqual(engine.desktop_link('https://vimeo.com/1'), 'https://vimeo.com/1')
+        self.assertTrue(engine.clean_link('https://m.facebook.com/watch/?v=1').startswith('https://www.facebook.com/'))
+
+    def test_dead_local_exit_is_skipped(self):
+        import socket as _s
+        warp.HEALTH_CHECK = True
+        self.addCleanup(setattr, warp, 'HEALTH_CHECK', False)
+        sock = _s.socket(); sock.bind(('127.0.0.1', 0)); sock.listen(1)
+        self.addCleanup(sock.close)
+        live = f'socks5://127.0.0.1:{sock.getsockname()[1]}'
+        probe = _s.socket(); probe.bind(('127.0.0.1', 0)); dead_port = probe.getsockname()[1]; probe.close()
+        dead = f'socks5://127.0.0.1:{dead_port}'
+        warp._ALIVE.clear()
+        self.assertTrue(warp.alive(live))
+        self.assertFalse(warp.alive(dead))
+        self.assertTrue(warp.alive('http://gw.example.com:823'))
+        warp.mark_dead(live)
+        self.assertFalse(warp.alive(live))
+        warp._ALIVE.clear()
+
+    def test_route_time_limit(self):
+        it = {'route_started': time.time() - web.LINK_ROUTE_SECONDS - 5}
+        self.assertFalse(web._route_time_left(it))
+        self.assertTrue(web._route_time_left({}))
+
+
 class ProtonTierTest(_CleanWeb, unittest.TestCase):
     """WARP exits first, then the Proton exits, then the paid proxy (skipped while it answers 407)."""
     WARP = ['socks5://127.0.0.1:40001', 'socks5://127.0.0.1:40002']
@@ -3467,6 +3517,8 @@ class ProtonTierTest(_CleanWeb, unittest.TestCase):
         self.assertEqual((it['proxy_tier'], it['proton_exit']), ('proton', self.PROTON[0]))
         self.assertTrue(web._advance_proxy(it, job))
         self.assertEqual(it['proton_exit'], self.PROTON[1])
+        self.assertTrue(web._advance_proxy(it, job))
+        self.assertEqual(it['proxy_tier'], 'direct')   # it started on WARP, so the server's own address is still untried
         self.assertTrue(web._advance_proxy(it, job))
         self.assertEqual(it['proxy_tier'], 'cheap')
 

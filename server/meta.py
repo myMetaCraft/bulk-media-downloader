@@ -90,6 +90,9 @@ def fail_reason(message):
 def proxy_tier(it):
     """Which paid path this item used, if any: residential, cheap, hiker, warp (free), or direct."""
     it = it or {}
+    routes = it.get('routes') or []
+    if routes:
+        return routes[-1]   # the route the link ended on (see web._note_route)
     for key in ('proxy_media', 'proxy_extract', 'proxy_tier'):
         value = (it.get(key) or '').strip()
         if value:

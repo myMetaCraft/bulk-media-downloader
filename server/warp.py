@@ -14,6 +14,7 @@ current address is not flagged.
 """
 import json
 import os
+import socket
 import threading
 import time
 import uuid
@@ -37,6 +38,42 @@ _COOLING = {}     # exit url -> (until, generation when it was put aside)
 _FLAGGED = {'ips': {}, 'loaded': 0}   # ip -> until (unix seconds)
 _LOCK = threading.Lock()
 _NEXT = {'n': 0}
+# A local exit whose SOCKS port does not answer (its wireproxy is stopped or restarting) is skipped automatically.
+HEALTH_CHECK = os.environ.get('EXIT_HEALTH_CHECK', '1').strip().lower() not in ('0', 'false', 'no', 'off')
+ALIVE_SECONDS = int(os.environ.get('EXIT_ALIVE_SECONDS', '20') or 20)
+_ALIVE = {}
+
+
+def alive(url, now=None):
+    """True when a local exit's SOCKS port accepts a connection (cached for ALIVE_SECONDS). Remote proxies count as alive."""
+    if not HEALTH_CHECK or not url:
+        return True
+    try:
+        parts = urlsplit(url)
+        host, port = parts.hostname, parts.port
+    except ValueError:
+        return True
+    if not port or host not in ('127.0.0.1', 'localhost', '::1'):
+        return True
+    now = time.time() if now is None else now
+    hit = _ALIVE.get(url)
+    if hit and now - hit[1] < ALIVE_SECONDS:
+        return hit[0]
+    try:
+        with socket.create_connection((host, port), timeout=0.5):
+            ok = True
+    except OSError:
+        ok = False
+    _ALIVE[url] = (ok, now)
+    if not ok:
+        print(f'exit {port} is down (SOCKS port closed): skipped', flush=True)
+    return ok
+
+
+def mark_dead(url):
+    """A link just could not connect through this exit: skip it until its port answers again."""
+    if url:
+        _ALIVE[url] = (False, time.time())
 
 
 def exits(platform):
@@ -192,6 +229,8 @@ def _ready(url, now):
     st = state(url)
     if int(st.get('pause_until') or 0) > now or st.get('busy'):
         return False
+    if not alive(url, now):
+        return False
     held = _COOLING.get(url)
     if held:
         until, gen = held
@@ -207,7 +246,7 @@ def _ready(url, now):
 def _available(url, now):
     """Not paused and not mid-renewal (a set-aside or flagged exit still counts: see pick)."""
     st = state(url)
-    return not (int(st.get('pause_until') or 0) > now or st.get('busy'))
+    return not (int(st.get('pause_until') or 0) > now or st.get('busy')) and alive(url, now)
 
 
 def pick(platform, tried=()):

@@ -75,8 +75,31 @@ def _host(url):
     return host[4:] if host.startswith('www.') else host
 
 
+MOBILE_HOSTS = {
+    'm.facebook.com': 'www.facebook.com', 'mbasic.facebook.com': 'www.facebook.com',
+    'touch.facebook.com': 'www.facebook.com', 'web.facebook.com': 'www.facebook.com',
+    'mobile.facebook.com': 'www.facebook.com', 'free.facebook.com': 'www.facebook.com',
+    'mobile.twitter.com': 'x.com', 'm.twitter.com': 'x.com', 'mobile.x.com': 'x.com',
+    'm.youtube.com': 'www.youtube.com', 'm.vk.com': 'vk.com', 'm.imgur.com': 'imgur.com',
+}
+
+
+def desktop_link(url):
+    """A mobile host (m.facebook.com and similar) becomes the normal desktop host before the lookup."""
+    try:
+        parts = urlsplit(url)
+    except ValueError:
+        return url
+    host = (parts.hostname or '').lower()
+    new = MOBILE_HOSTS.get(host)
+    if not new:
+        return url
+    return urlunsplit((parts.scheme or 'https', new, parts.path, parts.query, parts.fragment))
+
+
 def clean_link(url):
     """Drop tracking query parameters. An Instagram shortcode lives in the path, so share params go too."""
+    url = desktop_link(url)
     parts = urlsplit(url)
     host = _host(url)
     instagram = host.endswith('instagram.com') or host == 'instagr.am'
