@@ -1225,6 +1225,7 @@ RELATED = """<h2>Downloaders for each site</h2>
 <li><a href="/instagram-to-mp4/">Instagram to MP4</a></li>
 <li><a href="/tiktok-downloader/">TikTok video downloader</a></li>
 <li><a href="/tiktok-downloader-no-watermark/">TikTok downloader without watermark</a></li>
+<li><a href="/tiktok-to-mp4/">TikTok to MP4</a></li>
 <li><a href="/facebook-downloader/">Facebook video downloader</a></li>
 <li><a href="/facebook-reels-downloader/">Facebook Reels downloader</a></li>
 <li><a href="/twitter-downloader/">Twitter video downloader</a></li>
@@ -1538,6 +1539,7 @@ landing('/tiktok-downloader/', 'TikTok downloader',
 <p>Leave Auto selected, or choose Video (MP4) or Audio (MP3), then press Download. Your browser saves one ZIP, usually in Downloads. On an iPhone it opens through Files. A link that fails is listed in failures.txt. The other links still finish.</p>
 <h2>TikTok to MP4</h2>
 <p>Choose Video (MP4), or leave Auto on a video link. The result is one MP4 with the picture and the sound together, so it plays in a normal player. The quality menu on this page stops at 720p. You can pick 480p or 360p when you want a smaller file. A video longer than 60 minutes is refused. An HD TikTok download on this page means 720p. 1080p and 4K are not offered.</p>
+<p>The <a href="/tiktok-to-mp4/">TikTok to MP4</a> page is the same box when you want the video saved as an MP4 file.</p>
 <h2>TikTok to MP3</h2>
 <p>Choose Audio (MP3) when you want the sound and not the picture. The server saves the soundtrack at 192 kbps. MP3 works for videos up to 60 minutes. Photo slideshows have no useful soundtrack in this mode and are skipped. The <a href="/tiktok-to-mp3/">TikTok to MP3</a> page is the same box, with notes for a sound-only batch.</p>
 <h2>TikTok photo downloader</h2>
