@@ -208,7 +208,7 @@ def register(page, TOOL, LIMITS_TABLE):
 <p>The box is the same bulk tool as the <a href="/tiktok-downloader/">TikTok downloader</a>. You can mix photo posts with regular TikTok videos, or with Instagram and YouTube links, up to 33 on this page. Short vm.tiktok.com links work the same way as full addresses.</p>
 <h2>What this page will not do</h2>
 <p>It does not log in to TikTok. Private posts and deleted posts are skipped. It does not download a whole profile. If TikTok hides a slideshow until you sign in, that row shows the reason and is listed in failures.txt; the other rows still finish.</p>
-<p>Related: <a href="/tiktok-downloader/">TikTok videos</a>, <a href="/tiktok-downloader-no-watermark/">TikTok without watermark</a>, <a href="/tiktok-to-mp3/">TikTok to MP3</a>, <a href="/how-to/tiktok/">bulk TikTok guide</a>.</p>
+<p>Related: <a href="/tiktok-downloader/">TikTok videos</a>, <a href="/tiktok-downloader-no-watermark/">TikTok without watermark</a>, <a href="/tiktok-to-mp3/">TikTok to MP3</a>, <a href="/tiktok-to-mp4/">TikTok to MP4</a>, <a href="/how-to/tiktok/">bulk TikTok guide</a>.</p>
 """,
         [
             ('Are slideshow pictures saved separately?', 'Yes. Each public slide becomes its own file, in order.'),
@@ -387,7 +387,7 @@ def register(page, TOOL, LIMITS_TABLE):
 <h2>MP4 or MP3</h2>
 <p>Video (MP4) keeps the picture and the sound in one file that plays in a normal player. When a site stores them apart, the server joins them before the ZIP is built. Audio (MP3) keeps only the sound, at 192 kbps, and skips still photos. For a sound-only batch, use the <a href="/mp3-downloader/">MP3 downloader</a>.</p>
 <p>Keep the ZIP. Files the server has to hold are deleted after about an hour. About 120 links per hour are allowed from one address. Download only what you made or have the right to save. See the <a href="/terms/">terms</a>. If you want the steps for copying a link, the <a href="/video-link-downloader/">video link downloader</a> walks through that. This page is about the MP4 you get back.</p>
-<p>Related: <a href="/facebook-downloader/">Facebook to MP4</a>, <a href="/instagram-downloader/">Instagram to MP4</a>, <a href="/instagram-to-mp4/">Instagram to MP4 converter</a>, <a href="/tiktok-downloader/">TikTok to MP4</a>, <a href="/twitter-downloader/">Twitter to MP4</a>, <a href="/youtube-shorts-downloader/">YouTube Shorts to MP4</a>, <a href="/supported-sites/">supported sites</a>.</p>
+<p>Related: <a href="/facebook-downloader/">Facebook to MP4</a>, <a href="/instagram-downloader/">Instagram to MP4</a>, <a href="/instagram-to-mp4/">Instagram to MP4 converter</a>, <a href="/tiktok-downloader/">TikTok to MP4</a>, <a href="/tiktok-to-mp4/">TikTok to MP4 converter</a>, <a href="/twitter-downloader/">Twitter to MP4</a>, <a href="/youtube-shorts-downloader/">YouTube Shorts to MP4</a>, <a href="/supported-sites/">supported sites</a>.</p>
 """,
         [
             ('How do I download a video as MP4 from a link?', 'Copy the link of one public video, paste it in the box, set Video (MP4), and press Download. You get an MP4 inside one ZIP.'),
@@ -512,6 +512,56 @@ def register(page, TOOL, LIMITS_TABLE):
         [
             ('Copy the post link', 'Open a public Reel or video post, then Copy link. A profile or a hashtag page is not enough.'),
             ('Paste up to 33 links', 'Add each post, or paste a list into one field. Other sites can share the batch.'),
+            ('Choose Video (MP4)', 'Press Download once. Your browser saves one ZIP of the MP4 files that worked.'),
+        ],
+    )
+
+    add(
+        '/tiktok-to-mp4/',
+        'TikTok to MP4 - Download TikTok Videos as MP4 (No Watermark)',
+        'TikTok to MP4 converter. Paste public video links, up to 33, and save them with this TikTok MP4 downloader. No watermark, up to 720p.',
+        'TikTok to MP4 Converter',
+        'Paste a public TikTok video, or up to 33 links, choose Video (MP4), and save the files in one ZIP.',
+        'TikTok to MP4',
+        """
+<h2>How to save a TikTok video as MP4</h2>
+<p>Copy the link of one public video, paste it in the box, set the format to Video (MP4), and press Download. You get that video's MP4 inside one ZIP. This page is a TikTok to MP4 converter for the video file. It is not an app to install, and you do not sign up.</p>
+<ol class="steps">
+<li><h3>Copy the video link on a phone or a computer</h3>On a phone, open the public video in the TikTok app, tap Share, then Copy link. A full tiktok.com/@name/video/… address works, and so does a short vm.tiktok.com or vt.tiktok.com link when it points at that one video. On a computer, open the same public video on tiktok.com and copy the address from the bar. A username, a profile, a sound page, or a search page is not a file.</li>
+<li><h3>Paste one link, or up to 33</h3>Press Add link for each extra address, or paste a block of links into one field and they split into rows. The counter stops at 33. A TikTok link to MP4 is that video address. You do not paste a username, and you do not connect a TikTok account.</li>
+<li><h3>Choose Video (MP4) and download one ZIP</h3>Set the format to Video (MP4). Press Download once. Your browser saves one ZIP. On an iPhone it opens through Files. On Android and on a computer it lands in Downloads.</li>
+</ol>
+<p>A link that fails is listed in failures.txt, and the other links still finish.</p>
+<h2>The MP4, without the TikTok watermark</h2>
+<p>A public TikTok video becomes one MP4, with the picture and the sound in the same file, so it plays in a normal player. Every TikTok video this site saves is the clean file TikTok serves to its own player. That file does not carry the TikTok logo or the @username the app draws on the picture. This site never saves the copy TikTok marks with that logo. If a post only has the marked copy, that row shows an error and nothing is saved, so a watermarked file does not end up in the ZIP. Nothing is painted over, cropped, or edited. A logo or line of text the creator put into the video stays, because it is part of the video.</p>
+<p>The MP4 is that public file, up to the cap on this page. This TikTok MP4 downloader does not invent 1080p or 4K. The <a href="/tiktok-downloader/">TikTok downloader</a> is the same box when the list also has photo posts. The <a href="/tiktok-downloader-no-watermark/">TikTok downloader without watermark</a> is the same box, with the notes for that clean file. This page is about saving the video as MP4.</p>
+<h2>Quality</h2>
+<p>The cap on this page is 720p. The quality menu also offers 480p and 360p when you want a smaller file. A video longer than 10 minutes is saved at 360p, and a video longer than 60 minutes is refused. There is no 1080p and no 4K. The same numbers are on <a href="/limits/">limits</a>.</p>
+<h2>One link or many, one ZIP</h2>
+<p>Paste one link when you have one video. Paste up to 33 when you have a list. To convert a TikTok to MP4, the address has to be one public video. A TikTok download as MP4 starts from that link, not from the account name. One Download click builds one ZIP. You can mix a public TikTok with another site this downloader reads, in the same list.</p>
+<p>About 120 links per hour are allowed from one address. One batch stops at about 1 GB. Files the server has to hold are deleted after about an hour, so keep the ZIP on your device. When TikTok includes a creator name and a caption, the MP4 is named from those, so a batch of ten videos is not ten files all called video.mp4.</p>
+<h2>Photo slideshows</h2>
+<p>Some public TikTok posts are photos in a row, not a video. The slides are not joined into one MP4. Video (MP4) asks for a video file, so a photo-only post has nothing to save in that mode, and that row is listed in failures.txt. Leave Auto selected on the <a href="/tiktok-photo-downloader/">TikTok photo downloader</a> when you want each slide as its own picture, in the order of the slideshow. That works when TikTok shows the post without a login.</p>
+<h2>Stories and private accounts</h2>
+<p>This site does not log in to TikTok. Stories are not supported. A private account, a friends-only video, and a post that only appears after you sign in cannot be saved. There is no private-video mode. If TikTok asks you to log in before the video plays, this page cannot open it either. It does not open a whole profile from one link. You paste each video you want.</p>
+<h2>The video file, or only the sound</h2>
+<p>Video (MP4) keeps the picture and the sound in one file, without the TikTok watermark. Audio (MP3) keeps only the sound, at 192 kbps, and skips photo slideshows. For a sound-only batch, use <a href="/tiktok-to-mp3/">TikTok to MP3</a>. The <a href="/mp4-downloader/">MP4 downloader</a> is the same box for videos from other sites. <a href="/instagram-to-mp4/">Instagram to MP4</a> is the same kind of page for a public Reel or video post.</p>
+<p>Download only a video you made or have the right to save. A public link is not permission to keep someone else's work. See the <a href="/terms/">terms</a>. The longer steps for a mixed TikTok list are on the <a href="/how-to/tiktok/">bulk TikTok guide</a>.</p>
+<p>Related: <a href="/tiktok-downloader/">TikTok downloader</a>, <a href="/tiktok-downloader-no-watermark/">TikTok without watermark</a>, <a href="/tiktok-to-mp3/">TikTok to MP3</a>, <a href="/mp4-downloader/">MP4 downloader</a>, <a href="/instagram-to-mp4/">Instagram to MP4</a>, <a href="/tiktok-photo-downloader/">TikTok photos</a>, <a href="/how-to/tiktok/">bulk TikTok guide</a>.</p>
+""",
+        [
+            ('How do I convert a TikTok to MP4?', 'Copy the link of a public video, paste it in the box, set Video (MP4), and press Download. You get an MP4 inside one ZIP, without the TikTok watermark.'),
+            ('Is the MP4 without the TikTok watermark?', 'Yes. The saved file is the clean copy TikTok serves to its player, without the TikTok logo or the @username. If TikTok only offers the marked copy, that link shows an error and nothing is saved.'),
+            ('How do I copy a TikTok link on a phone or a computer?', 'On a phone, open the public video, tap Share, then Copy link. On a computer, copy the address from the bar on tiktok.com. Short vm.tiktok.com and vt.tiktok.com links work when they point at one public video.'),
+            ('What does a TikTok link have to look like?', 'One public video: tiktok.com/@name/video/…, or a short vm.tiktok.com or vt.tiktok.com link to that video. A profile, a sound page, or a search page is not a file.'),
+            ('What quality is the MP4?', 'Up to 720p. You can pick 480p or 360p for a smaller file. A video over 10 minutes is saved at 360p. A video over 60 minutes is refused. There is no 1080p or 4K.'),
+            ('Does a photo slideshow become an MP4?', 'No. The slides stay pictures. Video (MP4) does not keep them. To save the pictures, leave Auto selected on the TikTok photo downloader.'),
+            ('Can I download Stories or a private account?', 'No. This site does not log in to TikTok, so Stories, private accounts, and videos that only appear after a login are skipped.'),
+            ('Can I keep only the sound?', 'Yes. Choose Audio (MP3), or use the TikTok to MP3 page. That saves the sound at 192 kbps and skips photo slideshows.'),
+        ],
+        [
+            ('Copy the video link', 'On a phone, tap Share, then Copy link. On a computer, copy the address of one public video.'),
+            ('Paste up to 33 links', 'Add each video, or paste a list into one field. Other sites can share the batch.'),
             ('Choose Video (MP4)', 'Press Download once. Your browser saves one ZIP of the MP4 files that worked.'),
         ],
     )
