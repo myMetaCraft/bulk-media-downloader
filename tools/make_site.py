@@ -4,6 +4,8 @@ import os, json, html, datetime, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, 'site')
 DOMAIN = 'https://bulkmediadownloader.com'
+# New filename so crawlers that cached /og-image.png cannot reuse the old card art.
+OG_IMAGE = f'{DOMAIN}/og-share.png'
 TODAY = datetime.date.today().isoformat()
 # Bump only when the privacy or terms text itself changes (not on every rebuild).
 LEGAL_UPDATED = '2026-12-04'
@@ -1157,10 +1159,14 @@ def render(slug, p):
 <meta property="og:title" content="{esc(p['title'])}">
 <meta property="og:description" content="{esc(p['description'])}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{DOMAIN}/og-image.png?v=2">
+<meta property="og:image" content="{OG_IMAGE}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="{esc(p['title'])}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{OG_IMAGE}">
+<meta name="twitter:image:alt" content="{esc(p['title'])}">
 <meta name="twitter:title" content="{esc(p['title'])}">
 <meta name="twitter:description" content="{esc(p['description'])}">
 <meta name="theme-color" content="#2346d9">
@@ -2272,6 +2278,21 @@ def _redirect_stub(target):
 <meta name="robots" content="noindex, follow">
 <meta name="google-adsense-account" content="ca-pub-3268132968970296">
 <link rel="canonical" href="{DOMAIN}{target}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{NAME}">
+<meta property="og:title" content="{NAME}">
+<meta property="og:description" content="{NAME}">
+<meta property="og:url" content="{DOMAIN}{target}">
+<meta property="og:image" content="{OG_IMAGE}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="{NAME}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{OG_IMAGE}">
+<meta name="twitter:image:alt" content="{NAME}">
+<meta name="twitter:title" content="{NAME}">
+<meta name="twitter:description" content="{NAME}">
 <meta http-equiv="refresh" content="0; url={target}">
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "a36474dbed0447ef83e94d67f3eb4e3b"}}'></script>
 </head>
