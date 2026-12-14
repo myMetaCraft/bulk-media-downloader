@@ -1252,8 +1252,8 @@ RELATED = """<h2>Downloaders for each site</h2>
 if not HIDE_SOUNDCLOUD_UNTIL_ADSENSE:
     RELATED = RELATED[:-5] + '<li><a href="/soundcloud-downloader/">SoundCloud downloader</a></li>\n</ul>'
 
-page('/', 'Bulk Video Downloader - Batch Download Multiple Videos Free',
-     'Paste up to 33 links and save one ZIP of MP4, MP3, or photos. Free, no install. Download your batch now.',
+page('/', 'Bulk Media Downloader – Download Multiple Videos, Free',
+     'Paste up to 33 links from YouTube, Instagram, TikTok, X and more, and get one ZIP. Free bulk video downloader: no sign-up, no extension.',
      'Bulk Video Downloader: Batch Download Many Links at Once', f"""
 <section class="hero">
   <h1>Bulk Video Downloader: Batch Download Many Links at Once</h1>
@@ -1268,12 +1268,12 @@ page('/', 'Bulk Video Downloader - Batch Download Multiple Videos Free',
   <li><h3>Add each link</h3>Press Add link for the next address, up to 33. Or paste several links into one field and they split into rows.</li>
   <li><h3>Download one ZIP</h3>Leave Auto selected, or pick MP4 or MP3. Press Download. Your browser saves one ZIP.</li>
 </ol>
+<p style="margin:16px 0 0"><img src="/how-it-works.webp" width="1000" height="420" loading="lazy" decoding="async" alt="Bulk Media Downloader: paste several links and download one ZIP" style="display:block;width:100%;max-width:1000px;height:auto;border:1px solid var(--line);border-radius:14px"></p>
 {LIMITS_TABLE}
 <div class="prose">
 <h2>Batch download a list of links</h2>
 <p>Bulk Media Downloader takes the whole list. Paste your links, one per line, up to 33. One Download click builds one ZIP, and YouTube, Instagram, TikTok, and the other sites on this page can share that batch. The <a href="/video-link-downloader/">video link downloader</a> shows how to copy a link on a phone or a computer and paste one or many. The <a href="/mp4-downloader/">MP4 downloader</a> is the same box when you want the video saved as MP4.</p>
 <p>The <a href="/telegram-video-downloader/">Telegram video downloader</a> is the same box for a public t.me channel post.</p>
-<p>Use it as a batch video downloader when the list is videos, as a bulk downloader when the list also has photos, or as a bulk link downloader when every row is a different site. A multiple video downloader list still stops at 33 links and about 120 links per hour from one address.</p>
 <h2>One ZIP, not one download per link</h2>
 <p>Most downloaders take a single address and hand you one file. This page is a bulk video downloader: the list is the job. Successful files go into one ZIP named for the batch. A link that fails is written into failures.txt inside that ZIP, and the rest of the list still finishes.</p>
 <p>When the file host allows a web page to read the file, your browser fetches it directly. When it does not, the server streams the file or joins separate picture and sound into one MP4, and the ZIP is still built in your browser. Files the server has to hold are deleted about an hour after the ZIP is ready.</p>
