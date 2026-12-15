@@ -17,7 +17,9 @@ What happens:
   * bot check (request file): exit out of the rotation at once, then up to PROTON_YT_CANDIDATES (4) other Proton
     servers are tried with this exit's key on a scratch port; the first one that passes the YouTube test becomes the
     exit's server, is tested again on the exit's own port and only then goes back in the rotation.
-  * benched exits are tested again every PROTON_YT_RETEST_HOURS (3): their current server first, then new candidates.
+  * benched exits are tested again every PROTON_YT_RETEST_HOURS (168 = once a week): their current server first, then
+    new candidates. The 12-hourly check of all exits skips benched ones so they are not tested more often than that.
+  * python3 proton-yt.py swap proton6 [proton9 ...]   manual: look for a tested replacement server now (same rules).
     A server that was bot-checked or failed is skipped for PROTON_YT_SERVER_REST_HOURS (6), then may be tried again.
   * at most PROTON_YT_TESTS_PER_HOUR (24) tests per hour in total, so it can never loop.
 """
@@ -45,7 +47,7 @@ SCRATCH_PORT = int(os.environ.get('PROTON_YT_SCRATCH_PORT', '40290'))
 SERVERS_URL = os.environ.get('PROTON_YT_SERVERS_URL',
                              'https://raw.githubusercontent.com/qdm12/gluetun-servers/main/pkg/servers/protonvpn.json')
 FULL_HOURS = float(os.environ.get('PROTON_YT_FULL_HOURS', '12'))
-RETEST_HOURS = float(os.environ.get('PROTON_YT_RETEST_HOURS', '3'))
+RETEST_HOURS = float(os.environ.get('PROTON_YT_RETEST_HOURS', '168'))   # benched exits: once a week (owner, 15.12)
 REST_HOURS = float(os.environ.get('PROTON_YT_SERVER_REST_HOURS', '6'))
 CANDIDATES = int(os.environ.get('PROTON_YT_CANDIDATES', '4'))
 TESTS_PER_HOUR = int(os.environ.get('PROTON_YT_TESTS_PER_HOUR', '24'))
@@ -353,6 +355,8 @@ def main():
         if now - state.get('full_at', 0) > FULL_HOURS * 3600:
             state['full_at'] = now
             for name, info in known.items():
+                if state['exits'].get(name, {}).get('status') == 'benched':
+                    continue   # benched exits are only retested once a week
                 check(state, name, info, servers)
             ok = [k for k, v in state['exits'].items() if v.get('status') == 'ok']
             log(f'full check: {len(ok)} of {len(known)} exits pass YouTube: {", ".join(sorted(ok)) or "none"}')
@@ -369,5 +373,25 @@ if __name__ == '__main__':
         st = load_state()
         for k, v in sorted(st['exits'].items()):
             print(k, v.get('status'), v.get('server', ''), v.get('why', ''))
+        sys.exit(0)
+    if len(sys.argv) > 2 and sys.argv[1] == 'swap':
+        # Manual swap of benched exits, run by root. Re-read the state right before each swap so a change the
+        # service made meanwhile is kept.
+        servers = server_list()
+        known = slots()
+        for name in sys.argv[2:]:
+            if name not in known:
+                print('unknown exit', name)
+                continue
+            state = load_state()
+            e = state['exits'].setdefault(name, {'port': known[name]['port']})
+            if e.get('status') == 'ok':
+                print(name, 'already passes, left as is')
+                continue
+            log(f'{name}: manual swap requested')
+            ok = try_swap(state, name, known[name], servers)
+            state['exits'][name]['tested'] = time.time()
+            save(state)
+            print(name, 'back in rotation' if ok else 'no tested replacement found', state['exits'][name].get('server', ''))
         sys.exit(0)
     main()
