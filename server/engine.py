@@ -362,6 +362,13 @@ def platform(url):
     return 'other'
 
 
+def batch_limit_message(max_job_bytes):
+    """The sentence shown when one batch reaches the free size limit (MAX_JOB_BYTES)."""
+    gb = max_job_bytes / 1_000_000_000
+    label = f'{gb:g} GB' if gb >= 1 else f'{max_job_bytes // 1_000_000} MB'
+    return f'This batch reached the free {label} size limit. Split the links into a smaller job.'
+
+
 def friendly(msg):
     """yt-dlp's error -> one sentence a person understands."""
     msg = ANSI_RE.sub('', str(msg or '')).replace('ERROR: ', '').strip()
@@ -370,8 +377,8 @@ def friendly(msg):
     # Our own RuntimeError sentences are already written for a person. Keep them.
     if first.startswith('This ') and 'ERROR:' not in first and not first.startswith('This content '):
         if 'free size limit' in m or 'reached the free' in m:
-            if 'batch' in m or '1 gb' in m:
-                return 'This batch reached the free 1 GB size limit. Split the links into a smaller job.'
+            if 'batch' in m or ' gb' in m:
+                return first[:220] if first.startswith('This batch reached') else batch_limit_message(3_000_000_000)
             return first[:220]
         return first[:220]
     if 'traffic_exhausted' in m or 'traffic exhausted' in m:
@@ -398,8 +405,8 @@ def friendly(msg):
     if 'timed out' in m or 'connection' in m or 'network' in m or 'getaddrinfo' in m:
         return 'The connection failed. Check your internet and retry this link.'
     if 'max-filesize' in m or 'max filesize' in m or 'larger than max' in m or 'free size limit' in m or 'reached the free' in m:
-        if 'batch' in m or '1 gb' in m:
-            return 'This batch reached the free 1 GB size limit. Split the links into a smaller job.'
+        if 'batch' in m or ' gb' in m:
+            return first[:220] if first.startswith('This batch') else batch_limit_message(3_000_000_000)
         return 'This file is larger than the free size limit.'
     return re.sub(r'^\[[^\]]+\]\s*[\w-]+:\s*', '', first)[:220]
 
@@ -602,7 +609,7 @@ YOUTUBE_CLIENTS = [c.strip() for c in os.environ.get('YOUTUBE_CLIENTS', 'default
 YOUTUBE_FALLBACK_CLIENTS = [c.strip() for c in os.environ.get('YOUTUBE_FALLBACK_CLIENTS', 'tv_simply,mweb,web_safari').split(',') if c.strip()]
 
 # Long videos: up to FULL_QUALITY_SECONDS a video keeps the asked quality (720p on the website). Longer ones,
-# up to the hard length limit (60 minutes on the website), are saved at LONG_VIDEO_HEIGHT to keep them small.
+# up to the hard length limit (3 hours on the website), are saved at LONG_VIDEO_HEIGHT to keep them small.
 FULL_QUALITY_SECONDS = int(os.environ.get('FULL_QUALITY_SECONDS', '600') or 600)
 LONG_VIDEO_HEIGHT = int(os.environ.get('LONG_VIDEO_HEIGHT', '360') or 360)
 LONG_VIDEO_NOTE = f'Long video: saved at {LONG_VIDEO_HEIGHT}p to keep the file small.'

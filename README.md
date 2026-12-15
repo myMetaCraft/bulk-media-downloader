@@ -55,13 +55,13 @@ Set these on the Railway service. Nothing below has to be set for a normal free-
 | `MAX_LINKS` | `33` | links in one job |
 | `LINKS_PER_HOUR` | `120` | per visitor IP, counted in memory |
 | `MAX_QUALITY` | `720` | tallest video allowed (`360`, `480`, `720` or `1080`) |
-| `MAX_DURATION_SECONDS` | `3600` | longer videos are refused |
+| `MAX_DURATION_SECONDS` | `10800` | longer videos are refused (3 hours) |
 | `FULL_QUALITY_SECONDS` | `600` | a video longer than this is saved at `LONG_VIDEO_HEIGHT` and its row says so (MP3 keeps full audio) |
 | `LONG_VIDEO_HEIGHT` | `360` | picture height for long videos |
 | `YOUTUBE_FREE_MAX_HEIGHT` | `720` | tallest YouTube picture for a free visitor. Premium can go higher. Other sites ignore this |
 | `YOUTUBE_FREE_MAX_MB` | `300` | a free YouTube video larger than this is refused before the file is pulled through the proxy |
 | `MAX_FILE_BYTES` | `300000000` | yt-dlp per-file cap |
-| `MAX_JOB_BYTES` | `1000000000` | total of successful files in one job |
+| `MAX_JOB_BYTES` | `3000000000` | total of successful files in one job (3 GB) |
 | `WORKERS` | `2` | downloads at once, other than Instagram (always 1) |
 | `ALLOWED_ORIGINS` | the two site origins | CORS. `http://localhost` and `http://127.0.0.1` are also allowed |
 | `PROXY_URL` | unset | optional. Old name for the cheap proxy, used only if `PROXY_URL_CHEAP` is empty. The site works with this empty |
