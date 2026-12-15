@@ -55,8 +55,8 @@ LINKS_PER_HOUR = _int_env('LINKS_PER_HOUR', 120)
 # saved at engine.LONG_VIDEO_HEIGHT (360p); MP3 is audio only at any allowed length.
 MAX_DURATION = _int_env('MAX_DURATION_SECONDS', 10800)
 YOUTUBE_FREE_MAX_HEIGHT = _int_env('YOUTUBE_FREE_MAX_HEIGHT', 720)
-YOUTUBE_FREE_MAX_MB = _int_env('YOUTUBE_FREE_MAX_MB', 300)
-MAX_FILE_BYTES = _int_env('MAX_FILE_BYTES', 300_000_000)
+YOUTUBE_FREE_MAX_MB = _int_env('YOUTUBE_FREE_MAX_MB', 3000)
+MAX_FILE_BYTES = _int_env('MAX_FILE_BYTES', 3_000_000_000)
 MAX_JOB_BYTES = _int_env('MAX_JOB_BYTES', 3_000_000_000)
 MAX_QUALITY = _int_env('MAX_QUALITY', 720)
 WORKERS = max(1, _int_env('WORKERS', 2))
@@ -971,9 +971,11 @@ def youtube_free_refusal(job, it, chosen, limits):
         size = int((chosen or {}).get('bytes') or 0)
     except (TypeError, ValueError):
         size = 0
-    max_bytes = max(0, int(YOUTUBE_FREE_MAX_MB)) * 1024 * 1024
+    max_bytes = max(0, int(YOUTUBE_FREE_MAX_MB)) * 1_000_000   # decimal MB, so 3000 = 3 GB like MAX_FILE_BYTES
     if max_bytes and size > max_bytes:
-        return f'This YouTube video is larger than {YOUTUBE_FREE_MAX_MB} MB. Free downloads stop at that size.'
+        mb = int(YOUTUBE_FREE_MAX_MB)
+        label = f'{mb // 1000} GB' if mb >= 1000 and mb % 1000 == 0 else f'{mb} MB'
+        return f'This YouTube video is larger than {label}. Free downloads stop at that size.'
     return None
 
 

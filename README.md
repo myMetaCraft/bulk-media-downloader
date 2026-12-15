@@ -59,8 +59,8 @@ Set these on the Railway service. Nothing below has to be set for a normal free-
 | `FULL_QUALITY_SECONDS` | `600` | a video longer than this is saved at `LONG_VIDEO_HEIGHT` and its row says so (MP3 keeps full audio) |
 | `LONG_VIDEO_HEIGHT` | `360` | picture height for long videos |
 | `YOUTUBE_FREE_MAX_HEIGHT` | `720` | tallest YouTube picture for a free visitor. Premium can go higher. Other sites ignore this |
-| `YOUTUBE_FREE_MAX_MB` | `300` | a free YouTube video larger than this is refused before the file is pulled through the proxy |
-| `MAX_FILE_BYTES` | `300000000` | yt-dlp per-file cap |
+| `YOUTUBE_FREE_MAX_MB` | `3000` | a free YouTube video larger than this is refused before the file is pulled through the proxy |
+| `MAX_FILE_BYTES` | `3000000000` | yt-dlp per-file cap |
 | `MAX_JOB_BYTES` | `3000000000` | total of successful files in one job (3 GB) |
 | `WORKERS` | `2` | downloads at once, other than Instagram (always 1) |
 | `ALLOWED_ORIGINS` | the two site origins | CORS. `http://localhost` and `http://127.0.0.1` are also allowed |

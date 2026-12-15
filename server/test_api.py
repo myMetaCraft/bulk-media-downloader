@@ -401,7 +401,10 @@ class ApiTest(unittest.TestCase):
         limits = {'max_duration': 600}
         long_video = {'duration': 601, 'bytes': 1000}
         self.assertIn('longer than', web.youtube_free_refusal({'quality': '720', 'tier': 'free'}, item, long_video, limits))
-        huge = {'duration': 30, 'bytes': 301 * 1024 * 1024}
+        huge = {'duration': 30, 'bytes': 3_000_000_001}
+        big_ok = {'duration': 30, 'bytes': 500 * 1024 * 1024}   # over the old 300 MB cap, under 3 GB
+        self.assertIsNone(web.youtube_free_refusal({'quality': '720', 'tier': 'free'}, item, big_ok, limits))
+        self.assertEqual(web.MAX_FILE_BYTES, 3_000_000_000)
         self.assertIn('larger than', web.youtube_free_refusal({'quality': '720', 'tier': 'free'}, item, huge, limits))
         self.assertIsNone(web.youtube_free_refusal({'quality': '720', 'tier': 'premium'}, item, huge, limits))
         self.assertIsNone(web.youtube_free_refusal({'quality': 'audio', 'tier': 'free'}, item, huge, limits))
