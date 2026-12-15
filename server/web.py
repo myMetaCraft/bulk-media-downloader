@@ -26,6 +26,7 @@ import photos
 import proxycount
 import ipv6pool
 import proton
+import potserver
 import warp
 import auth
 import fastspring
@@ -1156,6 +1157,8 @@ def _run_item(job, it, kind):
                        and 'socks' in low and ('refused' in low or 'failed to establish' in low or 'timed out' in low))
         if it.get('proxy_tier') == 'proton' and (refused or proton_conn) and it.get('proton_exit') and not site_refusal:
             proton.bad(it['proton_exit'], f"{it['platform']} bot check" if refused else 'connection refused')
+            if refused and any(w in low for w in ('not a bot', 'sign in to confirm')):
+                proton.bot_checked(it['proton_exit'], it.get('platform'))
         warp_conn = warp_conn or proton_conn
         # An IPv6 hop to a site that has no IPv6 address cannot connect at all: go on to the next step.
         ipv6_conn = (it.get('proxy_tier') == 'ipv6' and not refused
@@ -1336,10 +1339,14 @@ def _download_on_server(job, it, sub, match_filter):
     if (err and _media_route_failed(err) and (it.get('platform') or '').lower() in RES_PLATFORMS
             and it.get('proxy_extract') in ('warp', 'proton')):
         hops = 0
+        # the Proton exit that gave the refused answer (the loop condition below already picks the next one)
+        prev_exit = it.get('proton_exit') if it.get('proxy_extract') == 'proton' else None
         while err and _media_route_failed(err) and hops < MEDIA_FREE_HOPS and _assign_proton(it):
             hops += 1
-            if any(w in str(err).lower() for w in ('not a bot', 'sign in to confirm')) and it.get('proton_exit'):
-                proton.bad(it['proton_exit'], f"{it['platform']} bot check")
+            if any(w in str(err).lower() for w in ('not a bot', 'sign in to confirm')) and prev_exit:
+                proton.bad(prev_exit, f"{it['platform']} bot check")
+                proton.bot_checked(prev_exit, it.get('platform'))
+            prev_exit = it.get('proton_exit')
             print(f"media fallback for {it['platform']}: proton hop {hops}", flush=True)
             err = _reextract_and_fetch(job, it, sub, match_filter, 'proton')
     # Paid residential proxy: only when it is configured, not out of data (407), and the job is under its cap.
@@ -1800,6 +1807,8 @@ class H(BaseHTTPRequestHandler):
                                         'proxy_job_cap_mb': proxycount.JOB_CAP_BYTES // (1024 * 1024),
                                         'warp': bool(warp.enabled() and warp.usable('youtube')),
                                         'proton': bool(proton.enabled()),
+                                        'proton_youtube': proton.youtube_status(),
+                                        'po_token_server': potserver.status(),
                                         'ipv6_rotation': bool(ipv6pool.network()),
                                         'hikerapi': dict(hikerapi.calls, enabled=hikerapi.enabled())})
         if path == '/api/config':
@@ -2127,6 +2136,7 @@ def main():
             threading.Thread(target=worker, args=(kind,), daemon=True).start()
     threading.Thread(target=janitor, daemon=True).start()
     threading.Thread(target=updater.loop, args=(downloads_idle,), daemon=True).start()
+    potserver.start()
     port = int(os.environ.get('PORT', '8080'))
     print(f'web downloader on {port}; bucket: {BUCKET or "none"}; '
           f'quality cap { _cap() }p; duration {MAX_DURATION}s; workers {WORKERS}+1 instagram; '

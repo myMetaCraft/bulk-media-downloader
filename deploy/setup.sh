@@ -59,6 +59,16 @@ fi
 docker compose up -d --build
 docker compose ps
 
+# YouTube test gate for the Proton exits (deploy/proton-yt.py): only exits that saved a real YouTube video are used for
+# YouTube, and a bot-checked exit is moved to another tested Proton server. Starts after the API container, whose
+# yt-dlp runs the test. Needs PROTON_YT_ROTATION_FILE=/data/proton-yt/rotation.json in .env to take effect in the API.
+if [ "$(id -u)" = "0" ] && command -v systemctl >/dev/null 2>&1 && ls /data/proton/wg[0-9]*.conf >/dev/null 2>&1; then
+  sed "s#/opt/bmd/deploy#$(pwd)#" bmd-proton-yt.service > /etc/systemd/system/bmd-proton-yt.service
+  systemctl daemon-reload
+  systemctl enable bmd-proton-yt.service >/dev/null 2>&1 || true
+  systemctl restart bmd-proton-yt.service || echo 'Proton YouTube check failed to start; YouTube keeps the other ways'
+fi
+
 if command -v ufw >/dev/null 2>&1; then
   ufw allow OpenSSH >/dev/null || true
   ufw allow 80/tcp >/dev/null || true

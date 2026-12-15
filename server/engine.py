@@ -606,6 +606,7 @@ def _tool(name):
 # yt-dlp's own default client set (kept current by yt-dlp, with PO tokens from the bgutil plugin), then a
 # second set for a video those refuse for a reason other than a bot check. No account cookies.
 YOUTUBE_CLIENTS = [c.strip() for c in os.environ.get('YOUTUBE_CLIENTS', 'default').split(',') if c.strip()]
+YOUTUBE_FETCH_POT = os.environ.get('YOUTUBE_FETCH_POT', 'always').strip()   # always / auto / never ('' = yt-dlp default)
 YOUTUBE_FALLBACK_CLIENTS = [c.strip() for c in os.environ.get('YOUTUBE_FALLBACK_CLIENTS', 'tv_simply,mweb,web_safari').split(',') if c.strip()]
 
 # Long videos: up to FULL_QUALITY_SECONDS a video keeps the asked quality (720p on the website). Longer ones,
@@ -786,6 +787,10 @@ def _options(quality, folder, item, done_files, log, overrides=None):
         # The other clients only add round trips (their https formats are SABR-only), so they are a
         # second attempt for a video web_embedded refuses (extract.video_choice), not part of every lookup.
         extractor_args['youtube'] = {'player_client': list(item.get('yt_clients') or YOUTUBE_CLIENTS)}
+        # Send a PO token on every YouTube request, not only where yt-dlp thinks one is required: fewer
+        # "confirm you're not a bot" checks. Tokens come from the local bgutil server (potserver.py), else its script.
+        if YOUTUBE_FETCH_POT:
+            extractor_args['youtube']['fetch_pot'] = [YOUTUBE_FETCH_POT]
         pot_home = os.environ.get('BGUTIL_SERVER_HOME', '/opt/bgutil-ytdlp-pot-provider/server')
         if os.path.isdir(pot_home):
             extractor_args['youtubepot-bgutilscript'] = {'server_home': [pot_home]}

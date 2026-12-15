@@ -21,7 +21,10 @@ for src in "$SRC"/wg[0-9]*.conf; do
   mkdir -p "$d"; chmod 700 "$d"
   chmod 600 "$src"
   new=$(mktemp -p "$d")
-  cp "$src" "$new"
+  # proton-yt.py may have moved this exit to another Proton server (same key) that passed the YouTube test:
+  # that copy wins; the owner's own wgN.conf is never changed.
+  use="$src"; [ -s "/data/proton-yt/active/wg$n.conf" ] && use="/data/proton-yt/active/wg$n.conf"
+  cp "$use" "$new"
   printf 'WGConfig = %s/wg.conf\n\n[Socks5]\nBindAddress = 127.0.0.1:%s\n' "$d" "$port" > "$d/wireproxy.conf.new"
   changed=0
   cmp -s "$new" "$d/wg.conf" 2>/dev/null || changed=1
