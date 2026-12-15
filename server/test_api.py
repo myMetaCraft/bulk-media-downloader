@@ -14,6 +14,7 @@ os.environ['EXIT_HEALTH_CHECK'] = '0'
 os.environ['MAX_LINKS'] = '3'
 os.environ['LINKS_PER_HOUR'] = '5'
 os.environ['MAX_JOB_BYTES'] = '100000'
+os.environ.pop('MAX_DURATION_SECONDS', None)
 os.environ['MAX_QUALITY'] = '720'
 os.environ['KEEP_SECONDS'] = '3600'
 os.environ.pop('TURNSTILE_SECRET', None)
@@ -2016,8 +2017,8 @@ class FormatAndSiteTest(unittest.TestCase):
             engine.friendly('ERROR: [vimeo] 123: Unable to download JSON metadata: HTTP Error 401: Unauthorized'),
             'This video is private or password-protected. Only public videos can be downloaded.')
         self.assertEqual(
-            engine.friendly('This batch reached the free 1 GB size limit. Split the links into a smaller job.'),
-            'This batch reached the free 1 GB size limit. Split the links into a smaller job.')
+            engine.friendly('This batch reached the free 3 GB size limit. Split the links into a smaller job.'),
+            'This batch reached the free 3 GB size limit. Split the links into a smaller job.')
 
     def test_facebook_falls_back_to_other_formats_or_an_ended_live_message(self):
         self._fake_ytdlp({'title': 'ended live', 'was_live': True, 'formats': [
@@ -2627,7 +2628,7 @@ class CollectionLinkTest(_CleanWeb, unittest.TestCase):
 
 
 class LongVideoTest(_CleanWeb, unittest.TestCase):
-    """Up to 10 minutes keeps 720p; 10-60 minutes is saved at 360p; MP3 is audio only; over 60 minutes is refused."""
+    """Up to 10 minutes keeps 720p; longer videos up to 3 hours are saved at 360p; MP3 is audio only; over 3 hours is refused."""
 
     def test_quality_rule(self):
         self.assertEqual(engine.long_video_quality('720', 300), ('720', False))
@@ -2639,10 +2640,17 @@ class LongVideoTest(_CleanWeb, unittest.TestCase):
 
     def test_hour_limit_and_message(self):
         filt = web._duration_filter_for(web.MAX_DURATION)
-        self.assertEqual(web.MAX_DURATION, 3600)
+        self.assertEqual(web.MAX_DURATION, 10800)
         self.assertIsNone(filt({'duration': 1800}))
         self.assertIsNone(filt({'duration': 3600}))
-        self.assertIn('longer than 60 minutes', filt({'duration': 3601}))
+        self.assertIsNone(filt({'duration': 10800}))
+        self.assertIn('longer than 180 minutes', filt({'duration': 10801}))
+
+    def test_batch_size_limit_is_3_gb(self):
+        with open(web.__file__, encoding='utf-8') as f:
+            self.assertIn("MAX_JOB_BYTES = _int_env('MAX_JOB_BYTES', 3_000_000_000)", f.read())
+        self.assertEqual(engine.batch_limit_message(3_000_000_000),
+                         'This batch reached the free 3 GB size limit. Split the links into a smaller job.')
 
     def test_reduced_options_pick_the_light_360p_file_and_mp3_is_audio_only(self):
         item = {'url': 'https://www.youtube.com/watch?v=abcdefghijk', 'platform': 'youtube', 'title': '', 'reduced': 360}

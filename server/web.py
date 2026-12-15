@@ -52,11 +52,11 @@ KEEP = _int_env('KEEP_SECONDS', 3600)
 LINKS_PER_HOUR = _int_env('LINKS_PER_HOUR', 120)
 # Hard length limit. Videos longer than engine.FULL_QUALITY_SECONDS (10 minutes) and up to this one are
 # saved at engine.LONG_VIDEO_HEIGHT (360p); MP3 is audio only at any allowed length.
-MAX_DURATION = _int_env('MAX_DURATION_SECONDS', 3600)
+MAX_DURATION = _int_env('MAX_DURATION_SECONDS', 10800)
 YOUTUBE_FREE_MAX_HEIGHT = _int_env('YOUTUBE_FREE_MAX_HEIGHT', 720)
 YOUTUBE_FREE_MAX_MB = _int_env('YOUTUBE_FREE_MAX_MB', 300)
 MAX_FILE_BYTES = _int_env('MAX_FILE_BYTES', 300_000_000)
-MAX_JOB_BYTES = _int_env('MAX_JOB_BYTES', 1_000_000_000)
+MAX_JOB_BYTES = _int_env('MAX_JOB_BYTES', 3_000_000_000)
 MAX_QUALITY = _int_env('MAX_QUALITY', 720)
 WORKERS = max(1, _int_env('WORKERS', 2))
 WORK = os.environ.get('WORK_DIR', '/tmp/bmd')
@@ -1367,7 +1367,7 @@ def _download_on_server(job, it, sub, match_filter):
     files = kept
     if not files and (err or skipped) and not it.get('assets'):
         if skipped and not err:
-            raise RuntimeError('This batch reached the free 1 GB size limit. Split the links into a smaller job.')
+            raise RuntimeError(engine.batch_limit_message(MAX_JOB_BYTES))
         raise err or RuntimeError('Nothing to download was found in this post.')
     for path in files:
         it.setdefault('assets', []).append({
