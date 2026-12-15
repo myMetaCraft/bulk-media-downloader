@@ -1,0 +1,14 @@
+[Unit]
+Description=Bulk Media Downloader: only YouTube-tested Proton exits in the YouTube rotation; move a bot-checked exit to another Proton server
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+Environment=LOG_DIR=/data/logs
+ExecStart=/usr/bin/python3 /opt/bmd/deploy/proton-yt.py
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target
