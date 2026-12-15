@@ -89,9 +89,9 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
                        'रखने देता है। आप जो डाउनलोड करते हैं उसके ज़िम्मेदार आप हैं।')],
               'tool': True},
         },
- 'vi': {'/': {'title': 'Trình tải video hàng loạt: nhiều video một lúc',
-              'desc': 'Tải nhiều video cùng lúc. Dán tối đa 33 liên kết YouTube, Instagram, TikTok, Facebook hoặc '
-                      'X và lưu một ZIP. Không cần tài khoản.',
+ 'vi': {'/': {'title': 'Bulk Media Downloader – Tải nhiều video miễn phí',
+              'desc': 'Dán tối đa 33 liên kết từ YouTube, Instagram, TikTok, X và hơn nữa, rồi nhận một ZIP. '
+                      'Trình tải video hàng loạt miễn phí: không cần đăng ký hay tiện ích.',
               'h1': 'Trình tải video hàng loạt',
               'lead': 'Tải nhiều video cùng lúc. Thêm tối đa 33 liên kết công khai, hoặc dán cả danh sách vào một '
                       'ô, rồi lưu một ZIP trên thiết bị. Không cần tài khoản hay tiện ích.',
@@ -181,9 +181,9 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
                        'chịu trách nhiệm về những gì mình tải.')],
               'tool': True},
         },
- 'ar': {'/': {'title': 'منزّل فيديو جماعي: عدة فيديوهات دفعة واحدة',
-              'desc': 'نزّل عدة فيديوهات دفعة واحدة. الصق حتى 33 رابطًا من YouTube أو Instagram أو TikTok أو '
-                      'Facebook أو X واحفظ ملف ZIP. بلا حساب.',
+ 'ar': {'/': {'title': 'Bulk Media Downloader – تنزيل عدة فيديوهات مجانًا',
+              'desc': 'الصق حتى 33 رابطًا عامًا من YouTube وInstagram وTikTok وX وغيرها، واحصل على ملف ZIP واحد. '
+                      'منزّل فيديو جماعي مجاني: بلا حساب ولا إضافة للمتصفح.',
               'h1': 'منزّل الفيديو الجماعي',
               'lead': 'نزّل عدة فيديوهات دفعة واحدة. أضف حتى 33 رابطًا عامًا، أو الصق القائمة كلها في حقل واحد، ثم '
                       'احفظ ملف ZIP على جهازك. بلا حساب وبلا إضافة.',

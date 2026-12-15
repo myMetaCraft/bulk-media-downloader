@@ -220,9 +220,19 @@ def render_tool_page(lang, data, tool, limits, pages=None):
     return prefix_links(lang, body, pages)
 
 
+# Alt text for the how-it-works image on the home page (languages updated so far).
+HOW_ALT = {
+    'ar': 'Bulk Media Downloader: الصق عدة روابط ونزّل ملف ZIP واحدًا',
+    'vi': 'Bulk Media Downloader: dán nhiều liên kết và tải một ZIP',
+}
+
+
 def render_home(lang, data, tool, plat, limits, pages=None):
     prefix = f'/{lang}'
     free = data['free_note']
+    how_img = ''
+    if lang in HOW_ALT:
+        how_img = f'\n<p style="margin:16px 0 0"><img src="/how-it-works.webp" width="1000" height="420" loading="lazy" decoding="async" alt="{HOW_ALT[lang]}" style="display:block;width:100%;max-width:1000px;height:auto;border:1px solid var(--line);border-radius:14px"></p>'
     steps = ''.join(f'<li><h3>{t}</h3>{d}</li>' for t, d in data['howto'])
     sections = []
     for block in data['sections']:
@@ -268,7 +278,7 @@ def render_home(lang, data, tool, plat, limits, pages=None):
 </section>
 <p class="small">{free}</p>
 <h2>{data["how_h"]}</h2>
-<ol class="steps">{steps}</ol>
+<ol class="steps">{steps}</ol>{how_img}
 {limits}
 <div class="prose">
 {''.join(sections)}
