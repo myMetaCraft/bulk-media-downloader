@@ -30,7 +30,8 @@ def _launch():
     cmd = ['deno', 'run', '--allow-env', '--allow-net', f'--allow-ffi={mods}', f'--allow-read={HOME}',
            os.path.join(HOME, 'src', 'main.ts'), '--port', str(PORT)]
     log = open(os.path.join(os.environ.get('LOG_DIR', '/tmp'), 'pot-server.log'), 'a')
-    _STATE['proc'] = subprocess.Popen(cmd, cwd=mods, stdout=log, stderr=subprocess.STDOUT)
+    # stdout carries the tokens themselves: not kept. Only errors go to the log.
+    _STATE['proc'] = subprocess.Popen(cmd, cwd=mods, stdout=subprocess.DEVNULL, stderr=log)
     _STATE['starts'] += 1
     print('PO token server started', flush=True)
 
