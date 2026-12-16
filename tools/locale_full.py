@@ -224,6 +224,7 @@ def render_tool_page(lang, data, tool, limits, pages=None):
 HOW_ALT = {
     'ar': 'Bulk Media Downloader: الصق عدة روابط ونزّل ملف ZIP واحدًا',
     'vi': 'Bulk Media Downloader: dán nhiều liên kết và tải một ZIP',
+    'ja': 'Bulk Media Downloader: 複数のリンクを貼り付けて1つのZIPをダウンロード',
 }
 
 
