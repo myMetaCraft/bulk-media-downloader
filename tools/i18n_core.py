@@ -264,8 +264,8 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
                        'فقط إذا كان لك الحق. احفظ ملفاتك أو الملفات المرخّصة لك بحفظها. أنت مسؤول عما تنزّله.')],
               'tool': True},
         },
- 'ja': {'/': {'title': '一括動画ダウンローダー：一度に複数の動画',
-              'desc': 'YouTube、Instagram、TikTokなど12のサイトから、公開の動画と写真をまとめて保存。最大33件のリンクを貼り、ZIPで受け取れます。アカウントは不要です。',
+ 'ja': {'/': {'title': 'Bulk Media Downloader – 複数の動画を無料でダウンロード',
+              'desc': 'YouTube、Instagram、TikTok、Xなどから最大33件のリンクを貼り付けて、1つのZIPで受け取れます。無料の一括動画ダウンローダー：登録も拡張機能も不要です。',
               'h1': '一度に複数の動画を保存する一括ダウンローダー',
               'lead': 'Bulk Media '
                       'Downloaderは、公開されている動画と写真をまとめて保存するサイトです。YouTube、Instagram、TikTok、Facebook、X、Pinterest、Reddit、Vimeo、Dailymotion、Imgur、Flickr、Wikimediaのリンクを同じリストに入れ、ブラウザでZIPを受け取れます。ログインはしません。',
