@@ -369,9 +369,9 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
                       ('서버에 파일이 남나요?', 'ZIP이 준비된 뒤 약 1시간이 지나면 서버의 복사본은 삭제됩니다. ZIP은 브라우저에서 만듭니다.'),
                       ('재생목록을 링크 하나로요?', '아니요. 필요한 각 동영상의 링크를 붙여넣으세요. 공개 Imgur 앨범만 예외입니다.')]},
         },
- 'pl': {'/': {'title': 'Hurtowy downloader wideo: wiele filmów naraz',
-              'desc': 'Zapisuj publiczne filmy i zdjęcia z 12 serwisów, m.in. YouTube, Instagram i TikTok. Wklej '
-                      'do 33 linków i pobierz ZIP. Konto nie jest potrzebne.',
+ 'pl': {'/': {'title': 'Bulk Media Downloader – Pobierz wiele filmów za darmo',
+              'desc': 'Wklej do 33 linków z YouTube, Instagrama, TikToka, X i innych serwisów i otrzymaj jeden ZIP. '
+                      'Darmowy hurtowy downloader wideo: bez konta i rozszerzenia.',
               'h1': 'Hurtowy downloader do zapisu wielu filmów naraz',
               'lead': 'Bulk Media Downloader zapisuje publiczne filmy i zdjęcia. Linki z YouTube, Instagrama, '
                       'TikToka, Facebooka, X, Pinteresta, Reddita, Vimeo, Dailymotion, Imgura, Flickra i Wikimedia '
@@ -448,9 +448,9 @@ CORE = {'hi': {'/': {'title': 'बल्क वीडियो डाउनल�
                       ('Playlista jednym linkiem?',
                        'Nie. Wklej link każdego potrzebnego filmu. Wyjątkiem jest publiczny album Imgura.')]},
         },
- 'nl': {'/': {'title': 'Bulk-downloader voor meerdere video’s tegelijk',
-              'desc': 'Bewaar openbare video’s en foto’s van 12 sites, zoals YouTube, Instagram en TikTok. Plak '
-                      'tot 33 links en download een ZIP. Een account is niet nodig.',
+ 'nl': {'/': {'title': 'Bulk Media Downloader – Meerdere video’s gratis downloaden',
+              'desc': 'Plak tot 33 links van YouTube, Instagram, TikTok, X en meer, en ontvang één ZIP. '
+                      'Gratis bulk-videodownloader: zonder account en zonder extensie.',
               'h1': 'Bulk-downloader om meerdere video’s tegelijk op te slaan',
               'lead': 'Bulk Media Downloader slaat openbare video’s en foto’s op. Links van YouTube, Instagram, '
                       'TikTok, Facebook, X, Pinterest, Reddit, Vimeo, Dailymotion, Imgur, Flickr en Wikimedia plak '

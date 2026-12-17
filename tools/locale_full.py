@@ -225,6 +225,8 @@ HOW_ALT = {
     'ar': 'Bulk Media Downloader: الصق عدة روابط ونزّل ملف ZIP واحدًا',
     'vi': 'Bulk Media Downloader: dán nhiều liên kết và tải một ZIP',
     'ja': 'Bulk Media Downloader: 複数のリンクを貼り付けて1つのZIPをダウンロード',
+    'nl': 'Bulk Media Downloader: plak meerdere links en download één ZIP',
+    'pl': 'Bulk Media Downloader: wklej kilka linków i pobierz jeden ZIP',
 }
 
 
