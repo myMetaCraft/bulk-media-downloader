@@ -7861,7 +7861,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                    ('YouTubeも一緒に？', 'はい。リストは1つ、ZIPも1つです。'),
                                    ('無料の長さは？', '1本あたり約60分です。')]},
         '/how-to/dailymotion/': {'title': '複数のDailymotion動画をまとめて保存する方法',
-                                 'desc': '公開のDailymotion動画を最大33件まとめてZIPに。',
+                                 'desc': '公開のDailymotion動画を保存する手順です。リンクをコピーして最大33件貼り、ZIPで受け取ります。ログインなしでは画質が288pのことが多いです。',
                                  'h1': '複数のDailymotion動画をまとめて保存する方法',
                                  'lead': '公開のDailymotion動画のリストを貼り、ZIPで保存します。ログインなしでは、元が288pだけのことが多いです。上の同じツールです。',
                                  'crumb': 'Dailymotion',
@@ -7885,7 +7885,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                          ('他のサイトも？', 'はい。ZIPは1つです。'),
                                          ('MP3は？', '音声（MP3）を選んでください。192 kbpsです。')]},
         '/how-to/imgur/': {'title': '複数のImgur画像をまとめて保存する方法',
-                           'desc': '公開のImgur画像、動画、アルバムを最大33件まとめてZIPに。公開アルバムは例外で、公開画像ごとに1ファイルになります。',
+                           'desc': '公開のImgur画像やアルバムを保存する手順です。リンクを最大33件貼り、アルバムは画像ごとにファイルとしてZIPにまとめます。',
                            'h1': '複数のImgur画像をまとめて保存する方法',
                            'lead': '公開のImgur画像、動画、アルバムを貼り、ZIPで保存します。公開アルバムは例外です。公開されている各画像や動画が、別ファイルになります。上の同じツールです。',
                            'crumb': 'Imgur',
@@ -8221,7 +8221,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                    ('YouTube도 함께요?', '네. 목록은 하나, ZIP도 하나입니다.'),
                                    ('길이는요?', '한 편당 약 60분입니다. ')]},
         '/how-to/dailymotion/': {'title': '여러 Dailymotion 동영상을 한 번에 저장하는 방법',
-                                 'desc': '공개 Dailymotion 동영상을 최대 33개까지 ZIP으로 저장하세요. ',
+                                 'desc': '공개 Dailymotion 동영상을 저장하는 순서입니다. 링크를 복사해 최대 33개까지 붙여넣고 ZIP으로 받으세요. 로그인 없이는 288p인 경우가 많습니다.',
                                  'h1': '여러 Dailymotion 동영상을 한 번에 저장하는 방법',
                                  'lead': '공개 Dailymotion 동영상 목록을 붙여넣고 ZIP으로 저장합니다. 로그인 없이는 원본이 288p만인 경우가 많습니다. 위의 같은 도구입니다.',
                                  'crumb': 'Dailymotion',
@@ -8247,7 +8247,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                          ('다른 사이트도요?', '네. ZIP은 하나입니다.'),
                                          ('MP3는요?', '오디오(MP3)를 선택하세요. 192 kbps입니다.')]},
         '/how-to/imgur/': {'title': '여러 Imgur 이미지를 한 번에 저장하는 방법',
-                           'desc': '공개 Imgur 이미지, 동영상, 앨범을 최대 33개까지 ZIP으로 저장하세요. 공개 앨범은 예외로, 공개 이미지마다 파일 하나가 됩니다.',
+                           'desc': '공개 Imgur 이미지와 앨범을 저장하는 방법입니다. 링크를 최대 33개까지 붙여넣으면 앨범은 이미지마다 파일로 나뉘어 ZIP에 담깁니다.',
                            'h1': '여러 Imgur 이미지를 한 번에 저장하는 방법',
                            'lead': '공개 Imgur 이미지, 동영상, 앨범을 붙여넣고 ZIP으로 저장합니다. 공개 앨범은 예외입니다. 공개된 각 이미지나 동영상이 별도 파일이 '
                                    '됩니다. 위의 같은 도구입니다.',
@@ -8659,7 +8659,7 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                    ('YouTube razem?', 'Tak. Jedna lista, jeden ZIP.'),
                                    ('Długość?', 'Około 60 minut na film. ')]},
         '/how-to/dailymotion/': {'title': 'Jak zapisać wiele filmów Dailymotion naraz',
-                                 'desc': 'Publiczne filmy Dailymotion, do 33 w ZIP-ie. ',
+                                 'desc': 'Jak skopiować publiczne linki Dailymotion, wkleić do 33 adresów i zapisać jeden ZIP. Bez logowania jakość często zostaje 288p.',
                                  'h1': 'Jak zapisać wiele filmów Dailymotion naraz',
                                  'lead': 'Wklej listę publicznych filmów Dailymotion i zapisz ZIP. Bez logowania źródło często daje tylko 288p. To samo narzędzie jest powyżej.',
                                  'crumb': 'Dailymotion',
@@ -8694,8 +8694,8 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                          ('Inne serwisy?', 'Tak. Jeden ZIP.'),
                                          ('MP3?', 'Wybierz Dźwięk (MP3), 192 kbps.')]},
         '/how-to/imgur/': {'title': 'Jak zapisać wiele obrazów Imgura naraz',
-                           'desc': 'Publiczne obrazy, filmy i albumy Imgura, do 33 w ZIP-ie. Publiczny album to '
-                                   'wyjątek: jeden plik na każde publiczne zdjęcie.',
+                           'desc': 'Jak zapisać publiczne obrazy, albumy i filmy Imgura: wklej do 33 linków. Album '
+                                   'daje jeden plik na zdjęcie, wszystko w ZIP-ie.',
                            'h1': 'Jak zapisać wiele obrazów Imgura naraz',
                            'lead': 'Wklej publiczne obrazy, filmy albo albumy Imgura i zapisz ZIP. Publiczny album '
                                    'jest wyjątkiem: każde publiczne zdjęcie albo film to osobny plik. To samo '
@@ -9114,8 +9114,8 @@ HOWTOS = {'es': {'/how-to/youtube/': {'title': 'Cómo descargar muchos vídeos d
                                          ('Een heel kanaal?', 'Nee. Elke video apart.'),
                                          ('Andere sites?', 'Ja.')]},
         '/how-to/imgur/': {'title': 'Zo sla je meerdere Imgur-beelden tegelijk op',
-                           'desc': 'Openbare Imgur-beelden, video’s en albums, tot 33 in een ZIP. Een openbaar '
-                                   'album is de uitzondering: één bestand per openbare foto.',
+                           'desc': 'Zo kopieer je openbare Imgur-links, plak je tot 33 adressen en bewaar je één '
+                                   'ZIP. Een openbaar album wordt één bestand per foto.',
                            'h1': 'Zo sla je meerdere Imgur-beelden tegelijk op',
                            'lead': 'Plak openbare Imgur-beelden, video’s of albums en sla één ZIP op. Een openbaar '
                                    'album geeft één bestand per openbare afbeelding. Hetzelfde hulpmiddel staat '
